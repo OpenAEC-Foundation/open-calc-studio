@@ -816,6 +816,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: kein LV-Element (entwurfs-lv, ausschreibungs-lv, …) gefunden."
       },
       "dncSharedCode": "Position {{code}} teilt ihren Code mit einer anderen Position; die Betriebsmittel wurden zusammengefasst statt einzeln aufgeführt.",
+      "dncHourlyRate": "In der Datei wurde kein lesbarer Stundensatz gefunden, daher wurden € {{p0}} pro Stunde verwendet. Bitte prüfen Sie den Satz.",
+      "bmecatUnreadablePrices": "Preise, die nicht gelesen werden konnten, wurden leer gelassen: {{p0}} (zum Beispiel \"{{p1}}\").",
+      "wpcalcSecondMarkup": "Zuschlag \"{{p0}}\" wurde nicht importiert: Die Datei enthält mehr als einen Zuschlag dieser Art, und nur der erste wurde importiert. Bitte prüfen Sie die Zuschläge.",
       "onlvTruncated": "{{count}} Beschreibungen mit mehr als 60 Zeichen wurden im Stichwort gekürzt; der vollständige Text bleibt im Langtext erhalten.",
       "rsxFlattened": "RSX: verschachtelte Titel unter \"{{name}}\" wurden eingeebnet; CROW RSX unterstützt eine Teilkalkulationsebene.",
       "currencyNotInFormat": "{{format}} hat kein Währungsfeld, daher liest der Empfänger diese Beträge als Euro. Diese Kalkulation ist in {{currency}}; die Beträge wurden nicht umgerechnet.",
@@ -1617,6 +1620,7 @@
     "expandBelow": "Alles darunter aufklappen",
     "collapseBelow": "Alles darunter zuklappen",
     "deleteConfirmOne": "„{{name}}“ löschen?",
+    "deleteConfirmHidden": "Davon aus einer anderen Variante, jetzt nicht sichtbar: {{hidden}}.",
     "makeParagraphOf": "Zum Abschnitt machen unter",
     "makeChapter": "Zum Titel machen",
     "whyNoOtherChapter": "Es gibt keinen anderen Titel.",

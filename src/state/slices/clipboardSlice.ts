@@ -2,7 +2,9 @@ import type { StateCreator } from 'zustand';
 import i18next from 'i18next';
 import type { CostItem, DocumentTab } from '@/types/costModel';
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
+import { withPastedBranches } from '@/services/grid/branchAssignment';
 import { isFooterRow } from '@/services/grid/gridRows';
+import { variantItems } from '@/services/grid/variantScope';
 import { generateIfcGuid } from '@/services/ifc/ifcHelpers';
 import { remapPostReferences } from '@/services/measurement/measurementRefs';
 
@@ -123,10 +125,12 @@ export const createClipboardSlice: StateCreator<ClipboardSlice> = (set, get) => 
     // grid-rij); rij-index alleen als fallback en dan via de gerenderde
     // rijenlijst — getVisibleItems() kent de footerrijen niet en wees dan
     // een verkeerd plak-doel aan.
+    // Een rij die in de gekozen variant verborgen is, is geen plak-doel.
+    const shown = new Set(variantItems(items, state.schedule).map(item => item.id));
     const gridRows: CostItem[] = state.getGridRows();
     const rowItem = gridRows[activeRow];
     let anchor: CostItem | undefined =
-      (activeItemId ? byId.get(activeItemId) : undefined)
+      (activeItemId && shown.has(activeItemId) ? byId.get(activeItemId) : undefined)
       ?? (rowItem && !isFooterRow(rowItem.id) ? byId.get(rowItem.id) : undefined);
     // Plakken op een van de geknipte rijen: ze blijven dan staan waar ze stonden.
     if (anchor && originals.has(anchor.id)) {
@@ -134,7 +138,7 @@ export const createClipboardSlice: StateCreator<ClipboardSlice> = (set, get) => 
     }
     // Geen actieve rij: na de laatste rij op het hoogste niveau.
     anchor ??= [...items as CostItem[]].reverse()
-      .find(item => !item.parentId && !item.rowType.startsWith('staart_') && !originals.has(item.id));
+      .find(item => !item.parentId && !item.rowType.startsWith('staart_') && !originals.has(item.id) && shown.has(item.id));
 
     // Places for a pasted top row, nearest first: next to the active row,
     // inside it, inside its last (sub)container, then next to each ancestor.
@@ -144,7 +148,7 @@ export const createClipboardSlice: StateCreator<ClipboardSlice> = (set, get) => 
       candidates.push({ parent: parentOf(anchor), at: subtreeEnd(anchor) });
       const seen = new Set<string>();
       for (let c: CostItem | undefined = anchor; c && CONTAINER_TYPES.has(c.rowType) && !seen.has(c.id);
-        c = [...childrenOf(c.id)].reverse().find(child => CONTAINER_TYPES.has(child.rowType))) {
+        c = [...childrenOf(c.id)].reverse().find(child => CONTAINER_TYPES.has(child.rowType) && shown.has(child.id))) {
         seen.add(c.id);
         candidates.push({ parent: c, at: subtreeEnd(c) });
       }
@@ -200,7 +204,7 @@ export const createClipboardSlice: StateCreator<ClipboardSlice> = (set, get) => 
       return atOfRoot.get(current.id) ?? items.length;
     };
     const groups = new Map<number, CostItem[]>();
-    for (const [index, item] of cloned.entries()) {
+    for (const [index, item] of withPastedBranches(cloned, items, state.schedule).entries()) {
       const at = rootAt(clipboardItems[index]);
       const group = groups.get(at);
       if (group) group.push(item); else groups.set(at, [item]);
@@ -217,7 +221,7 @@ export const createClipboardSlice: StateCreator<ClipboardSlice> = (set, get) => 
     // Push history, update items, clear clipboard if cut
     const description = isCut ? i18next.t('history.cutPaste') : i18next.t('history.paste');
     state.pushHistory(items, description);
-    const updates: any = { items: recalculateItems(newItems, undefined, state.schedule?.priceRounding, state.schedule?.measurementDecimals) };
+    const updates: any = { items: recalculateItems(newItems, effectiveTarieven(state.schedule), state.schedule?.priceRounding, state.schedule?.measurementDecimals) };
     if (isCut) {
       updates.clipboardItems = [];
       updates.clipboardMode = null;

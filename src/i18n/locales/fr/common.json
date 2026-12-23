@@ -1224,6 +1224,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063 : aucun élément LV (entwurfs-lv, ausschreibungs-lv, …) trouvé."
       },
       "dncSharedCode": "L'ouvrage {{code}} partage son code avec un autre ouvrage ; les ressources ont été regroupées au lieu d'être détaillées.",
+      "dncHourlyRate": "Aucun taux horaire lisible n'a été trouvé dans le fichier ; € {{p0}} par heure ont été utilisés. Vérifiez le taux.",
+      "bmecatUnreadablePrices": "Les prix illisibles ont été laissés vides : {{p0}} (par exemple « {{p1}} »).",
+      "wpcalcSecondMarkup": "La majoration « {{p0}} » n'a pas été importée : le fichier contient plusieurs majorations de ce type et seule la première a été importée. Vérifiez les majorations.",
       "onlvTruncated": "{{count}} désignations de plus de 60 caractères ont été raccourcies dans le stichwort ; le texte complet est conservé dans le langtext.",
       "rsxFlattened": "RSX : les lots imbriqués sous « {{name}} » ont été aplatis ; CROW RSX ne prend en charge qu'un seul niveau de sous-devis.",
       "currencyNotInFormat": "{{format}} n'a pas de champ devise : le destinataire lira ces montants en euros. Ce devis est en {{currency}} ; les montants n'ont pas été convertis.",
@@ -1618,6 +1621,7 @@
     "expandBelow": "Tout développer en dessous",
     "collapseBelow": "Tout réduire en dessous",
     "deleteConfirmOne": "Supprimer « {{name}} » ?",
+    "deleteConfirmHidden": "Dont, d’une autre variante et non visibles actuellement : {{hidden}}.",
     "makeParagraphOf": "Rendre paragraphe de",
     "makeChapter": "Faire un lot",
     "whyNoOtherChapter": "Il n’y a pas d’autre lot.",

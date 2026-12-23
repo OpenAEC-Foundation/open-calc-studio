@@ -812,6 +812,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: no se ha encontrado ningún elemento LV (entwurfs-lv, ausschreibungs-lv, …)."
       },
       "dncSharedCode": "La partida {{code}} comparte su código con otra partida; los recursos se han resumido en lugar de detallarse.",
+      "dncHourlyRate": "No se ha encontrado ninguna tarifa horaria legible en el archivo, así que se han usado € {{p0}} por hora. Compruebe la tarifa.",
+      "bmecatUnreadablePrices": "Los precios que no se han podido leer se han dejado vacíos: {{p0}} (por ejemplo \"{{p1}}\").",
+      "wpcalcSecondMarkup": "El recargo \"{{p0}}\" no se ha importado: el archivo tiene más de un recargo de este tipo y solo se ha importado el primero. Compruebe los recargos.",
       "onlvTruncated": "{{count}} descripciones de más de 60 caracteres se han acortado en el stichwort; el texto completo se conserva en el langtext.",
       "rsxFlattened": "RSX: los capítulos anidados bajo \"{{name}}\" se han aplanado; CROW RSX admite un solo nivel de subpresupuesto.",
       "currencyNotInFormat": "{{format}} no tiene campo de moneda, por lo que el destinatario leerá estos importes en euros. Este presupuesto está en {{currency}}; los importes no se han convertido.",
@@ -1618,6 +1621,7 @@
     "expandBelow": "Expandir todo lo de debajo",
     "collapseBelow": "Contraer todo lo de debajo",
     "deleteConfirmOne": "¿Eliminar «{{name}}»?",
+    "deleteConfirmHidden": "De ellas, de otra variante y no visibles ahora: {{hidden}}.",
     "makeParagraphOf": "Convertir en apartado de",
     "makeChapter": "Convertir en capítulo",
     "whyNoOtherChapter": "No hay otro capítulo.",

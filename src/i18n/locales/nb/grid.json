@@ -375,5 +375,6 @@
       "cone": "Kjegle",
       "sphere": "Kule"
     }
-  }
+  },
+  "wageAboveZero": "Skriv inn en timelønn over 0."
 }

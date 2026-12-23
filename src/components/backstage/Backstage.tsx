@@ -17,7 +17,7 @@ import { importPlannerIfc, isPlannerIfc } from "../../services/importers/planner
 import { importPlannerCsv, isPlannerCsv } from "../../services/importers/plannerCsvImporter";
 import { effectiveTarieven, recalculateItems } from "../../services/calculation/calculator";
 import { exportInschrijfstaatAsync } from "../../services/export/inschrijfstaatExporter";
-import { exportWpCalcFile } from "../../services/export/wpcalcExporter";
+import { exportWpCalcFile, wpcalcCurrencyWarning } from "../../services/export/wpcalcExporter";
 import { outputCurrentReport } from "@/services/report/reportOutput";
 import { variantCalculatedItems } from "@/services/grid/variantTotals";
 import { isTauriEnvironment } from "../../services/file/nativeFileService";
@@ -876,6 +876,8 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   };
 
   const handleExportWpCalc = async () => {
+    const currencyWarning = wpcalcCurrencyWarning(schedule.currency);
+    if (currencyWarning) alert(currencyWarning);
     try {
       const result = await exportWpCalcFile(schedule, exportItems, companyInfo);
       if (result) {

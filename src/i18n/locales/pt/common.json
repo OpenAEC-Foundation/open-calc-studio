@@ -1224,6 +1224,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: nenhum elemento LV (entwurfs-lv, ausschreibungs-lv, …) encontrado."
       },
       "dncSharedCode": "O artigo {{code}} partilha o código com outro artigo; os recursos foram resumidos em vez de discriminados.",
+      "dncHourlyRate": "Não foi encontrada nenhuma tarifa horária legível no ficheiro, por isso foi usado € {{p0}} por hora. Verifique a tarifa.",
+      "bmecatUnreadablePrices": "Os preços que não puderam ser lidos ficaram vazios: {{p0}} (por exemplo «{{p1}}»).",
+      "wpcalcSecondMarkup": "A majoração «{{p0}}» não foi importada: o ficheiro tem mais de uma majoração deste tipo e só a primeira foi importada. Verifique as majorações.",
       "onlvTruncated": "{{count}} designações com mais de 60 caracteres foram encurtadas no stichwort; o texto completo é mantido no langtext.",
       "rsxFlattened": "RSX: os capítulos aninhados em «{{name}}» foram achatados; o CROW RSX suporta um único nível de suborçamento.",
       "currencyNotInFormat": "{{format}} não tem campo de moeda, por isso o destinatário lerá estes valores em euros. Este orçamento está em {{currency}}; os valores não foram convertidos.",
@@ -1618,6 +1621,7 @@
     "expandBelow": "Expandir tudo abaixo",
     "collapseBelow": "Recolher tudo abaixo",
     "deleteConfirmOne": "Eliminar \"{{name}}\"?",
+    "deleteConfirmHidden": "Destas, de outra variante e não visíveis agora: {{hidden}}.",
     "makeParagraphOf": "Tornar parágrafo de",
     "makeChapter": "Tornar capítulo",
     "whyNoOtherChapter": "Não há outro capítulo.",

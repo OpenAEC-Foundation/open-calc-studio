@@ -375,5 +375,6 @@
       "cone": "Kegel",
       "sphere": "Bol"
     }
-  }
+  },
+  "wageAboveZero": "Vul een uurloon boven 0 in."
 }

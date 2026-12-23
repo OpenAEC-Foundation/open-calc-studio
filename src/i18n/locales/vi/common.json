@@ -1224,6 +1224,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: không tìm thấy phần tử LV (entwurfs-lv, ausschreibungs-lv, …)."
       },
       "dncSharedCode": "Mục {{code}} dùng chung mã với mục khác; các nguồn lực được tổng hợp thay vì liệt kê chi tiết.",
+      "dncHourlyRate": "Không tìm thấy đơn giá giờ công đọc được trong tệp, nên đã dùng € {{p0}} mỗi giờ. Hãy kiểm tra đơn giá.",
+      "bmecatUnreadablePrices": "Các giá không đọc được đã được để trống: {{p0}} (ví dụ \"{{p1}}\").",
+      "wpcalcSecondMarkup": "Chi phí cộng thêm \"{{p0}}\" không được nhập: tệp có nhiều hơn một chi phí cộng thêm loại này và chỉ mục đầu tiên được nhập. Hãy kiểm tra các chi phí cộng thêm.",
       "onlvTruncated": "{{count}} mô tả dài hơn 60 ký tự đã được rút ngắn trong stichwort; văn bản đầy đủ được giữ trong langtext.",
       "rsxFlattened": "RSX: các chương lồng nhau dưới \"{{name}}\" đã được làm phẳng; CROW RSX chỉ hỗ trợ một cấp dự toán con.",
       "currencyNotInFormat": "{{format}} không có trường tiền tệ, nên bên nhận sẽ hiểu các số tiền này là euro. Dự toán này tính bằng {{currency}}; các số tiền không được quy đổi.",
@@ -1617,6 +1620,7 @@
     "expandBelow": "Mở rộng tất cả bên dưới",
     "collapseBelow": "Thu gọn tất cả bên dưới",
     "deleteConfirmOne": "Xóa \"{{name}}\"?",
+    "deleteConfirmHidden": "Trong đó thuộc phương án khác và hiện không hiển thị: {{hidden}}.",
     "makeParagraphOf": "Chuyển thành mục con của",
     "makeChapter": "Chuyển thành chương",
     "whyNoOtherChapter": "Không có chương nào khác.",

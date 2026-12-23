@@ -368,6 +368,7 @@ Click a cell you can change and start typing; or select it with the arrow keys a
 - `Enter` confirms and moves one row down.
 - `Tab` confirms and moves to the next cell you can change; `Shift+Tab` goes back.
 - `Escape` stops editing and leaves the cursor on the cell.
+- A number that is not right, such as `12,5x`, keeps the cell open, with a red border and a short hint. Correct it, or press `Escape` to keep the old value.
 - `Delete` empties the cell, or that column in all selected rows. It does not delete rows; see [Rows and structure](#rows-and-structure).
 
 Cells that are calculated, such as totals, cannot be typed in.

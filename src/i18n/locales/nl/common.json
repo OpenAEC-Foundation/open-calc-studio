@@ -1224,6 +1224,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: geen LV-element (entwurfs-lv, ausschreibungs-lv, …) gevonden"
       },
       "dncSharedCode": "Post {{code}} deelt zijn code met een andere post; middelen samengevat i.p.v. gedetailleerd.",
+      "dncHourlyRate": "In het bestand is geen leesbaar uurtarief gevonden, daarom is € {{p0}} per uur gebruikt. Controleer het tarief.",
+      "bmecatUnreadablePrices": "Prijzen die niet te lezen waren, zijn leeg gelaten: {{p0}} (bijvoorbeeld \"{{p1}}\").",
+      "wpcalcSecondMarkup": "Opslag \"{{p0}}\" is niet ingelezen: het bestand heeft meer dan één opslag van deze soort en alleen de eerste is ingelezen. Controleer de opslagen.",
       "onlvTruncated": "{{count}} omschrijving(en) langer dan 60 tekens zijn in het stichwort ingekort; de volledige tekst staat in de langtext.",
       "rsxFlattened": "RSX: geneste chapters onder \"{{name}}\" worden afgevlakt (CROW RSX ondersteunt 1 niveau Deelraming)",
       "currencyNotInFormat": "{{format}} heeft geen valutaveld, dus de ontvanger leest deze bedragen als euro's. Deze begroting is in {{currency}}; de bedragen zijn niet omgerekend.",
@@ -1617,6 +1620,7 @@
     "expandBelow": "Alles hieronder uitklappen",
     "collapseBelow": "Alles hieronder inklappen",
     "deleteConfirmOne": "\"{{name}}\" verwijderen?",
+    "deleteConfirmHidden": "Daarvan uit een andere variant en nu niet zichtbaar: {{hidden}}.",
     "makeParagraphOf": "Maak paragraaf van",
     "makeChapter": "Maak hoofdstuk",
     "whyNoOtherChapter": "Er is geen ander hoofdstuk.",

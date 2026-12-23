@@ -249,6 +249,8 @@ export const estimateHandlers: Handlers = {
   'variant.list': variants,
   'variant.setEnabled': ({ on }: { on: boolean }) => {
     if (on !== (store().schedule.branchesEnabled === true)) store().toggleBranchesEnabled();
+    // A file can have variants on with an empty list; the main one is where they start.
+    if (on && !store().schedule.branches?.some(({ parentId }) => parentId === null)) store().addBranch('main', null, 'main');
     return variants();
   },
   'variant.add': ({ name, parentId = 'main' }: { name: string; parentId?: string }) => {

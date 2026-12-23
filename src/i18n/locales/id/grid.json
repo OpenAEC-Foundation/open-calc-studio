@@ -375,5 +375,6 @@
       "cone": "Kerucut",
       "sphere": "Bola"
     }
-  }
+  },
+  "wageAboveZero": "Masukkan upah per jam di atas 0."
 }

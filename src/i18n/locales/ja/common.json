@@ -1224,6 +1224,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063：LV 要素（entwurfs-lv、ausschreibungs-lv など）が見つかりません。"
       },
       "dncSharedCode": "項目 {{code}} は別の項目とコードを共有しています。資源は個別ではなく集計して取り込まれました。",
+      "dncHourlyRate": "ファイルに読み取れる時間単価がなかったため、1 時間あたり € {{p0}} を使用しました。単価を確認してください。",
+      "bmecatUnreadablePrices": "読み取れなかった価格は空欄のままにしました：{{p0}} 件（例：「{{p1}}」）。",
+      "wpcalcSecondMarkup": "諸経費「{{p0}}」はインポートされませんでした：ファイルにこの種類の諸経費が複数あり、最初の 1 件だけをインポートしました。諸経費を確認してください。",
       "onlvTruncated": "60 文字を超える名称 {{count}} 件は stichwort で短縮されました。完全なテキストは langtext に保持されています。",
       "rsxFlattened": "RSX：「{{name}}」の下の入れ子の章は平坦化されました。CROW RSX はサブ積算を 1 階層しか扱えません。",
       "currencyNotInFormat": "{{format}} には通貨の項目がないため、受信側はこれらの金額をユーロとして読み取ります。この見積もりは {{currency}} です。金額は換算されていません。",
@@ -1617,6 +1620,7 @@
     "expandBelow": "下の階層をすべて展開",
     "collapseBelow": "下の階層をすべて折りたたむ",
     "deleteConfirmOne": "「{{name}}」を削除しますか？",
+    "deleteConfirmHidden": "うち、別のバリアントにあり現在表示されていない行: {{hidden}}。",
     "makeParagraphOf": "次の章の節にする",
     "makeChapter": "章にする",
     "whyNoOtherChapter": "他の章はありません。",

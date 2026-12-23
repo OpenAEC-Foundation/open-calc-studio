@@ -132,7 +132,10 @@ async function readDesktopFile(filePath: string, fullName: string, text?: string
   // Inhoud-sniff: een .calc/.mdb met JSON-inhoud is een native OCS-project
   const native = ext === 'calc' || ext === 'mdb' ? sniffNativeProject(data) : null;
   if (native) {
-    return openProjectInStore(native, baseName, filePath);
+    const id = openProjectInStore(native, baseName, filePath);
+    // Ook wat Calc niet toont, zoals ongebruikte prijsartikelen, net als bij een ander ouder bestand (#244).
+    if (!native.ifcxSource) useAppStore.getState().updateDocument(id, { hostProject: native });
+    return id;
   }
   const imp = useAppStore.getState().extensionImporters.find(i => i.fileExtensions.some(fe => fe.replace(/^\./, '').toLowerCase() === ext));
   const importResult = report && /^xlsx?$/.test(ext) ? await readWorkbookUnasked(data, fullName) : imp

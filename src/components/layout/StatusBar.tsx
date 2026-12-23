@@ -10,6 +10,7 @@ import { summarizeCellSelection, needsResourceTotals } from "../../services/grid
 import { getScopedPostHours } from "../../services/grid/postHours";
 import { computeResourceTotals } from "../../services/grid/resourceTotals";
 import { effectiveTarieven } from "../../services/calculation/calculator";
+import { isStagartRowType } from "@/types/costModel";
 import { RecoverySavedStatus } from "../common/RecoveryBar";
 import "./StatusBar.css";
 import { useVariantItems } from '@/hooks/useVariantItems';
@@ -204,8 +205,8 @@ function UiZoomControl() {
 
 export default function StatusBar() {
   const { t } = useTranslation();
-  const money = useMoney();
-  const { items, activeRow, activeCol, schedule, setActiveBranch } = useAppStoreFields('items', 'activeRow', 'activeCol', 'schedule', 'setActiveBranch');
+  const money = useMoney({ keepZero: true });
+  const { activeRow, activeCol, schedule, setActiveBranch } = useAppStoreFields('activeRow', 'activeCol', 'schedule', 'setActiveBranch');
   const scopedItems = useVariantItems();
   const totals = useMemo(() => estimateTotals(scopedItems), [scopedItems]);
   // With agreed extra or omitted work the same sum as in the footer of the estimate (#46).
@@ -218,12 +219,13 @@ export default function StatusBar() {
     <div className="status-bar">
       <div className="status-bar-left">
         <div className="status-item">
-          <span className="status-item-label">{schedule.status}</span>
+          <span className="status-item-label">{schedule.status ? t(`report:status.${schedule.status}`, { defaultValue: schedule.status }) : ''}</span>
         </div>
         <div className="status-separator" />
         <div className="status-item">
           <span className="status-item-label">{t("items")}:</span>
-          <span className="status-item-value">{items.length}</span>
+          {/* De rijen van het raster, ook ingeklapte; opslagen en btw staan eronder (#277). */}
+          <span className="status-item-value">{scopedItems.filter((i) => !isStagartRowType(i.rowType)).length}</span>
         </div>
         <div className="status-separator" />
         <div className="status-item">

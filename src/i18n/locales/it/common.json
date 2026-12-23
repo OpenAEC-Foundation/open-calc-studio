@@ -1224,6 +1224,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: nessun elemento LV (entwurfs-lv, ausschreibungs-lv, …) trovato."
       },
       "dncSharedCode": "La voce {{code}} condivide il codice con un'altra voce; le risorse sono state riepilogate anziché dettagliate.",
+      "dncHourlyRate": "Nel file non è stata trovata una tariffa oraria leggibile, quindi sono stati usati € {{p0}} all'ora. Controllare la tariffa.",
+      "bmecatUnreadablePrices": "I prezzi che non è stato possibile leggere sono stati lasciati vuoti: {{p0}} (ad esempio \"{{p1}}\").",
+      "wpcalcSecondMarkup": "La maggiorazione \"{{p0}}\" non è stata importata: il file contiene più di una maggiorazione di questo tipo ed è stata importata solo la prima. Controllare le maggiorazioni.",
       "onlvTruncated": "{{count}} descrizioni più lunghe di 60 caratteri sono state abbreviate nello stichwort; il testo completo è conservato nel langtext.",
       "rsxFlattened": "RSX: i capitoli annidati sotto \"{{name}}\" sono stati appiattiti; CROW RSX supporta un solo livello di sottocomputo.",
       "currencyNotInFormat": "{{format}} non ha un campo valuta, quindi il destinatario leggerà questi importi in euro. Questo preventivo è in {{currency}}; gli importi non sono stati convertiti.",
@@ -1618,6 +1621,7 @@
     "expandBelow": "Espandi tutto sotto",
     "collapseBelow": "Comprimi tutto sotto",
     "deleteConfirmOne": "Eliminare \"{{name}}\"?",
+    "deleteConfirmHidden": "Di cui di un’altra variante e ora non visibili: {{hidden}}.",
     "makeParagraphOf": "Rendi paragrafo di",
     "makeChapter": "Rendi capitolo",
     "whyNoOtherChapter": "Non c’è un altro capitolo.",

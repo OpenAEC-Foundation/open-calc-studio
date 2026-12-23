@@ -375,5 +375,6 @@
       "cone": "Kon",
       "sphere": "Sfera"
     }
-  }
+  },
+  "wageAboveZero": "Masukkan upah sejam melebihi 0."
 }

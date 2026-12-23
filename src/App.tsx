@@ -1,4 +1,4 @@
-import { confirmAndCloseWindow } from './services/file/closeDocuments';
+import { confirmAndCloseWindow, resolveUnsavedDocuments, unsavedContent } from './services/file/closeDocuments';
 import { useOwnAssistant } from './hooks/useOwnAssistant';
 import { useHostPresentation } from './hooks/useHostPresentation';
 import { CalculationWizard } from './components/wizard/CalculationWizard';
@@ -158,8 +158,9 @@ function App() {
   const hasActiveSubSheet = useAppStore((s) => !!s.activeSubSheetId && s.subSheets.some((sheet) => sheet.id === s.activeSubSheetId));
   const noDocuments = useAppStore((s) => s.documents.length === 0);
 
+  const { saveFile: saveFileForClose, newFile, openFile } = useFileOperations();
+
   // Detect if this is a detached window (opened via "Open in nieuw venster")
-  const detachedFileRef = useRef<string | null>(null);
   const windowLabelRef = useRef<string>('');
   const [isDetachedWindow, setIsDetachedWindow] = useState(false);
 
@@ -170,44 +171,71 @@ function App() {
     const fileParam = params.get('file');
     const tParam = params.get('_t');
     if (fileParam) {
-      detachedFileRef.current = decodeURIComponent(fileParam);
       windowLabelRef.current = tParam ? `window-${tParam}` : `window-${Date.now()}`;
       setIsDetachedWindow(true);
     }
   }, []);
+
+  /** What was not saved, and thrown away on purpose, when this window asked to be docked. */
+  const discardedAtDock = useRef<string | null>(null);
 
   // Listen for close-detached messages from the main window
   useEffect(() => {
     if (!isDetachedWindow) return;
     const cleanup = onWindowBridgeMessage(async (msg) => {
       if (msg.type === 'close-detached' && msg.windowLabel === windowLabelRef.current) {
+        if (closingWindow.current) return;
+        closingWindow.current = true;
         try {
           const { getCurrentWindow } = await import('@tauri-apps/api/window');
-          getCurrentWindow().destroy();
+          // Edited while the main window was opening the file: ask again.
+          const ask = unsavedContent() === discardedAtDock.current ? async () => 'discard' as const : showUnsavedChangesDialog;
+          await confirmAndCloseWindow(ask, saveFileForClose, () => getCurrentWindow().destroy());
         } catch {
           window.close();
-        }
+        } finally { closingWindow.current = false; }
       }
     });
     return cleanup;
-  }, [isDetachedWindow]);
+  }, [isDetachedWindow, saveFileForClose]);
+
+  // Click-to-dock: sends dock request via BroadcastChannel to main window.
+  // The main window reads the file from disk and this window closes, so ask about unsaved work first.
+  const handleDockClick = useCallback(async () => {
+    if (closingWindow.current) return;
+    const { activeDocumentId: id, documents } = useAppStore.getState();
+    const doc = documents.find(d => d.id === id);
+    if (!doc) return;
+    closingWindow.current = true;
+    try {
+      if (!await resolveUnsavedDocuments(showUnsavedChangesDialog, saveFileForClose)) return;
+      useAppStore.getState().setActiveDocument(id);
+      // Never saved: there is nothing the main window can open yet.
+      if (!doc.isModified && !doc.filePath) {
+        if (await showUnsavedChangesDialog(doc.fileName) !== 'save') return;
+        await saveFileForClose();
+      }
+      const filePath = useAppStore.getState().documents.find(d => d.id === id)?.filePath;
+      if (!filePath) return;
+      discardedAtDock.current = unsavedContent();
+      sendDockRequest(filePath, windowLabelRef.current);
+    } finally { closingWindow.current = false; }
+  }, [saveFileForClose]);
 
   // Dock handle drag start for detached windows (for same-window drag)
   const handleDockDragStart = useCallback((e: React.DragEvent) => {
-    if (!detachedFileRef.current) return;
-    const data = JSON.stringify({
-      filePath: detachedFileRef.current,
-      windowLabel: windowLabelRef.current,
-    });
-    e.dataTransfer.setData('text/ocs-dock', data);
+    const { activeDocumentId: id, documents } = useAppStore.getState();
+    const filePath = documents.find(d => d.id === id)?.filePath;
+    if (!filePath || documents.some(d => d.isModified)) {
+      // A drag cannot wait for an answer; the click asks, and docks after that.
+      e.preventDefault();
+      void handleDockClick();
+      return;
+    }
+    discardedAtDock.current = unsavedContent();
+    e.dataTransfer.setData('text/ocs-dock', JSON.stringify({ filePath, windowLabel: windowLabelRef.current }));
     e.dataTransfer.effectAllowed = 'move';
-  }, []);
-
-  // Click-to-dock: sends dock request via BroadcastChannel to main window
-  const handleDockClick = useCallback(() => {
-    if (!detachedFileRef.current) return;
-    sendDockRequest(detachedFileRef.current, windowLabelRef.current);
-  }, []);
+  }, [handleDockClick]);
 
   useKeyboardShortcuts({ onOpenSettings: () => setSettingsOpen(true) });
 
@@ -388,9 +416,6 @@ function App() {
     }
   }, []);
 
-  // Intercept window close and show 3-button dialog if unsaved changes
-  const { saveFile: saveFileForClose, newFile, openFile } = useFileOperations();
-
   // Autosave: sla het actieve document op het ingestelde interval stil op als het is
   // gewijzigd én al een bestandspad heeft. Nooit een Opslaan-als-dialoog
   // (documenten zonder pad worden overgeslagen); alleen in de desktop-app.
@@ -404,6 +429,8 @@ function App() {
       }
     });
   }, [saveFileForClose]);
+
+  // Intercept window close and show 3-button dialog if unsaved changes
   useEffect(() => {
     let unlisten: (() => void) | undefined;
     (async () => {
@@ -546,7 +573,7 @@ function App() {
           className="dock-handle"
           draggable
           onDragStart={handleDockDragStart}
-          onClick={handleDockClick}
+          onClick={() => void handleDockClick()}
           title={t('dragToDock')}
         >
           <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">

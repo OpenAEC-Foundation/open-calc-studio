@@ -4,6 +4,10 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Een fout getal verdwijnt niet meer stil** (#276): typ je iets in een
+  getalkolom dat geen getal is, zoals `12,5x`, dan blijft de cel bij Enter, Tab
+  of een pijltje open, met een rode rand en een korte uitleg. Escape of ergens
+  anders klikken zet de oude waarde terug.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de
@@ -84,6 +88,13 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   "Directe kosten" als een opslag over de directe kosten rekent in plaats van
   over de regel erboven, zoals de Spaanse gastos generales en het beneficio
   industrial.
+- **Annuleren doet in de desktop-app weer niets:** bij een vraag als "Dit blad
+  verwijderen?" ging het programma na Annuleren toch door. Dat gold voor
+  hoofdstukken en posten verwijderen in de structuurboom, meetregels, bladen,
+  varianten, PDF-metingen, eigen prijsbibliotheken en het land van de begroting.
+- **Open in nieuw venster op Linux** (#218): werkt nu ook voor een begroting die
+  nog niet is opgeslagen; er gebeurde niets. Op elk systeem krijgt zo'n venster
+  een eigen bestand, ook als een eerdere begroting dezelfde naam had.
 - **Kolom Verrekenbaarheid voluit:** in het raster (UI-1) heette de kolom met
   V/A/N/F "Verr." en was hij zo smal dat je alleen "V…" zag. De kop staat nu
   voluit, in elke taal, en de kolom is standaard breed genoeg.

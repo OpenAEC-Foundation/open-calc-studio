@@ -1019,7 +1019,7 @@ function StaartFullScreen() {
         }
         // Per-onderdeel markering (btwTarief) actief? Dan is de
         // grondslag berekend en niet handmatig aanpasbaar.
-        const markeringActief = computeBtwLaagDirect(items) > 0;
+        const markeringActief = computeBtwLaagDirect(scopedItems) > 0;
         const berekend = item.staartItemBreakdown?.bedrag ?? 0;
         const basisStr = markeringActief
           ? editText(berekend)
