@@ -7,6 +7,14 @@ keywords: voortgang, termijn, meetregels, meetstaat, opmeten, periode, maand, te
 
 Deze pagina is voor als het werk is begonnen en je per periode wilt vastleggen hoe ver elke post is. Je vult per post een percentage, een hoeveelheid of een bedrag in, en het programma laat zien wat het uitgevoerde werk waard is. De begroting zelf verandert niet.
 
+## Elke termijn in het kort
+
+1. Klik op **Nieuwe termijn** en controleer de periode.
+2. Vul per post in hoe ver het werk is.
+3. Kijk in het paneel rechts of **Te betalen incl. BTW** klopt.
+4. Klik op **Vastzetten**.
+5. Klik op **Termijnstaat openen**, maak de PDF en stuur die naar de opdrachtgever.
+
 ## De weergave openen en een termijn beginnen
 
 Een termijn is een periode, meestal een maand, waarover je de stand van het werk opneemt.
@@ -35,6 +43,8 @@ Elke post heeft vier velden. Vul het veld in dat je weet; de andere rekenen mee.
 | **Hoev.** onder **Totaal gereed** | De hoeveelheid die in totaal gereed is, tot en met deze termijn |
 | **Hoev.** onder **Deze termijn** | De hoeveelheid die alleen deze termijn erbij komt, bijvoorbeeld 20 van de 869 m² |
 | **Bedrag** onder **Deze termijn** | Wat alleen deze termijn erbij komt, in geld |
+
+Past de tabel niet op je scherm? Schuif hem naar rechts, of klap het paneel **Termijnstaat** in.
 
 - `Enter` of pijl omlaag slaat de waarde op en gaat naar de post eronder; pijl omhoog slaat op en gaat naar de post erboven. Ergens anders klikken slaat ook op. `Esc` zet terug wat er stond, zolang je nog in het veld staat.
 - Maak een veld leeg om voor deze termijn niets vast te leggen; de post blijft dan staan waar hij na de eerdere termijnen stond. Een `0` in **%** of **Hoev.** is iets anders: dan boekt deze termijn af wat eerdere termijnen hadden vastgelegd.

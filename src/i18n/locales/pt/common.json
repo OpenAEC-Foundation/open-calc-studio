@@ -544,6 +544,7 @@
     "variationRemove": "Remover ordem",
     "variationsTotal": "Trabalhos a mais e a menos, acordados",
     "contractSumAfter": "Valor da empreitada após alterações",
+    "contractSumAfterExclVat": "Valor da empreitada após alterações sem {{taxName, tax:IVA}}",
     "baselineSet": "Orçamento do contrato guardado em {{date}}: {{amount}}.",
     "deviations": "Artigos que se desviam do contrato sem ordem: {{count}}",
     "deviationsMore": "e mais {{count}}",

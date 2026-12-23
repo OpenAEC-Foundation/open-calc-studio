@@ -578,6 +578,7 @@
     "variationRemove": "Meer-/minderwerk verwijderen",
     "variationsTotal": "Meer- en minderwerk, akkoord",
     "contractSumAfter": "Aanneemsom na wijzigingen",
+    "contractSumAfterExclVat": "Aanneemsom na wijzigingen excl. {{taxName, tax:BTW}}",
     "baselineSet": "Contractbegroting bewaard op {{date}}: {{amount}}.",
     "deviations": "Posten die zonder opdracht afwijken van het contract: {{count}}",
     "deviationsMore": "en nog {{count}}",

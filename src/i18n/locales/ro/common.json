@@ -545,6 +545,7 @@
     "variationRemove": "Șterge comanda",
     "variationsTotal": "Lucrări în plus și în minus, convenite",
     "contractSumAfter": "Valoare contract după modificări",
+    "contractSumAfterExclVat": "Valoare contract după modificări fără {{taxName, tax:TVA}}",
     "baselineSet": "Devizul contractului păstrat la {{date}}: {{amount}}.",
     "deviations": "Articole care diferă de contract fără comandă: {{count}}",
     "deviationsMore": "și încă {{count}}",

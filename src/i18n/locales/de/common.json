@@ -544,6 +544,7 @@
     "variationRemove": "Nachtrag entfernen",
     "variationsTotal": "Nachträge, vereinbart",
     "contractSumAfter": "Auftragssumme nach Nachträgen",
+    "contractSumAfterExclVat": "Auftragssumme nach Nachträgen exkl. {{taxName, tax:MwSt.}}",
     "baselineSet": "Vertragskalkulation festgehalten am {{date}}: {{amount}}.",
     "deviations": "Positionen, die ohne Nachtrag vom Vertrag abweichen: {{count}}",
     "deviationsMore": "und {{count}} weitere",

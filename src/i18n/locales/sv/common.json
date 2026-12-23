@@ -544,6 +544,7 @@
     "variationRemove": "Ta bort ÄTA",
     "variationsTotal": "ÄTA, överenskommet",
     "contractSumAfter": "Entreprenadsumma efter ändringar",
+    "contractSumAfterExclVat": "Entreprenadsumma efter ändringar exkl. {{taxName, tax:moms}}",
     "baselineSet": "Kontraktskalkylen sparades {{date}}: {{amount}}.",
     "deviations": "Poster som avviker från kontraktet utan ÄTA: {{count}}",
     "deviationsMore": "och {{count}} till",

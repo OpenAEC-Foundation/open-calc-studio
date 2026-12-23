@@ -544,6 +544,7 @@
     "variationRemove": "Xóa lệnh phát sinh",
     "variationsTotal": "Phát sinh tăng giảm, đã thống nhất",
     "contractSumAfter": "Giá nhận thầu sau điều chỉnh",
+    "contractSumAfterExclVat": "Giá nhận thầu sau điều chỉnh chưa {{taxName, tax:thuế GTGT}}",
     "baselineSet": "Dự toán hợp đồng được lưu ngày {{date}}: {{amount}}.",
     "deviations": "Hạng mục khác với hợp đồng mà không có lệnh: {{count}}",
     "deviationsMore": "và {{count}} nữa",

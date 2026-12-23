@@ -544,6 +544,7 @@
     "variationRemove": "Eliminar modificación",
     "variationsTotal": "Modificaciones aprobadas (obra adicional y deductiva)",
     "contractSumAfter": "Importe vigente del contrato",
+    "contractSumAfterExclVat": "Importe vigente del contrato sin {{taxName, tax:IVA}}",
     "baselineSet": "Presupuesto del contrato conservado el {{date}}: {{amount}}.",
     "deviations": "Partidas que se desvían del contrato sin una modificación: {{count}}",
     "deviationsMore": "y {{count}} más",

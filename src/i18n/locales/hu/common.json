@@ -544,6 +544,7 @@
     "variationRemove": "Pót- vagy elmaradó munka törlése",
     "variationsTotal": "Pót- és elmaradó munka, elfogadva",
     "contractSumAfter": "Vállalási ár a módosítások után",
+    "contractSumAfterExclVat": "Vállalási ár a módosítások után {{taxName, tax:áfa}} nélkül",
     "baselineSet": "A szerződéses költségvetés mentve: {{date}}, {{amount}}.",
     "deviations": "Tételek, amelyek megrendelés nélkül eltérnek a szerződéstől: {{count}}",
     "deviationsMore": "és még {{count}}",

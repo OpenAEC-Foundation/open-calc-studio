@@ -544,6 +544,7 @@
     "variationRemove": "حکم ہٹائیں",
     "variationsTotal": "اضافی اور کم کیے گئے کام، منظور شدہ",
     "contractSumAfter": "تبدیلیوں کے بعد ٹھیکہ رقم",
+    "contractSumAfterExclVat": "تبدیلیوں کے بعد ٹھیکہ رقم بغیر ویلیو ایڈڈ {{taxName, tax:ٹیکس}}",
     "baselineSet": "ٹھیکہ تخمینہ {{date}} کو محفوظ کیا گیا: {{amount}}۔",
     "deviations": "بغیر حکم کے ٹھیکے سے مختلف آئٹمز: {{count}}",
     "deviationsMore": "اور {{count}} مزید",

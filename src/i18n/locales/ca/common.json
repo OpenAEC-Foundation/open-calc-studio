@@ -544,6 +544,7 @@
     "variationRemove": "Elimina addicional o deductiu",
     "variationsTotal": "Addicionals i deductius, aprovats",
     "contractSumAfter": "Pressupost de contracta després de les modificacions",
+    "contractSumAfterExclVat": "Pressupost de contracta després de les modificacions sense {{taxName, tax:IVA}}",
     "baselineSet": "Pressupost de contracta conservat el {{date}}: {{amount}}.",
     "deviations": "Partides que s'aparten del contracte sense una ordre: {{count}}",
     "deviationsMore": "i {{count}} més",

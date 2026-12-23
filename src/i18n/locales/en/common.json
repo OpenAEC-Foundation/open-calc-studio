@@ -608,6 +608,7 @@
     "variationRemove": "Remove variation",
     "variationsTotal": "Variations, agreed",
     "contractSumAfter": "Contract sum after variations",
+    "contractSumAfterExclVat": "Contract sum after variations excl. {{taxName, tax:VAT}}",
     "baselineSet": "Contract estimate kept on {{date}}: {{amount}}.",
     "deviations": "Items that differ from the contract without an order: {{count}}",
     "deviationsMore": "and {{count}} more",

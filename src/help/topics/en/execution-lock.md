@@ -5,7 +5,7 @@ order: 50
 keywords: lock, unlock, freeze, final, fixed, settled, invoice sent, snapshot, padlock, term
 ---
 
-Lock a term once its figures have gone to the client, for example with the invoice. From then on nothing in it changes any more.
+Lock a term when its figures are right, just before you send the payment certificate to the client. From then on nothing in it changes any more.
 
 ## Lock
 

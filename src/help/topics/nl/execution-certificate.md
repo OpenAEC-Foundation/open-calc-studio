@@ -10,11 +10,11 @@ Bij elke termijn horen twee rapporten: de **Termijnstaat** zegt wat de opdrachtg
 ## Een rapport maken
 
 1. Vul de termijn in. Zie [Termijnen: hoe ver is het werk](help:execution).
-2. Klik in het paneel rechts op **Termijnstaat openen**. Op het tabblad **Rapportage** staan beide rapporten in de groep **Uitvoering**.
+2. Klik in het paneel rechts op **Termijnstaat openen**, en daarna bovenaan op het tabblad **Rapportage**. Daar staan beide rapporten in de groep **Uitvoering**.
 3. Kies de termijn in de balk boven het rapport.
 4. Klik op **PDF Export** of **Afdrukken**.
 
-Zolang de termijn open staat, zegt de termijnstaat dat de bedragen nog kunnen wijzigen. [Zet de termijn vast](help:execution-lock) als je hem verstuurt: dan is die regel weg.
+Zolang de termijn open staat, zegt de termijnstaat dat de bedragen nog kunnen wijzigen. [Zet de termijn vast](help:execution-lock) voordat je hem verstuurt: dan is die regel weg. Versturen doe je zelf, bijvoorbeeld met de PDF in een e-mail.
 
 ## De termijnstaat
 
@@ -35,7 +35,7 @@ Een regel die niet van toepassing is, blijft weg. Het paneel naast de tabel heef
 
 Die vul je één keer in voor het project: **Begroting › Projectgegevens**, kaart **Contract**. Met de knop **Ondertekening termijnstaat** in het paneel open je dezelfde kaart. Daar vul je in wie er tekent en waar. Vink **Vakken om te tekenen afdrukken** aan voor twee regels om te tekenen onder de termijnstaat.
 
-Het voorschot wordt verrekend in de maat van het werk: is 40% van het contractwerk gereed, dan is 40% ervan verrekend. De inhouding aan het eind terugbetalen kan het programma nog niet.
+De **inhouding** is het deel dat de opdrachtgever achterhoudt tot het werk klaar is. Het **voorschot** is geld dat hij vooraf heeft betaald: elke termijn gaat er een deel van af, tot het op is. Is 40% van het contractwerk gereed, dan is 40% van het voorschot verrekend. Meerwerk telt daarvoor niet mee. De inhouding aan het eind terugbetalen kan het programma nog niet.
 
 ## Stand werk
 

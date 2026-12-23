@@ -544,6 +544,7 @@
     "variationRemove": "Talimatı kaldır",
     "variationsTotal": "Ek ve eksilen işler, anlaşılan",
     "contractSumAfter": "Değişikliklerden sonra sözleşme bedeli",
+    "contractSumAfterExclVat": "Değişikliklerden sonra sözleşme bedeli ({{taxName, tax:KDV}} hariç)",
     "baselineSet": "Sözleşme keşfi {{date}} tarihinde saklandı: {{amount}}.",
     "deviations": "Talimat olmadan sözleşmeden farklı olan kalemler: {{count}}",
     "deviationsMore": "ve {{count}} tane daha",

@@ -544,6 +544,7 @@
     "variationRemove": "Ukloni višak ili manjak radova",
     "variationsTotal": "Višak i manjak radova, dogovoreno",
     "contractSumAfter": "Ugovorena cijena nakon izmjena",
+    "contractSumAfterExclVat": "Ugovorena cijena nakon izmjena bez {{taxName, tax:PDV}}-a",
     "baselineSet": "Ugovorni troškovnik pohranjen dana {{date}}: {{amount}}.",
     "deviations": "Stavke koje odstupaju od ugovora bez naloga: {{count}}",
     "deviationsMore": "i još {{count}}",

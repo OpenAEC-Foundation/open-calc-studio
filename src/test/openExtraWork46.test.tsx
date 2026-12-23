@@ -5,6 +5,8 @@ import { createRoot } from 'react-dom/client';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ExecutionView } from '@/components/execution/ExecutionView';
 import { GridTotals } from '@/components/grid/GridTotals';
+import { WorkspaceHeader } from '@/components/layout/WorkspaceHeader';
+import { ContractSettings } from '@/components/report/ContractSettings';
 import StatusBar from '@/components/layout/StatusBar';
 import i18next from '@/i18n/config';
 import { recalculateItems } from '@/services/calculation/calculator';
@@ -24,6 +26,7 @@ import { fullProject } from './helpers/fullProject';
 
 const invoke = vi.fn(async (..._args: unknown[]): Promise<unknown> => undefined);
 vi.mock('@tauri-apps/api/core', () => ({ invoke: (...a: unknown[]) => invoke(...a) }));
+vi.mock('@/hooks/useFileOperations', () => ({ useFileOperations: () => ({ saveFile: vi.fn() }) }));
 vi.mock('@tauri-apps/api/path', () => ({ tempDir: async () => 'C:/tmp', join: async (...p: string[]) => p.join('/') }));
 
 const post = (id: string, parentId: string, description: string, quantity: number, price: number) =>
@@ -110,8 +113,22 @@ describe('extra work that is not agreed stays off the documents for the client (
       await act(async () => root.unmount());
       return text;
     };
-    expect(await shown(open)).toMatch(/Aanneemsom na wijzigingen: .*5\.000,00/);
-    expect(await shown(agreed)).toMatch(/Aanneemsom na wijzigingen: .*6\.000,00/);
+    expect(await shown(open)).toMatch(/Aanneemsom na wijzigingen excl\. BTW: .*5\.000,00/);
+    expect(await shown(agreed)).toMatch(/Aanneemsom na wijzigingen excl\. BTW: .*6\.000,00/);
+  });
+
+  it('the header shows that sum too, and the contract card the sum that was laid down', async () => {
+    const node = document.createElement('div');
+    const root = createRoot(node);
+    withOrder(open);
+    await act(async () => root.render(<><WorkspaceHeader /><ContractSettings atSigning /></>));
+    const header = () => plain(node.querySelector('.workspace-total')!.innerHTML);
+    expect(header()).toMatch(/Aanneemsom na wijzigingen excl\. BTW.*5\.000,00/);
+    expect(node.querySelector<HTMLInputElement>('#contract-sum')!.placeholder).toContain('5.000,00');
+    expect(node.querySelector('#contract-sum-help')!.textContent).toMatch(/^Contractbegroting bewaard op .*5\.000,00/);
+    await act(async () => withOrder(agreed));
+    expect(header()).toMatch(/6\.000,00/);
+    await act(async () => root.unmount());
   });
 
   it('the footer of the estimate counts it only once agreed', async () => {

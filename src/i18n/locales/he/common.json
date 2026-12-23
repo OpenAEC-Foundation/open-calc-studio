@@ -546,6 +546,7 @@
     "variationRemove": "הסרת הזמנת שינוי",
     "variationsTotal": "תוספות וגריעות, מוסכמות",
     "contractSumAfter": "סכום החוזה לאחר שינויים",
+    "contractSumAfterExclVat": "סכום החוזה לאחר שינויים ללא {{taxName, tax:מע\"מ}}",
     "baselineSet": "אומדן החוזה נשמר ב-{{date}}: {{amount}}.",
     "deviations": "סעיפים החורגים מהחוזה ללא הזמנה: {{count}}",
     "deviationsMore": "ועוד {{count}}",

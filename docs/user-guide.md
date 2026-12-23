@@ -657,6 +657,14 @@ moves existing rows; it does not duplicate them into other alternatives.
 
 Use this page once the work has started and you want to record, per period, how far each item is. You fill in a percentage, a quantity or an amount per item, and the app shows what the work done is worth. The estimate itself does not change.
 
+### Every term in short
+
+1. Click **New term** and check the period.
+2. Fill in how far the work is, per item.
+3. Check **Payable incl. VAT** in the panel on the right.
+4. Click **Lock**.
+5. Click **Open payment certificate**, make the PDF and send it to the client.
+
 ### Open the view and start a term
 
 A term is a period, usually a month, over which you record the state of the work.
@@ -685,6 +693,8 @@ Every item has four fields. Fill in the one you know; the others follow.
 | **Qty** under **Total complete** | The quantity done in total, up to and including this term |
 | **Qty** under **This term** | The quantity this term alone adds, for example 20 of the 869 m² |
 | **Amount** under **This term** | What this term alone adds, in money |
+
+Does the table not fit on your screen? Scroll it to the right, or fold the panel **Payment certificate**.
 
 - `Enter` or the down arrow stores the value and moves to the item below; the up arrow stores it and moves up. Clicking elsewhere stores it too. `Esc` puts back what was there, as long as you are still in the field.
 - Make a field empty to record nothing for this term; the item stays where the earlier terms left it. A `0` in **%** or **Qty** is different: this term then takes off what earlier terms recorded.
@@ -808,11 +818,11 @@ For every term there are two reports: the **Certificate** says what the client p
 ### Make a report
 
 1. Fill in the term. See [Terms: how far the work is](#terms-how-far-the-work-is).
-2. Click **Open payment certificate** in the panel on the right. On the **Reports** tab both reports are in the group **Execution**.
+2. Click **Open payment certificate** in the panel on the right, and then the **Reports** tab at the top. Both reports are there, in the group **Execution**.
 3. Choose the term in the bar above the report.
 4. Click **PDF Export** or **Print**.
 
-As long as the term is open, the certificate says that the amounts may still change. [Lock the term](#lock-a-term) when you send it: then that line is gone.
+As long as the term is open, the certificate says that the amounts may still change. [Lock the term](#lock-a-term) before you send it: then that line is gone. You send it yourself, for example with the PDF in an e-mail.
 
 ### The payment certificate
 
@@ -833,7 +843,7 @@ A line that does not apply is left out. The panel next to the table has the same
 
 You fill these in once for the project: **Budget › Project details**, card **Contract**. The button **Signing the payment certificate** in the panel opens the same card. There you enter who signs and where. Tick **Print boxes to sign** for two lines to sign under the certificate.
 
-The advance is settled in step with the work: when 40% of the contract work is done, 40% of it is settled. Paying back the retention at the end is not in the app yet.
+The **retention** is the part the client keeps back until the work is finished. The **advance** is money the client paid beforehand: every term takes off a part of it, until it is used up. When 40% of the contract work is done, 40% of the advance is settled. Extra work does not count for that. Paying back the retention at the end is not in the app yet.
 
 ### Progress
 
@@ -847,7 +857,7 @@ An exchange file for another program, such as IFC or BC3, holds the whole estima
 
 ## Lock a term
 
-Lock a term once its figures have gone to the client, for example with the invoice. From then on nothing in it changes any more.
+Lock a term when its figures are right, just before you send the payment certificate to the client. From then on nothing in it changes any more.
 
 ### Lock
 

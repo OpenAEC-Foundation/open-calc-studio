@@ -544,6 +544,7 @@
     "variationRemove": "Видалити додаткову угоду",
     "variationsTotal": "Додаткові та виключені роботи, узгоджено",
     "contractSumAfter": "Договірна ціна після змін",
+    "contractSumAfterExclVat": "Договірна ціна після змін без {{taxName, tax:ПДВ}}",
     "baselineSet": "Договірний кошторис збережено {{date}}: {{amount}}.",
     "deviations": "Позиції, що відхиляються від договору без додаткової угоди: {{count}}",
     "deviationsMore": "і ще {{count}}",

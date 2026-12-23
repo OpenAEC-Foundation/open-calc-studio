@@ -544,6 +544,7 @@
     "variationRemove": "आदेश हटाएँ",
     "variationsTotal": "अतिरिक्त और घटाए गए कार्य, सहमत",
     "contractSumAfter": "परिवर्तनों के बाद ठेका राशि",
+    "contractSumAfterExclVat": "परिवर्तनों के बाद ठेका राशि ({{taxName, tax:जीएसटी}} रहित)",
     "baselineSet": "ठेका अनुमान {{date}} को सुरक्षित किया गया: {{amount}}।",
     "deviations": "बिना आदेश के ठेके से अलग मदें: {{count}}",
     "deviationsMore": "और {{count}} अन्य",

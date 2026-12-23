@@ -544,6 +544,7 @@
     "variationRemove": "Ondoa agizo",
     "variationsTotal": "Kazi za ziada na zilizoondolewa, zilizokubaliwa",
     "contractSumAfter": "Jumla ya mkataba baada ya mabadiliko",
+    "contractSumAfterExclVat": "Jumla ya mkataba baada ya mabadiliko bila {{taxName, tax:VAT}}",
     "baselineSet": "Makadirio ya mkataba yalihifadhiwa tarehe {{date}}: {{amount}}.",
     "deviations": "Vipengee vinavyotofautiana na mkataba bila agizo: {{count}}",
     "deviationsMore": "na {{count}} zaidi",

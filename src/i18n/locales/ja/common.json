@@ -544,6 +544,7 @@
     "variationRemove": "変更指示を削除",
     "variationsTotal": "追加・減額工事（合意済み）",
     "contractSumAfter": "変更後の請負金額",
+    "contractSumAfterExclVat": "変更後の請負金額（{{taxName, tax:消費税}}抜き）",
     "baselineSet": "契約見積を {{date}} に保存しました：{{amount}}。",
     "deviations": "変更指示なしで契約と異なる項目：{{count}}",
     "deviationsMore": "ほか {{count}} 件",
