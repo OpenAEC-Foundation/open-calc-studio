@@ -38,6 +38,18 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   tonen dan die bibliotheek in plaats van de Engelse zonder prijzen. Het venster
   **Kies middel** kun je nu ook verslepen, groter of kleiner maken, en de linker
   kolom breder of smaller slepen. Idee en eerste versie van Juan.
+- **Notities groter maken** (#161): het notitieveld in het Eigenschappen-paneel
+  kun je nu aan de onderrand groter slepen, handig voor een lange omschrijving
+  van een post. Idee van Juan.
+- **Een begroting wordt alleen nog als `.ifcx` opgeslagen** (#244): Opslaan,
+  Opslaan als, de download in de browser, de cloud en de MCP-server schrijven geen
+  `.ifcCalc` en `.ocs` meer. Oude bestanden openen nog gewoon. De eerste keer opslaan
+  vraagt om een naam (voorstel: dezelfde naam met `.ifcx`) en maakt een nieuw bestand;
+  het oude blijft zoals het was. Zou er iets verloren gaan, dan stopt het opslaan met
+  een melding die de gegevens noemt en wordt er niets geschreven. Voor wie Calc
+  inbouwt: `getProjectIfcx()` geeft de tekst voor een `.ifcx`-bestand, en de
+  converters heten nu `convertToIfcx` en `convertFromProject`. Een eigen host moet
+  `.ifcx` toestaan in de map met begrotingen.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de
