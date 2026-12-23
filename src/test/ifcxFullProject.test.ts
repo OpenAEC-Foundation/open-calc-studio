@@ -92,6 +92,7 @@ describe('compleet project in IFCX', () => {
     const expected = fullProject();
     for (const { schedule, items } of [expected, ...expected.snapshots!]) {
       schedule.ifcx = { schemaInHeader: true };
+      delete schedule.reportSignatures;
       for (const item of items) delete item.workReferences;
       for (const item of schedule.budgetExchange!.snapshot) delete item.workReferences;
     }

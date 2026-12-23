@@ -1,23 +1,21 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/state/appStore';
-import type { ReportSignatures } from '@/types/costModel';
+import type { CostSchedule, ReportSignatures } from '@/types/costModel';
 import { reportSignaturesOf } from '@/services/report/projectDocumentViews';
 
 /**
  * Plaats, datum en handtekeningen onder het Resumen (#161; idee en eerste
  * versie van Juan). Staat in het eigenschappenvenster van de rapporten,
- * alleen als de Spaanse projectdocumenten in beeld zijn.
+ * alleen als de Spaanse projectdocumenten in beeld zijn; dat venster slaat op.
  */
-export function ReportSignaturesSettings() {
+export function ReportSignaturesSettings({ schedule, onChange }: {
+  schedule: Pick<CostSchedule, 'reportSignatures' | 'author' | 'client'>;
+  /** Saves the whole new choice, like the other report properties. */
+  onChange: (next: ReportSignatures) => void;
+}) {
   const { t } = useTranslation('ribbon');
-  const schedule = useAppStore((s) => s.schedule);
   const sig = reportSignaturesOf(schedule);
-  const update = (patch: Partial<ReportSignatures>) => {
-    const state = useAppStore.getState();
-    state.setSchedule({ reportSignatures: { ...reportSignaturesOf(state.schedule), ...patch } });
-    state.updateDocument(state.activeDocumentId, { isModified: true });
-  };
+  const update = (patch: Partial<ReportSignatures>) => onChange({ ...sig, ...patch });
   const inputStyle = { flex: 1, minWidth: 0, padding: '2px 6px', fontSize: 11 };
   const row = (key: 'placeDate' | 'prepared' | 'approved' | 'client', label: string, field: ReactNode) => (
     <div className="rapport-props-row" style={{ alignItems: 'center', paddingLeft: 12 }}>

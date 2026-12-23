@@ -356,7 +356,7 @@ export default function RapportageTab() {
             >{t('rapportage.default')}</button>
           </div>
           {/* Ondertekening onder het Resumen (#161): alleen waar de projectdocumenten in beeld zijn. */}
-          {showProjectDocuments && <ReportSignaturesSettings />}
+          {showProjectDocuments && <ReportSignaturesSettings schedule={schedule} onChange={(reportSignatures) => setSchedule({ reportSignatures })} />}
         </div>
       </Modal>
     </div>
