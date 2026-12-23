@@ -14,6 +14,7 @@ import {
   isTauriEnvironment,
   openFileNative,
   saveFileAsNative,
+  showMerged,
   showError,
 } from '@/services/file/nativeFileService';
 import { showImportWarnings } from '@/components/common/ImportWarningsDialog';
@@ -74,7 +75,7 @@ export function useFileOperations() {
 
     if (doc.filePath && isNativeSavePath(doc.filePath) && isTauriEnvironment()) {
       try {
-        await saveDocumentTo(activeId, doc.filePath);
+        if (await saveDocumentTo(activeId, doc.filePath)) await showMerged(doc.filePath);
       } catch (err) {
         await showError(`Failed to save: ${err}`);
       }
@@ -84,7 +85,7 @@ export function useFileOperations() {
       // met .ifcCalc als standaard.
       const defaultPath = toIfcCalcPath(doc.filePath, doc.fileName);
       try {
-        const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }));
+        const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }), doc.filePath);
         if (savedPath) {
           updateDocument(activeId, {
             filePath: savedPath,
@@ -125,7 +126,7 @@ export function useFileOperations() {
     }
     if (isTauriEnvironment()) {
       try {
-        const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }));
+        const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }), doc.filePath);
         if (savedPath) {
           updateDocument(activeId, {
             filePath: savedPath,

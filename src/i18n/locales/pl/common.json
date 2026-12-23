@@ -966,7 +966,8 @@
       "ifcxNoEstimate": "W tym pliku nie ma jeszcze kosztorysu. To, co utworzysz, zostanie w nim zapisane, a wszystko, co już w nim jest, pozostanie.",
       "ifcxNotKept": "Nie zapisano: dane innych programów w tym pliku .ifcx zostałyby utracone. Użyj polecenia Zapisz jako i wybierz .ifcCalc.",
       "ifcxIncomplete": "Ten plik IFCX jest niekompletny: zawiera części kosztorysu, ale nie sam kosztorys.",
-      "ifcxChanged": "Nie zapisano: inny program zmienił kosztorys w tym pliku po jego otwarciu. Zapisz swoją wersję pod inną nazwą."
+      "ifcxClash": "Nie zapisano: ktoś inny zmienił to samo w tym pliku po jego otwarciu: {{places}}. Zapisz swoją wersję pod inną nazwą.",
+      "ifcxMerged": "Ktoś inny również zmienił {{name}}. Jego i Twoje zmiany są zapisane; otwórz plik ponownie, aby zobaczyć jego zmiany."
     },
     "summary": {
       "siteCosts": "Koszty budowy",

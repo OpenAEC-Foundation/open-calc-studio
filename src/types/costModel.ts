@@ -529,6 +529,8 @@ export interface IfcxSource {
   text: string;
   /** Wat Calc direct daarna zou schrijven; verschilt dat niet, dan is er niets gewijzigd. */
   base?: string;
+  /** Kenmerk van het bestand dat wij schreven, als daar ook wijzigingen van een ander in staan (#250). */
+  onDisk?: string;
 }
 
 // ── Versioning / Snapshots ──

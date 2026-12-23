@@ -964,7 +964,8 @@
       "ifcxNoEstimate": "Tệp này chưa có dự toán. Những gì bạn tạo sẽ được lưu vào tệp, và mọi thứ đã có trong tệp vẫn được giữ lại.",
       "ifcxNotKept": "Chưa lưu: dữ liệu của phần mềm khác trong tệp .ifcx này sẽ bị mất. Hãy dùng Lưu thành và chọn .ifcCalc.",
       "ifcxIncomplete": "Tệp IFCX này không đầy đủ: có các phần của một dự toán nhưng không có chính dự toán.",
-      "ifcxChanged": "Chưa lưu: một chương trình khác đã thay đổi dự toán trong tệp này sau khi bạn mở. Hãy lưu phiên bản của bạn dưới tên khác."
+      "ifcxClash": "Chưa lưu: người khác đã thay đổi cùng một chỗ trong tệp này sau khi bạn mở: {{places}}. Hãy lưu phiên bản của bạn với tên khác.",
+      "ifcxMerged": "Người khác cũng đã thay đổi {{name}}. Thay đổi của họ và của bạn đều đã được lưu; mở lại tệp để xem thay đổi của họ."
     },
     "summary": {
       "siteCosts": "Chi phí công trường",

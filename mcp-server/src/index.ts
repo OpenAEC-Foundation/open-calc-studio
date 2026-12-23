@@ -9,7 +9,8 @@ import { generateOpenaecIfcx } from '../../src/services/ifc/openaecIfcxGenerator
 import type { IfcxSource, ProjectFile as AppProjectFile } from '../../src/types/costModel';
 import { generateIfcGuid } from '../../src/services/ifc/ifcHelpers';
 import { assertComplete } from '../../src/services/ifcx/readProject';
-import { baseOf, canAddEstimateTo, canSaveInPlace, fileToWrite, withIfcxSource } from '../../src/services/ifcx/ifcxFile';
+import { baseOf, canAddEstimateTo, canSaveInPlace, withIfcxSource } from '../../src/services/ifcx/ifcxFile';
+import { fileToSave } from '../../src/services/ifcx/sharedSave';
 import { serializeIfcx } from '../../src/services/ifcx/writeProject';
 import { ifcxSchemaConflict } from '../../src/services/ifcx/schemaOf';
 import { isIfcxExchangeJson } from '../../src/services/importers/ifcxDetection';
@@ -1364,13 +1365,14 @@ server.tool("save_budget", "Save the complete current budget to a native file (.
       throw new Error('save_budget schrijft uitsluitend .ifcCalc, .ocs, .json of .ifcx. Kies een nieuw native bestandspad.');
     }
     if (out !== b.filePath && existsSync(out)) throw new Error('Choose a new path. This file already exists and is not the open budget.');
-    const { content: json, ifcxSource } = fileToWrite(out, withIfcxSource(JSON.stringify(currentProjectFile(), null, 2), b.project.ifcxSource),
+    const { content: json, ifcxSource, merged } = await fileToSave(out, withIfcxSource(JSON.stringify(currentProjectFile(), null, 2), b.project.ifcxSource),
       // Another program may have saved the file since it was opened.
       out === b.filePath && existsSync(out) ? readFileSync(out, 'utf8') : undefined);
     writeFileSync(out, json, 'utf-8');
     if (ifcxSource) b.project.ifcxSource = ifcxSource;
     b.filePath = out;
-    return ok({ success: true, filePath: out, size: json.length });
+    return ok({ success: true, filePath: out, size: json.length,
+      ...(merged ? { merged: 'Someone else changed the estimate in this file too. Both are saved; open the file again to see their changes.' } : {}) });
   } catch (e: unknown) { return err((e as Error).message); }
 });
 

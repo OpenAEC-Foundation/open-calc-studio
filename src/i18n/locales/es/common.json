@@ -1065,7 +1065,8 @@
       "ifcxNoEstimate": "Este archivo todavía no contiene ningún presupuesto. Lo que cree se guardará en él y todo lo que ya contiene se conserva.",
       "ifcxNotKept": "No guardado: se perderían datos de otros programas en este archivo .ifcx. Use Guardar como y elija .ifcCalc.",
       "ifcxIncomplete": "Este archivo IFCX está incompleto: contiene partes de un presupuesto, pero no el presupuesto en sí.",
-      "ifcxChanged": "No guardado: otro programa cambió el presupuesto de este archivo después de abrirlo. Guarde su versión con otro nombre."
+      "ifcxClash": "No se ha guardado: otra persona cambió lo mismo en este archivo después de que lo abriera: {{places}}. Guarde su versión con otro nombre.",
+      "ifcxMerged": "Otra persona también ha modificado {{name}}. Sus cambios y los de usted están guardados; vuelva a abrir el archivo para ver los de la otra persona."
     },
     "summary": {
       "siteCosts": "Costes de obra",

@@ -1106,7 +1106,8 @@
       "ifcxNoEstimate": "In dieser Datei gibt es noch keine Kalkulation. Was Sie erstellen, wird darin gespeichert, und alles Vorhandene bleibt erhalten.",
       "ifcxNotKept": "Nicht gespeichert: Daten anderer Software in dieser .ifcx-Datei würden verloren gehen. Verwenden Sie Speichern unter und wählen Sie .ifcCalc.",
       "ifcxIncomplete": "Diese IFCX-Datei ist unvollständig: Sie enthält Teile einer Kalkulation, aber nicht die Kalkulation selbst.",
-      "ifcxChanged": "Nicht gespeichert: Ein anderes Programm hat die Kalkulation in dieser Datei geändert, nachdem Sie sie geöffnet haben. Speichern Sie Ihre Version unter einem anderen Namen."
+      "ifcxClash": "Nicht gespeichert: Jemand anders hat dasselbe in dieser Datei geändert, nachdem Sie sie geöffnet haben: {{places}}. Speichern Sie Ihre Version unter einem anderen Namen.",
+      "ifcxMerged": "Jemand anders hat {{name}} ebenfalls geändert. Beide Änderungen sind gespeichert; öffnen Sie die Datei erneut, um die der anderen Person zu sehen."
     },
     "summary": {
       "siteCosts": "Baustellengemeinkosten",

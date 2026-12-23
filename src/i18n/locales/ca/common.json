@@ -964,7 +964,8 @@
       "ifcxNoEstimate": "Aquest fitxer encara no conté cap pressupost. El que creeu s’hi desarà i tot el que ja conté es conserva.",
       "ifcxNotKept": "No desat: es perdrien dades d’altres programes en aquest fitxer .ifcx. Useu Desa com a i trieu .ifcCalc.",
       "ifcxIncomplete": "Aquest fitxer IFCX és incomplet: conté parts d’un pressupost, però no el pressupost mateix.",
-      "ifcxChanged": "No desat: un altre programa ha canviat el pressupost d’aquest fitxer després d’obrir-lo. Deseu la vostra versió amb un altre nom."
+      "ifcxClash": "No s'ha desat: una altra persona ha canviat el mateix en aquest fitxer després que l'obríssiu: {{places}}. Deseu la vostra versió amb un altre nom.",
+      "ifcxMerged": "Una altra persona també ha modificat {{name}}. Els seus canvis i els vostres s'han desat; torneu a obrir el fitxer per veure els seus."
     },
     "summary": {
       "siteCosts": "Costos d'obra",

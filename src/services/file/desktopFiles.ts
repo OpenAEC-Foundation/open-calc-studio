@@ -186,15 +186,25 @@ export async function openDesktopFiles(filePaths: string[]): Promise<void> {
 /**
  * Een begroting in dit bestand bewaren (desktop). Een ander bestand dan het eigen is Opslaan als: dat wordt
  * vanaf dan het bestand van de begroting. Wat iemand tijdens het schrijven wijzigt, blijft onopgeslagen.
+ * `true` als iemand anders de begroting in dat bestand ook wijzigde, zie `saveFileToPath`.
  */
-export async function saveDocumentTo(id: string, filePath: string): Promise<void> {
+export function saveDocumentTo(id: string, filePath: string): Promise<boolean> {
+  // Eén tegelijk: automatisch opslaan en Ctrl+S zagen elkaars bestand anders aan voor dat van een ander.
+  const saved = turn.then(() => writeDocument(id, filePath));
+  turn = saved.catch(() => {});
+  return saved;
+}
+let turn: Promise<unknown> = Promise.resolve();
+
+async function writeDocument(id: string, filePath: string): Promise<boolean> {
   const state = useAppStore.getState();
   const doc = state.documents.find((d) => d.id === id);
-  if (!doc) return;
+  if (!doc) return false;
   const own = doc.filePath === filePath;
   // Zelfde serialisatie als de controle op wijzigingen: met de aanmaakdatum
   // van het bestand en het actieve spreadsheet (knownbugs 110, 111).
   const json = serializeDocument(state, doc);
-  await saveFileToPath(filePath, withIfcxSource(json, doc.ifcxSource), (ifcxSource) => state.updateDocument(id, { ifcxSource }), !own);
+  const merged = await saveFileToPath(filePath, withIfcxSource(json, doc.ifcxSource), (ifcxSource) => state.updateDocument(id, { ifcxSource }), !own);
   state.updateDocument(id, { ...(own ? {} : { filePath, fileName: fileNameFromPath(filePath) }), isModified: documentChangedSince(useAppStore.getState(), id, json) });
+  return merged;
 }
