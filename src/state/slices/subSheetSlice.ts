@@ -11,7 +11,8 @@ export interface SubSheetSlice {
   activeSubSheetId: string | null;
 
   setSubSheets: (sheets: SubSheet[]) => void;
-  addSubSheet: (name?: string) => string;
+  /** `id`: the id MCP already gave its client; throws when a sheet has it. */
+  addSubSheet: (name?: string, id?: string) => string;
   removeSubSheet: (id: string) => void;
   renameSubSheet: (id: string, name: string) => void;
   setActiveSubSheet: (id: string | null) => void;
@@ -60,8 +61,9 @@ export const createSubSheetSlice: StateCreator<SubSheetSlice> = (set, get) => {
 
   setSubSheets: (sheets) => set({ subSheets: sheets, activeSubSheetId: null }),
 
-  addSubSheet: (name) => {
-    const id = crypto.randomUUID();
+  addSubSheet: (name, fixedId) => {
+    if (fixedId && get().subSheets.some((ss) => ss.id === fixedId)) throw Error(`A sheet with id ${fixedId} already exists.`);
+    const id = fixedId ?? crypto.randomUUID();
     const sheetName = name || `Blad ${get().subSheets.length + 1}`;
     const sheet: SubSheet = {
       id,
