@@ -10,7 +10,7 @@ import '@/i18n/numberFormatSync';
 const m = vi.hoisted(() => ({ parserLoaded: false, rendered: [] as string[], units: 0, pushes: [] as Record<string, unknown>[] }));
 vi.mock('@ifc-lite/parser', () => { m.parserLoaded = true; return {}; });
 vi.mock('@tauri-apps/api/event', () => ({ listen: async () => () => {} }));
-vi.mock('@tauri-apps/api/core', () => ({ invoke: async (cmd: string, payload: Record<string, unknown>) => { if (cmd === 'api_push_state') m.pushes.push(payload); } }));
+vi.mock('@tauri-apps/api/core', () => ({ invoke: async (cmd: string, payload: { changes: Record<string, unknown> }) => { if (cmd === 'api_push_state') m.pushes.push(payload.changes); } }));
 vi.mock('@tauri-apps/api/window', () => ({ getCurrentWindow: () => ({ label: 'main' }) }));
 vi.mock('@/components/grid/GridCell', async (original) => {
   const real = await original<typeof import('@/components/grid/GridCell')>();
