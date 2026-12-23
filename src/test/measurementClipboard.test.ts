@@ -93,7 +93,7 @@ describe('measurement line links', () => {
     expect(defaultLinkField({ source: 'ifc', fragmentId: 'f', quantity: 'count' })).toBe('count');
     expect(defaultLinkField({ source: 'ifc', fragmentId: 'f', quantity: 'volume' })).toBe('length');
     expect(defaultLinkField({ source: 'spreadsheet', sheetId: 's', cellRef: 'b4' })).toBe('length');
-    expect(linkBadge({ source: 'spreadsheet', sheetId: 's', cellRef: 'b4' })).toBe('B4');
+    expect(linkBadge({ source: 'spreadsheet', cellRef: 'b4' })).toBe('B4');
   });
 
   it('follows the source, and keeps the last value when the source is gone', () => {
