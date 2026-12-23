@@ -1004,6 +1004,7 @@
       "gaebX84FileType": "Nabídka GAEB X84",
       "gaebX83FileType": "Výkaz výměr GAEB X83",
       "bc3MarkupsLeftOut": "Přirážky nejsou v souboru BC3. BC3 má jen jedno procento režie a jedno procento zisku z přímých nákladů; tento rozpočet má jiné přirážky.",
+      "calcFlattened": "Soubor .calc má jen kapitoly, položky a řádky. Vnořené kapitoly se staly samostatnými kapitolami, položky bez kapitoly byly do kapitoly zařazeny a podpoložky se staly řádky nadřazené položky. Částky zůstaly stejné.",
       "gaebX84PickX83": "K tomuto rozpočtu není připojen žádný GAEB X83. Zvolte výkaz výměr X83, na který nabídka odpovídá.",
       "gaebX84": "Nabídka GAEB (.x84)",
       "gaebX84Help": "Oceněná nabídka na výkaz výměr GAEB X83 s jeho čísly položek a strukturou.",

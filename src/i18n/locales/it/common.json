@@ -1002,6 +1002,7 @@
       "gaebX84FileType": "Offerta GAEB X84",
       "gaebX83FileType": "Elenco prestazioni GAEB X83",
       "bc3MarkupsLeftOut": "Le maggiorazioni non sono nel file BC3. BC3 prevede solo una percentuale di spese generali e una di utile sui costi diretti; questo preventivo ha altre maggiorazioni.",
+      "calcFlattened": "Un file .calc ha solo capitoli, voci e righe. I capitoli annidati sono diventati capitoli a sé, le voci senza capitolo sono state messe in un capitolo e le sottovoci sono diventate righe della voce superiore. Gli importi sono rimasti uguali.",
       "gaebX84PickX83": "Questa stima non ha un X83 GAEB collegato. Scegli l'elenco prestazioni X83 a cui risponde l'offerta.",
       "gaebX84": "Offerta GAEB (.x84)",
       "gaebX84Help": "Offerta con prezzi sull'elenco prestazioni GAEB X83, con i suoi numeri di voce e la sua struttura.",

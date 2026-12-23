@@ -103,68 +103,6 @@ struct IbisTotalenRow {
     is_bold: bool,
 }
 
-/// Resource breakdown for a single item or aggregated from children.
-struct ResourceBreakdown {
-    loon: f64,
-    materiaal: f64,
-    materieel: f64,
-    stelpost: f64,
-    ond_aann: f64,
-}
-
-/// Compute resource breakdown for an item based on its resourceType.
-/// Mirrors bouw1.rs::compute_item_breakdown.
-fn compute_item_breakdown(item: &CostItem) -> ResourceBreakdown {
-    let total = item.total;
-    let rt = item.resource_type.as_deref().unwrap_or("");
-    let mut bd = ResourceBreakdown { loon: 0.0, materiaal: 0.0, materieel: 0.0, stelpost: 0.0, ond_aann: 0.0 };
-
-    match rt {
-        "arbeid" => bd.loon = total,
-        "materiaal" => bd.materiaal = total,
-        "materieel" => bd.materieel = total,
-        "onderaannemer" => bd.ond_aann = total,
-        "overig" => bd.stelpost = total,
-        _ => {
-            if item.labor_price.unwrap_or(0.0) > 0.0 {
-                bd.loon = item.labor_price.unwrap_or(0.0);
-                let rest = total - bd.loon;
-                if rest > 0.0 { bd.materiaal = rest; }
-            } else if item.norm_unit_price.unwrap_or(0.0) > 0.0 {
-                bd.materiaal = total;
-            } else {
-                bd.ond_aann = total;
-            }
-        }
-    }
-    bd
-}
-
-/// Aggregate breakdown for a parent by summing all leaf descendants.
-/// Mirrors bouw1.rs::compute_parent_breakdown.
-fn compute_parent_breakdown(parent_id: &str, all_items: &[&CostItem]) -> ResourceBreakdown {
-    let mut bd = ResourceBreakdown { loon: 0.0, materiaal: 0.0, materieel: 0.0, stelpost: 0.0, ond_aann: 0.0 };
-    let mut stack: Vec<&str> = vec![parent_id];
-    while let Some(pid) = stack.pop() {
-        for item in all_items.iter() {
-            if item.parent_id.as_deref() == Some(pid) {
-                let children: Vec<&&CostItem> = all_items.iter().filter(|i| i.parent_id.as_deref() == Some(&item.id)).collect();
-                if children.is_empty() {
-                    let child_bd = compute_item_breakdown(item);
-                    bd.loon += child_bd.loon;
-                    bd.materiaal += child_bd.materiaal;
-                    bd.materieel += child_bd.materieel;
-                    bd.stelpost += child_bd.stelpost;
-                    bd.ond_aann += child_bd.ond_aann;
-                } else {
-                    stack.push(&item.id);
-                }
-            }
-        }
-    }
-    bd
-}
-
 /// IBIS Stabucode: the original code as-is (e.g. "00", "0001", "1032").
 fn build_ibis_row(request: &ReportRequest, item: &CostItem, level: u8, all_items: &[&CostItem]) -> IbisRow {
     let nf = &request.number_format;
@@ -190,12 +128,9 @@ fn build_ibis_row(request: &ReportRequest, item: &CostItem, level: u8, all_items
     };
 
     // Resource breakdown (materiaal / materieel / onderaanneming columns).
-    let has_children = all_items.iter().any(|i| i.parent_id.as_deref() == Some(&item.id));
-    let bd = if has_children {
-        compute_parent_breakdown(&item.id, all_items)
-    } else {
-        compute_item_breakdown(item)
-    };
+    // Minder dan een halve cent is rekenruis van de splitsing.
+    let bd = super::staart::rij_kolommen(item, all_items);
+    let amount = |v: f64| if v.abs() < 0.005 { String::new() } else { nf.currency(v) };
     // IBIS heeft geen aparte stelpost-kolom: tel stelpost (overig) bij materiaal.
     let materiaal_amt = bd.materiaal + bd.stelpost;
 
@@ -210,9 +145,9 @@ fn build_ibis_row(request: &ReportRequest, item: &CostItem, level: u8, all_items
         eh: unit,
         uurnorm: uurnorm_s,
         uren,
-        materiaal: if materiaal_amt != 0.0 { nf.currency(materiaal_amt) } else { String::new() },
-        materieel: if bd.materieel != 0.0 { nf.currency(bd.materieel) } else { String::new() },
-        onderaan: if bd.ond_aann != 0.0 { nf.currency(bd.ond_aann) } else { String::new() },
+        materiaal: amount(materiaal_amt),
+        materieel: amount(bd.materieel),
+        onderaan: amount(bd.onderaanneming),
         eenheidsprijs: price_s,
         totaal: total_s,
         level,
@@ -264,11 +199,10 @@ fn build_ibis_data(request: &ReportRequest) -> IbisReportData {
     let mut ch_rows: Vec<IbisRow> = Vec::new();
 
     // Begrotingspost/bewakingspost mét kinderen zijn redundant: kinderen tonen we wel.
+    // Leveren de kinderen samen 0 op (alleen een tekstregel), dan blijft de post staan.
     let redundant_parents: std::collections::HashSet<&str> = visible.iter()
         .filter(|item| item.row_type == "begrotingspost" || item.row_type == "bewakingspost")
-        .filter(|item| {
-            visible.iter().any(|c| c.parent_id.as_deref() == Some(&item.id))
-        })
+        .filter(|item| super::staart::kinderen_totaal(item, &visible) != 0.0)
         .map(|item| item.id.as_str())
         .collect();
 
@@ -815,6 +749,38 @@ mod tests {
             assert_eq!(row(&data, "Totaal excl BTW").totaal, "€ 1.113,00");
             assert_eq!(row(&data, "Totaal incl BTW").totaal, "€ 1.346,73");
         }
+    }
+
+    #[test]
+    fn post_met_alleen_een_tekstregel_houdt_zijn_rij() {
+        let data = build_ibis_data(&staart_request(false, serde_json::json!([
+            { "id": "h", "description": "ALGEMEEN", "rowType": "chapter", "depth": 0,
+              "parentId": null, "total": 550.0 },
+            { "id": "p", "description": "V&G-plan", "rowType": "begrotingspost", "depth": 1,
+              "parentId": "h", "quantity": 1.0, "materialPrice": 550.0,
+              "unitPrice": 550.0, "total": 550.0 },
+            { "id": "t", "description": "volgens bestek", "rowType": "tekstregel", "depth": 2,
+              "parentId": "p" }
+        ])));
+        let row = data.chapters[0].rows.iter().find(|r| r.omschrijving == "V&G-plan").expect("rij V&G-plan");
+        assert_eq!(row.totaal, "€ 550,00");
+        assert_eq!(row.materiaal, "€ 550,00");
+    }
+
+    #[test]
+    fn loon_van_een_materiaalregel_staat_niet_onder_materiaal() {
+        // 10 × (20 + 0,5 uur × 64) = 200 materiaal + 320 loon.
+        let data = build_ibis_data(&staart_request(false, serde_json::json!([
+            { "id": "h", "description": "METSELWERK", "rowType": "chapter", "depth": 0,
+              "parentId": null, "total": 520.0 },
+            { "id": "r", "description": "Stenen", "rowType": "regel", "depth": 1,
+              "parentId": "h", "quantity": 10.0, "normUnitPrice": 20.0, "normQuantity": 0.5,
+              "normFactor": 1.0, "laborPrice": 32.0, "unitPrice": 520.0, "total": 520.0,
+              "resourceType": "materiaal" }
+        ])));
+        let row = data.chapters[0].rows.iter().find(|r| r.omschrijving == "Stenen").expect("rij Stenen");
+        assert_eq!(row.materiaal, "€ 200,00");
+        assert_eq!(row.totaal, "€ 520,00");
     }
 
     #[test]

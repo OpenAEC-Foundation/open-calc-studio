@@ -66,7 +66,10 @@ describe('what was agreed stands apart from what is estimated (issue #46)', () =
 
   it('says the contract sum when the estimate comes to something else by now', () => {
     const dearer = estimate(chapter('h1', '21', 'BETONWERK'), post('a', 'h1', 100, 60, 'Wand'), base[2], ...extra);
-    expect(contractDocument('bouw1', dearer, schedule(more)).changes!.contractSum).toBeCloseTo(8400);
+    const { changes } = contractDocument('bouw1', dearer, schedule(more));
+    expect(changes!.contractSum).toBeCloseTo(8400);
+    // The estimate above has a line "contract sum" of another amount, so this one says it is of the contract.
+    expect(contractChangeLines(changes, t)[0].label).toBe('totals.contractSumExclVat · certificate.contractNumber');
   });
 
   it('more of a post of the contract is extra work: a report prints the quantity agreed', () => {

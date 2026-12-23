@@ -42,7 +42,7 @@ export type LibraryColumnMapping = LibraryColumnField[];
  */
 export function readOwnLibraryTable(fileName: string, content: string | ArrayBuffer | Uint8Array): TabularData | null {
   if (/\.xml$/i.test(fileName)) {
-    const xml = typeof content === 'string' ? content : new TextDecoder().decode(content);
+    const xml = typeof content === 'string' ? content : decodeCsvText(content);
     return xmlKind(xml) === 'records' ? xmlRecordTable(xml, fileName) : null;
   }
   if (/\.xlsx?$/i.test(fileName)) {
@@ -347,7 +347,10 @@ function originOf(ext: string, text: () => string): OwnLibraryOrigin {
 /** Read a file into an own library. Throws a message for the user on a bad file. */
 export function prepareOwnLibrary(fileName: string, content: string | ArrayBuffer | Uint8Array, options: PrepareOptions = {}): PreparedOwnLibrary {
   const ext = (fileName.match(/\.([^.\\/]+)$/)?.[1] ?? '').toLowerCase();
-  const asText = () => typeof content === 'string' ? content : new TextDecoder().decode(content);
+  let decoded: string | undefined;
+  // UTF-8, else Windows-1252. Not by the encoding an XML file declares: text
+  // from another import arrives here as UTF-8 under its old declaration.
+  const asText = () => decoded ??= typeof content === 'string' ? content : decodeCsvText(content);
   const origin = options.format ?? originOf(ext, asText);
   let draft: Draft;
   let warnings: string[] = [];
