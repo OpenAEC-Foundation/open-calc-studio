@@ -23,7 +23,8 @@
     "v2026.44.2-dev": "Centre de contrôle pour les prix, les sources et les unités",
     "v2026.44.3-dev": "Saisie plus sûre, boîtes de dialogue accessibles et sélections IFC complètes",
     "v2026.44.4-dev": "Vérification des boutons, sélection sûre et impression cohérente",
-    "v2026.44.5-dev": "Préférences SuperCloud et préparation du conteneur"
+    "v2026.44.5-dev": "Préférences SuperCloud et préparation du conteneur",
+    "v2026.52.0": "Exercices, recettes de coût et fichiers IFCX complets"
   },
   "highlights": {
     "v0.13.0": [
@@ -165,6 +166,12 @@
       "Les sessions hébergées suivent la langue et le thème sans barre de titre en double.",
       "Conteneur de bureau natif et MCP HTTP privé préparés ; l'acceptation réelle du conteneur et la publication restent en attente.",
       "Collecte des signatures du programme de mise à jour étendue ; un petit prototype arithmétique DynLex a été vérifié."
+    ],
+    "v2026.52.0": [
+      "Cinq exercices dans l’aide : vous suivez les étapes vous-même dans un devis d’exercice séparé. Ils ne sont pas disponibles dans l’affichage téléphone.",
+      "Recette de coût : calculez un élément d’ouvrage à partir de ses dimensions. Les prix fournis sont indicatifs.",
+      "Vous pouvez enregistrer le devis complet en .ifcx ; .ifcCalc reste le fichier de travail habituel.",
+      "Si vous supprimez une variante, ses lignes passent à la variante supérieure. Le total de celle-ci peut augmenter."
     ]
   },
   "status": {
