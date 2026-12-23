@@ -5,6 +5,7 @@ import { compareOffers, offerComparisonTable, offerLinesFromItems } from '@/serv
 import { tableFile } from '@/services/export/downloadTable';
 import { projectToIfcx } from '@/services/ifcx/writeProject';
 import { ifcxToProject } from '@/services/ifcx/readProject';
+import { deserializeProject, serializeProject } from '@/services/file/fileService';
 import { fullProject } from './helpers/fullProject';
 
 const row = (id: string, rowType: CostItem['rowType'], code: string, parentId: string | null, extra: Partial<CostItem> = {}) =>
@@ -96,5 +97,11 @@ describe('offer comparison (#161)', () => {
     const back = ifcxToProject(JSON.stringify(projectToIfcx(project)))!;
     expect(back.schedule.offers).toEqual(project.schedule.offers);
     expect(back.schedule.offers?.[0].chosen).toBe(true);
+  });
+
+  it('keeps the offers in a native .ifcCalc file too', () => {
+    const project = fullProject();
+    const back = deserializeProject(serializeProject(project.schedule, project.items));
+    expect(back.schedule.offers).toEqual(project.schedule.offers);
   });
 });
