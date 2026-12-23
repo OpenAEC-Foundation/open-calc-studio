@@ -375,5 +375,6 @@
       "cone": "Cono",
       "sphere": "Esfera"
     }
-  }
+  },
+  "wageAboveZero": "Introduzca un salario por hora mayor que 0."
 }

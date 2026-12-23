@@ -375,5 +375,6 @@
       "cone": "Kužel",
       "sphere": "Koule"
     }
-  }
+  },
+  "wageAboveZero": "Zadejte hodinovou mzdu vyšší než 0."
 }

@@ -375,5 +375,6 @@
       "cone": "Cono",
       "sphere": "Sfera"
     }
-  }
+  },
+  "wageAboveZero": "Inserisci una paga oraria maggiore di 0."
 }

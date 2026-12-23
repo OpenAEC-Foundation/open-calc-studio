@@ -516,6 +516,24 @@ select.oa-field.hm-select { width: 100%; max-width: 180px; padding-left: 6px; pa
   z-index: 10;
 }
 
+/* Een getal dat niet klopt (#276): rode rand en een korte uitleg eronder, wit
+   zoals de invoercel zelf. */
+.grid-cell-editor[aria-invalid="true"] { border-color: var(--theme-danger-color, #c62828); }
+.grid-cell-problem {
+  position: absolute;
+  z-index: 11;
+  box-sizing: border-box;
+  padding: 0 6px;
+  background: #ffffff;
+  color: #c62828;
+  border: 1px solid var(--theme-danger-color, #c62828);
+  font-size: 11px;
+  line-height: 18px;
+  white-space: nowrap;
+  /* Boven de totaalrij blijven als hij onderaan in beeld schuift. */
+  scroll-margin-bottom: 32px;
+}
+
 /* Ensure select dropdowns are always readable (zelfde vaste kleuren) */
 select.grid-cell-editor {
   background-color: #ffffff;
