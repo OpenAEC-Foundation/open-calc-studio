@@ -503,21 +503,33 @@
   border-radius: 12px;
   box-shadow: var(--theme-dialog-shadow, 0 10px 15px -3px rgba(0, 0, 0, 0.1));
   width: 980px;
-  max-width: 94vw;
+  max-width: 98vw;
   height: 680px;
-  max-height: 88vh;
+  max-height: 96vh;
   display: flex;
   flex-direction: column;
   font-family: var(--oa-font-body);
+  /* Movable and resizable (#161): drag the title bar, or the bottom-right corner. */
+  resize: both;
+  overflow: hidden;
+  min-width: min(560px, 94vw);
+  min-height: min(360px, 88vh);
 }
 
 .resource-picker-header {
+  cursor: move;
+  touch-action: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
   border-bottom: 1px solid var(--theme-border);
+}
+
+.resource-picker-header button,
+.resource-picker-header a {
+  cursor: pointer;
 }
 
 .resource-picker-header h2 {
@@ -571,6 +583,23 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
+}
+
+/* Divider between the sidebar and the list (#161): drag to change the sidebar width. */
+.resource-picker-splitter {
+  width: 5px;
+  margin-left: -3px;
+  flex: none;
+  position: relative;
+  z-index: 1;
+  cursor: col-resize;
+  touch-action: none;
+}
+.resource-picker-splitter:hover,
+.resource-picker-splitter:focus-visible,
+.resource-picker-splitter.dragging {
+  outline: none;
+  background: var(--theme-border);
 }
 
 /* ── Sidebar: price libraries, then categories ── */

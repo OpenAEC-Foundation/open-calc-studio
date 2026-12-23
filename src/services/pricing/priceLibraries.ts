@@ -11,10 +11,14 @@
 // `schedule.priceLibraries`: `country` (the library of `priceCountry`) and own
 // libraries as `own:<catalogue ID>`. Unset means only the country library, as
 // with #93.
+//
+// Issue #161: for a country without a built-in library, the user can make one
+// of their own libraries the country library. The `country` key then gives
+// that library instead of the English one.
 import type { CostSchedule, PriceOrigin, ResourceLibraryItem } from '@/types/costModel';
 import { ENGLISH_LIBRARY, PRICE_LIBRARY_FILES } from '@/data/price-libraries';
 import { catalogueIdOf, parseLibraryJson } from './libraryJson';
-import { isOwnLibraryId, ownLibraryItems, wasOwnLibraryId } from './ownLibraries';
+import { countryOwnLibraryId, isOwnLibraryId, ownLibraryItems, wasOwnLibraryId } from './ownLibraries';
 
 export { ENGLISH_LIBRARY };
 export const DEFAULT_PRICE_COUNTRY = 'NL';
@@ -42,6 +46,14 @@ export function hasPriceLibrary(country: string): boolean {
 /** The built-in library a country uses: its own, or the English library. */
 export function libraryOfCountry(country: string): string {
   return hasPriceLibrary(country) ? country : ENGLISH_LIBRARY;
+}
+
+/**
+ * The own library that is the country library of `country` (#161), or null.
+ * Only a country without a built-in library can have one.
+ */
+export function assignedCountryLibrary(country: string): string | null {
+  return hasPriceLibrary(country) ? null : countryOwnLibraryId(country);
 }
 
 /** The library country for a new estimate: NL for a Dutch UI, else the English library (#86). */
@@ -137,9 +149,15 @@ export function isLibraryArticle(item: Pick<ResourceLibraryItem, 'catalogueId'>)
  * library's prices instead.
  */
 export function withActiveLibraries(current: ResourceLibraryItem[], schedule: LibrarySchedule): ResourceLibraryItem[] {
+  const assigned = assignedCountryLibrary(priceCountryOf(schedule));
+  // An own library that is also the country library comes once.
+  const used = new Set<string>();
   const chosen = activeLibrariesOf(schedule).flatMap(key => {
-    const own = ownLibraryIdOfKey(key);
-    return own === null ? builtInLibraryItems(priceCountryOf(schedule)) : ownLibraryItems(own) ?? [];
+    const own = ownLibraryIdOfKey(key) ?? (key === COUNTRY_LIBRARY ? assigned : null);
+    if (own === null) return builtInLibraryItems(priceCountryOf(schedule));
+    if (used.has(own)) return [];
+    used.add(own);
+    return ownLibraryItems(own) ?? [];
   });
   // Copies of articles of a library that is not on this computer (embedded in
   // an opened file) leave too: the estimate must say the library is missing.

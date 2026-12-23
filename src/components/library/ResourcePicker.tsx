@@ -6,7 +6,7 @@ import type { ResourceLibraryItem, ResourceType } from '@/types/costModel';
 import { formatCurrency } from '@/utils/formatting';
 import { formatUnit } from '@/i18n/formatUnit';
 import { capturePriceOrigin } from '@/services/pricing/priceUpdates';
-import { activeLibrariesOf, COUNTRY_LIBRARY, ENGLISH_LIBRARY, hasPriceLibrary, isBuiltInLibraryItem, libraryOfCountry, priceCountryOf } from '@/services/pricing/priceLibraries';
+import { activeLibrariesOf, assignedCountryLibrary, COUNTRY_LIBRARY, ENGLISH_LIBRARY, hasPriceLibrary, isBuiltInLibraryItem, libraryOfCountry, priceCountryOf } from '@/services/pricing/priceLibraries';
 import { libraryChoiceName, PriceLibraryPanel, useOwnLibraries, type PanelMessage } from './PriceLibraryPanel';
 import { Banner } from './Banner';
 import { resourceTarget } from '@/services/pricing/resourceTarget';
@@ -21,6 +21,12 @@ const RESOURCE_TYPE_COLORS: Record<ResourceType, string> = {
   onderaannemer: '#8b5cf6',
   overig: '#6b7280',
 };
+
+/** Place, size and sidebar width of the window, kept while the app runs (#161). */
+let lastOffset = { x: 0, y: 0 };
+let lastSize: { width: number; height: number } | null = null;
+const DEFAULT_SIDE_WIDTH = 260;
+let lastSideWidth = DEFAULT_SIDE_WIDTH;
 
 export const ResourcePicker: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -65,6 +71,65 @@ export const ResourcePicker: React.FC = () => {
   const dialogRef = useRef<HTMLDivElement>(null);
   // Tab stays in the dialog, Escape closes it, focus returns to where it came from.
   useDialogFocus(dialogRef, resourcePickerOpen, closeResourcePicker);
+
+  // Move the window by dragging its title bar (#161). The title bar never
+  // leaves the screen, so the window can always be caught again.
+  const downInside = useRef(false);
+  const [offset, setOffset] = useState(lastOffset);
+  const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+  const startDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 || (e.target as HTMLElement).closest('button, input, select, a')) return;
+    drag.current = { x: e.clientX, y: e.clientY, ox: offset.x, oy: offset.y };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    e.preventDefault();
+  };
+  const moveDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const maxX = window.innerWidth / 2, maxY = window.innerHeight / 2 - 30;
+    const next = { x: Math.max(-maxX, Math.min(maxX, d.ox + e.clientX - d.x)), y: Math.max(-maxY, Math.min(maxY, d.oy + e.clientY - d.y)) };
+    lastOffset = next;
+    setOffset(next);
+  };
+  const endDrag = () => { drag.current = null; };
+
+  // Width of the left column (libraries and categories), set with the divider.
+  const [sideWidth, setSideWidth] = useState(lastSideWidth);
+  const sideDrag = useRef<{ x: number; w: number } | null>(null);
+  const [sideDragging, setSideDragging] = useState(false);
+  const setSide = (w: number) => { lastSideWidth = w; setSideWidth(w); };
+  const startSide = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    sideDrag.current = { x: e.clientX, w: sideWidth };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    setSideDragging(true);
+    e.preventDefault();
+  };
+  const moveSide = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = sideDrag.current;
+    if (!d) return;
+    const max = Math.max(200, (dialogRef.current?.offsetWidth || 980) - 320);
+    setSide(Math.round(Math.max(180, Math.min(max, d.w + e.clientX - d.x))));
+  };
+  const endSide = () => { sideDrag.current = null; setSideDragging(false); };
+  /** Arrow keys on the divider, for keyboard users. */
+  const sideKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    e.stopPropagation();
+    const max = Math.max(200, (dialogRef.current?.offsetWidth || 980) - 320);
+    setSide(Math.max(180, Math.min(max, sideWidth + (e.key === 'ArrowLeft' ? -20 : 20))));
+  };
+  // The size the user dragged the window to (CSS resize), for the next time it opens.
+  useEffect(() => {
+    const el = dialogRef.current;
+    if (!resourcePickerOpen || !el || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => {
+      if (el.style.width || el.style.height) lastSize = { width: el.offsetWidth, height: el.offsetHeight };
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [resourcePickerOpen]);
 
   // Focus search input on open; a notice from where it was opened (an
   // imported price library) shows as the panel message.
@@ -188,13 +253,19 @@ export const ResourcePicker: React.FC = () => {
   const selected = filtered[selectedIndex];
   const countryLabel = libraryChoiceName(country, i18n.language);
   const englishNote = uiText('pricing.englishNote', 'You see the English library: common resources with English names and no prices. Enter your own prices or import a price list.');
-  const showCountryNote = countryOn && closedNote !== country;
+  // An own library as the country library (#161) has nothing to warn about.
+  const showCountryNote = countryOn && closedNote !== country && assignedCountryLibrary(country) === null;
   const dismissCountryNote = () => setClosedNote(country);
 
   return (
-    <div className="resource-picker-overlay" onClick={closeResourcePicker}>
-      <div ref={dialogRef} tabIndex={-1} className="resource-picker" data-help-topic="price-libraries" role="dialog" aria-modal="true" aria-labelledby="resource-picker-title" onClick={e => e.stopPropagation()} onKeyDown={handleKeyDown}>
-        <div className="resource-picker-header">
+    // A click on the backdrop closes, but not the one that ends moving or
+    // resizing the window with the pointer outside it.
+    <div className="resource-picker-overlay"
+      onPointerDown={e => { downInside.current = e.target !== e.currentTarget; }}
+      onClick={e => { if (e.target === e.currentTarget && !downInside.current) closeResourcePicker(); downInside.current = false; }}>
+      <div ref={dialogRef} tabIndex={-1} className="resource-picker" data-help-topic="price-libraries" role="dialog" aria-modal="true" aria-labelledby="resource-picker-title" onClick={e => e.stopPropagation()} onKeyDown={handleKeyDown}
+        style={{ transform: offset.x || offset.y ? `translate(${offset.x}px, ${offset.y}px)` : undefined, ...(lastSize ? { width: lastSize.width, height: lastSize.height } : {}) }}>
+        <div className="resource-picker-header" onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} title={uiText('pricing.dragToMove', 'Drag to move')}>
           <h2 id="resource-picker-title">{t('chooseResource')}</h2>
           <div className="resource-picker-header-actions">
             <button type="button" className="rp-ghost-btn" onClick={() => { closeResourcePicker(); useAppStore.getState().openDialog('priceUpdates'); }}>
@@ -211,7 +282,7 @@ export const ResourcePicker: React.FC = () => {
         </div>
 
         <div className="resource-picker-body">
-          <aside className="resource-picker-side">
+          <aside className="resource-picker-side" style={sideWidth !== DEFAULT_SIDE_WIDTH ? { width: sideWidth, minWidth: sideWidth } : undefined}>
             <PriceLibraryPanel onChange={resetList} onMessage={setMessage} />
             <div className="resource-picker-categories">
               <button
@@ -234,6 +305,16 @@ export const ResourcePicker: React.FC = () => {
               ))}
             </div>
           </aside>
+          <div
+            className={`resource-picker-splitter${sideDragging ? ' dragging' : ''}`}
+            role="separator" aria-orientation="vertical" tabIndex={0}
+            aria-label={uiText('pricing.resizeSide', 'Drag to change the width')}
+            aria-valuenow={sideWidth} aria-valuemin={180}
+            title={uiText('pricing.resizeSide', 'Drag to change the width')}
+            onPointerDown={startSide} onPointerMove={moveSide} onPointerUp={endSide} onPointerCancel={endSide}
+            onKeyDown={sideKey}
+            onDoubleClick={() => setSide(DEFAULT_SIDE_WIDTH)}
+          />
 
           <div className="resource-picker-main">
             <div className="resource-picker-search">

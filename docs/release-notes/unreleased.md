@@ -32,6 +32,12 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   Begroting kies je een IFC-type of "Nog niet gekoppeld"; het model toont dan alleen
   die elementen. Achter elk element staat het nummer van de regel die zijn hoeveelheid
   gebruikt; klik erop om naar die regel te gaan. Zoeken vindt ook `#id` en GlobalId.
+- **Eigen bibliotheek als landbibliotheek** (#161): heeft een land geen eigen
+  prijsbibliotheek, zoals Spanje, dan kies je in **Kies middel** bij een eigen
+  bibliotheek *Gebruiken als landbibliotheek voor …*. Begrotingen van dat land
+  tonen dan die bibliotheek in plaats van de Engelse zonder prijzen. Het venster
+  **Kies middel** kun je nu ook verslepen, groter of kleiner maken, en de linker
+  kolom breder of smaller slepen. Idee en eerste versie van Juan.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de
