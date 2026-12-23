@@ -8,6 +8,7 @@ import { formatDecimals, formatMoneyKeepZero } from '@/utils/formatting';
 import type { EstimateOffer } from '@/types/costModel';
 import type { ImportResult } from '@/services/importers/types';
 import type { TargetField } from '@/services/importers/genericTabularImporter';
+import { loadWorkbookReader } from '@/services/importers/loadWorkbookReader';
 import { compareOffers, offerComparisonTable, offerLinesFromItems, type OfferCellStatus } from '@/services/review/offerComparison';
 import { downloadTable, type TableFormat } from '@/services/export/downloadTable';
 import './OfferComparison.css';
@@ -23,8 +24,8 @@ async function readOfferFile(file: File, mappingIntro: string, requiredHint: str
   const calculator = await import('@/services/calculation/calculator');
   let result: ImportResult;
   if (/\.(xlsx|xls|csv)$/i.test(file.name)) {
-    const { decodeCsvText, parseCsv, parseXlsxTabular, buildFromMapping } = await import('@/services/importers/genericTabularImporter');
-    const table = /\.csv$/i.test(file.name) ? parseCsv(decodeCsvText(data), file.name) : parseXlsxTabular(data, file.name);
+    const { decodeCsvText, parseCsv, buildFromMapping } = await import('@/services/importers/genericTabularImporter');
+    const table = /\.csv$/i.test(file.name) ? parseCsv(decodeCsvText(data), file.name) : (await loadWorkbookReader()).parseXlsxTabular(data, file.name);
     const { askColumnMapping } = await import('@/components/backstage/askColumnMapping');
     asking(true);
     const mapping = await askColumnMapping<TargetField>(table, { requiredFields: ['code'], introduction: mappingIntro, requiredHint }).finally(() => asking(false));
