@@ -1520,5 +1520,11 @@
     "undo": "工程量计算书: 小数位数"
   },
   "downloadExtract": "下载摘录 (OpenAEC IFCX)",
-  "downloadExtractHint": "仅包含有价格的项目及其直接成本，供其他程序使用。要保存整个项目，请另存为 .ifcx。"
+  "downloadExtractHint": "仅包含有价格的项目及其直接成本，供其他程序使用。要保存整个项目，请另存为 .ifcx。",
+  "updateNotice": {
+    "button": "更新到 {{version}}",
+    "title": "版本 {{version}} 已发布",
+    "body": "您正在使用版本 {{current}}。请下载新版本并直接覆盖安装。您的预算文件会保留在原处。",
+    "installer": "如果您使用 OpenAEC Installer，也可以在那里更新。"
+  }
 }

@@ -1520,5 +1520,11 @@
     "undo": "Daftar pengukuran: angka desimal"
   },
   "downloadExtract": "Unduh ringkasan (OpenAEC IFCX)",
-  "downloadExtractHint": "Hanya item berharga dengan biaya langsungnya, untuk program lain. Simpan sebagai .ifcx untuk seluruh proyek."
+  "downloadExtractHint": "Hanya item berharga dengan biaya langsungnya, untuk program lain. Simpan sebagai .ifcx untuk seluruh proyek.",
+  "updateNotice": {
+    "button": "Perbarui ke {{version}}",
+    "title": "Versi {{version}} tersedia",
+    "body": "Anda menggunakan versi {{current}}. Unduh versi baru dan pasang di atas versi ini. Estimasi Anda tetap di tempatnya.",
+    "installer": "Jika Anda memakai OpenAEC Installer, Anda juga dapat memperbarui di sana."
+  }
 }

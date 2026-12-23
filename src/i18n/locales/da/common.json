@@ -1520,5 +1520,11 @@
     "undo": "Opmåling: decimaler"
   },
   "downloadExtract": "Download uddrag (OpenAEC IFCX)",
-  "downloadExtractHint": "Kun de prissatte poster med deres direkte omkostninger, til andre programmer. Gem som .ifcx for hele projektet."
+  "downloadExtractHint": "Kun de prissatte poster med deres direkte omkostninger, til andre programmer. Gem som .ifcx for hele projektet.",
+  "updateNotice": {
+    "button": "Opdater til {{version}}",
+    "title": "Version {{version}} er tilgængelig",
+    "body": "Du bruger version {{current}}. Hent den nye version, og installer den oven i denne. Dine kalkulationer bliver, hvor de er.",
+    "installer": "Hvis du bruger OpenAEC Installer, kan du også opdatere der."
+  }
 }

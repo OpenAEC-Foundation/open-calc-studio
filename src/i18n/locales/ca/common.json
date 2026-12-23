@@ -1521,5 +1521,11 @@
     "undo": "Amidaments: decimals"
   },
   "downloadExtract": "Baixa l’extracte (OpenAEC IFCX)",
-  "downloadExtractHint": "Només les partides amb preu i els seus costos directes, per a altres programes. Deseu com a .ifcx per al projecte complet."
+  "downloadExtractHint": "Només les partides amb preu i els seus costos directes, per a altres programes. Deseu com a .ifcx per al projecte complet.",
+  "updateNotice": {
+    "button": "Actualitza a {{version}}",
+    "title": "La versió {{version}} està disponible",
+    "body": "Feu servir la versió {{current}}. Baixeu la versió nova i instal·leu-la a sobre d’aquesta. Els vostres pressupostos es queden on són.",
+    "installer": "Si feu servir OpenAEC Installer, també podeu actualitzar des d’allà."
+  }
 }

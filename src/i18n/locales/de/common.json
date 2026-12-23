@@ -1520,5 +1520,11 @@
     "undo": "Aufmaß: Nachkommastellen"
   },
   "downloadExtract": "Auszug herunterladen (OpenAEC IFCX)",
-  "downloadExtractHint": "Nur die bepreisten Positionen mit ihren direkten Kosten, für andere Programme. Für das ganze Projekt als .ifcx speichern."
+  "downloadExtractHint": "Nur die bepreisten Positionen mit ihren direkten Kosten, für andere Programme. Für das ganze Projekt als .ifcx speichern.",
+  "updateNotice": {
+    "button": "Auf {{version}} aktualisieren",
+    "title": "Version {{version}} ist verfügbar",
+    "body": "Sie verwenden Version {{current}}. Laden Sie die neue Version herunter und installieren Sie sie über diese. Ihre Kalkulationen bleiben, wo sie sind.",
+    "installer": "Wenn Sie den OpenAEC Installer verwenden, können Sie auch dort aktualisieren."
+  }
 }

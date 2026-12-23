@@ -1,0 +1,71 @@
+/* A newer version (#331). Plain: text and lines. */
+.titlebar-text-btn.titlebar-update-btn {
+  color: var(--oa-accent-text, var(--theme-accent));
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.update-dialog {
+  width: 440px;
+  max-width: 90vw;
+}
+
+.update-dialog-body {
+  padding: 18px 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--theme-dialog-content-text);
+}
+
+.update-dialog-body p {
+  margin: 0;
+}
+
+.update-dialog-body p + p {
+  margin-top: 10px;
+}
+
+.update-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--theme-dialog-border);
+  background: var(--theme-dialog-sidebar-bg);
+}
+
+.update-dialog-footer button {
+  padding: 6px 20px;
+  min-width: 80px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--oa-font-body);
+  background: var(--theme-btn-secondary-bg);
+  color: var(--theme-btn-secondary-text);
+  border: 1.5px solid var(--theme-dialog-input-border);
+  border-radius: 3px;
+  cursor: default;
+}
+
+.update-dialog-footer button:hover {
+  background: var(--theme-btn-secondary-hover-bg);
+}
+
+.update-dialog-footer button.primary {
+  background: var(--theme-btn-primary-bg);
+  color: var(--theme-btn-primary-text, #fff);
+  border-color: var(--theme-btn-primary-bg);
+}
+
+/* The centred title makes room for the notice: no text runs through another. */
+.titlebar:has(.titlebar-update-btn) .titlebar-title {
+  max-width: calc(100% - 1140px);
+}
+
+@media (max-width: 1500px) {
+  .titlebar:has(.titlebar-update-btn) .titlebar-title {
+    left: 180px;
+    transform: none;
+    max-width: calc(100% - 760px);
+  }
+}

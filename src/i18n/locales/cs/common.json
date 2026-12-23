@@ -1526,5 +1526,11 @@
     "undo": "Výkaz výměr: desetinná místa"
   },
   "downloadExtract": "Stáhnout výtah (OpenAEC IFCX)",
-  "downloadExtractHint": "Pouze oceněné položky s přímými náklady, pro jiné programy. Celý projekt uložíte jako .ifcx."
+  "downloadExtractHint": "Pouze oceněné položky s přímými náklady, pro jiné programy. Celý projekt uložíte jako .ifcx.",
+  "updateNotice": {
+    "button": "Aktualizovat na {{version}}",
+    "title": "Je k dispozici verze {{version}}",
+    "body": "Používáte verzi {{current}}. Stáhněte si novou verzi a nainstalujte ji přes tuto. Vaše rozpočty zůstanou tam, kde jsou.",
+    "installer": "Pokud používáte OpenAEC Installer, můžete aktualizovat i tam."
+  }
 }

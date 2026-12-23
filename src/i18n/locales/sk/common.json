@@ -1526,5 +1526,11 @@
     "undo": "Výkaz výmer: desatinné miesta"
   },
   "downloadExtract": "Stiahnuť výťah (OpenAEC IFCX)",
-  "downloadExtractHint": "Iba ocenené položky s priamymi nákladmi, pre iné programy. Celý projekt uložíte ako .ifcx."
+  "downloadExtractHint": "Iba ocenené položky s priamymi nákladmi, pre iné programy. Celý projekt uložíte ako .ifcx.",
+  "updateNotice": {
+    "button": "Aktualizovať na {{version}}",
+    "title": "K dispozícii je verzia {{version}}",
+    "body": "Používate verziu {{current}}. Stiahnite si novú verziu a nainštalujte ju cez túto. Vaše rozpočty zostanú tam, kde sú.",
+    "installer": "Ak používate OpenAEC Installer, môžete aktualizovať aj tam."
+  }
 }

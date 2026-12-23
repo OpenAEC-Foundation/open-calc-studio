@@ -1520,5 +1520,11 @@
     "undo": "数量明細書: 小数点以下の桁数"
   },
   "downloadExtract": "抜粋をダウンロード (OpenAEC IFCX)",
-  "downloadExtractHint": "他のプログラム向けに、単価のある項目と直接費のみを含みます。プロジェクト全体は .ifcx として保存してください。"
+  "downloadExtractHint": "他のプログラム向けに、単価のある項目と直接費のみを含みます。プロジェクト全体は .ifcx として保存してください。",
+  "updateNotice": {
+    "button": "{{version}} に更新",
+    "title": "バージョン {{version}} が利用できます",
+    "body": "現在のバージョンは {{current}} です。新しいバージョンをダウンロードし、上書きインストールしてください。見積はそのまま残ります。",
+    "installer": "OpenAEC Installer をお使いの場合は、そこからも更新できます。"
+  }
 }

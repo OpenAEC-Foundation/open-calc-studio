@@ -1520,5 +1520,11 @@
     "undo": "Bảng đo bóc khối lượng: số chữ số thập phân"
   },
   "downloadExtract": "Tải bản trích (OpenAEC IFCX)",
-  "downloadExtractHint": "Chỉ gồm các mục có giá với chi phí trực tiếp, dùng cho chương trình khác. Lưu thành .ifcx để có toàn bộ dự án."
+  "downloadExtractHint": "Chỉ gồm các mục có giá với chi phí trực tiếp, dùng cho chương trình khác. Lưu thành .ifcx để có toàn bộ dự án.",
+  "updateNotice": {
+    "button": "Cập nhật lên {{version}}",
+    "title": "Đã có phiên bản {{version}}",
+    "body": "Bạn đang dùng phiên bản {{current}}. Hãy tải phiên bản mới và cài đè lên phiên bản này. Các dự toán của bạn vẫn ở nguyên chỗ cũ.",
+    "installer": "Nếu dùng OpenAEC Installer, bạn cũng có thể cập nhật ở đó."
+  }
 }

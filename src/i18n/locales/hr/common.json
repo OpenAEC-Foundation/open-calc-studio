@@ -1522,5 +1522,11 @@
     "undo": "Izmjera: decimale"
   },
   "downloadExtract": "Preuzmi izvadak (OpenAEC IFCX)",
-  "downloadExtractHint": "Samo stavke s cijenom i njihovi izravni troškovi, za druge programe. Za cijeli projekt spremite kao .ifcx."
+  "downloadExtractHint": "Samo stavke s cijenom i njihovi izravni troškovi, za druge programe. Za cijeli projekt spremite kao .ifcx.",
+  "updateNotice": {
+    "button": "Ažuriraj na {{version}}",
+    "title": "Dostupna je verzija {{version}}",
+    "body": "Koristite verziju {{current}}. Preuzmite novu verziju i instalirajte je preko ove. Vaši troškovnici ostaju gdje jesu.",
+    "installer": "Ako koristite OpenAEC Installer, možete ažurirati i ondje."
+  }
 }

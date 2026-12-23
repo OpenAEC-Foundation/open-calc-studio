@@ -1520,5 +1520,11 @@
     "undo": "Afmetingenstaat: decimalen"
   },
   "downloadExtract": "Download uittreksel (OpenAEC IFCX)",
-  "downloadExtractHint": "Alleen de geprijsde posten met hun directe kosten, voor andere programma’s. Sla op als .ifcx voor het hele project."
+  "downloadExtractHint": "Alleen de geprijsde posten met hun directe kosten, voor andere programma’s. Sla op als .ifcx voor het hele project.",
+  "updateNotice": {
+    "button": "Bijwerken naar {{version}}",
+    "title": "Versie {{version}} is beschikbaar",
+    "body": "Je gebruikt versie {{current}}. Download de nieuwe versie en installeer die over deze heen. Je begrotingen blijven staan waar ze staan.",
+    "installer": "Gebruik je de OpenAEC Installer, dan kun je ook daar bijwerken."
+  }
 }

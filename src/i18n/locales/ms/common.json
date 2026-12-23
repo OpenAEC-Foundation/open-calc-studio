@@ -1520,5 +1520,11 @@
     "undo": "Buku ukuran: tempat perpuluhan"
   },
   "downloadExtract": "Muat turun ringkasan (OpenAEC IFCX)",
-  "downloadExtractHint": "Hanya item berharga dengan kos langsungnya, untuk program lain. Simpan sebagai .ifcx untuk seluruh projek."
+  "downloadExtractHint": "Hanya item berharga dengan kos langsungnya, untuk program lain. Simpan sebagai .ifcx untuk seluruh projek.",
+  "updateNotice": {
+    "button": "Kemas kini ke {{version}}",
+    "title": "Versi {{version}} tersedia",
+    "body": "Anda menggunakan versi {{current}}. Muat turun versi baharu dan pasang di atas versi ini. Anggaran anda kekal di tempatnya.",
+    "installer": "Jika anda menggunakan OpenAEC Installer, anda juga boleh mengemas kini di sana."
+  }
 }

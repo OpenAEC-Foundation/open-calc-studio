@@ -1521,5 +1521,11 @@
     "undo": "Mapa de medições: casas decimais"
   },
   "downloadExtract": "Transferir extrato (OpenAEC IFCX)",
-  "downloadExtractHint": "Apenas os artigos com preço e os seus custos diretos, para outros programas. Guarde como .ifcx para o projeto completo."
+  "downloadExtractHint": "Apenas os artigos com preço e os seus custos diretos, para outros programas. Guarde como .ifcx para o projeto completo.",
+  "updateNotice": {
+    "button": "Atualizar para {{version}}",
+    "title": "A versão {{version}} está disponível",
+    "body": "Está a usar a versão {{current}}. Transfira a nova versão e instale-a por cima desta. Os seus orçamentos ficam onde estão.",
+    "installer": "Se usa o OpenAEC Installer, também pode atualizar aí."
+  }
 }

@@ -1520,5 +1520,11 @@
     "undo": "물량 산출서: 소수 자릿수"
   },
   "downloadExtract": "발췌본 다운로드 (OpenAEC IFCX)",
-  "downloadExtractHint": "다른 프로그램을 위한 것으로, 가격이 있는 항목과 직접비만 포함합니다. 전체 프로젝트는 .ifcx로 저장하세요."
+  "downloadExtractHint": "다른 프로그램을 위한 것으로, 가격이 있는 항목과 직접비만 포함합니다. 전체 프로젝트는 .ifcx로 저장하세요.",
+  "updateNotice": {
+    "button": "{{version}}(으)로 업데이트",
+    "title": "버전 {{version}}을(를) 사용할 수 있습니다",
+    "body": "현재 버전 {{current}}을(를) 사용 중입니다. 새 버전을 다운로드하여 이 버전 위에 설치하세요. 견적은 원래 위치에 그대로 남습니다.",
+    "installer": "OpenAEC Installer를 사용하는 경우 그곳에서도 업데이트할 수 있습니다."
+  }
 }

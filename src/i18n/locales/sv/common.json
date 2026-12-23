@@ -1520,5 +1520,11 @@
     "undo": "Mängdförteckning: decimaler"
   },
   "downloadExtract": "Ladda ner utdrag (OpenAEC IFCX)",
-  "downloadExtractHint": "Endast de prissatta posterna med sina direkta kostnader, för andra program. Spara som .ifcx för hela projektet."
+  "downloadExtractHint": "Endast de prissatta posterna med sina direkta kostnader, för andra program. Spara som .ifcx för hela projektet.",
+  "updateNotice": {
+    "button": "Uppdatera till {{version}}",
+    "title": "Version {{version}} finns tillgänglig",
+    "body": "Du använder version {{current}}. Ladda ner den nya versionen och installera den över den här. Dina kalkyler ligger kvar där de är.",
+    "installer": "Om du använder OpenAEC Installer kan du även uppdatera där."
+  }
 }
