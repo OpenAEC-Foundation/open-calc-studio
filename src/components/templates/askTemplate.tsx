@@ -83,6 +83,6 @@ function ConfirmDialog({ title, text, action, onAnswer }: { title: string; text:
   );
 }
 
-/** A question in the app itself: `window.confirm` does not wait for the answer everywhere. */
+/** A question in the app itself: the question of the browser does not wait for the answer everywhere. */
 export const confirmTemplate = (title: string, text: string, action: string): Promise<boolean> =>
   askDialog(answer => <ConfirmDialog title={title} text={text} action={action} onAnswer={answer} />);

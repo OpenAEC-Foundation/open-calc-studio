@@ -14,6 +14,7 @@ import { loadOwnRecipes, parseRecipeFile, recipeFileText, removeOwnRecipe, saveO
 import { useMoney } from '@/hooks/useMoney';
 import { formatUnit } from '@/i18n/formatUnit';
 import { formatDecimals, getNumberLocale } from '@/utils/formatting';
+import { confirmThen } from '@/utils/confirmDialog';
 import { formatInputNumber, parseLocaleNumber, usesDecimalComma } from '@/utils/numberInput';
 import { resourceTypeLabel } from '@/components/grid/resourceTypeLabel';
 import { isTauriEnvironment } from '@/services/file/nativeFileService';
@@ -204,9 +205,10 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
   };
 
   const remove = () => {
-    if (!window.confirm(`${t('dialogs:costRecipe.remove')}: ${recipe.name}?`)) return;
-    setOwn(removeOwnRecipe(recipe.id));
-    if (builtIn[0]) select(builtIn[0]);
+    confirmThen(`${t('dialogs:costRecipe.remove')}: ${recipe.name}?`, () => {
+      setOwn(removeOwnRecipe(recipe.id));
+      if (builtIn[0]) select(builtIn[0]);
+    });
   };
 
   const quantity = (value: number) => formatDecimals(value, 0, 3);
