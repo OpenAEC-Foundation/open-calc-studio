@@ -34,6 +34,9 @@ import { variantCalculatedItems } from '../../src/services/grid/variantTotals';
 import { hasContractInfo, readContractInfo } from '../../src/services/contract/contractInfo';
 import { deserializeProject, FILE_FORMAT_VERSION } from '../../src/services/file/fileService';
 import { importBc3File } from '../../src/services/importers/bc3Importer';
+import { importWpCalcFile } from '../../src/services/importers/wpcalcImporter';
+import { buildXtbImport } from '../../src/services/importers/xtbImporter';
+import { parseNumber } from '../../src/services/importers/core';
 import { importOnlvFile } from '../../src/services/importers/onlvImporter';
 import { applyGaebX84, importGaeb } from '../../src/services/importers/gaebImporter';
 import { buildBc3Bytes } from '../../src/services/export/bc3Exporter';
@@ -276,9 +279,6 @@ function mapUnitGeneric(raw: string | null | undefined): CostUnit {
   return map[u] ?? 'st';
 }
 
-// ── .xtb (IBIS-TRAD SQLite) loader ──
-// Port of src/services/import/xtbImporter.ts (sql.js, Node-flavoured).
-
 let _sqlJsPromise: Promise<any> | null = null;
 async function getSqlJs() {
   if (!_sqlJsPromise) {
@@ -288,500 +288,10 @@ async function getSqlJs() {
   return _sqlJsPromise;
 }
 
-async function loadXtbProject(filePath: string): Promise<ProjectFile> {
+/** The app's .xtb importer; only opening the SQLite file differs in Node. */
+async function importXtb(buffer: Buffer) {
   const SQL = await getSqlJs();
-  const buf = readFileSync(filePath);
-  const db = new SQL.Database(new Uint8Array(buf));
-
-  try {
-    // ── Begroting metadata ──
-    const bgRows = db.exec(
-      'SELECT Naam, Datum, Omschrijving, NettoTotaal, BrutoTotaal, TotaalUren FROM Begrotingen LIMIT 1'
-    );
-    if (bgRows.length === 0 || bgRows[0].values.length === 0) {
-      throw new Error('Geen Begroting-record gevonden in .xtb bestand');
-    }
-    const bg = bgRows[0].values[0];
-    const begroting = {
-      Naam: String(bg[0] ?? ''),
-      Datum: String(bg[1] ?? ''),
-      Omschrijving: bg[2] != null ? String(bg[2]) : null,
-    };
-
-    // ── BegrotingsRegels (the tree) ──
-    const regelRows = db.exec(
-      'SELECT Id, ParentId, Regelnummer, Type, CalculatieCode, Omschrijving, Multipliciteit FROM BegrotingsRegels ORDER BY Regelnummer'
-    );
-    interface XtbRegel { Id:number; ParentId:number|null; Regelnummer:number; Type:number; CalculatieCode:string; Omschrijving:string; Multipliciteit:number; }
-    const regels: XtbRegel[] = (regelRows[0]?.values ?? []).map((r: any) => ({
-      Id: Number(r[0]),
-      ParentId: r[1] != null ? Number(r[1]) : null,
-      Regelnummer: Number(r[2] ?? 0),
-      Type: Number(r[3] ?? 0),
-      CalculatieCode: String(r[4] ?? ''),
-      Omschrijving: String(r[5] ?? ''),
-      Multipliciteit: Number(r[6] ?? 1),
-    }));
-
-    // ── Kostenposten ──
-    const kpRows = db.exec(
-      'SELECT Id, MiddelId, Hoeveelheid, Eenheidsprijs, NettoArbeid, NettoMateriaal, NettoMaterieel, NettoOnderaanneming, NettoTotaal, ProductieFactor, Uren FROM Kostenposten'
-    );
-    interface XtbKp { Id:number; MiddelId:number|null; Hoeveelheid:number; Eenheidsprijs:number; NettoArbeid:number; NettoMateriaal:number; NettoMaterieel:number; NettoOnderaanneming:number; NettoTotaal:number; ProductieFactor:number; Uren:number; }
-    const kostenposten = new Map<number, XtbKp>();
-    for (const r of (kpRows[0]?.values ?? []) as any[]) {
-      kostenposten.set(Number(r[0]), {
-        Id: Number(r[0]),
-        MiddelId: r[1] != null ? Number(r[1]) : null,
-        Hoeveelheid: Number(r[2] ?? 0),
-        Eenheidsprijs: Number(r[3] ?? 0),
-        NettoArbeid: Number(r[4] ?? 0),
-        NettoMateriaal: Number(r[5] ?? 0),
-        NettoMaterieel: Number(r[6] ?? 0),
-        NettoOnderaanneming: Number(r[7] ?? 0),
-        NettoTotaal: Number(r[8] ?? 0),
-        ProductieFactor: Number(r[9] ?? 1),
-        Uren: Number(r[10] ?? 0),
-      });
-    }
-
-    // ── Middelen ──
-    const mRows = db.exec(
-      'SELECT MiddelId, MiddelCode, Omschrijving, Eenheid, NormUren, UurNormType, EenheidsprijsMateriaal, EenheidsprijsMaterieel, EenheidsprijsOnderaanneming FROM Middelen'
-    );
-    interface XtbMiddel { MiddelId:number; MiddelCode:string; Omschrijving:string; Eenheid:string; NormUren:number; UurNormType:number; EenheidsprijsMateriaal:number; EenheidsprijsMaterieel:number; EenheidsprijsOnderaanneming:number; }
-    const middelen = new Map<number, XtbMiddel>();
-    for (const r of (mRows[0]?.values ?? []) as any[]) {
-      middelen.set(Number(r[0]), {
-        MiddelId: Number(r[0]),
-        MiddelCode: String(r[1] ?? ''),
-        Omschrijving: String(r[2] ?? ''),
-        Eenheid: String(r[3] ?? ''),
-        NormUren: Number(r[4] ?? 0),
-        UurNormType: Number(r[5] ?? 0),
-        EenheidsprijsMateriaal: Number(r[6] ?? 0),
-        EenheidsprijsMaterieel: Number(r[7] ?? 0),
-        EenheidsprijsOnderaanneming: Number(r[8] ?? 0),
-      });
-    }
-
-    // ── Elementen ──
-    const eRows = db.exec('SELECT Id, Eenheid, Hoeveelheid, NettoTotaal FROM Elementen');
-    interface XtbEl { Id:number; Eenheid:string; Hoeveelheid:number; NettoTotaal:number; }
-    const elementen = new Map<number, XtbEl>();
-    for (const r of (eRows[0]?.values ?? []) as any[]) {
-      elementen.set(Number(r[0]), {
-        Id: Number(r[0]),
-        Eenheid: String(r[1] ?? ''),
-        Hoeveelheid: Number(r[2] ?? 0),
-        NettoTotaal: Number(r[3] ?? 0),
-      });
-    }
-
-    // ── Build tree ──
-    const items: CostItem[] = [];
-    const childrenOf = new Map<number | 'root', XtbRegel[]>();
-    for (const r of regels) {
-      const key: number | 'root' = r.ParentId == null ? 'root' : r.ParentId;
-      const list = childrenOf.get(key) ?? [];
-      list.push(r);
-      childrenOf.set(key, list);
-    }
-
-    // Resource type from the dominant Netto-column of the Kostenpost.
-    function resourceTypeFor(kp: XtbKp | undefined): ResourceType | null {
-      if (!kp) return null;
-      const cols: Array<[ResourceType, number]> = [
-        ['arbeid', kp.NettoArbeid],
-        ['materiaal', kp.NettoMateriaal],
-        ['materieel', kp.NettoMaterieel],
-        ['onderaannemer', kp.NettoOnderaanneming],
-      ];
-      let best: ResourceType | null = null;
-      let bestVal = 0;
-      for (const [t, v] of cols) {
-        if (v > bestVal) {
-          bestVal = v;
-          best = t;
-        }
-      }
-      return best ?? 'overig';
-    }
-
-    function walk(parentXtbId: number | 'root', ocsParentId: string | null, depth: number, sortStart: { v: number }): void {
-      const kids = childrenOf.get(parentXtbId) ?? [];
-      kids.sort((a, b) => a.Regelnummer - b.Regelnummer);
-      for (const r of kids) {
-        const isChapter = r.Type === 0;
-        const isLeaf = r.Type === 2;
-        if (isChapter) {
-          const id = crypto.randomUUID();
-          items.push(makeBlankItem({
-            id, parentId: ocsParentId, sortOrder: sortStart.v++,
-            code: r.CalculatieCode || '',
-            description: r.Omschrijving || '(geen omschrijving)',
-            rowType: 'chapter', depth, unit: 'st',
-            quantity: r.Multipliciteit,
-          }));
-          walk(r.Id, id, depth + 1, sortStart);
-        } else if (isLeaf) {
-          const kp = kostenposten.get(r.Id);
-          const middel = kp?.MiddelId != null ? middelen.get(kp.MiddelId) : undefined;
-          const element = elementen.get(r.Id);
-          const eh = middel?.Eenheid || element?.Eenheid || '';
-          const netto = kp?.NettoTotaal ?? element?.NettoTotaal ?? 0;
-          const rType = resourceTypeFor(kp);
-
-          // IBIS invariant: Hoeveelheid × Eenheidsprijs === NettoTotaal.
-          let qty = kp?.Hoeveelheid ?? element?.Hoeveelheid ?? 0;
-          let ehprijs = kp?.Eenheidsprijs ?? 0;
-          // Fixed/lump-sum post: no quantity but a real amount → 1 × NettoTotaal.
-          if ((qty === 0 || qty == null) && netto !== 0) {
-            qty = 1;
-            ehprijs = netto;
-          }
-
-          // Each Type=2 leaf becomes a SINGLE begrotingspost (NO regel child).
-          // Eenheidsprijs is stored in materialPrice so the calculator's
-          // childless-begrotingspost path (unitPrice = materialPrice + laborPrice,
-          // total = quantity × unitPrice) reconstructs total === NettoTotaal.
-          const postId = crypto.randomUUID();
-          items.push(makeBlankItem({
-            id: postId, parentId: ocsParentId, sortOrder: sortStart.v++,
-            code: r.CalculatieCode || middel?.MiddelCode || '',
-            description: r.Omschrijving || middel?.Omschrijving || '',
-            rowType: 'begrotingspost', depth,
-            unit: mapUnitGeneric(eh), quantity: qty,
-            materialPrice: ehprijs, unitPrice: ehprijs, total: netto,
-            resourceType: rType,
-          }));
-        }
-      }
-    }
-
-    // ── Detect the synthetic root ──
-    // IBIS-TRAD wraps the real chapters under one synthetic root node:
-    //   Id=1, ParentId=NULL, Type=0, empty CalculatieCode + Omschrijving.
-    // Skip it and promote its children to top-level chapters (depth 0).
-    // Guard: only when there is EXACTLY one ParentId=NULL row AND it is empty,
-    // otherwise fall back to walking from 'root'.
-    const nullRoots = regels.filter((r) => r.ParentId == null);
-    let startKey: number | 'root' = 'root';
-    if (nullRoots.length === 1) {
-      const root = nullRoots[0];
-      const isSyntheticRoot =
-        root.Type === 0 &&
-        (root.CalculatieCode ?? '').trim() === '' &&
-        (root.Omschrijving ?? '').trim() === '';
-      if (isSyntheticRoot) startKey = root.Id;
-    }
-    walk(startKey, null, 0, { v: 0 });
-
-    const schedule = defaultSchedule();
-    schedule.name = begroting.Naam || 'IBIS-TRAD import';
-    schedule.description = begroting.Omschrijving ?? '';
-    schedule.projectName = begroting.Naam || '';
-
-    // Inject default staart so calculator has something to work with
-    const itemsWithStaart = [...items, ...synthesizeStaartItems(schedule)];
-
-    return {
-      version: FILE_FORMAT_VERSION,
-      schedule, items: itemsWithStaart,
-      resourceLibrary: [],
-      companyInfo: emptyCompanyInfo(),
-      createdAt: new Date().toISOString(),
-      modifiedAt: new Date().toISOString(),
-    };
-  } finally {
-    try { db.close(); } catch { /* ignore */ }
-  }
-}
-
-// ── .calc (WpCalc / Access) loader ──
-// Port of src/services/import/wpcalcImporter.ts (Node-flavoured).
-
-function loadCalcProject(filePath: string): ProjectFile {
-  const buf = readFileSync(filePath);
-  const reader = new MDBReader(buf);
-  const tableNames = reader.getTableNames();
-
-  // ── Project metadata ──
-  let calcMeta: any = null;
-  if (tableNames.includes('calculaties')) {
-    const rows = reader.getTable('calculaties').getData();
-    if (rows.length > 0) calcMeta = rows[0];
-  }
-
-  // ── Tarieven ──
-  const tarieven = new Map<string, number>();
-  if (tableNames.includes('tarieven')) {
-    for (const r of reader.getTable('tarieven').getData() as any[]) {
-      const groep = String(r.tariefgroep || 'A');
-      const t = Number(r.tarief);
-      if (!isNaN(t)) tarieven.set(groep, t);
-    }
-  }
-
-  // ── Data rows ──
-  interface CalcRow {
-    recnr: number; groep: number; paragraaf: number; volgnr: number;
-    tabs: number; rectype: number; omschrijving: string | null;
-    eenheid: string | null; aantal: number | null; prijs: number | null;
-    kosteneh: number | null; norm: number | null;
-    tariefgroep: string | null; tarief: number | null;
-    onderaanneming: boolean; materieel: boolean; stelpost: boolean;
-    code: string | null; artikelnr: string | null;
-  }
-  const num = (v: any): number | null => {
-    if (v === null || v === undefined || v === '') return null;
-    const n = Number(v); return isNaN(n) ? null : n;
-  };
-  const dataRows: CalcRow[] = [];
-  if (tableNames.includes('data')) {
-    for (const r of reader.getTable('data').getData() as any[]) {
-      dataRows.push({
-        recnr: num(r.recnr) || 0,
-        groep: num(r.groep) || 0,
-        paragraaf: num(r.paragraaf) || 0,
-        volgnr: num(r.volgnr) || 0,
-        tabs: num(r.tabs) || 0,
-        rectype: num(r.rectype) || 0,
-        omschrijving: r.omschrijving ? String(r.omschrijving) : null,
-        eenheid: r.eenheid ? String(r.eenheid) : null,
-        aantal: num(r.aantal),
-        prijs: num(r.prijs),
-        kosteneh: num(r.kosteneh),
-        norm: num(r.norm),
-        tariefgroep: r.tariefgroep ? String(r.tariefgroep) : null,
-        tarief: num(r.tarief),
-        onderaanneming: !!r.onderaanneming,
-        materieel: !!r.materieel,
-        stelpost: !!r.stelpost,
-        code: r.code ? String(r.code) : null,
-        artikelnr: r.artikelnr ? String(r.artikelnr) : null,
-      });
-    }
-  }
-  dataRows.sort((a, b) =>
-    a.groep - b.groep || a.paragraaf - b.paragraaf || a.volgnr - b.volgnr || a.recnr - b.recnr
-  );
-
-  // ── Staart percentages ──
-  const staartRows: Array<{ omschrijving: string | null; percentage: number | null }> = [];
-  if (tableNames.includes('staart')) {
-    for (const r of reader.getTable('staart').getData() as any[]) {
-      staartRows.push({
-        omschrijving: r.omschrijving ? String(r.omschrijving) : null,
-        percentage: num(r.percentage),
-      });
-    }
-  }
-
-  // ── Build schedule ──
-  const schedule = defaultSchedule();
-  schedule.name = String(calcMeta?.calculatietitel || 'WpCalc Import');
-  schedule.projectName = String(calcMeta?.calculatietitel || '');
-  schedule.projectNumber = String(calcMeta?.offertenr || '');
-  schedule.client = String(calcMeta?.naam || '');
-  schedule.author = String(calcMeta?.calculator || '');
-  schedule.tarieven = Object.fromEntries(tarieven);
-
-  // Cache staart percentages on schedule for synthesizeStaartItems()
-  (schedule as any).staartRows = staartRows.map(s => ({
-    label: s.omschrijving ?? '',
-    percentage: s.percentage !== null ? Math.round(s.percentage * 10000) / 100 : null,
-  }));
-
-  // ── Build items ──
-  const items: CostItem[] = [];
-  let sortOrder = 0;
-  const chapterIds = new Map<number, string>();
-  const subheaderIds = new Map<string, string>();
-
-  for (const row of dataRows) {
-    if (row.rectype === 16) continue;
-    const desc = (row.omschrijving || '').trim();
-    if (!desc && row.rectype !== 5) continue;
-
-    const id = crypto.randomUUID();
-
-    if (row.rectype === 8) {
-      chapterIds.set(row.groep, id);
-      items.push(makeBlankItem({
-        id, parentId: null, sortOrder: sortOrder++,
-        code: row.code || String(row.groep).padStart(2, '0'),
-        description: desc, rowType: 'chapter', depth: 0,
-      }));
-    } else if (row.rectype === 4) {
-      const parentId = chapterIds.get(row.groep) || null;
-      const key = `${row.groep}-${row.paragraaf}`;
-      subheaderIds.set(key, id);
-      items.push(makeBlankItem({
-        id, parentId, sortOrder: sortOrder++,
-        code: row.code || '', description: desc,
-        rowType: 'begrotingspost', depth: 1,
-      }));
-    } else if (row.rectype === 5) {
-      const parentId = findCalcParentId(row, chapterIds, subheaderIds);
-      if (desc) {
-        items.push(makeBlankItem({
-          id, parentId, sortOrder: sortOrder++,
-          description: desc, rowType: 'tekstregel',
-          depth: (row.tabs || 0) + 1,
-        }));
-      }
-    } else if (row.rectype === 0) {
-      const parentId = findCalcParentId(row, chapterIds, subheaderIds);
-      const hasQuantity = row.aantal !== null && row.aantal !== 0;
-      const hasPrice = (row.prijs !== null && row.prijs !== 0) || (row.kosteneh !== null && row.kosteneh !== 0);
-      if (!desc && !hasQuantity && !hasPrice) continue;
-      if (!hasQuantity && !hasPrice && desc) {
-        items.push(makeBlankItem({
-          id, parentId, sortOrder: sortOrder++,
-          description: desc, rowType: 'tekstregel',
-          depth: (row.tabs || 0) + 1,
-        }));
-        continue;
-      }
-
-      let resourceType: ResourceType | null = null;
-      if (row.onderaanneming) resourceType = 'onderaannemer';
-      else if (row.materieel) resourceType = 'materieel';
-      else if (row.stelpost) resourceType = 'overig';
-      else resourceType = 'materiaal';
-
-      const tariefGroep = row.tariefgroep || 'A';
-      const tariefPerUur = row.tarief || tarieven.get(tariefGroep) || 0;
-      const materialPrice = row.prijs;
-      const normUren = row.norm;
-      const laborPrice = (normUren || 0) * tariefPerUur;
-      const unitPrice = row.kosteneh || 0;
-      const quantity = row.aantal;
-      const total = (quantity || 0) * unitPrice;
-
-      items.push(makeBlankItem({
-        id, parentId, sortOrder: sortOrder++,
-        code: row.code || row.artikelnr || '',
-        description: desc, unit: mapUnitGeneric(row.eenheid),
-        quantity, materialPrice, laborPrice,
-        unitPrice, total,
-        rowType: 'regel', depth: (row.tabs || 0) + 1,
-        resourceType, normQuantity: normUren,
-        normUnitPrice: materialPrice,
-        tariefGroep: (tariefGroep === 'A' || tariefGroep === 'B' || tariefGroep === 'C') ? tariefGroep : null,
-      }));
-    }
-  }
-
-  // Normalize depth from the actual parent chain — the raw `tabs` column is a
-  // visual indent that doesn't always match the hierarchy (regels directly
-  // under a chapter carried tabs=1 → depth 2), which breaks subtree detection
-  // and grid indentation.
-  const itemById = new Map(items.map((i) => [i.id, i] as const));
-  for (const it of items) {
-    let d = 0;
-    const guard = new Set<string>();
-    let p = it.parentId ? itemById.get(it.parentId) : undefined;
-    while (p && !guard.has(p.id)) {
-      guard.add(p.id);
-      d++;
-      p = p.parentId ? itemById.get(p.parentId) : undefined;
-    }
-    it.depth = d;
-  }
-
-  // Inject staart items
-  const itemsWithStaart = [...items, ...synthesizeStaartItems(schedule)];
-
-  const companyInfo: CompanyInfo = {
-    name: '',
-    postalAddress: String(calcMeta?.adres || ''),
-    postalCity: String(calcMeta?.woonplaats || ''),
-    visitAddress: '', visitCity: '',
-    phone: '', fax: '', email: '',
-  };
-
-  return {
-    version: FILE_FORMAT_VERSION,
-    schedule, items: itemsWithStaart,
-    resourceLibrary: [], companyInfo,
-    createdAt: new Date().toISOString(),
-    modifiedAt: new Date().toISOString(),
-  };
-}
-
-function findCalcParentId(
-  row: { groep: number; paragraaf: number },
-  chapterIds: Map<number, string>,
-  subheaderIds: Map<string, string>,
-): string | null {
-  if (row.paragraaf > 0 && row.paragraaf < 9999) {
-    const key = `${row.groep}-${row.paragraaf}`;
-    const subId = subheaderIds.get(key);
-    if (subId) return subId;
-  }
-  return chapterIds.get(row.groep) || null;
-}
-
-/**
- * Load a budget file from any supported format:
- *   .ifcCalc / .ocs / .json / .ifcx → JSON ProjectFile
- *   .xtb                            → IBIS-TRAD SQLite (sql.js)
- *   .calc / .mdb                    → WpCalc / Access (mdb-reader)
- */
-
-function makeStaartItem(rowType: string, description: string, pct: number | null, sortOrder: number): any {
-  return {
-    id: crypto.randomUUID(),
-    parentId: null,
-    sortOrder,
-    code: '',
-    description,
-    unit: pct !== null ? '%' : 'st',
-    quantity: pct,
-    materialPrice: null,
-    laborPrice: null,
-    unitPrice: 0,
-    total: 0,
-    isCollapsed: false,
-    depth: 0,
-    notes: '',
-    ifcGuid: '',
-    rowType,
-    staartPercentage: pct,
-    nr: '',
-    normQuantity: null,
-    normFactor: null,
-    normDivisor: null,
-    normUnitPrice: null,
-    resourceType: null,
-    resourceLibraryId: null,
-    verrekenbaar: null,
-    tariefGroep: null,
-  };
-}
-
-function synthesizeStaartItems(schedule: any): any[] {
-  const cachedRows = schedule?.staartRows as any[] | undefined;
-  const findPct = (label: string): number | null => {
-    if (!cachedRows) return null;
-    const row = cachedRows.find((r) => (r.label ?? '').toLowerCase().includes(label.toLowerCase()));
-    return row?.percentage ?? null;
-  };
-  let n = 9000;
-  return [
-    makeStaartItem('staart_ak_oa',       'Algemene kosten over onderaanneming:', findPct('algemene kosten over onderaanneming') ?? 9, n++),
-    makeStaartItem('staart_abk',         'Algemene bedrijfskosten:',              findPct('algemene bedrijfskosten') ?? 6, n++),
-    makeStaartItem('staart_garanties',   'Garanties:',                            findPct('garantie') ?? 2, n++),
-    makeStaartItem('staart_wvpm',        'Werkvoorbereiding & projectmanagement', findPct('werkvoorbereiding') ?? 2, n++),
-    makeStaartItem('staart_risico',      'Risico:',                               findPct('risico') ?? 3, n++),
-    makeStaartItem('staart_winst',       'Winst:',                                findPct('winst') ?? 5, n++),
-    makeStaartItem('staart_verzekering', 'Verzekering:',                          findPct('verzekering') ?? 0.5, n++),
-    makeStaartItem('staart_btw_laag',    'Btw laag:',                             findPct('btw laag') ?? 9, n++),
-    makeStaartItem('staart_btw',         'Btw hoog:',                             findPct('btw hoog') ?? findPct('btw') ?? 21, n++),
-    makeStaartItem('staart_afronding',   'Afronding',                             null, n++),
-  ];
+  return buildXtbImport(new SQL.Database(new Uint8Array(buffer)));
 }
 
 // ===========================================================================
@@ -935,7 +445,6 @@ async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile
       ...(extend ? { ifcxSource: { text } } : {}),
     } };
   }
-  if (ext === '.xtb') return { project: await loadXtbProject(filePath), warnings: [] };
   if (ext === '.calc' || ext === '.mdb') {
     // Inhoud-sniff: sommige bestanden dragen een .calc/.mdb-extensie maar zijn
     // in werkelijkheid een native OCS-project (JSON). Open die als native i.p.v.
@@ -944,12 +453,13 @@ async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile
     let i = 0;
     while (i < raw.length && [0x20, 0x09, 0x0a, 0x0d, 0xef, 0xbb, 0xbf].includes(raw[i])) i++;
     if (raw[i] === 0x7b) return { project: deserializeProject(raw.toString('utf-8')), warnings: [] };
-    return { project: await loadCalcProject(filePath), warnings: [] };
   }
-  if (['.bc3', '.onlv', '.onlb', '.cuf', '.rsx', '.x81', '.x82', '.x83', '.x84', '.x86', '.x87'].includes(ext)) {
+  if (['.xtb', '.calc', '.mdb', '.bc3', '.onlv', '.onlb', '.cuf', '.rsx', '.x81', '.x82', '.x83', '.x84', '.x86', '.x87'].includes(ext)) {
     const buffer = readFileSync(filePath);
     const data = buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer;
     const imported: { schedule: Partial<CostSchedule>; items: CostItem[]; warnings: string[]; companyInfo?: Partial<CompanyInfo> } = ext === '.bc3' ? importBc3File(data)
+      : ext === '.xtb' ? await importXtb(buffer)
+      : ext === '.calc' || ext === '.mdb' ? importWpCalcFile(data)
       : ext === '.onlv' || ext === '.onlb' ? importOnlvFile(data)
       : ext === '.cuf' ? importCufXml(buffer.toString('utf-8'))
       : ext === '.rsx' ? importRsxXml(buffer.toString('utf-8'))
@@ -1063,8 +573,9 @@ server.tool("open_budget", "Open a budget file and load it into memory. Supports
     const source = project.ifcxSource;
     if (source) project.ifcxSource = { text: source.text, base: source.base ?? baseOf(JSON.stringify(currentProjectFile()), source.text) };
 
-    const bd = getStaartBreakdown(items);
-    const chapters = items.filter(i => i.parentId === null && i.rowType === 'chapter')
+    const rows = variantRows();
+    const bd = getStaartBreakdown(rows);
+    const chapters = rows.filter(i => i.parentId === null && i.rowType === 'chapter')
       .map(c => ({ nr: c.nr, code: c.code, description: c.description, total: c.total }));
 
     // Push full budget to Tauri app
@@ -1095,10 +606,11 @@ server.tool("apply_gaeb_x84", "Apply prices from a GAEB X84 offer to the matchin
 server.tool("get_budget_summary", "Get current budget overview with chapter totals and staartkosten", {}, async () => {
   try {
     const b = req();
-    const bd = getStaartBreakdown(b.items);
-    const chapters = b.items.filter(i => i.parentId === null && i.rowType === 'chapter')
+    const rows = variantRows();
+    const bd = getStaartBreakdown(rows);
+    const chapters = rows.filter(i => i.parentId === null && i.rowType === 'chapter')
       .map(c => ({ nr: c.nr, code: c.code, description: c.description, total: c.total }));
-    const staartItems = b.items.filter(i => isStagart(i.rowType))
+    const staartItems = rows.filter(i => isStagart(i.rowType))
       .map(i => ({ rowType: i.rowType, description: i.description, percentage: i.staartPercentage, total: i.total }));
     return ok({
       schedule: {
@@ -1107,18 +619,18 @@ server.tool("get_budget_summary", "Get current budget overview with chapter tota
         author: b.schedule.author, status: b.schedule.status,
         predefinedType: b.schedule.predefinedType,
       },
-      chapters, staartItems, breakdown: bd, itemCount: b.items.length,
+      chapters, staartItems, breakdown: bd, itemCount: rows.length,
     });
   } catch (e: unknown) { return err((e as Error).message); }
 });
 
-server.tool("get_items", "List budget items with optional filter", {
+server.tool("get_items", "List the items of the chosen variant (all items without variants) with optional filter", {
   parentId: z.string().optional().describe("Filter by parent ID ('root' for top-level)"),
   rowType: z.string().optional().describe("Filter by rowType"),
   search: z.string().optional().describe("Search in description/code"),
 }, async ({ parentId, rowType, search }) => {
   try {
-    let f = req().items;
+    let f = variantRows();
     if (parentId !== undefined) {
       const pid = parentId === 'root' ? null : parentId;
       f = f.filter(i => i.parentId === pid);
@@ -1436,7 +948,7 @@ server.tool("export_gaeb_x84", "Write a priced GAEB X84 bid on the GAEB X83 bill
 server.tool("recalculate", "Recalculate all totals, staartkosten, and hierarchical numbering", {}, async () => {
   try {
     doRecalc();
-    const bd = getStaartBreakdown(req().items);
+    const bd = getStaartBreakdown(variantRows());
 
     // Push full state to Tauri app
     sendBridgeMutation("set_items", { items: req().items });
@@ -1447,10 +959,10 @@ server.tool("recalculate", "Recalculate all totals, staartkosten, and hierarchic
 
 server.tool("get_staart", "Get staartkosten/opslagen (UKK, AK, W&R, afronding)", {}, async () => {
   try {
-    const b = req();
-    const staartItems = b.items.filter(i => isStagart(i.rowType))
+    const rows = variantRows();
+    const staartItems = rows.filter(i => isStagart(i.rowType))
       .map(i => ({ id: i.id, rowType: i.rowType, description: i.description, percentage: i.staartPercentage, total: i.total }));
-    return ok({ staartItems, breakdown: getStaartBreakdown(b.items) });
+    return ok({ staartItems, breakdown: getStaartBreakdown(rows) });
   } catch (e: unknown) { return err((e as Error).message); }
 });
 
@@ -1515,6 +1027,11 @@ function pdfVariantScope() {
   };
 }
 
+/** The rows of the chosen variant, with totals over that variant only: what the app shows (knownbug 165). */
+function variantRows(): CostItem[] {
+  return variantCalculatedItems(req().items as never, pdfVariantScope());
+}
+
 server.tool("export_pdf", "Generate a PDF report from the current budget", {
   outputPath: z.string().describe("Output PDF path"),
   reportView: z.enum(["werkbeschrijving", "hoofdaanneming", "onderaanneming", "inschrijfstaat", "nacalculatie", "bouw1", "offerte"]).optional().default("bouw1").describe("Report view"),
@@ -1528,7 +1045,7 @@ server.tool("export_pdf", "Generate a PDF report from the current budget", {
     const tmp = join(tmpDir, 'budget.ifcx');
     writeFileSync(tmp, JSON.stringify({
       // Alleen de rijen van de gekozen variant, net als de app (knownbug 165).
-      version: FILE_FORMAT_VERSION, schedule: b.schedule, items: variantCalculatedItems(b.items as never, pdfVariantScope()),
+      version: FILE_FORMAT_VERSION, schedule: b.schedule, items: variantRows(),
       resourceLibrary: [], companyInfo: b.project.companyInfo,
       createdAt: new Date().toISOString(), modifiedAt: new Date().toISOString(),
     }, null, 2));
@@ -1638,7 +1155,7 @@ server.tool("create_budget_structure", "Create a complete hierarchical budget st
     doRecalc();
     sendBridgeMutation("set_items", { items: b.items });
 
-    const bd = getStaartBreakdown(b.items);
+    const bd = getStaartBreakdown(variantRows());
     return ok({
       success: true,
       createdCount: created.length,
@@ -1732,8 +1249,8 @@ server.tool("import_uittrekstaat", "Parse a tab-separated quantity takeoff table
             continue;
           }
           // Check if it's a number (could be quantity, dimension, etc.)
-          const num = parseFloat(val.replace(',', '.'));
-          if (!isNaN(num) && num > 0) {
+          const num = parseNumber(val);
+          if (num > 0) {
             // Last number before unit is likely the quantity
             qty = num;
           }
@@ -1751,7 +1268,7 @@ server.tool("import_uittrekstaat", "Parse a tab-separated quantity takeoff table
     doRecalc();
     sendBridgeMutation("set_items", { items: b.items });
 
-    const bd = getStaartBreakdown(b.items);
+    const bd = getStaartBreakdown(variantRows());
     return ok({
       success: true,
       sectionTitle,
@@ -3113,7 +2630,7 @@ server.tool("import_excel_csv", "Import a generic Excel (.xlsx/.xls) or CSV begr
     doRecalc();
     sendBridgeMutation("set_items", { items: b.items });
 
-    const bd = getStaartBreakdown(b.items);
+    const bd = getStaartBreakdown(variantRows());
     return ok({
       success: true, format: 'tabular', sourceName,
       mapping: usedMapping, mappingSource,
