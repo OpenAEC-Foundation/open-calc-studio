@@ -4,7 +4,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { useAppStore } from '@/state/appStore';
 import { SubSheetEditor } from '@/components/grid/SubSheetEditor';
 import { closeFormulaParentheses } from '@/services/spreadsheet/formulaRefs';
-import i18n from '@/i18n/config';
+import { changeLanguage } from '@/i18n/config';
 
 // #161 (idee en eerste versie: Juan): formules invoeren zoals in Excel en
 // LibreOffice — open haakjes worden gesloten, een bereik kies je door over
@@ -14,7 +14,7 @@ let sheetId = '';
 
 beforeEach(async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  await i18n.changeLanguage('nl');
+  await changeLanguage('nl');
   useAppStore.setState(initial, true);
   sheetId = useAppStore.getState().addSubSheet('Formules');
 });
@@ -45,10 +45,10 @@ describe('naam van een nieuw blad', () => {
   it('volgt de taal van de app en neemt een vrij nummer', async () => {
     useAppStore.setState({ subSheets: [] });
     expect(useAppStore.getState().subSheets.find((s) => s.id === useAppStore.getState().addSubSheet())!.name).toBe('Blad 1');
-    await i18n.changeLanguage('es');
+    await changeLanguage('es');
     const second = useAppStore.getState().addSubSheet();
     expect(useAppStore.getState().subSheets.find((s) => s.id === second)!.name).toBe('Hoja 2');
-    await i18n.changeLanguage('en');
+    await changeLanguage('en');
     // "Sheet 3" bestaat al: het volgende vrije nummer.
     useAppStore.getState().renameSubSheet(second, 'Sheet 3');
     const third = useAppStore.getState().addSubSheet();
@@ -114,13 +114,13 @@ describe('verwijzingen kiezen met de muis', () => {
     await act(async () => { await new Promise((resolve) => setTimeout(resolve, 40)); });
     const bar = node.querySelector<HTMLInputElement>('.subsheet-formula-input')!;
     await act(async () => bar.focus());
-    await type(bar, '=SUM()*2');
-    bar.setSelectionRange(5, 5);
+    await type(bar, '=(1+)*2');
+    bar.setSelectionRange(4, 4);
     await mouse(cellEl('A1'), 'mousedown');
     await mouse(cellEl('A1'), 'mouseup', 0);
-    expect(bar.value).toBe('=SUM(A1)*2');
+    expect(bar.value).toBe('=(1+A1)*2');
     await key('Enter', bar);
-    expect(cell('B1').computed).toBe(10);
+    expect(cell('B1').computed).toBe(12);
   });
 
   it('na een getal of verwijzing wordt de cel opgeteld', async () => {

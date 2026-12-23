@@ -267,8 +267,12 @@ export const createSubSheetSlice: StateCreator<SubSheetSlice> = (set, get) => {
  * "Hoja 2"), met het eerste nummer dat nog vrij is (#161).
  */
 export function defaultSheetName(existing: string[]): string {
-  const taken = new Set(existing.map((name) => name.trim().toLowerCase()));
-  const nameFor = (n: number) => i18next.t('newSheetName', { n, defaultValue: 'Sheet {{n}}' });
+  const taken = new Set(existing.map((name) => String(name ?? '').trim().toLowerCase()));
+  // Zonder geladen vertalingen (MCP-server, losse tests) geeft i18next niets terug.
+  const nameFor = (n: number) => {
+    const name = i18next.isInitialized ? i18next.t('newSheetName', { n, defaultValue: 'Sheet {{n}}' }) : '';
+    return typeof name === 'string' && name.trim() ? name : `Sheet ${n}`;
+  };
   const first = existing.length + 1;
   for (let n = first; n < first + 1000; n++) {
     const name = nameFor(n);

@@ -757,6 +757,7 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
                           if (pickingRef) {
                             // Formule: de cursor blijft in het invoerveld, de klik voegt de verwijzing in.
                             e.preventDefault();
+                            setIsDragging(false);
                             startFormulaRefPick(cellRef);
                             return;
                           }
@@ -775,10 +776,11 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
                           focusGrid();
                         }}
                         onMouseEnter={(e) => {
-                          if (isDragging) {
-                            setSelectionEnd(cellRef);
-                          } else if (pickingRef && refPickRef.current && (e.buttons & 1)) {
+                          // Een formule-verwijzing kiezen gaat voor het slepen van een selectie.
+                          if (pickingRef && refPickRef.current && (e.buttons & 1)) {
                             placeFormulaRef(cellRef);
+                          } else if (isDragging) {
+                            setSelectionEnd(cellRef);
                           }
                         }}
                         onMouseUp={() => {
