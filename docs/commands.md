@@ -90,6 +90,17 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `project.scalePrices` | factor | Multiply all prices and hourly rates, such as by 1.1 for 10 % more. Markup percentages stay. |
 | `project.recalculate` |  | Calculate everything again and read the new totals. |
 
+## term
+
+| Command | Parameters | What |
+|---|---|---|
+| `term.list` |  | The terms the client is billed in during construction, in order: id, number, period, whether it is locked, the value of the work and what is to pay. project.setContract has the contract sum, retention and advance. |
+| `term.get` | id, limit?, offset? | Read one term: its payment certificate and, per item, the quantity in the contract, in earlier terms, in this term and to date. Amounts are without VAT unless the name says otherwise. |
+| `term.add` | description?, periodStart?, periodEnd? | Add a term after the others. Without a period it starts the day after the last one and ends today. The first term lays the contract down: items count with their quantity and price of that moment from then on. |
+| `term.set` | id, values | Change the name or the period of a term. A locked term cannot change. |
+| `term.fill` | id, quantities | Fill in how much of items was carried out in this term, not to date. All of them or, when one is wrong, none. Refused for a locked term, and for an item that is measured in lines there. |
+| `term.remove` | id | Remove a term with everything filled in for it. A locked term stays. |
+
 ## hours
 
 | Command | Parameters | What |

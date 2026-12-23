@@ -17,6 +17,8 @@ const about = (schema, description) => ({ ...schema, description });
 const text = { type: 'string' }, name = { type: 'string', minLength: 1 }, number = { type: 'number' }, yes = { type: 'boolean' };
 const emptyNumber = { type: ['number', 'null'] };
 const whole = { type: 'integer', minimum: 0 }, page = { type: 'integer', minimum: 1 };
+const DAY = '^\\d{4}-\\d{2}-\\d{2}$';
+const day = about({ type: 'string', pattern: DAY }, 'YYYY-MM-DD.'), emptyDay = about({ type: ['string', 'null'], pattern: DAY }, 'YYYY-MM-DD, or null for none.');
 const between = (minimum, maximum) => ({ type: 'number', minimum, maximum });
 const list = (items, more = {}) => ({ type: 'array', items, ...more });
 const some = items => list(items, { minItems: 1 });
@@ -147,6 +149,17 @@ export const commands = [
   ['project.setContract', 'Fill in the contract, for settlement during construction. Amounts are without VAT.',
     { values: fields({ contractor: text, contractNumber: text, contractDate: about({ type: ['string', 'null'], pattern: '^\\d{4}-\\d{2}-\\d{2}$' }, 'YYYY-MM-DD.'), contractSum: about({ type: ['number', 'null'], minimum: 0 }, 'null: the total of the estimate.'),
       retentionPercentage: between(0, 100), advancePayment: { type: 'number', minimum: 0 } }) }, changes],
+
+  // Billing during construction
+  ['term.list', 'The terms the client is billed in during construction, in order: id, number, period, whether it is locked, the value of the work and what is to pay. project.setContract has the contract sum, retention and advance.', {}],
+  ['term.get', 'Read one term: its payment certificate and, per item, the quantity in the contract, in earlier terms, in this term and to date. Amounts are without VAT unless the name says otherwise.', { id: text, ...paged }],
+  ['term.add', 'Add a term after the others. Without a period it starts the day after the last one and ends today. The first term lays the contract down: items count with their quantity and price of that moment from then on.',
+    { description: optional(text), periodStart: optional(day), periodEnd: optional(day) }, changes],
+  ['term.set', 'Change the name or the period of a term. A locked term cannot change.',
+    { id: text, values: fields({ description: text, periodStart: emptyDay, periodEnd: emptyDay }) }, changes],
+  ['term.fill', 'Fill in how much of items was carried out in this term, not to date. All of them or, when one is wrong, none. Refused for a locked term, and for an item that is measured in lines there.',
+    { id: text, quantities: some(object({ itemId: text, quantity: about(number, 'In the unit of the item; 0 takes it out.') })) }, changes],
+  ['term.remove', 'Remove a term with everything filled in for it. A locked term stays.', id, changes],
   ['project.setCountry', 'Choose the country, with its currency, tax and price library; new estimates start with it too. Prices are not converted. Tax rates and captions that a person changed stay, unless asked otherwise.',
     { country: about(text, 'ISO code of two letters, or empty for none.'), replaceOwnValues: optional(yes), replaceOwnCaptions: optional(yes) }, changes],
   ['project.setLabourRates', 'Set the hourly rates of rate groups. Groups you leave out keep their rate.', { labourRates: fields(Object.fromEntries(RATE_GROUPS.map(group => [group, { type: 'number', minimum: 0 }]))) }, changes],
