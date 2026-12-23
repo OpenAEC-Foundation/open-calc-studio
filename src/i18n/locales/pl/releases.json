@@ -23,7 +23,8 @@
     "v2026.44.2-dev": "Centrum przeglądu cen, źródeł i jednostek",
     "v2026.44.3-dev": "Bezpieczniejsze wprowadzanie, dostępne okna dialogowe i pełne zaznaczenia IFC",
     "v2026.44.4-dev": "Kontrola przycisków, bezpieczne zaznaczanie i spójne drukowanie",
-    "v2026.44.5-dev": "Preferencje SuperCloud i przygotowanie kontenera"
+    "v2026.44.5-dev": "Preferencje SuperCloud i przygotowanie kontenera",
+    "v2026.52.0": "Ćwiczenia, receptury kosztowe i pełne pliki IFCX"
   },
   "highlights": {
     "v0.13.0": [
@@ -165,6 +166,13 @@
       "Sesje hostowane stosują język i motyw bez zdublowanego paska tytułu.",
       "Przygotowano natywny kontener desktopowy i prywatne HTTP MCP; faktyczna akceptacja kontenera i publikacja wciąż oczekują.",
       "Rozszerzono zbieranie podpisów aktualizatora; zweryfikowano mały prototyp arytmetyki DynLex."
+    ],
+    "v2026.52.0": [
+      "Pięć ćwiczeń w pomocy: kroki wykonujesz samodzielnie w osobnym kosztorysie ćwiczebnym. Nie są dostępne w widoku telefonu.",
+      "UI-2: Cena pokazuje stawkę godzinową w wierszu ze stawką godzinową, godzinami na jednostkę i bez własnej ceny.",
+      "Receptura kosztowa: oblicz jeden element budynku na podstawie jego wymiarów. Dołączone ceny są orientacyjne.",
+      "Cały kosztorys można zapisać jako .ifcx; .ifcCalc pozostaje zwykłym plikiem roboczym.",
+      "Po usunięciu wariantu jego wiersze przechodzą do wariantu nadrzędnego. Suma tego wariantu może wzrosnąć."
     ]
   },
   "status": {

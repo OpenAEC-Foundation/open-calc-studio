@@ -23,7 +23,8 @@
     "v2026.44.2-dev": "Granskningscenter för priser, källor och enheter",
     "v2026.44.3-dev": "Säkrare inmatning, tillgängliga dialoger och fullständiga IFC-markeringar",
     "v2026.44.4-dev": "Knappkontroller, säker markering och enhetlig utskrift",
-    "v2026.44.5-dev": "SuperCloud-inställningar och containerförberedelser"
+    "v2026.44.5-dev": "SuperCloud-inställningar och containerförberedelser",
+    "v2026.52.0": "Övningar, kostnadsrecept och kompletta IFCX-filer"
   },
   "highlights": {
     "v0.13.0": [
@@ -165,6 +166,13 @@
       "Värdbaserade sessioner följer språk och tema utan dubbel namnlist.",
       "Inbyggd skrivbordscontainer och privat HTTP-MCP förberedda; verklig containeracceptans och publicering återstår.",
       "Insamlingen av uppdaterarsignaturer utökad; en liten DynLex-prototyp för aritmetik har verifierats."
+    ],
+    "v2026.52.0": [
+      "Fem övningar i hjälpen: du gör stegen själv i en separat övningskalkyl. De finns inte i telefonvyn.",
+      "UI-2: Pris visar timlönen på en rad med timlön, timmar per enhet och utan eget pris.",
+      "Kostnadsrecept: beräkna en byggnadsdel utifrån dess mått. De medföljande priserna är riktvärden.",
+      "Du kan spara hela kalkylen som .ifcx; .ifcCalc är fortfarande den vanliga arbetsfilen.",
+      "När du tar bort en variant flyttas dess rader till varianten ovanför. Den variantens total kan öka."
     ]
   },
   "status": {

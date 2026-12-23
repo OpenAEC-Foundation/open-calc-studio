@@ -26,7 +26,8 @@
     "v2026.44.2-dev": "Review center for prices, sources and units",
     "v2026.44.3-dev": "Safer input, accessible dialogs and complete IFC selections",
     "v2026.44.4-dev": "Button checks, safe selection and consistent printing",
-    "v2026.44.5-dev": "SuperCloud preferences and container preparation"
+    "v2026.44.5-dev": "SuperCloud preferences and container preparation",
+    "v2026.52.0": "Tutorials, cost recipes and complete IFCX files"
   },
   "highlights": {
     "unreleased": [
@@ -168,6 +169,13 @@
       "Hosted sessions follow language and theme without a duplicate title bar.",
       "Native desktop container and private HTTP MCP prepared; real container acceptance and publication remain pending.",
       "Updater signature collection extended; a small DynLex arithmetic prototype has been verified."
+    ],
+    "v2026.52.0": [
+      "Five tutorials in Help: you do the steps yourself in a separate practice estimate. They are not in the phone layout.",
+      "UI-2: Price shows the hourly wage on a line with an hourly wage, hours per unit and no price of its own.",
+      "Cost recipe: calculate one building element from its dimensions. The included prices are indicative.",
+      "You can save the complete estimate as .ifcx; .ifcCalc stays the normal working file.",
+      "Removing a variant moves its rows to the variant above it. The total of that variant can rise."
     ]
   }
 }

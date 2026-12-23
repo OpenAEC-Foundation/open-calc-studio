@@ -4132,7 +4132,7 @@ dependencies = [
 
 [[package]]
 name = "open-calc-studio"
-version = "2026.51.1"
+version = "2026.52.0"
 dependencies = [
  "axum",
  "base64 0.22.1",
