@@ -6,7 +6,8 @@ import type { PDFDocumentProxy } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { useAppStore } from '@/state/appStore';
 import type { PdfMeasurementType, PdfPageRotation, PdfPoint, PdfSource, PdfWorkspace, SavedPdfMeasurement } from '@/types/pdfWorkspace';
-import { calibratePage, createPdfSource, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, nextMeasurementNumber, replaceOpenPdfMeasurements, swapPdfMeasurement } from '@/services/pdf/pdfWorkspace';
+import { calibratePage, createPdfSource, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, nextMeasurementNumber, replaceOpenPdfMeasurements } from '@/services/pdf/pdfWorkspace';
+import { storePdfMeasurement } from '@/services/pdf/storeMeasurement';
 import { pdfLinkUnit } from '@/services/quantity/quantityOrigin';
 import { formatUnit } from '@/i18n/formatUnit';
 import { getNumberLocale } from '@/utils/formatting';
@@ -132,14 +133,9 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
     if (!source) return;
     changeWorkspace(w => ({ ...w, sources: w.sources.map(s => s.id === source.id ? change(s) : s) }));
   }
-  /** Add, change or remove (null) one measurement, as one undo step together with the rows that follow it. */
   function putMeasurement(id: string, measurement: SavedPdfMeasurement | null, undoLabel: string) {
-    const state = useAppStore.getState();
-    if (readOnly || !source || state.activeDocumentId !== documentId) return;
-    const swapped = swapPdfMeasurement(state.schedule.pdfWorkspace, { sourceId: source.id, id, measurement });
-    if (!swapped) return;
-    state.pushHistory(state.items, undoLabel, undefined, { pdfMeasurement: swapped.back });
-    changeWorkspace(() => swapped.workspace);
+    if (readOnly || !source || useAppStore.getState().activeDocumentId !== documentId) return;
+    storePdfMeasurement(source.id, id, measurement, undoLabel);
   }
 
   const viewKey = `${documentId}:${source?.id ?? ''}`;

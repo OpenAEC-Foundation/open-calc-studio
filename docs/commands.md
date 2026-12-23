@@ -30,7 +30,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 
 | Command | Parameters | What |
 |---|---|---|
-| `edit.undo` |  | Take the last change of the rows back. Labour rates, currency and variants go with it, and a measurement that the person made on a drawing. Project text, a drawing itself and spreadsheets do not (sheet.undo). |
+| `edit.undo` |  | Take the last change of the rows back. Labour rates, currency and variants go with it, and making, changing or removing one measurement on a drawing. Project text, a drawing itself, its scale, imported measurements and spreadsheets do not (sheet.undo). |
 | `edit.redo` |  | Do the change again that edit.undo took back. |
 | `edit.copy` | ids | Copy rows, with everything below them, for edit.paste. They go to the clipboard of the app, in place of what the person had there, not to the one of the computer. |
 | `edit.cut` | ids | Cut rows, with everything below them: edit.paste moves them, also to another estimate. They stay where they are until then. |

@@ -255,6 +255,36 @@ describe('commands', () => {
     expect((await run('drawing.calibrate', { id: 'pdf', page: 1, points: [{ x: 0, y: 0 }, { x: 100, y: 0 }], meters: 5 })).measurements).toEqual([measured]);
     expect(await refused('drawing.measure', { id: 'pdf', page: 1, kind: 'count', points: [] })).toContain('points');
   });
+
+  it('making and removing a measurement is one undo step each, also when a row follows it', async () => {
+    const steps = () => store().undoStack.length;
+    const measure = (kind: 'count' | 'length', ...xs: number[]) => run('drawing.measure', { id: 'pdf', page: 1, kind, points: xs.map(x => ({ x, y: 1 })) });
+    await measure('count', 1, 9);
+    expect(steps()).toBe(1);
+    await run('edit.undo');
+    expect(source().measurements).toEqual([]);
+    // 100 points on the paper are 5 m. A row with the total of all lengths changes together with every length.
+    await run('drawing.calibrate', { id: 'pdf', page: 1, points: [{ x: 0, y: 0 }, { x: 100, y: 0 }], meters: 5 });
+    const first = await measure('length', 0, 40);
+    applyQuantityLink(row, { source: 'pdf', measurementId: '', kind: 'sum-length' }, 2, 'link');
+    const before = steps();
+    const second = await measure('length', 0, 60);
+    expect(steps()).toBe(before + 1);
+    expect(item().quantity).toBeCloseTo(5);
+    await run('edit.undo');
+    expect(source().measurements.map(m => m.id)).toEqual([first.id]);
+    expect(item().quantity).toBeCloseTo(2);
+    await run('edit.redo');
+    expect(source().measurements.map(m => m.id)).toEqual([first.id, second.id]);
+    expect(item().quantity).toBeCloseTo(5);
+    await run('drawing.removeMeasurement', { id: 'pdf', measurementId: first.id });
+    expect(steps()).toBe(before + 2);
+    expect(item().quantity).toBeCloseTo(3);
+    await run('edit.undo');
+    expect(source().measurements.map(m => m.id)).toEqual([first.id, second.id]);
+    expect(item().quantity).toBeCloseTo(5);
+    expect(steps()).toBe(before + 1);
+  });
 });
 
 describe('saving', () => {

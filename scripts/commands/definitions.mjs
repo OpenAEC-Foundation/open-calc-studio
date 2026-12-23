@@ -85,7 +85,7 @@ export const commands = [
     { fileName: about(name, 'With the extension.'), dataBase64: base64, format: optional(oneOf('cuf', 'tradxml', 'rsx', 's01', 'sufx', 'rsu')) }, changes],
   ['file.export', 'Write a copy of the estimate to a file: native (its own format, or IFCX when the path ends in .ifcx), ifc (cost structure) or for another program. wpcalc needs the Windows Access driver.',
     { path, format: oneOf('native', 'ifc', 'bc3', 'onlv', 'cuf', 'tradxml', 'rsx', 'tenderSchedule', 'wpcalc'), overwrite }, { changes: true, desktopOnly: true }],
-  ['edit.undo', 'Take the last change of the rows back. Labour rates, currency and variants go with it, and a measurement that the person made on a drawing. Project text, a drawing itself and spreadsheets do not (sheet.undo).', {}, changes],
+  ['edit.undo', 'Take the last change of the rows back. Labour rates, currency and variants go with it, and making, changing or removing one measurement on a drawing. Project text, a drawing itself, its scale, imported measurements and spreadsheets do not (sheet.undo).', {}, changes],
   ['edit.redo', 'Do the change again that edit.undo took back.', {}, changes],
   ['edit.copy', 'Copy rows, with everything below them, for edit.paste. They go to the clipboard of the app, in place of what the person had there, not to the one of the computer.', { ids: some(text) }, screen],
   ['edit.cut', 'Cut rows, with everything below them: edit.paste moves them, also to another estimate. They stay where they are until then.', { ids: some(text) }, screen],
