@@ -96,6 +96,8 @@ describe('compleet project in IFCX', () => {
       for (const item of schedule.budgetExchange!.snapshot) { delete item.workReferences; delete item.quantityPerParent; }
       delete schedule.offers;
       delete schedule.reportSignatures;
+      // De bron per meetregel (#161) kwam er na 2026.52.0 bij.
+      for (const item of [...items, ...schedule.budgetExchange!.snapshot]) for (const line of item.measurementLines ?? []) delete line.link;
     }
     expect(withoutEmpty(back)).toEqual(withoutEmpty(expected));
     expect(canSaveInPlace('a.ifcx', text)).toBe(true);

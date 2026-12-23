@@ -376,7 +376,22 @@
       "cylinderMantle": "Cilindermantel",
       "cone": "Kegel",
       "sphere": "Bol"
-    }
+    },
+    "copyLines": "Regels kopiëren ({{count}})",
+    "pasteLinesBelow": "Gekopieerde regels hieronder plakken",
+    "pasteLines": "Meetregels plakken",
+    "pasteLinesUndo": "Meetregels plakken",
+    "pasteFrozenRefs": "Een formule verwees naar een regel die niet mee gekopieerd is; daar staat nu het getal.",
+    "pasteDroppedColumns": "Getallen in eigen kolommen die bij deze post niet meer passen zijn weggelaten.",
+    "linkSource": "{{field}} koppelen aan een tekening, model of werkblad…",
+    "linkSourceAny": "Koppelen aan een tekening, model of werkblad…",
+    "openSource": "Naar de bron",
+    "unlinkSource": "Koppeling weghalen (getal blijft)",
+    "linkUndo": "Meetregel koppelen",
+    "unlinkUndo": "Koppeling van meetregel weghalen",
+    "linkedHint": "{{field}} komt uit {{source}}. Klik om de bron te openen.",
+    "linkedCellHint": "Dit getal komt uit de bron ({{badge}}). Wil je zelf een getal typen, haal dan eerst de koppeling weg (rechtsklik).",
+    "sourceMissing": "De bron is niet meer te vinden. Het laatste getal blijft staan."
   },
   "wageAboveZero": "Vul een uurloon boven 0 in."
 }

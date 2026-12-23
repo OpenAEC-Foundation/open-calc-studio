@@ -57,7 +57,9 @@ export function withoutProject({ schedule: from, items: rows }: Estimate, name: 
     const copy: CostItem = {
       ...EMPTY_ROW, ...pick(row, ROW_FIELDS), id: ids.get(row.id)!, parentId: (row.parentId && ids.get(row.parentId)) || null, ifcGuid: generateIfcGuid(),
     };
-    if (copy.measurementLines) copy.measurementLines = remapPostReferences(copy.measurementLines, ids);
+    if (copy.measurementLines) {
+      copy.measurementLines = remapPostReferences(copy.measurementLines, ids).map(({ link: _link, ...line }) => line);
+    }
     // The quantity of a markup row is its percentage.
     return keepQuantities || copy.rowType === 'chapter' || isStagartRowType(copy.rowType) ? copy : { ...withoutMeasurementLines(copy), quantity: null };
   });

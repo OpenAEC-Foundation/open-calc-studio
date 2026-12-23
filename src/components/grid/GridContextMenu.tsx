@@ -7,6 +7,8 @@ import { isFooterRow } from '@/services/grid/gridRows';
 import { variantItems } from '@/services/grid/variantScope';
 import { canHaveMeasurementLines, hasMeasurementLines } from '@/services/measurement/measurementLines';
 import { MEASUREMENT_VIEWS } from './MeasurementLinesBlock';
+import { measurementClip } from '@/services/measurement/measurementClipboard';
+import { pasteMeasurementClip } from '@/services/measurement/measurementPaste';
 import { reducedRateUnavailable } from '@/services/project/projectCountry';
 import { countryName } from '@/utils/countries';
 import { assignBranch } from '@/services/grid/branchAssignment';
@@ -199,6 +201,13 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     return active.some((line) => line.rowType === 'regel' && !!line.parentId && parents.has(line.parentId));
   })();
 
+  // Gekopieerde meetregels (#161) achteraan bij deze post.
+  const handlePasteMeasurementLines = () => {
+    onClose();
+    confirmThen(!!(item.excelLink || item.quantityLink) && t('grid:measurement.dropLinkConfirm'),
+      () => { pasteMeasurementClip(item.id, t('grid:measurement.pasteLinesUndo')); });
+  };
+
   // Btw-tarief per onderdeel: hoofdstukken, posten en regels. Kinderen erven
   // het tarief van hun ouder (default hoog).
   const canSetBtw = ['chapter', 'begrotingspost', 'bewakingspost', 'regel'].includes(item.rowType);
@@ -270,6 +279,7 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
       hasMeasurementLines(item)
         ? { label: t('grid:measurement.removeLines'), action: handleRemoveMeasurementLines }
         : { label: t('grid:measurement.addLines'), action: handleAddMeasurementLines },
+      ...(measurementClip() ? [{ label: t('grid:measurement.pasteLines'), action: handlePasteMeasurementLines }] : []),
     ] : []),
     ...(canSetBtw ? [
       { label: '-' },

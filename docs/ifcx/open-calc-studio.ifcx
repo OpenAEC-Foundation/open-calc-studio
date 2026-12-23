@@ -671,6 +671,75 @@
                         "dataType": "Real",
                         "optional": true
                       },
+                      "source": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "source": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "spreadsheet",
+                                  "pdf",
+                                  "ifc"
+                                ]
+                              }
+                            },
+                            "sheet": {
+                              "dataType": "Reference",
+                              "optional": true
+                            },
+                            "cell": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "measurement": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "measure": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "length",
+                                  "area",
+                                  "sumOfLengths",
+                                  "sumOfAreas"
+                                ]
+                              },
+                              "optional": true
+                            },
+                            "takeoffEntry": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "modelQuantity": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "volume",
+                                  "area",
+                                  "length",
+                                  "count"
+                                ]
+                              },
+                              "optional": true
+                            },
+                            "dimension": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "count",
+                                  "length",
+                                  "width",
+                                  "height"
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
                       "result": {
                         "dataType": "Real",
                         "optional": true

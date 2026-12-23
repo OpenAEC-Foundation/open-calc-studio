@@ -376,7 +376,22 @@
       "cylinderMantle": "Hengerpalást",
       "cone": "Kúp",
       "sphere": "Gömb"
-    }
+    },
+    "copyLines": "Sorok másolása ({{count}})",
+    "pasteLinesBelow": "Másolt sorok beillesztése alá",
+    "pasteLines": "Felmérési sorok beillesztése",
+    "pasteLinesUndo": "Felmérési sorok beillesztése",
+    "pasteFrozenRefs": "Egy képlet nem másolt sorra hivatkozott; ez az érték most rögzített szám.",
+    "pasteDroppedColumns": "A saját oszlopok azon értékei, amelyek már nem férnek el ebben a tételben, kimaradtak.",
+    "linkSource": "{{field}} csatolása rajzhoz, modellhez vagy munkalaphoz…",
+    "linkSourceAny": "Csatolás rajzhoz, modellhez vagy munkalaphoz…",
+    "openSource": "Ugrás a forráshoz",
+    "unlinkSource": "Csatolás törlése (az érték marad)",
+    "linkUndo": "Felmérési sor csatolása",
+    "unlinkUndo": "Felmérési sor csatolásának törlése",
+    "linkedHint": "{{field}} forrása: {{source}}. Kattintson a forrás megnyitásához.",
+    "linkedCellHint": "Ez az érték a forrásból jön ({{badge}}). Saját érték beírásához először törölje a csatolást (jobb kattintás).",
+    "sourceMissing": "A forrás már nem található. Az utolsó érték megmarad."
   },
   "wageAboveZero": "Adjon meg 0-nál nagyobb órabért."
 }

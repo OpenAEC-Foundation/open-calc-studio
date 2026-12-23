@@ -1,6 +1,6 @@
 import { useAppStore } from '@/state/appStore';
 import type { QuantityLink } from '@/types/costModel';
-import { getQuantityOrigin, pdfLinkUnit } from './quantityOrigin';
+import { getQuantityOrigin, pdfLinkUnit, resolveQuantityOrigin } from './quantityOrigin';
 import { uiText } from '@/i18n/uiText';
 
 /** Link a row's quantity to a source in one undo step. A PDF link also sets the unit
@@ -14,13 +14,20 @@ export function applyQuantityLink(itemId: string, link: QuantityLink, value: num
 }
 
 export async function openQuantitySource(itemId: string, sourceIndex = 0) {
-  const state = useAppStore.getState(), documentId = state.activeDocumentId;
+  const state = useAppStore.getState();
   const item = state.items.find(item => item.id === itemId);
   if (!item) throw Error(uiText('origin.itemMissing', 'The estimate row no longer exists.'));
   const origin = getQuantityOrigin(item, state), link = item.quantityLink;
   if (!link || origin.status === 'missing') throw Error(uiText('origin.sourceMissing', 'The source is unavailable. The last known quantity has been retained.'));
+  return openLinkSource(link, sourceIndex);
+}
+
+/** Open the drawing, model or sheet a link points to: of a row's quantity or of one measurement line (#161). */
+export async function openLinkSource(link: QuantityLink, sourceIndex = 0) {
+  const state = useAppStore.getState(), documentId = state.activeDocumentId;
   if (link.source === 'pdf') {
-    const source = origin.sources[sourceIndex];
+    const resolved = resolveQuantityOrigin(link, state);
+    const source = resolved?.sources[sourceIndex];
     if (!source) throw Error(uiText('origin.sourceMissing', 'The source is unavailable. The last known quantity has been retained.'));
     state.setSchedule({ pdfWorkspace: { ...state.schedule.pdfWorkspace!, activeSourceId: source.id } });
     useAppStore.setState({ pdfTargetMeasurementId: source.measurementId ?? null, pdfPage: source.page ?? 1 });
@@ -28,6 +35,7 @@ export async function openQuantitySource(itemId: string, sourceIndex = 0) {
     return { view: 'pdf', sourceId: source.id, page: source.page };
   }
   if (link.source === 'spreadsheet') {
+    if (!state.subSheets.some(sheet => sheet.id === link.sheetId)) throw Error(uiText('origin.sourceMissing', 'The source is unavailable. The last known quantity has been retained.'));
     state.setActiveSubSheet(link.sheetId);
     useAppStore.setState({ sheetTargetCell: { sheetId: link.sheetId, cellRef: link.cellRef.toUpperCase() } });
     state.setActiveContentTab('spreadsheet');

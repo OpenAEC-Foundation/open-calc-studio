@@ -376,7 +376,22 @@
       "cylinderMantle": "Permukaan silinder",
       "cone": "Kon",
       "sphere": "Sfera"
-    }
+    },
+    "copyLines": "Salin baris ({{count}})",
+    "pasteLinesBelow": "Tampal baris yang disalin di bawah",
+    "pasteLines": "Tampal baris ukuran",
+    "pasteLinesUndo": "Tampal baris ukuran",
+    "pasteFrozenRefs": "Satu formula merujuk kepada baris yang tidak disalin; nilai itu kini nombor tetap.",
+    "pasteDroppedColumns": "Nilai dalam lajur sendiri yang tidak lagi muat dalam item ini telah ditinggalkan.",
+    "linkSource": "Pautkan {{field}} ke lukisan, model atau helaian…",
+    "linkSourceAny": "Pautkan ke lukisan, model atau helaian…",
+    "openSource": "Pergi ke sumber",
+    "unlinkSource": "Buang pautan (nilai kekal)",
+    "linkUndo": "Pautkan baris ukuran",
+    "unlinkUndo": "Buang pautan baris ukuran",
+    "linkedHint": "{{field}} datang daripada {{source}}. Klik untuk membuka sumber.",
+    "linkedCellHint": "Nilai ini datang daripada sumber ({{badge}}). Untuk menaip nilai, buang pautan dahulu (klik kanan).",
+    "sourceMissing": "Sumber tidak lagi ditemui. Nilai terakhir dikekalkan."
   },
   "wageAboveZero": "Masukkan upah sejam melebihi 0."
 }

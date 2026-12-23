@@ -72,6 +72,14 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   **Rapportage → Eigenschappen** kies je de plaats, de namen en of er ook een
   vak komt voor wie goedkeurt en voor de opdrachtgever. Werkt in de PDF en in
   de afdruk vanuit de browser.
+- **Meetregels kopiëren en per regel koppelen** (#161, idee van Juan): kies regels
+  met Ctrl+klik of Shift+klik en kopieer ze met Ctrl+C of via rechtsklik; plak ze
+  bij een andere post met Ctrl+V in een meetregel, via rechtsklik op een regel of
+  via het menu van de post. Formules, vormen en eigen kolommen gaan mee. Via
+  rechtsklik koppel je ook één vak van een regel aan een PDF-meting, een
+  IFC-hoeveelheid of een cel van een werkblad: de regel toont de bron, klikken
+  opent hem, en het getal volgt als de bron verandert. "Koppeling weghalen" laat
+  het getal staan.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de
