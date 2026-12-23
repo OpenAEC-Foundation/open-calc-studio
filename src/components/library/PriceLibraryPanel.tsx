@@ -11,6 +11,7 @@ import { OWN_LIBRARY_FILE_TYPES } from '@/services/pricing/ownLibraryImport';
 import { ownLibraryImportedMessage } from '@/services/pricing/installOwnLibrary';
 import { importOwnLibraryFile } from './importOwnLibraryFile';
 import { countryName, countryOptions } from '@/utils/countries';
+import { confirmDialog } from '@/utils/confirmDialog';
 
 /** Own libraries on this computer, live. */
 export function useOwnLibraries(): OwnLibraryInfo[] {
@@ -88,7 +89,7 @@ export const PriceLibraryPanel: React.FC<{ onChange: () => void; onMessage: (mes
   };
 
   const remove = async (library: OwnLibraryInfo) => {
-    if (!window.confirm(uiText('pricing.ownRemoveConfirm', 'Remove “{{name}}” from this computer? Rows in estimates keep their prices; estimates that use it will say it is missing.', { name: library.name }))) return;
+    if (!await confirmDialog(uiText('pricing.ownRemoveConfirm', 'Remove “{{name}}” from this computer? Rows in estimates keep their prices; estimates that use it will say it is missing.', { name: library.name }))) return;
     try {
       await removeOwnLibrary(library.id);
       toggleLibrary(ownLibraryKey(library.id), false);

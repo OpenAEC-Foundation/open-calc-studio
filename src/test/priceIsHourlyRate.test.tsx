@@ -13,7 +13,7 @@ import { GridCell } from '@/components/grid/GridCell';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { priceAddsToRate, priceIsHourlyRate, regelParts } from '@/services/calculation/regelParts';
 import type { CostItem } from '@/types/costModel';
-import { askHourLine, convertToHourLine, withHourLineEdit } from '@/components/grid/hourLineChoice';
+import { convertToHourLine, hourLineChange, withHourLineEdit } from '@/components/grid/hourLineChoice';
 import i18next from '@/i18n/config';
 import { useGridNavigation } from '@/components/grid/useGridNavigation';
 import { missingHoursPerUnit } from '@/services/calculation/hourLine';
@@ -274,12 +274,11 @@ describe('UI-2 hour line: the paths Fable found (#173)', () => {
     expect(item(id).normQuantity).toBe(1);
   });
 
-  it('the double-click path (askHourLine + convertToHourLine) asks and converts the same way', () => {
+  it('the double-click path (hourLineChange + convertToHourLine) asks and converts the same way', () => {
     const id = mk({ resourceType: 'materiaal', normUnitPrice: 5, unit: 'uur', tariefGroep: 'A' });
-    const ask = vi.spyOn(window, 'confirm').mockReturnValue(true);
-    const choice = askHourLine(item(id), withHourLineEdit(item(id), 'resource-select', 'arbeid'), s().schedule);
-    expect(choice).toBe('convert');
-    expect(ask).toHaveBeenCalledOnce();
+    const change = hourLineChange(item(id), withHourLineEdit(item(id), 'resource-select', 'arbeid'), s().schedule);
+    expect(change.convert).toBe(true);
+    expect(change.question).toBeTruthy();
     s().updateItem(id, 'resourceType', 'arbeid');
     convertToHourLine(id);
     expect(item(id).normQuantity).toBe(1);

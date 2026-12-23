@@ -37,7 +37,8 @@ import { useEditingMeasurementPost } from './measurementEditing';
 import { MeasurementLinesBlock, MEASUREMENT_TRAILING, MEASUREMENT_VIEWS, measurementBlockHeight, measurementMinWidth } from './MeasurementLinesBlock';
 import { hasMeasurementLines } from '@/services/measurement/measurementLines';
 import TariefChoiceDialog from './TariefChoiceDialog';
-import { askHourLine, convertToHourLine, withHourLineEdit } from './hourLineChoice';
+import { convertToHourLine, hourLineChange, withHourLineEdit } from './hourLineChoice';
+import { confirmThen } from '@/utils/confirmDialog';
 
 const HEADER_HEIGHT = ROW_HEIGHT * 2;
 
@@ -355,11 +356,12 @@ export const CostGrid: React.FC = () => {
       if (gridView === 'wpcalc' && item.rowType === 'regel' && RESOURCE_COL_MAP[colDef.key]) {
         // Wordt het arbeid in uren met een uurloon: zelfde vraag als bij typen (#173).
         const resourceType = RESOURCE_COL_MAP[colDef.key];
-        const hourLine = askHourLine(item, withHourLineEdit(item, 'resource-select', resourceType), useAppStore.getState().schedule);
-        if (hourLine === 'cancel') return;
-        pushHistory(items, t('changeResourceType'));
-        updateItem(item.id, 'resourceType', resourceType);
-        if (hourLine === 'convert') convertToHourLine(item.id);
+        const hourLine = hourLineChange(item, withHourLineEdit(item, 'resource-select', resourceType), useAppStore.getState().schedule);
+        confirmThen(hourLine.question, () => {
+          pushHistory(items, t('changeResourceType'));
+          updateItem(item.id, 'resourceType', resourceType);
+          if (hourLine.convert) convertToHourLine(item.id);
+        });
         return;
       }
 
