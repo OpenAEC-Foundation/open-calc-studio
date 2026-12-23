@@ -67,6 +67,8 @@ jobs:
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib reports::measurements::tests --features tauri/custom-protocol
       - name: Test the Spanish project documents (issue 161)
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib reports::project_document::tests --features tauri/custom-protocol
+      - name: Test all reports, with the payment certificate and the state of the work (issue 46)
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib reports:: --features tauri/custom-protocol
       - name: Build full native library and application
         run: cargo build --manifest-path src-tauri/Cargo.toml --lib --bin open-calc-studio --features tauri/custom-protocol
       - run: node scripts/package-native.mjs
