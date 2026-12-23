@@ -326,7 +326,8 @@ select.oa-field.hm-select { width: 100%; max-width: 180px; padding-left: 6px; pa
 .hm-table:has(tr.hm-dragging) { user-select: none; cursor: grabbing; }
 .hm-table:has(tr.hm-dragging) .hm-grip { cursor: grabbing; }
 .hm-grip:hover { color: var(--oa-text); }
-.hm-input.hm-input-name { flex: 1; min-width: 0; text-align: start; font-family: inherit; }
+/* A name that does not fit ends in "…" (full text on hover, and while typing). */
+.hm-input.hm-input-name { flex: 1; min-width: 0; text-align: start; font-family: inherit; text-overflow: ellipsis; }
 .hm-input.hm-input-name:not(:hover):not(:focus) { border-color: transparent; background: transparent; }
 /* Remove: shows when the row is pointed at or has the focus; always on touch screens. */
 .hm-remove {
