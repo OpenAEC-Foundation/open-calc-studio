@@ -213,7 +213,7 @@ describe('naast het grid', () => {
     expect(node.querySelector('tfoot .split-col-total')?.textContent).toBe('157.50');
     expect(m.units).toBe(2); // de regel en zijn post, niet de andere rijen
     await act(async () => store().setSchedule({ currency: 'JPY' }));
-    expect([...node.querySelectorAll('tbody .split-col-price')].map((e) => e.textContent).filter(Boolean)).toEqual(['10', '10', '10', '10']);
+    expect([...node.querySelectorAll('tbody .split-col-price')].map((e) => e.textContent).filter(Boolean)).toEqual(['70', '30', '20', '30']);
     await act(async () => { await changeLanguage('nl'); });
     expect(node.querySelector('tbody tr:nth-child(3) .split-col-unit')?.textContent).toBe('st');
   });
