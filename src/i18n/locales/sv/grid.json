@@ -375,5 +375,22 @@
       "cone": "Kon",
       "sphere": "Klot"
     }
+  },
+  "work": {
+    "title": "Koppla aktivitet",
+    "label": "Aktivitet",
+    "search": "Sök på namn, källa eller byggnadsdel",
+    "onlySelected": "Endast valda byggnadsdelar ({{count}})",
+    "empty": "Det här projektet har inga aktiviteter ännu.",
+    "noMatch": "Inget hittades.",
+    "fromModel": "Följer modellkopplingen",
+    "elements": "Byggnadsdelar ({{count}})",
+    "planning": "Tidplan",
+    "items": "Poster",
+    "part": "Endast en del av aktiviteten",
+    "replaces": "Detta ersätter den nuvarande kopplingen: {{names}}",
+    "add": "Ny aktivitet",
+    "name": "Namn",
+    "unlink": "Ta bort koppling till aktivitet"
   }
 }

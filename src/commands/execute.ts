@@ -21,7 +21,7 @@ import { sameValue } from './sameValue';
 /** What is saved with an estimate. */
 const CONTENT = ['items', 'schedule', 'offerte', 'projectInfo', 'companyInfo', 'subSheets', 'snapshots'] as const satisfies readonly (keyof AppStore)[];
 /** What an undo step takes back besides the rows and the rates. */
-const WITH_UNDO = ['currency', 'measurementDecimals', 'branches', 'branchesEnabled'] as const satisfies readonly (keyof CostSchedule)[];
+const WITH_UNDO = ['currency', 'measurementDecimals', 'branches', 'branchesEnabled', 'ifcx'] as const satisfies readonly (keyof CostSchedule)[];
 /** These change something else than the estimate: the app, a library on this computer, or a file outside it. */
 const OUTSIDE_ESTIMATE = /^(code|settings|workspace)\.|^(file\.(export|save)|library\.import|library\.rename|report\.savePdf)$/;
 /** After this many milliseconds no next command is started: whoever asked gives up after 90 s, and would not hear what did run. */

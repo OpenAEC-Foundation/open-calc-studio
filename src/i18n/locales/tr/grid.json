@@ -375,5 +375,22 @@
       "cone": "Koni",
       "sphere": "Küre"
     }
+  },
+  "work": {
+    "title": "İş bağla",
+    "label": "İş",
+    "search": "Ada, kaynağa veya elemana göre ara",
+    "onlySelected": "Yalnızca seçili elemanlar ({{count}})",
+    "empty": "Bu projede henüz iş yok.",
+    "noMatch": "Hiçbir şey bulunamadı.",
+    "fromModel": "Model bağlantısını izler",
+    "elements": "Elemanlar ({{count}})",
+    "planning": "İş programı",
+    "items": "Pozlar",
+    "part": "Bu işin yalnızca bir bölümü",
+    "replaces": "Bu, geçerli bağlantının yerini alır: {{names}}",
+    "add": "Yeni iş",
+    "name": "Ad",
+    "unlink": "İş bağlantısını kaldır"
   }
 }

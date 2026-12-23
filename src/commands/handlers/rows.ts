@@ -270,6 +270,7 @@ function setMeasurements({ id, lines }: { id: string; lines: GivenLine[] }) {
 
 const withMeasurements = (item: CostItem) => ({
   ...rowOutput(counted([item])[0], true),
+  ...(item.workReferences?.length ? { works: item.workReferences.map(({ work, elements }) => ({ workId: work, ...(elements ? { elements } : {}) })) } : {}),
   ...(hasMeasurementLines(item) ? { measurementLines: measurementsOutput(item, store().items, measurementDecimalsOf(store().schedule)) } : {}),
 });
 

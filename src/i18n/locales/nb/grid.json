@@ -375,5 +375,22 @@
       "cone": "Kjegle",
       "sphere": "Kule"
     }
+  },
+  "work": {
+    "title": "Koble til aktivitet",
+    "label": "Aktivitet",
+    "search": "Søk etter navn, kilde eller bygningsdel",
+    "onlySelected": "Bare valgte bygningsdeler ({{count}})",
+    "empty": "Dette prosjektet har ingen aktiviteter ennå.",
+    "noMatch": "Ingenting funnet.",
+    "fromModel": "Følger modellkoblingen",
+    "elements": "Bygningsdeler ({{count}})",
+    "planning": "Fremdriftsplan",
+    "items": "Poster",
+    "part": "Bare en del av denne aktiviteten",
+    "replaces": "Dette erstatter den nåværende koblingen: {{names}}",
+    "add": "Ny aktivitet",
+    "name": "Navn",
+    "unlink": "Fjern kobling til aktivitet"
   }
 }

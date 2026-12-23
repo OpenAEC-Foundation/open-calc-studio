@@ -6,6 +6,7 @@ import { uiText } from '@/i18n/uiText';
 import { createDefaultItems, createDefaultSchedule } from '@/data/defaultBudget';
 import { assertComplete } from '@/services/ifcx/readProject';
 import { baseOf, canAddEstimateTo, canSaveInPlace, withIfcxSource, withoutMark } from '@/services/ifcx/ifcxFile';
+import { worksInFile } from '@/services/ifcx/projectWorks';
 import { isIfcxExchangeJson } from '@/services/importers/ifcxDetection';
 import { importIfcx } from '@/services/importers/ifcxImporter';
 import { serializeDocument } from './documentSnapshot';
@@ -76,6 +77,9 @@ function openIfcxExchange(json: string, fileName: string, filePath: string | nul
     const id = crypto.randomUUID();
     useAppStore.getState().addDocument({ id, filePath, fileName, isModified: false, items: createDefaultItems() });
     result.warnings = [uiText('files.ifcxNoEstimate', 'There is no estimate in this file yet. What you make is saved in it, and everything already in the file stays.')];
+    // De werkzaamheden van bijvoorbeeld een planning, zodat een post ze kan kiezen (#249).
+    const works = worksInFile(json);
+    if (works.length > 0) useAppStore.getState().setSchedule({ ifcx: { works } });
     keepForeignFile(id, json);
     report?.(result);
     return id;

@@ -375,5 +375,22 @@
       "cone": "Kužeľ",
       "sphere": "Guľa"
     }
+  },
+  "work": {
+    "title": "Prepojiť činnosť",
+    "label": "Činnosť",
+    "search": "Hľadať podľa názvu, zdroja alebo prvku",
+    "onlySelected": "Iba vybrané prvky ({{count}})",
+    "empty": "Tento projekt zatiaľ nemá žiadne činnosti.",
+    "noMatch": "Nič sa nenašlo.",
+    "fromModel": "Riadi sa väzbou na model",
+    "elements": "Prvky ({{count}})",
+    "planning": "Harmonogram",
+    "items": "Položky",
+    "part": "Iba časť tejto činnosti",
+    "replaces": "Týmto sa nahradí súčasná väzba: {{names}}",
+    "add": "Nová činnosť",
+    "name": "Názov",
+    "unlink": "Zrušiť väzbu na činnosť"
   }
 }

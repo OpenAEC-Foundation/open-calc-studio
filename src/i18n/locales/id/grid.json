@@ -375,5 +375,22 @@
       "cone": "Kerucut",
       "sphere": "Bola"
     }
+  },
+  "work": {
+    "title": "Tautkan pekerjaan",
+    "label": "Pekerjaan",
+    "search": "Cari menurut nama, sumber, atau elemen",
+    "onlySelected": "Hanya elemen yang dipilih ({{count}})",
+    "empty": "Proyek ini belum memiliki pekerjaan.",
+    "noMatch": "Tidak ada yang ditemukan.",
+    "fromModel": "Mengikuti tautan model",
+    "elements": "Elemen ({{count}})",
+    "planning": "Jadwal",
+    "items": "Item",
+    "part": "Hanya sebagian dari pekerjaan ini",
+    "replaces": "Ini menggantikan tautan saat ini: {{names}}",
+    "add": "Pekerjaan baru",
+    "name": "Nama",
+    "unlink": "Lepas tautan pekerjaan"
   }
 }

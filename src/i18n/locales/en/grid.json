@@ -375,5 +375,22 @@
       "cone": "Cone",
       "sphere": "Sphere"
     }
+  },
+  "work": {
+    "title": "Link work activity",
+    "label": "Work activity",
+    "search": "Search by name, source or element",
+    "onlySelected": "Only selected elements ({{count}})",
+    "empty": "This project has no work activities yet.",
+    "noMatch": "Nothing found.",
+    "fromModel": "Follows the model link",
+    "elements": "Elements ({{count}})",
+    "planning": "Planning",
+    "items": "Items",
+    "part": "Only part of this activity",
+    "replaces": "This replaces the current link: {{names}}",
+    "add": "New work activity",
+    "name": "Name",
+    "unlink": "Unlink work activity"
   }
 }

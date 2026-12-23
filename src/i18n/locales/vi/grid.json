@@ -375,5 +375,22 @@
       "cone": "Hình nón",
       "sphere": "Hình cầu"
     }
+  },
+  "work": {
+    "title": "Liên kết công việc",
+    "label": "Công việc",
+    "search": "Tìm theo tên, nguồn hoặc cấu kiện",
+    "onlySelected": "Chỉ các cấu kiện đã chọn ({{count}})",
+    "empty": "Dự án này chưa có công việc nào.",
+    "noMatch": "Không tìm thấy gì.",
+    "fromModel": "Theo liên kết với mô hình",
+    "elements": "Cấu kiện ({{count}})",
+    "planning": "Tiến độ",
+    "items": "Hạng mục",
+    "part": "Chỉ một phần của công việc này",
+    "replaces": "Thao tác này thay thế liên kết hiện tại: {{names}}",
+    "add": "Công việc mới",
+    "name": "Tên",
+    "unlink": "Bỏ liên kết công việc"
   }
 }

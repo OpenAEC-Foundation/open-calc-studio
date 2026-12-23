@@ -375,5 +375,22 @@
       "cone": "Stożek",
       "sphere": "Kula"
     }
+  },
+  "work": {
+    "title": "Powiąż robotę",
+    "label": "Robota",
+    "search": "Szukaj według nazwy, źródła lub elementu",
+    "onlySelected": "Tylko wybrane elementy ({{count}})",
+    "empty": "W tym projekcie nie ma jeszcze robót.",
+    "noMatch": "Nic nie znaleziono.",
+    "fromModel": "Zgodna z powiązaniem z modelem",
+    "elements": "Elementy ({{count}})",
+    "planning": "Harmonogram",
+    "items": "Pozycje",
+    "part": "Tylko część tej roboty",
+    "replaces": "To zastępuje obecne powiązanie: {{names}}",
+    "add": "Nowa robota",
+    "name": "Nazwa",
+    "unlink": "Usuń powiązanie z robotą"
   }
 }

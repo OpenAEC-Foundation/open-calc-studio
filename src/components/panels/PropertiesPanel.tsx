@@ -9,6 +9,7 @@ import type { FieldChange } from '@/types/costModel';
 import './panels.css';
 import { QuantityOriginCard } from '@/components/common/QuantityOriginCard';
 import { PriceOriginCard } from '@/components/common/PriceOriginCard';
+import { WorkLinkRow } from './WorkLinkRow';
 
 
 // OpenAEC section label style (JetBrains Mono, uppercase, amber on light)
@@ -171,6 +172,7 @@ export const PropertiesPanel: React.FC = () => {
             <div className="prop-label">{t('code')}</div>
             <div className="prop-value">{item.code || '-'}</div>
           </div>
+          <WorkLinkRow item={item} />
           <div style={{ marginBottom: 8 }}>
             <label className="prop-label" htmlFor={notesId} style={{ display: 'block' }}>{t('notes')}</label>
             <textarea

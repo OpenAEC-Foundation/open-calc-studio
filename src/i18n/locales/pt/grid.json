@@ -375,5 +375,22 @@
       "cone": "Cone",
       "sphere": "Esfera"
     }
+  },
+  "work": {
+    "title": "Ligar atividade",
+    "label": "Atividade",
+    "search": "Procurar por nome, origem ou elemento",
+    "onlySelected": "Apenas elementos selecionados ({{count}})",
+    "empty": "Este projeto ainda não tem atividades.",
+    "noMatch": "Nada encontrado.",
+    "fromModel": "Segue a ligação ao modelo",
+    "elements": "Elementos ({{count}})",
+    "planning": "Planeamento",
+    "items": "Artigos",
+    "part": "Apenas uma parte desta atividade",
+    "replaces": "Isto substitui a ligação atual: {{names}}",
+    "add": "Nova atividade",
+    "name": "Nome",
+    "unlink": "Desligar atividade"
   }
 }

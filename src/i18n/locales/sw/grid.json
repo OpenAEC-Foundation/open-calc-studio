@@ -375,5 +375,22 @@
       "cone": "Koni",
       "sphere": "Tufe"
     }
+  },
+  "work": {
+    "title": "Unganisha kazi",
+    "label": "Kazi",
+    "search": "Tafuta kwa jina, chanzo au sehemu",
+    "onlySelected": "Sehemu zilizochaguliwa pekee ({{count}})",
+    "empty": "Mradi huu bado hauna kazi.",
+    "noMatch": "Hakuna kilichopatikana.",
+    "fromModel": "Hufuata kiungo cha modeli",
+    "elements": "Sehemu za jengo ({{count}})",
+    "planning": "Ratiba",
+    "items": "Vipengee",
+    "part": "Sehemu tu ya kazi hii",
+    "replaces": "Hii inachukua nafasi ya kiungo cha sasa: {{names}}",
+    "add": "Kazi mpya",
+    "name": "Jina",
+    "unlink": "Tenganisha kazi"
   }
 }

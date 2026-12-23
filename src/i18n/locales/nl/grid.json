@@ -375,5 +375,22 @@
       "cone": "Kegel",
       "sphere": "Bol"
     }
+  },
+  "work": {
+    "title": "Werkzaamheid koppelen",
+    "label": "Werkzaamheid",
+    "search": "Zoek op naam, bron of bouwdeel",
+    "onlySelected": "Alleen geselecteerde bouwdelen ({{count}})",
+    "empty": "Dit project heeft nog geen werkzaamheden.",
+    "noMatch": "Niets gevonden.",
+    "fromModel": "Volgt de modelkoppeling",
+    "elements": "Bouwdelen ({{count}})",
+    "planning": "Planning",
+    "items": "Posten",
+    "part": "Alleen een deel van deze werkzaamheid",
+    "replaces": "Dit vervangt de huidige koppeling: {{names}}",
+    "add": "Nieuwe werkzaamheid",
+    "name": "Naam",
+    "unlink": "Werkzaamheid ontkoppelen"
   }
 }

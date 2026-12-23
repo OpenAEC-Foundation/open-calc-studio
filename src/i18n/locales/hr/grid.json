@@ -375,5 +375,22 @@
       "cone": "Stožac",
       "sphere": "Kugla"
     }
+  },
+  "work": {
+    "title": "Poveži aktivnost",
+    "label": "Aktivnost",
+    "search": "Traži po nazivu, izvoru ili elementu",
+    "onlySelected": "Samo odabrani elementi ({{count}})",
+    "empty": "Ovaj projekt još nema aktivnosti.",
+    "noMatch": "Ništa nije pronađeno.",
+    "fromModel": "Prati poveznicu s modelom",
+    "elements": "Elementi ({{count}})",
+    "planning": "Vremenski plan",
+    "items": "Stavke",
+    "part": "Samo dio ove aktivnosti",
+    "replaces": "Ovo zamjenjuje trenutačnu poveznicu: {{names}}",
+    "add": "Nova aktivnost",
+    "name": "Naziv",
+    "unlink": "Ukloni poveznicu s aktivnošću"
   }
 }

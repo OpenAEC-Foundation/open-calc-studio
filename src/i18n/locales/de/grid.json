@@ -375,5 +375,22 @@
       "cone": "Kegel",
       "sphere": "Kugel"
     }
+  },
+  "work": {
+    "title": "Arbeit verknüpfen",
+    "label": "Arbeit",
+    "search": "Nach Name, Quelle oder Bauteil suchen",
+    "onlySelected": "Nur ausgewählte Bauteile ({{count}})",
+    "empty": "Dieses Projekt hat noch keine Arbeiten.",
+    "noMatch": "Nichts gefunden.",
+    "fromModel": "Folgt der Modellverknüpfung",
+    "elements": "Bauteile ({{count}})",
+    "planning": "Terminplan",
+    "items": "Positionen",
+    "part": "Nur ein Teil dieser Arbeit",
+    "replaces": "Dies ersetzt die aktuelle Verknüpfung: {{names}}",
+    "add": "Neue Arbeit",
+    "name": "Name",
+    "unlink": "Verknüpfung mit der Arbeit aufheben"
   }
 }

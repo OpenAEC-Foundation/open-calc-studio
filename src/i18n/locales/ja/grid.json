@@ -375,5 +375,22 @@
       "cone": "円錐",
       "sphere": "球"
     }
+  },
+  "work": {
+    "title": "作業をリンク",
+    "label": "作業",
+    "search": "名称、出所、部材で検索",
+    "onlySelected": "選択した部材のみ（{{count}}）",
+    "empty": "このプロジェクトにはまだ作業がありません。",
+    "noMatch": "見つかりませんでした。",
+    "fromModel": "モデルのリンクに従う",
+    "elements": "部材（{{count}}）",
+    "planning": "工程",
+    "items": "項目",
+    "part": "この作業の一部のみ",
+    "replaces": "現在のリンクを置き換えます：{{names}}",
+    "add": "新しい作業",
+    "name": "名称",
+    "unlink": "作業のリンクを解除"
   }
 }

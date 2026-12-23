@@ -28,6 +28,7 @@ import type { CostItem, ExcelLink, Branch } from '@/types/costModel';
 const EMPTY_BRANCHES: Branch[] = [];
 import ExcelCellPicker from '@/components/common/ExcelCellPicker';
 import { QuantityPicker } from '@/components/common/QuantityPicker';
+import { LinkWorkDialog } from '@/components/common/LinkWorkDialog';
 import { applyQuantityLink } from '@/services/quantity/quantitySourceActions';
 import { CodePickerModal } from './CodePickerModal';
 import type { CodeEntry } from '@/data/codeLibrary';
@@ -100,6 +101,7 @@ export const CostGrid: React.FC = () => {
   const [draggingIds, setDraggingIds] = useState<Set<string>>(new Set());
   const [excelPickerItem, setExcelPickerItem] = useState<CostItem | null>(null);
   const [quantityLinkItem, setQuantityLinkItem] = useState<CostItem | null>(null);
+  const [linkWorkItem, setLinkWorkItem] = useState<CostItem | null>(null);
   const [codePickerItem, setCodePickerItem] = useState<CostItem | null>(null);
 
   const activeBranchId = useAppStore(s => s.schedule.activeBranchId);
@@ -723,6 +725,7 @@ export const CostGrid: React.FC = () => {
             onClose={() => setContextMenu(null)}
             onExcelLink={(item) => { setContextMenu(null); setExcelPickerItem(item); }}
             onQuantityLink={(item) => { setContextMenu(null); setQuantityLinkItem(item); }}
+            onLinkWork={(item) => { setContextMenu(null); setLinkWorkItem(item); }}
           />
         )}
       </div>
@@ -751,6 +754,7 @@ export const CostGrid: React.FC = () => {
           }}
         />
       )}
+      {linkWorkItem && <LinkWorkDialog rowId={linkWorkItem.id} onClose={() => setLinkWorkItem(null)} />}
       <CodePickerModal open={!!codePickerItem} onClose={closeCodePicker} onPick={handlePickCode} />
     </div>
   );

@@ -4,3 +4,4 @@ verification/onorm-a2063/*.onlb -text
 
 # Ook hier telt elke byte: opslaan zonder wijziging geeft hetzelfde bestand.
 src/test/fixtures/shared.ifcx -text
+src/test/fixtures/heiwerk.ifcx -text
