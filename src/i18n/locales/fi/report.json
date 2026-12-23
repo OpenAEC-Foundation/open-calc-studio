@@ -203,6 +203,10 @@
     "listadoRecursos": "Resurssiluettelo",
     "amountInWords": "Kustannusarvio on yhteensä {{words}}",
     "otherResources": "Muut resurssit",
-    "resourcesTotal": "Resurssit yhteensä"
+    "resourcesTotal": "Resurssit yhteensä",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Laatinut",
+    "signApproved": "Hyväksynyt",
+    "signClient": "Tilaaja"
   }
 }

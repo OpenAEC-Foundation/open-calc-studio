@@ -179,7 +179,15 @@
     "docPresupuesto": "अनुमान",
     "docResumen": "अनुमान का सारांश",
     "docJustificacionPrecios": "मूल्य औचित्य",
-    "docListadoRecursos": "संसाधन सूची"
+    "docListadoRecursos": "संसाधन सूची",
+    "propSignatures": "Resumen के नीचे हस्ताक्षर",
+    "propSignaturesHelp": "स्पेनिश दस्तावेज़ Resumen (सारांश) के अंत में स्थान, तिथि और हस्ताक्षर।",
+    "propPlaceDate": "स्थान और तिथि",
+    "propPlace": "स्थान",
+    "propPrepared": "तैयारकर्ता",
+    "propApproved": "अनुमोदनकर्ता",
+    "propClient": "ग्राहक",
+    "propName": "नाम"
   },
   "view": {
     "zoom": "ज़ूम",

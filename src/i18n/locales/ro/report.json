@@ -203,6 +203,10 @@
     "listadoRecursos": "Lista de resurse",
     "amountInWords": "Devizul se ridică la {{words}}",
     "otherResources": "Alte resurse",
-    "resourcesTotal": "Total resurse"
+    "resourcesTotal": "Total resurse",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Întocmit de",
+    "signApproved": "Aprobat de",
+    "signClient": "Beneficiarul"
   }
 }

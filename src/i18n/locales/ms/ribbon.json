@@ -179,7 +179,15 @@
     "docPresupuesto": "Anggaran",
     "docResumen": "Ringkasan anggaran",
     "docJustificacionPrecios": "Justifikasi harga",
-    "docListadoRecursos": "Senarai sumber"
+    "docListadoRecursos": "Senarai sumber",
+    "propSignatures": "Tandatangan di bawah Resumen",
+    "propSignaturesHelp": "Tempat, tarikh dan tandatangan di hujung dokumen Sepanyol Resumen (ringkasan).",
+    "propPlaceDate": "Tempat dan tarikh",
+    "propPlace": "Tempat",
+    "propPrepared": "Disediakan oleh",
+    "propApproved": "Diluluskan oleh",
+    "propClient": "Klien",
+    "propName": "Nama"
   },
   "view": {
     "zoom": "Zum",

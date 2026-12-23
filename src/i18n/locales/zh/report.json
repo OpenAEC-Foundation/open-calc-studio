@@ -203,6 +203,10 @@
     "listadoRecursos": "资源清单",
     "amountInWords": "预算总额为{{words}}",
     "otherResources": "其他资源",
-    "resourcesTotal": "资源合计"
+    "resourcesTotal": "资源合计",
+    "placeDate": "{{place}}，{{date}}",
+    "signPrepared": "编制",
+    "signApproved": "审核",
+    "signClient": "业主"
   }
 }

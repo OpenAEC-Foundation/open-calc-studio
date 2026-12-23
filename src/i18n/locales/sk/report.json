@@ -203,6 +203,10 @@
     "listadoRecursos": "Zoznam zdrojov",
     "amountInWords": "Rozpočet predstavuje {{words}}",
     "otherResources": "Ostatné zdroje",
-    "resourcesTotal": "Spolu zdroje"
+    "resourcesTotal": "Spolu zdroje",
+    "placeDate": "V {{place}} dňa {{date}}",
+    "signPrepared": "Vypracoval",
+    "signApproved": "Schválil",
+    "signClient": "Objednávateľ"
   }
 }

@@ -179,7 +179,15 @@
     "docPresupuesto": "Begroting",
     "docResumen": "Samenvatting begroting",
     "docJustificacionPrecios": "Prijsverantwoording",
-    "docListadoRecursos": "Middelenlijst"
+    "docListadoRecursos": "Middelenlijst",
+    "propSignatures": "Ondertekening onder het Resumen",
+    "propSignaturesHelp": "Plaats, datum en handtekeningen aan het eind van het Spaanse document Resumen (samenvatting).",
+    "propPlaceDate": "Plaats en datum",
+    "propPlace": "Plaats",
+    "propPrepared": "Opgesteld door",
+    "propApproved": "Goedgekeurd door",
+    "propClient": "Opdrachtgever",
+    "propName": "Naam"
   },
   "view": {
     "zoom": "Zoom",

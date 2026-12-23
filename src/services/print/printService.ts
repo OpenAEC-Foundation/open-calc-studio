@@ -12,7 +12,7 @@ import { buildMeasurementSheet } from '@/services/measurement/measurementSheet';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import { MEASUREMENT_SHEET_COLUMNS, MEASUREMENT_SHEET_CSS, measurementSheetRowsHtml } from './measurementSheetHtml';
 import { reportShowsSettlementMarks } from '@/services/project/settlementMarks';
-import { buildProjectDocument, isProjectDocumentView, PROJECT_DOCUMENT_CSS, projectDocumentRowsHtml } from '@/services/report/projectDocuments';
+import { buildProjectDocument, isProjectDocumentView, PROJECT_DOCUMENT_CSS, projectDocumentRowsHtml, projectDocumentSignaturesHtml } from '@/services/report/projectDocuments';
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -604,6 +604,7 @@ ${companyInfo?.logoRight ? `<img class="report-logo-right" src="${companyInfo.lo
   <thead><tr>${headers}</tr></thead>
   <tbody>${tableRows}</tbody>
 </table>
+${projectDocument ? projectDocumentSignaturesHtml(projectDocument) : ''}
 <div class="footer">
   <span>Open Calc Studio - ${escapeHtml(schedule.name || t('views.budget'))}</span>
   <span>${today}</span>

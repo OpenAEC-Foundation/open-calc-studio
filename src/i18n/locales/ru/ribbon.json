@@ -181,7 +181,15 @@
     "docPresupuesto": "Смета",
     "docResumen": "Сводка по смете",
     "docJustificacionPrecios": "Обоснование цен",
-    "docListadoRecursos": "Перечень ресурсов"
+    "docListadoRecursos": "Перечень ресурсов",
+    "propSignatures": "Подписи под Resumen",
+    "propSignaturesHelp": "Место, дата и подписи в конце испанского документа Resumen (сводка).",
+    "propPlaceDate": "Место и дата",
+    "propPlace": "Место",
+    "propPrepared": "Составил",
+    "propApproved": "Утвердил",
+    "propClient": "Заказчик",
+    "propName": "Имя"
   },
   "view": {
     "zoom": "Масштаб",

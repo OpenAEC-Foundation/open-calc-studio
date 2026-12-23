@@ -203,6 +203,10 @@
     "listadoRecursos": "Lista de recursos",
     "amountInWords": "O orçamento ascende a {{words}}",
     "otherResources": "Outros recursos",
-    "resourcesTotal": "Total de recursos"
+    "resourcesTotal": "Total de recursos",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Elaborado por",
+    "signApproved": "Aprovado por",
+    "signClient": "O cliente"
   }
 }

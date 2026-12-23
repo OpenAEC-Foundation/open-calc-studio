@@ -3305,6 +3305,86 @@
               },
               "reportHeaderLineColor": {
                 "type": "string"
+              },
+              "reportSignatures": {
+                "type": "object",
+                "properties": {
+                  "placeDate": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          false
+                        ]
+                      },
+                      {
+                        "enum": [
+                          true
+                        ]
+                      }
+                    ]
+                  },
+                  "place": {
+                    "type": "string"
+                  },
+                  "prepared": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          false
+                        ]
+                      },
+                      {
+                        "enum": [
+                          true
+                        ]
+                      }
+                    ]
+                  },
+                  "preparedBy": {
+                    "type": "string"
+                  },
+                  "approved": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          false
+                        ]
+                      },
+                      {
+                        "enum": [
+                          true
+                        ]
+                      }
+                    ]
+                  },
+                  "approvedBy": {
+                    "type": "string"
+                  },
+                  "client": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          false
+                        ]
+                      },
+                      {
+                        "enum": [
+                          true
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "placeDate",
+                  "place",
+                  "prepared",
+                  "preparedBy",
+                  "approved",
+                  "approvedBy",
+                  "client"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [],
@@ -17953,6 +18033,86 @@
                   },
                   "reportHeaderLineColor": {
                     "type": "string"
+                  },
+                  "reportSignatures": {
+                    "type": "object",
+                    "properties": {
+                      "placeDate": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      },
+                      "place": {
+                        "type": "string"
+                      },
+                      "prepared": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      },
+                      "preparedBy": {
+                        "type": "string"
+                      },
+                      "approved": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      },
+                      "approvedBy": {
+                        "type": "string"
+                      },
+                      "client": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "placeDate",
+                      "place",
+                      "prepared",
+                      "preparedBy",
+                      "approved",
+                      "approvedBy",
+                      "client"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -21889,6 +22049,86 @@
                   },
                   "reportHeaderLineColor": {
                     "type": "string"
+                  },
+                  "reportSignatures": {
+                    "type": "object",
+                    "properties": {
+                      "placeDate": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      },
+                      "place": {
+                        "type": "string"
+                      },
+                      "prepared": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      },
+                      "preparedBy": {
+                        "type": "string"
+                      },
+                      "approved": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      },
+                      "approvedBy": {
+                        "type": "string"
+                      },
+                      "client": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "placeDate",
+                      "place",
+                      "prepared",
+                      "preparedBy",
+                      "approved",
+                      "approvedBy",
+                      "client"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -26650,6 +26890,86 @@
                     },
                     "reportHeaderLineColor": {
                       "type": "string"
+                    },
+                    "reportSignatures": {
+                      "type": "object",
+                      "properties": {
+                        "placeDate": {
+                          "anyOf": [
+                            {
+                              "enum": [
+                                false
+                              ]
+                            },
+                            {
+                              "enum": [
+                                true
+                              ]
+                            }
+                          ]
+                        },
+                        "place": {
+                          "type": "string"
+                        },
+                        "prepared": {
+                          "anyOf": [
+                            {
+                              "enum": [
+                                false
+                              ]
+                            },
+                            {
+                              "enum": [
+                                true
+                              ]
+                            }
+                          ]
+                        },
+                        "preparedBy": {
+                          "type": "string"
+                        },
+                        "approved": {
+                          "anyOf": [
+                            {
+                              "enum": [
+                                false
+                              ]
+                            },
+                            {
+                              "enum": [
+                                true
+                              ]
+                            }
+                          ]
+                        },
+                        "approvedBy": {
+                          "type": "string"
+                        },
+                        "client": {
+                          "anyOf": [
+                            {
+                              "enum": [
+                                false
+                              ]
+                            },
+                            {
+                              "enum": [
+                                true
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "placeDate",
+                        "place",
+                        "prepared",
+                        "preparedBy",
+                        "approved",
+                        "approvedBy",
+                        "client"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -32933,6 +33253,86 @@
                   },
                   "reportHeaderLineColor": {
                     "type": "string"
+                  },
+                  "reportSignatures": {
+                    "type": "object",
+                    "properties": {
+                      "placeDate": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      },
+                      "place": {
+                        "type": "string"
+                      },
+                      "prepared": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      },
+                      "preparedBy": {
+                        "type": "string"
+                      },
+                      "approved": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      },
+                      "approvedBy": {
+                        "type": "string"
+                      },
+                      "client": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "placeDate",
+                      "place",
+                      "prepared",
+                      "preparedBy",
+                      "approved",
+                      "approvedBy",
+                      "client"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -39713,6 +40113,86 @@
                   },
                   "reportHeaderLineColor": {
                     "type": "string"
+                  },
+                  "reportSignatures": {
+                    "type": "object",
+                    "properties": {
+                      "placeDate": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      },
+                      "place": {
+                        "type": "string"
+                      },
+                      "prepared": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      },
+                      "preparedBy": {
+                        "type": "string"
+                      },
+                      "approved": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      },
+                      "approvedBy": {
+                        "type": "string"
+                      },
+                      "client": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "placeDate",
+                      "place",
+                      "prepared",
+                      "preparedBy",
+                      "approved",
+                      "approvedBy",
+                      "client"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [

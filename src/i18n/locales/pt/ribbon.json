@@ -179,7 +179,15 @@
     "docPresupuesto": "Orçamento",
     "docResumen": "Resumo do orçamento",
     "docJustificacionPrecios": "Justificação de preços",
-    "docListadoRecursos": "Lista de recursos"
+    "docListadoRecursos": "Lista de recursos",
+    "propSignatures": "Assinaturas no Resumen",
+    "propSignaturesHelp": "Local, data e assinaturas no final do documento espanhol Resumen (resumo).",
+    "propPlaceDate": "Local e data",
+    "propPlace": "Local",
+    "propPrepared": "Elaborado por",
+    "propApproved": "Aprovado por",
+    "propClient": "Cliente",
+    "propName": "Nome"
   },
   "view": {
     "zoom": "Zoom",

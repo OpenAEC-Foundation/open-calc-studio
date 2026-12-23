@@ -179,7 +179,15 @@
     "docPresupuesto": "برآورد",
     "docResumen": "خلاصه برآورد",
     "docJustificacionPrecios": "توجیه قیمت",
-    "docListadoRecursos": "فهرست منابع"
+    "docListadoRecursos": "فهرست منابع",
+    "propSignatures": "امضاها زیر Resumen",
+    "propSignaturesHelp": "مکان، تاریخ و امضاها در پایان سند اسپانیایی Resumen (خلاصه).",
+    "propPlaceDate": "مکان و تاریخ",
+    "propPlace": "مکان",
+    "propPrepared": "تهیه‌کننده",
+    "propApproved": "تأییدکننده",
+    "propClient": "کارفرما",
+    "propName": "نام"
   },
   "view": {
     "zoom": "بزرگ‌نمایی",

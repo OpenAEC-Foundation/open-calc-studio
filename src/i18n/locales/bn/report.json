@@ -203,6 +203,10 @@
     "listadoRecursos": "সম্পদ তালিকা",
     "amountInWords": "প্রাক্কলনের পরিমাণ {{words}}",
     "otherResources": "অন্যান্য সম্পদ",
-    "resourcesTotal": "মোট সম্পদ"
+    "resourcesTotal": "মোট সম্পদ",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "প্রস্তুতকারী",
+    "signApproved": "অনুমোদনকারী",
+    "signClient": "গ্রাহক"
   }
 }

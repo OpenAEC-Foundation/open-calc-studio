@@ -203,6 +203,10 @@
     "listadoRecursos": "資源一覧",
     "amountInWords": "見積額は{{words}}です",
     "otherResources": "その他の資源",
-    "resourcesTotal": "資源合計"
+    "resourcesTotal": "資源合計",
+    "placeDate": "{{place}}、{{date}}",
+    "signPrepared": "作成者",
+    "signApproved": "承認者",
+    "signClient": "発注者"
   }
 }

@@ -203,6 +203,10 @@
     "listadoRecursos": "Danh sách tài nguyên",
     "amountInWords": "Dự toán có giá trị {{words}}",
     "otherResources": "Tài nguyên khác",
-    "resourcesTotal": "Tổng tài nguyên"
+    "resourcesTotal": "Tổng tài nguyên",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Người lập",
+    "signApproved": "Người duyệt",
+    "signClient": "Chủ đầu tư"
   }
 }

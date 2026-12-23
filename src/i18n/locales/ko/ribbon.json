@@ -179,7 +179,15 @@
     "docPresupuesto": "견적",
     "docResumen": "견적 요약",
     "docJustificacionPrecios": "단가 근거",
-    "docListadoRecursos": "자원 목록"
+    "docListadoRecursos": "자원 목록",
+    "propSignatures": "Resumen 하단 서명",
+    "propSignaturesHelp": "스페인 문서 Resumen(요약) 끝에 장소, 날짜 및 서명을 넣습니다.",
+    "propPlaceDate": "장소 및 날짜",
+    "propPlace": "장소",
+    "propPrepared": "작성자",
+    "propApproved": "승인자",
+    "propClient": "발주자",
+    "propName": "이름"
   },
   "view": {
     "zoom": "확대/축소",

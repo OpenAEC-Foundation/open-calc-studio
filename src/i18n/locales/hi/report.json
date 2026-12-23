@@ -203,6 +203,10 @@
     "listadoRecursos": "संसाधन सूची",
     "amountInWords": "अनुमान की राशि {{words}} है",
     "otherResources": "अन्य संसाधन",
-    "resourcesTotal": "कुल संसाधन"
+    "resourcesTotal": "कुल संसाधन",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "तैयारकर्ता",
+    "signApproved": "अनुमोदनकर्ता",
+    "signClient": "ग्राहक"
   }
 }

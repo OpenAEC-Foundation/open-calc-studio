@@ -180,7 +180,15 @@
     "docPresupuesto": "Deviz",
     "docResumen": "Recapitulația devizului",
     "docJustificacionPrecios": "Justificarea prețurilor",
-    "docListadoRecursos": "Lista de resurse"
+    "docListadoRecursos": "Lista de resurse",
+    "propSignatures": "Semnături sub Resumen",
+    "propSignaturesHelp": "Locul, data și semnăturile la sfârșitul documentului spaniol Resumen (rezumat).",
+    "propPlaceDate": "Loc și dată",
+    "propPlace": "Loc",
+    "propPrepared": "Întocmit de",
+    "propApproved": "Aprobat de",
+    "propClient": "Beneficiar",
+    "propName": "Nume"
   },
   "view": {
     "zoom": "Zoom",

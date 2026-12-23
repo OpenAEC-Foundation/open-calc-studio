@@ -203,6 +203,10 @@
     "listadoRecursos": "وسائل کی فہرست",
     "amountInWords": "تخمینہ {{words}} بنتا ہے",
     "otherResources": "دیگر وسائل",
-    "resourcesTotal": "کل وسائل"
+    "resourcesTotal": "کل وسائل",
+    "placeDate": "{{place}}، {{date}}",
+    "signPrepared": "تیار کنندہ",
+    "signApproved": "منظور کنندہ",
+    "signClient": "مالک"
   }
 }

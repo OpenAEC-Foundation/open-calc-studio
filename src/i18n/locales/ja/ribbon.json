@@ -179,7 +179,15 @@
     "docPresupuesto": "見積",
     "docResumen": "見積要約",
     "docJustificacionPrecios": "単価根拠",
-    "docListadoRecursos": "資源一覧"
+    "docListadoRecursos": "資源一覧",
+    "propSignatures": "Resumen の署名欄",
+    "propSignaturesHelp": "スペインの書類 Resumen（総括表）の末尾に場所、日付、署名を入れます。",
+    "propPlaceDate": "場所と日付",
+    "propPlace": "場所",
+    "propPrepared": "作成者",
+    "propApproved": "承認者",
+    "propClient": "発注者",
+    "propName": "氏名"
   },
   "view": {
     "zoom": "ズーム",

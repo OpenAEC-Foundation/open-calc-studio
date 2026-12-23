@@ -181,7 +181,15 @@
     "docPresupuesto": "ການປະເມີນລາຄາ",
     "docResumen": "ສະຫຼຸບການປະເມີນລາຄາ",
     "docJustificacionPrecios": "ການຊີ້ແຈງລາຄາ",
-    "docListadoRecursos": "ລາຍການຊັບພະຍາກອນ"
+    "docListadoRecursos": "ລາຍການຊັບພະຍາກອນ",
+    "propSignatures": "ລາຍເຊັນທ້າຍ Resumen",
+    "propSignaturesHelp": "ສະຖານທີ່, ວັນທີ ແລະ ລາຍເຊັນທ້າຍເອກະສານພາສາສະເປນ Resumen (ສະຫຼຸບ).",
+    "propPlaceDate": "ສະຖານທີ່ ແລະ ວັນທີ",
+    "propPlace": "ສະຖານທີ່",
+    "propPrepared": "ຜູ້ກະກຽມ",
+    "propApproved": "ຜູ້ອະນຸມັດ",
+    "propClient": "ລູກຄ້າ",
+    "propName": "ຊື່"
   },
   "view": {
     "zoom": "ຂະຫຍາຍ/ຫຍໍ້",

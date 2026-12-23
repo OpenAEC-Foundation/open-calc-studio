@@ -203,6 +203,10 @@
     "listadoRecursos": "Resurslista",
     "amountInWords": "Kalkylen uppgår till {{words}}",
     "otherResources": "Övriga resurser",
-    "resourcesTotal": "Summa resurser"
+    "resourcesTotal": "Summa resurser",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Upprättad av",
+    "signApproved": "Godkänd av",
+    "signClient": "Beställaren"
   }
 }

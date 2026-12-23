@@ -183,7 +183,15 @@
     "docPresupuesto": "التقدير",
     "docResumen": "ملخص التقدير",
     "docJustificacionPrecios": "تبرير الأسعار",
-    "docListadoRecursos": "قائمة الموارد"
+    "docListadoRecursos": "قائمة الموارد",
+    "propSignatures": "التوقيعات أسفل Resumen",
+    "propSignaturesHelp": "المكان والتاريخ والتوقيعات في نهاية مستند Resumen الإسباني (الملخص).",
+    "propPlaceDate": "المكان والتاريخ",
+    "propPlace": "المكان",
+    "propPrepared": "أعدّه",
+    "propApproved": "اعتمده",
+    "propClient": "صاحب العمل",
+    "propName": "الاسم"
   },
   "view": {
     "zoom": "التكبير",

@@ -95,6 +95,7 @@ describe('compleet project in IFCX', () => {
       for (const item of items) { delete item.workReferences; delete item.quantityPerParent; }
       for (const item of schedule.budgetExchange!.snapshot) { delete item.workReferences; delete item.quantityPerParent; }
       delete schedule.offers;
+      delete schedule.reportSignatures;
     }
     expect(withoutEmpty(back)).toEqual(withoutEmpty(expected));
     expect(canSaveInPlace('a.ifcx', text)).toBe(true);

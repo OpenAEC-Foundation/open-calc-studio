@@ -80,6 +80,7 @@ export function fullSchedule(id: string): Required<CostSchedule> {
     branchesEnabled: true, activeBranchId: 'variant-b',
     reportLogoPreset: 'custom', changeTrackingSince: '2026-12-01T00:00:00.000Z', changeDisplayMode: 'cell', reportShowChanges: true,
     reportChapterTotalsOnly: false, reportShowVerrekenbaar: false, reportAmountsSubtotalsOnly: true, reportHeaderHeightMm: 9.5, reportHeaderLineColor: '#D97706',
+    reportSignatures: { placeDate: true, place: 'Madrid', prepared: true, preparedBy: '', approved: true, approvedBy: 'Ana Ruiz', client: false },
     priceRounding: { line: 3, unitPrice: 2, total: 0 }, measurementDecimals: 0,
     offers: [
       { id: 'offer-1', name: 'Subcontractor A.xlsx', chosen: true, lines: [

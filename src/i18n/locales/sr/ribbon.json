@@ -180,7 +180,15 @@
     "docPresupuesto": "Predračun",
     "docResumen": "Rekapitulacija predračuna",
     "docJustificacionPrecios": "Obrazloženje cena",
-    "docListadoRecursos": "Spisak resursa"
+    "docListadoRecursos": "Spisak resursa",
+    "propSignatures": "Потписи испод Resumen",
+    "propSignaturesHelp": "Место, датум и потписи на крају шпанског документа Resumen (сажетак).",
+    "propPlaceDate": "Место и датум",
+    "propPlace": "Место",
+    "propPrepared": "Израдио",
+    "propApproved": "Одобрио",
+    "propClient": "Наручилац",
+    "propName": "Име"
   },
   "view": {
     "zoom": "Увеличање",

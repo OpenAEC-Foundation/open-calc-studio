@@ -203,6 +203,10 @@
     "listadoRecursos": "Ressourceliste",
     "amountInWords": "Overslaget udgør {{words}}",
     "otherResources": "Øvrige ressourcer",
-    "resourcesTotal": "Ressourcer i alt"
+    "resourcesTotal": "Ressourcer i alt",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Udarbejdet af",
+    "signApproved": "Godkendt af",
+    "signClient": "Bygherren"
   }
 }

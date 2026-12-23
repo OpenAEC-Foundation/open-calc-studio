@@ -179,7 +179,15 @@
     "docPresupuesto": "Költségvetés",
     "docResumen": "Költségvetési összesítő",
     "docJustificacionPrecios": "Ár-indoklás",
-    "docListadoRecursos": "Erőforráslista"
+    "docListadoRecursos": "Erőforráslista",
+    "propSignatures": "Aláírások a Resumen alatt",
+    "propSignaturesHelp": "Hely, dátum és aláírások a spanyol Resumen (összesítő) dokumentum végén.",
+    "propPlaceDate": "Hely és dátum",
+    "propPlace": "Hely",
+    "propPrepared": "Készítette",
+    "propApproved": "Jóváhagyta",
+    "propClient": "Megrendelő",
+    "propName": "Név"
   },
   "view": {
     "zoom": "Nagyítás",

@@ -66,6 +66,12 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   worden gemarkeerd. Vergeten sluithaakjes worden bij Enter aangevuld
   (`=SUM(A1:A3` wordt `=SUM(A1:A3)`). Een nieuw blad heet in de taal van het
   programma, bijvoorbeeld "Sheet 2" of "Hoja 2".
+- **Ondertekening onder het Resumen** (#161, idee van Juan): het Spaanse
+  Resumen eindigt nu met plaats en datum ("En Madrid, a 22 de diciembre de
+  2026") en een vak om te tekenen voor wie de begroting opstelde. In
+  **Rapportage → Eigenschappen** kies je de plaats, de namen en of er ook een
+  vak komt voor wie goedkeurt en voor de opdrachtgever. Werkt in de PDF en in
+  de afdruk vanuit de browser.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de

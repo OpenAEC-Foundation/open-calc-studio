@@ -179,7 +179,15 @@
     "docPresupuesto": "Kustannusarvio",
     "docResumen": "Kustannusarvion yhteenveto",
     "docJustificacionPrecios": "Hintaperustelut",
-    "docListadoRecursos": "Resurssiluettelo"
+    "docListadoRecursos": "Resurssiluettelo",
+    "propSignatures": "Allekirjoitukset Resumen-asiakirjaan",
+    "propSignaturesHelp": "Paikka, päiväys ja allekirjoitukset espanjalaisen Resumen-asiakirjan (yhteenveto) loppuun.",
+    "propPlaceDate": "Paikka ja päiväys",
+    "propPlace": "Paikka",
+    "propPrepared": "Laatinut",
+    "propApproved": "Hyväksynyt",
+    "propClient": "Tilaaja",
+    "propName": "Nimi"
   },
   "view": {
     "zoom": "Zoomaus",

@@ -203,6 +203,10 @@
     "listadoRecursos": "Spisak resursa",
     "amountInWords": "Predračun iznosi {{words}}",
     "otherResources": "Ostali resursi",
-    "resourcesTotal": "Ukupno resursi"
+    "resourcesTotal": "Ukupno resursi",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Израдио",
+    "signApproved": "Одобрио",
+    "signClient": "Наручилац"
   }
 }

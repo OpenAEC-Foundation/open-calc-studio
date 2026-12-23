@@ -203,6 +203,10 @@
     "listadoRecursos": "Erőforráslista",
     "amountInWords": "A költségvetés összege {{words}}",
     "otherResources": "Egyéb erőforrások",
-    "resourcesTotal": "Erőforrások összesen"
+    "resourcesTotal": "Erőforrások összesen",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Készítette",
+    "signApproved": "Jóváhagyta",
+    "signClient": "Megrendelő"
   }
 }

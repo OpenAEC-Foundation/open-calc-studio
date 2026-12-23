@@ -203,6 +203,10 @@
     "listadoRecursos": "Списък на ресурсите",
     "amountInWords": "Сметката възлиза на {{words}}",
     "otherResources": "Други ресурси",
-    "resourcesTotal": "Общо ресурси"
+    "resourcesTotal": "Общо ресурси",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Изготвил",
+    "signApproved": "Одобрил",
+    "signClient": "Възложител"
   }
 }

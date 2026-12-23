@@ -203,6 +203,10 @@
     "listadoRecursos": "Llistat de recursos",
     "amountInWords": "Ascendeix el pressupost a la quantitat expressada de {{words}}",
     "otherResources": "Altres",
-    "resourcesTotal": "Total recursos"
+    "resourcesTotal": "Total recursos",
+    "placeDate": "A {{place}}, {{date}}",
+    "signPrepared": "Elaborat per",
+    "signApproved": "Aprovat per",
+    "signClient": "El client"
   }
 }

@@ -203,6 +203,10 @@
     "listadoRecursos": "Senarai sumber",
     "amountInWords": "Anggaran berjumlah {{words}}",
     "otherResources": "Sumber lain",
-    "resourcesTotal": "Jumlah sumber"
+    "resourcesTotal": "Jumlah sumber",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Disediakan oleh",
+    "signApproved": "Diluluskan oleh",
+    "signClient": "Klien"
   }
 }

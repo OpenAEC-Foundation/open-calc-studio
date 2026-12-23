@@ -179,7 +179,15 @@
     "docPresupuesto": "Προϋπολογισμός",
     "docResumen": "Περίληψη προϋπολογισμού",
     "docJustificacionPrecios": "Αιτιολόγηση τιμών",
-    "docListadoRecursos": "Κατάλογος πόρων"
+    "docListadoRecursos": "Κατάλογος πόρων",
+    "propSignatures": "Υπογραφές κάτω από το Resumen",
+    "propSignaturesHelp": "Τόπος, ημερομηνία και υπογραφές στο τέλος του ισπανικού εγγράφου Resumen (σύνοψη).",
+    "propPlaceDate": "Τόπος και ημερομηνία",
+    "propPlace": "Τόπος",
+    "propPrepared": "Συντάχθηκε από",
+    "propApproved": "Εγκρίθηκε από",
+    "propClient": "Εργοδότης",
+    "propName": "Όνομα"
   },
   "view": {
     "zoom": "Ζουμ",

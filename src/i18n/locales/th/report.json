@@ -203,6 +203,10 @@
     "listadoRecursos": "รายการทรัพยากร",
     "amountInWords": "ประมาณราคารวมเป็น {{words}}",
     "otherResources": "ทรัพยากรอื่น ๆ",
-    "resourcesTotal": "รวมทรัพยากร"
+    "resourcesTotal": "รวมทรัพยากร",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "ผู้จัดทำ",
+    "signApproved": "ผู้อนุมัติ",
+    "signClient": "ผู้ว่าจ้าง"
   }
 }

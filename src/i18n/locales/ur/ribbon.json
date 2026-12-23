@@ -179,7 +179,15 @@
     "docPresupuesto": "تخمینہ",
     "docResumen": "تخمینے کا خلاصہ",
     "docJustificacionPrecios": "قیمتوں کا جواز",
-    "docListadoRecursos": "وسائل کی فہرست"
+    "docListadoRecursos": "وسائل کی فہرست",
+    "propSignatures": "Resumen کے نیچے دستخط",
+    "propSignaturesHelp": "ہسپانوی دستاویز Resumen (خلاصہ) کے آخر میں جگہ، تاریخ اور دستخط۔",
+    "propPlaceDate": "جگہ اور تاریخ",
+    "propPlace": "جگہ",
+    "propPrepared": "تیار کنندہ",
+    "propApproved": "منظور کنندہ",
+    "propClient": "مالک",
+    "propName": "نام"
   },
   "view": {
     "zoom": "زوم",

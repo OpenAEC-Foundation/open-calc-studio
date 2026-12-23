@@ -203,6 +203,10 @@
     "listadoRecursos": "قائمة الموارد",
     "amountInWords": "يبلغ التقدير {{words}}",
     "otherResources": "موارد أخرى",
-    "resourcesTotal": "إجمالي الموارد"
+    "resourcesTotal": "إجمالي الموارد",
+    "placeDate": "{{place}}، {{date}}",
+    "signPrepared": "أعدّه",
+    "signApproved": "اعتمده",
+    "signClient": "صاحب العمل"
   }
 }

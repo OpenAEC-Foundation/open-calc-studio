@@ -179,7 +179,15 @@
     "docPresupuesto": "Keşif",
     "docResumen": "Keşif özeti",
     "docJustificacionPrecios": "Fiyat analizi",
-    "docListadoRecursos": "Kaynak listesi"
+    "docListadoRecursos": "Kaynak listesi",
+    "propSignatures": "Resumen altında imzalar",
+    "propSignaturesHelp": "İspanyol Resumen (özet) belgesinin sonunda yer, tarih ve imzalar.",
+    "propPlaceDate": "Yer ve tarih",
+    "propPlace": "Yer",
+    "propPrepared": "Hazırlayan",
+    "propApproved": "Onaylayan",
+    "propClient": "İşveren",
+    "propName": "Ad"
   },
   "view": {
     "zoom": "Yakınlaştırma",

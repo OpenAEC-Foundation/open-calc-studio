@@ -203,6 +203,10 @@
     "listadoRecursos": "Wykaz zasobów",
     "amountInWords": "Kosztorys wynosi {{words}}",
     "otherResources": "Pozostałe zasoby",
-    "resourcesTotal": "Razem zasoby"
+    "resourcesTotal": "Razem zasoby",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Sporządził",
+    "signApproved": "Zatwierdził",
+    "signClient": "Zamawiający"
   }
 }

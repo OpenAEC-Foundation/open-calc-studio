@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import Modal from "../common/Modal";
 import { ReportLogoSettings } from "../report/ReportLogoSettings";
+import { ReportSignaturesSettings } from "../report/ReportSignaturesSettings";
 import RibbonButton from "./RibbonButton";
 import RibbonGroup from "./RibbonGroup";
 import RibbonButtonStack from "./RibbonButtonStack";
@@ -39,7 +40,7 @@ import { variantCalculatedItems } from "@/services/grid/variantTotals";
 import type { ReportView } from "../../state/slices/uiSlice";
 import type { RibbonCommandId } from "./ribbonCommands";
 import { reportShowsSettlementMarks } from "../../services/project/settlementMarks";
-import { isProjectDocumentView, projectDocumentViewsFor, type ProjectDocumentView } from "../../services/report/projectDocumentViews";
+import { countryHasProjectDocuments, isProjectDocumentView, projectDocumentViewsFor, type ProjectDocumentView } from "../../services/report/projectDocumentViews";
 import { useMenuKeyboard } from "../../hooks/useMenuKeyboard";
 
 const REPORT_VIEWS: { value: ReportView; helpId: RibbonCommandId; labelKey: string; icon: string; titleKey: string }[] = [
@@ -360,6 +361,8 @@ export default function RapportageTab() {
               onClick={() => setSchedule({ reportHeaderHeightMm: undefined, reportHeaderLineColor: undefined })}
             >{t('rapportage.default')}</button>
           </div>
+          {/* Ondertekening onder het Resumen (#161): alleen waar de projectdocumenten in beeld zijn. */}
+          {countryHasProjectDocuments(schedule.country) && <ReportSignaturesSettings schedule={schedule} onChange={(reportSignatures) => setSchedule({ reportSignatures })} />}
         </div>
       </Modal>
     </div>

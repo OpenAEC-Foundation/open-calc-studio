@@ -203,6 +203,10 @@
     "listadoRecursos": "Daftar sumber daya",
     "amountInWords": "Estimasi berjumlah {{words}}",
     "otherResources": "Sumber daya lainnya",
-    "resourcesTotal": "Total sumber daya"
+    "resourcesTotal": "Total sumber daya",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Disusun oleh",
+    "signApproved": "Disetujui oleh",
+    "signClient": "Pemberi kerja"
   }
 }

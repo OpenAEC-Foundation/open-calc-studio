@@ -181,7 +181,15 @@
     "docPresupuesto": "Rozpočet",
     "docResumen": "Rekapitulácia rozpočtu",
     "docJustificacionPrecios": "Zdôvodnenie cien",
-    "docListadoRecursos": "Zoznam zdrojov"
+    "docListadoRecursos": "Zoznam zdrojov",
+    "propSignatures": "Podpisy pod Resumen",
+    "propSignaturesHelp": "Miesto, dátum a podpisy na konci španielskeho dokumentu Resumen (súhrn).",
+    "propPlaceDate": "Miesto a dátum",
+    "propPlace": "Miesto",
+    "propPrepared": "Vypracoval",
+    "propApproved": "Schválil",
+    "propClient": "Objednávateľ",
+    "propName": "Meno"
   },
   "view": {
     "zoom": "Priblíženie",
