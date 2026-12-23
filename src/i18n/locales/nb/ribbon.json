@@ -92,7 +92,9 @@
     "resourceType": "Kostnadstype",
     "resourceTypeTitle": "Vis eller skjul kolonnen Kostnadstype",
     "costRecipe": "Kostnadsoppskrift",
-    "costRecipeTitle": "Beregn kostnaden for én bygningsdel ut fra målene og sett den inn i kalkylen"
+    "costRecipeTitle": "Beregn kostnaden for én bygningsdel ut fra målene og sett den inn i kalkylen",
+    "resourcePrices": "Priser per ressurs",
+    "resourcePricesTitle": "Endre prisen på en ressurs én gang for hele kalkylen"
   },
   "budget": {
     "rows": "Linjer",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Excel-eksport",
     "projectGroup": "Prosjekt",
     "projectDocuments": "Prosjektdokumenter",
-    "projectDocumentsTitle": "Prosjektdokumenter for Spania og Mexico: mengdeberegning, kalkyle, sammendrag, prislister, prisbegrunnelse og ressursliste",
+    "projectDocumentsTitle": "Oversikter over kalkylen: ressursliste, største poster og kostnader per kapittel",
+    "docLargestItems": "Største poster",
+    "docChapterCosts": "Kostnader per kapittel",
     "docPresupuestoMediciones": "Kalkyle med mengdeberegning",
     "docCuadroPrecios1": "Prisliste nr. 1",
     "docCuadroPrecios2": "Prisliste nr. 2",

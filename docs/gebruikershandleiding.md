@@ -494,6 +494,10 @@ Dit kan ook via **Bestand › Importeren**, onder **Prijsbibliotheek**.
 
 Dit verandert alle prijzen in de begroting: prijs per middel, materiaal en arbeid. De staartpercentages blijven gelijk, en je kunt het ongedaan maken.
 
+### De prijs van één middel overal wijzigen
+
+Staat hetzelfde middel in veel posten, klik dan op het tabblad **Begroting** op **Prijzen per middel**. Elk middel staat één keer in de lijst, met het aantal regels, de totale hoeveelheid en de prijs. Typ een **Nieuwe prijs**, bekijk het nieuwe totaal onder de lijst en klik op **Toepassen**: alle regels met dat middel en die prijs veranderen, en je maakt het in één stap ongedaan. Regels met dezelfde code, omschrijving en eenheid maar een andere prijs zijn een eigen middel. Een prijs uit een bibliotheek wordt je eigen prijs, net als bij typen in het raster. Bij een regel met een prijs én loon verandert alleen de prijs; het loon blijft staan. Regels met alleen loon staan er niet bij: de tarieven van de groepen wijzig je bij **Uren & opslagen**, een eigen uurloon op de regel zelf. Een prijs op de begrotingspost zelf staat er ook niet bij. Met varianten veranderen alleen de regels van de gekozen variant; een regel die andere varianten ook gebruiken, verandert daar mee.
+
 ### Een bouwdeel uitrekenen met een kostenrecept
 
 Een kostenrecept rekent de kosten van één bouwdeel uit zijn maten, bijvoorbeeld een houten balklaag of een paal.
@@ -896,9 +900,23 @@ Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport d
 
 Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Zie [Varianten](#varianten).
 
-#### Projectdocumenten voor Spanje en Mexico
+#### Projectdocumenten
 
-Is het land van de begroting Spanje of Mexico, dan staat in de groep **Project** de knop **Projectdocumenten**. Die opent een lijst:
+In de groep **Project** opent de knop **Projectdocumenten** een lijst met overzichten:
+
+| Overzicht | Wat het toont |
+| --- | --- |
+| **Middelenlijst** | Alle middelen van de begroting bij elkaar, per soort (arbeid, materieel, materiaal, overig); gelijke middelen tellen op |
+| **Grootste posten** | De posten van groot naar klein, met bedrag, aandeel en opgeteld aandeel |
+| **Kosten per hoofdstuk** | Per hoofdstuk het bedrag en het aandeel, en het bedrag per m² |
+
+Elk overzicht telt op tot de directe kosten: het totaal van de begroting zonder opslagen en btw. Een prijs op de post zelf en opslagregels in een post (een percentage over de regels erboven) zijn geen middel; de middelenlijst zet die samen op één regel onderaan. Een verschil door afronding staat op de regel **Afronding**.
+
+Het bedrag per m² verschijnt als bij **Projectgegevens** het kengetal **BVO** (bruto vloeroppervlak) is ingevuld.
+
+#### Documenten voor Spanje en Mexico
+
+Is het land van de begroting Spanje of Mexico, dan staan in dezelfde lijst ook deze documenten:
 
 | Document | Wat het toont |
 | --- | --- |
@@ -909,9 +927,8 @@ Is het land van de begroting Spanje of Mexico, dan staat in de groep **Project**
 | **Prijzenlijst nr. 1** (*Cuadro de precios nº 1*) | De eenheidsprijs van elke post in cijfers en in letters, in het Spaans |
 | **Prijzenlijst nr. 2** (*Cuadro de precios nº 2*) | De eenheidsprijs van elke post verdeeld over loon, materieel, materiaal en de rest |
 | **Prijsverantwoording** (*Justificación de precios*) | Per post de regels waaruit de prijs bestaat, per eenheid: hoeveelheid × prijs = bedrag, opgeteld tot de eenheidsprijs |
-| **Middelenlijst** (*Listado de recursos*) | Alle middelen van de begroting bij elkaar, per soort (arbeid, materieel, materiaal, overig); gelijke middelen tellen op |
 
-Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal. Opslagregels in een post (zoals *medios auxiliares*) staan wel in de prijsverantwoording, maar niet in de middelenlijst.
+Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal. De middelenlijst heet in het Spaans *Listado de recursos*.
 
 ### Instellingen
 

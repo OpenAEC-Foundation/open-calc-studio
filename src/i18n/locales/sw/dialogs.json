@@ -142,5 +142,16 @@
     "insertVariants": "Weka matoleo kama matoleo ya makadirio",
     "undoInsert": "Resipi ya gharama: {{name}}",
     "undoInsertVariants": "Resipi ya gharama: {{name}}, matoleo {{count}}"
+  },
+  "resourcePrices": {
+    "intro": "Andika bei mpya. Inatumika kwa kila mstari wenye rasilimali hii na bei hii.",
+    "filter": "Chuja kwa msimbo au maelezo",
+    "lines": "Mistari",
+    "totalQuantity": "Jumla ya kiasi",
+    "newPrice": "Bei mpya",
+    "changing": "Mistari itakayobadilika: {{n}}",
+    "wageLines": "Haimo kwenye orodha hii: mistari yenye mshahara tu, bila bei yake yenyewe ({{n}}). Badilisha viwango vya makundi katika Saa na nyongeza, na mshahara wa saa wa mstari kwenye mstari wenyewe.",
+    "variants": "Mistari ya toleo lililochaguliwa pekee ndiyo inayobadilika. Mistari inayotumiwa pia na matoleo mengine hubadilika huko pia.",
+    "skipped": "Mistari iliyobadilishwa: {{changed}}. Iliyoachwa kama ilivyokuwa, kwa sababu ilibadilika dirisha hili likiwa wazi: {{skipped}}."
   }
 }

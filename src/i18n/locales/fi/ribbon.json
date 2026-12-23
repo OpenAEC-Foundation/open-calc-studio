@@ -92,7 +92,9 @@
     "resourceType": "Laji",
     "resourceTypeTitle": "Näytä tai piilota sarake Laji",
     "costRecipe": "Kustannusresepti",
-    "costRecipeTitle": "Laske yhden rakennusosan kustannukset sen mitoista ja lisää se kustannusarvioon"
+    "costRecipeTitle": "Laske yhden rakennusosan kustannukset sen mitoista ja lisää se kustannusarvioon",
+    "resourcePrices": "Hinnat panoksittain",
+    "resourcePricesTitle": "Muuta panoksen hinta kerralla koko laskelmaan"
   },
   "budget": {
     "rows": "Rivit",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Excel-vienti",
     "projectGroup": "Projekti",
     "projectDocuments": "Projektiasiakirjat",
-    "projectDocumentsTitle": "Espanjan ja Meksikon hankeasiakirjat: määrälaskenta, kustannusarvio, yhteenveto, hinnastot, hintaperustelut ja resurssiluettelo",
+    "projectDocumentsTitle": "Kustannusarvion yhteenvedot: resurssiluettelo, suurimmat nimikkeet ja kustannukset luvuittain",
+    "docLargestItems": "Suurimmat nimikkeet",
+    "docChapterCosts": "Kustannukset luvuittain",
     "docPresupuestoMediciones": "Kustannusarvio ja määrät",
     "docCuadroPrecios1": "Hinnasto nro 1",
     "docCuadroPrecios2": "Hinnasto nro 2",

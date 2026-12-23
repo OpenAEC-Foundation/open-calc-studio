@@ -142,5 +142,16 @@
     "insertVariants": "Đưa các phương án vào làm phương án dự toán",
     "undoInsert": "Công thức chi phí: {{name}}",
     "undoInsertVariants": "Công thức chi phí: {{name}}, {{count}} phương án"
+  },
+  "resourcePrices": {
+    "intro": "Nhập giá mới. Giá này áp dụng cho mọi dòng có tài nguyên này và giá này.",
+    "filter": "Lọc theo mã hoặc mô tả",
+    "lines": "Dòng",
+    "totalQuantity": "Tổng khối lượng",
+    "newPrice": "Giá mới",
+    "changing": "Số dòng sẽ thay đổi: {{n}}",
+    "wageLines": "Không có trong danh sách này: các dòng chỉ có tiền công, không có giá riêng ({{n}}). Đơn giá của nhóm được đổi trong Giờ công & chi phí cộng thêm, lương giờ riêng đổi ngay trên dòng.",
+    "variants": "Chỉ các dòng của phương án đã chọn thay đổi. Các dòng dùng chung với phương án khác cũng thay đổi ở đó.",
+    "skipped": "Số dòng đã thay đổi: {{changed}}. Giữ nguyên vì đã thay đổi trong khi cửa sổ này đang mở: {{skipped}}."
   }
 }

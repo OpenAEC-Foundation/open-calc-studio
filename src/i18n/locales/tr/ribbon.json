@@ -92,7 +92,9 @@
     "resourceType": "Maliyet türü",
     "resourceTypeTitle": "Maliyet türü sütununu göster veya gizle",
     "costRecipe": "Maliyet reçetesi",
-    "costRecipeTitle": "Bir yapı elemanının maliyetini ölçülerinden hesaplar ve keşfe yerleştirir"
+    "costRecipeTitle": "Bir yapı elemanının maliyetini ölçülerinden hesaplar ve keşfe yerleştirir",
+    "resourcePrices": "Kaynak fiyatları",
+    "resourcePricesTitle": "Bir kaynağın fiyatını tüm keşif için tek seferde değiştirin"
   },
   "budget": {
     "rows": "Satırlar",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Excel dışa aktarma",
     "projectGroup": "Proje",
     "projectDocuments": "Proje belgeleri",
-    "projectDocumentsTitle": "İspanya ve Meksika proje belgeleri: metraj, keşif, özet, birim fiyat listeleri, fiyat analizi ve kaynak listesi",
+    "projectDocumentsTitle": "Keşif özetleri: kaynak listesi, en büyük pozlar ve bölüm bazında maliyetler",
+    "docLargestItems": "En büyük pozlar",
+    "docChapterCosts": "Bölüm bazında maliyetler",
     "docPresupuestoMediciones": "Metrajlı keşif",
     "docCuadroPrecios1": "Fiyat listesi no. 1",
     "docCuadroPrecios2": "Fiyat listesi no. 2",

@@ -92,7 +92,9 @@
     "resourceType": "Art",
     "resourceTypeTitle": "Spalte Art ein- oder ausblenden",
     "costRecipe": "Kostenrezept",
-    "costRecipeTitle": "Kosten eines Bauteils aus seinen Maßen berechnen und in die Kalkulation einfügen"
+    "costRecipeTitle": "Kosten eines Bauteils aus seinen Maßen berechnen und in die Kalkulation einfügen",
+    "resourcePrices": "Preise je Ressource",
+    "resourcePricesTitle": "Den Preis einer Ressource einmal für die ganze Kalkulation ändern"
   },
   "budget": {
     "rows": "Zeilen",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Excel-Export",
     "projectGroup": "Projekt",
     "projectDocuments": "Projektunterlagen",
-    "projectDocumentsTitle": "Projektunterlagen für Spanien und Mexiko: Aufmaß, Kostenvoranschlag, Zusammenfassung, Preislisten, Preisbegründung und Ressourcenliste",
+    "projectDocumentsTitle": "Übersichten zur Kalkulation: Ressourcenliste, größte Positionen und Kosten je Titel",
+    "docLargestItems": "Größte Positionen",
+    "docChapterCosts": "Kosten je Titel",
     "docPresupuestoMediciones": "Kostenanschlag mit Aufmaß",
     "docCuadroPrecios1": "Preisliste Nr. 1",
     "docCuadroPrecios2": "Preisliste Nr. 2",

@@ -11,6 +11,7 @@ export const REPORT = {
   tenderSchedule: 'inschrijfstaat', postCalculation: 'nacalculatie', measurementSheet: 'afmetingenstaat',
   mediciones: 'mediciones', presupuestoMediciones: 'presupuestoMediciones', presupuesto: 'presupuesto', resumen: 'resumen',
   cuadroPrecios1: 'cuadroPrecios1', cuadroPrecios2: 'cuadroPrecios2', justificacionPrecios: 'justificacionPrecios', listadoRecursos: 'listadoRecursos',
+  largestItems: 'largestItems', chapterCosts: 'chapterCosts',
 } as const satisfies Record<string, ReportView>;
 type Report = keyof typeof REPORT;
 
@@ -27,7 +28,7 @@ function open(tab: ContentTab): void {
 }
 
 /** The windows that a command opens and closes. */
-const DIALOGS = ['priceUpdates', 'revisions', 'costRecipe'] as const;
+const DIALOGS = ['priceUpdates', 'revisions', 'costRecipe', 'resourcePrices'] as const;
 
 function ownLayout(id: string) {
   return byId(store().settings.workspaceLayouts, id, 'layout of your own', 'workspace.listLayouts');

@@ -261,6 +261,11 @@
                 "enum": [
                   "revisions"
                 ]
+              },
+              {
+                "enum": [
+                  "resourcePrices"
+                ]
               }
             ]
           }
@@ -462,6 +467,16 @@
               {
                 "enum": [
                   "listadoRecursos"
+                ]
+              },
+              {
+                "enum": [
+                  "largestItems"
+                ]
+              },
+              {
+                "enum": [
+                  "chapterCosts"
                 ]
               }
             ]

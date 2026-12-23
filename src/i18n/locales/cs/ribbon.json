@@ -94,7 +94,9 @@
     "resourceType": "Druh",
     "resourceTypeTitle": "Zobrazit nebo skrýt sloupec Druh",
     "costRecipe": "Nákladový recept",
-    "costRecipeTitle": "Vypočítá náklady jednoho stavebního prvku z jeho rozměrů a vloží jej do rozpočtu"
+    "costRecipeTitle": "Vypočítá náklady jednoho stavebního prvku z jeho rozměrů a vloží jej do rozpočtu",
+    "resourcePrices": "Ceny zdrojů",
+    "resourcePricesTitle": "Změnit cenu zdroje jednou pro celý rozpočet"
   },
   "budget": {
     "rows": "Řádky",
@@ -171,7 +173,9 @@
     "excelExportFailed": "Export Excel",
     "projectGroup": "Projekt",
     "projectDocuments": "Projektové dokumenty",
-    "projectDocumentsTitle": "Projektové dokumenty pro Španělsko a Mexiko: výkaz výměr, rozpočet, rekapitulace, ceníky, zdůvodnění cen a seznam zdrojů",
+    "projectDocumentsTitle": "Přehledy rozpočtu: seznam zdrojů, největší položky a náklady podle kapitol",
+    "docLargestItems": "Největší položky",
+    "docChapterCosts": "Náklady podle kapitol",
     "docPresupuestoMediciones": "Rozpočet s výkazem výměr",
     "docCuadroPrecios1": "Ceník č. 1",
     "docCuadroPrecios2": "Ceník č. 2",

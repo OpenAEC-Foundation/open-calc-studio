@@ -1084,6 +1084,8 @@
 .price-update-dialog .pu-status.muted { color: var(--theme-text-secondary); border-color: var(--theme-border); }
 .price-update-dialog .pu-status.warn { color: var(--theme-accent); border-color: color-mix(in srgb, var(--theme-accent) 40%, transparent); background: color-mix(in srgb, var(--theme-accent) 10%, transparent); }
 .price-update-dialog .pu-more { margin: 8px 10px; }
+.price-update-dialog .pu-table .rp-new-price { width: 96px; padding: 4px 6px; text-align: end; }
+.price-update-dialog .pu-table .rp-new-price[aria-invalid] { border-color: var(--theme-danger-color, #dc2626); }
 /* Where Add puts the resource: always visible, so Add is never a mystery. */
 .rp-add-target { color: var(--theme-text); font-weight: 500; }
 .rp-side-title-actions { display: inline-flex; align-items: center; gap: 6px; }

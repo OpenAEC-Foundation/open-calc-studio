@@ -149,5 +149,16 @@
     "insertVariants": "Stavi varijante kao varijante troškovnika",
     "undoInsert": "Troškovni recept: {{name}}",
     "undoInsertVariants": "Troškovni recept: {{name}}, varijante: {{count}}"
+  },
+  "resourcePrices": {
+    "intro": "Upišite novu cijenu. Vrijedi za svaki redak s ovim resursom i ovom cijenom.",
+    "filter": "Filtriraj po šifri ili opisu",
+    "lines": "Redci",
+    "totalQuantity": "Ukupna količina",
+    "newPrice": "Nova cijena",
+    "changing": "Redci koji se mijenjaju: {{n}}",
+    "wageLines": "Nisu na ovom popisu: redci samo s plaćom, bez vlastite cijene ({{n}}). Tarife skupina mijenjate u dijelu Sati i dodaci, a vlastitu satnicu na samom retku.",
+    "variants": "Mijenjaju se samo redci odabrane varijante. Redci zajednički s drugim varijantama mijenjaju se i ondje.",
+    "skipped": "Promijenjeni redci: {{changed}}. Ostavljeni kakvi su bili jer su se promijenili dok je ovaj prozor bio otvoren: {{skipped}}."
   }
 }

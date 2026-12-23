@@ -92,7 +92,9 @@
     "resourceType": "Tipo de coste",
     "resourceTypeTitle": "Mostrar u ocultar la columna Tipo de coste",
     "costRecipe": "Receta de costes",
-    "costRecipeTitle": "Calcula el coste de un elemento constructivo a partir de sus dimensiones y lo pone en el presupuesto"
+    "costRecipeTitle": "Calcula el coste de un elemento constructivo a partir de sus dimensiones y lo pone en el presupuesto",
+    "resourcePrices": "Precios por recurso",
+    "resourcePricesTitle": "Cambiar el precio de un recurso una sola vez para todo el presupuesto"
   },
   "budget": {
     "rows": "Líneas",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Exportación a Excel",
     "projectGroup": "Proyecto",
     "projectDocuments": "Documentos del proyecto",
-    "projectDocumentsTitle": "Documentos del proyecto para España y México: mediciones, presupuesto, resumen, cuadros de precios, justificación de precios y listado de recursos",
+    "projectDocumentsTitle": "Resúmenes del presupuesto: listado de recursos, partidas de mayor importe y costes por capítulo",
+    "docLargestItems": "Partidas de mayor importe",
+    "docChapterCosts": "Costes por capítulo",
     "docPresupuestoMediciones": "Presupuesto y mediciones",
     "docCuadroPrecios1": "Cuadro de precios nº 1",
     "docCuadroPrecios2": "Cuadro de precios nº 2",

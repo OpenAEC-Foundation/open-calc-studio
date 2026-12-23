@@ -156,5 +156,16 @@
     "insertVariants": "Vložiť varianty ako varianty rozpočtu",
     "undoInsert": "Nákladový recept: {{name}}",
     "undoInsertVariants": "Nákladový recept: {{name}}, varianty: {{count}}"
+  },
+  "resourcePrices": {
+    "intro": "Zadajte novú cenu. Platí pre každý riadok s týmto zdrojom a touto cenou.",
+    "filter": "Filtrovať podľa kódu alebo popisu",
+    "lines": "Riadky",
+    "totalQuantity": "Celkové množstvo",
+    "newPrice": "Nová cena",
+    "changing": "Riadky, ktoré sa zmenia: {{n}}",
+    "wageLines": "Nie sú v zozname: riadky len so mzdou, bez vlastnej ceny ({{n}}). Sadzby skupín zmeníte v časti Hodiny a prirážky, vlastnú hodinovú mzdu priamo na riadku.",
+    "variants": "Zmenia sa len riadky zvoleného variantu. Riadky spoločné s inými variantmi sa zmenia aj tam.",
+    "skipped": "Zmenené riadky: {{changed}}. Ponechané bez zmeny, lebo sa zmenili, keď bolo toto okno otvorené: {{skipped}}."
   }
 }

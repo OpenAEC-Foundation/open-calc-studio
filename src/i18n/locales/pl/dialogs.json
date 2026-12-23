@@ -156,5 +156,16 @@
     "insertVariants": "Wstaw warianty jako warianty kosztorysu",
     "undoInsert": "Receptura kosztowa: {{name}}",
     "undoInsertVariants": "Receptura kosztowa: {{name}}, warianty: {{count}}"
+  },
+  "resourcePrices": {
+    "intro": "Wpisz nową cenę. Obowiązuje w każdym wierszu z tym zasobem i tą ceną.",
+    "filter": "Filtruj według kodu lub opisu",
+    "lines": "Wiersze",
+    "totalQuantity": "Ilość łącznie",
+    "newPrice": "Nowa cena",
+    "changing": "Zmieniane wiersze: {{n}}",
+    "wageLines": "Poza tą listą: wiersze z samą robocizną, bez własnej ceny ({{n}}). Stawki grup zmienia się w części Godziny i narzuty, a własną stawkę godzinową w samym wierszu.",
+    "variants": "Zmieniają się tylko wiersze wybranego wariantu. Wiersze wspólne z innymi wariantami zmieniają się także tam.",
+    "skipped": "Zmienione wiersze: {{changed}}. Pozostawione bez zmian, bo zmieniły się, gdy to okno było otwarte: {{skipped}}."
   }
 }

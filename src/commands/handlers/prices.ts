@@ -4,9 +4,11 @@ import { chooseLibraries } from '@/services/pricing/choosePriceCountry';
 import { getOwnLibrary, loadOwnLibraries, ownLibrariesLoaded, type OwnLibraryInfo } from '@/services/pricing/ownLibraries';
 import { activeLibrariesOf, COUNTRY_LIBRARY, ENGLISH_LIBRARY, missingOwnLibraries, ownLibraryIdOfKey, ownLibraryKey, priceCountryOf } from '@/services/pricing/priceLibraries';
 import type { PriceUpdatePlan, PriceUpdateStatus } from '@/services/pricing/priceUpdates';
+import { planResourcePrices, pricedResources, type ResourcePriceChange } from '@/services/pricing/resourcePrices';
 import { COUNTRY_CODES } from '@/utils/countries';
 import { RESOURCE_KIND } from '../rowFields';
 import { desktop, fail, filled, matches, pageOf, store, type Handlers } from './common';
+import { total } from './markups';
 
 /** Why a price is or is not taken over, in words that say it. */
 const STATUS: Record<PriceUpdateStatus, string> = {
@@ -127,4 +129,30 @@ export const priceHandlers: Handlers = {
   },
 
   'priceUpdate.discard': async ({ proposalId }: { proposalId: string }) => { await desktop('pricing.discard', { proposalId }); },
+
+  'resourcePrice.list': ({ search, limit, offset }: { search?: string; limit?: number; offset?: number }) => {
+    const { items, schedule } = store();
+    const { resources, wageLines } = pricedResources(items, schedule);
+    const { entries, ...page } = pageOf(resources.filter(resource => matches(search, resource.code, resource.description)), { limit, offset });
+    return {
+      ...page,
+      resources: entries.map(({ id, resourceType, code, description, unit, price, quantity, rowIds }) => ({
+        id, ...filled({ resourceKind: resourceType && RESOURCE_KIND[resourceType], code, description }), unit, price, quantity, rowCount: rowIds.length,
+      })),
+      ...(wageLines ? { note: `${wageLines} rows with only a wage and no price are not here; project.setLabourRates changes the rates of the groups, row.set a rate or price on a row.` } : {}),
+    };
+  },
+
+  'resourcePrice.set': ({ changes }: { changes: ResourcePriceChange[] }) => {
+    if (new Set(changes.map(({ id }) => id)).size < changes.length) fail('the same id is in changes twice.');
+    const { items, schedule } = store();
+    const { patches, skippedRowIds, unknownIds } = planResourcePrices(items, schedule, changes);
+    if (unknownIds.length === changes.length) fail('no row has this resource with this price any more; resourcePrice.list has the ids as they are now.');
+    const before = total();
+    store().updateItems(patches);
+    return {
+      changed: patches.length, ...(skippedRowIds.length ? { skippedRowIds } : {}), ...(unknownIds.length ? { unknownIds } : {}),
+      totalWithoutVat: { before, after: total() },
+    };
+  },
 };

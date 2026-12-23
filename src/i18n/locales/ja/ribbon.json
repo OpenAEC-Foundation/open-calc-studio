@@ -92,7 +92,9 @@
     "resourceType": "種別",
     "resourceTypeTitle": "種別列の表示・非表示",
     "costRecipe": "コストレシピ",
-    "costRecipeTitle": "1つの建築部位の費用を寸法から算出し、積算に配置します"
+    "costRecipeTitle": "1つの建築部位の費用を寸法から算出し、積算に配置します",
+    "resourcePrices": "資源の価格",
+    "resourcePricesTitle": "資源の価格を見積全体で一度に変更します"
   },
   "budget": {
     "rows": "行",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Excel 書き出し",
     "projectGroup": "プロジェクト",
     "projectDocuments": "プロジェクト書類",
-    "projectDocumentsTitle": "スペイン・メキシコ向けプロジェクト文書：数量計測、見積、見積要約、価格表、単価根拠、資源一覧",
+    "projectDocumentsTitle": "見積の概要：資源一覧、金額の大きい項目、章別費用",
+    "docLargestItems": "金額の大きい項目",
+    "docChapterCosts": "章別費用",
     "docPresupuestoMediciones": "見積書と数量",
     "docCuadroPrecios1": "単価表 No.1",
     "docCuadroPrecios2": "単価表 No.2",

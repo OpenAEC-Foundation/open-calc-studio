@@ -92,7 +92,9 @@
     "resourceType": "Art",
     "resourceTypeTitle": "Vis eller skjul kolonnen Art",
     "costRecipe": "Omkostningsopskrift",
-    "costRecipeTitle": "Beregn omkostningerne for én bygningsdel ud fra dens mål, og indsæt den i budgettet"
+    "costRecipeTitle": "Beregn omkostningerne for én bygningsdel ud fra dens mål, og indsæt den i budgettet",
+    "resourcePrices": "Priser pr. ressource",
+    "resourcePricesTitle": "Ret prisen på en ressource én gang for hele kalkulationen"
   },
   "budget": {
     "rows": "Linjer",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Excel-eksport",
     "projectGroup": "Projekt",
     "projectDocuments": "Projektdokumenter",
-    "projectDocumentsTitle": "Projektdokumenter for Spanien og Mexico: mængdeopgørelse, overslag, sammendrag, prislister, prisbegrundelse og ressourceliste",
+    "projectDocumentsTitle": "Oversigter over kalkulationen: ressourceliste, største poster og omkostninger pr. kapitel",
+    "docLargestItems": "Største poster",
+    "docChapterCosts": "Omkostninger pr. kapitel",
     "docPresupuestoMediciones": "Overslag med opmåling",
     "docCuadroPrecios1": "Prisliste nr. 1",
     "docCuadroPrecios2": "Prisliste nr. 2",

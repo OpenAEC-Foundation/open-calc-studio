@@ -94,7 +94,9 @@
     "resourceType": "Rodzaj",
     "resourceTypeTitle": "Pokaż lub ukryj kolumnę Rodzaj",
     "costRecipe": "Receptura kosztowa",
-    "costRecipeTitle": "Oblicz koszt jednego elementu budowlanego na podstawie jego wymiarów i wstaw go do kosztorysu"
+    "costRecipeTitle": "Oblicz koszt jednego elementu budowlanego na podstawie jego wymiarów i wstaw go do kosztorysu",
+    "resourcePrices": "Ceny zasobów",
+    "resourcePricesTitle": "Zmień cenę zasobu jeden raz dla całego kosztorysu"
   },
   "budget": {
     "rows": "Wiersze",
@@ -171,7 +173,9 @@
     "excelExportFailed": "Eksport Excel",
     "projectGroup": "Projekt",
     "projectDocuments": "Dokumenty projektu",
-    "projectDocumentsTitle": "Dokumenty projektowe dla Hiszpanii i Meksyku: przedmiar, kosztorys, podsumowanie, cenniki, uzasadnienie cen i wykaz zasobów",
+    "projectDocumentsTitle": "Zestawienia kosztorysu: wykaz zasobów, największe pozycje i koszty według działów",
+    "docLargestItems": "Największe pozycje",
+    "docChapterCosts": "Koszty według działów",
     "docPresupuestoMediciones": "Kosztorys z przedmiarem",
     "docCuadroPrecios1": "Cennik nr 1",
     "docCuadroPrecios2": "Cennik nr 2",

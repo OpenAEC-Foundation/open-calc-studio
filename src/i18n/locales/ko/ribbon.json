@@ -92,7 +92,9 @@
     "resourceType": "비용 유형",
     "resourceTypeTitle": "비용 유형 열 표시 또는 숨기기",
     "costRecipe": "비용 레시피",
-    "costRecipeTitle": "한 건축 부위의 비용을 치수로 계산하여 내역서에 넣습니다"
+    "costRecipeTitle": "한 건축 부위의 비용을 치수로 계산하여 내역서에 넣습니다",
+    "resourcePrices": "자원 가격",
+    "resourcePricesTitle": "자원의 가격을 견적 전체에서 한 번에 변경합니다"
   },
   "budget": {
     "rows": "행",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Excel 내보내기",
     "projectGroup": "프로젝트",
     "projectDocuments": "프로젝트 문서",
-    "projectDocumentsTitle": "스페인 및 멕시코 프로젝트 문서: 수량 산출, 견적, 요약, 가격표, 단가 근거 및 자원 목록",
+    "projectDocumentsTitle": "견적 개요: 자원 목록, 금액이 큰 항목 및 장별 비용",
+    "docLargestItems": "금액이 큰 항목",
+    "docChapterCosts": "장별 비용",
     "docPresupuestoMediciones": "견적서와 수량",
     "docCuadroPrecios1": "단가표 1호",
     "docCuadroPrecios2": "단가표 2호",

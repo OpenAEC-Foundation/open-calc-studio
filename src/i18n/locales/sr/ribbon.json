@@ -93,7 +93,9 @@
     "resourceType": "Врста трошка",
     "resourceTypeTitle": "Прикажи или сакриј колону Врста трошка",
     "costRecipe": "Рецепт трошкова",
-    "costRecipeTitle": "Израчунајте трошак једног грађевинског елемента из његових димензија и ставите га у предрачун"
+    "costRecipeTitle": "Израчунајте трошак једног грађевинског елемента из његових димензија и ставите га у предрачун",
+    "resourcePrices": "Цене ресурса",
+    "resourcePricesTitle": "Промените цену ресурса једном за цео предрачун"
   },
   "budget": {
     "rows": "Редови",
@@ -170,7 +172,9 @@
     "excelExportFailed": "Excel извоз",
     "projectGroup": "Пројекат",
     "projectDocuments": "Пројектни документи",
-    "projectDocumentsTitle": "Projektna dokumentacija za Španiju i Meksiko: predmer, predračun, rekapitulacija, cenovnici, obrazloženje cena i spisak resursa",
+    "projectDocumentsTitle": "Прегледи предрачуна: списак ресурса, највеће позиције и трошкови по поглављима",
+    "docLargestItems": "Највеће позиције",
+    "docChapterCosts": "Трошкови по поглављима",
     "docPresupuestoMediciones": "Предмер и предрачун",
     "docCuadroPrecios1": "Ценовник бр. 1",
     "docCuadroPrecios2": "Ценовник бр. 2",
@@ -178,7 +182,7 @@
     "docPresupuesto": "Predračun",
     "docResumen": "Rekapitulacija predračuna",
     "docJustificacionPrecios": "Obrazloženje cena",
-    "docListadoRecursos": "Spisak resursa"
+    "docListadoRecursos": "Списак ресурса"
   },
   "view": {
     "zoom": "Увеличање",

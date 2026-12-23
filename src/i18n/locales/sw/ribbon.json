@@ -92,7 +92,9 @@
     "resourceType": "Aina ya gharama",
     "resourceTypeTitle": "Onyesha au ficha safu ya Aina ya gharama",
     "costRecipe": "Resipi ya gharama",
-    "costRecipeTitle": "Kokotoa gharama ya kipengele kimoja cha jengo kutokana na vipimo vyake na ukiweke kwenye makadirio"
+    "costRecipeTitle": "Kokotoa gharama ya kipengele kimoja cha jengo kutokana na vipimo vyake na ukiweke kwenye makadirio",
+    "resourcePrices": "Bei za rasilimali",
+    "resourcePricesTitle": "Badilisha bei ya rasilimali mara moja kwa makadirio yote"
   },
   "budget": {
     "rows": "Safu",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Uhamishaji wa Excel",
     "projectGroup": "Mradi",
     "projectDocuments": "Nyaraka za mradi",
-    "projectDocumentsTitle": "Nyaraka za mradi za Uhispania na Meksiko: vipimo, makadirio, muhtasari, orodha za bei, uhalalishaji wa bei na orodha ya rasilimali",
+    "projectDocumentsTitle": "Muhtasari wa makadirio: orodha ya rasilimali, vipengele vikubwa zaidi na gharama kwa kila sura",
+    "docLargestItems": "Vipengele vikubwa zaidi",
+    "docChapterCosts": "Gharama kwa kila sura",
     "docPresupuestoMediciones": "Makadirio na vipimo",
     "docCuadroPrecios1": "Orodha ya bei Na. 1",
     "docCuadroPrecios2": "Orodha ya bei Na. 2",

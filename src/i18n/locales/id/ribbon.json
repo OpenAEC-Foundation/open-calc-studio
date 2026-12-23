@@ -92,7 +92,9 @@
     "resourceType": "Jenis biaya",
     "resourceTypeTitle": "Tampilkan atau sembunyikan kolom Jenis biaya",
     "costRecipe": "Resep biaya",
-    "costRecipeTitle": "Hitung biaya satu elemen bangunan dari ukurannya dan masukkan ke anggaran"
+    "costRecipeTitle": "Hitung biaya satu elemen bangunan dari ukurannya dan masukkan ke anggaran",
+    "resourcePrices": "Harga per sumber daya",
+    "resourcePricesTitle": "Ubah harga sumber daya sekali untuk seluruh estimasi"
   },
   "budget": {
     "rows": "Baris",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Ekspor Excel",
     "projectGroup": "Proyek",
     "projectDocuments": "Dokumen proyek",
-    "projectDocumentsTitle": "Dokumen proyek Spanyol dan Meksiko: pengukuran, estimasi, ringkasan, daftar harga, justifikasi harga dan daftar sumber daya",
+    "projectDocumentsTitle": "Ikhtisar estimasi: daftar sumber daya, pos terbesar dan biaya per bab",
+    "docLargestItems": "Pos terbesar",
+    "docChapterCosts": "Biaya per bab",
     "docPresupuestoMediciones": "RAB dan volume",
     "docCuadroPrecios1": "Daftar harga no. 1",
     "docCuadroPrecios2": "Daftar harga no. 2",

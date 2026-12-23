@@ -92,7 +92,9 @@
     "resourceType": "لاگت کی قسم",
     "resourceTypeTitle": "لاگت کی قسم کالم دکھائیں یا چھپائیں",
     "costRecipe": "لاگت کا نسخہ",
-    "costRecipeTitle": "ایک تعمیراتی جزو کی لاگت اس کی پیمائشوں سے نکالیں اور اسے تخمینے میں رکھیں"
+    "costRecipeTitle": "ایک تعمیراتی جزو کی لاگت اس کی پیمائشوں سے نکالیں اور اسے تخمینے میں رکھیں",
+    "resourcePrices": "وسائل کی قیمتیں",
+    "resourcePricesTitle": "پورے تخمینے میں کسی وسیلے کی قیمت ایک ہی بار بدلیں"
   },
   "budget": {
     "rows": "سطریں",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Excel برآمد",
     "projectGroup": "منصوبہ",
     "projectDocuments": "منصوبے کی دستاویزات",
-    "projectDocumentsTitle": "اسپین اور میکسیکو کے لیے پراجیکٹ دستاویزات: پیمائش، تخمینہ، خلاصہ، قیمتوں کی فہرستیں، قیمتوں کا جواز اور وسائل کی فہرست",
+    "projectDocumentsTitle": "تخمینے کے جائزے: وسائل کی فہرست، سب سے بڑی مدیں اور باب وار لاگت",
+    "docLargestItems": "سب سے بڑی مدیں",
+    "docChapterCosts": "باب وار لاگت",
     "docPresupuestoMediciones": "تخمینہ اور پیمائش",
     "docCuadroPrecios1": "قیمتوں کی فہرست نمبر 1",
     "docCuadroPrecios2": "قیمتوں کی فہرست نمبر 2",

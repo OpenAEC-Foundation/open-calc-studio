@@ -92,7 +92,9 @@
     "resourceType": "लागत प्रकार",
     "resourceTypeTitle": "लागत प्रकार कॉलम दिखाएँ या छिपाएँ",
     "costRecipe": "लागत नुस्खा",
-    "costRecipeTitle": "एक भवन घटक की लागत उसके मापों से निकालें और उसे अनुमान में रखें"
+    "costRecipeTitle": "एक भवन घटक की लागत उसके मापों से निकालें और उसे अनुमान में रखें",
+    "resourcePrices": "संसाधनों के मूल्य",
+    "resourcePricesTitle": "पूरे अनुमान में किसी संसाधन का मूल्य एक ही बार में बदलें"
   },
   "budget": {
     "rows": "पंक्तियाँ",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Excel निर्यात",
     "projectGroup": "परियोजना",
     "projectDocuments": "परियोजना दस्तावेज़",
-    "projectDocumentsTitle": "स्पेन और मेक्सिको के परियोजना दस्तावेज़: माप, अनुमान, सारांश, मूल्य सूचियाँ, मूल्य औचित्य और संसाधन सूची",
+    "projectDocumentsTitle": "अनुमान के अवलोकन: संसाधन सूची, सबसे बड़ी मदें और अध्यायवार लागत",
+    "docLargestItems": "सबसे बड़ी मदें",
+    "docChapterCosts": "अध्यायवार लागत",
     "docPresupuestoMediciones": "प्राक्कलन और माप",
     "docCuadroPrecios1": "दर सूची सं. 1",
     "docCuadroPrecios2": "दर सूची सं. 2",

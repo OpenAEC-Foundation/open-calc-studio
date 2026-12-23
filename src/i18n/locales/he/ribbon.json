@@ -94,7 +94,9 @@
     "resourceType": "סוג עלות",
     "resourceTypeTitle": "הצגה או הסתרה של עמודת סוג עלות",
     "costRecipe": "מתכון עלות",
-    "costRecipeTitle": "חישוב העלות של רכיב בניין אחד לפי מידותיו והצבתו באומדן"
+    "costRecipeTitle": "חישוב העלות של רכיב בניין אחד לפי מידותיו והצבתו באומדן",
+    "resourcePrices": "מחירי משאבים",
+    "resourcePricesTitle": "שינוי מחיר של משאב פעם אחת בכל האומדן"
   },
   "budget": {
     "rows": "שורות",
@@ -171,7 +173,9 @@
     "excelExportFailed": "ייצוא Excel",
     "projectGroup": "פרויקט",
     "projectDocuments": "מסמכי פרויקט",
-    "projectDocumentsTitle": "מסמכי פרויקט לספרד ומקסיקו: כתב כמויות, אומדן, סיכום, מחירונים, הצדקת מחירים ורשימת משאבים",
+    "projectDocumentsTitle": "סקירות של האומדן: רשימת משאבים, הסעיפים הגדולים ביותר ועלויות לפי פרק",
+    "docLargestItems": "הסעיפים הגדולים ביותר",
+    "docChapterCosts": "עלויות לפי פרק",
     "docPresupuestoMediciones": "אומדן וכתב כמויות",
     "docCuadroPrecios1": "מחירון מס׳ 1",
     "docCuadroPrecios2": "מחירון מס׳ 2",

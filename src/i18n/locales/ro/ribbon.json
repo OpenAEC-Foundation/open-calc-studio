@@ -93,7 +93,9 @@
     "resourceType": "Tip cost",
     "resourceTypeTitle": "Afișează sau ascunde coloana Tip cost",
     "costRecipe": "Rețetă de cost",
-    "costRecipeTitle": "Calculează costul unui element de construcție din dimensiunile sale și îl plasează în deviz"
+    "costRecipeTitle": "Calculează costul unui element de construcție din dimensiunile sale și îl plasează în deviz",
+    "resourcePrices": "Prețuri pe resursă",
+    "resourcePricesTitle": "Modifică prețul unei resurse o singură dată pentru tot devizul"
   },
   "budget": {
     "rows": "Rânduri",
@@ -170,7 +172,9 @@
     "excelExportFailed": "Export Excel",
     "projectGroup": "Proiect",
     "projectDocuments": "Documente de proiect",
-    "projectDocumentsTitle": "Documente de proiect pentru Spania și Mexic: măsurători, deviz, recapitulație, liste de prețuri, justificarea prețurilor și lista de resurse",
+    "projectDocumentsTitle": "Situații ale devizului: lista de resurse, articolele cu valoarea cea mai mare și costuri pe capitole",
+    "docLargestItems": "Articolele cu valoarea cea mai mare",
+    "docChapterCosts": "Costuri pe capitole",
     "docPresupuestoMediciones": "Deviz cu antemăsurătoare",
     "docCuadroPrecios1": "Listă de prețuri nr. 1",
     "docCuadroPrecios2": "Listă de prețuri nr. 2",

@@ -18,6 +18,7 @@ import { QuantityOriginDialog } from './components/common/QuantityOriginCard';
 import { RecoveryBar } from './components/common/RecoveryBar';
 import { RevisionDialog } from './components/common/RevisionDialog';
 import { PriceUpdateDialog } from './components/library/PriceUpdateDialog';
+import { ResourcePriceDialog } from './components/library/ResourcePriceDialog';
 import Ribbon from "./components/ribbon/Ribbon";
 import StatusBar from "./components/layout/StatusBar";
 import Backstage from "./components/backstage/Backstage";
@@ -514,6 +515,7 @@ function App() {
         <HostFileDialog />
         <RecoveryBar />
         {activeDialog === 'priceUpdates' && <PriceUpdateDialog />}
+        {activeDialog === 'resourcePrices' && <ResourcePriceDialog />}
         {activeDialog === 'revisions' && <RevisionDialog />}
         {hostError && <div className="oa-banner" role="alert">{hostError}</div>}
         <MobileWorkspace />
@@ -526,6 +528,7 @@ function App() {
     <div className="oa-app calc-studio-shell">
       <HostFileDialog />
       {activeDialog === 'priceUpdates' && <PriceUpdateDialog />}
+      {activeDialog === 'resourcePrices' && <ResourcePriceDialog />}
       {activeDialog === 'revisions' && <RevisionDialog />}
       {!hostedPresentation && <TitleBar onSettingsClick={() => setSettingsOpen(true)} onFeedbackClick={() => setFeedbackOpen(true)} />}
       {/* Onder de titelbalk: het Bestand-menu en Help beginnen vast op 32px en liepen anders door de titelbalk heen. */}

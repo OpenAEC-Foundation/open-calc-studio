@@ -142,5 +142,16 @@
     "insertVariants": "Place variants as estimate variants",
     "undoInsert": "Cost recipe: {{name}}",
     "undoInsertVariants": "Cost recipe: {{name}}, {{count}} variants"
+  },
+  "resourcePrices": {
+    "intro": "Type a new price. It applies to every line with this resource and this price.",
+    "filter": "Filter by code or description",
+    "lines": "Lines",
+    "totalQuantity": "Total quantity",
+    "newPrice": "New price",
+    "changing": "Lines that change: {{n}}",
+    "wageLines": "Not in this list: lines with only a wage and no price of their own ({{n}}). Change the rates of the groups in Hours & markups, and an own hourly wage on the line itself.",
+    "variants": "Only the lines of the chosen variant change. Lines that other variants share change there too.",
+    "skipped": "Lines changed: {{changed}}. Left as they were, because they changed while this window was open: {{skipped}}."
   }
 }

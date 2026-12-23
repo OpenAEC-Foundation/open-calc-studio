@@ -142,5 +142,16 @@
     "insertVariants": "Sett inn varianter som kalkylevarianter",
     "undoInsert": "Kostnadsoppskrift: {{name}}",
     "undoInsertVariants": "Kostnadsoppskrift: {{name}}, {{count}} varianter"
+  },
+  "resourcePrices": {
+    "intro": "Skriv inn en ny pris. Den gjelder for hver linje med denne ressursen og denne prisen.",
+    "filter": "Filtrer på kode eller beskrivelse",
+    "lines": "Linjer",
+    "totalQuantity": "Samlet mengde",
+    "newPrice": "Ny pris",
+    "changing": "Linjer som endres: {{n}}",
+    "wageLines": "Ikke i denne listen: linjer med bare lønn og ingen egen pris ({{n}}). Satsene for gruppene endres under Timer og påslag, en egen timelønn på selve linjen.",
+    "variants": "Bare linjene i den valgte varianten endres. Linjer som andre varianter også bruker, endres der også.",
+    "skipped": "Endrede linjer: {{changed}}. Uendret, fordi de ble endret mens dette vinduet var åpent: {{skipped}}."
   }
 }

@@ -92,7 +92,9 @@
     "resourceType": "Tipo di costo",
     "resourceTypeTitle": "Mostra o nascondi la colonna Tipo di costo",
     "costRecipe": "Ricetta di costo",
-    "costRecipeTitle": "Calcola il costo di un elemento costruttivo dalle sue dimensioni e lo inserisce nel computo"
+    "costRecipeTitle": "Calcola il costo di un elemento costruttivo dalle sue dimensioni e lo inserisce nel computo",
+    "resourcePrices": "Prezzi per risorsa",
+    "resourcePricesTitle": "Modificare il prezzo di una risorsa una sola volta per tutto il preventivo"
   },
   "budget": {
     "rows": "Righe",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Esportazione Excel",
     "projectGroup": "Progetto",
     "projectDocuments": "Documenti di progetto",
-    "projectDocumentsTitle": "Documenti di progetto per Spagna e Messico: misurazioni, preventivo, riepilogo, elenchi prezzi, giustificazione dei prezzi ed elenco delle risorse",
+    "projectDocumentsTitle": "Riepiloghi del preventivo: elenco delle risorse, voci di importo maggiore e costi per capitolo",
+    "docLargestItems": "Voci di importo maggiore",
+    "docChapterCosts": "Costi per capitolo",
     "docPresupuestoMediciones": "Computo metrico estimativo",
     "docCuadroPrecios1": "Elenco prezzi n. 1",
     "docCuadroPrecios2": "Elenco prezzi n. 2",

@@ -92,7 +92,9 @@
     "resourceType": "Loại chi phí",
     "resourceTypeTitle": "Hiện hoặc ẩn cột Loại chi phí",
     "costRecipe": "Công thức chi phí",
-    "costRecipeTitle": "Tính chi phí của một cấu kiện từ kích thước của nó và đưa vào dự toán"
+    "costRecipeTitle": "Tính chi phí của một cấu kiện từ kích thước của nó và đưa vào dự toán",
+    "resourcePrices": "Giá theo tài nguyên",
+    "resourcePricesTitle": "Thay đổi giá của một tài nguyên một lần cho toàn bộ dự toán"
   },
   "budget": {
     "rows": "Dòng",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Xuất Excel",
     "projectGroup": "Dự án",
     "projectDocuments": "Hồ sơ dự án",
-    "projectDocumentsTitle": "Tài liệu dự án cho Tây Ban Nha và Mexico: tiên lượng, dự toán, tổng hợp, bảng giá, phân tích đơn giá và danh sách tài nguyên",
+    "projectDocumentsTitle": "Tổng quan dự toán: danh sách tài nguyên, công tác có giá trị lớn nhất và chi phí theo chương",
+    "docLargestItems": "Công tác có giá trị lớn nhất",
+    "docChapterCosts": "Chi phí theo chương",
     "docPresupuestoMediciones": "Dự toán và khối lượng",
     "docCuadroPrecios1": "Bảng giá số 1",
     "docCuadroPrecios2": "Bảng giá số 2",

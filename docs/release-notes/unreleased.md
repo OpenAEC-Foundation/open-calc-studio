@@ -4,6 +4,11 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **De prijs van een middel één keer wijzigen** (#292): met **Prijzen per middel**
+  op de tab Begroting zie je elk middel één keer, met het aantal regels en de
+  totale hoeveelheid. Typ een nieuwe prijs, bekijk het nieuwe totaal en klik op
+  Toepassen: alle regels met dat middel en die prijs veranderen in één stap. Een
+  assistent doet hetzelfde met `resourcePrice.list` en `resourcePrice.set`.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de
@@ -84,6 +89,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   "Directe kosten" als een opslag over de directe kosten rekent in plaats van
   over de regel erboven, zoals de Spaanse gastos generales en het beneficio
   industrial.
+- **Overzichten voor elk land** (#291): de knop **Projectdocumenten** op het
+  tabblad Rapportage staat er nu bij elke begroting, met de **Middelenlijst**
+  (alle middelen per soort opgeteld), **Grootste posten** (van groot naar klein,
+  met aandeel en opgeteld aandeel) en **Kosten per hoofdstuk** (met het bedrag
+  per m² als het kengetal BVO is ingevuld). Elk overzicht telt op tot de
+  directe kosten. De Spaanse documenten blijven alleen bij Spanje en Mexico.
 - **Kolom Verrekenbaarheid voluit:** in het raster (UI-1) heette de kolom met
   V/A/N/F "Verr." en was hij zo smal dat je alleen "V…" zag. De kop staat nu
   voluit, in elke taal, en de kolom is standaard breed genoeg.

@@ -142,5 +142,16 @@
     "insertVariants": "Placer les variantes comme variantes du devis",
     "undoInsert": "Recette de coût : {{name}}",
     "undoInsertVariants": "Recette de coût : {{name}}, {{count}} variantes"
+  },
+  "resourcePrices": {
+    "intro": "Saisissez un nouveau prix. Il s’applique à chaque ligne avec cette ressource et ce prix.",
+    "filter": "Filtrer par code ou description",
+    "lines": "Lignes",
+    "totalQuantity": "Quantité totale",
+    "newPrice": "Nouveau prix",
+    "changing": "Lignes à modifier : {{n}}",
+    "wageLines": "Hors de cette liste : les lignes avec seulement un salaire, sans prix propre ({{n}}). Modifiez les taux des groupes dans Heures et majorations, et un taux horaire propre sur la ligne même.",
+    "variants": "Seules les lignes de la variante choisie changent. Les lignes partagées avec d’autres variantes y changent aussi.",
+    "skipped": "Lignes modifiées : {{changed}}. Laissées telles quelles, car elles ont changé pendant que cette fenêtre était ouverte : {{skipped}}."
   }
 }

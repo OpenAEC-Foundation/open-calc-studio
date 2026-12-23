@@ -173,6 +173,13 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `priceUpdate.apply` | proposalId, rowIds | Take over the new prices of a preview for these rows. |
 | `priceUpdate.discard` | proposalId | Drop a preview. |
 
+## resourcePrice
+
+| Command | Parameters | What |
+|---|---|---|
+| `resourcePrice.list` | search?, limit?, offset? | The resources with their price, every one once: rows of the same kind, code, description, unit and price count together, with the total quantity. With variants: only the one on the screen. Not in it: rows with only a wage and no price, percentages over the rows above, and the own price of an item. A wage next to the price is not part of it. |
+| `resourcePrice.set` | changes | Give resources another price in all their rows at once. Only rows that still have the price of resourcePrice.list change; the id says which. A price from a library becomes a price of your own. |
+
 ## quantity
 
 | Command | Parameters | What |

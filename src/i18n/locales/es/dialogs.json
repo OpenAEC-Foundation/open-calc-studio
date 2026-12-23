@@ -142,5 +142,16 @@
     "insertVariants": "Poner las variantes como variantes del presupuesto",
     "undoInsert": "Receta de costes: {{name}}",
     "undoInsertVariants": "Receta de costes: {{name}}, {{count}} variantes"
+  },
+  "resourcePrices": {
+    "intro": "Escriba un precio nuevo. Se aplica a cada línea con este recurso y este precio.",
+    "filter": "Filtrar por código o descripción",
+    "lines": "Líneas",
+    "totalQuantity": "Cantidad total",
+    "newPrice": "Precio nuevo",
+    "changing": "Líneas que cambian: {{n}}",
+    "wageLines": "No están en esta lista: las líneas que solo tienen salario, sin precio propio ({{n}}). Las tarifas de los grupos se cambian en Horas e indirectos, y un salario por hora propio en la propia línea.",
+    "variants": "Solo cambian las líneas de la variante elegida. Las líneas que comparten otras variantes también cambian allí.",
+    "skipped": "Líneas cambiadas: {{changed}}. Sin cambios, porque se modificaron mientras esta ventana estaba abierta: {{skipped}}."
   }
 }

@@ -92,7 +92,9 @@
     "resourceType": "Cost type",
     "resourceTypeTitle": "Show or hide the Cost type column",
     "costRecipe": "Cost recipe",
-    "costRecipeTitle": "Work out the cost of one building element from its dimensions and place it in the estimate"
+    "costRecipeTitle": "Work out the cost of one building element from its dimensions and place it in the estimate",
+    "resourcePrices": "Resource prices",
+    "resourcePricesTitle": "Change the price of a resource once for the whole estimate"
   },
   "budget": {
     "rows": "Rows",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Excel export",
     "projectGroup": "Project",
     "projectDocuments": "Project documents",
-    "projectDocumentsTitle": "Spanish and Mexican project documents: measurements, estimate, summary, price lists, price justification and resource list",
+    "projectDocumentsTitle": "Overviews of the estimate: resource list, largest items and costs per chapter",
+    "docLargestItems": "Largest items",
+    "docChapterCosts": "Costs per chapter",
     "docPresupuestoMediciones": "Estimate and measurements",
     "docCuadroPrecios1": "Price list no. 1",
     "docCuadroPrecios2": "Price list no. 2",

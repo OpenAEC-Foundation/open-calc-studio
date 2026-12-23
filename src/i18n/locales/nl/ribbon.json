@@ -92,7 +92,9 @@
     "resourceType": "Soort",
     "resourceTypeTitle": "Kolom Soort tonen of verbergen",
     "costRecipe": "Kostenrecept",
-    "costRecipeTitle": "Reken de kosten van één bouwdeel uit zijn maten en zet het in de begroting"
+    "costRecipeTitle": "Reken de kosten van één bouwdeel uit zijn maten en zet het in de begroting",
+    "resourcePrices": "Prijzen per middel",
+    "resourcePricesTitle": "De prijs van een middel één keer wijzigen voor de hele begroting"
   },
   "budget": {
     "rows": "Regels",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Excel export",
     "projectGroup": "Project",
     "projectDocuments": "Projectdocumenten",
-    "projectDocumentsTitle": "Spaanse en Mexicaanse projectdocumenten: meetstaat, begroting, samenvatting, prijzenlijsten, prijsverantwoording en middelenlijst",
+    "projectDocumentsTitle": "Overzichten van de begroting: middelenlijst, grootste posten en kosten per hoofdstuk",
+    "docLargestItems": "Grootste posten",
+    "docChapterCosts": "Kosten per hoofdstuk",
     "docPresupuestoMediciones": "Begroting met meetstaat",
     "docCuadroPrecios1": "Prijzenlijst nr. 1",
     "docCuadroPrecios2": "Prijzenlijst nr. 2",

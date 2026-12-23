@@ -92,7 +92,9 @@
     "resourceType": "Tipus de cost",
     "resourceTypeTitle": "Mostra o amaga la columna Tipus de cost",
     "costRecipe": "Recepta de costos",
-    "costRecipeTitle": "Calcula el cost d'un element constructiu a partir de les dimensions i posa'l al pressupost"
+    "costRecipeTitle": "Calcula el cost d'un element constructiu a partir de les dimensions i posa'l al pressupost",
+    "resourcePrices": "Preus per recurs",
+    "resourcePricesTitle": "Canviar el preu d’un recurs una sola vegada per a tot el pressupost"
   },
   "budget": {
     "rows": "Línies",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Exportació a Excel",
     "projectGroup": "Projecte",
     "projectDocuments": "Documents del projecte",
-    "projectDocumentsTitle": "Documents del projecte per a Espanya i Mèxic: amidaments, pressupost, resum, quadres de preus, justificació de preus i llistat de recursos",
+    "projectDocumentsTitle": "Resums del pressupost: llistat de recursos, partides de més import i costos per capítol",
+    "docLargestItems": "Partides de més import",
+    "docChapterCosts": "Costos per capítol",
     "docPresupuestoMediciones": "Pressupost i amidaments",
     "docCuadroPrecios1": "Quadre de preus núm. 1",
     "docCuadroPrecios2": "Quadre de preus núm. 2",

@@ -142,5 +142,16 @@
     "insertVariants": "Varyantları keşif varyantları olarak yerleştir",
     "undoInsert": "Maliyet reçetesi: {{name}}",
     "undoInsertVariants": "Maliyet reçetesi: {{name}}, {{count}} varyant"
+  },
+  "resourcePrices": {
+    "intro": "Yeni bir fiyat yazın. Bu kaynağın bu fiyatla geçtiği her satır için geçerlidir.",
+    "filter": "Koda veya açıklamaya göre filtrele",
+    "lines": "Satırlar",
+    "totalQuantity": "Toplam miktar",
+    "newPrice": "Yeni fiyat",
+    "changing": "Değişecek satırlar: {{n}}",
+    "wageLines": "Bu listede olmayanlar: yalnızca ücreti olan, kendi fiyatı olmayan satırlar ({{n}}). Grup ücretlerini Saatler ve genel giderler bölümünde, kendi saat ücretini satırın kendisinde değiştirin.",
+    "variants": "Yalnızca seçilen varyantın satırları değişir. Diğer varyantlarla ortak satırlar orada da değişir.",
+    "skipped": "Değişen satırlar: {{changed}}. Bu pencere açıkken değiştikleri için olduğu gibi bırakılanlar: {{skipped}}."
   }
 }

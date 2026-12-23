@@ -92,7 +92,9 @@
     "resourceType": "Fajta",
     "resourceTypeTitle": "A Fajta oszlop megjelenítése vagy elrejtése",
     "costRecipe": "Költségrecept",
-    "costRecipeTitle": "Egy épületelem költségének kiszámítása a méreteiből és elhelyezése a költségvetésben"
+    "costRecipeTitle": "Egy épületelem költségének kiszámítása a méreteiből és elhelyezése a költségvetésben",
+    "resourcePrices": "Árak erőforrásonként",
+    "resourcePricesTitle": "Egy erőforrás árának módosítása egyszerre az egész költségvetésben"
   },
   "budget": {
     "rows": "Sorok",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Excel exportálás",
     "projectGroup": "Projekt",
     "projectDocuments": "Projektdokumentumok",
-    "projectDocumentsTitle": "Spanyol és mexikói projektdokumentumok: felmérés, költségvetés, összesítő, árlisták, ár-indoklás és erőforráslista",
+    "projectDocumentsTitle": "A költségvetés áttekintései: erőforráslista, legnagyobb tételek és költségek fejezetenként",
+    "docLargestItems": "Legnagyobb tételek",
+    "docChapterCosts": "Költségek fejezetenként",
     "docPresupuestoMediciones": "Költségvetés felmértékkel",
     "docCuadroPrecios1": "1. számú árjegyzék",
     "docCuadroPrecios2": "2. számú árjegyzék",

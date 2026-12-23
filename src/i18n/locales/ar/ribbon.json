@@ -96,7 +96,9 @@
     "resourceType": "نوع التكلفة",
     "resourceTypeTitle": "إظهار عمود نوع التكلفة أو إخفاؤه",
     "costRecipe": "وصفة التكلفة",
-    "costRecipeTitle": "احسب تكلفة عنصر بناء واحد من أبعاده وأدرجه في التقدير"
+    "costRecipeTitle": "احسب تكلفة عنصر بناء واحد من أبعاده وأدرجه في التقدير",
+    "resourcePrices": "أسعار الموارد",
+    "resourcePricesTitle": "تغيير سعر مورد مرة واحدة في التقدير كله"
   },
   "budget": {
     "rows": "الصفوف",
@@ -173,7 +175,9 @@
     "excelExportFailed": "تصدير Excel",
     "projectGroup": "المشروع",
     "projectDocuments": "مستندات المشروع",
-    "projectDocumentsTitle": "مستندات المشروع لإسبانيا والمكسيك: القياسات، التقدير، الملخص، جداول الأسعار، تبرير الأسعار وقائمة الموارد",
+    "projectDocumentsTitle": "نظرة عامة على التقدير: قائمة الموارد وأكبر البنود والتكاليف حسب الفصل",
+    "docLargestItems": "أكبر البنود",
+    "docChapterCosts": "التكاليف حسب الفصل",
     "docPresupuestoMediciones": "الميزانية والقياسات",
     "docCuadroPrecios1": "جدول الأسعار رقم 1",
     "docCuadroPrecios2": "جدول الأسعار رقم 2",

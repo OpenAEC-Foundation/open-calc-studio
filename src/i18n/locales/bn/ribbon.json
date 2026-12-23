@@ -92,7 +92,9 @@
     "resourceType": "খরচের ধরন",
     "resourceTypeTitle": "খরচের ধরন কলাম দেখান বা লুকান",
     "costRecipe": "খরচের রেসিপি",
-    "costRecipeTitle": "একটি নির্মাণ উপাদানের মাপ থেকে তার খরচ হিসাব করুন এবং প্রাক্কলনে বসান"
+    "costRecipeTitle": "একটি নির্মাণ উপাদানের মাপ থেকে তার খরচ হিসাব করুন এবং প্রাক্কলনে বসান",
+    "resourcePrices": "রিসোর্সের দাম",
+    "resourcePricesTitle": "পুরো প্রাক্কলনে একটি রিসোর্সের দাম একবারেই বদলান"
   },
   "budget": {
     "rows": "সারি",
@@ -169,7 +171,9 @@
     "excelExportFailed": "Excel রপ্তানি",
     "projectGroup": "প্রকল্প",
     "projectDocuments": "প্রকল্পের নথি",
-    "projectDocumentsTitle": "স্পেন ও মেক্সিকোর প্রকল্প নথি: পরিমাপ, প্রাক্কলন, সারসংক্ষেপ, মূল্য তালিকা, মূল্য যৌক্তিকতা ও সম্পদ তালিকা",
+    "projectDocumentsTitle": "প্রাক্কলনের সারসংক্ষেপ: সম্পদ তালিকা, সবচেয়ে বড় আইটেম ও অধ্যায়ভিত্তিক ব্যয়",
+    "docLargestItems": "সবচেয়ে বড় আইটেম",
+    "docChapterCosts": "অধ্যায়ভিত্তিক ব্যয়",
     "docPresupuestoMediciones": "প্রাক্কলন ও পরিমাপ",
     "docCuadroPrecios1": "মূল্য তালিকা নং ১",
     "docCuadroPrecios2": "মূল্য তালিকা নং ২",

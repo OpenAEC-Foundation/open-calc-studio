@@ -28,7 +28,7 @@ export function savePropertiesPanel(open: boolean): void {
 }
 
 export type ThemeName = 'default' | 'light' | 'dark' | 'blue' | 'amber-navy' | 'warm-ember' | 'highContrast';
-export type DialogType = 'settings' | 'about' | 'company' | 'wizard' | 'costRecipe' | 'priceUpdates' | 'revisions' | null;
+export type DialogType = 'settings' | 'about' | 'company' | 'wizard' | 'costRecipe' | 'priceUpdates' | 'revisions' | 'resourcePrices' | null;
 export type ContentTab = 'wizard' | 'grid' | 'review' | 'promptBudget' | 'urenstaart' | 'rapport' | 'ifc' | 'offerte' | 'spreadsheet' | 'viewer3d' | 'pdf';
 
 const LAST_VIEW_KEY = 'ocs-last-view';

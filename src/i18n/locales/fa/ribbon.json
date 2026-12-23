@@ -92,7 +92,9 @@
     "resourceType": "نوع هزینه",
     "resourceTypeTitle": "نمایش یا پنهان کردن ستون نوع هزینه",
     "costRecipe": "دستور هزینه",
-    "costRecipeTitle": "هزینه یک جزء ساختمانی را از روی ابعادش محاسبه می‌کند و در برآورد قرار می‌دهد"
+    "costRecipeTitle": "هزینه یک جزء ساختمانی را از روی ابعادش محاسبه می‌کند و در برآورد قرار می‌دهد",
+    "resourcePrices": "قیمت منابع",
+    "resourcePricesTitle": "تغییر قیمت یک منبع یک‌بار برای کل برآورد"
   },
   "budget": {
     "rows": "سطرها",
@@ -169,7 +171,9 @@
     "excelExportFailed": "خروجی Excel",
     "projectGroup": "پروژه",
     "projectDocuments": "اسناد پروژه",
-    "projectDocumentsTitle": "اسناد پروژه برای اسپانیا و مکزیک: متره، برآورد، خلاصه، فهرست بها، توجیه قیمت و فهرست منابع",
+    "projectDocumentsTitle": "نمای کلی برآورد: فهرست منابع، بزرگ‌ترین ردیف‌ها و هزینه به تفکیک فصل",
+    "docLargestItems": "بزرگ‌ترین ردیف‌ها",
+    "docChapterCosts": "هزینه به تفکیک فصل",
     "docPresupuestoMediciones": "برآورد و متره",
     "docCuadroPrecios1": "فهرست بها شماره ۱",
     "docCuadroPrecios2": "فهرست بها شماره ۲",
