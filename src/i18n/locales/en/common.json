@@ -1115,6 +1115,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: no LV element (entwurfs-lv, ausschreibungs-lv, …) found."
       },
       "dncSharedCode": "Item {{code}} shares its code with another item; resources were summarized rather than itemized.",
+      "dncHourlyRate": "No readable hourly rate was found in the file, so € {{p0}} per hour was used. Check the rate.",
+      "bmecatUnreadablePrices": "Prices that could not be read were left empty: {{p0}} (for example \"{{p1}}\").",
+      "wpcalcSecondMarkup": "Markup \"{{p0}}\" was not imported: the file has more than one markup of this kind, and only the first one was imported. Check the markups.",
       "onlvTruncated": "{{count}} descriptions longer than 60 characters were shortened in the stichwort; the complete text is retained in the langtext.",
       "rsxFlattened": "RSX: nested chapters under \"{{name}}\" were flattened; CROW RSX supports one sub-estimate level.",
       "currencyNotInFormat": "{{format}} has no currency field, so the receiver will read these amounts as euros. This estimate is in {{currency}}; the amounts were not converted.",

@@ -1089,6 +1089,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: LV-elementtiä (entwurfs-lv, ausschreibungs-lv, …) ei löytynyt."
       },
       "dncSharedCode": "Nimikkeellä {{code}} on sama koodi kuin toisella nimikkeellä; panokset koottiin yhteen erittelyn sijaan.",
+      "dncHourlyRate": "Tiedostosta ei löytynyt luettavaa tuntihintaa, joten käytettiin € {{p0}} tunnilta. Tarkista tuntihinta.",
+      "bmecatUnreadablePrices": "Hinnat, joita ei voitu lukea, jätettiin tyhjiksi: {{p0}} (esimerkiksi \"{{p1}}\").",
+      "wpcalcSecondMarkup": "Lisää \"{{p0}}\" ei tuotu: tiedostossa on useampi tämänlajinen lisä, ja vain ensimmäinen tuotiin. Tarkista lisät.",
       "onlvTruncated": "{{count}} yli 60 merkin kuvausta lyhennettiin stichwort-kentässä; koko teksti säilytetään langtext-kentässä.",
       "rsxFlattened": "RSX: sisäkkäiset luvut kohdan \"{{name}}\" alla litistettiin; CROW RSX tukee yhtä alikustannusarviotasoa.",
       "currencyNotInFormat": "{{format}} ei sisällä valuuttakenttää, joten vastaanottaja lukee summat euroina. Tämä laskelma on valuutassa {{currency}}; summia ei ole muunnettu.",

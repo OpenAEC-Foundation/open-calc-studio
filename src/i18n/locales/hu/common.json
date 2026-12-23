@@ -1089,6 +1089,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: nem található LV elem (entwurfs-lv, ausschreibungs-lv, …)."
       },
       "dncSharedCode": "A(z) {{code}} tétel kódja megegyezik egy másik tételével; az erőforrások tételezés helyett összegezve lettek.",
+      "dncHourlyRate": "A fájlban nem volt olvasható óradíj, ezért óránként € {{p0}} lett használva. Ellenőrizze az óradíjat.",
+      "bmecatUnreadablePrices": "A nem olvasható árak üresen maradtak: {{p0}} (például „{{p1}}”).",
+      "wpcalcSecondMarkup": "A(z) „{{p0}}” felár nem lett importálva: a fájlban több ilyen típusú felár van, és csak az első lett importálva. Ellenőrizze a felárakat.",
       "onlvTruncated": "{{count}} 60 karakternél hosszabb megnevezés le lett rövidítve a stichwortban; a teljes szöveg a langtextben megmarad.",
       "rsxFlattened": "RSX: a(z) „{{name}}” alatti beágyazott fejezetek lapítva lettek; a CROW RSX egy részköltségvetési szintet támogat.",
       "currencyNotInFormat": "A(z) {{format}} formátumnak nincs pénznemmezője, így a címzett ezeket az összegeket euróként olvassa. Ez a költségvetés {{currency}} pénznemben van; az összegeket nem váltottuk át.",

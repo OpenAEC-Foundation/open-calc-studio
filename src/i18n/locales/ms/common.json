@@ -1089,6 +1089,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: tiada elemen LV (entwurfs-lv, ausschreibungs-lv, …) ditemui."
       },
       "dncSharedCode": "Butiran {{code}} berkongsi kodnya dengan butiran lain; sumber diringkaskan dan bukannya diperincikan.",
+      "dncHourlyRate": "Tiada kadar sejam yang boleh dibaca ditemui dalam fail, jadi € {{p0}} sejam digunakan. Semak kadar itu.",
+      "bmecatUnreadablePrices": "Harga yang tidak dapat dibaca dibiarkan kosong: {{p0}} (contohnya \"{{p1}}\").",
+      "wpcalcSecondMarkup": "Kos tambahan \"{{p0}}\" tidak diimport: fail mempunyai lebih daripada satu kos tambahan jenis ini dan hanya yang pertama diimport. Semak kos tambahan.",
       "onlvTruncated": "{{count}} huraian yang lebih panjang daripada 60 aksara dipendekkan dalam stichwort; teks lengkap dikekalkan dalam langtext.",
       "rsxFlattened": "RSX: bab bersarang di bawah \"{{name}}\" diratakan; CROW RSX menyokong satu aras subanggaran sahaja.",
       "currencyNotInFormat": "{{format}} tiada medan mata wang, jadi penerima akan membaca jumlah ini sebagai euro. Anggaran ini dalam {{currency}}; jumlah tidak ditukar.",
