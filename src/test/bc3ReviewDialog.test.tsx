@@ -4,7 +4,7 @@ import { changeLanguage } from '@/i18n/config';
 import { confirmBc3Import } from '@/components/common/Bc3ReviewDialog';
 import { importBc3 } from '@/services/importers/bc3Importer';
 
-/** One chapter (file says 20) with one item: 2 × 12 = 24, so the file and the calculation differ by 4. */
+/** One chapter (file says 20) with one item: 2 × 12 = 24, so the chapter and the total differ by 4. */
 const sample = [
   '~V||FIEBDC-3/2020|Test||ANSI|||||',
   '~C|PROJECT##||Test project|20||0|',
@@ -44,8 +44,12 @@ describe('BC3 review before import (#161)', () => {
     expect(summary).toHaveTextContent(/Chapters\s*1/);
     expect(summary).toHaveTextContent(/Items\s*1/);
     expect(dialog()!.querySelector('.bc3-review-totals')).toHaveTextContent(/20[.,]00.*24[.,]00.*4[.,]00/);
-    // The only differing rows are shown first: the chapter and the item.
-    expect(dialog()!.querySelector('.bc3-review-table tbody')).toHaveTextContent('Test item');
+    // Only the chapter differs (file 20, calculated 24); the item matches (2 x 12 = 24) and shows after unticking the filter.
+    const table = () => dialog()!.querySelector('.bc3-review-table tbody')!;
+    expect(table()).toHaveTextContent('Test chapter');
+    expect(table()).not.toHaveTextContent('Test item');
+    await act(async () => { dialog()!.querySelector<HTMLInputElement>('.bc3-review-filter input')!.click(); });
+    expect(table()).toHaveTextContent('Test item');
     await act(async () => { button(accept ? 'Import' : 'Cancel').click(); });
     await expect(decision).resolves.toBe(accept);
     await act(async () => { await Promise.resolve(); });
