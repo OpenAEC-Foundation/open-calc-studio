@@ -1070,6 +1070,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Nicio coloană nu este asociată cu Denumire.",
         "noPriceOrQuantityColumnIsMapped": "Nicio coloană de preț sau de cantitate nu este asociată; totul va fi importat ca capitole.",
+        "measurementsWithoutQuantity": "Măsurătorile fără valoare în coloana de cantitate au fost importate fără cantitate: {{p0}}. Pentru lungimi sau numărători, importați din nou fișierul și asociați acea coloană cu Cantitate.",
         "noUsableRowsFoundWithThisColumn": "Nu s-au găsit rânduri utilizabile cu această asociere de coloane.",
         "labour": "Manoperă",
         "material": "Materiale",

@@ -1068,6 +1068,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "ไม่มีคอลัมน์ที่จับคู่กับรายละเอียด",
         "noPriceOrQuantityColumnIsMapped": "ไม่มีคอลัมน์ราคาหรือปริมาณที่จับคู่ไว้ ทุกอย่างจะถูกนำเข้าเป็นหมวดงาน",
+        "measurementsWithoutQuantity": "รายการวัดที่ไม่มีค่าในคอลัมน์ปริมาณถูกนำเข้าโดยไม่มีปริมาณ: {{p0}} สำหรับความยาวหรือจำนวนนับ ให้นำเข้าไฟล์อีกครั้งและเชื่อมคอลัมน์นั้นกับปริมาณ",
         "noUsableRowsFoundWithThisColumn": "ไม่พบแถวที่ใช้ได้ด้วยการจับคู่คอลัมน์นี้",
         "labour": "ค่าแรง",
         "material": "วัสดุ",

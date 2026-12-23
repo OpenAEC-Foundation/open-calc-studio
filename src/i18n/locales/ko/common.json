@@ -1068,6 +1068,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "명칭에 매핑된 열이 없습니다.",
         "noPriceOrQuantityColumnIsMapped": "가격이나 수량 열이 매핑되지 않았습니다. 모든 행을 장으로 가져옵니다.",
+        "measurementsWithoutQuantity": "수량 열에 값이 없는 측정은 수량 없이 가져왔습니다: {{p0}}개. 길이나 개수가 필요하면 파일을 다시 가져와 해당 열을 수량에 연결하세요.",
         "noUsableRowsFoundWithThisColumn": "이 열 매핑으로 사용할 수 있는 행을 찾을 수 없습니다.",
         "labour": "노무",
         "material": "재료",

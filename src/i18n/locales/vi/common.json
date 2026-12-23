@@ -1068,6 +1068,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Chưa có cột nào được gán cho Mô tả.",
         "noPriceOrQuantityColumnIsMapped": "Chưa gán cột giá hay khối lượng nào; mọi thứ sẽ được nhập dưới dạng chương.",
+        "measurementsWithoutQuantity": "Các phép đo không có giá trị trong cột khối lượng đã được nhập không kèm khối lượng: {{p0}}. Với chiều dài hoặc số đếm, hãy nhập lại tệp và liên kết cột đó với Khối lượng.",
         "noUsableRowsFoundWithThisColumn": "Không tìm thấy dòng dùng được nào với cách gán cột này.",
         "labour": "Nhân công",
         "material": "Vật liệu",

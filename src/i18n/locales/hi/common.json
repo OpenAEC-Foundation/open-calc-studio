@@ -1068,6 +1068,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "कोई कॉलम विवरण से मैप नहीं है।",
         "noPriceOrQuantityColumnIsMapped": "कोई मूल्य या मात्रा कॉलम मैप नहीं है; सब कुछ अध्यायों के रूप में आयात होगा।",
+        "measurementsWithoutQuantity": "मात्रा कॉलम में बिना मान वाले माप बिना मात्रा के आयात हुए: {{p0}}। लंबाई या गिनती के लिए फ़ाइल फिर से आयात करें और उस कॉलम को मात्रा से जोड़ें।",
         "noUsableRowsFoundWithThisColumn": "इस कॉलम मैपिंग से कोई उपयोगी पंक्ति नहीं मिली।",
         "labour": "श्रम",
         "material": "सामग्री",

@@ -1068,6 +1068,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Açıklama'ya eşlenmiş sütun yok.",
         "noPriceOrQuantityColumnIsMapped": "Fiyat veya miktar sütunu eşlenmedi; her şey bölüm olarak içe aktarılacak.",
+        "measurementsWithoutQuantity": "Miktar sütununda değeri olmayan ölçümler miktarsız içe aktarıldı: {{p0}}. Uzunluklar veya adetler için dosyayı yeniden içe aktarın ve o sütunu Miktar ile eşleyin.",
         "noUsableRowsFoundWithThisColumn": "Bu sütun eşlemesiyle kullanılabilir satır bulunamadı.",
         "labour": "İşçilik",
         "material": "Malzeme",

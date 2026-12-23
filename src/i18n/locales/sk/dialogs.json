@@ -17,6 +17,7 @@
       "ignore": "— ignorovať —",
       "code": "Kód",
       "nr": "Č.",
+      "note": "Poznámka",
       "description": "Popis",
       "unit": "Jednotka",
       "quantity": "Množstvo",

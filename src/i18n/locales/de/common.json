@@ -572,6 +572,7 @@
         "equipment": "Geräte",
         "noColumnIsMappedToDescription": "Keine Spalte ist der Beschreibung zugeordnet.",
         "noPriceOrQuantityColumnIsMapped": "Keine Preis- oder Mengenspalte ist zugeordnet; alles wird als Titel importiert.",
+        "measurementsWithoutQuantity": "Messungen ohne Wert in der Mengenspalte wurden ohne Menge importiert: {{p0}}. Für Längen oder Stückzahlen importieren Sie die Datei erneut und verknüpfen Sie diese Spalte mit Menge.",
         "noUsableRowsFoundWithThisColumn": "Mit dieser Spaltenzuordnung wurden keine verwendbaren Zeilen gefunden."
       },
       "onlvExporter": {

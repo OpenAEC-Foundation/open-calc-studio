@@ -17,6 +17,7 @@
       "ignore": "— התעלם —",
       "code": "קוד",
       "nr": "מס'",
+      "note": "הערה",
       "description": "תיאור",
       "unit": "יחידה",
       "quantity": "כמות",

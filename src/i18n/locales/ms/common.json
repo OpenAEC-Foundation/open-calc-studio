@@ -1068,6 +1068,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Tiada lajur dipetakan kepada Huraian.",
         "noPriceOrQuantityColumnIsMapped": "Tiada lajur harga atau kuantiti dipetakan; semuanya akan diimport sebagai bab.",
+        "measurementsWithoutQuantity": "Ukuran tanpa nilai dalam lajur kuantiti diimport tanpa kuantiti: {{p0}}. Untuk panjang atau bilangan, import fail sekali lagi dan pautkan lajur itu ke Kuantiti.",
         "noUsableRowsFoundWithThisColumn": "Tiada baris yang boleh digunakan ditemui dengan pemetaan lajur ini.",
         "labour": "Buruh",
         "material": "Bahan",

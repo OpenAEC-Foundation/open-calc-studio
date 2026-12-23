@@ -1072,6 +1072,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Żadna kolumna nie jest przypisana do Opisu.",
         "noPriceOrQuantityColumnIsMapped": "Nie przypisano kolumny ceny ani ilości; wszystko zostanie zaimportowane jako działy.",
+        "measurementsWithoutQuantity": "Pomiary bez wartości w kolumnie ilości zaimportowano bez ilości: {{p0}}. W przypadku długości lub liczby sztuk zaimportuj plik ponownie i połącz tę kolumnę z polem Ilość.",
         "noUsableRowsFoundWithThisColumn": "Przy tym przypisaniu kolumn nie znaleziono użytecznych wierszy.",
         "labour": "Robocizna",
         "material": "Materiał",

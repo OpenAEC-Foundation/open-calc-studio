@@ -1069,6 +1069,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "ບໍ່ມີຖັນໃດຖືກຈັບຄູ່ກັບ ລາຍລະອຽດ.",
         "noPriceOrQuantityColumnIsMapped": "ບໍ່ມີຖັນລາຄາ ຫຼື ປະລິມານຖືກຈັບຄູ່; ທຸກຢ່າງຈະຖືກນຳເຂົ້າເປັນໝວດວຽກ.",
+        "measurementsWithoutQuantity": "ການວັດແທກທີ່ບໍ່ມີຄ່າໃນຖັນປະລິມານຖືກນຳເຂົ້າໂດຍບໍ່ມີປະລິມານ: {{p0}}. ສຳລັບຄວາມຍາວ ຫຼື ຈຳນວນ, ໃຫ້ນຳເຂົ້າໄຟລ໌ອີກຄັ້ງ ແລະ ເຊື່ອມຖັນນັ້ນກັບປະລິມານ.",
         "noUsableRowsFoundWithThisColumn": "ບໍ່ພົບແຖວທີ່ໃຊ້ໄດ້ດ້ວຍການຈັບຄູ່ຖັນນີ້.",
         "labour": "ແຮງງານ",
         "material": "ວັດສະດຸ",

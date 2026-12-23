@@ -1068,6 +1068,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "Nessuna colonna è associata a Descrizione.",
         "noPriceOrQuantityColumnIsMapped": "Nessuna colonna di prezzo o quantità è associata; tutto verrà importato come capitoli.",
+        "measurementsWithoutQuantity": "Le misurazioni senza valore nella colonna della quantità sono state importate senza quantità: {{p0}}. Per lunghezze o conteggi, importare di nuovo il file e collegare quella colonna a Quantità.",
         "noUsableRowsFoundWithThisColumn": "Nessuna riga utilizzabile trovata con questa associazione di colonne.",
         "labour": "Manodopera",
         "material": "Materiali",

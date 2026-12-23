@@ -1068,6 +1068,7 @@
       "genericTabularImporter": {
         "noColumnIsMappedToDescription": "没有列映射到“名称”。",
         "noPriceOrQuantityColumnIsMapped": "未映射价格或工程量列；所有内容将作为章节导入。",
+        "measurementsWithoutQuantity": "数量列中没有值的测量已导入，但不含工程量：{{p0}} 项。如需长度或计数，请重新导入文件并将该列关联到“工程量”。",
         "noUsableRowsFoundWithThisColumn": "按此列映射未找到可用的行。",
         "labour": "人工",
         "material": "材料",
