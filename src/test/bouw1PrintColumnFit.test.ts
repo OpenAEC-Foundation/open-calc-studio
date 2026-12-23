@@ -37,7 +37,7 @@ const widthOf = (html: string, col: string) => {
 
 describe('Bouw 1 afdruk: kolombreedte volgt het langste bedrag (#161)', () => {
   it('houdt de standaardbreedtes bij gewone bedragen', () => {
-    const html = buildBouw1Html(schedule(), budget(10, 25), false);
+    const html = buildBouw1Html(schedule(), budget(10, 25));
     expect(widthOf(html, 'tot')).toBe(58);
     expect(widthOf(html, 'mat')).toBe(58);
     expect(html).not.toMatch(/td\.num \{ font-size/);
@@ -45,7 +45,7 @@ describe('Bouw 1 afdruk: kolombreedte volgt het langste bedrag (#161)', () => {
 
   it('maakt getalkolommen breder bij bedragen in de miljarden', () => {
     // 1.000.000 × 12.345,67 = 12.345.670.000,00
-    const html = buildBouw1Html(schedule(), budget(1_000_000, 12_345.67), false);
+    const html = buildBouw1Html(schedule(), budget(1_000_000, 12_345.67));
     expect(widthOf(html, 'mat')).toBeGreaterThan(58);
     expect(widthOf(html, 'tot')).toBeGreaterThan(58);
     // Kolommen zonder bedragen blijven op hun standaardbreedte.
@@ -54,7 +54,7 @@ describe('Bouw 1 afdruk: kolombreedte volgt het langste bedrag (#161)', () => {
 
   it('verkleint de getallen pas als de omschrijving te smal zou worden', () => {
     // Biljoenen in vrijwel alle kolommen: de getallen worden kleiner dan 7 pt.
-    const html = buildBouw1Html(schedule(), budget(1e9, 987_654.32), false, undefined, undefined, undefined, 'Letter');
+    const html = buildBouw1Html(schedule(), budget(1e9, 987_654.32), undefined, undefined, undefined, 'Letter');
     const m = html.match(/\.bouw1-grid td\.num \{ font-size: ([\d.]+)pt; \}/);
     expect(m).not.toBeNull();
     expect(Number(m![1])).toBeLessThan(7);

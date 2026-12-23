@@ -8,7 +8,7 @@ import { markupBlocks } from '@/services/calculation/markupBlocks';
 import { buildBouw1Html, showsReportRow } from './bouw1PrintService';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { getReportContext, makeReportContext, type ReportContext } from '@/i18n/reportI18n';
-import { cssPageSize, paperMm } from './paperSizes';
+import { cssPageSize } from './paperSizes';
 import { formatReportDate } from '@/utils/localDate';
 import { buildMeasurementSheet } from '@/services/measurement/measurementSheet';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
@@ -239,7 +239,6 @@ function buildHtml(
   schedule: CostSchedule,
   itemsIn: CostItem[],
   view: ReportView,
-  includeActions: boolean,
   showHoeveelheid = true,
   companyInfo?: CompanyInfo,
   logoDataUrl?: string,
@@ -260,16 +259,13 @@ function buildHtml(
   // HTML-builder als vangnet. Die krijgt alle regels en laat bij "alleen
   // hoofdstuktotalen" zelf rijen weg, zodat de bedragen per kolom kloppen.
   if (view === 'bouw1' || view === 'ibis' || view === 'directie') {
-    return buildBouw1Html(schedule, variantItems, includeActions, companyInfo, logoDataUrl, ctx, paperSize, contractDoc.changes);
+    return buildBouw1Html(schedule, variantItems, companyInfo, logoDataUrl, ctx, paperSize, contractDoc.changes);
   }
   // De afmetingenstaat negeert "alleen hoofdstuktotalen": hij gaat over de posten.
   // Net zo de Spaanse projectdocumenten (#161): die tonen altijd de partidas.
   const items = view === 'afmetingenstaat' || view === 'standvanhetwerk' || view === 'termijnstaat' || isProjectDocumentView(view) ? variantItems : itemsForReport(schedule, variantItems);
   const pageSizeCss = cssPageSize(paperSize, orientation);
   const title = getViewTitle(view, t);
-  // Calculate content height per page for page-break visualization
-  const pageHeightMm = paperMm(paperSize, orientation).height;
-  const pageContentHeightMm = pageHeightMm - 35; // 15mm top + 20mm bottom margin
   const projectDocument = isProjectDocumentView(view) ? projectDocumentWithChanges(buildProjectDocument(view, items, schedule, ctx), contractDoc.changes, ctx) : null;
   let columns = projectDocument
     ? projectDocument.columns.map(c => ({ key: c.key, label: c.label, cssClass: c.align === 'right' ? 'number' : c.key === 'description' ? 'desc' : c.key }))
@@ -486,13 +482,6 @@ function buildHtml(
     }
   }
 
-  const actionsHtml = includeActions
-    ? `<div class="print-actions">
-  <button class="print-btn" onclick="window.print()">${escapeHtml(t('actions.print'))}</button>
-  <button class="close-btn" onclick="window.close()">${escapeHtml(t('actions.close'))}</button>
-</div>`
-    : '';
-
   return `<!DOCTYPE html>
 <html lang="${ctx.lang}">
 <head>
@@ -538,11 +527,6 @@ tr.even td { background: #FAFAF9; }
 .total-row td { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 10pt; border-top: 3px double #D97706; background: #FEF3C7; padding: 6px; color: #36363E; }
 .total-row .total-label { text-align: right; padding-right: 12px; }
 .footer { margin-top: 20px; padding-top: 6px; border-top: 1px solid #E7E5E4; font-size: 8pt; color: #A1A1AA; display: flex; justify-content: space-between; }
-.print-actions { position: fixed; top: 12px; right: 12px; display: flex; gap: 8px; z-index: 1000; }
-.print-btn { padding: 8px 24px; background: #D97706; color: white; border: none; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 10pt; font-weight: 600; transition: background 0.15s ease; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-.print-btn:hover { background: #EA580C; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-.close-btn { padding: 8px 24px; background: transparent; color: #36363E; border: 1.5px solid #A8A29E; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 10pt; font-weight: 500; transition: all 0.15s ease; }
-.close-btn:hover { background: #F5F5F4; border-color: #36363E; }
 ${cleanView ? `
 /* Clean besteksopmaak (werkbeschrijving/hoofdaanneming): geen cellijnen of
    vullingen; hiërarchie via typografie en inspringing, zoals een klassiek
@@ -569,28 +553,6 @@ ${view === 'afmetingenstaat' ? MEASUREMENT_SHEET_CSS : ''}
 ${view === 'standvanhetwerk' ? PROGRESS_REPORT_CSS : ''}
 ${view === 'termijnstaat' ? PROGRESS_REPORT_CSS + PAYMENT_CERTIFICATE_CSS : ''}
 ${projectDocument ? PROJECT_DOCUMENT_CSS : ''}
-/* Page break indicator (preview only) */
-.page-break-line { display: none; }
-${!includeActions ? `
-.page-break-line {
-  display: block;
-  border: none;
-  border-top: 2px dashed #ef4444;
-  margin: 4px 0;
-  position: relative;
-}
-.page-break-line::after {
-  content: ${cssString(t('footer.pageBreak'))};
-  position: absolute;
-  right: 0;
-  top: -10px;
-  font-size: 7pt;
-  color: #ef4444;
-  font-family: 'Inter', sans-serif;
-  background: white;
-  padding: 0 4px;
-}
-` : ''}
 .report-logo-right {
   /* Koptekst-logo rechtsboven; position:fixed herhaalt op elke geprinte
      pagina. Schaalt mee met de ingestelde koptekst-hoogte. */
@@ -602,8 +564,6 @@ ${!includeActions ? `
   object-fit: contain;
 }
 @media print {
-  .print-actions { display: none; }
-  .page-break-line { display: none !important; }
   thead { display: table-header-group; }
   tr { page-break-inside: avoid; }
   .chapter-row.depth-0 { page-break-before: auto; }
@@ -611,7 +571,6 @@ ${!includeActions ? `
 </style>
 </head>
 <body>
-${actionsHtml}
 ${companyInfo?.logoRight ? `<img class="report-logo-right" src="${companyInfo.logoRight}" alt="">` : ''}
 <div class="header"${companyInfo?.logoRight ? ' style="margin-top:12mm"' : ''}>
   <div class="header-left">
@@ -639,31 +598,6 @@ ${paymentCertificateSigningHtml(certificate, ctx)}
   <span>Open Calc Studio - ${escapeHtml(schedule.name || t('views.budget'))}</span>
   <span>${today}</span>
 </div>
-${!includeActions ? `<script>
-(function() {
-  // Insert page-break indicators in preview mode
-  var pageH = ${pageContentHeightMm}; // mm
-  var mmToPx = 96 / 25.4; // CSS px per mm
-  var pageHPx = pageH * mmToPx;
-  var body = document.body;
-  var totalH = body.scrollHeight;
-  var markers = [];
-  for (var y = pageHPx; y < totalH; y += pageHPx) {
-    // Find the element at this y position and insert a marker before it
-    var el = document.elementFromPoint(10, y);
-    if (!el || el === body) continue;
-    // Walk up to find a direct child of tbody or body
-    var tr = el.closest('tr');
-    if (tr && !markers.includes(tr)) {
-      markers.push(tr);
-      var hr = document.createElement('tr');
-      hr.innerHTML = '<td colspan="20"><hr class="page-break-line"></td>';
-      hr.className = 'page-break-marker';
-      tr.parentNode.insertBefore(hr, tr);
-    }
-  }
-})();
-</script>` : ''}
 </body>
 </html>`;
 }
@@ -671,7 +605,7 @@ ${!includeActions ? `<script>
 /** Print in the current page, including sandboxed host frames with allow-modals. */
 export async function printBudget(schedule: CostSchedule, items: CostItem[], view: ReportView, showHoeveelheid = true, companyInfo?: CompanyInfo, logoDataUrl?: string, orientation: PageOrientation = 'landscape', paperSize: PageSize = 'A4'): Promise<void> {
   const ctx = await getReportContext(undefined, schedule.country ?? null);
-  await printHtmlInPage(buildHtml(ctx, schedule, items, view, false, showHoeveelheid, companyInfo, logoDataUrl, orientation, paperSize));
+  await printHtmlInPage(buildHtml(ctx, schedule, items, view, showHoeveelheid, companyInfo, logoDataUrl, orientation, paperSize));
 }
 
 /**
@@ -680,7 +614,7 @@ export async function printBudget(schedule: CostSchedule, items: CostItem[], vie
  * the versions that fetch the language first.
  */
 export function printHtmlNow(schedule: CostSchedule, items: CostItem[], view: ReportView, showHoeveelheid = true, companyInfo?: CompanyInfo, orientation: PageOrientation = 'landscape', paperSize: PageSize = 'A4'): string {
-  return buildHtml(makeReportContext(undefined, schedule.country ?? null), schedule, items, view, false, showHoeveelheid, companyInfo, undefined, orientation, paperSize);
+  return buildHtml(makeReportContext(undefined, schedule.country ?? null), schedule, items, view, showHoeveelheid, companyInfo, undefined, orientation, paperSize);
 }
 
 /**
@@ -690,5 +624,5 @@ export function printHtmlNow(schedule: CostSchedule, items: CostItem[], view: Re
  */
 export async function generatePrintHtml(schedule: CostSchedule, items: CostItem[], view: ReportView, showHoeveelheid = true, companyInfo?: CompanyInfo, logoDataUrl?: string, orientation: PageOrientation = 'landscape', paperSize: PageSize = 'A4', reportLocale?: string): Promise<string> {
   const ctx = await getReportContext(reportLocale, schedule.country ?? null);
-  return buildHtml(ctx, schedule, items, view, false, showHoeveelheid, companyInfo, logoDataUrl, orientation, paperSize);
+  return buildHtml(ctx, schedule, items, view, showHoeveelheid, companyInfo, logoDataUrl, orientation, paperSize);
 }

@@ -8,10 +8,9 @@ import './CompanyFields.css';
  * for the preferences (default for new estimates), Project details (this
  * estimate) and the GAEB bid. Lengths follow the GAEB address (40 per line).
  */
-export function CompanyFields({ value, onChange, autoFocus }: {
+export function CompanyFields({ value, onChange }: {
   value: CompanyDefaults;
   onChange: (next: CompanyDefaults) => void;
-  autoFocus?: boolean;
 }) {
   const { t } = useTranslation('common');
   const id = useId();
@@ -22,7 +21,6 @@ export function CompanyFields({ value, onChange, autoFocus }: {
         id={`${id}-${key}`} type={type} value={value[key] ?? ''} maxLength={max}
         // No address autofill: the browser would also fill the project Country next to it (and ask about VAT).
         autoComplete="off"
-        autoFocus={autoFocus && key === 'name'}
         onChange={(e) => onChange({ ...value, [key]: e.target.value })}
       />
     </div>

@@ -130,15 +130,6 @@ const BRANCH_COLUMN_DEF: ColumnDef = {
   tooltipKey: 'tooltips.branch',
 };
 
-/**
- * Statisch geresolvede exports — labels bevriezen op de taal van het moment
- * van importeren. Alleen gebruiken voor structurele info (key/width/minWidth,
- * zoals viewSlice en tests doen); voor UI-teksten altijd getColumnsForView.
- */
-export const GRID_COLUMNS: GridColumn[] = GRID_COLUMN_DEFS.map(resolveColumn);
-export const WPCALC_COLUMNS: GridColumn[] = WPCALC_COLUMN_DEFS.map(resolveColumn);
-export const INSCHRIJFSTAAT_COLUMNS: GridColumn[] = INSCHRIJFSTAAT_COLUMN_DEFS.map(resolveColumn);
-
 /** Get the column set for the active grid view (labels in de actieve taal) */
 export function getColumnsForView(view: GridView, branchesEnabled = false): GridColumn[] {
   let defs: ColumnDef[];

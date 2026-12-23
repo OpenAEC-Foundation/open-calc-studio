@@ -49,9 +49,6 @@ export function tourSteps(desktop: boolean): TourStep[] {
   ];
 }
 
-/** The steps of the tour, as the desktop app has them. */
-export const TOUR_STEPS: readonly TourStep[] = tourSteps(true);
-
 /**
  * Names the tour texts use, as the app shows them in the current UI language:
  * `{home}` in a text becomes the label of the Budget tab, and so on. This

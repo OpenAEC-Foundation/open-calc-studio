@@ -1,4 +1,4 @@
-import type { CostItem, CostSchedule, OfferteDocument } from '@/types/costModel';
+import type { CostItem, CostSchedule } from '@/types/costModel';
 import { createDefaultProjectProperties } from '@/types/costModel';
 import { getGrandTotal } from '@/services/calculation/calculator';
 import { exportMeasurementColumns, exportMeasurementLines } from '@/services/measurement/measurementLinesExchange';
@@ -379,7 +379,6 @@ function buildCostItemNode(
 export function generateIfcxJson(
   schedule: CostSchedule,
   items: CostItem[],
-  offerte?: OfferteDocument,
 ): string {
   const nextPath = pathIds();
   const projectPath = nextPath(schedule.id ? `${schedule.id}-project` : undefined);
@@ -496,54 +495,6 @@ export function generateIfcxJson(
     },
   };
   const data: IfcxNode[] = [projectNode, scheduleNode, ...costItemNodes];
-
-  // Add offerte data if available
-  if (offerte) {
-    const offerteAttributes: Record<string, unknown> = {
-      'bsi::ifc::class': ifcClass('IfcApproval'),
-      'ifcx::contract::quote': {
-        status: 'draft',
-        offerteNummer: offerte.offerteNummer,
-        offerteDatum: offerte.offerteDatum,
-        geldigheid: offerte.geldigheid,
-        type: offerte.type,
-      },
-    };
-
-    if (offerte.geadresseerde) {
-      offerteAttributes['ifcx::contract::recipient'] = offerte.geadresseerde;
-    }
-
-    if (offerte.betalingstermijnen && offerte.betalingstermijnen.length > 0) {
-      offerteAttributes['ifcx::contract::paymentSchedule'] = {
-        milestones: offerte.betalingstermijnen.map(t => ({
-          description: t.beschrijving,
-          percentage: t.percentage,
-          notes: t.toelichting,
-        })),
-      };
-    }
-
-    if (offerte.garanties && offerte.garanties.length > 0) {
-      offerteAttributes['ifcx::contract::warranties'] = offerte.garanties.map(g => ({
-        component: g.onderdeel,
-        term: g.termijn,
-        notes: g.toelichting,
-        linkedCostItemIds: g.linkedCostItemIds,
-      }));
-    }
-
-    if (offerte.voorwaarden) {
-      offerteAttributes['ifcx::contract::conditions'] = {
-        text: offerte.voorwaarden,
-      };
-    }
-
-    // Add offerte as sibling to CostSchedules
-    const offertePath = nextPath(schedule.id ? `${schedule.id}-quote` : undefined);
-    projectNode.children!['Offerte'] = offertePath;
-    data.push({ path: offertePath, attributes: offerteAttributes });
-  }
 
   const doc: IfcxDocument = {
     header: ifcxHeader(`Cost schedule export: ${schedule.name}`),

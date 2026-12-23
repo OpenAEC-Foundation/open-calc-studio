@@ -16,8 +16,6 @@ import DxfParser from 'dxf-parser';
 import type { PdfPoint } from '@/types/pdfWorkspace';
 import { polylineLength } from './dxfGeometry';
 
-export { polygonArea, polylineLength, type DxfMeasureKind } from './dxfGeometry';
-
 /** Limits for one drawing. */
 export interface DxfLimits { maxBytes: number; maxEntities: number; maxVertices: number; maxBlockDepth: number; maxVisited: number }
 

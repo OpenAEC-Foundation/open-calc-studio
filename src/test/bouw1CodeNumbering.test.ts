@@ -42,21 +42,21 @@ function numberCells(html: string, description: string): string[] {
 
 describe('Bouw 1-afdruk: Hst/Par/Nr uit de eigen codes (#95)', () => {
   it('splitst numerieke codes in Hst/Par/Nr', () => {
-    const html = buildBouw1Html(schedule, budget('12.01.003'), false);
+    const html = buildBouw1Html(schedule, budget('12.01.003'));
     expect(numberCells(html, 'post')).toEqual(['12', '01', '003']);
     // De regel draagt geen positie; zijn bibliotheekcode blokkeert niets.
     expect(numberCells(html, 'r')).toEqual(['', '', '']);
   });
 
   it('valt voor de hele afdruk terug op Nr bij één STABU-achtige code', () => {
-    const html = buildBouw1Html(schedule, budget('21.12.31-a'), false);
+    const html = buildBouw1Html(schedule, budget('21.12.31-a'));
     expect(numberCells(html, 'post')).toEqual(['01', '01', '01']);
     expect(numberCells(html, 'r')).toEqual(['01', '01', '01.01']);
     expect(html).not.toContain('>12</td>');
   });
 
   it('valt voor de hele afdruk terug op Nr als één genummerde rij geen code heeft', () => {
-    const html = buildBouw1Html(schedule, budget('12.01.003', ''), false);
+    const html = buildBouw1Html(schedule, budget('12.01.003', ''));
     expect(numberCells(html, 'post')).toEqual(['01', '01', '01']);
   });
 });

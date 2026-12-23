@@ -1,7 +1,8 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { expect, it } from 'vitest';
-import { CalculationWizard, parseWizardNumber } from '@/components/wizard/CalculationWizard';
+import { CalculationWizard } from '@/components/wizard/CalculationWizard';
+import { parseLocaleNumber } from '@/utils/numberInput';
 import { useAppStore } from '@/state/appStore';
 import { createDefaultItems } from '@/data/defaultBudget';
 import { getStaartBreakdown } from '@/services/calculation/calculator';
@@ -28,9 +29,9 @@ it('keeps wizard navigation and exported calculations on the editor model', asyn
   } finally { await act(async () => root.unmount()); container.remove(); }
 });
 it('validates whole decimal-comma and decimal-point numbers instead of silently rounding', () => {
-  expect(parseWizardNumber('1.234,50', true)).toBe(1234.5);
-  expect(parseWizardNumber('1.5', true)).toBeUndefined();
-  expect(parseWizardNumber('1,', true)).toBeUndefined();
-  expect(parseWizardNumber('1,234.50', false)).toBe(1234.5);
-  expect(parseWizardNumber('3oops', false)).toBeUndefined();
+  expect(parseLocaleNumber('1.234,50', true)).toBe(1234.5);
+  expect(parseLocaleNumber('1.5', true)).toBeUndefined();
+  expect(parseLocaleNumber('1,', true)).toBeUndefined();
+  expect(parseLocaleNumber('1,234.50', false)).toBe(1234.5);
+  expect(parseLocaleNumber('3oops', false)).toBeUndefined();
 });
