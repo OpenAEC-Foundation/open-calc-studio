@@ -2,7 +2,7 @@
 title: Reports, printing and PDF
 section: reports
 order: 10
-keywords: print, pdf, report, printout, paper, a4, a3, landscape, portrait, logo, header, quotation for client, tender schedule, work description, language, measurement sheet, project documents, presupuesto, cuadro de precios, price list, resumen, justificación de precios, listado de recursos, mediciones, price justification, resource list, spain, mexico
+keywords: print, pdf, report, printout, paper, a4, a3, landscape, portrait, logo, header, quotation for client, tender schedule, work description, language, measurement sheet, project documents, presupuesto, cuadro de precios, price list, resumen, justificación de precios, listado de recursos, mediciones, price justification, resource list, largest items, costs per chapter, cost per m2, spain, mexico
 ---
 
 Reports turn your estimate into documents for others: a contract sum for the client, a work description without amounts, a tender schedule or a measurement sheet. You choose the kind of report, check it on screen, and print it or save it as a PDF.
@@ -24,9 +24,23 @@ On the **Reports** tab, in the **Reporting** group, click the report you need. T
 
 When the estimate has variants, the report shows only the chosen variant. See [Variants](help:variants).
 
-### Project documents for Spain and Mexico
+### Project documents
 
-When the estimate's country is Spain or Mexico, the **Project** group has the button **Project documents**. It opens a list:
+In the **Project** group, the button **Project documents** opens a list of overviews:
+
+| Overview | What it shows |
+| --- | --- |
+| **Resource list** | All resources of the estimate together, per kind (labour, equipment, materials, other); equal resources add up |
+| **Largest items** | The items from large to small, with amount, share and cumulative share |
+| **Costs per chapter** | The amount and share of each chapter, and the amount per m² |
+
+Each overview adds up to the direct costs: the total of the estimate without markups and tax. A price on the item itself and markup lines inside an item (a percentage of the lines above it) are not resources; the resource list puts them together on one line at the bottom. A difference caused by rounding is on the line **Rounding**.
+
+The amount per m² appears when the key figure **BVO** (gross floor area) is filled in under **Project details**.
+
+### Documents for Spain and Mexico
+
+When the estimate's country is Spain or Mexico, the same list also has these documents:
 
 | Document | What it shows |
 | --- | --- |
@@ -37,9 +51,8 @@ When the estimate's country is Spain or Mexico, the **Project** group has the bu
 | **Price list no. 1** (*Cuadro de precios nº 1*) | The unit price of each item in figures and in words, in Spanish |
 | **Price list no. 2** (*Cuadro de precios nº 2*) | The unit price of each item split into labour, equipment, materials and the rest |
 | **Price justification** (*Justificación de precios*) | Per item the lines its price is made of, per unit: quantity × price = amount, adding up to the unit price |
-| **Resource list** (*Listado de recursos*) | All resources of the estimate together, per kind (labour, equipment, materials, other); equal resources add up |
 
-Price list no. 2 splits the price over the item's quantity. An item without a quantity shows only its total. Markup lines inside an item (such as *medios auxiliares*) are in the price justification, but not in the resource list.
+Price list no. 2 splits the price over the item's quantity. An item without a quantity shows only its total. In Spanish the resource list is called *Listado de recursos*.
 
 ## Options
 

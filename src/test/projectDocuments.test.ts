@@ -6,7 +6,7 @@ import { loadLocale } from '@/i18n/config';
 import { makeReportContext } from '@/i18n/reportI18n';
 import { amountInWordsEs, integerInWordsEs, toCents } from '@/services/report/amountInWordsEs';
 import { buildProjectDocument, priceParts, type ProjectDocument } from '@/services/report/projectDocuments';
-import { countryHasProjectDocuments, isProjectDocumentView } from '@/services/report/projectDocumentViews';
+import { countryHasProjectDocuments, isProjectDocumentView, projectDocumentViewsFor, PROJECT_DOCUMENT_VIEWS } from '@/services/report/projectDocumentViews';
 import { projectDocumentFor } from '@/services/print/reportRequest';
 import { printHtmlNow } from '@/services/print/printService';
 
@@ -52,13 +52,22 @@ describe('amount in Spanish words', () => {
 });
 
 describe('which documents and where', () => {
-  it('offers them in Spain and Mexico only', () => {
+  it('offers the Spanish documents in Spain and Mexico only', () => {
     expect(countryHasProjectDocuments('ES')).toBe(true);
     expect(countryHasProjectDocuments('mx')).toBe(true);
     expect(countryHasProjectDocuments('NL')).toBe(false);
     expect(countryHasProjectDocuments(null)).toBe(false);
     expect(isProjectDocumentView('cuadroPrecios1')).toBe(true);
     expect(isProjectDocumentView('bouw1')).toBe(false);
+  });
+
+  it('offers the overviews in every country (#291)', () => {
+    const everywhere = ['listadoRecursos', 'largestItems', 'chapterCosts'];
+    expect(projectDocumentViewsFor('NL')).toEqual(everywhere);
+    expect(projectDocumentViewsFor(null)).toEqual(everywhere);
+    expect(projectDocumentViewsFor('mx')).toEqual([...PROJECT_DOCUMENT_VIEWS]);
+    // A Spanish document that is still on the screen after a change of country stays in the list.
+    expect(projectDocumentViewsFor('NL', 'resumen')).toEqual(['resumen', ...everywhere]);
   });
 });
 
