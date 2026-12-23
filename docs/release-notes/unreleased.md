@@ -100,6 +100,11 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   andere taal voorlopig in het Engels (voorheen altijd Nederlands met Engelse
   meldingen). Een variant heet nu naar wat er anders is, bijvoorbeeld
   "Balkhoogte 221 mm", of "Standaardmaten".
+- **Huisstijl bijgewerkt:** het lichte thema is neutraal grijs in plaats van
+  crème, en randen van panelen en vensters zijn daar iets duidelijker. In de
+  thema's Donker en Blueprint zijn invoervelden donkerder dan het vlak eromheen.
+  De rasterlijnen van de begroting blijven in elk thema zoals ze waren. De
+  thema's met hoog contrast veranderen niet.
 
 ## 2026.51.1: kostenrecepten, bekende fouten en rapporten
 

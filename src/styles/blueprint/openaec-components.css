@@ -8,7 +8,7 @@
 /* ---------- Base ---------- */
 
 :root {
-  /* Soft shadow of the website tiles: warm grey in light themes, black in dark ones. */
+  /* Soft shadow of the website tiles: neutral grey in light themes, black in dark ones. */
   --oa-c-shadow: rgba(42, 42, 50, 0.2);
   --oa-c-shine: rgba(255, 255, 255, 0.5);
   --oa-c-glass: rgba(255, 255, 255, 0.07);
@@ -63,7 +63,7 @@
 
 .oa-button {
   display: inline-flex; align-items: center; gap: 6px;
-  height: 28px; padding: 0 12px;
+  height: var(--oa-row); padding: 0 12px;
   border: 1px solid var(--oa-border-strong); border-radius: var(--oa-radius-medium);
   background: var(--oa-raised); color: var(--oa-text);
   font: var(--oa-weight-semibold) var(--oa-size-body) / 1 var(--oa-font-body);
@@ -71,7 +71,7 @@
 }
 .oa-button:hover { background: var(--oa-hover); }
 .oa-button:active { background: var(--oa-pressed); }
-.oa-button--compact { height: 24px; padding: 0 8px; }
+.oa-button--compact { height: calc(var(--oa-row) - 4px); padding: 0 8px; }
 .oa-button--primary { background: var(--oa-accent); border-color: transparent; color: var(--oa-text-on-accent); }
 .oa-button--primary .oa-icon { --icon-accent: currentColor; }
 .oa-button--primary:hover { background: var(--oa-accent-hover); }
@@ -122,6 +122,7 @@
 .oa-site-button {
   display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
   border: 1px solid var(--oa-border); border-radius: 8px;
+  /* The light end follows the neutral frame token, as does .oa-site-card. */
   background: linear-gradient(180deg, var(--oa-c-shine) 0, var(--oa-raised) 4%, color-mix(in srgb, var(--oa-frame) 30%, var(--oa-raised)) 100%);
   color: var(--oa-text); box-shadow: 0 4px 12px -4px var(--oa-c-shadow);
   font: var(--oa-weight-semibold) 14px / 1.2 var(--oa-font-body); white-space: nowrap; cursor: pointer; text-decoration: none;
@@ -154,12 +155,12 @@
 /* ---------- Form controls ---------- */
 
 .oa-field {
-  height: 28px; padding: 0 8px; min-width: 0;
+  height: var(--oa-row); padding: 0 8px; min-width: 0;
   border: 1px solid var(--oa-border-strong); border-radius: var(--oa-radius-medium);
-  background: var(--oa-raised); color: var(--oa-text);
+  background: var(--oa-field); color: var(--oa-text);
   font: var(--oa-weight-regular) var(--oa-size-body) / 1 var(--oa-font-body);
 }
-.oa-field--compact { height: 24px; }
+.oa-field--compact { height: calc(var(--oa-row) - 4px); }
 textarea.oa-field { height: auto; min-height: 64px; padding: 6px 8px; line-height: 1.4; resize: vertical; }
 .oa-field::placeholder { color: var(--oa-text-secondary); }
 .oa-field:hover { border-color: var(--oa-text); }
@@ -260,7 +261,7 @@ select.oa-field { padding-right: 24px; appearance: none; background-image: linea
 .oa-recent a:hover { background: var(--oa-hover); }
 .oa-recent b { font-weight: var(--oa-weight-medium); }
 
-/* Website card: white-to-warm gradient, light line on top, 12 px corners, deep soft shadow. */
+/* Website card: raised-to-frame gradient, light line on top, 12 px corners, deep soft shadow. */
 .oa-site-card {
   display: flex; flex-direction: column; gap: 12px; padding: 18px;
   border: 1px solid var(--oa-border); border-radius: 12px;
@@ -293,6 +294,9 @@ select.oa-field { padding-right: 24px; appearance: none; background-image: linea
 .oa-banner--success > .oa-icon { color: var(--oa-success); --icon-accent: currentColor; }
 .oa-banner--info > .oa-icon, .oa-banner > .oa-icon { color: var(--oa-info); --icon-accent: currentColor; }
 
+/* Update notice in the title bar (issue #33): "Versie … staat klaar" and a compact Bijwerken button. */
+.oa-update-notice { display: inline-flex; align-items: center; gap: 8px; font-size: var(--oa-size-label); color: var(--oa-text-secondary); white-space: nowrap; }
+
 .oa-toast { display: flex; gap: 10px; width: 340px; padding: 12px; border-radius: var(--oa-radius-large); background: var(--oa-raised); box-shadow: var(--oa-shadow-popup); }
 .oa-toast > div { flex: 1; display: grid; gap: 2px; }
 .oa-toast b { font-weight: var(--oa-weight-semibold); }
@@ -303,7 +307,7 @@ select.oa-field { padding-right: 24px; appearance: none; background-image: linea
 .oa-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 
 .oa-menu { min-width: 200px; padding: 4px; border-radius: var(--oa-radius-large); background: var(--oa-raised); box-shadow: var(--oa-shadow-popup); }
-.oa-menu button { display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 8px; border: 0; border-radius: var(--oa-radius-small); background: none; color: var(--oa-text); font: inherit; text-align: left; cursor: pointer; }
+.oa-menu button { display: flex; align-items: center; gap: 8px; width: 100%; height: var(--oa-row); padding: 0 8px; border: 0; border-radius: var(--oa-radius-small); background: none; color: var(--oa-text); font: inherit; text-align: left; cursor: pointer; }
 .oa-menu button:hover { background: var(--oa-hover); }
 .oa-menu kbd { margin-left: auto; font: var(--oa-size-label) var(--oa-font-mono); color: var(--oa-text-secondary); }
 .oa-menu hr { margin: 4px 0; border: 0; height: 1px; background: var(--oa-border); }
@@ -316,13 +320,13 @@ select.oa-field { padding-right: 24px; appearance: none; background-image: linea
 .oa-panel { display: flex; flex-direction: column; background: var(--oa-panel); border: 1px solid var(--oa-border); box-shadow: var(--oa-shadow-panel); }
 .oa-panel-header { display: flex; align-items: center; gap: 4px; height: var(--oa-shell-panel-header); padding: 0 8px; border-bottom: 1px solid var(--oa-border); }
 .oa-panel-header > .oa-mono-label { flex: 1; }
-.oa-property { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 8px; height: 28px; padding: 0 8px; }
+.oa-property { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 8px; height: var(--oa-row); padding: 0 8px; }
 .oa-property > span:first-child { color: var(--oa-text-secondary); }
 
 /* Table: header 28 px with a strong line, rows 28 px with a line, no zebra stripes. */
 .oa-table { width: 100%; border-collapse: collapse; font-size: var(--oa-size-body); }
-.oa-table th { height: 28px; padding: 0 8px; text-align: left; border-bottom: 1px solid var(--oa-border-strong); font: var(--oa-size-label) var(--oa-font-mono); letter-spacing: var(--oa-letter-spacing-mono-label); text-transform: uppercase; color: var(--oa-text-secondary); font-weight: var(--oa-weight-regular); }
-.oa-table td { height: 28px; padding: 0 8px; border-bottom: 1px solid var(--oa-border); }
+.oa-table th { height: var(--oa-row); padding: 0 8px; text-align: left; border-bottom: 1px solid var(--oa-border-strong); font: var(--oa-size-label) var(--oa-font-mono); letter-spacing: var(--oa-letter-spacing-mono-label); text-transform: uppercase; color: var(--oa-text-secondary); font-weight: var(--oa-weight-regular); }
+.oa-table td { height: var(--oa-row); padding: 0 8px; border-bottom: 1px solid var(--oa-border-subtle); }
 .oa-table tbody tr:hover { background: var(--oa-hover); }
 .oa-table tr[aria-selected="true"] { background: var(--oa-selected); box-shadow: inset 3px 0 var(--oa-selected-bar); }
 .oa-table .oa-number { font-family: var(--oa-font-numbers); }
@@ -367,7 +371,7 @@ select.oa-field { padding-right: 24px; appearance: none; background-image: linea
 /* ---------- High contrast: no gradients, glows or lifts; borders get 2 px ---------- */
 
 [data-oa-theme^="high-contrast"] :is(.oa-site-button, .oa-site-card, .oa-pill, .oa-glass-card) { background: var(--oa-raised); box-shadow: none; transform: none; }
-[data-oa-theme^="high-contrast"] :is(.oa-site-button--primary, .oa-pill[aria-pressed="true"]) { background: var(--oa-accent); }
+[data-oa-theme^="high-contrast"] :is(.oa-site-button--primary:not(:disabled), .oa-pill[aria-pressed="true"]) { background: var(--oa-accent); }
 [data-oa-theme^="high-contrast"] :is(.oa-button, .oa-icon-button, .oa-tile, .oa-site-button, .oa-pill, .oa-round-icon):hover { border-color: var(--oa-accent); box-shadow: inset 0 0 0 1px var(--oa-accent); }
 [data-oa-theme^="high-contrast"] .oa-button--primary:hover { border-color: var(--oa-text); }
 [data-oa-theme^="high-contrast"] .oa-tile:active { box-shadow: inset 0 0 0 3px var(--oa-accent); background: var(--oa-raised); }

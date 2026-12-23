@@ -14,7 +14,7 @@
   flex: 0 0 208px;
   padding: var(--oa-space-lg) var(--oa-space-sm) var(--oa-space-sm);
   background: var(--oa-frame);
-  /* De gewone rand- en hoverkleuren zijn op wit afgestemd en vallen op het beige weg;
+  /* De gewone rand- en hoverkleuren zijn op wit afgestemd en vallen op de kaderkleur weg;
      daarom hier gemengd met de tekstkleur, zodat het in elk thema zichtbaar blijft. */
   --nav-line: color-mix(in srgb, var(--oa-text) 12%, var(--oa-frame));
   --nav-hover: color-mix(in srgb, var(--oa-text) 7%, var(--oa-frame));
