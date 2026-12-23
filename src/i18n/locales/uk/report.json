@@ -197,17 +197,12 @@
   "footer": {
     "page": "Сторінка {{page}} / {{total}}",
     "pageOf": "Сторінка: {{page}} з {{total}}",
-    "pageBreak": "розрив сторінки",
     "terms": "До всіх наших пропозицій застосовуються наші загальні умови. Ці умови додаються до цього документа.",
     "sampleBrand": "Bouw 1 - зразок фірмового стилю Open Calc Studio",
     "generatedBy": "Створено в Open Calc Studio v{{version}}",
     "phone": "тел.",
     "email": "ел. пошта",
     "fax": "факс"
-  },
-  "actions": {
-    "print": "Друк",
-    "close": "Закрити"
   },
   "offerte": {
     "title": "Комерційна пропозиція {{number}}",

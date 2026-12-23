@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Файл",
     "home": "Кошторис",
-    "budget": "Кошторис",
-    "view": "Вигляд",
     "rapportage": "Звіти",
     "offerte": "Пропозиція",
     "spreadsheet": "Таблиця",
@@ -29,8 +27,6 @@
     "blankLine": "Порожній рядок",
     "display": "Відображення",
     "quantity": "Обсяг",
-    "theme": "Тема",
-    "companyDetails": "Налаштування кошторису",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Простий",
@@ -97,34 +93,20 @@
     "costRecipeTitle": "Розрахувати витрати на один будівельний елемент за його розмірами та помістити в кошторис"
   },
   "budget": {
-    "rows": "Рядки",
-    "addRow": "Рядок",
-    "addChapter": "Розділ",
     "deleteRow": "Видалити",
-    "organize": "Упорядкувати",
     "moveUp": "Вгору",
-    "moveDown": "Вниз",
-    "indent": "Збільшити відступ",
-    "outdent": "Зменшити відступ"
+    "moveDown": "Вниз"
   },
   "rapportage": {
     "printing": "Друк",
     "print": "Друк",
-    "preview": "Перегляд",
     "export": "Експорт",
     "pdfExport": "Експорт PDF",
     "excelExport": "Експорт Excel",
     "ifcExport": "Експорт IFC",
     "htmlExport": "Експорт HTML",
-    "reports": "Звіти",
-    "clientBudget": "Кошторис замовника",
-    "internalBudget": "Внутрішній",
-    "postCalc": "Постфактум",
-    "excelNotYet": "Експорт в Excel поки недоступний.",
-    "postCalcNotYet": "Постфактум-розрахунок поки недоступний.",
     "reporting": "Звітність",
     "display": "Відображення",
-    "quantities": "Обсяги",
     "portrait": "Книжкова",
     "landscape": "Альбомна",
     "pdfExportFailed": "Збій експорту в PDF",
@@ -196,15 +178,8 @@
     "propName": "Ім'я"
   },
   "view": {
-    "zoom": "Масштаб",
     "zoomIn": "Збільшити",
-    "zoomOut": "Зменшити",
-    "structure": "Структура",
-    "propertiesPanel": "Властивості",
-    "preferences": "Параметри",
-    "settings": "Налаштування",
-    "theme": "Тема",
-    "highContrast": "Висока контрастність"
+    "zoomOut": "Зменшити"
   },
   "spreadsheet": {
     "sheets": "Аркуші",

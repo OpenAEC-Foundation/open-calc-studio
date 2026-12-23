@@ -44,14 +44,10 @@
     "description": "الحفظ بصيغة IFC‎ (IfcCostSchedule/IfcCostItem). مبني باستخدام Tauri وReact وTypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "أدوات مفتوحة المصدر لقطاع البناء والتشييد.",
-    "website": "الموقع الإلكتروني",
-    "github": "GitHub",
     "copyright": "رخصة MIT"
   },
   "importPanel": {
     "title": "استيراد",
-    "fromFile": "من ملف (.ifcx)",
-    "fromFileDesc": "افتح تقديراً محفوظاً سابقاً.",
     "fromTemplate": "من ملف IFC",
     "fromTemplateDesc": "استيراد تقدير من ملف IFC‎ يحتوي على IfcCostSchedule، أو جدول زمني من Open Planner Studio.",
     "cufDesc": "ملف حساب CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "تاريخ التعديل"
   },
   "recentFiles": "الملفات الأخيرة",
-  "noRecentFiles": "لا توجد ملفات أخيرة",
-  "openRecent": "المفتوحة مؤخراً",
   "exportPanel": {
     "title": "تصدير",
-    "asPdf": "بصيغة PDF",
-    "asPdfDesc": "تصدير التقدير كمستند PDF.",
-    "asImage": "بصيغة CSV",
     "asImageDesc": "تصدير التقدير كجدول كميات مسعّر بصيغة Excel.",
     "asHtml": "بصيغة IFC",
     "asHtmlDesc": "التصدير إلى صيغة IFC‎ (IfcCostSchedule).",

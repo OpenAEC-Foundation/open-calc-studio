@@ -197,17 +197,12 @@
   "footer": {
     "page": "עמוד {{page}} / {{total}}",
     "pageOf": "עמוד: {{page}} מתוך {{total}}",
-    "pageBreak": "מעבר עמוד",
     "terms": "התנאים הכלליים שלנו חלים על כל הצעות המחיר שלנו. תנאים אלה מצורפים למסמך זה.",
     "sampleBrand": "Bouw 1 - סגנון עיצוב לדוגמה של Open Calc Studio",
     "generatedBy": "הופק על ידי Open Calc Studio v{{version}}",
     "phone": "טל'",
     "email": "דוא\"ל",
     "fax": "פקס"
-  },
-  "actions": {
-    "print": "הדפסה",
-    "close": "סגירה"
   },
   "offerte": {
     "title": "הצעת מחיר {{number}}",

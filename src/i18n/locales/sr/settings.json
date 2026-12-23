@@ -1,14 +1,8 @@
 {
   "title": "Поставке",
-  "resetToDefaults": "Врати на подразумевано",
-  "resetConfirm": "Стварно вратити све поставке на подразумеване?",
   "tabs": {
     "general": "Опште",
     "appearance": "Изглед",
-    "grid": "Табела",
-    "files": "Датотеке",
-    "shortcuts": "Пречице",
-    "plugins": "Додаци",
     "about": "О програму",
     "company": "Предузеће"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "Исто као интерфејс",
     "reportLanguageHelp": "Језик одштампаних и PDF извештаја. Корисно када се језик интерфејса разликује од језика вашег наручиоца.",
     "numberFormat": "Формат бројева",
-    "numberFormatAuto": "Према језику апликације",
-    "startup": "Покретање",
-    "restoreSession": "Врати сесију при покретању",
-    "checkUpdates": "Проверавај доступност ажурирања",
-    "author": "Аутор",
-    "authorName": "Име"
+    "numberFormatAuto": "Према језику апликације"
   },
   "appearance": {
     "theme": "Тема",
     "system": "Системска",
-    "default": "Подразумевана",
     "dark": "Тамна",
     "light": "Светла",
-    "blue": "Плава",
-    "amberNavy": "Ћилибарно-плава",
-    "warmEmber": "Топли жар",
-    "highContrast": "Висок контраст",
-    "font": "Фонт",
-    "uiFontSize": "Величина фонта интерфејса",
     "assistant": "Чет асистент",
     "chatBubble": "Прикажи дугме за чет доле десно",
     "chatBubbleHelp": "Када је искључено, асистент остаје доступан у радном простору „Prompt & Estimate“.",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "Висок контраст тамна",
     "highContrastLight": "Висок контраст светла"
-  },
-  "grid": {
-    "general": "Табела",
-    "showRowNumbers": "Прикажи бројеве редова",
-    "alternateRowColors": "Наизменичне боје редова"
-  },
-  "files": {
-    "autoSave": "Аутоматско чување",
-    "autoSaveOption": "Аутоматско чување",
-    "off": "Искључено",
-    "afterDelay": "После одлагања",
-    "onFocusChange": "При промени фокуса",
-    "onWindowChange": "При промени прозора",
-    "encoding": "Кодирање",
-    "defaultEncoding": "Подразумевано кодирање",
-    "backup": "Резервна копија",
-    "autoBackup": "Аутоматска резервна копија"
-  },
-  "shortcuts": {
-    "placeholder": "Овде ће се подешавати пречице"
-  },
-  "plugins": {
-    "placeholder": "Овде ће се управљати додацима"
   },
   "about": {
     "appName": "Open Calc Studio",

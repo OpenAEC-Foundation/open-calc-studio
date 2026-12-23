@@ -44,14 +44,10 @@
     "description": "Deseu en format IFC (IfcCostSchedule/IfcCostItem). Desenvolupat amb Tauri, React i TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Eines de codi obert per al sector de la construcció.",
-    "website": "Lloc web",
-    "github": "GitHub",
     "copyright": "Llicència MIT"
   },
   "importPanel": {
     "title": "Importa",
-    "fromFile": "Des d'un fitxer (.ifcx)",
-    "fromFileDesc": "Obriu un pressupost desat anteriorment.",
     "fromTemplate": "Des d'un fitxer IFC",
     "fromTemplateDesc": "Importeu un pressupost d'un fitxer IFC amb IfcCostSchedule, o una planificació d'Open Planner Studio.",
     "cufDesc": "Fitxer de càlcul CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Modificat"
   },
   "recentFiles": "Fitxers recents",
-  "noRecentFiles": "No hi ha fitxers recents",
-  "openRecent": "Oberts recentment",
   "exportPanel": {
     "title": "Exporta",
-    "asPdf": "Com a PDF",
-    "asPdfDesc": "Exporteu el pressupost com a document PDF.",
-    "asImage": "Com a CSV",
     "asImageDesc": "Exporteu el pressupost com a estat d'amidaments i pressupost en Excel.",
     "asHtml": "Com a IFC",
     "asHtmlDesc": "Exporteu al format IFC (IfcCostSchedule).",

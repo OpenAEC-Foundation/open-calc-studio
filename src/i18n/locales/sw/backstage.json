@@ -44,14 +44,10 @@
     "description": "Huhifadhi katika umbizo la IFC (IfcCostSchedule/IfcCostItem). Imejengwa kwa Tauri, React na TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Zana huria kwa sekta ya ujenzi.",
-    "website": "Tovuti",
-    "github": "GitHub",
     "copyright": "Leseni ya MIT"
   },
   "importPanel": {
     "title": "Ingiza",
-    "fromFile": "Kutoka faili (.ifcx)",
-    "fromFileDesc": "Fungua makadirio yaliyohifadhiwa awali.",
     "fromTemplate": "Kutoka faili ya IFC",
     "fromTemplateDesc": "Ingiza makadirio kutoka faili ya IFC yenye IfcCostSchedule, au ratiba kutoka Open Planner Studio.",
     "cufDesc": "Faili ya ukokotoaji ya CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Ilibadilishwa"
   },
   "recentFiles": "Faili za hivi karibuni",
-  "noRecentFiles": "Hakuna faili za hivi karibuni",
-  "openRecent": "Zilizofunguliwa hivi karibuni",
   "exportPanel": {
     "title": "Hamisha",
-    "asPdf": "Kama PDF",
-    "asPdfDesc": "Hamisha makadirio kama hati ya PDF.",
-    "asImage": "Kama CSV",
     "asImageDesc": "Hamisha makadirio kama jedwali la zabuni la Excel.",
     "asHtml": "Kama IFC",
     "asHtmlDesc": "Hamisha katika umbizo la IFC (IfcCostSchedule).",

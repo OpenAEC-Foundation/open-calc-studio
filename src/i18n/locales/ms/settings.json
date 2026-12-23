@@ -1,14 +1,8 @@
 {
   "title": "Tetapan",
-  "resetToDefaults": "Set semula kepada lalai",
-  "resetConfirm": "Adakah anda pasti mahu menetapkan semula semua tetapan?",
   "tabs": {
     "general": "Umum",
     "appearance": "Rupa",
-    "grid": "Jadual",
-    "files": "Fail",
-    "shortcuts": "Pintasan",
-    "plugins": "Pemalam",
     "about": "Perihal",
     "company": "Syarikat"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "Sama seperti antara muka",
     "reportLanguageHelp": "Bahasa cetakan dan laporan PDF. Berguna apabila bahasa antara muka berbeza daripada bahasa klien anda.",
     "numberFormat": "Format nombor",
-    "numberFormatAuto": "Ikut bahasa aplikasi",
-    "startup": "Permulaan",
-    "restoreSession": "Pulihkan sesi semasa permulaan",
-    "checkUpdates": "Semak kemas kini",
-    "author": "Penyedia",
-    "authorName": "Nama"
+    "numberFormatAuto": "Ikut bahasa aplikasi"
   },
   "appearance": {
     "theme": "Tema",
     "system": "Sistem",
-    "default": "Lalai",
     "dark": "Gelap",
     "light": "Cerah",
-    "blue": "Biru",
-    "amberNavy": "Ambar Biru Laut",
-    "warmEmber": "Bara Suam",
-    "highContrast": "Kontras tinggi",
-    "font": "Fon",
-    "uiFontSize": "Saiz fon antara muka",
     "assistant": "Pembantu sembang",
     "chatBubble": "Tunjukkan butang sembang di bahagian kanan bawah",
     "chatBubbleHelp": "Jika dimatikan, pembantu masih tersedia di ruang kerja “Prompt & Estimate”.",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "Kontras tinggi gelap",
     "highContrastLight": "Kontras tinggi cerah"
-  },
-  "grid": {
-    "general": "Jadual",
-    "showRowNumbers": "Papar nombor baris",
-    "alternateRowColors": "Warna baris berselang-seli"
-  },
-  "files": {
-    "autoSave": "Simpan automatik",
-    "autoSaveOption": "Simpan secara automatik",
-    "off": "Mati",
-    "afterDelay": "Selepas tempoh lengah",
-    "onFocusChange": "Apabila fokus bertukar",
-    "onWindowChange": "Apabila tetingkap bertukar",
-    "encoding": "Pengekodan",
-    "defaultEncoding": "Pengekodan lalai",
-    "backup": "Sandaran",
-    "autoBackup": "Sandaran automatik"
-  },
-  "shortcuts": {
-    "placeholder": "Pintasan akan ditetapkan di sini"
-  },
-  "plugins": {
-    "placeholder": "Pemalam akan diurus di sini"
   },
   "about": {
     "appName": "Open Calc Studio",

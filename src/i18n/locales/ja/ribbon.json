@@ -2,8 +2,6 @@
   "tabs": {
     "file": "ファイル",
     "home": "積算",
-    "budget": "積算",
-    "view": "表示",
     "rapportage": "帳票",
     "offerte": "見積書",
     "spreadsheet": "スプレッドシート",
@@ -29,8 +27,6 @@
     "blankLine": "空白行",
     "display": "表示",
     "quantity": "数量",
-    "theme": "テーマ",
-    "companyDetails": "積算設定",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "簡易",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "1つの建築部位の費用を寸法から算出し、積算に配置します"
   },
   "budget": {
-    "rows": "行",
-    "addRow": "行",
-    "addChapter": "章",
     "deleteRow": "削除",
-    "organize": "並べ替え",
     "moveUp": "上へ移動",
-    "moveDown": "下へ移動",
-    "indent": "レベルを下げる",
-    "outdent": "レベルを上げる"
+    "moveDown": "下へ移動"
   },
   "rapportage": {
     "printing": "印刷",
     "print": "印刷",
-    "preview": "プレビュー",
     "export": "エクスポート",
     "pdfExport": "PDF 書き出し",
     "excelExport": "Excel 書き出し",
     "ifcExport": "IFC 書き出し",
     "htmlExport": "HTML 書き出し",
-    "reports": "帳票",
-    "clientBudget": "発注者向け積算",
-    "internalBudget": "社内用",
-    "postCalc": "事後精算",
-    "excelNotYet": "Excel 書き出しはまだ利用できません。",
-    "postCalcNotYet": "事後精算はまだ利用できません。",
     "reporting": "帳票",
     "display": "表示",
-    "quantities": "数量",
     "portrait": "縦",
     "landscape": "横",
     "pdfExportFailed": "PDF の書き出しに失敗しました",
@@ -194,15 +176,8 @@
     "propName": "氏名"
   },
   "view": {
-    "zoom": "ズーム",
     "zoomIn": "拡大",
-    "zoomOut": "縮小",
-    "structure": "構成",
-    "propertiesPanel": "プロパティ",
-    "preferences": "環境設定",
-    "settings": "設定",
-    "theme": "テーマ",
-    "highContrast": "ハイコントラスト"
+    "zoomOut": "縮小"
   },
   "spreadsheet": {
     "sheets": "シート",

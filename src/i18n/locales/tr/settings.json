@@ -1,14 +1,8 @@
 {
   "title": "Ayarlar",
-  "resetToDefaults": "Varsayılanlara sıfırla",
-  "resetConfirm": "Tüm ayarları sıfırlamak istediğinizden emin misiniz?",
   "tabs": {
     "general": "Genel",
     "appearance": "Görünüm",
-    "grid": "Tablo",
-    "files": "Dosyalar",
-    "shortcuts": "Kısayollar",
-    "plugins": "Eklentiler",
     "about": "Hakkında",
     "company": "Firma"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "Arayüzle aynı",
     "reportLanguageHelp": "Çıktıların ve PDF raporlarının dili. Arayüz dili işvereninizin dilinden farklı olduğunda kullanışlıdır.",
     "numberFormat": "Sayı biçimi",
-    "numberFormatAuto": "Uygulama diline göre",
-    "startup": "Başlangıç",
-    "restoreSession": "Başlangıçta oturumu geri yükle",
-    "checkUpdates": "Güncellemeleri denetle",
-    "author": "Yazar",
-    "authorName": "Ad"
+    "numberFormatAuto": "Uygulama diline göre"
   },
   "appearance": {
     "theme": "Tema",
     "system": "Sistem",
-    "default": "Varsayılan",
     "dark": "Koyu",
     "light": "Açık",
-    "blue": "Mavi",
-    "amberNavy": "Kehribar Lacivert",
-    "warmEmber": "Sıcak Kor",
-    "highContrast": "Yüksek kontrast",
-    "font": "Yazı tipi",
-    "uiFontSize": "Arayüz yazı boyutu",
     "assistant": "Sohbet asistanı",
     "chatBubble": "Sağ alttaki sohbet düğmesini göster",
     "chatBubbleHelp": "Kapalıyken asistan “Prompt & Estimate” çalışma alanında kullanılabilir kalır.",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "Yüksek kontrast koyu",
     "highContrastLight": "Yüksek kontrast açık"
-  },
-  "grid": {
-    "general": "Tablo",
-    "showRowNumbers": "Satır numaralarını göster",
-    "alternateRowColors": "Satırları dönüşümlü renklendir"
-  },
-  "files": {
-    "autoSave": "Otomatik kaydetme",
-    "autoSaveOption": "Otomatik kaydet",
-    "off": "Kapalı",
-    "afterDelay": "Gecikmeden sonra",
-    "onFocusChange": "Odak değiştiğinde",
-    "onWindowChange": "Pencere değiştiğinde",
-    "encoding": "Kodlama",
-    "defaultEncoding": "Varsayılan kodlama",
-    "backup": "Yedekleme",
-    "autoBackup": "Otomatik yedekleme"
-  },
-  "shortcuts": {
-    "placeholder": "Kısayollar burada yapılandırılacak"
-  },
-  "plugins": {
-    "placeholder": "Eklentiler burada yönetilecek"
   },
   "about": {
     "appName": "Open Calc Studio",

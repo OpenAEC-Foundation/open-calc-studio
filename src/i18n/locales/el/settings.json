@@ -1,14 +1,8 @@
 {
   "title": "Ρυθμίσεις",
-  "resetToDefaults": "Επαναφορά προεπιλογών",
-  "resetConfirm": "Θέλετε σίγουρα να επαναφέρετε όλες τις ρυθμίσεις;",
   "tabs": {
     "general": "Γενικά",
     "appearance": "Εμφάνιση",
-    "grid": "Πίνακας",
-    "files": "Αρχεία",
-    "shortcuts": "Συντομεύσεις",
-    "plugins": "Πρόσθετα",
     "about": "Πληροφορίες",
     "company": "Εταιρεία"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "Ίδια με τη διεπαφή",
     "reportLanguageHelp": "Γλώσσα των εκτυπώσεων και των αναφορών PDF. Χρήσιμο όταν η γλώσσα της διεπαφής διαφέρει από τη γλώσσα του κυρίου του έργου.",
     "numberFormat": "Μορφή αριθμών",
-    "numberFormatAuto": "Σύμφωνα με τη γλώσσα της εφαρμογής",
-    "startup": "Εκκίνηση",
-    "restoreSession": "Επαναφορά συνεδρίας κατά την εκκίνηση",
-    "checkUpdates": "Έλεγχος για ενημερώσεις",
-    "author": "Συντάκτης",
-    "authorName": "Όνομα"
+    "numberFormatAuto": "Σύμφωνα με τη γλώσσα της εφαρμογής"
   },
   "appearance": {
     "theme": "Θέμα",
     "system": "Σύστημα",
-    "default": "Προεπιλογή",
     "dark": "Σκούρο",
     "light": "Ανοιχτό",
-    "blue": "Μπλε",
-    "amberNavy": "Κεχριμπάρι-Μπλε",
-    "warmEmber": "Θερμή Χόβολη",
-    "highContrast": "Υψηλή αντίθεση",
-    "font": "Γραμματοσειρά",
-    "uiFontSize": "Μέγεθος γραμματοσειράς διεπαφής",
     "assistant": "Βοηθός συνομιλίας",
     "chatBubble": "Εμφάνιση του κουμπιού συνομιλίας κάτω δεξιά",
     "chatBubbleHelp": "Όταν είναι απενεργοποιημένο, ο βοηθός παραμένει διαθέσιμος στον χώρο εργασίας «Prompt & Estimate».",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "Υψηλή αντίθεση σκούρο",
     "highContrastLight": "Υψηλή αντίθεση ανοιχτό"
-  },
-  "grid": {
-    "general": "Πίνακας",
-    "showRowNumbers": "Εμφάνιση αριθμών γραμμών",
-    "alternateRowColors": "Εναλλαγή χρωμάτων γραμμών"
-  },
-  "files": {
-    "autoSave": "Αυτόματη αποθήκευση",
-    "autoSaveOption": "Αυτόματη αποθήκευση",
-    "off": "Ανενεργή",
-    "afterDelay": "Μετά από καθυστέρηση",
-    "onFocusChange": "Στην αλλαγή εστίασης",
-    "onWindowChange": "Στην αλλαγή παραθύρου",
-    "encoding": "Κωδικοποίηση",
-    "defaultEncoding": "Προεπιλεγμένη κωδικοποίηση",
-    "backup": "Αντίγραφο ασφαλείας",
-    "autoBackup": "Αυτόματο αντίγραφο ασφαλείας"
-  },
-  "shortcuts": {
-    "placeholder": "Οι συντομεύσεις θα ρυθμίζονται εδώ"
-  },
-  "plugins": {
-    "placeholder": "Τα πρόσθετα θα διαχειρίζονται εδώ"
   },
   "about": {
     "appName": "Open Calc Studio",

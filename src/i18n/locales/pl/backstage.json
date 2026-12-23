@@ -44,14 +44,10 @@
     "description": "Zapis w formacie IFC (IfcCostSchedule/IfcCostItem). Zbudowano przy użyciu Tauri, React i TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Otwartoźródłowe narzędzia dla branży budowlanej.",
-    "website": "Strona internetowa",
-    "github": "GitHub",
     "copyright": "Licencja MIT"
   },
   "importPanel": {
     "title": "Import",
-    "fromFile": "Z pliku (.ifcx)",
-    "fromFileDesc": "Otwórz wcześniej zapisany kosztorys.",
     "fromTemplate": "Z pliku IFC",
     "fromTemplateDesc": "Importuj kosztorys z pliku IFC zawierającego IfcCostSchedule lub harmonogram z Open Planner Studio.",
     "cufDesc": "Plik kalkulacyjny CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Zmodyfikowano"
   },
   "recentFiles": "Ostatnie pliki",
-  "noRecentFiles": "Brak ostatnich plików",
-  "openRecent": "Ostatnio otwierane",
   "exportPanel": {
     "title": "Eksport",
-    "asPdf": "Jako PDF",
-    "asPdfDesc": "Eksportuj kosztorys jako dokument PDF.",
-    "asImage": "Jako CSV",
     "asImageDesc": "Eksportuj kosztorys ofertowy do pliku Excel.",
     "asHtml": "Jako IFC",
     "asHtmlDesc": "Eksport do formatu IFC (IfcCostSchedule).",

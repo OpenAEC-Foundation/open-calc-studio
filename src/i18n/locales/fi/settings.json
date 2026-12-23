@@ -1,14 +1,8 @@
 {
   "title": "Asetukset",
-  "resetToDefaults": "Palauta oletusarvot",
-  "resetConfirm": "Haluatko varmasti palauttaa kaikki asetukset?",
   "tabs": {
     "general": "Yleiset",
     "appearance": "Ulkoasu",
-    "grid": "Taulukko",
-    "files": "Tiedostot",
-    "shortcuts": "Pikanäppäimet",
-    "plugins": "Liitännäiset",
     "about": "Tietoja",
     "company": "Yritys"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "Sama kuin käyttöliittymä",
     "reportLanguageHelp": "Tulosteiden ja PDF-raporttien kieli. Kätevä, kun käyttöliittymän kieli poikkeaa tilaajasi kielestä.",
     "numberFormat": "Lukumuoto",
-    "numberFormatAuto": "Sovelluksen kielen mukaan",
-    "startup": "Käynnistys",
-    "restoreSession": "Palauta istunto käynnistettäessä",
-    "checkUpdates": "Tarkista päivitykset",
-    "author": "Tekijä",
-    "authorName": "Nimi"
+    "numberFormatAuto": "Sovelluksen kielen mukaan"
   },
   "appearance": {
     "theme": "Teema",
     "system": "Järjestelmä",
-    "default": "Oletus",
     "dark": "Tumma",
     "light": "Vaalea",
-    "blue": "Sininen",
-    "amberNavy": "Meripihka-laivastonsininen",
-    "warmEmber": "Lämmin hiillos",
-    "highContrast": "Suuri kontrasti",
-    "font": "Fontti",
-    "uiFontSize": "Käyttöliittymän fonttikoko",
     "assistant": "Chat-avustaja",
     "chatBubble": "Näytä chat-painike oikeassa alakulmassa",
     "chatBubbleHelp": "Pois päältä ollessaan avustaja on edelleen käytettävissä työtilassa ”Prompt & Estimate”.",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "Suuri kontrasti, tumma",
     "highContrastLight": "Suuri kontrasti, vaalea"
-  },
-  "grid": {
-    "general": "Taulukko",
-    "showRowNumbers": "Näytä rivinumerot",
-    "alternateRowColors": "Vuorottele rivien värit"
-  },
-  "files": {
-    "autoSave": "Automaattinen tallennus",
-    "autoSaveOption": "Tallenna automaattisesti",
-    "off": "Pois",
-    "afterDelay": "Viiveen jälkeen",
-    "onFocusChange": "Kohdistuksen vaihtuessa",
-    "onWindowChange": "Ikkunan vaihtuessa",
-    "encoding": "Merkistö",
-    "defaultEncoding": "Oletusmerkistö",
-    "backup": "Varmuuskopio",
-    "autoBackup": "Automaattinen varmuuskopiointi"
-  },
-  "shortcuts": {
-    "placeholder": "Pikanäppäimet määritetään täällä"
-  },
-  "plugins": {
-    "placeholder": "Liitännäisiä hallitaan täällä"
   },
   "about": {
     "appName": "Open Calc Studio",

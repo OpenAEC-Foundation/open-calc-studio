@@ -1,14 +1,8 @@
 {
   "title": "הגדרות",
-  "resetToDefaults": "איפוס לברירות המחדל",
-  "resetConfirm": "לאפס את כל ההגדרות?",
   "tabs": {
     "general": "כללי",
     "appearance": "מראה",
-    "grid": "טבלה",
-    "files": "קבצים",
-    "shortcuts": "קיצורי מקשים",
-    "plugins": "תוספים",
     "about": "אודות",
     "company": "חברה"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "כמו שפת הממשק",
     "reportLanguageHelp": "שפת התדפיסים ודוחות ה-PDF. שימושי כאשר שפת הממשק שונה משפת הלקוח.",
     "numberFormat": "תבנית מספרים",
-    "numberFormatAuto": "לפי שפת היישום",
-    "startup": "הפעלה",
-    "restoreSession": "שחזור ההפעלה בעת הפתיחה",
-    "checkUpdates": "בדיקת עדכונים",
-    "author": "מחבר",
-    "authorName": "שם"
+    "numberFormatAuto": "לפי שפת היישום"
   },
   "appearance": {
     "theme": "ערכת נושא",
     "system": "מערכת",
-    "default": "ברירת מחדל",
     "dark": "כהה",
     "light": "בהיר",
-    "blue": "כחול",
-    "amberNavy": "ענבר-כחול כהה",
-    "warmEmber": "גחלת חמימה",
-    "highContrast": "ניגודיות גבוהה",
-    "font": "גופן",
-    "uiFontSize": "גודל גופן הממשק",
     "assistant": "עוזר צ'אט",
     "chatBubble": "הצגת כפתור הצ'אט בפינה הימנית התחתונה",
     "chatBubbleHelp": "כשהאפשרות כבויה, העוזר עדיין זמין בסביבת העבודה “Prompt & Estimate”.",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "ניגודיות גבוהה כהה",
     "highContrastLight": "ניגודיות גבוהה בהירה"
-  },
-  "grid": {
-    "general": "טבלה",
-    "showRowNumbers": "הצגת מספרי שורות",
-    "alternateRowColors": "צבעי שורות מתחלפים"
-  },
-  "files": {
-    "autoSave": "שמירה אוטומטית",
-    "autoSaveOption": "שמירה אוטומטית",
-    "off": "כבוי",
-    "afterDelay": "לאחר השהיה",
-    "onFocusChange": "בעת שינוי מיקוד",
-    "onWindowChange": "בעת החלפת חלון",
-    "encoding": "קידוד",
-    "defaultEncoding": "קידוד ברירת מחדל",
-    "backup": "גיבוי",
-    "autoBackup": "גיבוי אוטומטי"
-  },
-  "shortcuts": {
-    "placeholder": "קיצורי המקשים יוגדרו כאן"
-  },
-  "plugins": {
-    "placeholder": "התוספים ינוהלו כאן"
   },
   "about": {
     "appName": "Open Calc Studio",

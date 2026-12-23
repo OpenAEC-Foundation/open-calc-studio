@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Файл",
     "home": "Смета",
-    "budget": "Смета",
-    "view": "Вид",
     "rapportage": "Отчёты",
     "offerte": "Предложение",
     "spreadsheet": "Таблица",
@@ -29,8 +27,6 @@
     "blankLine": "Пустая строка",
     "display": "Отображение",
     "quantity": "Объём",
-    "theme": "Тема",
-    "companyDetails": "Настройки сметы",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Простой",
@@ -97,34 +93,20 @@
     "costRecipeTitle": "Рассчитать затраты на один строительный элемент по его размерам и поместить в смету"
   },
   "budget": {
-    "rows": "Строки",
-    "addRow": "Строка",
-    "addChapter": "Раздел",
     "deleteRow": "Удалить",
-    "organize": "Упорядочить",
     "moveUp": "Вверх",
-    "moveDown": "Вниз",
-    "indent": "Увеличить отступ",
-    "outdent": "Уменьшить отступ"
+    "moveDown": "Вниз"
   },
   "rapportage": {
     "printing": "Печать",
     "print": "Печать",
-    "preview": "Предпросмотр",
     "export": "Экспорт",
     "pdfExport": "Экспорт PDF",
     "excelExport": "Экспорт Excel",
     "ifcExport": "Экспорт IFC",
     "htmlExport": "Экспорт HTML",
-    "reports": "Отчёты",
-    "clientBudget": "Смета заказчика",
-    "internalBudget": "Внутренний",
-    "postCalc": "Постфактум",
-    "excelNotYet": "Экспорт в Excel пока недоступен.",
-    "postCalcNotYet": "Постфактум-расчёт пока недоступен.",
     "reporting": "Отчётность",
     "display": "Отображение",
-    "quantities": "Объёмы",
     "portrait": "Книжная",
     "landscape": "Альбомная",
     "pdfExportFailed": "Сбой экспорта в PDF",
@@ -196,15 +178,8 @@
     "propName": "Имя"
   },
   "view": {
-    "zoom": "Масштаб",
     "zoomIn": "Увеличить",
-    "zoomOut": "Уменьшить",
-    "structure": "Структура",
-    "propertiesPanel": "Свойства",
-    "preferences": "Параметры",
-    "settings": "Настройки",
-    "theme": "Тема",
-    "highContrast": "Высокая контрастность"
+    "zoomOut": "Уменьшить"
   },
   "spreadsheet": {
     "sheets": "Листы",

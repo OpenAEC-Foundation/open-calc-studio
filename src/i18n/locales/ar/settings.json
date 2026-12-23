@@ -1,14 +1,8 @@
 {
   "title": "الإعدادات",
-  "resetToDefaults": "إعادة التعيين إلى الافتراضي",
-  "resetConfirm": "هل أنت متأكد من رغبتك في إعادة تعيين جميع الإعدادات؟",
   "tabs": {
     "general": "عام",
     "appearance": "المظهر",
-    "grid": "الجدول",
-    "files": "الملفات",
-    "shortcuts": "الاختصارات",
-    "plugins": "الملحقات",
     "about": "حول",
     "company": "الشركة"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "مثل لغة الواجهة",
     "reportLanguageHelp": "لغة المطبوعات وتقارير PDF. مفيدة عندما تختلف لغة الواجهة عن لغة عميلك.",
     "numberFormat": "تنسيق الأرقام",
-    "numberFormatAuto": "حسب لغة التطبيق",
-    "startup": "بدء التشغيل",
-    "restoreSession": "استعادة الجلسة عند بدء التشغيل",
-    "checkUpdates": "البحث عن تحديثات",
-    "author": "المؤلف",
-    "authorName": "الاسم"
+    "numberFormatAuto": "حسب لغة التطبيق"
   },
   "appearance": {
     "theme": "السمة",
     "system": "النظام",
-    "default": "افتراضي",
     "dark": "داكن",
     "light": "فاتح",
-    "blue": "أزرق",
-    "amberNavy": "كهرماني كحلي",
-    "warmEmber": "جمري دافئ",
-    "highContrast": "تباين عالٍ",
-    "font": "الخط",
-    "uiFontSize": "حجم خط الواجهة",
     "assistant": "مساعد الدردشة",
     "chatBubble": "إظهار زر الدردشة في الزاوية السفلية",
     "chatBubbleHelp": "عند إيقافه يبقى المساعد متاحًا في مساحة العمل «Prompt & Estimate».",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "تباين عالٍ داكن",
     "highContrastLight": "تباين عالٍ فاتح"
-  },
-  "grid": {
-    "general": "الجدول",
-    "showRowNumbers": "إظهار أرقام الصفوف",
-    "alternateRowColors": "تناوب ألوان الصفوف"
-  },
-  "files": {
-    "autoSave": "الحفظ التلقائي",
-    "autoSaveOption": "حفظ تلقائي",
-    "off": "إيقاف",
-    "afterDelay": "بعد مهلة",
-    "onFocusChange": "عند تغيير التركيز",
-    "onWindowChange": "عند تغيير النافذة",
-    "encoding": "الترميز",
-    "defaultEncoding": "الترميز الافتراضي",
-    "backup": "النسخ الاحتياطي",
-    "autoBackup": "نسخ احتياطي تلقائي"
-  },
-  "shortcuts": {
-    "placeholder": "سيتم إعداد الاختصارات هنا"
-  },
-  "plugins": {
-    "placeholder": "ستتم إدارة الملحقات هنا"
   },
   "about": {
     "appName": "Open Calc Studio",

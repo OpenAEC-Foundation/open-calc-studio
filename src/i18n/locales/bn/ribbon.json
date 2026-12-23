@@ -2,8 +2,6 @@
   "tabs": {
     "file": "ফাইল",
     "home": "প্রাক্কলন",
-    "budget": "প্রাক্কলন",
-    "view": "দৃশ্য",
     "rapportage": "রিপোর্ট",
     "offerte": "কোটেশন",
     "spreadsheet": "স্প্রেডশিট",
@@ -29,8 +27,6 @@
     "blankLine": "ফাঁকা লাইন",
     "display": "প্রদর্শন",
     "quantity": "পরিমাণ",
-    "theme": "থিম",
-    "companyDetails": "প্রাক্কলন সেটিংস",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "সরল",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "একটি নির্মাণ উপাদানের মাপ থেকে তার খরচ হিসাব করুন এবং প্রাক্কলনে বসান"
   },
   "budget": {
-    "rows": "সারি",
-    "addRow": "সারি",
-    "addChapter": "অধ্যায়",
     "deleteRow": "মুছুন",
-    "organize": "সাজান",
     "moveUp": "উপরে সরান",
-    "moveDown": "নিচে সরান",
-    "indent": "ভিতরে সরান",
-    "outdent": "বাইরে সরান"
+    "moveDown": "নিচে সরান"
   },
   "rapportage": {
     "printing": "প্রিন্ট",
     "print": "প্রিন্ট",
-    "preview": "প্রিভিউ",
     "export": "রপ্তানি",
     "pdfExport": "PDF রপ্তানি",
     "excelExport": "Excel রপ্তানি",
     "ifcExport": "IFC রপ্তানি",
     "htmlExport": "HTML রপ্তানি",
-    "reports": "রিপোর্ট",
-    "clientBudget": "ক্লায়েন্ট প্রাক্কলন",
-    "internalBudget": "অভ্যন্তরীণ",
-    "postCalc": "পরবর্তী গণনা",
-    "excelNotYet": "Excel রপ্তানি এখনো উপলব্ধ নয়।",
-    "postCalcNotYet": "পরবর্তী গণনা এখনো উপলব্ধ নয়।",
     "reporting": "রিপোর্টিং",
     "display": "প্রদর্শন",
-    "quantities": "পরিমাণসমূহ",
     "portrait": "পোর্ট্রেট",
     "landscape": "ল্যান্ডস্কেপ",
     "pdfExportFailed": "PDF রপ্তানি ব্যর্থ",
@@ -194,15 +176,8 @@
     "propName": "নাম"
   },
   "view": {
-    "zoom": "জুম",
     "zoomIn": "জুম ইন",
-    "zoomOut": "জুম আউট",
-    "structure": "কাঠামো",
-    "propertiesPanel": "বৈশিষ্ট্য",
-    "preferences": "পছন্দসমূহ",
-    "settings": "সেটিংস",
-    "theme": "থিম",
-    "highContrast": "উচ্চ কনট্রাস্ট"
+    "zoomOut": "জুম আউট"
   },
   "spreadsheet": {
     "sheets": "শিট",

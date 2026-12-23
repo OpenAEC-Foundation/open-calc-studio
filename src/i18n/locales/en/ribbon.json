@@ -2,8 +2,6 @@
   "tabs": {
     "file": "File",
     "home": "Budget",
-    "budget": "Budget",
-    "view": "View",
     "rapportage": "Reports",
     "offerte": "Quotation",
     "spreadsheet": "Spreadsheet",
@@ -31,8 +29,6 @@
     "quantity": "Quantity",
     "quantityTitle": "Show or hide the Quantity column",
     "quantityUi2Title": "Not applicable in UI-2: the Hours column always stays",
-    "theme": "Theme",
-    "companyDetails": "Budget settings",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Simple",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Work out the cost of one building element from its dimensions and place it in the estimate"
   },
   "budget": {
-    "rows": "Rows",
-    "addRow": "Row",
-    "addChapter": "Chapter",
     "deleteRow": "Delete",
-    "organize": "Organize",
     "moveUp": "Move Up",
-    "moveDown": "Move Down",
-    "indent": "Indent",
-    "outdent": "Outdent"
+    "moveDown": "Move Down"
   },
   "rapportage": {
     "printing": "Print",
     "print": "Print",
-    "preview": "Preview",
     "export": "Export",
     "pdfExport": "PDF Export",
     "excelExport": "Excel Export",
     "ifcExport": "IFC Export",
     "htmlExport": "HTML Export",
-    "reports": "Reports",
-    "clientBudget": "Client Budget",
-    "internalBudget": "Internal",
-    "postCalc": "Post-Calc",
-    "excelNotYet": "Excel export is not yet available.",
-    "postCalcNotYet": "Post-calculation is not yet available.",
     "reporting": "Reporting",
     "display": "Display",
-    "quantities": "Quantities",
     "portrait": "Portrait",
     "landscape": "Landscape",
     "pdfExportFailed": "PDF export failed",
@@ -194,15 +176,8 @@
     "propName": "Name"
   },
   "view": {
-    "zoom": "Zoom",
     "zoomIn": "Zoom In",
-    "zoomOut": "Zoom Out",
-    "structure": "Structure",
-    "propertiesPanel": "Properties",
-    "preferences": "Preferences",
-    "settings": "Settings",
-    "theme": "Theme",
-    "highContrast": "High contrast"
+    "zoomOut": "Zoom Out"
   },
   "spreadsheet": {
     "sheets": "Sheets",

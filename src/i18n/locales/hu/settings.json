@@ -1,14 +1,8 @@
 {
   "title": "Beállítások",
-  "resetToDefaults": "Alapértelmezések visszaállítása",
-  "resetConfirm": "Biztosan visszaállítja az összes beállítást?",
   "tabs": {
     "general": "Általános",
     "appearance": "Megjelenés",
-    "grid": "Táblázat",
-    "files": "Fájlok",
-    "shortcuts": "Gyorsbillentyűk",
-    "plugins": "Bővítmények",
     "about": "Névjegy",
     "company": "Cég"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "Azonos a felülettel",
     "reportLanguageHelp": "A nyomtatványok és PDF-jelentések nyelve. Hasznos, ha a felület nyelve eltér a megrendelő nyelvétől.",
     "numberFormat": "Számformátum",
-    "numberFormatAuto": "Az alkalmazás nyelve szerint",
-    "startup": "Indítás",
-    "restoreSession": "Munkamenet visszaállítása indításkor",
-    "checkUpdates": "Frissítések keresése",
-    "author": "Szerző",
-    "authorName": "Név"
+    "numberFormatAuto": "Az alkalmazás nyelve szerint"
   },
   "appearance": {
     "theme": "Téma",
     "system": "Rendszer",
-    "default": "Alapértelmezett",
     "dark": "Sötét",
     "light": "Világos",
-    "blue": "Kék",
-    "amberNavy": "Borostyán-tengerkék",
-    "warmEmber": "Meleg parázs",
-    "highContrast": "Nagy kontraszt",
-    "font": "Betűtípus",
-    "uiFontSize": "Felület betűmérete",
     "assistant": "Csevegőasszisztens",
     "chatBubble": "Csevegőgomb megjelenítése a jobb alsó sarokban",
     "chatBubbleHelp": "Kikapcsolva az asszisztens továbbra is elérhető a „Prompt & Estimate” munkaterületen.",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "Nagy kontraszt, sötét",
     "highContrastLight": "Nagy kontraszt, világos"
-  },
-  "grid": {
-    "general": "Táblázat",
-    "showRowNumbers": "Sorszámok megjelenítése",
-    "alternateRowColors": "Váltakozó sorszínek"
-  },
-  "files": {
-    "autoSave": "Automatikus mentés",
-    "autoSaveOption": "Automatikus mentés",
-    "off": "Ki",
-    "afterDelay": "Késleltetés után",
-    "onFocusChange": "Fókuszváltáskor",
-    "onWindowChange": "Ablakváltáskor",
-    "encoding": "Kódolás",
-    "defaultEncoding": "Alapértelmezett kódolás",
-    "backup": "Biztonsági mentés",
-    "autoBackup": "Automatikus biztonsági mentés"
-  },
-  "shortcuts": {
-    "placeholder": "A gyorsbillentyűket itt lehet majd beállítani"
-  },
-  "plugins": {
-    "placeholder": "A bővítményeket itt lehet majd kezelni"
   },
   "about": {
     "appName": "Open Calc Studio",

@@ -197,17 +197,12 @@
   "footer": {
     "page": "Σελίδα {{page}} / {{total}}",
     "pageOf": "Σελίδα: {{page}} από {{total}}",
-    "pageBreak": "αλλαγή σελίδας",
     "terms": "Σε όλες τις προσφορές μας ισχύουν οι γενικοί όροι μας. Οι όροι αυτοί επισυνάπτονται στο παρόν έγγραφο.",
     "sampleBrand": "Bouw 1 - δείγμα εταιρικής ταυτότητας Open Calc Studio",
     "generatedBy": "Δημιουργήθηκε με το Open Calc Studio v{{version}}",
     "phone": "τηλ.",
     "email": "email",
     "fax": "φαξ"
-  },
-  "actions": {
-    "print": "Εκτύπωση",
-    "close": "Κλείσιμο"
   },
   "offerte": {
     "title": "Προσφορά {{number}}",

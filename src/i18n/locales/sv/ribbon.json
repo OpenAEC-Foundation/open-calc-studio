@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Arkiv",
     "home": "Kalkyl",
-    "budget": "Kalkyl",
-    "view": "Visa",
     "rapportage": "Rapporter",
     "offerte": "Offert",
     "spreadsheet": "Kalkylblad",
@@ -29,8 +27,6 @@
     "blankLine": "Tom rad",
     "display": "Visning",
     "quantity": "Mängd",
-    "theme": "Tema",
-    "companyDetails": "Kalkylinställningar",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Enkel",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Räkna ut kostnaden för en byggdel utifrån dess mått och lägg in den i kalkylen"
   },
   "budget": {
-    "rows": "Rader",
-    "addRow": "Rad",
-    "addChapter": "Kapitel",
     "deleteRow": "Ta bort",
-    "organize": "Ordna",
     "moveUp": "Flytta upp",
-    "moveDown": "Flytta ned",
-    "indent": "Öka indrag",
-    "outdent": "Minska indrag"
+    "moveDown": "Flytta ned"
   },
   "rapportage": {
     "printing": "Utskrift",
     "print": "Skriv ut",
-    "preview": "Förhandsgranska",
     "export": "Export",
     "pdfExport": "PDF-export",
     "excelExport": "Excel-export",
     "ifcExport": "IFC-export",
     "htmlExport": "HTML-export",
-    "reports": "Rapporter",
-    "clientBudget": "Beställarkalkyl",
-    "internalBudget": "Internt",
-    "postCalc": "Efterkalkyl",
-    "excelNotYet": "Excel-export är ännu inte tillgänglig.",
-    "postCalcNotYet": "Efterkalkyl är ännu inte tillgänglig.",
     "reporting": "Rapportering",
     "display": "Visning",
-    "quantities": "Mängder",
     "portrait": "Stående",
     "landscape": "Liggande",
     "pdfExportFailed": "PDF-exporten misslyckades",
@@ -194,15 +176,8 @@
     "propName": "Namn"
   },
   "view": {
-    "zoom": "Zoom",
     "zoomIn": "Zooma in",
-    "zoomOut": "Zooma ut",
-    "structure": "Struktur",
-    "propertiesPanel": "Egenskaper",
-    "preferences": "Inställningar",
-    "settings": "Inställningar",
-    "theme": "Tema",
-    "highContrast": "Hög kontrast"
+    "zoomOut": "Zooma ut"
   },
   "spreadsheet": {
     "sheets": "Blad",

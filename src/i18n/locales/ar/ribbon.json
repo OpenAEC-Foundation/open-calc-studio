@@ -2,8 +2,6 @@
   "tabs": {
     "file": "ملف",
     "home": "التقدير",
-    "budget": "التقدير",
-    "view": "عرض",
     "rapportage": "التقارير",
     "offerte": "عرض السعر",
     "spreadsheet": "جدول بيانات",
@@ -29,8 +27,6 @@
     "blankLine": "سطر فارغ",
     "display": "العرض",
     "quantity": "الكمية",
-    "theme": "السمة",
-    "companyDetails": "إعدادات التقدير",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "مبسّط",
@@ -99,34 +95,20 @@
     "costRecipeTitle": "احسب تكلفة عنصر بناء واحد من أبعاده وأدرجه في التقدير"
   },
   "budget": {
-    "rows": "الصفوف",
-    "addRow": "صف",
-    "addChapter": "فصل",
     "deleteRow": "حذف",
-    "organize": "الترتيب",
     "moveUp": "تحريك لأعلى",
-    "moveDown": "تحريك لأسفل",
-    "indent": "زيادة المسافة البادئة",
-    "outdent": "إنقاص المسافة البادئة"
+    "moveDown": "تحريك لأسفل"
   },
   "rapportage": {
     "printing": "الطباعة",
     "print": "طباعة",
-    "preview": "معاينة",
     "export": "تصدير",
     "pdfExport": "تصدير PDF",
     "excelExport": "تصدير Excel",
     "ifcExport": "تصدير IFC",
     "htmlExport": "تصدير HTML",
-    "reports": "التقارير",
-    "clientBudget": "تقدير العميل",
-    "internalBudget": "داخلي",
-    "postCalc": "التكلفة الفعلية",
-    "excelNotYet": "تصدير Excel‎ غير متاح بعد.",
-    "postCalcNotYet": "حساب التكلفة الفعلية غير متاح بعد.",
     "reporting": "إعداد التقارير",
     "display": "العرض",
-    "quantities": "الكميات",
     "portrait": "طولي",
     "landscape": "عرضي",
     "pdfExportFailed": "فشل تصدير PDF",
@@ -198,15 +180,8 @@
     "propName": "الاسم"
   },
   "view": {
-    "zoom": "التكبير",
     "zoomIn": "تكبير",
-    "zoomOut": "تصغير",
-    "structure": "الهيكل",
-    "propertiesPanel": "الخصائص",
-    "preferences": "التفضيلات",
-    "settings": "الإعدادات",
-    "theme": "السمة",
-    "highContrast": "تباين عالٍ"
+    "zoomOut": "تصغير"
   },
   "spreadsheet": {
     "sheets": "الأوراق",

@@ -197,17 +197,12 @@
   "footer": {
     "page": "الصفحة {{page}} / {{total}}",
     "pageOf": "الصفحة: {{page}} من {{total}}",
-    "pageBreak": "فاصل صفحة",
     "terms": "تسري شروطنا العامة على جميع عروض الأسعار المقدَّمة منا. وهذه الشروط مرفقة بهذا المستند.",
     "sampleBrand": "Bouw 1 - هوية مؤسسية تجريبية من Open Calc Studio",
     "generatedBy": "أُنشئ بواسطة Open Calc Studio v{{version}}",
     "phone": "هاتف",
     "email": "بريد إلكتروني",
     "fax": "فاكس"
-  },
-  "actions": {
-    "print": "طباعة",
-    "close": "إغلاق"
   },
   "offerte": {
     "title": "عرض السعر {{number}}",

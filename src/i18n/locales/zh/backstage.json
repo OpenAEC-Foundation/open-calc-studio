@@ -44,14 +44,10 @@
     "description": "以 IFC 格式保存（IfcCostSchedule／IfcCostItem）。基于 Tauri、React 和 TypeScript 构建。",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "面向建筑行业的开源工具。",
-    "website": "网站",
-    "github": "GitHub",
     "copyright": "MIT 许可证"
   },
   "importPanel": {
     "title": "导入",
-    "fromFile": "从文件（.ifcx）",
-    "fromFileDesc": "打开此前保存的预算。",
     "fromTemplate": "从 IFC 文件",
     "fromTemplateDesc": "从包含 IfcCostSchedule 的 IFC 文件导入预算，或从 Open Planner Studio 导入进度计划。",
     "cufDesc": "CUF 计算文件 4.003（.cuf/.xml）",
@@ -93,13 +89,8 @@
     "modified": "修改时间"
   },
   "recentFiles": "最近使用的文件",
-  "noRecentFiles": "无最近使用的文件",
-  "openRecent": "最近打开",
   "exportPanel": {
     "title": "导出",
-    "asPdf": "导出为 PDF",
-    "asPdfDesc": "将预算导出为 PDF 文档。",
-    "asImage": "导出为 CSV",
     "asImageDesc": "将预算导出为 Excel 投标报价表。",
     "asHtml": "导出为 IFC",
     "asHtmlDesc": "导出为 IFC 格式（IfcCostSchedule）。",

@@ -1,14 +1,8 @@
 {
   "title": "সেটিংস",
-  "resetToDefaults": "ডিফল্টে রিসেট করুন",
-  "resetConfirm": "আপনি কি নিশ্চিতভাবে সব সেটিংস রিসেট করতে চান?",
   "tabs": {
     "general": "সাধারণ",
     "appearance": "চেহারা",
-    "grid": "গ্রিড",
-    "files": "ফাইল",
-    "shortcuts": "শর্টকাট",
-    "plugins": "প্লাগইন",
     "about": "পরিচিতি",
     "company": "প্রতিষ্ঠান"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "ইন্টারফেসের মতো",
     "reportLanguageHelp": "প্রিন্টআউট ও PDF রিপোর্টের ভাষা। কাজে লাগে যখন ইন্টারফেসের ভাষা আপনার ক্লায়েন্টের ভাষা থেকে আলাদা।",
     "numberFormat": "সংখ্যার বিন্যাস",
-    "numberFormatAuto": "অ্যাপের ভাষা অনুযায়ী",
-    "startup": "শুরু",
-    "restoreSession": "শুরুতে আগের সেশন পুনরুদ্ধার করুন",
-    "checkUpdates": "আপডেট পরীক্ষা করুন",
-    "author": "লেখক",
-    "authorName": "নাম"
+    "numberFormatAuto": "অ্যাপের ভাষা অনুযায়ী"
   },
   "appearance": {
     "theme": "থিম",
     "system": "সিস্টেম",
-    "default": "ডিফল্ট",
     "dark": "গাঢ়",
     "light": "হালকা",
-    "blue": "নীল",
-    "amberNavy": "অ্যাম্বার নেভি",
-    "warmEmber": "ওয়ার্ম এম্বার",
-    "highContrast": "উচ্চ কনট্রাস্ট",
-    "font": "ফন্ট",
-    "uiFontSize": "ইন্টারফেস ফন্টের আকার",
     "assistant": "চ্যাট সহকারী",
     "chatBubble": "নিচে ডানদিকে চ্যাট বোতাম দেখান",
     "chatBubbleHelp": "বন্ধ থাকলে সহকারী “Prompt & Estimate” ওয়ার্কস্পেসে পাওয়া যাবে।",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "উচ্চ কনট্রাস্ট গাঢ়",
     "highContrastLight": "উচ্চ কনট্রাস্ট হালকা"
-  },
-  "grid": {
-    "general": "গ্রিড",
-    "showRowNumbers": "সারির নম্বর দেখান",
-    "alternateRowColors": "এক সারি অন্তর রং বদলান"
-  },
-  "files": {
-    "autoSave": "স্বয়ংক্রিয় সংরক্ষণ",
-    "autoSaveOption": "স্বয়ংক্রিয় সংরক্ষণ",
-    "off": "বন্ধ",
-    "afterDelay": "কিছুক্ষণ পর",
-    "onFocusChange": "ফোকাস বদলালে",
-    "onWindowChange": "উইন্ডো বদলালে",
-    "encoding": "এনকোডিং",
-    "defaultEncoding": "ডিফল্ট এনকোডিং",
-    "backup": "ব্যাকআপ",
-    "autoBackup": "স্বয়ংক্রিয় ব্যাকআপ"
-  },
-  "shortcuts": {
-    "placeholder": "শর্টকাট এখানে নির্ধারণ করা হবে"
-  },
-  "plugins": {
-    "placeholder": "প্লাগইন এখানে ব্যবস্থাপনা করা হবে"
   },
   "about": {
     "appName": "Open Calc Studio",

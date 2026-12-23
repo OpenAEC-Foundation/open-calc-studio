@@ -44,14 +44,10 @@
     "description": "ບັນທຶກໃນຮູບແບບ IFC (IfcCostSchedule/IfcCostItem). ສ້າງຂຶ້ນດ້ວຍ Tauri, React ແລະ TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "ເຄື່ອງມືໂອເພນຊອດສຳລັບອຸດສາຫະກຳການກໍ່ສ້າງ.",
-    "website": "ເວັບໄຊທ໌",
-    "github": "GitHub",
     "copyright": "ສັນຍາອະນຸຍາດ MIT"
   },
   "importPanel": {
     "title": "ນຳເຂົ້າ",
-    "fromFile": "ຈາກໄຟລ໌ (.ifcx)",
-    "fromFileDesc": "ເປີດງົບປະມານທີ່ບັນທຶກໄວ້ກ່ອນໜ້ານີ້.",
     "fromTemplate": "ຈາກໄຟລ໌ IFC",
     "fromTemplateDesc": "ນຳເຂົ້າງົບປະມານຈາກໄຟລ໌ IFC ທີ່ມີ IfcCostSchedule, ຫຼື ແຜນງານຈາກ Open Planner Studio.",
     "cufDesc": "ໄຟລ໌ຄິດໄລ່ CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "ດັດແກ້ຫຼ້າສຸດ"
   },
   "recentFiles": "ໄຟລ໌ຫຼ້າສຸດ",
-  "noRecentFiles": "ບໍ່ມີໄຟລ໌ຫຼ້າສຸດ",
-  "openRecent": "ເປີດຫຼ້າສຸດ",
   "exportPanel": {
     "title": "ສົ່ງອອກ",
-    "asPdf": "ເປັນ PDF",
-    "asPdfDesc": "ສົ່ງອອກງົບປະມານເປັນເອກະສານ PDF.",
-    "asImage": "ເປັນ CSV",
     "asImageDesc": "ສົ່ງອອກງົບປະມານເປັນໃບປະມູນ Excel.",
     "asHtml": "ເປັນ IFC",
     "asHtmlDesc": "ສົ່ງອອກເປັນຮູບແບບ IFC (IfcCostSchedule).",

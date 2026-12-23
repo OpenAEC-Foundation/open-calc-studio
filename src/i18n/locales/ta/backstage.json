@@ -44,14 +44,10 @@
     "description": "IFC வடிவத்தில் (IfcCostSchedule/IfcCostItem) சேமிக்கவும். Tauri, React மற்றும் TypeScript மூலம் உருவாக்கப்பட்டது.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "கட்டுமானத் துறைக்கான ஓப்பன் சோர்ஸ் கருவிகள்.",
-    "website": "இணையதளம்",
-    "github": "GitHub",
     "copyright": "MIT உரிமம்"
   },
   "importPanel": {
     "title": "இறக்குமதி",
-    "fromFile": "கோப்பிலிருந்து (.ifcx)",
-    "fromFileDesc": "முன்பு சேமித்த ஒரு மதிப்பீட்டைத் திற.",
     "fromTemplate": "IFC கோப்பிலிருந்து",
     "fromTemplateDesc": "IfcCostSchedule உள்ள IFC கோப்பிலிருந்து மதிப்பீட்டை, அல்லது Open Planner Studio இலிருந்து அட்டவணையை இறக்குமதி செய்.",
     "cufDesc": "CUF கணக்கீட்டுக் கோப்பு 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "மாற்றப்பட்டது"
   },
   "recentFiles": "சமீபத்திய கோப்புகள்",
-  "noRecentFiles": "சமீபத்திய கோப்புகள் இல்லை",
-  "openRecent": "சமீபத்தில் திறந்தவை",
   "exportPanel": {
     "title": "ஏற்றுமதி",
-    "asPdf": "PDF ஆக",
-    "asPdfDesc": "மதிப்பீட்டை PDF ஆவணமாக ஏற்றுமதி செய்.",
-    "asImage": "CSV ஆக",
     "asImageDesc": "மதிப்பீட்டை Excel ஏல அட்டவணையாக ஏற்றுமதி செய்.",
     "asHtml": "IFC ஆக",
     "asHtmlDesc": "IFC வடிவத்தில் (IfcCostSchedule) ஏற்றுமதி செய்.",

@@ -197,17 +197,12 @@
   "footer": {
     "page": "صفحه {{page}} / {{total}}",
     "pageOf": "صفحه: {{page}} از {{total}}",
-    "pageBreak": "شکست صفحه",
     "terms": "شرایط عمومی ما بر همه پیشنهادهای قیمت ما حاکم است. این شرایط به پیوست این سند ارائه شده‌اند.",
     "sampleBrand": "Bouw 1 - نمونه هویت بصری Open Calc Studio",
     "generatedBy": "تولیدشده با Open Calc Studio v{{version}}",
     "phone": "تلفن",
     "email": "رایانامه",
     "fax": "نمابر"
-  },
-  "actions": {
-    "print": "چاپ",
-    "close": "بستن"
   },
   "offerte": {
     "title": "پیشنهاد قیمت {{number}}",

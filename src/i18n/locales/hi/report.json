@@ -197,17 +197,12 @@
   "footer": {
     "page": "पृष्ठ {{page}} / {{total}}",
     "pageOf": "पृष्ठ: {{total}} में से {{page}}",
-    "pageBreak": "पृष्ठ विराम",
     "terms": "हमारे सभी कोटेशन पर हमारी सामान्य नियम और शर्तें लागू होती हैं। ये शर्तें इस दस्तावेज़ के साथ संलग्न हैं।",
     "sampleBrand": "Bouw 1 - Open Calc Studio नमूना हाउस स्टाइल",
     "generatedBy": "Open Calc Studio v{{version}} द्वारा निर्मित",
     "phone": "फ़ोन",
     "email": "ईमेल",
     "fax": "फ़ैक्स"
-  },
-  "actions": {
-    "print": "प्रिंट",
-    "close": "बंद करें"
   },
   "offerte": {
     "title": "कोटेशन {{number}}",
