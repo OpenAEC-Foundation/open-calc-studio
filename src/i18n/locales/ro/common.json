@@ -1004,6 +1004,7 @@
       "gaebX84FileType": "Ofertă GAEB X84",
       "gaebX83FileType": "Listă de cantități GAEB X83",
       "bc3MarkupsLeftOut": "Adaosurile nu sunt în fișierul BC3. BC3 are doar un procent de cheltuieli generale și unul de profit la costurile directe; acest deviz are alte adaosuri.",
+      "calcFlattened": "Un fișier .calc are doar capitole, articole și rânduri. Capitolele imbricate au devenit capitole de sine stătătoare, articolele fără capitol au fost puse într-un capitol, iar subarticolele au devenit rânduri ale articolului de deasupra. Sumele au rămas aceleași.",
       "gaebX84PickX83": "Acest deviz nu are atașat niciun X83 GAEB. Alegeți lista de cantități X83 la care răspunde oferta.",
       "gaebX84": "Ofertă GAEB (.x84)",
       "gaebX84Help": "Ofertă cu prețuri pe lista de cantități GAEB X83, cu numerele de articol și structura ei.",

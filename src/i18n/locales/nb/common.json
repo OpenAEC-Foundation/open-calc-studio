@@ -1003,6 +1003,7 @@
       "gaebX84FileType": "GAEB X84-tilbud",
       "gaebX83FileType": "GAEB X83-mengdebeskrivelse",
       "bc3MarkupsLeftOut": "Påslagene står ikke i BC3-filen. BC3 har bare én prosentsats for felleskostnader og én for fortjeneste av de direkte kostnadene; denne kalkylen har andre påslag.",
+      "calcFlattened": "En .calc-fil har bare kapitler, poster og linjer. Nestede kapitler er blitt egne kapitler, poster uten kapittel er lagt i et kapittel, og underposter er blitt linjer i posten over dem. Beløpene er de samme.",
       "gaebX84PickX83": "Denne kalkylen har ingen GAEB X83 knyttet til seg. Velg den X83-mengdebeskrivelsen tilbudet besvarer.",
       "gaebX84": "GAEB-tilbud (.x84)",
       "gaebX84Help": "Priset tilbud på GAEB X83-mengdebeskrivelsen, med postnumre og struktur.",

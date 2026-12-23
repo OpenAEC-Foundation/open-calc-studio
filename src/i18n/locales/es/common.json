@@ -1100,6 +1100,7 @@
       "gaebX84FileType": "Oferta GAEB X84",
       "gaebX83FileType": "Estado de mediciones GAEB X83",
       "bc3MarkupsLeftOut": "Los recargos no están en el archivo BC3. BC3 solo admite un porcentaje de gastos generales y uno de beneficio industrial sobre los costes directos; este presupuesto tiene otros recargos.",
+      "calcFlattened": "Un archivo .calc solo tiene capítulos, partidas y líneas. Los capítulos dentro de otros capítulos pasaron a ser capítulos propios, las partidas sin capítulo se pusieron en uno, y las subpartidas pasaron a ser líneas de la partida superior. Los importes son los mismos.",
       "gaebX84PickX83": "Este presupuesto no tiene ningún X83 GAEB asociado. Elija el estado de mediciones X83 al que responde la oferta.",
       "gaebX84": "Oferta GAEB (.x84)",
       "gaebX84Help": "Oferta con precios sobre el estado de mediciones GAEB X83, con sus números de partida y su estructura.",

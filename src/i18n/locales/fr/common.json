@@ -1003,6 +1003,7 @@
       "gaebX84FileType": "Offre GAEB X84",
       "gaebX83FileType": "Bordereau de prestations GAEB X83",
       "bc3MarkupsLeftOut": "Les majorations ne figurent pas dans le fichier BC3. BC3 ne connaît qu'un pourcentage de frais généraux et un pourcentage de bénéfice sur les coûts directs ; ce devis a d'autres majorations.",
+      "calcFlattened": "Un fichier .calc ne contient que des lots, des ouvrages et des lignes. Les lots imbriqués sont devenus des lots distincts, les ouvrages sans lot ont été placés dans un lot, et les sous-ouvrages sont devenus des lignes de l'ouvrage au-dessus. Les montants sont inchangés.",
       "gaebX84PickX83": "Cette estimation n'a pas de X83 GAEB associé. Choisissez le bordereau de prestations X83 auquel l'offre répond.",
       "gaebX84": "Offre GAEB (.x84)",
       "gaebX84Help": "Offre chiffrée sur le bordereau de prestations GAEB X83, avec ses numéros de poste et sa structure.",

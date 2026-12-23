@@ -91,7 +91,7 @@ export async function exportIfc(data: Record<string, unknown>): Promise<string> 
   if (!schedule || items.length === 0) throw new Error('no budget loaded');
   const outputPath = await resolveOutputPath(data.outputPath ?? data.output_path, schedule.name || 'begroting', 'ifc');
   const { writeTextFile } = await import('@tauri-apps/plugin-fs');
-  await writeTextFile(outputPath, generateIfcCostFile({ ...schedule, projectInfo }, items, offerte));
+  await writeTextFile(outputPath, generateIfcCostFile({ ...schedule, projectInfo }, variantCalculatedItems(items, schedule), offerte));
   return outputPath;
 }
 

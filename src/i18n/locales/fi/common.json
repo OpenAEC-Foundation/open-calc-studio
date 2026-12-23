@@ -1003,6 +1003,7 @@
       "gaebX84FileType": "GAEB X84 -tarjous",
       "gaebX83FileType": "GAEB X83 -määräluettelo",
       "bc3MarkupsLeftOut": "Lisät eivät ole BC3-tiedostossa. BC3:ssa on vain yksi yleiskuluprosentti ja yksi voittoprosentti välittömistä kustannuksista; tässä laskelmassa on muita lisiä.",
+      "calcFlattened": ".calc-tiedostossa on vain lukuja, nimikkeitä ja rivejä. Sisäkkäisistä luvuista tuli omia lukujaan, nimikkeet ilman lukua sijoitettiin lukuun ja alanimikkeistä tuli yläpuolisen nimikkeen rivejä. Summat ovat ennallaan.",
       "gaebX84PickX83": "Tähän kustannusarvioon ei ole liitetty GAEB X83 -tiedostoa. Valitse X83-määräluettelo, johon tarjous vastaa.",
       "gaebX84": "GAEB-tarjous (.x84)",
       "gaebX84Help": "Hinnoiteltu tarjous GAEB X83 -määräluettelon pohjalle, nimikenumeroineen ja rakenteineen.",

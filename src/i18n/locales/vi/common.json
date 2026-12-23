@@ -1003,6 +1003,7 @@
       "gaebX84FileType": "Chào giá GAEB X84",
       "gaebX83FileType": "Bảng khối lượng GAEB X83",
       "bc3MarkupsLeftOut": "Các phụ phí không có trong tệp BC3. BC3 chỉ có một tỷ lệ chi phí chung và một tỷ lệ lợi nhuận trên chi phí trực tiếp; dự toán này có các phụ phí khác.",
+      "calcFlattened": "Tệp .calc chỉ có chương, hạng mục và dòng. Các chương lồng nhau đã trở thành chương riêng, hạng mục không có chương được đặt vào một chương, và hạng mục con trở thành dòng của hạng mục phía trên. Các số tiền không thay đổi.",
       "gaebX84PickX83": "Dự toán này chưa đính kèm GAEB X83 nào. Hãy chọn bảng khối lượng X83 mà chào giá đáp ứng.",
       "gaebX84": "Chào giá GAEB (.x84)",
       "gaebX84Help": "Chào giá có đơn giá trên bảng khối lượng GAEB X83, kèm số hiệu công tác và cấu trúc của nó.",

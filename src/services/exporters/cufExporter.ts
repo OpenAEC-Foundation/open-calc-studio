@@ -1,12 +1,13 @@
 import type { ExportInput, ExportResult } from './types';
 import type { CostItem } from '@/types/costModel';
+import { looseLinesAsItems } from './looseLines';
 import { buildXml, formatDutchPrecise, denormalizeUnit, wrapRootPosts, currencyNotInFormatWarning, type XmlNode } from './xmlBuilder';
 
 export function exportCuf(input: ExportInput): ExportResult {
   const warnings: string[] = [];
   const { schedule } = input;
   // Posten zonder hoofdstuk komen in een eigen hoofdstuk (knownbug 59).
-  const items = wrapRootPosts(input.items, isPost, schedule.name ?? '');
+  const items = wrapRootPosts(looseLinesAsItems(input.items), isPost, schedule.name ?? '');
   const chapters = items.filter((it) => it.rowType === 'chapter' && !it.parentId);
   const currencyWarning = currencyNotInFormatWarning('CUF-XML', schedule.currency);
   if (currencyWarning) warnings.push(currencyWarning);

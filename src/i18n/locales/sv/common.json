@@ -1003,6 +1003,7 @@
       "gaebX84FileType": "GAEB X84-anbud",
       "gaebX83FileType": "GAEB X83-mängdförteckning",
       "bc3MarkupsLeftOut": "Påslagen finns inte i BC3-filen. BC3 har bara en procentsats för omkostnader och en för vinst på de direkta kostnaderna; den här kalkylen har andra påslag.",
+      "calcFlattened": "En .calc-fil har bara kapitel, poster och rader. Nästlade kapitel har blivit egna kapitel, poster utan kapitel har lagts i ett kapitel och underposter har blivit rader i posten ovanför. Beloppen är desamma.",
       "gaebX84PickX83": "Den här kalkylen har ingen GAEB X83 kopplad. Välj den X83-mängdförteckning som anbudet besvarar.",
       "gaebX84": "GAEB-anbud (.x84)",
       "gaebX84Help": "Prissatt anbud på GAEB X83-mängdförteckningen, med dess postnummer och struktur.",
