@@ -2,6 +2,10 @@
 
 Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
 
+`main` heeft versienummer 2026.51.1, maar die versie is nog niet uitgebracht; de
+laatste download is 2026.51.0. Een release van de huidige `main` bevat zowel de
+punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
+
 ## Nog niet uitgebracht
 
 - **Een fout getal verdwijnt niet meer stil** (#276): typ je iets in een
@@ -100,10 +104,9 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 - **Spanje en Mexico** (#161): een begroting met een van deze landen verbergt de
   kolom Verrekenbaarheid (V/A/N/F, voorheen "Verr.") in het raster en in de rapporten, want daar regelt het
   contract dat voor alle posten tegelijk. Terughalen kan via het kolomkopmenu of
-  het vinkje in Rapportage. In het opslagenpaneel staat onder de grondslag
-  "Directe kosten" als een opslag over de directe kosten rekent in plaats van
-  over de regel erboven, zoals de Spaanse gastos generales en het beneficio
-  industrial.
+  het vinkje in Rapportage. Een nieuwe begroting begint met de opslagen die
+  daar gebruikelijk zijn, en Mexico krijgt 16 % IVA. In **Uren & opslagen** zet
+  je één percentage indirecte kosten op alle posten.
 - **Annuleren doet in de desktop-app weer niets:** bij een vraag als "Dit blad
   verwijderen?" ging het programma na Annuleren toch door. Dat gold voor
   hoofdstukken en posten verwijderen in de structuurboom, meetregels, bladen,
@@ -141,6 +144,39 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   Backspace opent de cel leeg, en een afgekapte tekst lees je helemaal als je
   hem aanwijst. Nieuwe toetsen: Ctrl+D voert een waarde door naar beneden,
   Alt+pijl omhoog of omlaag verplaatst regels.
+- **Vijf oefeningen in Help** (#171): je eerste begroting, meten, de
+  prijsbibliotheek, uren en opslagen, en de offerte. Je doet de stappen zelf in
+  een aparte oefenbegroting; **Laat zien** doet een stap voor je. Openen gaat met
+  **Oefeningen** op het tabblad Begroting of in Help, vanuit UI-1, UI-2 en
+  Simple. Ze hebben het lint nodig: in de telefoonweergave en in een
+  ingebouwde weergave zonder lint zijn ze er niet.
+- **In UI-2 is de prijs het uurloon** (#173): heeft een rekenregel een uurloon
+  (tariefgroep of eigen), een waarde onder **Per eenheid** en geen eigen prijs,
+  dan toont **Prijs** het uurloon. Je leest de regel als Aantal × Per eenheid ×
+  Prijs. Arbeid in uren krijgt vanzelf 1 per eenheid; bij arbeid in bijvoorbeeld
+  m² vul je eerst de uren per eenheid in. Een regel met een prijs én een uurloon
+  houdt zijn prijs. Kies je in UI-2 een uurloon op een arbeidsregel in uren die
+  al een prijs heeft, dan vraagt het programma eerst of die mag vervallen. De
+  kolom **Norm** heet in UI-2 nu **Per eenheid**. Bedragen van
+  bestaande regels, UI-1 en Simple veranderen niet.
+- **Opslagen** (#189, #219, #220): naam en volgorde aanpassen, opslagen toevoegen
+  en verwijderen, en de grondslag kiezen. Ze blijven bewaard in een WpCalc-bestand
+  en staan hetzelfde op de Bouw 1-afdruk in de browser.
+- **Meetregels** (#198): een toeslagregel, zoals 10 % zaagverlies, en verwijzen
+  naar de uitkomst van een regel met `[R3]`.
+- **Prijslijst uit elk XML-bestand** (#203) via hetzelfde kolommenvenster als
+  Excel en CSV. Op Linux mislukt het importeren van een eigen prijsbibliotheek
+  niet meer (#218).
+- **Rapporten en afdrukken:** logo's blijven scherp en zijn te bewaren voor nieuwe
+  begrotingen (#192). Afdrukken vanuit de telefoonweergave of het browsermenu
+  geeft het rapport in plaats van het scherm (#207).
+- **Scherm:** een zoekknop rechts naast de tabbladen en een melding tijdens het
+  inlezen van een groot bestand (#190), een kleinere herstelbalk, een
+  Controlecentrum met de opbouw van Uren & opslagen, en sneller bewerken en
+  scrollen in grote begrotingen.
+- **Land kiezen** (#178) vraagt eerst of een zelf geschreven btw-tekst vervangen
+  mag worden.
+- **Opslaan als** maakt geen `.ifcCalc.ifcCalc` meer.
 
 ## 2026.51.1: kostenrecepten, bekende fouten en rapporten
 

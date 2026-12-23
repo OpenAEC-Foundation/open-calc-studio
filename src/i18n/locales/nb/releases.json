@@ -23,7 +23,8 @@
     "v2026.44.2-dev": "Kontrollsenter for priser, kilder og enheter",
     "v2026.44.3-dev": "Sikrere inntasting, tilgjengelige dialoger og komplette IFC-merkinger",
     "v2026.44.4-dev": "Knappekontroller, sikker merking og konsekvent utskrift",
-    "v2026.44.5-dev": "SuperCloud-innstillinger og forberedelse av container"
+    "v2026.44.5-dev": "SuperCloud-innstillinger og forberedelse av container",
+    "v2026.51.1": "Øvelser, kostnadsoppskrifter og komplette IFCX-filer"
   },
   "highlights": {
     "v0.13.0": [
@@ -165,6 +166,13 @@
       "Vertsbaserte økter følger språk og tema uten dobbel tittellinje.",
       "Innebygd skrivebordscontainer og privat HTTP-MCP er forberedt; reell containergodkjenning og publisering gjenstår.",
       "Innsamling av oppdateringssignaturer er utvidet; en liten DynLex-aritmetikkprototype er verifisert."
+    ],
+    "v2026.51.1": [
+      "Fem øvelser i Hjelp: du gjør trinnene selv i en egen øvingskalkyle. De finnes ikke i telefonvisningen.",
+      "UI-2: Pris viser timelønnen på en linje med timelønn, timer per enhet og uten egen pris.",
+      "Kostnadsoppskrift: beregn en bygningsdel ut fra målene. Prisene som følger med, er veiledende.",
+      "Du kan lagre hele kalkylen som .ifcx; .ifcCalc er fortsatt den vanlige arbeidsfilen.",
+      "Når du fjerner en variant, flyttes radene til varianten over. Totalen for den varianten kan øke."
     ]
   },
   "status": {

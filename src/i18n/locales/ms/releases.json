@@ -23,7 +23,8 @@
     "v2026.44.2-dev": "Pusat semakan untuk harga, sumber dan unit",
     "v2026.44.3-dev": "Input lebih selamat, dialog boleh diakses dan pilihan IFC lengkap",
     "v2026.44.4-dev": "Semakan butang, pilihan selamat dan percetakan konsisten",
-    "v2026.44.5-dev": "Keutamaan SuperCloud dan penyediaan bekas"
+    "v2026.44.5-dev": "Keutamaan SuperCloud dan penyediaan bekas",
+    "v2026.51.1": "Latihan, resipi kos dan fail IFCX lengkap"
   },
   "highlights": {
     "v0.13.0": [
@@ -165,6 +166,13 @@
       "Sesi terhos mengikut bahasa dan tema tanpa bar tajuk berganda.",
       "Bekas desktop asli dan HTTP MCP persendirian disediakan; penerimaan bekas sebenar dan penerbitan masih belum selesai.",
       "Pengumpulan tandatangan pengemas kini diperluaskan; prototaip aritmetik DynLex kecil telah disahkan."
+    ],
+    "v2026.51.1": [
+      "Lima latihan dalam Bantuan: anda buat sendiri langkahnya dalam anggaran latihan yang berasingan. Tiada dalam paparan telefon.",
+      "UI-2: Harga menunjukkan upah sejam pada baris yang ada upah sejam, jam bagi setiap unit dan tiada harga sendiri.",
+      "Resipi kos: kira satu elemen bangunan daripada ukurannya. Harga yang disertakan hanya sebagai panduan.",
+      "Anda boleh menyimpan keseluruhan anggaran sebagai .ifcx; .ifcCalc kekal sebagai fail kerja biasa.",
+      "Apabila varian dibuang, barisnya berpindah ke varian di atasnya. Jumlah varian itu boleh meningkat."
     ]
   },
   "status": {

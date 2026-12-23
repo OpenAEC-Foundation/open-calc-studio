@@ -23,7 +23,8 @@
     "v2026.44.2-dev": "Tarkistuskeskus hinnoille, lähteille ja yksiköille",
     "v2026.44.3-dev": "Turvallisempi syöttö, saavutettavat valintaikkunat ja täydelliset IFC-valinnat",
     "v2026.44.4-dev": "Painiketarkistukset, turvallinen valinta ja yhdenmukainen tulostus",
-    "v2026.44.5-dev": "SuperCloud-asetukset ja kontin valmistelu"
+    "v2026.44.5-dev": "SuperCloud-asetukset ja kontin valmistelu",
+    "v2026.51.1": "Harjoitukset, kustannusreseptit ja täydelliset IFCX-tiedostot"
   },
   "highlights": {
     "v0.13.0": [
@@ -165,6 +166,13 @@
       "Isännöidyt istunnot noudattavat kieltä ja teemaa ilman kaksinkertaista otsikkopalkkia.",
       "Natiivi työpöytäkontti ja yksityinen HTTP MCP valmisteltu; todellinen kontin hyväksyntä ja julkaisu ovat vielä kesken.",
       "Päivittäjän allekirjoitusten keräystä laajennettu; pieni DynLex-aritmetiikkaprototyyppi on vahvistettu."
+    ],
+    "v2026.51.1": [
+      "Viisi harjoitusta ohjeessa: teet vaiheet itse erillisessä harjoituslaskelmassa. Niitä ei ole puhelinnäkymässä.",
+      "UI-2: Hinta näyttää tuntipalkan rivillä, jolla on tuntipalkka ja tunnit yksikköä kohti mutta ei omaa hintaa.",
+      "Kustannusresepti: laske yksi rakennusosa sen mitoista. Mukana tulevat hinnat ovat suuntaa-antavia.",
+      "Voit tallentaa koko arvion .ifcx-tiedostona; .ifcCalc on edelleen tavallinen työtiedosto.",
+      "Kun poistat variantin, sen rivit siirtyvät yläpuolella olevaan varianttiin. Sen loppusumma voi kasvaa."
     ]
   },
   "status": {

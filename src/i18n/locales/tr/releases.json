@@ -23,7 +23,8 @@
     "v2026.44.2-dev": "Fiyatlar, kaynaklar ve birimler için inceleme merkezi",
     "v2026.44.3-dev": "Daha güvenli giriş, erişilebilir iletişim kutuları ve eksiksiz IFC seçimleri",
     "v2026.44.4-dev": "Düğme denetimleri, güvenli seçim ve tutarlı yazdırma",
-    "v2026.44.5-dev": "SuperCloud tercihleri ve kapsayıcı hazırlığı"
+    "v2026.44.5-dev": "SuperCloud tercihleri ve kapsayıcı hazırlığı",
+    "v2026.51.1": "Alıştırmalar, maliyet reçeteleri ve eksiksiz IFCX dosyaları"
   },
   "highlights": {
     "v0.13.0": [
@@ -165,6 +166,13 @@
       "Barındırılan oturumlar yinelenen başlık çubuğu olmadan dil ve temayı izler.",
       "Yerel masaüstü kapsayıcısı ve özel HTTP MCP hazırlandı; gerçek kapsayıcı kabulü ve yayın henüz beklemede.",
       "Güncelleyici imza toplama genişletildi; küçük bir DynLex aritmetik prototipi doğrulandı."
+    ],
+    "v2026.51.1": [
+      "Yardımda beş alıştırma: adımları ayrı bir alıştırma keşfinde kendiniz yaparsınız. Telefon görünümünde yoktur.",
+      "UI-2: Fiyat, saat ücreti ve birim başına saati olan, kendi fiyatı olmayan satırda saat ücretini gösterir.",
+      "Maliyet reçetesi: bir yapı elemanını ölçülerinden hesaplayın. Birlikte gelen fiyatlar yol göstericidir.",
+      "Keşfin tamamını .ifcx olarak kaydedebilirsiniz; .ifcCalc normal çalışma dosyası olarak kalır.",
+      "Bir varyantı kaldırdığınızda satırları üstündeki varyanta geçer. O varyantın toplamı artabilir."
     ]
   },
   "status": {
