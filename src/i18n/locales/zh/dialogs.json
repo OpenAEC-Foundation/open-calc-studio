@@ -115,6 +115,27 @@
     },
     "plannerTitle": "从 Open Planner Studio 读取"
   },
+  "bc3Review": {
+    "title": "检查 BC3 文件",
+    "chapters": "章节",
+    "posts": "条目",
+    "resources": "资源行",
+    "measurementLines": "计量行",
+    "indirect": "间接费用",
+    "fileAmount": "文件中",
+    "calculatedAmount": "计算值",
+    "difference": "差额",
+    "basis": "金额单位 {{currency}}，不含附加费和税。短横线：文件未给出金额或无法比较。",
+    "indirectNote": "已将 {{percent}}% 的间接费用作为一行加入每个条目。文件中的条目金额不含此项，因此只比较章节。",
+    "warnings": "提示 ({{n}})",
+    "onlyDifferences": "仅显示差额 ({{n}})",
+    "row": "章节或条目",
+    "noDifferences": "没有差额。",
+    "previous": "上一页",
+    "next": "下一页",
+    "page": "第 {{page}} / {{total}} 页",
+    "import": "导入"
+  },
   "costRecipe": {
     "title": "成本配方",
     "recipes": "配方",

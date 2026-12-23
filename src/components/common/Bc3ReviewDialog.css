@@ -1,0 +1,178 @@
+/* Controle van een FIEBDC-3-bestand vóór de import (#161). Vlak: tekst, lijnen, geen kleurvlakken. */
+.bc3-review-dialog {
+  width: 760px;
+  max-width: 94vw;
+}
+
+.bc3-review-body {
+  padding: 14px 20px;
+  max-height: 70vh;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--theme-dialog-content-text);
+}
+
+.bc3-review-file {
+  margin: 0 0 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.bc3-review-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, auto) minmax(60px, 1fr));
+  gap: 3px 16px;
+  margin: 0 0 12px;
+}
+
+.bc3-review-summary dt {
+  color: var(--theme-text-muted);
+}
+
+.bc3-review-summary dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.bc3-review-totals,
+.bc3-review-table table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+
+.bc3-review-totals th,
+.bc3-review-totals td {
+  padding: 2px 12px 2px 0;
+  border-bottom: 1px solid var(--theme-dialog-border);
+}
+
+.bc3-review-totals th {
+  font-weight: 500;
+  text-align: start;
+}
+
+.bc3-review-totals td {
+  text-align: end;
+  min-width: 120px;
+}
+
+.bc3-review-note {
+  margin: 6px 0 0;
+  color: var(--theme-text-muted);
+}
+
+.bc3-review-warnings {
+  margin: 10px 0 0;
+}
+
+.bc3-review-warnings summary {
+  font-weight: 600;
+  cursor: default;
+}
+
+.bc3-review-warnings ul {
+  margin: 4px 0 0;
+  padding-inline-start: 18px;
+  user-select: text;
+}
+
+.bc3-review-warnings li {
+  margin-bottom: 3px;
+  overflow-wrap: anywhere;
+}
+
+.bc3-review-filter {
+  display: block;
+  margin: 12px 0 4px;
+}
+
+.bc3-review-table {
+  max-height: 32vh;
+  overflow: auto;
+  border-top: 1px solid var(--theme-dialog-border);
+}
+
+.bc3-review-table table {
+  width: 100%;
+}
+
+.bc3-review-table th,
+.bc3-review-table td {
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--theme-dialog-border);
+  text-align: end;
+  white-space: nowrap;
+}
+
+.bc3-review-table thead th {
+  position: sticky;
+  top: 0;
+  font-weight: 500;
+  background: var(--theme-dialog-bg);
+}
+
+.bc3-review-table th:first-child {
+  text-align: start;
+  white-space: normal;
+}
+
+.bc3-review-table tbody th {
+  font-weight: normal;
+}
+
+.bc3-review-table .bc3-review-chapter th {
+  font-weight: 600;
+}
+
+.bc3-review-table .bc3-review-empty {
+  text-align: start;
+  color: var(--theme-text-muted);
+}
+
+.bc3-review-pages {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.bc3-review-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--theme-dialog-border);
+  background: var(--theme-dialog-sidebar-bg);
+}
+
+.bc3-review-footer button,
+.bc3-review-pages button {
+  padding: 6px 20px;
+  min-width: 80px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--oa-font-body);
+  background: var(--theme-btn-secondary-bg);
+  color: var(--theme-btn-secondary-text);
+  border: 1.5px solid var(--theme-dialog-input-border);
+  border-radius: 3px;
+  cursor: default;
+}
+
+.bc3-review-pages button {
+  padding: 3px 12px;
+}
+
+.bc3-review-footer button:hover:not(:disabled),
+.bc3-review-pages button:hover:not(:disabled) {
+  background: var(--theme-btn-secondary-hover-bg);
+}
+
+.bc3-review-footer button.primary {
+  background: var(--theme-btn-primary-bg);
+  color: var(--theme-btn-primary-text, #fff);
+  border-color: var(--theme-btn-primary-bg);
+}

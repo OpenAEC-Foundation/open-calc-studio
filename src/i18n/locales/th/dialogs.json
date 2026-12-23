@@ -115,6 +115,27 @@
     },
     "plannerTitle": "นำเข้าจาก Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "ตรวจสอบไฟล์ BC3",
+    "chapters": "หมวด",
+    "posts": "รายการ",
+    "resources": "บรรทัดทรัพยากร",
+    "measurementLines": "บรรทัดการวัด",
+    "indirect": "ค่าใช้จ่ายทางอ้อม",
+    "fileAmount": "ในไฟล์",
+    "calculatedAmount": "คำนวณแล้ว",
+    "difference": "ผลต่าง",
+    "basis": "จำนวนเงินเป็น {{currency}} ไม่รวมส่วนเพิ่มและภาษี ขีด: ไฟล์ไม่ระบุจำนวนเงินหรือเปรียบเทียบไม่ได้",
+    "indirectNote": "ค่าใช้จ่ายทางอ้อม {{percent}}% ถูกเพิ่มในทุกรายการเป็นหนึ่งบรรทัด จำนวนเงินรายการในไฟล์ไม่รวมส่วนนี้ จึงเปรียบเทียบเฉพาะหมวด",
+    "warnings": "หมายเหตุ ({{n}})",
+    "onlyDifferences": "แสดงเฉพาะผลต่าง ({{n}})",
+    "row": "หมวดหรือรายการ",
+    "noDifferences": "ไม่มีผลต่าง",
+    "previous": "ก่อนหน้า",
+    "next": "ถัดไป",
+    "page": "หน้า {{page}} จาก {{total}}",
+    "import": "นำเข้า"
+  },
   "costRecipe": {
     "title": "สูตรต้นทุน",
     "recipes": "สูตร",

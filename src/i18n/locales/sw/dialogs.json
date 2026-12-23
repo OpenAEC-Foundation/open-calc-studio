@@ -115,6 +115,27 @@
     },
     "plannerTitle": "Imesomwa kutoka Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Kagua faili ya BC3",
+    "chapters": "Sura",
+    "posts": "Vipengee",
+    "resources": "Mistari ya rasilimali",
+    "measurementLines": "Mistari ya vipimo",
+    "indirect": "Gharama zisizo za moja kwa moja",
+    "fileAmount": "Kwenye faili",
+    "calculatedAmount": "Imekokotolewa",
+    "difference": "Tofauti",
+    "basis": "Kiasi kwa {{currency}}, bila nyongeza na kodi. Kistari: faili haitoi kiasi au hakilinganishwi.",
+    "indirectNote": "Gharama zisizo za moja kwa moja za {{percent}}% zimeongezwa kwa kila kipengee kama mstari. Kiasi cha vipengee kwenye faili hakizijumuishi, kwa hiyo sura pekee zinalinganishwa.",
+    "warnings": "Maelezo ({{n}})",
+    "onlyDifferences": "Onyesha tofauti tu ({{n}})",
+    "row": "Sura au kipengee",
+    "noDifferences": "Hakuna tofauti.",
+    "previous": "Iliyotangulia",
+    "next": "Inayofuata",
+    "page": "Ukurasa {{page}} wa {{total}}",
+    "import": "Leta"
+  },
   "costRecipe": {
     "title": "Resipi ya gharama",
     "recipes": "Resipi",

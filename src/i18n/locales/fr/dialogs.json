@@ -115,6 +115,27 @@
     },
     "plannerTitle": "Importé depuis Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Vérifier le fichier BC3",
+    "chapters": "Chapitres",
+    "posts": "Postes",
+    "resources": "Lignes de ressources",
+    "measurementLines": "Lignes de métré",
+    "indirect": "Coûts indirects",
+    "fileAmount": "Dans le fichier",
+    "calculatedAmount": "Calculé",
+    "difference": "Écart",
+    "basis": "Montants en {{currency}}, hors majorations et taxes. Un tiret : le fichier ne donne pas de montant, ou il n’est pas comparable.",
+    "indirectNote": "Les {{percent}} % de coûts indirects ont été ajoutés à chaque poste comme ligne. Les montants des postes du fichier ne les incluent pas ; seuls les chapitres sont donc comparés.",
+    "warnings": "Remarques ({{n}})",
+    "onlyDifferences": "Afficher seulement les écarts ({{n}})",
+    "row": "Chapitre ou poste",
+    "noDifferences": "Aucun écart.",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {{page}} sur {{total}}",
+    "import": "Importer"
+  },
   "costRecipe": {
     "title": "Recette de coût",
     "recipes": "Recettes",
