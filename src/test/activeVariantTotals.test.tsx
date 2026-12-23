@@ -58,15 +58,16 @@ it('totals the "+" row under a chapter over the active variant', async () => {
   expect(cell(`footer:${chapter}`, 'total')).toContain('111');
 });
 
-it.each(['total', 'materiaalTotal'])('sums a selection in %s over the variant that is active now', async (key) => {
+// Total counts the item only, a cost column also the line below it.
+it.each([['total', '100.00', '111.00'], ['materiaalTotal', '200.00', '211.00']])('sums a selection in %s over the variant that is active now', async (key, main, option) => {
   const col = getColumnsForView('wpcalc', true).findIndex(column => column.key === key);
   // The item and its first line, which is in both variants.
   const row = s().getGridRows().findIndex(item => item.id === post);
   await act(async () => root.render(<StatusBar />));
   await act(async () => s().setCellSelection({ row, col }, { row: row + 1, col }));
   const sum = () => node.querySelector('.status-selection .status-item-value')!.textContent;
-  expect(sum()).toContain('200');
+  expect(sum()).toContain(main);
 
   await act(async () => s().setActiveBranch('v1'));
-  expect(sum()).toContain('211');
+  expect(sum()).toContain(option);
 });
