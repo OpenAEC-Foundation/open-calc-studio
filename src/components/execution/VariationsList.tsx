@@ -199,7 +199,7 @@ export const VariationsList: React.FC<{
     const order = orders.find(candidate => candidate.id === id);
     const from = order ? countsFrom(execution, order) : null;
     // Billed on a term that is locked: taking the agreement back changes the next one.
-    const question = !!order && !date && from !== null && execution.terms[from].locked
+    const question = !!order && !date && from !== null && !!execution.terms[from].locked
       && t('execution.variationWithdrawConfirm', { name: [order.number, order.description.trim()].filter(Boolean).join(' '), number: numbers[from] });
     let stored = false;
     confirmThen(question, () => { setAgreed(id, date); stored = true; });
