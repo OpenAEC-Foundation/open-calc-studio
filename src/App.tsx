@@ -64,6 +64,7 @@ import { onTourRequest } from "./help/tour";
 import { onTutorialRequest } from "./help/tutorial";
 import { isAutomatedBrowser, welcomeDue } from "./help/welcome";
 import { loadHelpTutorial, preloadHelpWhenIdle } from "./help/preload";
+import { preloadWorkbookReaderWhenIdle } from "./services/importers/loadWorkbookReader";
 import { LoadFailureBoundary } from "./components/common/LoadFailureBoundary";
 import { installBrowserPrintFallback } from "./services/print/browserPrintFallback";
 import { useFileOperations } from "./hooks/useFileOperations";
@@ -110,6 +111,9 @@ const MOBILE_QUERY = '(max-width: 760px), (pointer: coarse) and (max-width: 1024
 // statusbalk met de zoomknop waarmee je terug kon.
 const isDesktopApp = isTauriEnvironment();
 const matchesMobile = () => !isDesktopApp && window.matchMedia(MOBILE_QUERY).matches;
+
+/** Where a view that could not be loaded leaves the user: back at the estimate. */
+const showGrid = () => useAppStore.getState().setActiveContentTab('grid');
 
 function App() {
   const { t } = useTranslation();
@@ -252,6 +256,10 @@ function App() {
   useEffect(() => {
     if (!settingsReady || isMobile) return;
     return preloadHelpWhenIdle();
+  }, [settingsReady, isMobile]);
+  useEffect(() => {
+    if (!settingsReady || isMobile) return;
+    return preloadWorkbookReaderWhenIdle();
   }, [settingsReady, isMobile]);
   // Print from the browser's own menu gives the chosen report, not the screen (#207).
   useEffect(() => {
@@ -696,9 +704,9 @@ function App() {
               {activeContentTab === 'uitvoering' && <SidePanelContext.Provider value={sidePanelSlot}><ExecutionView /></SidePanelContext.Provider>}
               {activeContentTab === 'ifc' && <IfcPreview />}
               {activeContentTab === 'offerte' && <OfferteView />}
-              {activeContentTab === 'viewer3d' && <Suspense fallback={<div role="status">…</div>}><ThreeDViewer /></Suspense>}
-              {activeContentTab === 'pdf' && <Suspense fallback={<div role="status">…</div>}><PdfViewer /></Suspense>}
-              {activeContentTab === 'cad' && <Suspense fallback={<div role="status">…</div>}><DxfViewer /></Suspense>}
+              {activeContentTab === 'viewer3d' && <LoadFailureBoundary onClose={showGrid}><Suspense fallback={<div role="status">…</div>}><ThreeDViewer /></Suspense></LoadFailureBoundary>}
+              {activeContentTab === 'pdf' && <LoadFailureBoundary onClose={showGrid}><Suspense fallback={<div role="status">…</div>}><PdfViewer /></Suspense></LoadFailureBoundary>}
+              {activeContentTab === 'cad' && <LoadFailureBoundary onClose={showGrid}><Suspense fallback={<div role="status">…</div>}><DxfViewer /></Suspense></LoadFailureBoundary>}
             </>
           )}
           {/* Bottom tab bar: Begroting + Blad N + "+" — shown on grid & spreadsheet views */}

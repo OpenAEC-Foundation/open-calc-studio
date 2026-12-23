@@ -1,7 +1,7 @@
 import { useAppStore } from '@/state/appStore';
 import { COUNTRY_CODES } from '@/utils/countries';
 import { loadOwnLibraries, listOwnLibraries, ownLibrariesLoaded, ownLibraryLoadError, getOwnLibrary, saveOwnLibrary, removeOwnLibrary, renameOwnLibrary } from './ownLibraries';
-import { prepareOwnLibrary, type LibraryColumnMapping } from './ownLibraryImport';
+import { prepareOwnLibraryFile, type LibraryColumnMapping } from './ownLibraryImport';
 import { activeLibrariesOf, ENGLISH_LIBRARY, libraryOfCountry, priceCountryOf, PRICE_LIBRARY_COUNTRIES, ownLibraryKey } from './priceLibraries';
 import { choosePriceCountry, setActiveLibraries, toggleLibrary } from './choosePriceCountry';
 
@@ -30,7 +30,7 @@ export async function libraryCommand(action: string, params: Record<string, unkn
     const text = (params.content ?? params.dataBase64) as string;
     if (text.length > 64 * 1024 * 1024) throw Error('Library file is too large.');
     const content = typeof params.content === 'string' ? params.content : Uint8Array.from(atob(text), c => c.charCodeAt(0));
-    const prepared = prepareOwnLibrary(params.fileName, content, { updateId: params.updateId as string | undefined, columnMapping: params.columnMapping as LibraryColumnMapping | undefined });
+    const prepared = await prepareOwnLibraryFile(params.fileName, content, { updateId: params.updateId as string | undefined, columnMapping: params.columnMapping as LibraryColumnMapping | undefined });
     if (prepared.replaces && params.replace !== true) throw Error('Library already exists. Review the update, then explicitly pass replace: true.');
     await saveOwnLibrary(prepared.library);
     return { library: listOwnLibraries().find(l => l.id === prepared.library.id), dropped: prepared.dropped, duplicates: prepared.duplicates, warnings: prepared.warnings };

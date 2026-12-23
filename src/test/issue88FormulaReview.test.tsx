@@ -11,11 +11,11 @@ import {
   autoDetectMapping,
   buildFromMapping,
   parseCsv,
-  parseXlsxTabular,
   summarizeCells,
   type ColumnMapping,
   type TabularData,
 } from '@/services/importers';
+import { parseXlsxTabular } from '@/services/importers/workbookReader';
 
 // #88, vervolg: de gebruiker ziet vóór het importeren welke getallen
 // opgeslagen Excel-uitkomsten zijn en welke cellen geen waarde hebben, en

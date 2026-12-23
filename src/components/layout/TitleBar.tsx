@@ -1,4 +1,4 @@
-import appIcon from '../../assets/app-icon.svg';
+import appIcon from '../../assets/app-icon-192.png';
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { redoHere, undoHere } from "@/commands/buttons";
