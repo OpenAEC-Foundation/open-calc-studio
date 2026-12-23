@@ -14,7 +14,7 @@ import { getReportRequestLocale } from '@/i18n/reportI18n';
 import { generateIfcCostFile } from '@/services/ifc/ifcCostGenerator';
 import { buildOfferteRequest } from '@/services/offerte/offerteRequest';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
-import { measurementSheetFor, projectDocumentFor } from '@/services/print/reportRequest';
+import { measurementSheetFor, projectDocumentFor, reportRequestItems, reportRequestSchedule } from '@/services/print/reportRequest';
 import { progressReportFor } from '@/services/print/progressReportRequest';
 import { paymentCertificateFor } from '@/services/print/paymentCertificateRequest';
 import { PROJECT_DOCUMENT_VIEWS } from '@/services/report/projectDocumentViews';
@@ -61,11 +61,11 @@ export async function exportPdf(data: Record<string, unknown>): Promise<string> 
   // Alle regels van de gekozen variant, met totalen over die variant (zoals
   // grid en statusbalk). Rust toont bij "alleen hoofdstuktotalen" (schedule.
   // reportChapterTotalsOnly) alleen de hoofdstukken, maar rekent de staart
-  // over alle regels, zoals de app.
+  // over alle regels, zoals de app. Dezelfde velden als de rapportpreview.
   const { items: reportItems, changes } = contractDocument(reportView, variantCalculatedItems(items, schedule), schedule);
   const request = {
-    schedule,
-    items: reportItems,
+    schedule: reportRequestSchedule(schedule),
+    items: reportRequestItems(reportItems),
     reportView,
     measurementSheet: measurementSheetFor(reportView, reportItems, schedule),
     progressReport: progressReportFor(reportView, reportItems, schedule),
