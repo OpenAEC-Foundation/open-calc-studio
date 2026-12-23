@@ -20,7 +20,7 @@ const ACCEPT = '.bc3,.xlsx,.xls,.csv,.x81,.x82,.x83,.x84,.x86,.onlv,.xml,.xpwe,.
 /** An offer file as estimate rows. A spreadsheet first asks which column is which. Null: cancelled. */
 async function readOfferFile(file: File, mappingIntro: string, requiredHint: string, asking: (on: boolean) => void): Promise<ImportResult | null> {
   const data = await file.arrayBuffer();
-  const { effectiveTarieven, recalculateItems } = await import('@/services/calculation/calculator');
+  const calculator = await import('@/services/calculation/calculator');
   let result: ImportResult;
   if (/\.(xlsx|xls|csv)$/i.test(file.name)) {
     const { decodeCsvText, parseCsv, parseXlsxTabular, buildFromMapping } = await import('@/services/importers/genericTabularImporter');
@@ -33,7 +33,7 @@ async function readOfferFile(file: File, mappingIntro: string, requiredHint: str
   } else {
     result = await (await import('@/lib/importers')).importBudget(data, file.name);
   }
-  return { ...result, items: recalculateItems(result.items, effectiveTarieven(result.schedule), result.schedule?.priceRounding, result.schedule?.measurementDecimals) };
+  return { ...result, items: calculator.recalculateItems(result.items, calculator.effectiveTarieven(result.schedule), result.schedule?.priceRounding, result.schedule?.measurementDecimals) };
 }
 
 /**

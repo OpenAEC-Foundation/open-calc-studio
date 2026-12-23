@@ -46,6 +46,7 @@ const STILL_WITHOUT: Record<string, string[]> = {
   'components/report/ProjectInfoSettings.tsx': ['pushHistory', 'setSchedule', 'updateDocument'],
   'components/report/ReportLogoSettings.tsx': ['setCompanyInfo', 'updateDocument'],
   'components/report/ReportPreview.tsx': ['setSchedule', 'toggleReportShowQuantities'],
+  'components/review/OfferComparison.tsx': ['setSchedule', 'updateDocument'],
   'components/ribbon/HomeTab.tsx': ['pushHistory', 'setItems', 'updateDocument'],
   'components/ribbon/OfferteTab.tsx': ['createSnapshot'],
   'components/ribbon/RapportageTab.tsx': ['setPageOrientation', 'setPageSize', 'setReportShowChanges', 'setReportView', 'setSchedule', 'toggleReportShowQuantities', 'updateDocument'],

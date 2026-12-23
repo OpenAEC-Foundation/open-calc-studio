@@ -86,7 +86,7 @@ describe('offer comparison (#161)', () => {
     expect(book.SheetNames).toEqual(['Compare offers']);
     expect(XLSX.utils.sheet_to_json(book.Sheets['Compare offers'], { header: 1 })[2]).toEqual(['01', '03', 'Row 03', 'm³', 4, 80, 3, 25, 100]);
 
-    const csv = new TextDecoder().decode(await tableFile([['Código', 'Importe'], ['02', 1.5]], 'csv'));
+    const csv = new TextDecoder('utf-8', { ignoreBOM: true }).decode(await tableFile([['Código', 'Importe'], ['02', 1.5]], 'csv'));
     expect(csv.startsWith('\uFEFF')).toBe(true);
     expect(csv.slice(1).trim().split(/\r?\n/)).toEqual(['Código,Importe', '02,1.5']);
   });
