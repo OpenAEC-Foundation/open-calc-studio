@@ -21,10 +21,10 @@ test('edit a budget, undo, redo, save and reopen it', async ({ page }) => {
   const download = await downloading;
   const file = (await download.path())!;
   const project = JSON.parse(readFileSync(file, 'utf8'));
-  expect(project.data.some((node: { attributes: Record<string, unknown> }) => Object.values(node.attributes).includes('Browser regression estimate'))).toBe(true);
+  expect(project.items.some((item: { description: string }) => item.description === 'Browser regression estimate')).toBe(true);
   const choosing = page.waitForEvent('filechooser');
   await page.keyboard.press('Control+o');
-  await (await choosing).setFiles({ name: 'saved.ifcx', mimeType: 'application/json', buffer: readFileSync(file) });
+  await (await choosing).setFiles({ name: 'saved.ifcCalc', mimeType: 'application/json', buffer: readFileSync(file) });
   await expect(page.locator('.file-tab').filter({ hasText: 'saved' })).toBeVisible();
   await expect(cell).toHaveText('Browser regression estimate');
   expect(errors).toEqual([]);

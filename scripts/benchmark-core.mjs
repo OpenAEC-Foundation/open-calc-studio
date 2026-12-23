@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { cpus, platform, arch } from 'node:os';
 import { performance } from 'node:perf_hooks';
 import { calculateProject, getStaartBreakdown } from '../packages/embed/dist/core.js';
-const fixture = readFileSync('test/fixtures/legacy/voorbeeld.ifcCalc', 'utf8');
+const fixture = readFileSync('public/data/voorbeeld.ifcCalc', 'utf8');
 const project = JSON.parse(fixture), iterations = 100;
 const edited = structuredClone(project);
 const row = edited.items.find(item => item.rowType === 'regel'); row.quantity = 42; row.normUnitPrice = 17.5;
@@ -22,7 +22,7 @@ const cases = [project, edited].map((input, index) => {
 });
 const result = { measuredAt: new Date().toISOString(), productVersion: JSON.parse(readFileSync('package.json')).version,
   runtime: process.version, platform: platform(), arch: arch(), cpu: cpus()[0].model, iterations,
-  fixture: { path: 'test/fixtures/legacy/voorbeeld.ifcCalc', sha256: createHash('sha256').update(fixture).digest('hex') },
+  fixture: { path: 'public/data/voorbeeld.ifcCalc', sha256: createHash('sha256').update(fixture).digest('hex') },
   scope: 'Warm synchronous calculation only; RSS is the Node process, not desktop startup or UI latency.',
   rssBytes: process.memoryUsage().rss,
   uncompressedBytes: { web: size('dist'), platform: size('dist-platform'), embed: size('packages/embed/dist'), api: size('dist-server') }, cases };

@@ -6,7 +6,6 @@ import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import assert from 'node:assert/strict';
-import {deserializeProject} from '../../packages/embed/dist/core.js';
 // Never run this mutation test against the user's normal desktop endpoint.
 const endpoint=process.env.OCS_DESKTOP_API_URL;
 if(!['http://127.0.0.1:19742','http://127.0.0.1:29742'].includes(endpoint))throw Error('Start an isolated desktop on port 19742 or an isolated native-library host on port 29742; set OCS_DESKTOP_API_URL accordingly.');
@@ -19,7 +18,7 @@ const act=(action,params={})=>call('app_action',{action,params});
 let testDoc;
 try {
  const catalogue=await call('app_list_actions');assert.ok(Object.keys(catalogue.actions).length>=198);
- const opened=await call('app_open_budget',{filePath:join(root,'test/fixtures/legacy/voorbeeld.ifcCalc')});testDoc=opened.result.documentId;
+ const opened=await call('app_open_budget',{filePath:join(root,'public/data/voorbeeld.ifcCalc')});testDoc=opened.result.documentId;
  const sheet=await act('addSubSheet',{name:'MCP integration'});await act('setSubSheetCell',{sheetId:sheet.result,cellRef:'A1',value:'123.5'});
  const before=await call('app_get_state');assert.equal(before.subSheets.find(s=>s.id===sheet.result).cells.A1.value,'123.5');
  const row=before.items.find(i=>i.rowType==='regel');assert.ok(row);
@@ -38,7 +37,7 @@ try {
  await act('pdf.calibrate',{sourceId:source.sourceId,page:1,points:[{x:0,y:0},{x:100,y:0}],distanceMeters:4});
  const state=await call('app_get_state');assert.equal(state.items.find(i=>i.id===row.id).quantity,16);assert.ok(!('dataBase64' in state.schedule.pdfWorkspace.sources[0]));
  console.log('PASS PDF: embed, calibrate, measure, link and live recalculation');
- const path=join(tmp,'saved.ifcx');await call('app_save_budget',{filePath:path});const saved=deserializeProject(await readFile(path,'utf8'));assert.ok(saved.schedule.pdfWorkspace.sources[0].dataBase64);assert.equal(saved.schedule.ifcTakeoff.models[0].elements.length,2);assert.ok(saved.spreadsheets.sheets.some(s=>s.id===sheet.result));
+ const path=join(tmp,'saved.ifcCalc');await call('app_save_budget',{filePath:path});const saved=JSON.parse(await readFile(path,'utf8'));assert.ok(saved.schedule.pdfWorkspace.sources[0].dataBase64);assert.equal(saved.schedule.ifcTakeoff.models[0].elements.length,2);assert.ok(saved.spreadsheets.sheets.some(s=>s.id===sheet.result));
  const bc3=join(tmp,'desktop.bc3');await act('file.export',{format:'bc3',outputPath:bc3});assert.ok((await readFile(bc3)).length>100);
  const xlsx=join(tmp,'desktop.xlsx');await act('file.export',{format:'inschrijfstaat',outputPath:xlsx});assert.equal((await readFile(xlsx)).subarray(0,2).toString(),'PK');
  console.log('PASS desktop BC3 and spreadsheet exports');

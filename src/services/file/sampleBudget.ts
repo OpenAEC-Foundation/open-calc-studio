@@ -2,9 +2,9 @@
 export async function loadSampleBudgetText(lang: string): Promise<string> {
   const baseLang = (lang || 'en').split('-')[0];
   const mod = baseLang === 'nl'
-    ? await import('@/data/samples/voorbeeld.ifcx?raw')
+    ? await import('@/data/samples/voorbeeld.ifcCalc?raw')
     : baseLang === 'pt'
-      ? await import('@/data/samples/sample-pt.ifcx?raw')
-      : await import('@/data/samples/sample-en.ifcx?raw');
+      ? await import('@/data/samples/sample-pt.ifcCalc?raw')
+      : await import('@/data/samples/sample-en.ifcCalc?raw');
   return mod.default;
 }

@@ -44,7 +44,7 @@ export interface IfcxFolderAnalysis {
 }
 
 /** De hele ifcx-familie: ifcx en varianten (geometrie, 2d, json) + OCS-native. */
-const IFCX_EXT = /\.(ifcx|ifcgeo|ifc2d|ifc5|ifcjson|json)$/i;
+const IFCX_EXT = /\.(ifcx|ifcgeo|ifc2d|ifc5|ifcjson|ifccalc|ocs|json)$/i;
 export const isIfcxFamily = (name: string): boolean => IFCX_EXT.test(name);
 
 /** Loop willekeurige JSON recursief af en verzamel IFC-objecten + ifcGuids. */
