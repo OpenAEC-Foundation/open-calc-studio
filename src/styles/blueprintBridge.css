@@ -169,6 +169,14 @@
   --theme-app-menu-divider: var(--oa-border);
 }
 
+/* Rasterlijnen: de zachte lijn valt in deze twee thema's weg tegen een hoofdstukrij. */
+[data-theme="dark"],
+[data-theme="blueprint"] {
+  --theme-grid-vline: var(--oa-border);
+  --theme-grid-line: var(--oa-border);
+  --theme-grid-cell-border: var(--oa-border);
+}
+
 /* Secundaire knoppen en schuifbalken: blueprint en de high-contrast-thema's
    hebben geen eigen blok in themes.css (knownbug 215). Alleen voor die thema's,
    zodat light en dark hun bestaande waarden uit themes.css houden. */

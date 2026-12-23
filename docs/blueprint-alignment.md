@@ -13,7 +13,9 @@ of externe fontservice is niet nodig.
 
 `blueprintBridge.css` verbindt de bestaande calculatiecomponenten met de
 `--oa-*` kleur-, typografie- en focusrollen. Rasterlijnen gebruiken de zachte
-lijn `--oa-border-subtle`, invoervelden de veldkleur `--oa-field`. Gedempte tekst
+lijn `--oa-border-subtle`, behalve in dark en blueprint: daar valt die weg tegen
+een hoofdstukrij en blijft het `--oa-border`. Invoervelden gebruiken de
+veldkleur `--oa-field`. Gedempte tekst
 blijft op `--oa-text-secondary`: `--oa-text-muted` haalt op ingedrukte en
 geselecteerde vlakken niet in elk thema 4,5:1. Startknoppen, de wizard en de
 hostbestandskiezer gebruiken ook de officiële `oa-*` componentklassen.
