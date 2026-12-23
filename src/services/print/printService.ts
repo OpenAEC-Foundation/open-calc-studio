@@ -3,7 +3,7 @@ import type { CostItem, CostSchedule, CompanyInfo } from '@/types/costModel';
 import type { ReportView, PageOrientation, PageSize } from '@/state/slices/uiSlice';
 import { getStaartBreakdown } from '@/services/calculation/calculator';
 import { markupBlocks } from '@/services/calculation/markupBlocks';
-import { buildBouw1Html } from './bouw1PrintService';
+import { buildBouw1Html, showsReportRow } from './bouw1PrintService';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { getReportContext, makeReportContext, type ReportContext } from '@/i18n/reportI18n';
 import { cssPageSize, paperMm } from './paperSizes';
@@ -168,8 +168,10 @@ function filterItems(items: CostItem[], view: ReportView): CostItem[] {
     filtered = filtered.filter(item =>
       item.rowType === 'chapter' || item.rowType === 'begrotingspost' || item.rowType === 'tekstregel'
     );
-  } else if (view === 'hoofdaanneming') {
-    // Chapters, begrotingsposten en tekstregel (geen bewakingsposten/regels)
+  } else if (view === 'hoofdaanneming' || view === 'inschrijfstaat') {
+    // Chapters, begrotingsposten en tekstregel (geen bewakingsposten/regels).
+    // De inschrijfstaat gaat naar de opdrachtgever: ook daar geen rekenregels
+    // met de opbouw van de kostprijs (zoals filter_items in Rust).
     filtered = filtered.filter(item =>
       item.rowType === 'chapter' || item.rowType === 'begrotingspost' || item.rowType === 'tekstregel'
     );
@@ -209,7 +211,7 @@ function getCellValue(item: CostItem, key: string, ctx: ReportContext, fmt: Repo
  */
 export function itemsForReport(schedule: CostSchedule, items: CostItem[]): CostItem[] {
   if (!schedule.reportChapterTotalsOnly) return items;
-  return items.filter(i => i.rowType === 'chapter' || i.rowType.startsWith('staart_') || i.parentId === null);
+  return items.filter(i => i.rowType.startsWith('staart_') || showsReportRow(schedule, i));
 }
 
 function buildHtml(
@@ -230,17 +232,18 @@ function buildHtml(
   const fmtPercentage = fmt.percentage;
   // Alleen de gekozen variant, met totalen over die variant (zoals grid en
   // statusbalk); zonder gekozen variant blijven de regels ongewijzigd.
-  // De afmetingenstaat negeert "alleen hoofdstuktotalen": hij gaat over de posten.
   const variantItems = variantCalculatedItems(itemsIn, schedule);
-  // Net zo de Spaanse projectdocumenten (#161): die tonen altijd de partidas.
-  const items = view === 'afmetingenstaat' || isProjectDocumentView(view) ? variantItems : itemsForReport(schedule, variantItems);
   // Bouw 1 view uses its own dedicated builder (always landscape).
   // IBIS-stijl en directiebegroting renderen als PDF via de Rust/Typst-
   // template; de browser-print (zonder Tauri) valt terug op de Bouw 1
-  // HTML-builder als vangnet.
+  // HTML-builder als vangnet. Die krijgt alle regels en laat bij "alleen
+  // hoofdstuktotalen" zelf rijen weg, zodat de bedragen per kolom kloppen.
   if (view === 'bouw1' || view === 'ibis' || view === 'directie') {
-    return buildBouw1Html(schedule, items, includeActions, companyInfo, logoDataUrl, ctx, paperSize);
+    return buildBouw1Html(schedule, variantItems, includeActions, companyInfo, logoDataUrl, ctx, paperSize);
   }
+  // De afmetingenstaat negeert "alleen hoofdstuktotalen": hij gaat over de posten.
+  // Net zo de Spaanse projectdocumenten (#161): die tonen altijd de partidas.
+  const items = view === 'afmetingenstaat' || isProjectDocumentView(view) ? variantItems : itemsForReport(schedule, variantItems);
   const pageSizeCss = cssPageSize(paperSize, orientation);
   const title = getViewTitle(view, t);
   // Calculate content height per page for page-break visualization
@@ -303,31 +306,49 @@ function buildHtml(
     return v;
   };
 
-  // Paragraaf waarvan nog een subtotaal openstaat (parentId van de laatste post)
-  let pendingSubtotalParentId: string | null = null;
+  // Het dichtstbijzijnde hoofdstuk erboven; een post in een post hoort bij het
+  // hoofdstuk van de buitenste post.
+  const chapterIdOf = (item: CostItem): string | null => {
+    let cur = item.parentId;
+    while (cur) {
+      const p = byId.get(cur);
+      if (!p) break;
+      if (p.rowType === 'chapter') return p.id;
+      cur = p.parentId;
+    }
+    return null;
+  };
+
+  // Paragraaf waarvan nog een subtotaal openstaat, met de som van de posten
+  // die er sinds het vorige subtotaal direct onder zijn afgedrukt.
+  let openChapterId: string | null = null;
+  let openSum = 0;
   const flushSubtotal = (): string => {
-    if (!useSubtotalRows || !pendingSubtotalParentId) return '';
-    const parent = items.find(i => i.id === pendingSubtotalParentId);
-    pendingSubtotalParentId = null;
-    if (!parent || parent.total === 0) return '';
+    const sum = openSum;
+    openSum = 0;
+    if (!useSubtotalRows || sum === 0) return '';
     return `<tr class="subtotal-row">
       <td colspan="${colCount - 1}" class="total-label">${escapeHtml(t('totals.subtotal'))}</td>
-      <td class="amount">${fmtCurrency(parent.total)}</td>
+      <td class="amount">${fmtCurrency(sum)}</td>
     </tr><tr class="spacer-row"><td colspan="${colCount}">&nbsp;</td></tr>`;
   };
 
   for (let idx = 0; idx < normalItems.length; idx++) {
     const item = normalItems[idx];
 
+    // Ander hoofdstuk (of geen): eerst het subtotaal van het vorige.
+    const chapterId = item.rowType === 'chapter' ? null : chapterIdOf(item);
+    const flushed = chapterId !== openChapterId ? flushSubtotal() : '';
+    openChapterId = chapterId;
+    tableRows += flushed;
+
     if (item.rowType === 'chapter') {
-      const flushed = flushSubtotal();
-      tableRows += flushed;
       // Witregel tussen groepen (als het subtotaal er niet al één gaf)
       if (!flushed && cleanView && idx > 0 && normalItems[idx - 1].rowType !== 'chapter') {
         tableRows += `<tr class="spacer-row"><td colspan="${colCount}">&nbsp;</td></tr>`;
       }
-    } else if (item.rowType === 'begrotingspost') {
-      pendingSubtotalParentId = item.parentId;
+    } else if (item.rowType === 'begrotingspost' && chapterId && item.parentId === chapterId) {
+      openSum += item.total;
     }
 
     rowNum++;

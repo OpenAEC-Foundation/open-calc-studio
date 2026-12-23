@@ -349,8 +349,8 @@ fn item_line(item: &OfferteSectionItem) -> String {
 /// (bijv. 0 % btw); alleen een begroting zonder enige btw-regel valt terug
 /// op 21 % (knownbug 133, issue #65).
 fn total_and_vat_rate(request: &OfferteReportRequest) -> (f64, Option<f64>) {
-    let aanneemsom: f64 = request.items.iter()
-        .filter(|i| i.row_type == "chapter" && i.depth == 0).map(|i| i.total).sum();
+    // Ook losse posten buiten een hoofdstuk tellen mee, zoals in de app.
+    let aanneemsom = super::direct_totaal(&request.items);
     let staart_total: f64 = request.items.iter()
         .filter(|i| i.row_type.starts_with("staart_") && !i.row_type.starts_with("staart_btw"))
         .map(|i| i.total).sum();
@@ -571,6 +571,16 @@ mod tests {
             { "id": "b2", "rowType": "staart_btw", "parentId": null, "total": 90.0, "staartPercentage": 9.0 }
         ]));
         assert!((total_incl_vat(&req) - 1090.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn losse_post_buiten_hoofdstuk_telt_mee() {
+        let req = with_items(serde_json::json!([
+            chapter(),
+            { "id": "los", "rowType": "begrotingspost", "depth": 0, "parentId": null, "total": 500.0 },
+            { "id": "b2", "rowType": "staart_btw", "parentId": null, "total": 315.0, "staartPercentage": 21.0 }
+        ]));
+        assert!((total_incl_vat(&req) - 1815.0).abs() < 1e-9);
     }
 
     #[test]

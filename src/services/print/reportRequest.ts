@@ -54,6 +54,7 @@ export function reportRequestSchedule(schedule: CostSchedule) {
     winstRisico: schedule.winstRisico,
     tarieven: schedule.tarieven,
     staartRows: schedule.staartRows || null,
+    reportDate: schedule.reportDate ?? null,
     reportShowChanges: schedule.reportShowChanges ?? false,
     // Always explicit: Rust shows the column when this is missing, but Spain and Mexico hide it by default (#161).
     reportShowVerrekenbaar: reportShowsSettlementMarks(schedule),

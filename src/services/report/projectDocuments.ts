@@ -438,7 +438,7 @@ function justificationDocument(doc: DocContext): ProjectDocument {
           printed++;
           const label = use.labourPart ? `${component.description} · ${t('columns.labour')}` : component.description;
           rows.push({ kind: 'line', depth, cells: [
-            component.code, ctx.unit(use.labourPart ? 'u' : component.unit), label,
+            component.code, ctx.unit(use.labourPart ? 'uur' : component.unit), label,
             yieldFormat.format(use.quantity / perUnit), fmt.money(use.price), fmt.money(amount),
           ] });
         }
@@ -500,7 +500,7 @@ function resourceDocument(doc: DocContext): ProjectDocument {
     for (const use of resourceUses(item)) {
       if (!use.amount) continue;
       const price = toCents(use.price);
-      const unit = use.labourPart ? 'u' : item.unit;
+      const unit = use.labourPart ? 'uur' : item.unit;
       const key = [item.code, item.description, unit, price].join('\u0000');
       const group = groups.get(use.group) ?? new Map<string, Entry>();
       groups.set(use.group, group);
