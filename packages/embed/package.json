@@ -72,7 +72,7 @@
   "dependencies": {
     "@ifc-lite/geometry": "^7.6.0",
     "@ifc-lite/parser": "^9.1.0",
-    "@tauri-apps/api": "2.10.1",
+    "@tauri-apps/api": "2.11.1",
     "@tauri-apps/plugin-dialog": "^2.6.0",
     "@tauri-apps/plugin-fs": "^2.4.5",
     "@tauri-apps/plugin-opener": "^2.5.3",
