@@ -14,7 +14,7 @@ export const REPORT = {
 } as const satisfies Record<string, ReportView>;
 type Report = keyof typeof REPORT;
 
-const TAB = { grid: 'grid', hoursAndMarkups: 'urenstaart', review: 'review', report: 'rapport', drawings: 'pdf', model: 'viewer3d' } as const satisfies Record<string, ContentTab>;
+export const TAB = { grid: 'grid', hoursAndMarkups: 'urenstaart', review: 'review', report: 'rapport', drawings: 'pdf', model: 'viewer3d' } as const satisfies Record<string, ContentTab>;
 const GRID = { ui1: 'st', ui2: 'wpcalc', simple: 'simple' } as const satisfies Record<string, GridView>;
 
 type On = { on: boolean };

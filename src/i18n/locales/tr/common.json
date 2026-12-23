@@ -942,6 +942,7 @@
       "ifcxSchema": "IFCX şeması",
       "ifcxSchemaOwn": "Bu Calc sürümü",
       "ifcxSchemaConflict": "Bu dosya iki şema sürümü belirtiyor: {{used}} ve {{other}}. Calc {{used}} sürümünü kullanır.",
+      "commandFailed": "Bu işlem yapılamadı: {{why}}",
       "ifcxSchemaNewer": "Bu dosya, bu Calc sürümünden daha yeni bir şema sürümü kullanıyor. İçeriğin tamamını göremeyebilirsiniz.",
       "noImporter": ".{{extension}} dosyaları için içe aktarıcı bulunamadı",
       "openFailed": "Dosya açılamıyor: {{error}}",

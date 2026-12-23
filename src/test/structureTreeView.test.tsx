@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SchedulePanel } from '@/components/panels/SchedulePanel';
 import { useAppStore } from '@/state/appStore';
+import { freshEstimate } from './commandsHelper';
 import type { CostItem } from '@/types/costModel';
 import i18next from '@/i18n/config';
 import { setNumberLocale } from '@/utils/formatting';
@@ -63,6 +64,7 @@ beforeEach(async () => {
   // Engelse teksten, maar deze tests rekenen met Nederlandse getallen ("1.234,50").
   // Sinds #65 volgt de getalnotatie de app-taal; zet die hier dus terug op NL.
   setNumberLocale('nl-NL');
+  freshEstimate();
   useAppStore.setState({ items: items(), activeItemId: null, activeRow: -1, activeContentTab: 'grid', undoStack: [], redoStack: [] });
   localStorage.setItem('ocs.structureTree.depth', 'all');
   localStorage.removeItem('ocs.structureTree.view');

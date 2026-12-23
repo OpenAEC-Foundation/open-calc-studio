@@ -190,6 +190,8 @@ function isContainer(rt: RowType): boolean {
   return rt === 'chapter' || rt === 'begrotingspost' || rt === 'bewakingspost';
 }
 
+/** Other values have no meaning in an estimate and could not be saved. */
+const RESOURCE_TYPES = ['onderaannemer', 'materieel', 'materiaal', 'arbeid', 'overig'] as const;
 const ifcGuid = generateIfcGuid;
 
 function ok(data: unknown) { return { content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }] }; }
@@ -1139,7 +1141,7 @@ server.tool("add_item", "Add a cost item (begrotingspost, bewakingspost, or rege
   normUnitPrice: z.number().optional().describe("Material unit price (for regel rows)"),
   normQuantity: z.number().optional().describe("Labor hours per unit (norm). Auto-sets tariefGroep to A if not specified."),
   tariefGroep: z.string().optional().describe("Tariff group (default rates A=64/hr, B=43/hr, C=82/hr)"),
-  resourceType: z.string().optional().describe("Resource type (onderaannemer, materieel, materiaal, arbeid, overig)"),
+  resourceType: z.enum(RESOURCE_TYPES).optional().describe("Resource type (onderaannemer, materieel, materiaal, arbeid, overig)"),
   code: z.string().optional().describe("Item code"),
 }, async ({ parentId, rowType, description, quantity, unit, normUnitPrice, normQuantity, tariefGroep, resourceType, code }) => {
   try {
@@ -1183,10 +1185,10 @@ server.tool("update_item", "Update a cost item by ID", {
     normQuantity: z.number().nullable().optional(),
     normFactor: z.number().nullable().optional(),
     normDivisor: z.number().nullable().optional(),
-    resourceType: z.string().nullable().optional(),
+    resourceType: z.enum(RESOURCE_TYPES).nullable().optional(),
     tariefGroep: z.string().nullable().optional(),
     staartPercentage: z.number().nullable().optional(),
-    verrekenbaar: z.string().nullable().optional(),
+    verrekenbaar: z.enum(['V', 'A', 'N', 'F']).nullable().optional(),
   }).describe("Fields to update"),
 }, async ({ id, changes }) => {
   try {
@@ -1361,6 +1363,7 @@ server.tool("save_budget", "Save the complete current budget to a native file (.
     if (!NATIVE_BUDGET_EXTENSIONS.has(extname(out).toLowerCase())) {
       throw new Error('save_budget schrijft uitsluitend .ifcCalc, .ocs, .json of .ifcx. Kies een nieuw native bestandspad.');
     }
+    if (out !== b.filePath && existsSync(out)) throw new Error('Choose a new path. This file already exists and is not the open budget.');
     const { content: json, ifcxSource } = fileToWrite(out, withIfcxSource(JSON.stringify(currentProjectFile(), null, 2), b.project.ifcxSource),
       // Another program may have saved the file since it was opened.
       out === b.filePath && existsSync(out) ? readFileSync(out, 'utf8') : undefined);
@@ -1575,7 +1578,7 @@ server.tool("create_budget_structure", "Create a complete hierarchical budget st
         laborPrice: z.number().optional().describe("Labor price"),
         normQuantity: z.number().optional().describe("Norm quantity (productienorm)"),
         normFactor: z.number().optional().describe("Norm factor (productiecapaciteit)"),
-        resourceType: z.string().optional().describe("Resource type (onderaannemer, materieel, materiaal, arbeid, overig)"),
+        resourceType: z.enum(RESOURCE_TYPES).optional().describe("Resource type (onderaannemer, materieel, materiaal, arbeid, overig)"),
         tariefGroep: z.string().optional().describe("Tariff group for labor rate (default rates A=64/hr, B=43/hr, C=82/hr). Auto-set to A when normQuantity is specified."),
         code: z.string().optional().describe("Rule code"),
       })).optional().describe("Calculation rules under this post"),
@@ -2318,7 +2321,7 @@ server.tool("get_project_info", "Read project metadata.", {}, async () => {
 
 server.tool("list_resources", "List resources from the library (optionally filtered by category/type/search).", {
   filter: z.object({
-    resourceType: z.string().optional(),
+    resourceType: z.enum(RESOURCE_TYPES).optional(),
     category: z.string().optional(),
     search: z.string().optional(),
   }).optional(),
@@ -2370,7 +2373,7 @@ server.tool("update_resource", "Update fields of an existing resource library it
     code: z.string().optional(),
     description: z.string().optional(),
     unit: z.string().optional(),
-    resourceType: z.string().optional(),
+    resourceType: z.enum(RESOURCE_TYPES).optional(),
     defaultUnitPrice: z.number().nullable().optional(),
     category: z.string().optional(),
   }).describe("Partial update"),
@@ -2407,7 +2410,7 @@ server.tool("bulk_set_resource_library", "Replace the entire resource library wi
     code: z.string(),
     description: z.string(),
     unit: z.string(),
-    resourceType: z.string(),
+    resourceType: z.enum(RESOURCE_TYPES),
     defaultUnitPrice: z.number().nullable().optional(),
     category: z.string().optional(),
   })).describe("Replacement resource library"),

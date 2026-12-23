@@ -34,14 +34,18 @@ const counted = (items: CostItem[]) => withVariantTotals(items, store().items, s
 const changed = (item: CostItem, fields: readonly string[]) =>
   filled({ ...rowOutput(counted([item])[0]), note: rowNote(item, variantCalculatedItems(store().items, store().schedule), fields) });
 
-/** What a kind of row can be in; null is the top level. */
+/** What a kind of row belongs in; null is the top level. */
 const GOES_IN: Record<NewRowKind, (NewRowKind | null)[]> = {
   chapter: [null, 'chapter'], item: [null, 'chapter'], controlItem: ['item'], resource: ['item', 'controlItem'],
   text: ['chapter', 'item', 'controlItem'], blankLine: [null, 'chapter', 'item', 'controlItem'],
 };
-function checkPlace(kind: NewRowKind, parent: CostItem | null) {
+/** On the screen these go right in a chapter too. It counts, so a command allows it, and says that it is unusual. */
+const ALSO_IN_CHAPTER: readonly NewRowKind[] = ['controlItem', 'resource'];
+/** Refuses a place where a row cannot be; answers with a note when it is an unusual one. */
+function checkPlace(kind: NewRowKind, parent: CostItem | null): string | undefined {
   const into = parent && kindOf(parent);
-  if (GOES_IN[kind].includes(into)) return;
+  if (GOES_IN[kind].includes(into)) return undefined;
+  if (into === 'chapter' && ALSO_IN_CHAPTER.includes(kind)) return `A row of kind ${kind} is right in a chapter now; usually it goes in an item.`;
   fail(`a row of kind ${kind} goes ${GOES_IN[kind].map(place => place ? `in a row of kind ${place}` : 'at the top level').join(' or ')}, not ${into ? `in one of kind ${into}` : 'at the top level'}.`);
 }
 
@@ -79,16 +83,19 @@ const newDescription: Partial<Record<NewRowKind, () => string>> = {
   resource: () => i18next.t('newCalculationRule', { defaultValue: 'New calculation line' }),
 };
 
-function addRows({ rows: given, parentId, afterId }: { rows: NewRow[]; parentId?: string; afterId?: string }) {
+function addRows({ rows: given, parentId, afterId, beforeId }: { rows: NewRow[]; parentId?: string; afterId?: string; beforeId?: string }) {
   const { items, schedule } = store();
   const parent = parentId === undefined ? null : find(parentId);
-  if (afterId !== undefined && (find(afterId).parentId ?? null) !== (parent?.id ?? null)) {
-    fail(`row ${afterId} is not right below ${parent ? `row ${parent.id}` : 'the top level; give parentId'}.`);
+  if (afterId !== undefined && beforeId !== undefined) fail('give afterId or beforeId, not both.');
+  const beside = afterId ?? beforeId;
+  if (beside !== undefined && (find(beside).parentId ?? null) !== (parent?.id ?? null)) {
+    fail(`row ${beside} is not right below ${parent ? `row ${parent.id}` : 'the top level; give parentId'}.`);
   }
+  let note: string | undefined;
   const added: CostItem[] = [];
   const values: { id: string; values: RowValues }[] = [];
   const build = (row: NewRow, into: CostItem | null): AddedRow => {
-    checkPlace(row.kind, into);
+    note = checkPlace(row.kind, into) ?? note;
     const item = withParentBranch({
       ...createDefaultItem(into?.id ?? null, 0, into ? into.depth + 1 : 0, stored(ROW_KIND, row.kind)),
       description: newDescription[row.kind]?.() ?? '',
@@ -99,7 +106,7 @@ function addRows({ rows: given, parentId, afterId }: { rows: NewRow[]; parentId?
   };
   const result = given.map(row => build(row, parent));
 
-  const at = findInsertIndex(items, parent?.id ?? null, afterId);
+  const at = beforeId !== undefined ? items.findIndex(item => item.id === beforeId) : findInsertIndex(items, parent?.id ?? null, afterId);
   let next = recalculateItems([...items.slice(0, at), ...added, ...items.slice(at)], effectiveTarieven(schedule), schedule.priceRounding, schedule.measurementDecimals);
   next = withValues(next, values);
   const isNew = new Set(added.map(item => item.id));
@@ -113,7 +120,7 @@ function addRows({ rows: given, parentId, afterId }: { rows: NewRow[]; parentId?
   const withTotal = ({ id, children }: AddedRow): AddedRow => ({
     id, ...(['tekstregel', 'witregel'].includes(now.get(id)!.rowType) ? {} : { total: now.get(id)!.total }), ...(children ? { children: children.map(withTotal) } : {}),
   });
-  return { rows: result.map(withTotal) };
+  return filled({ rows: result.map(withTotal), note });
 }
 
 function setRows(given: { id: string; values: RowValues }[]) {
@@ -177,14 +184,16 @@ function moveRows({ ids, targetId, position }: { ids: string[]; targetId: string
   };
   if (moving.has(targetId) || goesAlong(target)) fail('the target is one of the rows that move, or below one.');
 
+  const notes = new Set<string>();
   const inside = position === 'first' || position === 'last';
   const parent = inside ? target : target.parentId ? byId.get(target.parentId) ?? null : null;
   for (const item of movers) {
     // A row from an imported file may be in an unusual place; moving it there among its neighbours is fine.
     if (goesAlong(item) || (item.parentId ?? null) === (parent?.id ?? null)) continue;
-    checkPlace(kindOf(item), parent);
+    const unusual = checkPlace(kindOf(item), parent);
+    if (unusual) notes.add(unusual);
     const hiding = branchesEnabled ? [...variantsOf(parent)].find(id => !staysVisible(item, id)) : undefined;
-    if (hiding) fail(`row ${item.id} would only count in variant ${hiding} there. Put it in that variant first, with variant.assignRows.`);
+    if (hiding) notes.add(`Row ${item.id} only counts in variant ${hiding} now, as the row it is in.`);
   }
   if (inside && !['chapter', 'item', 'controlItem'].includes(kindOf(target))) fail(`a row of kind ${kindOf(target)} holds no other rows; use before or after.`);
 
@@ -192,7 +201,38 @@ function moveRows({ ids, targetId, position }: { ids: string[]; targetId: string
   const last = position === 'last' ? there[there.length - 1] : undefined;
   if (last) store().moveItems(ids, last.id, 'after');
   else store().moveItems(ids, targetId, position === 'before' || position === 'after' ? position : 'inside');
-  return { ids };
+  return filled({ ids, note: [...notes].join(' ') || null });
+}
+
+/** Changes the level of rows, and answers with the ones that have another parent now. */
+function changeLevel(ids: string[], change: (items: CostItem[]) => void) {
+  const items = [...new Set(ids)].map(find);
+  change(items);
+  keepSelection();
+  return { movedIds: items.filter(item => (find(item.id).parentId ?? null) !== (item.parentId ?? null)).map(item => item.id) };
+}
+
+/** Per parent in one go, in the order they are in: one by one they would end up in the opposite order. What is below a row goes along. */
+function outdent(items: CostItem[]): void {
+  const moving = new Set(items.filter(item => item.parentId).map(item => item.id));
+  const byParent = new Map<string, string[]>();
+  for (const { id, parentId } of items) {
+    if (parentId && !moving.has(parentId)) byParent.set(parentId, [...(byParent.get(parentId) ?? []), id]);
+  }
+  for (const [parentId, group] of byParent) store().moveItems(group, parentId, 'after');
+}
+
+function paste({ atId }: { atId?: string }) {
+  const { items: before, clipboardItems, clipboardMode, activeItemId } = store();
+  if (!clipboardItems.length) fail('there is nothing to paste; edit.copy and edit.cut take rows.');
+  if (atId !== undefined) useAppStore.setState({ activeItemId: find(atId).id });
+  // Cut rows keep their id; copies get a new one.
+  const moved = new Set(clipboardMode === 'cut' ? clipboardItems.map(item => item.id) : []), there = new Set(before.map(item => item.id));
+  store().pasteItems();
+  if (atId !== undefined) useAppStore.setState({ activeItemId });
+  if (store().items === before) fail('these rows cannot be there, nor near it.');
+  keepSelection();
+  return { ids: store().items.filter(item => moved.has(item.id) || !there.has(item.id)).map(item => item.id) };
 }
 
 /** A line with a number or a calculation in a cell. */
@@ -255,6 +295,11 @@ export const rowHandlers: Handlers = {
     return { removedIds: before.filter(item => !left.has(item.id)).map(item => item.id) };
   },
   'row.move': moveRows,
+  'row.indent': ({ ids }: { ids: string[] }) => changeLevel(ids, items => { for (const { id } of items) store().indentItem(id); }),
+  'row.outdent': ({ ids }: { ids: string[] }) => changeLevel(ids, outdent),
+  'edit.copy': ({ ids }: { ids: string[] }) => { store().copyItems(ids.map(find)); },
+  'edit.cut': ({ ids }: { ids: string[] }) => { store().cutItems(ids.map(find)); },
+  'edit.paste': paste,
   'row.setMeasurementLines': setMeasurements,
   'row.setArticle': setArticle,
 

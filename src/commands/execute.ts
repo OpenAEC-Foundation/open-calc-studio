@@ -23,7 +23,7 @@ const CONTENT = ['items', 'schedule', 'offerte', 'projectInfo', 'companyInfo', '
 /** What an undo step takes back besides the rows and the rates. */
 const WITH_UNDO = ['currency', 'measurementDecimals', 'branches', 'branchesEnabled'] as const satisfies readonly (keyof CostSchedule)[];
 /** These change something else than the estimate: the app, a library on this computer, or a file outside it. */
-const OUTSIDE_ESTIMATE = /^(code|settings|workspace)\.|^(file\.export|library\.import|library\.rename|report\.savePdf)$/;
+const OUTSIDE_ESTIMATE = /^(code|settings|workspace)\.|^(file\.(export|save)|library\.import|library\.rename|report\.savePdf)$/;
 /** After this many milliseconds no next command is started: whoever asked gives up after 90 s, and would not hear what did run. */
 const NO_NEXT_AFTER = 60000;
 /** These work without an open estimate. */
@@ -70,7 +70,7 @@ export async function execute(id: string, params: unknown = {}, options: Options
 /** The undo step and the mark for unsaved work. Says whether the estimate changed. */
 function settle(id: string, before: AppStore, label: string, waited: boolean): boolean {
   const after = useAppStore.getState();
-  // Another estimate in front (file.new, file.import) has its own undo steps.
+  // Another estimate in front (file.new, file.open) has its own undo steps.
   if (after.activeDocumentId !== before.activeDocumentId) return true;
   const changed = CONTENT.filter(key => !sameValue(before[key], after[key]));
   if (!changed.length) {
@@ -81,7 +81,7 @@ function settle(id: string, before: AppStore, label: string, waited: boolean): b
       return false;
     }
     // Calculating again makes new rows with the same content. Undo of a step without a difference does use up that step.
-    const back = [...CONTENT, 'documents', ...(id.startsWith('edit.') ? [] : ['undoStack', 'redoStack'] as const)] as const;
+    const back = [...CONTENT, 'documents', ...(/^edit\.(un|re)do$/.test(id) ? [] : ['undoStack', 'redoStack'] as const)] as const;
     if (back.some(key => before[key] !== after[key])) useAppStore.setState(Object.fromEntries(back.map(key => [key, before[key]])) as Partial<AppStore>);
     return false;
   }

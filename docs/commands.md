@@ -7,15 +7,23 @@ commands, parameters and values do not change any more once they are released.
 A `?` means that a parameter may be left out. `calc_command_list` gives the full parameters with their explanation.
 Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do not edit this page.
 
+## document
+
+| Command | Parameters | What |
+|---|---|---|
+| `document.inspect` |  | Start here: what the estimate in front is. Its file and whether there are unsaved changes, the totals, how many rows, spreadsheets, drawings, models, variants and versions it has, and what is on the screen. project.summary, row.list and the other list commands read the rest. |
+
 ## file
 
 | Command | Parameters | What |
 |---|---|---|
 | `file.list` |  | The open estimates: id, name, path and whether there are unsaved changes. |
-| `file.new` | name? | Open a new estimate in its own tab, with this name. It starts with the usual markups, VAT and rounding already filled in (markup.list has them), and has no file yet. |
+| `file.new` | name? | Open a new estimate in its own tab, with this name. It starts with the usual markups, VAT and rounding already filled in (markup.list has them), and has no file until file.save. |
+| `file.open` | path | Open a file from this computer in its own tab: an estimate (.ifcCalc, .ifcx, .ocs) or one of another program (.xlsx, .bc3, .x83, .rsx and more). One that is open already comes to the front. Not for a drawing (drawing.add), a building model (model.add) or a price list (library.import). |
+| `file.save` | path?, overwrite? | Save the estimate in its own file. With path in another file, which is its file from then on: .ifcCalc, or .ifcx to share it with other programs. file.export writes a copy, and other formats. |
 | `file.activate` | id | Bring an open estimate to the front. All other commands work on the one in front. |
-| `file.close` | id, discard? | Close an estimate. With unsaved changes it is refused, unless discard is true; the person can save it first. |
-| `file.import` | fileName, dataBase64, format? | Open an estimate from another program in a new tab. format is only needed when the extension does not say it, such as CUF in an .xml. For a price list use library.import. |
+| `file.close` | id, discard? | Close an estimate. With unsaved changes it is refused, unless discard is true; file.save saves it first. |
+| `file.import` | fileName, dataBase64, format? | Open an estimate from the bytes of a file, in a new tab; file.open takes a path. format is only needed when the extension does not say it, such as CUF in an .xml. For a price list use library.import. |
 | `file.export` | path, format, overwrite? | Write a copy of the estimate to a file: native (its own format, or IFCX when the path ends in .ifcx), ifc (cost structure) or for another program. wpcalc needs the Windows Access driver. |
 
 ## edit
@@ -24,6 +32,9 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 |---|---|---|
 | `edit.undo` |  | Take the last change of the rows back. Labour rates, currency and variants go with it. Project text, drawings and spreadsheets do not (sheet.undo). |
 | `edit.redo` |  | Do the change again that edit.undo took back. |
+| `edit.copy` | ids | Copy rows, with everything below them, for edit.paste. They go to the clipboard of the app, in place of what the person had there, not to the one of the computer. |
+| `edit.cut` | ids | Cut rows, with everything below them: edit.paste moves them, also to another estimate. They stay where they are until then. |
+| `edit.paste` | atId? | Paste the rows of edit.copy or edit.cut at the nearest place where they can be: after a row, or in it. Returns the ids. |
 
 ## row
 
@@ -31,11 +42,13 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 |---|---|---|
 | `row.list` | parentId?, kind?, search?, limit?, offset? | Read rows of the estimate, in order: chapters, items, resources and text. markup.list has the markups. With variants also the rows that are not on the screen (variantId). Amounts are without VAT. |
 | `row.get` | id | Read one row with everything in it, also its notes and measurement lines. |
-| `row.add` | rows, parentId?, afterId? | Add rows, with everything below them, in one step. An item is a line of the estimate with a quantity, a unit and a price (begrotingspost). A resource is the labour, material or equipment that an item is made of. A controlItem (bewakingspost) keeps resources together inside an item. A chapter holds chapters or items, an item holds resources and control items; text and blankLine go in any of these. Returns the ids and totals in the same shape. |
+| `row.add` | rows, parentId?, afterId?, beforeId? | Add rows, with everything below them, in one step. An item is a line of the estimate with a quantity, a unit and a price (begrotingspost). A resource is the labour, material or equipment that an item is made of. A controlItem (bewakingspost) keeps resources together inside an item. A chapter holds chapters or items, an item holds resources and control items; text and blankLine go in any of these. Returns the ids and totals in the same shape. |
 | `row.set` | id, values | Fill in fields of a row; the others stay. Returns the row. |
 | `row.setMany` | rows | Fill in fields of several rows at once: all of them or, when one is wrong, none. Returns the rows. |
 | `row.remove` | ids | Remove rows with everything below them. |
 | `row.move` | ids, targetId, position | Move rows, with everything below them, before or after another row, or into it as the first or last one. |
+| `row.indent` | ids | Put rows one level deeper: at the end of the row before them, when that one can hold rows. Others stay where they are. Returns the ids of those that moved. |
+| `row.outdent` | ids | Put rows one level higher: right after the row they are in. Returns the ids of those that moved. |
 | `row.setMeasurementLines` | id, lines | Set the measurement lines of an item: count × length × width × height, where an empty one does not count. A text is a calculation such as "=10*3.5". The quantity of the item becomes their sum, and resources that had the same quantity follow. Takes the place of a link to another source. An empty list removes the lines and keeps the quantity. |
 | `row.show` | id | Go to a row in the grid: open what it is in and select it. |
 | `row.setArticle` | id, articleId | Let a resource take the code, description, unit, kind and price of an article from library.search. priceUpdate.preview compares the price from then on. Its quantity stays. |
@@ -90,6 +103,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `variant.list` |  | The variants of the estimate, which one is on the screen and whether variants are on. |
 | `variant.setEnabled` | on | Turn variants on or off. Off keeps them, and shows and counts all rows. |
 | `variant.add` | name, parentId? | Add a variant, on top of another one: it counts the rows of that one and its own (variant.assignRows). For this instead of that, make two variants and put each in its own. Returns the id. Variants have to be on. |
+| `variant.addOptionSet` | name, options | Add a choice in one step: a variant with this name, and on top of it a variant for every option. Turns variants on when they are off. Returns the ids. |
 | `variant.rename` | id, name | Rename a variant. |
 | `variant.remove` | id | Remove a variant and the variants on top of it. Their rows go to the variant below. |
 | `variant.activate` | id? | Show and count one variant with what is below it; without id all rows of all variants together. |

@@ -74,16 +74,22 @@ const newRows = depth => some(depth === 0
 
 export const commands = [
   // Documents and files
+  ['document.inspect', 'Start here: what the estimate in front is. Its file and whether there are unsaved changes, the totals, how many rows, spreadsheets, drawings, models, variants and versions it has, and what is on the screen. project.summary, row.list and the other list commands read the rest.', {}],
   ['file.list', 'The open estimates: id, name, path and whether there are unsaved changes.', {}],
-  ['file.new', 'Open a new estimate in its own tab, with this name. It starts with the usual markups, VAT and rounding already filled in (markup.list has them), and has no file yet.', { name: optional(name) }, changes],
+  ['file.new', 'Open a new estimate in its own tab, with this name. It starts with the usual markups, VAT and rounding already filled in (markup.list has them), and has no file until file.save.', { name: optional(name) }, changes],
+  ['file.open', 'Open a file from this computer in its own tab: an estimate (.ifcCalc, .ifcx, .ocs) or one of another program (.xlsx, .bc3, .x83, .rsx and more). One that is open already comes to the front. Not for a drawing (drawing.add), a building model (model.add) or a price list (library.import).', { path }, { changes: true, desktopOnly: true }],
+  ['file.save', 'Save the estimate in its own file. With path in another file, which is its file from then on: .ifcCalc, or .ifcx to share it with other programs. file.export writes a copy, and other formats.', { path: optional(path), overwrite }, { changes: true, desktopOnly: true }],
   ['file.activate', 'Bring an open estimate to the front. All other commands work on the one in front.', id, screen],
-  ['file.close', 'Close an estimate. With unsaved changes it is refused, unless discard is true; the person can save it first.', { id: text, discard: optional(about(yes, 'Throw unsaved changes away.')) }, screen],
-  ['file.import', 'Open an estimate from another program in a new tab. format is only needed when the extension does not say it, such as CUF in an .xml. For a price list use library.import.',
+  ['file.close', 'Close an estimate. With unsaved changes it is refused, unless discard is true; file.save saves it first.', { id: text, discard: optional(about(yes, 'Throw unsaved changes away.')) }, screen],
+  ['file.import', 'Open an estimate from the bytes of a file, in a new tab; file.open takes a path. format is only needed when the extension does not say it, such as CUF in an .xml. For a price list use library.import.',
     { fileName: about(name, 'With the extension.'), dataBase64: base64, format: optional(oneOf('cuf', 'tradxml', 'rsx', 's01', 'sufx', 'rsu')) }, changes],
   ['file.export', 'Write a copy of the estimate to a file: native (its own format, or IFCX when the path ends in .ifcx), ifc (cost structure) or for another program. wpcalc needs the Windows Access driver.',
     { path, format: oneOf('native', 'ifc', 'bc3', 'onlv', 'cuf', 'tradxml', 'rsx', 'tenderSchedule', 'wpcalc'), overwrite }, { changes: true, desktopOnly: true }],
   ['edit.undo', 'Take the last change of the rows back. Labour rates, currency and variants go with it. Project text, drawings and spreadsheets do not (sheet.undo).', {}, changes],
   ['edit.redo', 'Do the change again that edit.undo took back.', {}, changes],
+  ['edit.copy', 'Copy rows, with everything below them, for edit.paste. They go to the clipboard of the app, in place of what the person had there, not to the one of the computer.', { ids: some(text) }, screen],
+  ['edit.cut', 'Cut rows, with everything below them: edit.paste moves them, also to another estimate. They stay where they are until then.', { ids: some(text) }, screen],
+  ['edit.paste', 'Paste the rows of edit.copy or edit.cut at the nearest place where they can be: after a row, or in it. Returns the ids.', { atId: optional(about(text, 'Without it the row that is selected in the grid.')) }, changes],
 
   // Rows
   ['row.list', 'Read rows of the estimate, in order: chapters, items, resources and text. markup.list has the markups. With variants also the rows that are not on the screen (variantId). Amounts are without VAT.',
@@ -91,12 +97,14 @@ export const commands = [
       search: optional(about(text, 'Words in the description or the code.')), ...paged }],
   ['row.get', 'Read one row with everything in it, also its notes and measurement lines.', id],
   ['row.add', 'Add rows, with everything below them, in one step. An item is a line of the estimate with a quantity, a unit and a price (begrotingspost). A resource is the labour, material or equipment that an item is made of. A controlItem (bewakingspost) keeps resources together inside an item. A chapter holds chapters or items, an item holds resources and control items; text and blankLine go in any of these. Returns the ids and totals in the same shape.',
-    { rows: newRows(3), parentId: optional(about(text, 'The row they go into; without it the top level, for a chapter, item or blankLine.')), afterId: optional(about(text, 'The row there that they come after; without it at the end.')) }, changes],
+    { rows: newRows(3), parentId: optional(about(text, 'The row they go into; without it the top level, for a chapter, item or blankLine.')), afterId: optional(about(text, 'The row there that they come after; without it at the end.')), beforeId: optional(about(text, 'The row there that they come before, instead of afterId.')) }, changes],
   ['row.set', 'Fill in fields of a row; the others stay. Returns the row.', { id: text, values: rowValues }, changes],
   ['row.setMany', 'Fill in fields of several rows at once: all of them or, when one is wrong, none. Returns the rows.', { rows: some(object({ id: text, values: rowValues })) }, changes],
   ['row.remove', 'Remove rows with everything below them.', { ids: some(text) }, changes],
   ['row.move', 'Move rows, with everything below them, before or after another row, or into it as the first or last one.',
     { ids: some(text), targetId: text, position: oneOf('before', 'after', 'first', 'last') }, changes],
+  ['row.indent', 'Put rows one level deeper: at the end of the row before them, when that one can hold rows. Others stay where they are. Returns the ids of those that moved.', { ids: some(text) }, changes],
+  ['row.outdent', 'Put rows one level higher: right after the row they are in. Returns the ids of those that moved.', { ids: some(text) }, changes],
   ['row.setMeasurementLines', 'Set the measurement lines of an item: count × length × width × height, where an empty one does not count. A text is a calculation such as "=10*3.5". The quantity of the item becomes their sum, and resources that had the same quantity follow. Takes the place of a link to another source. An empty list removes the lines and keeps the quantity.',
     { id: text, lines: list(object({
       id: about(text, 'Of a line that is there already (row.get): what you do not give stays as it is.'), description: text,
@@ -148,6 +156,7 @@ export const commands = [
   ['variant.list', 'The variants of the estimate, which one is on the screen and whether variants are on.', {}],
   ['variant.setEnabled', 'Turn variants on or off. Off keeps them, and shows and counts all rows.', on, changes],
   ['variant.add', 'Add a variant, on top of another one: it counts the rows of that one and its own (variant.assignRows). For this instead of that, make two variants and put each in its own. Returns the id. Variants have to be on.', { name, parentId: optional(about(text, 'Without it the main variant.')) }, changes],
+  ['variant.addOptionSet', 'Add a choice in one step: a variant with this name, and on top of it a variant for every option. Turns variants on when they are off. Returns the ids.', { name, options: some(name) }, changes],
   ['variant.rename', 'Rename a variant.', { id: text, name }, changes],
   ['variant.remove', 'Remove a variant and the variants on top of it. Their rows go to the variant below.', id, changes],
   ['variant.activate', 'Show and count one variant with what is below it; without id all rows of all variants together.', { id: optional(text) }, changes],
@@ -262,7 +271,7 @@ const SAME = 'the same as ';
 const DEAD = 'nothing reads it any more; it would report success and do nothing';
 const QUOTE = 'comes with the quotation commands';
 const LATER = 'comes with the buttons (step 3), when its shape is known';
-const FILES = 'opening and saving are a next step of #236, on top of #235';
+const FILES = 'comes with the commands for files in the cloud';
 /**
  * Actions of the store that no command uses, and why. A test fails when an action is in neither place, so whoever adds
  * something to the app decides about its command.
@@ -276,7 +285,7 @@ export const leftOut = {
   setPdfZoom: INPUT, setPdfTool: INPUT, startEditing: INPUT, stopEditing: INPUT, setEditValue: INPUT,
   appendChatMessage: 'typing in the chat; it spends credit of the person', accountsAiComplete: 'typing in the chat; it spends credit of the person', clearChat: LATER, toggleChatPanel: 'an assistant does not open itself, and the site brings its own',
   addItem: SAME + 'row.add', addChapter: SAME + 'row.add', addBewakingspost: SAME + 'row.add', addRegel: SAME + 'row.add', addTekstregel: SAME + 'row.add', addWitregel: SAME + 'row.add',
-  insertRegelBelow: LATER, indentItem: LATER, outdentItem: LATER, copyItems: LATER, cutItems: LATER, pasteItems: LATER, toggleAllBewakingspostenCollapsed: SAME + 'row.collapseTo',
+  insertRegelBelow: SAME + 'row.add', outdentItem: SAME + 'row.outdent', toggleAllBewakingspostenCollapsed: SAME + 'row.collapseTo',
   deleteItem: SAME + 'row.remove', updateItem: SAME + 'row.set', updateItems: SAME + 'row.setMany', setSubSheetCell: SAME + 'sheet.setCells', setSubSheetCellBorders: SAME + 'sheet.setBorders',
   toggleSubSheetCellBold: SAME + 'sheet.format', toggleSubSheetCellItalic: SAME + 'sheet.format', setSubSheetCellAlign: SAME + 'sheet.format', setSubSheetCellFormat: SAME + 'sheet.format',
   setSubSheetCellDecimals: SAME + 'sheet.format', setSubSheetCellFontSize: SAME + 'sheet.format', getSubSheet: SAME + 'sheet.get', setSubSheetCellValues: SAME + 'sheet.setCells', getDiffsWithCurrent: SAME + 'version.compare', getDiffsBetween: SAME + 'version.compare',
