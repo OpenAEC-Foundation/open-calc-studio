@@ -24,7 +24,7 @@
     "v2026.44.3-dev": "Introducere mai sigură, dialoguri accesibile și selecții IFC complete",
     "v2026.44.4-dev": "Verificarea butoanelor, selecție sigură și tipărire consecventă",
     "v2026.44.5-dev": "Preferințe SuperCloud și pregătirea containerului",
-    "v2026.51.1": "Exerciții, rețete de cost și fișiere IFCX complete"
+    "v2026.52.0": "Exerciții, rețete de cost și fișiere IFCX complete"
   },
   "highlights": {
     "v0.13.0": [
@@ -167,9 +167,8 @@
       "Container desktop nativ și MCP HTTP privat pregătite; acceptarea reală a containerului și publicarea rămân în așteptare.",
       "Colectarea semnăturilor pentru actualizator a fost extinsă; un mic prototip aritmetic DynLex a fost verificat."
     ],
-    "v2026.51.1": [
+    "v2026.52.0": [
       "Cinci exerciții în ajutor: parcurgeți singur pașii într-un deviz de exercițiu separat. Nu sunt disponibile în afișarea pentru telefon.",
-      "UI-2: Preț arată tariful orar pe un rând cu tarif orar, ore pe unitate și fără preț propriu.",
       "Rețetă de cost: calculați un element de construcție din dimensiunile lui. Prețurile incluse sunt orientative.",
       "Puteți salva devizul complet ca .ifcx; .ifcCalc rămâne fișierul de lucru obișnuit.",
       "La ștergerea unei variante, rândurile ei trec la varianta de deasupra. Totalul acelei variante poate crește."

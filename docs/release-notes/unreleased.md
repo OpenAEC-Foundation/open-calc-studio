@@ -1,27 +1,41 @@
 # Open Calc Studio — releasehistorie en voorbereiding
 
-Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
-
-`main` heeft versienummer 2026.51.1, maar die versie is nog niet uitgebracht; de
-laatste download is 2026.51.0. Een release van de huidige `main` bevat zowel de
-punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
+Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
 
 ## Nog niet uitgebracht
 
-- **Een fout getal verdwijnt niet meer stil** (#276): typ je iets in een
-  getalkolom dat geen getal is, zoals `12,5x`, dan blijft de cel bij Enter, Tab
-  of een pijltje open, met een rode rand en een korte uitleg. Escape of ergens
-  anders klikken zet de oude waarde terug.
 - **Een rekenblad verwijderen** (#271): het rechtermuisknopmenu op de tab van een
   blad gaat naar boven open. **Verwijderen** viel onder de rand van het venster.
   De vraag vooraf noemt de regels die hun hoeveelheid uit het blad halen; die
   houden hun getal. Met Ctrl+Z komt het blad terug.
+- **Kopiëren en typen in de tabel** (#278): een gekopieerd blok cellen plak je
+  met Ctrl+V ook in het grid; voorheen kwamen de regels terug die je eerder
+  kopieerde. De knop **Kopiëren** zet ook iets klaar voor een ander programma.
+  Naar Excel gaan hele getallen in plaats van afgeronde, en de koppen staan in
+  de taal van de app. Je eerste letter in een lege begroting blijft staan,
+  Backspace opent de cel leeg, en een afgekapte tekst lees je helemaal als je
+  hem aanwijst. Nieuwe toetsen: Ctrl+D voert een waarde door naar beneden,
+  Alt+pijl omhoog of omlaag verplaatst regels.
 - **Eigen recept van een post** (#233): klik met rechts op een post met regels en
   kies **Bewaren als recept…**. Per regel kies je of hij het aantal van de post
   volgt of vast blijft. Zet je het recept in een begroting, dan rekenen de regels
   mee als je het aantal van de post wijzigt; ze hebben een pijltje ↑. Eigen
   recepten staan alleen op deze computer en hun prijzen staan vast op de dag van
   bewaren.
+- **Overzichten voor elk land** (#291): de knop **Projectdocumenten** op het
+  tabblad Rapportage staat er nu bij elke begroting, met de **Middelenlijst**
+  (alle middelen per soort opgeteld), **Grootste posten** (van groot naar klein,
+  met aandeel en opgeteld aandeel) en **Kosten per hoofdstuk** (met het bedrag
+  per m² als het kengetal BVO is ingevuld). Elk overzicht telt op tot de
+  directe kosten. De Spaanse documenten blijven alleen bij Spanje en Mexico.
+- **Eigen sjablonen** (#234): bewaar een begroting als sjabloon en begin er een
+  nieuwe begroting mee. Projectgegevens en koppelingen gaan niet mee.
+- **Met twee mensen in hetzelfde `.ifcx`-bestand** (#250): sloeg een collega het
+  bestand op terwijl jij het open had, dan blijven bij Opslaan die
+  wijzigingen en die van jou allebei staan. Calc meldt dat; open het bestand opnieuw
+  om die van je collega te zien. Veranderden jullie allebei hetzelfde, dan slaat Calc
+  niets op, noemt het de regels en kun je jouw versie onder een andere naam bewaren.
+  Ook `save_budget` in de MCP-server werkt zo.
 - **Meten op PDF-tekeningen** (#161, idee en eerste versie van Juan): punten van een
   getekende lengte of oppervlakte later nog verslepen, toevoegen of weghalen
   (**Punten bewerken** in de lijst met metingen); klikken springen naar een bestaand
@@ -45,15 +59,6 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   in de variantenboom zet **Opnemen** naast een optie die optie definitief. Haar
   rijen gaan naar main, de andere opties van dezelfde set verdwijnen met hun rijen.
   Eén stap terug met Ctrl+Z. De boom is ook compacter, zodat de knoppen in het paneel passen.
-- **Een begroting wordt alleen nog als `.ifcx` opgeslagen** (#244): Opslaan,
-  Opslaan als, de download in de browser, de cloud en de MCP-server schrijven geen
-  `.ifcCalc` en `.ocs` meer. Oude bestanden openen nog gewoon. De eerste keer opslaan
-  vraagt om een naam (voorstel: dezelfde naam met `.ifcx`) en maakt een nieuw bestand;
-  het oude blijft zoals het was. Zou er iets verloren gaan, dan stopt het opslaan met
-  een melding die de gegevens noemt en wordt er niets geschreven. Voor wie Calc
-  inbouwt: `getProjectIfcx()` geeft de tekst voor een `.ifcx`-bestand, en de
-  converters heten nu `convertToIfcx` en `convertFromProject`. Een eigen host moet
-  `.ifcx` toestaan in de map met begrotingen.
 - **Offertes vergelijken** (#161, idee en eerste versie van Juan): in het
   controlecentrum zet **Offertes vergelijken** offertes van onderaannemers of
   leveranciers (BC3, Excel, CSV of een ander begrotingsbestand) naast de
@@ -86,6 +91,79 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   klik vormen aan of meet met de hand een lengte, oppervlak of aantal, en zet de
   uitkomst in een post als meetregel of als hoeveelheid. DWG eerst als DXF opslaan
   in het CAD-programma; de tekening zelf blijft alleen open tot je de app sluit.
+- **BC3-bestand eerst controleren** (#161): bij het importeren van een
+  FIEBDC-3-bestand (.bc3) toont de app eerst wat erin staat: aantal hoofdstukken,
+  posten, regels en meetregels, de opslagen, de meldingen, en het totaal van het
+  bestand naast het hier berekende totaal, met per hoofdstuk en post het verschil.
+  Pas na **Importeren** wordt het een begroting. Idee en eerste versie: Juan.
+- **Uitvoering (#46):** nieuwe weergave **Uitvoering** in de navigatie links.
+  Per termijn leg je per post vast hoe ver het werk is, als percentage,
+  hoeveelheid of bedrag, of met **meetregels** onder de post (aantal × lengte
+  × breedte × hoogte). Elke termijn is een tabblad boven de tabel; **Alle
+  termijnen** zet ze naast elkaar. De begroting zelf verandert niet. Zonder
+  ingevulde aanneemsom volgt de weergave het totaal excl. btw van de begroting.
+  - **Paneel Termijnstaat**, rechts van de tabel op de plek van Eigenschappen:
+    bovenaan wat de opdrachtgever voor de termijn betaalt, daaronder de
+    mijlpalen, het meer- en minderwerk en de berekening, van de waarde van het
+    werk via vorige termijnen, inhouding en voorschot naar het bedrag incl. btw.
+    Elk deel kun je dichtklappen, het hele paneel ook; je kunt het breder of
+    smaller slepen. Met **Vastzetten** houdt de termijn de posten, hoeveelheden,
+    prijzen en aanneemsom van die dag, ook als de begroting later verandert.
+  - **Mijlpalen:** onder het kopje **Mijlpalen** voeg je vaste delen van de
+    aanneemsom toe; zonder mijlpalen betaalt de opdrachtgever naar de stand van
+    het werk. Een mijlpaal vink je aan in de
+    termijn waarin hij bereikt is; hoort hij bij een hoofdstuk, dan zie je hoe
+    ver dat is.
+  - **Meer- en minderwerk** staat in hetzelfde paneel. Je vinkt het aan zodra
+    de opdrachtgever akkoord is; vanaf de termijn waarin die datum valt telt
+    het mee, en het bedrag ligt dan vast.
+    Meerwerk met een eigen hoofdstuk wordt naar de voortgang gerekend, een los
+    bedrag in één keer. Minderwerk wijst de post of het hoofdstuk aan dat
+    vervalt en gaat er precies één keer af, ook als de post later wijzigt of
+    verdwijnt. Posten die na de eerste vastgezette termijn zonder opdracht
+    afwijken van het contract, worden gemeld.
+  - **Rapporten** in een eigen groep **Uitvoering** op het tabblad Rapportage,
+    naast Export. **Stand werk** toont per post wat begroot en gereed is, met de
+    meetregels van de termijn, in directe kosten of op het niveau van de
+    aanneemsom, als PDF en Excel-bestand. **Termijnstaat** is het paneel op
+    papier; met **Vakken om te tekenen afdrukken** in de kaart **Contract**
+    komen er plaats, datum en twee tekenregels onder.
+  - Zes helppagina's leggen de weergave uit.
+- **Een bestand openen met dubbelklikken** (knownbug 187): het bestand opent
+  zodra de app klaar is, ook bij een trage start, en zonder de
+  voorbeeldbegroting ernaast. Op macOS opent het nu ook. De desktop-app wacht bij
+  het opstarten niet meer op het klaarzetten van de MCP-server.
+- **De app start sneller:** het deel dat Excel-bestanden leest en schrijft, zit
+  niet meer in het opstartscript en wordt opgehaald als de app even stil is. Het
+  pictogram is een klein bestand geworden. Staat er een nieuwe versie online
+  terwijl de pagina open was, dan zegt Excel, 3D of de pdf-weergave dat je moet
+  opslaan en herladen, en blijft de begroting staan.
+
+## 2026.52.0
+
+- **Opslaan als `.ifcx`** wordt niet meer geweigerd als je een regel boven een
+  regel met dezelfde naam zet.
+- **Je werk blijft bewaard:** Ctrl+S en Ctrl+N nemen de cel mee die je nog aan het
+  typen bent, een verwijderde variant komt met Ongedaan maken terug met haar
+  rijen, en een los venster terugzetten vraagt eerst of je wilt opslaan.
+- **Bedragen:** een post met indirecte kosten volgt een nieuw aantal, geplakte
+  arbeid neemt meteen het uurloon van deze begroting, en een geplakte rij komt in
+  de gekozen variant.
+- **Offerte, inschrijfstaat en PDF's:** de offerteprijs telt ook posten buiten een
+  hoofdstuk mee, en de inschrijfstaat via de browser toont geen rekenregels met
+  inkoopprijzen meer.
+- **Exports** bevatten alleen de gekozen variant en de prijzen die je getypt hebt.
+  De knop Excel op het tabblad Rapporten werkt weer.
+- **Overal dezelfde rijen als de tabel** (#277): zoeken en vervangen,
+  eigenschappen, statusbalk en verwijderen rekenen met de gekozen variant.
+- **Import** meldt nu bij meer formaten welke bedragen en opslagen niet te lezen
+  waren, in plaats van ze stil op 0 te zetten.
+- **Een beschadigd bestand** waarin twee rijen onder elkaar hangen, laat het
+  programma niet meer vastlopen.
+- **Een fout getal verdwijnt niet meer stil** (#276): typ je iets in een
+  getalkolom dat geen getal is, zoals `12,5x`, dan blijft de cel bij Enter, Tab
+  of een pijltje open, met een rode rand en een korte uitleg. Escape of ergens
+  anders klikken zet de oude waarde terug.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de
@@ -119,12 +197,6 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   de begroting erbij krijgen. Een beschadigd bestand geeft een fout in plaats van
   een lege begroting. De knop voor het gedeelde kostenprofiel heet nu
   **Download uittreksel (OpenAEC IFCX)**, want daar staat niet alles in.
-- **Met twee mensen in hetzelfde `.ifcx`-bestand** (#250): sloeg een collega het
-  bestand op terwijl jij het open had, dan blijven bij Opslaan die
-  wijzigingen en die van jou allebei staan. Calc meldt dat; open het bestand opnieuw
-  om die van je collega te zien. Veranderden jullie allebei hetzelfde, dan slaat Calc
-  niets op, noemt het de regels en kun je jouw versie onder een andere naam bewaren.
-  Ook `save_budget` in de MCP-server werkt zo.
 - **Schemaversie zichtbaar** (#222): **Bestand › Over** toont welke versie van het
   IFCX-schema het programma gebruikt, en **Recente bestanden** de versie van elk
   `.ifcx`-bestand. Bij een bestand met een nieuwere versie vraagt het programma
@@ -165,47 +237,23 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   *Justificación de precios* (de regels van elke prijs per eenheid) en *Listado
   de recursos* (alle middelen per soort opgeteld). Als PDF in de desktop-app en
   via de printfunctie in de browser.
-- **BC3-bestand eerst controleren** (#161): bij het importeren van een
-  FIEBDC-3-bestand (.bc3) toont de app eerst wat erin staat: aantal hoofdstukken,
-  posten, regels en meetregels, de opslagen, de meldingen, en het totaal van het
-  bestand naast het hier berekende totaal, met per hoofdstuk en post het verschil.
-  Pas na **Importeren** wordt het een begroting. Idee en eerste versie: Juan.
 - **Spanje en Mexico** (#161): een begroting met een van deze landen verbergt de
   kolom Verrekenbaarheid (V/A/N/F, voorheen "Verr.") in het raster en in de rapporten, want daar regelt het
   contract dat voor alle posten tegelijk. Terughalen kan via het kolomkopmenu of
   het vinkje in Rapportage. Een nieuwe begroting begint met de opslagen die
   daar gebruikelijk zijn, en Mexico krijgt 16 % IVA. In **Uren & opslagen** zet
   je één percentage indirecte kosten op alle posten.
-- **Annuleren doet in de desktop-app weer niets:** bij een vraag als "Dit blad
+- **Annuleren annuleert weer in de desktop-app:** bij een vraag als "Dit blad
   verwijderen?" ging het programma na Annuleren toch door. Dat gold voor
   hoofdstukken en posten verwijderen in de structuurboom, meetregels, bladen,
   varianten, PDF-metingen, eigen prijsbibliotheken en het land van de begroting.
 - **Open in nieuw venster op Linux** (#218): werkt nu ook voor een begroting die
   nog niet is opgeslagen; er gebeurde niets. Op elk systeem krijgt zo'n venster
   een eigen bestand, ook als een eerdere begroting dezelfde naam had.
-- **Overzichten voor elk land** (#291): de knop **Projectdocumenten** op het
-  tabblad Rapportage staat er nu bij elke begroting, met de **Middelenlijst**
-  (alle middelen per soort opgeteld), **Grootste posten** (van groot naar klein,
-  met aandeel en opgeteld aandeel) en **Kosten per hoofdstuk** (met het bedrag
-  per m² als het kengetal BVO is ingevuld). Elk overzicht telt op tot de
-  directe kosten. De Spaanse documenten blijven alleen bij Spanje en Mexico.
-  het vinkje in Rapportage. In het opslagenpaneel staat onder de grondslag
-  "Directe kosten" als een opslag over de directe kosten rekent in plaats van
-  over de regel erboven, zoals de Spaanse gastos generales en het beneficio
-  industrial.
-- **Een bestand openen met dubbelklikken** (knownbug 187): het bestand opent
-  zodra de app klaar is, ook bij een trage start, en zonder de
-  voorbeeldbegroting ernaast. Op macOS opent het nu ook. De desktop-app wacht bij
-  het opstarten niet meer op het klaarzetten van de MCP-server.
 - **Kolom Verrekenbaarheid voluit:** in het raster (UI-1) heette de kolom met
   V/A/N/F "Verr." en was hij zo smal dat je alleen "V…" zag. De kop staat nu
   voluit, in elke taal, en de kolom is standaard breed genoeg.
 
-- **De app start sneller:** het deel dat Excel-bestanden leest en schrijft, zit
-  niet meer in het opstartscript en wordt opgehaald als de app even stil is. Het
-  pictogram is een klein bestand geworden. Staat er een nieuwe versie online
-  terwijl de pagina open was, dan zegt Excel, 3D of de pdf-weergave dat je moet
-  opslaan en herladen, en blijft de begroting staan.
 - **Kostenrecept, reparaties:** na **Varianten als begrotingsvarianten
   zetten** haalt Ongedaan maken nu ook de gemaakte varianten weg. Een * staat
   nu ook bij referentieprijzen uit de prijsbibliotheek en bij arbeidsnormen uit
@@ -218,14 +266,6 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   andere taal voorlopig in het Engels (voorheen altijd Nederlands met Engelse
   meldingen). Een variant heet nu naar wat er anders is, bijvoorbeeld
   "Balkhoogte 221 mm", of "Standaardmaten".
-- **Kopiëren en typen in de tabel** (#278): een gekopieerd blok cellen plak je
-  met Ctrl+V ook in het grid; voorheen kwamen de regels terug die je eerder
-  kopieerde. De knop **Kopiëren** zet ook iets klaar voor een ander programma.
-  Naar Excel gaan hele getallen in plaats van afgeronde, en de koppen staan in
-  de taal van de app. Je eerste letter in een lege begroting blijft staan,
-  Backspace opent de cel leeg, en een afgekapte tekst lees je helemaal als je
-  hem aanwijst. Nieuwe toetsen: Ctrl+D voert een waarde door naar beneden,
-  Alt+pijl omhoog of omlaag verplaatst regels.
 - **Vijf oefeningen in Help** (#171): je eerste begroting, meten, de
   prijsbibliotheek, uren en opslagen, en de offerte. Je doet de stappen zelf in
   een aparte oefenbegroting; **Laat zien** doet een stap voor je. Openen gaat met
@@ -260,7 +300,7 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   mag worden.
 - **Opslaan als** maakt geen `.ifcCalc.ifcCalc` meer.
 
-## 2026.51.1: kostenrecepten, bekende fouten en rapporten
+### 2026.52.0: kostenrecepten, bekende fouten en rapporten
 
 - **Kostenrecept in de app:** de knop **Kostenrecept** op het tabblad Begroting
   rekent de kosten van één bouwdeel uit zijn maten en zet het als post met
@@ -407,39 +447,6 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
 - **Handleiding (#152):** Nederlandse en Engelse voorbeelden voor meetregels,
   uittrekstaten en het doorrekenen van een hoeveelheid naar een bedrag.
   Uitgelegd welke controle nodig is bij overdracht vanuit een planning.
-- **Uitvoering (#46):** nieuwe weergave **Uitvoering** in de navigatie links.
-  Per termijn leg je per post vast hoe ver het werk is, als percentage,
-  hoeveelheid of bedrag, of met **meetregels** onder de post (aantal × lengte
-  × breedte × hoogte). Elke termijn is een tabblad boven de tabel; **Alle
-  termijnen** zet ze naast elkaar. De begroting zelf verandert niet. Zonder
-  ingevulde aanneemsom volgt de weergave het totaal excl. btw van de begroting.
-  - **Paneel Termijnstaat**, rechts van de tabel op de plek van Eigenschappen:
-    bovenaan wat de opdrachtgever voor de termijn betaalt, daaronder de
-    mijlpalen, het meer- en minderwerk en de berekening, van de waarde van het
-    werk via vorige termijnen, inhouding en voorschot naar het bedrag incl. btw.
-    Elk deel kun je dichtklappen, het hele paneel ook; je kunt het breder of
-    smaller slepen. Met **Vastzetten** houdt de termijn de posten, hoeveelheden,
-    prijzen en aanneemsom van die dag, ook als de begroting later verandert.
-  - **Mijlpalen:** onder het kopje **Mijlpalen** voeg je vaste delen van de
-    aanneemsom toe; zonder mijlpalen betaalt de opdrachtgever naar de stand van
-    het werk. Een mijlpaal vink je aan in de
-    termijn waarin hij bereikt is; hoort hij bij een hoofdstuk, dan zie je hoe
-    ver dat is.
-  - **Meer- en minderwerk** staat in hetzelfde paneel. Je vinkt het aan zodra
-    de opdrachtgever akkoord is; vanaf de termijn waarin die datum valt telt
-    het mee, en het bedrag ligt dan vast.
-    Meerwerk met een eigen hoofdstuk wordt naar de voortgang gerekend, een los
-    bedrag in één keer. Minderwerk wijst de post of het hoofdstuk aan dat
-    vervalt en gaat er precies één keer af, ook als de post later wijzigt of
-    verdwijnt. Posten die na de eerste vastgezette termijn zonder opdracht
-    afwijken van het contract, worden gemeld.
-  - **Rapporten** in een eigen groep **Uitvoering** op het tabblad Rapportage,
-    naast Export. **Stand werk** toont per post wat begroot en gereed is, met de
-    meetregels van de termijn, in directe kosten of op het niveau van de
-    aanneemsom, als PDF en Excel-bestand. **Termijnstaat** is het paneel op
-    papier; met **Vakken om te tekenen afdrukken** in de kaart **Contract**
-    komen er plaats, datum en twee tekenregels onder.
-  - Zes helppagina's leggen de weergave uit.
 - **Planning uit Open Planner Studio openen (#155):** open het .ifc-bestand
   van een planning met Bestand → Openen of Bestand → Importeren → Uit
   IFC-bestand. Fasen worden hoofdstukken, taken worden posten met dezelfde
