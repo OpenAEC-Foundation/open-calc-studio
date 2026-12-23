@@ -57,14 +57,28 @@ describe('which lines are one resource', () => {
     expect(list().resources).toMatchObject([{ price: null, quantity: 0, rowIds: ['none'] }, { price: 10, quantity: 20, rowIds: ['a'] }]);
   });
 
-  it('leaves out wage lines and counts them, and percentages over the lines above', () => {
-    estimate(line('a'), line('group', { tariefGroep: 'A', normQuantity: 1, normUnitPrice: null }), line('own', { labourRate: 50, normQuantity: 1 }),
+  it('leaves out lines with only a wage and counts them, and percentages over the lines above', () => {
+    estimate(line('a'), line('group', { tariefGroep: 'A', normQuantity: 1, normUnitPrice: null }), line('own', { labourRate: 50, normQuantity: 1, normUnitPrice: null }),
       line('stored', { normUnitPrice: null, laborPrice: 30 }), line('indirect', { percentageBase: 'running', normQuantity: 0.03 }));
     expect(list()).toMatchObject({ wageLines: 3, resources: [{ rowIds: ['a'] }] });
   });
 });
 
 describe('resourcePrice.* (#292)', () => {
+  it('takes a material line in a rate group along, as an imported WP-Calc estimate has them, and leaves the wage', async () => {
+    const group = { tariefGroep: 'A' as const };
+    estimate(line('material', { ...group, normQuantity: 0, materialPrice: 10, laborPrice: 0, quantity: 4 }),
+      line('withWage', { ...group, normQuantity: 0.5, quantity: 2 }), line('ownRate', { labourRate: 40, normQuantity: 0.5 }),
+      line('wage', { ...group, normQuantity: 1, normUnitPrice: 0 }));
+    store().updateTarieven({ A: 60, B: 43, C: 82 });
+    expect(list()).toMatchObject({ wageLines: 1, resources: [{ price: 10, quantity: 7, rowIds: ['material', 'withWage', 'ownRate'] }] });
+    // 4 × 10 + 2 × (10 + 30) + (10 + 20) + 60; then 12 instead of 10 on 7 pieces.
+    expect(await run('resourcePrice.set', { changes: [{ id: idOf('material'), price: 12 }] }))
+      .toEqual({ changed: 3, totalWithoutVat: { before: expect.closeTo(210, 8), after: expect.closeTo(224, 8) } });
+    expect(['material', 'withWage', 'ownRate', 'wage'].map((id) => row(id).laborPrice)).toEqual([0, 30, 20, 60]);
+    expect(row('wage').normUnitPrice).toBe(0);
+  });
+
   it('lists the resources and changes one in one undo step', async () => {
     estimate(line('a', { quantity: 2 }), line('b', { quantity: 3 }), line('other', { normUnitPrice: 11 }));
     const listed = await run('resourcePrice.list', { search: 'brick b1' });
@@ -75,7 +89,7 @@ describe('resourcePrice.* (#292)', () => {
       .toEqual({ changed: 2, totalWithoutVat: { before: 61, after: expect.closeTo(72.725, 8) } });
     expect(prices('a', 'b', 'other')).toEqual([12.345, 12.345, 11]);
     expect(store().undoStack).toHaveLength(steps + 1);
-    expect(row('a').history?.at(-1)).toMatchObject({ field: 'normUnitPrice' });
+    expect(row('a').history?.slice(-1)[0]).toMatchObject({ field: 'normUnitPrice' });
     await run('edit.undo');
     expect(prices('a', 'b', 'other')).toEqual([10, 10, 11]);
   });
@@ -148,7 +162,7 @@ describe('the window', () => {
   it('shows the new total before it changes anything, and closes after Apply', async () => {
     estimate(line('a', { quantity: 2 }), line('b', { quantity: 3 }), line('wage', { tariefGroep: 'A', normUnitPrice: null }));
     await open();
-    expect(node.textContent).toContain('rate group or an own hourly wage (1)');
+    expect(node.textContent).toContain('only a wage and no price of their own (1)');
     expect(apply().disabled).toBe(true);
     await type('abc');
     expect(apply().disabled).toBe(true);
@@ -158,7 +172,7 @@ describe('the window', () => {
     await act(async () => apply().click());
     expect(prices('a', 'b')).toEqual([12, 12]);
     expect(store().activeDialog).toBeNull();
-    expect(store().undoStack.at(-1)!.description).toBe('Resource prices');
+    expect(store().undoStack.slice(-1)[0].description).toBe('Resource prices');
   }, 30_000); // the first dialog of a file renders slowly under a full run
 
   it('says which lines it left alone when the estimate changed meanwhile', async () => {

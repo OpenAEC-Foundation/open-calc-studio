@@ -150,7 +150,7 @@
     "totalQuantity": "Jumla ya kiasi",
     "newPrice": "Bei mpya",
     "changing": "Mistari itakayobadilika: {{n}}",
-    "wageLines": "Haimo kwenye orodha hii: mistari yenye kundi la viwango au mshahara wake wa saa ({{n}}). Badilisha viwango vya makundi katika Saa na nyongeza, na mengine kwenye mstari wenyewe.",
+    "wageLines": "Haimo kwenye orodha hii: mistari yenye mshahara tu, bila bei yake yenyewe ({{n}}). Badilisha viwango vya makundi katika Saa na nyongeza, na mshahara wa saa wa mstari kwenye mstari wenyewe.",
     "variants": "Mistari ya toleo lililochaguliwa pekee ndiyo inayobadilika. Mistari inayotumiwa pia na matoleo mengine hubadilika huko pia.",
     "skipped": "Mistari iliyobadilishwa: {{changed}}. Iliyoachwa kama ilivyokuwa, kwa sababu ilibadilika dirisha hili likiwa wazi: {{skipped}}."
   }

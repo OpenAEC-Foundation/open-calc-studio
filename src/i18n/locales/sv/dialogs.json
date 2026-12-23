@@ -150,7 +150,7 @@
     "totalQuantity": "Total mängd",
     "newPrice": "Nytt pris",
     "changing": "Rader som ändras: {{n}}",
-    "wageLines": "Inte i listan: rader med lönegrupp eller egen timlön ({{n}}). Gruppernas satser ändras under Timmar och påslag, resten på själva raden.",
+    "wageLines": "Inte i listan: rader med bara lön och inget eget pris ({{n}}). Gruppernas satser ändras under Timmar och påslag, en egen timlön på själva raden.",
     "variants": "Bara raderna i den valda varianten ändras. Rader som andra varianter också använder ändras även där.",
     "skipped": "Ändrade rader: {{changed}}. Lämnade som de var, eftersom de ändrades medan fönstret var öppet: {{skipped}}."
   }

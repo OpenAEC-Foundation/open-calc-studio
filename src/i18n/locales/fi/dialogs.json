@@ -150,7 +150,7 @@
     "totalQuantity": "Kokonaismäärä",
     "newPrice": "Uusi hinta",
     "changing": "Muuttuvat rivit: {{n}}",
-    "wageLines": "Ei tässä luettelossa: rivit, joilla on hintaryhmä tai oma tuntipalkka ({{n}}). Ryhmien hinnat muutetaan kohdassa Tunnit ja lisät, muut itse rivillä.",
+    "wageLines": "Ei tässä luettelossa: rivit, joilla on vain palkka eikä omaa hintaa ({{n}}). Ryhmien hinnat muutetaan kohdassa Tunnit ja lisät, oma tuntipalkka itse rivillä.",
     "variants": "Vain valitun variantin rivit muuttuvat. Muiden varianttien kanssa yhteiset rivit muuttuvat myös niissä.",
     "skipped": "Muutetut rivit: {{changed}}. Ennallaan, koska ne muuttuivat tämän ikkunan ollessa auki: {{skipped}}."
   }

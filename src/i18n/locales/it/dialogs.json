@@ -150,7 +150,7 @@
     "totalQuantity": "Quantità totale",
     "newPrice": "Nuovo prezzo",
     "changing": "Righe che cambiano: {{n}}",
-    "wageLines": "Non in questo elenco: righe con gruppo tariffario o paga oraria propria ({{n}}). Le tariffe dei gruppi si modificano in Ore e maggiorazioni, il resto sulla riga stessa.",
+    "wageLines": "Non in questo elenco: righe con sola manodopera, senza prezzo proprio ({{n}}). Le tariffe dei gruppi si modificano in Ore e maggiorazioni, una paga oraria propria sulla riga stessa.",
     "variants": "Cambiano solo le righe della variante scelta. Le righe condivise con altre varianti cambiano anche lì.",
     "skipped": "Righe modificate: {{changed}}. Lasciate com’erano, perché sono cambiate mentre questa finestra era aperta: {{skipped}}."
   }

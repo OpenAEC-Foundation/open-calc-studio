@@ -150,7 +150,7 @@
     "totalQuantity": "Quantidade total",
     "newPrice": "Novo preço",
     "changing": "Linhas que mudam: {{n}}",
-    "wageLines": "Fora desta lista: linhas com grupo tarifário ou salário por hora próprio ({{n}}). As tarifas dos grupos alteram-se em Horas e majorações, e o resto na própria linha.",
+    "wageLines": "Fora desta lista: linhas só com salário, sem preço próprio ({{n}}). As tarifas dos grupos alteram-se em Horas e majorações, e um salário por hora próprio na própria linha.",
     "variants": "Só mudam as linhas da variante escolhida. As linhas partilhadas com outras variantes mudam também aí.",
     "skipped": "Linhas alteradas: {{changed}}. Mantidas como estavam, porque mudaram enquanto esta janela estava aberta: {{skipped}}."
   }

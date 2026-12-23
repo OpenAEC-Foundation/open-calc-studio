@@ -150,7 +150,7 @@
     "totalQuantity": "Jumlah kuantiti",
     "newPrice": "Harga baharu",
     "changing": "Baris yang berubah: {{n}}",
-    "wageLines": "Tiada dalam senarai ini: baris dengan kumpulan kadar atau upah sejam sendiri ({{n}}). Kadar kumpulan diubah di Jam & tambahan, selebihnya pada baris itu sendiri.",
+    "wageLines": "Tiada dalam senarai ini: baris yang hanya ada upah, tanpa harga sendiri ({{n}}). Kadar kumpulan diubah di Jam & tambahan, upah sejam sendiri pada baris itu sendiri.",
     "variants": "Hanya baris varian yang dipilih berubah. Baris yang dikongsi dengan varian lain turut berubah di sana.",
     "skipped": "Baris yang diubah: {{changed}}. Dibiarkan kerana berubah semasa tetingkap ini terbuka: {{skipped}}."
   }

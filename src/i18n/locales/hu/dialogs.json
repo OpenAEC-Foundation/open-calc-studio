@@ -150,7 +150,7 @@
     "totalQuantity": "Teljes mennyiség",
     "newPrice": "Új ár",
     "changing": "Változó sorok: {{n}}",
-    "wageLines": "Nincsenek a listában: a bércsoporttal vagy saját órabérrel rendelkező sorok ({{n}}). A csoportok bérét az Órák és felárak résznél, a többit magában a sorban módosíthatja.",
+    "wageLines": "Nincsenek a listában: a csak bért tartalmazó, saját ár nélküli sorok ({{n}}). A csoportok bérét az Órák és felárak résznél, a saját órabért magában a sorban módosíthatja.",
     "variants": "Csak a kiválasztott változat sorai módosulnak. A más változatokkal közös sorok ott is módosulnak.",
     "skipped": "Módosított sorok: {{changed}}. Változatlanul maradtak, mert módosultak, amíg ez az ablak nyitva volt: {{skipped}}."
   }

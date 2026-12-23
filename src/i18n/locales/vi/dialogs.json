@@ -150,7 +150,7 @@
     "totalQuantity": "Tổng khối lượng",
     "newPrice": "Giá mới",
     "changing": "Số dòng sẽ thay đổi: {{n}}",
-    "wageLines": "Không có trong danh sách này: các dòng có nhóm đơn giá hoặc lương giờ riêng ({{n}}). Đơn giá của nhóm được đổi trong Giờ công & chi phí cộng thêm, phần còn lại đổi ngay trên dòng.",
+    "wageLines": "Không có trong danh sách này: các dòng chỉ có tiền công, không có giá riêng ({{n}}). Đơn giá của nhóm được đổi trong Giờ công & chi phí cộng thêm, lương giờ riêng đổi ngay trên dòng.",
     "variants": "Chỉ các dòng của phương án đã chọn thay đổi. Các dòng dùng chung với phương án khác cũng thay đổi ở đó.",
     "skipped": "Số dòng đã thay đổi: {{changed}}. Giữ nguyên vì đã thay đổi trong khi cửa sổ này đang mở: {{skipped}}."
   }

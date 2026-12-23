@@ -164,7 +164,7 @@
     "totalQuantity": "Celkové množství",
     "newPrice": "Nová cena",
     "changing": "Řádky, které se změní: {{n}}",
-    "wageLines": "Nejsou v seznamu: řádky s tarifní skupinou nebo vlastní hodinovou mzdou ({{n}}). Sazby skupin změníte v části Hodiny a přirážky, ostatní přímo na řádku.",
+    "wageLines": "Nejsou v seznamu: řádky jen se mzdou, bez vlastní ceny ({{n}}). Sazby skupin změníte v části Hodiny a přirážky, vlastní hodinovou mzdu přímo na řádku.",
     "variants": "Změní se jen řádky zvolené varianty. Řádky společné s jinými variantami se změní i tam.",
     "skipped": "Změněné řádky: {{changed}}. Ponechané beze změny, protože se změnily, když bylo toto okno otevřené: {{skipped}}."
   }

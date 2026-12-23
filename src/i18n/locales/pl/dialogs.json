@@ -164,7 +164,7 @@
     "totalQuantity": "Ilość łącznie",
     "newPrice": "Nowa cena",
     "changing": "Zmieniane wiersze: {{n}}",
-    "wageLines": "Poza tą listą: wiersze z grupą stawek lub własną stawką godzinową ({{n}}). Stawki grup zmienia się w części Godziny i narzuty, resztę w samym wierszu.",
+    "wageLines": "Poza tą listą: wiersze z samą robocizną, bez własnej ceny ({{n}}). Stawki grup zmienia się w części Godziny i narzuty, a własną stawkę godzinową w samym wierszu.",
     "variants": "Zmieniają się tylko wiersze wybranego wariantu. Wiersze wspólne z innymi wariantami zmieniają się także tam.",
     "skipped": "Zmienione wiersze: {{changed}}. Pozostawione bez zmian, bo zmieniły się, gdy to okno było otwarte: {{skipped}}."
   }

@@ -157,7 +157,7 @@
     "totalQuantity": "Ukupna količina",
     "newPrice": "Nova cijena",
     "changing": "Redci koji se mijenjaju: {{n}}",
-    "wageLines": "Nisu na ovom popisu: redci s tarifnom skupinom ili vlastitom satnicom ({{n}}). Tarife skupina mijenjate u dijelu Sati i dodaci, a ostalo na samom retku.",
+    "wageLines": "Nisu na ovom popisu: redci samo s plaćom, bez vlastite cijene ({{n}}). Tarife skupina mijenjate u dijelu Sati i dodaci, a vlastitu satnicu na samom retku.",
     "variants": "Mijenjaju se samo redci odabrane varijante. Redci zajednički s drugim varijantama mijenjaju se i ondje.",
     "skipped": "Promijenjeni redci: {{changed}}. Ostavljeni kakvi su bili jer su se promijenili dok je ovaj prozor bio otvoren: {{skipped}}."
   }

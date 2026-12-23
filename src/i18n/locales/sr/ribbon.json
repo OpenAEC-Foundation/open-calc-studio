@@ -172,9 +172,9 @@
     "excelExportFailed": "Excel извоз",
     "projectGroup": "Пројекат",
     "projectDocuments": "Пројектни документи",
-    "projectDocumentsTitle": "Pregledi predračuna: spisak resursa, najveće pozicije i troškovi po poglavljima",
-    "docLargestItems": "Najveće pozicije",
-    "docChapterCosts": "Troškovi po poglavljima",
+    "projectDocumentsTitle": "Прегледи предрачуна: списак ресурса, највеће позиције и трошкови по поглављима",
+    "docLargestItems": "Највеће позиције",
+    "docChapterCosts": "Трошкови по поглављима",
     "docPresupuestoMediciones": "Предмер и предрачун",
     "docCuadroPrecios1": "Ценовник бр. 1",
     "docCuadroPrecios2": "Ценовник бр. 2",
@@ -182,7 +182,7 @@
     "docPresupuesto": "Predračun",
     "docResumen": "Rekapitulacija predračuna",
     "docJustificacionPrecios": "Obrazloženje cena",
-    "docListadoRecursos": "Spisak resursa"
+    "docListadoRecursos": "Списак ресурса"
   },
   "view": {
     "zoom": "Увеличање",

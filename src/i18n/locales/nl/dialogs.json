@@ -150,7 +150,7 @@
     "totalQuantity": "Totale hoeveelheid",
     "newPrice": "Nieuwe prijs",
     "changing": "Regels die veranderen: {{n}}",
-    "wageLines": "Niet in deze lijst: regels met een tariefgroep of eigen uurloon ({{n}}). De tarieven van de groepen wijzig je bij Uren & opslagen, de rest op de regel zelf.",
+    "wageLines": "Niet in deze lijst: regels met alleen loon, zonder eigen prijs ({{n}}). De tarieven van de groepen wijzig je bij Uren & opslagen, een eigen uurloon op de regel zelf.",
     "variants": "Alleen de regels van de gekozen variant veranderen. Regels die andere varianten ook gebruiken, veranderen daar mee.",
     "skipped": "Regels gewijzigd: {{changed}}. Blijven staan, omdat ze veranderden terwijl dit venster open was: {{skipped}}."
   }

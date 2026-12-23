@@ -16,7 +16,7 @@ import RibbonButton from "./RibbonButton";
 import RibbonGroup from "./RibbonGroup";
 import RibbonButtonStack from "./RibbonButtonStack";
 import { helpProps } from "./ribbonCommands";
-import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, percentIcon, libraryIcon, quantityIcon, resourceTypeIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon, tutorialsIcon } from "./icons";
+import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, percentIcon, libraryIcon, quantityIcon, resourceTypeIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon, tutorialsIcon, reportInschrijfstaatIcon } from "./icons";
 import { requestHelp, TUTORIALS_TOPIC } from "@/help/helpNavigation";
 import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { addRowAtCursor, placeAtCursor, runCommand } from "@/commands/buttons";
@@ -268,7 +268,7 @@ export default function HomeTab() {
             title={t('home.pricesPctTitle')}
             onClick={() => { setPricePct('10'); setShowPriceDialog(true); }}
           />
-          <RibbonButton helpId="home.resourcePrices" icon={resourceTypeIcon} label={t('home.resourcePrices')} title={t('home.resourcePricesTitle')}
+          <RibbonButton helpId="home.resourcePrices" icon={reportInschrijfstaatIcon} label={t('home.resourcePrices')} title={t('home.resourcePricesTitle')}
             onClick={() => void runCommand('view.openDialog', { dialog: 'resourcePrices' })} />
         </RibbonGroup>
         <RibbonGroup label={t("home.history")}>

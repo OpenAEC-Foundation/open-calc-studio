@@ -150,7 +150,7 @@
     "totalQuantity": "Samlet mængde",
     "newPrice": "Ny pris",
     "changing": "Linjer, der ændres: {{n}}",
-    "wageLines": "Ikke på denne liste: linjer med satsgruppe eller egen timeløn ({{n}}). Gruppernes satser ændres under Timer & tillæg, resten på selve linjen.",
+    "wageLines": "Ikke på denne liste: linjer, der kun har løn og ingen egen pris ({{n}}). Gruppernes satser ændres under Timer & tillæg, en egen timeløn på selve linjen.",
     "variants": "Kun linjerne i den valgte variant ændres. Linjer, som andre varianter også bruger, ændres også dér.",
     "skipped": "Ændrede linjer: {{changed}}. Uændrede, fordi de blev ændret, mens dette vindue var åbent: {{skipped}}."
   }

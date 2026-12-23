@@ -139,7 +139,7 @@ export const priceHandlers: Handlers = {
       resources: entries.map(({ id, resourceType, code, description, unit, price, quantity, rowIds }) => ({
         id, ...filled({ resourceKind: resourceType && RESOURCE_KIND[resourceType], code, description }), unit, price, quantity, rowCount: rowIds.length,
       })),
-      ...(wageLines ? { note: `${wageLines} rows with a labour rate are not here; project.setLabourRates changes the rates of the groups, row.set a rate or price on a row.` } : {}),
+      ...(wageLines ? { note: `${wageLines} rows with only a wage and no price are not here; project.setLabourRates changes the rates of the groups, row.set a rate or price on a row.` } : {}),
     };
   },
 

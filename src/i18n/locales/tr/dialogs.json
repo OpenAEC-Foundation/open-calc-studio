@@ -150,7 +150,7 @@
     "totalQuantity": "Toplam miktar",
     "newPrice": "Yeni fiyat",
     "changing": "Değişecek satırlar: {{n}}",
-    "wageLines": "Bu listede olmayanlar: ücret grubu veya kendi saat ücreti olan satırlar ({{n}}). Grup ücretlerini Saatler ve genel giderler bölümünde, diğerlerini satırın kendisinde değiştirin.",
+    "wageLines": "Bu listede olmayanlar: yalnızca ücreti olan, kendi fiyatı olmayan satırlar ({{n}}). Grup ücretlerini Saatler ve genel giderler bölümünde, kendi saat ücretini satırın kendisinde değiştirin.",
     "variants": "Yalnızca seçilen varyantın satırları değişir. Diğer varyantlarla ortak satırlar orada da değişir.",
     "skipped": "Değişen satırlar: {{changed}}. Bu pencere açıkken değiştikleri için olduğu gibi bırakılanlar: {{skipped}}."
   }

@@ -150,7 +150,7 @@
     "totalQuantity": "Total quantity",
     "newPrice": "New price",
     "changing": "Lines that change: {{n}}",
-    "wageLines": "Not in this list: lines with a rate group or an own hourly wage ({{n}}). Change the rates of the groups in Hours & markups, and the rest on the line itself.",
+    "wageLines": "Not in this list: lines with only a wage and no price of their own ({{n}}). Change the rates of the groups in Hours & markups, and an own hourly wage on the line itself.",
     "variants": "Only the lines of the chosen variant change. Lines that other variants share change there too.",
     "skipped": "Lines changed: {{changed}}. Left as they were, because they changed while this window was open: {{skipped}}."
   }

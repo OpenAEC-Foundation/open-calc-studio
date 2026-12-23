@@ -157,7 +157,7 @@
     "totalQuantity": "Cantitate totală",
     "newPrice": "Preț nou",
     "changing": "Linii care se modifică: {{n}}",
-    "wageLines": "Nu sunt în această listă: liniile cu grupă de tarif sau tarif orar propriu ({{n}}). Tarifele grupelor se modifică la Ore și adaosuri, iar restul chiar pe linie.",
+    "wageLines": "Nu sunt în această listă: liniile doar cu manoperă, fără preț propriu ({{n}}). Tarifele grupelor se modifică la Ore și adaosuri, iar un tarif orar propriu chiar pe linie.",
     "variants": "Se modifică doar liniile variantei alese. Liniile folosite și de alte variante se modifică și acolo.",
     "skipped": "Linii modificate: {{changed}}. Lăsate neschimbate, deoarece s-au modificat cât timp această fereastră era deschisă: {{skipped}}."
   }

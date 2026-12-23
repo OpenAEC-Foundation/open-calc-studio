@@ -150,7 +150,7 @@
     "totalQuantity": "Gesamtmenge",
     "newPrice": "Neuer Preis",
     "changing": "Zeilen, die sich ändern: {{n}}",
-    "wageLines": "Nicht in dieser Liste: Zeilen mit Lohngruppe oder eigenem Stundenlohn ({{n}}). Die Sätze der Gruppen ändern Sie unter Stunden & Zuschläge, den Rest in der Zeile selbst.",
+    "wageLines": "Nicht in dieser Liste: Zeilen nur mit Lohn und ohne eigenen Preis ({{n}}). Die Sätze der Gruppen ändern Sie unter Stunden & Zuschläge, einen eigenen Stundenlohn in der Zeile selbst.",
     "variants": "Nur die Zeilen der gewählten Variante ändern sich. Zeilen, die andere Varianten mitbenutzen, ändern sich dort auch.",
     "skipped": "Geänderte Zeilen: {{changed}}. Unverändert, weil sie sich änderten, während dieses Fenster offen war: {{skipped}}."
   }

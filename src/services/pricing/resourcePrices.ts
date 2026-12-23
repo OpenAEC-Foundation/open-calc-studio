@@ -43,16 +43,18 @@ function shortId(text: string): string {
 }
 
 /**
- * Een regel met een uurloon: een tariefgroep, een eigen uurloon, of alleen
- * loon en geen prijs (import). Dat wijzig je bij Uren & opslagen of op de regel.
+ * Een regel met alleen loon: daar is het uurloon de prijs, en dat wijzig je bij
+ * Uren & opslagen of op de regel. Met een eigen prijs hoort hij er wel bij, ook
+ * met een tariefgroep: de WP-Calc-import zet die op bijna elke regel. Dan gaat
+ * het om die prijs; het loon ernaast blijft staan.
  */
 function isWageLine(item: CostItem): boolean {
-  return hasHourlyRate(item) || (!item.normUnitPrice && (item.laborPrice ?? 0) > 0);
+  return !item.normUnitPrice && (hasHourlyRate(item) || (item.laborPrice ?? 0) > 0);
 }
 
 /**
  * De middelen van de gekozen variant met hun regels, op code en omschrijving.
- * Niet erbij: regels met een uurloon (`wageLines` telt ze), en opslagregels
+ * Niet erbij: regels met alleen loon (`wageLines` telt ze), en opslagregels
  * (hulpmiddelen, indirecte kosten): hun prijs volgt uit de regels erboven.
  * Een post met een eigen prijs is geen middel.
  */

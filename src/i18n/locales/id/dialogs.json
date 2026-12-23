@@ -150,7 +150,7 @@
     "totalQuantity": "Jumlah total",
     "newPrice": "Harga baru",
     "changing": "Baris yang berubah: {{n}}",
-    "wageLines": "Tidak ada dalam daftar ini: baris dengan golongan tarif atau upah per jam sendiri ({{n}}). Tarif golongan diubah di Jam & biaya tambahan, sisanya di baris itu sendiri.",
+    "wageLines": "Tidak ada dalam daftar ini: baris yang hanya berisi upah, tanpa harga sendiri ({{n}}). Tarif golongan diubah di Jam & biaya tambahan, upah per jam sendiri di baris itu sendiri.",
     "variants": "Hanya baris dari varian yang dipilih yang berubah. Baris yang juga dipakai varian lain ikut berubah di sana.",
     "skipped": "Baris yang diubah: {{changed}}. Dibiarkan karena berubah saat jendela ini terbuka: {{skipped}}."
   }

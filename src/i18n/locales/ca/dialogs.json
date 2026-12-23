@@ -150,7 +150,7 @@
     "totalQuantity": "Quantitat total",
     "newPrice": "Preu nou",
     "changing": "Línies que canvien: {{n}}",
-    "wageLines": "No són en aquesta llista: les línies amb grup de tarifa o sou per hora propi ({{n}}). Les tarifes dels grups es canvien a Hores i recàrrecs, i la resta a la mateixa línia.",
+    "wageLines": "No són en aquesta llista: les línies que només tenen sou, sense preu propi ({{n}}). Les tarifes dels grups es canvien a Hores i recàrrecs, i un sou per hora propi a la mateixa línia.",
     "variants": "Només canvien les línies de la variant triada. Les línies que comparteixen altres variants també hi canvien.",
     "skipped": "Línies canviades: {{changed}}. Sense canvis, perquè s’han modificat mentre aquesta finestra era oberta: {{skipped}}."
   }
