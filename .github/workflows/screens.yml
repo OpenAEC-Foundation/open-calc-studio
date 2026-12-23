@@ -1,0 +1,35 @@
+name: Screens (temporary, issue 46)
+on:
+  push:
+    branches: ['tmp/46-screens']
+permissions:
+  contents: read
+jobs:
+  screens:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.18.0
+          cache: npm
+      - run: |
+          npm ci
+          npm --prefix mcp-server ci
+          npm --prefix mcp-server run bundle
+          npx playwright install --with-deps chromium
+      - run: |
+          npx vite --port 3000 > vite.log 2>&1 &
+          for i in $(seq 60); do curl -sf http://localhost:3000/ >/dev/null && break; sleep 1; done
+          node shots.mjs
+      - run: tail -20 vite.log
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens
+          path: screens/
+          retention-days: 3
