@@ -1,6 +1,6 @@
 import type { StateCreator } from 'zustand';
 import type { AppStore } from '../appStore';
-import type { WorkspaceLayout } from '@/types/workspaceLayout';
+import type { BuiltinWorkspaceLayout, WorkspaceLayout } from '@/types/workspaceLayout';
 import { uiText } from '@/i18n/uiText';
 
 export interface WorkspaceSlice {
@@ -22,8 +22,8 @@ export interface WorkspaceSlice {
   deleteWorkspaceLayout: (id: string) => void;
 }
 
-export function builtinWorkspaceLayouts(): WorkspaceLayout[] {
-  const base = { showSchedulePanel: false, showPropertiesPanel: false, showChatPanel: false, leftPanelWidth: 220, rightPanelWidth: 300, ifcSplitPercent: 55, gridView: 'wpcalc' as const, gridZoom: 100, pdfZoom: 1.5, hiddenColumns: {} };
+export function builtinWorkspaceLayouts(): BuiltinWorkspaceLayout[] {
+  const base = { showSchedulePanel: false, showPropertiesPanel: false, showChatPanel: false, leftPanelWidth: 220, rightPanelWidth: 300, ifcSplitPercent: 55, pdfZoom: 1.5 };
   return [
     { ...base, id: 'measure', name: uiText('layouts.measure', 'Measure'), activeContentTab: 'pdf' },
     { ...base, id: 'estimate', name: uiText('layouts.estimate', 'Estimate'), activeContentTab: 'grid', showPropertiesPanel: true },
@@ -42,7 +42,7 @@ export const createWorkspaceSlice: StateCreator<WorkspaceSlice> = (set, get) => 
     const layout = [...builtinWorkspaceLayouts(), ...(state.settings.workspaceLayouts ?? [])].find(layout => layout.id === id);
     if (!layout) throw Error(uiText('layouts.missing', 'This workspace no longer exists.'));
     const { name: _name, id: _id, ...values } = layout;
-    const next = { ...values, hiddenColumns: { ...values.hiddenColumns }, activeWorkspaceLayoutId: id };
+    const next = { ...values, ...(values.hiddenColumns && { hiddenColumns: { ...values.hiddenColumns } }), activeWorkspaceLayoutId: id };
     set(next);
     // Use the normal navigation guard and restore a valid sheet for this document.
     state.setActiveContentTab(layout.activeContentTab);

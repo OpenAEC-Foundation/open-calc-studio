@@ -216,10 +216,6 @@ stand van `main` op die datum.
      achter het andere teken leest de app volgens de ingestelde getalnotatie, zonder melding. Het toetsenbord op
      iOS is niet op een toestel getest. Voorstel: bij zo'n invoer het gelezen getal tonen vóór het opslaan. — S
 
-213. **Een ingebouwde werkruimte-indeling wist zonder melding verborgen kolommen, rasterweergave en zoom.**
-     `workspaceSlice.ts:22`, `:38-40`. Nagespeeld; mogelijk bewust. Voorstel: `gridView`, `hiddenColumns` en
-     `gridZoom` buiten de ingebouwde indelingen houden. — B
-
 218. **Er is geen gedeelde z-index-schaal, en drie dialogen staan niet in een portal.** ResourcePicker,
      RevisionDialog en PriceUpdateDialog liggen op de laag van de dialogen (`.resource-picker-overlay`, 10000),
      en het contextmenu van het grid (9500) ligt boven het paneel met importwaarschuwingen (9000). Maar de

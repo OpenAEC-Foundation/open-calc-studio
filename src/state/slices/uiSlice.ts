@@ -35,10 +35,15 @@ const LAST_VIEW_KEY = 'ocs-last-view';
 /** Views that open fine on their own after a reload; drawings, models and sheets need their file, so those start on the estimate. */
 const RESTORABLE_VIEWS: readonly ContentTab[] = ['grid', 'urenstaart', 'rapport', 'review', 'wizard', 'promptBudget'];
 
-/** The view the person left the app in, so a reload opens there again. */
-export function initialContentTab(): ContentTab {
+/** The view the person left the app in, when that one opens on its own. */
+export function restorableContentTab(): ContentTab | undefined {
   const saved = localStore.getItem(LAST_VIEW_KEY) as ContentTab | null;
-  return saved && RESTORABLE_VIEWS.includes(saved) ? saved : 'grid';
+  return saved && RESTORABLE_VIEWS.includes(saved) ? saved : undefined;
+}
+
+/** A reload opens again in the view the person left. */
+export function initialContentTab(): ContentTab {
+  return restorableContentTab() ?? 'grid';
 }
 export type ReportMode = 'client' | 'internal';
 export type ReportView = 'werkbeschrijving' | 'hoofdaanneming' | 'onderaanneming' | 'inschrijfstaat' | 'nacalculatie' | 'bouw1' | 'ibis' | 'directie' | 'offerte' | 'afmetingenstaat'

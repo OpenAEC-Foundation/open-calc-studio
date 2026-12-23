@@ -70,6 +70,7 @@ import { registerBuiltinExtensions } from "./extensions/builtinExtensions";
 import i18next, { changeLanguage } from "./i18n/config";
 import "./i18n/numberFormatSync";
 import { loadSettings } from "./utils/settings";
+import { loadRememberedView, startWithRememberedView } from "./services/system/rememberedView";
 import { initMcpBridge } from "./services/mcp/mcpBridge";
 import { initOsUsername } from "./services/system/osUser";
 import { loadSampleBudgetText } from "./services/file/sampleBudget";
@@ -283,7 +284,7 @@ function App() {
     if (defaultLoaded.current) return;
     defaultLoaded.current = true;
     // Load persisted settings from Tauri store
-    loadSettings().then((loaded) => {
+    Promise.all([loadSettings(), loadRememberedView()]).then(([loaded, view]) => {
       // Ingebouwd in een andere site winnen het thema en de taal van de
       // gastpagina van de opgeslagen voorkeur.
       const embed = isEmbedded() ? getEmbedOptions() : {};
@@ -294,12 +295,7 @@ function App() {
       };
       const store = useAppStore.getState();
       store.setSettings(saved);
-      if (!isEmbedded() && saved.lastWorkspaceLayoutId) {
-        // De werkplek zet ook het eigenschappenpaneel; bij het opstarten wint de laatste eigen keuze van de gebruiker.
-        const propertiesPanel = store.showPropertiesPanel;
-        try { store.applyWorkspaceLayout(saved.lastWorkspaceLayoutId); } catch { /* Removed or invalid saved layout: keep the default editor. */ }
-        if (useAppStore.getState().showPropertiesPanel !== propertiesPanel) useAppStore.setState({ showPropertiesPanel: propertiesPanel });
-      }
+      if (view) startWithRememberedView(view, saved.lastWorkspaceLayoutId);
       applyTheme(saved.theme);
       setTheme(saved.theme);
       if (saved.locale && saved.locale !== 'auto') {
