@@ -11,8 +11,8 @@ const steps = () => store().undoStack.length;
 beforeEach(async () => {
   freshEstimate();
   const { rows: [chapter] } = await run('row.add', { rows: [{ kind: 'chapter', values: { description: 'Shell' }, children: [
-    { kind: 'item', values: { description: 'Wall', quantity: 100, unit: 'm²', unitPrice: 50 } },
-    { kind: 'item', values: { description: 'Floor', quantity: 80, unit: 'm²', unitPrice: 65 } },
+    { kind: 'item', values: { description: 'Wall', quantity: 100, unit: 'm²', price: 50 } },
+    { kind: 'item', values: { description: 'Floor', quantity: 80, unit: 'm²', price: 65 } },
   ] }] });
   [wall, floor] = chapter.children.map((child: { id: string }) => child.id);
 });
