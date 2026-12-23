@@ -715,6 +715,12 @@
         "editValue": "{{label}}: {{value}}. Sleep een punt om het te verplaatsen.",
         "keysHint": "Enter: opslaan · Del: punt verwijderen · Esc: annuleren"
       },
+      "marks": {
+        "tool": "Stuks",
+        "hint": "Klik alles aan wat je wilt tellen.",
+        "counted": "Geteld: {{marks}}. Druk op Enter of dubbelklik op het laatste om af te ronden.",
+        "addHint": "Klik op de tekening waar de nieuwe stip moet komen."
+      },
       "twoPoints": "Kies precies twee punten van een bekende afstand.",
       "distancePrompt": "Werkelijke afstand tussen deze punten, in meter:",
       "positiveDistance": "Voer een positieve afstand in.",
@@ -723,7 +729,7 @@
       "start": "Begin met een PDF-tekening toevoegen.",
       "opening": "De tekening wordt geopend.",
       "calibrationHint": "Kalibreer eerst deze pagina met twee punten en een bekende afstand. Open PDF-metingen kun je ook direct importeren.",
-      "measureHint": "Kies Lengte of Oppervlakte en klik de meetpunten op de tekening.",
+      "measureHint": "Kies Lengte, Oppervlakte of Stuks en klik op de tekening.",
       "title": "PDF-metingen",
       "drawing": "1. Tekening",
       "add": "PDF toevoegen",

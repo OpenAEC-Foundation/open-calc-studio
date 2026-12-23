@@ -715,6 +715,12 @@
         "editValue": "{{label}}: {{value}}. Seret titik untuk memindahkannya.",
         "keysHint": "Enter: simpan · Del: hapus titik · Esc: batal"
       },
+      "marks": {
+        "tool": "Jumlah",
+        "hint": "Klik setiap benda yang ingin dihitung.",
+        "counted": "Terhitung: {{marks}}. Tekan Enter atau klik ganda benda terakhir untuk selesai.",
+        "addHint": "Klik gambar di tempat tanda baru."
+      },
       "twoPoints": "Pilih tepat dua titik dengan jarak yang diketahui.",
       "distancePrompt": "Jarak sebenarnya antara kedua titik ini, dalam meter:",
       "positiveDistance": "Masukkan jarak yang positif.",
@@ -723,7 +729,7 @@
       "start": "Mulai dengan menambahkan gambar PDF.",
       "opening": "Membuka gambar.",
       "calibrationHint": "Kalibrasi halaman ini terlebih dahulu dengan dua titik dan jarak yang diketahui. Anda juga dapat langsung mengimpor pengukuran Open PDF.",
-      "measureHint": "Pilih Panjang atau Luas lalu klik titik-titik pengukuran pada gambar.",
+      "measureHint": "Pilih Panjang, Luas atau Jumlah lalu klik pada gambar.",
       "title": "Pengukuran PDF",
       "drawing": "1. Gambar",
       "add": "Tambah PDF",

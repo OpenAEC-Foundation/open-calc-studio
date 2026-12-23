@@ -715,6 +715,12 @@
         "editValue": "{{label}}：{{value}}。拖动点即可移动。",
         "keysHint": "Enter：保存 · Del：删除点 · Esc：取消"
       },
+      "marks": {
+        "tool": "数量",
+        "hint": "点击每个要计数的对象。",
+        "counted": "已计数：{{marks}}。按 Enter 或双击最后一个对象即可完成。",
+        "addHint": "在图纸上点击新标记的位置。"
+      },
       "twoPoints": "请恰好选择两个已知距离的点。",
       "distancePrompt": "这两点之间的实际距离（米）：",
       "positiveDistance": "请输入正数距离。",
@@ -723,7 +729,7 @@
       "start": "请先添加一张 PDF 图纸。",
       "opening": "正在打开图纸。",
       "calibrationHint": "请先用两个点和一个已知距离校准本页。也可以直接导入 Open PDF 的测量结果。",
-      "measureHint": "选择“长度”或“面积”，然后在图纸上点击测量点。",
+      "measureHint": "选择“长度”“面积”或“数量”，然后在图纸上点击。",
       "title": "PDF 测量",
       "drawing": "1. 图纸",
       "add": "添加 PDF",

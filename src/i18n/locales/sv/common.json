@@ -715,6 +715,12 @@
         "editValue": "{{label}}: {{value}}. Dra en punkt för att flytta den.",
         "keysHint": "Enter: spara · Del: ta bort punkt · Esc: avbryt"
       },
+      "marks": {
+        "tool": "Antal",
+        "hint": "Klicka på varje objekt du vill räkna.",
+        "counted": "Räknade: {{marks}}. Tryck på Enter eller dubbelklicka på det sista objektet för att avsluta.",
+        "addHint": "Klicka på ritningen där det nya märket ska vara."
+      },
       "twoPoints": "Välj exakt två punkter med känt avstånd.",
       "distancePrompt": "Verkligt avstånd mellan punkterna, i meter:",
       "positiveDistance": "Ange ett positivt avstånd.",
@@ -723,7 +729,7 @@
       "start": "Börja med att lägga till en PDF-ritning.",
       "opening": "Öppnar ritningen.",
       "calibrationHint": "Kalibrera först den här sidan med två punkter och ett känt avstånd. Du kan också importera Open PDF-mätningar direkt.",
-      "measureHint": "Välj Längd eller Area och klicka på mätpunkterna i ritningen.",
+      "measureHint": "Välj Längd, Area eller Antal och klicka på ritningen.",
       "title": "PDF-mätningar",
       "drawing": "1. Ritning",
       "add": "Lägg till PDF",

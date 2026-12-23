@@ -715,6 +715,12 @@
         "editValue": "{{label}}: {{value}}. Povucite točku da je pomaknete.",
         "keysHint": "Enter: spremi · Del: ukloni točku · Esc: odustani"
       },
+      "marks": {
+        "tool": "Broj",
+        "hint": "Kliknite svaki element koji želite prebrojiti.",
+        "counted": "Prebrojano: {{marks}}. Za kraj pritisnite Enter ili dvaput kliknite zadnji element.",
+        "addHint": "Kliknite na crtež gdje ide nova oznaka."
+      },
       "twoPoints": "Odaberite točno dvije točke na poznatoj udaljenosti.",
       "distancePrompt": "Stvarna udaljenost između ovih točaka, u metrima:",
       "positiveDistance": "Unesite pozitivnu udaljenost.",
@@ -723,7 +729,7 @@
       "start": "Započnite dodavanjem PDF nacrta.",
       "opening": "Otvaranje nacrta.",
       "calibrationHint": "Najprije kalibrirajte ovu stranicu pomoću dviju točaka i poznate udaljenosti. Možete i izravno uvesti mjerenja iz Open PDF-a.",
-      "measureHint": "Odaberite Duljina ili Površina i kliknite mjerne točke na nacrtu.",
+      "measureHint": "Odaberite Duljina, Površina ili Broj i kliknite na crtež.",
       "title": "PDF mjerenja",
       "drawing": "1. Nacrt",
       "add": "Dodaj PDF",

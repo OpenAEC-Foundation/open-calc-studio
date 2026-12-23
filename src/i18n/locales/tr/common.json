@@ -715,6 +715,12 @@
         "editValue": "{{label}}: {{value}}. Taşımak için bir noktayı sürükleyin.",
         "keysHint": "Enter: kaydet · Del: noktayı kaldır · Esc: iptal"
       },
+      "marks": {
+        "tool": "Adet",
+        "hint": "Saymak istediğiniz her öğeye tıklayın.",
+        "counted": "Sayılan: {{marks}}. Bitirmek için Enter'a basın veya son öğeye çift tıklayın.",
+        "addHint": "Çizimde yeni işaretin geleceği yere tıklayın."
+      },
       "twoPoints": "Bilinen bir uzaklıktaki tam olarak iki nokta seçin.",
       "distancePrompt": "Bu noktalar arasındaki gerçek uzaklık, metre olarak:",
       "positiveDistance": "Pozitif bir uzaklık girin.",
@@ -723,7 +729,7 @@
       "start": "Bir PDF çizimi ekleyerek başlayın.",
       "opening": "Çizim açılıyor.",
       "calibrationHint": "Önce bu sayfayı iki nokta ve bilinen bir uzaklıkla kalibre edin. Open PDF ölçümlerini doğrudan içe de aktarabilirsiniz.",
-      "measureHint": "Uzunluk veya Alan'ı seçin ve çizim üzerinde ölçüm noktalarına tıklayın.",
+      "measureHint": "Uzunluk, Alan veya Adet'i seçin ve çizime tıklayın.",
       "title": "PDF ölçümleri",
       "drawing": "1. Çizim",
       "add": "PDF ekle",

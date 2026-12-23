@@ -715,6 +715,12 @@
         "editValue": "{{label}}: {{value}}. Húzzon egy pontot az áthelyezéshez.",
         "keysHint": "Enter: mentés · Del: pont törlése · Esc: mégse"
       },
+      "marks": {
+        "tool": "Darab",
+        "hint": "Kattintson minden elemre, amelyet meg szeretne számolni.",
+        "counted": "Megszámolva: {{marks}}. A befejezéshez nyomja meg az Entert, vagy kattintson duplán az utolsó elemre.",
+        "addHint": "Kattintson a rajzon oda, ahová az új jel kerül."
+      },
       "twoPoints": "Válasszon pontosan két, ismert távolságra lévő pontot.",
       "distancePrompt": "A pontok közötti tényleges távolság méterben:",
       "positiveDistance": "Adjon meg pozitív távolságot.",
@@ -723,7 +729,7 @@
       "start": "Kezdje egy PDF-rajz hozzáadásával.",
       "opening": "A rajz megnyitása folyamatban.",
       "calibrationHint": "Először kalibrálja ezt az oldalt két pont és egy ismert távolság segítségével. Az Open PDF méréseit közvetlenül is importálhatja.",
-      "measureHint": "Válassza a Hossz vagy a Terület lehetőséget, és kattintson a mérési pontokra a rajzon.",
+      "measureHint": "Válassza a Hossz, a Terület vagy a Darab lehetőséget, és kattintson a rajzra.",
       "title": "PDF-mérések",
       "drawing": "1. Rajz",
       "add": "PDF hozzáadása",

@@ -715,6 +715,12 @@
         "editValue": "{{label}}: {{value}}. Træk et punkt for at flytte det.",
         "keysHint": "Enter: gem · Del: fjern punkt · Esc: annuller"
       },
+      "marks": {
+        "tool": "Antal",
+        "hint": "Klik på hvert element, du vil tælle.",
+        "counted": "Talt: {{marks}}. Tryk på Enter, eller dobbeltklik på det sidste element for at afslutte.",
+        "addHint": "Klik på tegningen, hvor det nye mærke skal være."
+      },
       "twoPoints": "Vælg præcis to punkter med en kendt afstand.",
       "distancePrompt": "Faktisk afstand mellem disse punkter, i meter:",
       "positiveDistance": "Indtast en positiv afstand.",
@@ -723,7 +729,7 @@
       "start": "Begynd med at tilføje en PDF-tegning.",
       "opening": "Åbner tegningen.",
       "calibrationHint": "Kalibrer først denne side med to punkter og en kendt afstand. Du kan også importere Open PDF-målinger direkte.",
-      "measureHint": "Vælg Længde eller Areal, og klik på målepunkterne på tegningen.",
+      "measureHint": "Vælg Længde, Areal eller Antal, og klik på tegningen.",
       "title": "PDF-målinger",
       "drawing": "1. Tegning",
       "add": "Tilføj PDF",

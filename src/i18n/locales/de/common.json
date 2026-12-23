@@ -945,6 +945,12 @@
         "editValue": "{{label}}: {{value}}. Ziehen Sie einen Punkt, um ihn zu verschieben.",
         "keysHint": "Enter: speichern · Entf: Punkt entfernen · Esc: abbrechen"
       },
+      "marks": {
+        "tool": "Anzahl",
+        "hint": "Klicken Sie jedes Element an, das Sie zählen möchten.",
+        "counted": "Gezählt: {{marks}}. Mit Enter oder einem Doppelklick auf das letzte Element abschließen.",
+        "addHint": "Klicken Sie in die Zeichnung, wo die neue Markierung hin soll."
+      },
       "twoPoints": "Wählen Sie genau zwei Punkte mit bekanntem Abstand.",
       "distancePrompt": "Tatsächlicher Abstand zwischen diesen Punkten, in Metern:",
       "positiveDistance": "Geben Sie einen positiven Abstand ein.",
@@ -953,7 +959,7 @@
       "start": "Beginnen Sie mit dem Hinzufügen einer PDF-Zeichnung.",
       "opening": "Die Zeichnung wird geöffnet.",
       "calibrationHint": "Kalibrieren Sie diese Seite zuerst über zwei Punkte und einen bekannten Abstand. Sie können auch Open-PDF-Messungen direkt importieren.",
-      "measureHint": "Wählen Sie Länge oder Fläche und klicken Sie die Messpunkte auf der Zeichnung an.",
+      "measureHint": "Wählen Sie Länge, Fläche oder Anzahl und klicken Sie in die Zeichnung.",
       "title": "PDF-Messungen",
       "drawing": "1. Zeichnung",
       "add": "PDF hinzufügen",

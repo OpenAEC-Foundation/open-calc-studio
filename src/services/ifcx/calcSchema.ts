@@ -155,7 +155,7 @@ interface AnyQuantityLink {
   sheetId?: string;
   cellRef?: string;
   measurementId?: string;
-  kind?: 'length' | 'area' | 'sum-length' | 'sum-area';
+  kind?: 'length' | 'area' | 'count' | 'sum-length' | 'sum-area';
   fragmentId?: string;
   quantity?: 'volume' | 'area' | 'length' | 'count';
 }
@@ -184,7 +184,7 @@ const itemQuantitySource = item('openaec::calc::quantitySource', {
     sheetId: optional('sheet', reference('sheet')),
     cellRef: optional('cell', text),
     measurementId: optional('measurement', text),
-    kind: optional('measure', choice({ length: 'length', area: 'area', 'sum-length': 'sumOfLengths', 'sum-area': 'sumOfAreas' })),
+    kind: optional('measure', choice({ length: 'length', area: 'area', count: 'count', 'sum-length': 'sumOfLengths', 'sum-area': 'sumOfAreas' })),
     fragmentId: optional('takeoffEntry', text),
     quantity: optional('modelQuantity', choiceOf('volume', 'area', 'length', 'count')),
   }) as unknown as Codec<NonNullable<CostItem['quantityLink']>>),
@@ -596,7 +596,7 @@ export const SPREADSHEET = nodeValue('openaec::calc::spreadsheet', object<SubShe
 const pdfMeasurement = object<SavedPdfMeasurement>('pdfMeasurement', {
   id: required('id', text, ''),
   label: required('label', text, ''),
-  type: required('kind', choiceOf('length', 'area'), 'length'),
+  type: required('kind', choiceOf('length', 'area', 'count'), 'length'),
   page: required('page', integer, 1),
   value: required('value', real, 0),
   points: required('points', list(object<PdfPoint>('pdfPoint', { x: required('x', real, 0), y: required('y', real, 0) })), []),

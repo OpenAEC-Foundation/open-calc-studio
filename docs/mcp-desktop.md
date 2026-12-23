@@ -121,7 +121,7 @@ andere tools, die gewoon blijven werken.
 
 ## PDF-metingen
 
-Gebruik `app_open_pdf` met een absoluut bestandspad. Het resultaat bevat `sourceId`. Kalibreer met `pdf.calibrate`: `sourceId`, `page` (vanaf 1), twee `points` op PDF-viewport-schaal 1 en `distanceMeters`. Maak daarna met `pdf.measure` een `length` of `area`. `pdf.link` koppelt de teruggegeven `measurementId` aan een bestaande `itemId`. Herkalibreren werkt ook de gekoppelde begrotingshoeveelheid bij. `pdf.importMeasurements` neemt de export uit Open PDF Studio over.
+Gebruik `app_open_pdf` met een absoluut bestandspad. Het resultaat bevat `sourceId`. Kalibreer met `pdf.calibrate`: `sourceId`, `page` (vanaf 1), twee `points` op PDF-viewport-schaal 1 en `distanceMeters`. Maak daarna met `pdf.measure` een `length` of `area`. Met `count` tel je stuks: één punt per stuk, ook zonder kalibratie. `pdf.link` koppelt de teruggegeven `measurementId` aan een bestaande `itemId`. Herkalibreren werkt ook de gekoppelde begrotingshoeveelheid bij. `pdf.importMeasurements` neemt de export uit Open PDF Studio over.
 
 ## IFC en 3D-splitview
 

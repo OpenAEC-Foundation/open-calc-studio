@@ -812,6 +812,12 @@
         "editValue": "{{label}}: {{value}}. Arrastre un punto para moverlo.",
         "keysHint": "Intro: guardar · Supr: quitar punto · Esc: cancelar"
       },
+      "marks": {
+        "tool": "Unidades",
+        "hint": "Haga clic en cada elemento que quiera contar.",
+        "counted": "Contados: {{marks}}. Pulse Intro o haga doble clic en el último elemento para terminar.",
+        "addHint": "Haga clic en el plano donde va la nueva marca."
+      },
       "twoPoints": "Elija exactamente dos puntos a una distancia conocida.",
       "distancePrompt": "Distancia real entre estos puntos, en metros:",
       "positiveDistance": "Introduzca una distancia positiva.",
@@ -820,7 +826,7 @@
       "start": "Empiece añadiendo un plano en PDF.",
       "opening": "Abriendo el plano.",
       "calibrationHint": "Calibre primero esta página con dos puntos y una distancia conocida. También puede importar directamente mediciones de Open PDF.",
-      "measureHint": "Elija Longitud o Superficie y haga clic en los puntos de medición sobre el plano.",
+      "measureHint": "Elija Longitud, Superficie o Unidades y haga clic en el plano.",
       "title": "Mediciones en PDF",
       "drawing": "1. Plano",
       "add": "Añadir PDF",

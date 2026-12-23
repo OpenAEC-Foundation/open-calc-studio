@@ -41,7 +41,7 @@ export const workspaceActions = {
   'pdf.select': {parameters:{sourceId:'string'},description:'Select a PDF source.'},
   'pdf.removeSource': {parameters:{sourceId:'string'},description:'Remove a PDF source; existing linked rows retain their last values.'},
   'pdf.calibrate': {parameters:{sourceId:'string',page:'1-based integer',points:'[{x,y},{x,y}] at PDF viewport scale 1',distanceMeters:'positive number'},description:'Calibrate a page and recompute its native measurements.'},
-  'pdf.measure': {parameters:{sourceId:'string',page:'1-based integer',type:'length | area',points:'array of {x,y} at PDF viewport scale 1',label:'string'},description:'Create a calibrated length or area measurement.'},
+  'pdf.measure': {parameters:{sourceId:'string',page:'1-based integer',type:'length | area | count',points:'array of {x,y} at PDF viewport scale 1; for a count one per item',label:'string'},description:'Create a length or area measurement on a calibrated page, or a count of the points (no calibration needed).'},
   'pdf.removeMeasurement': {parameters:{sourceId:'string',measurementId:'string'},description:'Remove a measurement.'},
   'pdf.importMeasurements': {parameters:{sourceId:'string',export:'Open PDF Studio measurement export JSON object with sourceHash',allowUnverifiedSource:'optional boolean; explicit approval for a legacy export without a PDF hash'},description:'Replace external measurements from the selected PDF; rejects a mismatched hash and requires explicit approval for legacy exports.'},
   'pdf.link': {parameters:{sourceId:'string',measurementId:'string',itemId:'string'},description:'Link a measurement to a budget row.'},

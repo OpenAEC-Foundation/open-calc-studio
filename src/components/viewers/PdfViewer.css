@@ -195,6 +195,11 @@
 .pdf-ws-polygon-editor polyline { fill: none; stroke: #d97706; stroke-width: 2px; }
 .pdf-ws-polygon-editor circle[data-vertex] { fill: #fff; stroke: #d97706; stroke-width: 2px; pointer-events: all; cursor: move; touch-action: none; }
 .pdf-ws-polygon-editor circle[data-vertex]:hover, .pdf-ws-polygon-editor circle[data-selected] { fill: #d97706; }
+/* Marks of a count (#293): thinner than a corner handle, with the number inside. */
+.pdf-ws-polygon-editor circle.pdf-ws-count-mark { stroke-width: 1px; stroke: #b45309; }
+.pdf-ws-polygon-editor text { fill: #b45309; font-family: sans-serif; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; user-select: none; }
+.pdf-ws-polygon-editor circle:hover + text, .pdf-ws-polygon-editor circle[data-selected] + text { fill: #fff; }
+.pdf-ws-polygon-editor circle.pdf-ws-count-mark:hover, .pdf-ws-polygon-editor circle.pdf-ws-count-mark[data-selected] { fill: #b45309; }
 .pdf-ws-polygon-editor--adding { pointer-events: all; cursor: crosshair; }
 .pdf-ws-polygon-editor--adding circle[data-vertex] { cursor: inherit; }
 .pdf-ws-snap-marker { fill: none; stroke: #e90; stroke-width: 1.5px; pointer-events: none; }

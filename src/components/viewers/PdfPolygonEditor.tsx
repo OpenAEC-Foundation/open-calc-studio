@@ -1,20 +1,24 @@
 /**
  * Edit the points of a saved length or area measurement on the drawing (#161): drag a point,
- * click "Add point" and then the drawing to put a point on the nearest edge. Lies over the page
+ * click "Add point" and then the drawing to put a point on the nearest edge. For a count (#293)
+ * the points are its numbered marks, without edges; a new one comes last. Lies over the page
  * inside the turned paper, in PDF units, so it follows zoom and page rotation by itself.
  */
-import { useRef, useState, type PointerEvent } from 'react';
+import { Fragment, useRef, useState, type PointerEvent } from 'react';
 import { insertVertex, moveVertex, snapToVertex } from '@/services/measurement/polygonGeometry';
 import type { PdfPageRotation, PdfPoint } from '@/types/pdfWorkspace';
+import { COUNT_MARK_FONT_PIXELS, countMarkRadius, isOnCountMark } from './countMarks';
 import { pointFromRotatedPage } from './pdfPageRotation';
 
 /** Screen pixels within which a point snaps to an existing point. */
 export const SNAP_PIXELS = 8;
 
-export function PdfPolygonEditor({ points, closed, width, height, zoom, rotation, snap, snapVertices, selected, adding, onSelect, onChange }: {
+export function PdfPolygonEditor({ points, closed, marks = false, width, height, zoom, rotation, snap, snapVertices, selected, adding, onSelect, onChange }: {
   points: PdfPoint[];
   /** Area (closed outline) or length (open line). */
   closed: boolean;
+  /** Count: loose numbered marks instead of a shape. */
+  marks?: boolean;
   /** Unrotated page size in PDF units. */
   width: number;
   height: number;
@@ -54,7 +58,8 @@ export function PdfPolygonEditor({ points, closed, width, height, zoom, rotation
       const handle = event.target instanceof Element ? event.target.closest('[data-vertex]') : null;
       if (adding) {
         event.preventDefault(); event.stopPropagation();
-        const result = insertVertex(points, snapped(point, null), closed);
+        if (marks && isOnCountMark(point, points, zoom)) return; // one item, one mark
+        const result = marks ? { points: [...points, point], index: points.length } : insertVertex(points, snapped(point, null), closed);
         setMarker(null);
         onChange(result.points, result.index);
         return;
@@ -80,11 +85,14 @@ export function PdfPolygonEditor({ points, closed, width, height, zoom, rotation
     }}
     onLostPointerCapture={() => { drag.current = null; setMarker(null); }}
     onPointerLeave={() => { if (!drag.current) setMarker(null); }}>
-    {closed
+    {marks ? null : closed
       ? <polygon points={points.map(p => `${p.x},${p.y}`).join(' ')} vectorEffect="non-scaling-stroke" />
       : <polyline points={points.map(p => `${p.x},${p.y}`).join(' ')} vectorEffect="non-scaling-stroke" />}
-    {points.map((p, index) => <circle key={index} data-vertex={index} data-selected={selected === index || undefined}
-      cx={p.x} cy={p.y} r={5 / zoom} vectorEffect="non-scaling-stroke" />)}
+    {points.map((p, index) => <Fragment key={index}>
+      <circle data-vertex={index} data-selected={selected === index || undefined} className={marks ? 'pdf-ws-count-mark' : undefined}
+        cx={p.x} cy={p.y} r={(marks ? countMarkRadius(index + 1) : 5) / zoom} vectorEffect="non-scaling-stroke" />
+      {marks && <text x={p.x} y={p.y} fontSize={COUNT_MARK_FONT_PIXELS / zoom} transform={`rotate(${-rotation} ${p.x} ${p.y})`}>{index + 1}</text>}
+    </Fragment>)}
     {marker && <circle className="pdf-ws-snap-marker" cx={marker.x} cy={marker.y} r={8 / zoom} vectorEffect="non-scaling-stroke" />}
   </svg>;
 }

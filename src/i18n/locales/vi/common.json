@@ -715,6 +715,12 @@
         "editValue": "{{label}}: {{value}}. Kéo một điểm để di chuyển.",
         "keysHint": "Enter: lưu · Del: xóa điểm · Esc: hủy"
       },
+      "marks": {
+        "tool": "Số lượng",
+        "hint": "Nhấp vào từng mục bạn muốn đếm.",
+        "counted": "Đã đếm: {{marks}}. Nhấn Enter hoặc nhấp đúp vào mục cuối cùng để kết thúc.",
+        "addHint": "Nhấp vào bản vẽ nơi đặt dấu mới."
+      },
       "twoPoints": "Chọn đúng hai điểm có khoảng cách đã biết.",
       "distancePrompt": "Khoảng cách thực giữa hai điểm này, tính bằng mét:",
       "positiveDistance": "Hãy nhập một khoảng cách dương.",
@@ -723,7 +729,7 @@
       "start": "Bắt đầu bằng cách thêm một bản vẽ PDF.",
       "opening": "Đang mở bản vẽ.",
       "calibrationHint": "Trước tiên hãy hiệu chỉnh trang này bằng hai điểm và một khoảng cách đã biết. Bạn cũng có thể nhập trực tiếp các phép đo từ Open PDF.",
-      "measureHint": "Chọn Chiều dài hoặc Diện tích rồi bấm các điểm đo trên bản vẽ.",
+      "measureHint": "Chọn Chiều dài, Diện tích hoặc Số lượng rồi nhấp vào bản vẽ.",
       "title": "Phép đo PDF",
       "drawing": "1. Bản vẽ",
       "add": "Thêm PDF",

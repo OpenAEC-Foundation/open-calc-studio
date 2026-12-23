@@ -715,6 +715,12 @@
         "editValue": "{{label}} : {{value}}. Faites glisser un point pour le déplacer.",
         "keysHint": "Entrée : enregistrer · Suppr : supprimer le point · Échap : annuler"
       },
+      "marks": {
+        "tool": "Nombre",
+        "hint": "Cliquez sur chaque élément à compter.",
+        "counted": "Comptés : {{marks}}. Appuyez sur Entrée ou double-cliquez sur le dernier élément pour terminer.",
+        "addHint": "Cliquez sur le plan à l’endroit du nouveau repère."
+      },
       "twoPoints": "Choisissez exactement deux points situés à une distance connue.",
       "distancePrompt": "Distance réelle entre ces points, en mètres :",
       "positiveDistance": "Saisissez une distance positive.",
@@ -723,7 +729,7 @@
       "start": "Commencez par ajouter un plan PDF.",
       "opening": "Ouverture du plan.",
       "calibrationHint": "Calibrez d'abord cette page à l'aide de deux points et d'une distance connue. Vous pouvez aussi importer directement des mesures Open PDF.",
-      "measureHint": "Choisissez Longueur ou Surface et cliquez sur les points de mesure sur le plan.",
+      "measureHint": "Choisissez Longueur, Surface ou Nombre et cliquez sur le plan.",
       "title": "Mesures PDF",
       "drawing": "1. Plan",
       "add": "Ajouter un PDF",

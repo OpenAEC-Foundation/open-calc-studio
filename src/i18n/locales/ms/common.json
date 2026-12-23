@@ -715,6 +715,12 @@
         "editValue": "{{label}}: {{value}}. Seret titik untuk mengalihkannya.",
         "keysHint": "Enter: simpan · Del: buang titik · Esc: batal"
       },
+      "marks": {
+        "tool": "Bilangan",
+        "hint": "Klik setiap item yang hendak dikira.",
+        "counted": "Dikira: {{marks}}. Tekan Enter atau klik dua kali item terakhir untuk selesai.",
+        "addHint": "Klik lukisan di tempat tanda baharu."
+      },
       "twoPoints": "Pilih tepat dua titik pada jarak yang diketahui.",
       "distancePrompt": "Jarak sebenar antara titik-titik ini, dalam meter:",
       "positiveDistance": "Masukkan jarak positif.",
@@ -723,7 +729,7 @@
       "start": "Mulakan dengan menambah lukisan PDF.",
       "opening": "Membuka lukisan.",
       "calibrationHint": "Tentukur halaman ini dahulu menggunakan dua titik dan jarak yang diketahui. Anda juga boleh mengimport ukuran Open PDF secara terus.",
-      "measureHint": "Pilih Panjang atau Luas dan klik titik ukuran pada lukisan.",
+      "measureHint": "Pilih Panjang, Luas atau Bilangan dan klik pada lukisan.",
       "title": "Ukuran PDF",
       "drawing": "1. Lukisan",
       "add": "Tambah PDF",

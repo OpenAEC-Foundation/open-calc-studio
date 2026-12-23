@@ -5,8 +5,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { useAppStore } from '@/state/appStore';
-import type { PdfPageRotation, PdfPoint, PdfSource, PdfWorkspace, SavedPdfMeasurement } from '@/types/pdfWorkspace';
-import { createPdfSource, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, nextMeasurementNumber, remeasure, replaceOpenPdfMeasurements } from '@/services/pdf/pdfWorkspace';
+import type { PdfMeasurementType, PdfPageRotation, PdfPoint, PdfSource, PdfWorkspace, SavedPdfMeasurement } from '@/types/pdfWorkspace';
+import { calibratePage, createPdfSource, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, nextMeasurementNumber, replaceOpenPdfMeasurements, swapPdfMeasurement } from '@/services/pdf/pdfWorkspace';
+import { pdfLinkUnit } from '@/services/quantity/quantityOrigin';
+import { formatUnit } from '@/i18n/formatUnit';
 import { getNumberLocale } from '@/utils/formatting';
 import { PdfLinkPicker, PdfMeasurementLinks } from './PdfLinkPicker';
 import { nextZoomLevel } from './pdfZoomLevels';
@@ -14,6 +16,7 @@ import { runCommand } from '@/commands/buttons';
 import { AreaToolMenu, type AreaShape } from './AreaToolMenu';
 import { PdfPolygonEditor, SNAP_PIXELS } from './PdfPolygonEditor';
 import { RemoveDrawingDialog } from './RemoveDrawingDialog';
+import { drawCountMarks, isOnCountMark, removeCountMark } from './countMarks';
 import { nextRotation, pointFromRotatedPage, rotatedPageSize } from './pdfPageRotation';
 import { rectanglePoints, removeVertex, snapToVertex } from '@/services/measurement/polygonGeometry';
 import './PdfViewer.css';
@@ -30,9 +33,14 @@ const MM_PER_PDF_POINT = 25.4 / 72; // a PDF point is 1/72 inch on paper
  *  not saved in the estimate, and the stored points never change with it. */
 const viewRotations = new Map<string, PdfPageRotation>();
 
+const MIN_POINTS: Record<PdfMeasurementType, number> = { length: 2, area: 3, count: 1 };
 /** Own measurement whose points can be edited on the drawing (#161). */
 function canEditPoints(m: SavedPdfMeasurement) {
-  return m.origin === 'open-calc-studio' && m.points.length >= (m.type === 'area' ? 3 : 2);
+  return m.origin === 'open-calc-studio' && m.points.length >= MIN_POINTS[m.type];
+}
+/** The points without one of them, or null when too few would be left. */
+function withoutPoint(type: PdfMeasurementType, points: PdfPoint[], index: number) {
+  return type === 'count' ? removeCountMark(points, index) : removeVertex(points, index, type === 'area');
 }
 /** Value of edited points, or the reason they are not a valid shape. */
 function editedValue(m: SavedPdfMeasurement, points: PdfPoint[], mmPerPoint: number): { value: number } | { error: string } {
@@ -51,6 +59,7 @@ const ICONS = {
   pan: <path d="M5 8V3.5a1 1 0 0 1 2 0V7m0-.5V2.5a1 1 0 0 1 2 0V7m0-1a1 1 0 0 1 2 0v1.5m0-.5a1 1 0 0 1 2 0V10a4.5 4.5 0 0 1-8.3 2.4L3 9.5a1 1 0 0 1 1.7-1L5 9" />,
   length: <path d="M1.5 8h13M4 5.5 1.5 8 4 10.5M12 5.5l2.5 2.5-2.5 2.5" />,
   area: <path d="M3 3h10v10H3z" strokeDasharray="2 1.5" />,
+  count: <><circle cx="4" cy="4.5" r="2.5" /><circle cx="12" cy="6" r="2.5" /><circle cx="6.5" cy="12" r="2.5" /></>,
   previous: <path d="M10 3.5 5.5 8l4.5 4.5" />,
   next: <path d="M6 3.5 10.5 8 6 12.5" />,
   close: <path d="M4 4l8 8M12 4l-8 8" />,
@@ -111,6 +120,7 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
   const rotationKey = `${documentId}:${source?.id ?? ''}:${page}`;
   const rotation = viewRotations.get(rotationKey) ?? 0;
   const rectangle = tool === 'area' && areaShape === 'rectangle';
+  const counting = tool === 'count'; // needs no scale, and never snaps: two items close together stay two (#293)
 
   function changeWorkspace(change: (w: PdfWorkspace) => PdfWorkspace) {
     const state = useAppStore.getState();
@@ -121,6 +131,15 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
   function changeSource(change: (s: PdfSource) => PdfSource) {
     if (!source) return;
     changeWorkspace(w => ({ ...w, sources: w.sources.map(s => s.id === source.id ? change(s) : s) }));
+  }
+  /** Add, change or remove (null) one measurement, as one undo step together with the rows that follow it. */
+  function putMeasurement(id: string, measurement: SavedPdfMeasurement | null, undoLabel: string) {
+    const state = useAppStore.getState();
+    if (readOnly || !source || state.activeDocumentId !== documentId) return;
+    const swapped = swapPdfMeasurement(state.schedule.pdfWorkspace, { sourceId: source.id, id, measurement });
+    if (!swapped) return;
+    state.pushHistory(state.items, undoLabel, undefined, { pdfMeasurement: swapped.back });
+    changeWorkspace(() => swapped.workspace);
   }
 
   const viewKey = `${documentId}:${source?.id ?? ''}`;
@@ -233,8 +252,9 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
       ps.forEach(p => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(p.x * zoom, p.y * zoom, 3, 0, Math.PI * 2); ctx.fill(); });
     };
     // The measurement being edited is drawn by the point editor on top.
-    source?.measurements.filter(m => m.page === page && m.id !== editing?.id).forEach(m => draw(m.points, m.type === 'area', m.id === targetMeasurementId ? '#d97706' : m.type === 'area' ? '#1680a5' : '#c33'));
-    if (rectangle && points.length) {
+    source?.measurements.filter(m => m.page === page && m.id !== editing?.id).forEach(m => m.type === 'count' ? drawCountMarks(ctx, m.points, zoom, rotation, m.id === targetMeasurementId ? '#b45309' : '#1b7f4b') : draw(m.points, m.type === 'area', m.id === targetMeasurementId ? '#d97706' : m.type === 'area' ? '#1680a5' : '#c33'));
+    if (counting) drawCountMarks(ctx, points, zoom, rotation, '#b45309');
+    else if (rectangle && points.length) {
       const opposite = points[1] ?? cursor?.point;
       draw(opposite ? rectanglePoints(points[0], opposite) : points, !!opposite, '#e90');
     } else draw(points, false, '#e90');
@@ -242,7 +262,7 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
       ctx.strokeStyle = '#e90'; ctx.lineWidth = 1.5; ctx.beginPath();
       ctx.arc(cursor.point.x * zoom, cursor.point.y * zoom, SNAP_PIXELS, 0, Math.PI * 2); ctx.stroke();
     }
-  }, [source?.measurements, points, page, zoom, rendered, targetMeasurementId, editing?.id, rectangle, cursor]);
+  }, [source?.measurements, points, page, zoom, rendered, targetMeasurementId, editing?.id, rectangle, counting, rotation, cursor]);
 
   async function openPdf(file: File) {
     try {
@@ -262,7 +282,7 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
         const distance = Math.hypot(points[1].x - points[0].x, points[1].y - points[0].y);
         if (!Number.isFinite(metres) || metres <= 0 || distance <= 0) throw new Error(uiText("pdf.positiveDistance", "Enter a positive distance."));
         const newScale = metres * 1000 / distance;
-        changeSource(s => ({ ...s, pageScales: { ...s.pageScales, [page]: newScale }, measurements: s.measurements.map(m => m.page === page && m.origin === 'open-calc-studio' ? { ...m, mmPerPoint: newScale, value: remeasure(m, newScale) } : m) }));
+        changeSource(s => calibratePage(s, page, newScale));
         setTool('pan'); // calibration done: the chip shows the scale and Length/Area become available
       } else {
         if (rectangle && points.length !== 2) throw new Error(uiText('pdf.shape.oppositeCorner', 'Click the opposite corner of the rectangle.'));
@@ -270,7 +290,9 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
         const value = measurePoints(shape, tool, scale ?? 0);
         // Numbered per type: Area 1, Area 2, Length 1 (not Area 1, Length 2); after a removal the
         // highest number + 1, so no two measurements share a label (knownbug 156).
-        changeSource(s => ({ ...s, measurements: [...s.measurements, { id: `${s.id}:calc:${crypto.randomUUID()}`, label: `${tool === 'length' ? uiText("pdf.length", "Length") : uiText("pdf.area", "Area")} ${nextMeasurementNumber(s.measurements, tool)}`, type: tool, page, points: shape, mmPerPoint: scale!, value, origin: 'open-calc-studio' }] }));
+        const kind = tool === 'length' ? uiText("pdf.length", "Length") : tool === 'area' ? uiText("pdf.area", "Area") : uiText('pdf.marks.tool', 'Count');
+        const id = `${source.id}:calc:${crypto.randomUUID()}`, label = `${kind} ${nextMeasurementNumber(source.measurements, tool)}`;
+        putMeasurement(id, { id, label, type: tool, page, points: shape, mmPerPoint: counting ? null : scale!, value, origin: 'open-calc-studio' }, label);
       }
       setPoints([]); setCursor(null); setError('');
     } catch (e) { setError(errorText(e)); }
@@ -285,7 +307,7 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
     const r = overlay.current?.getBoundingClientRect(), size = pageSize.current;
     if (!r || !size || !r.width || !r.height) return null;
     const point = pointFromRotatedPage(clientX, clientY, r, size, rotation);
-    const target = snap ? snapToVertex(point, [...snapVertices(), ...points], SNAP_PIXELS / zoom) : null;
+    const target = snap && !counting ? snapToVertex(point, [...snapVertices(), ...points], SNAP_PIXELS / zoom) : null;
     return target ? { point: target, snapped: true } : { point, snapped: false };
   }
   function rotatePage() {
@@ -302,13 +324,13 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
   const editResult = editing && editedMeasurement ? editedValue(editedMeasurement, editing.points, editMmPerPoint) : null;
   function saveEditing() {
     if (!editing || !editedMeasurement || !editResult || !('value' in editResult)) return;
-    const { id, points: edited } = editing, value = editResult.value, mmPerPoint = editMmPerPoint;
-    changeSource(s => ({ ...s, measurements: s.measurements.map(m => m.id === id ? { ...m, points: edited, value, mmPerPoint } : m) }));
+    putMeasurement(editing.id, { ...editedMeasurement, points: editing.points, value: editResult.value, mmPerPoint: editedMeasurement.type === 'count' ? null : editMmPerPoint },
+      `${uiText('pdf.shape.editPoints', 'Edit points')}: ${editedMeasurement.label}`);
     setEditing(null);
   }
   function removeSelectedPoint() {
     if (!editing || editing.selected === null || !editedMeasurement) return;
-    const next = removeVertex(editing.points, editing.selected, editedMeasurement.type === 'area');
+    const next = withoutPoint(editedMeasurement.type, editing.points, editing.selected);
     if (next) setEditing({ ...editing, points: next, selected: null });
   }
   function askRemoveDrawing() {
@@ -346,7 +368,7 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
     } catch (e) { setError(errorText(e)); }
   }
 
-  // Enter finishes and Escape cancels while points are being placed. Only when focus is on the
+  // Enter finishes, Escape cancels and Ctrl+Z takes the last point back while points are being placed. Only when focus is on the
   // drawing or elsewhere in this workspace (not in a text field, not in a dialog or drawer), and
   // the key is consumed so it does not also close something else.
   const placing = !readOnly && tool !== 'pan' && points.length > 0;
@@ -359,8 +381,9 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
   useEffect(() => {
     if (!placing && !editingPoints) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Enter' && event.key !== 'Escape' && !(editingPoints && (event.key === 'Delete' || event.key === 'Backspace'))) return;
-      if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+      const lastPointBack = !editingPoints && (event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 'z';
+      if (!lastPointBack && event.key !== 'Enter' && event.key !== 'Escape' && !(editingPoints && (event.key === 'Delete' || event.key === 'Backspace'))) return;
+      if (event.defaultPrevented || event.isComposing || (!lastPointBack && (event.ctrlKey || event.metaKey || event.altKey))) return;
       const target = event.target;
       // Only inside this workspace: with focus elsewhere (or lost to <body> after clicking another
       // panel) Enter must not silently save the measurement and Escape must reach menus and drawers.
@@ -368,7 +391,7 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
       if (!inWorkspace || isTextEntry(target)) return;
       if (event.key === 'Enter' && target instanceof HTMLButtonElement) return; // a focused button handles its own Enter
       event.preventDefault(); event.stopPropagation();
-      if (editingPoints) {
+      if (lastPointBack) { setPoints(placed => placed.slice(0, -1)); setCursor(null); } else if (editingPoints) {
         if (event.key === 'Enter') editKeysRef.current.save();
         else if (event.key === 'Escape') setEditing(null);
         else editKeysRef.current.remove();
@@ -379,21 +402,28 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
   }, [placing, editingPoints]);
 
   const formatNumber = (value: number, digits: number) => value.toLocaleString(`${getNumberLocale()}-u-nu-latn`, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  /** "12.345 m²", or "12 pcs" for a count. */
+  const valueText = (type: PdfMeasurementType, value: number) => `${formatNumber(value, type === 'count' ? 0 : 3)} ${formatUnit(pdfLinkUnit(type))}`;
+  const countHint = points.length
+    ? uiText('pdf.marks.counted', 'Counted: {{marks}}. Press Enter or double-click the last item to finish.', { marks: points.length })
+    : uiText('pdf.marks.hint', 'Click each item you want to count.');
   const stepHint = !source
     ? uiText("pdf.start", "Start by adding a PDF drawing.")
     : !pdf
       ? uiText("pdf.opening", "Opening the drawing.")
+      : counting ? countHint
       : points.length
         ? uiText('pdf.pointsChosen', 'Selected points: {{count}}. Click “Finish measurement” when the shape is complete.', { count: points.length })
         : !scale
           ? uiText("pdf.calibrationHint", "First calibrate this page using two points and a known distance. You can also import Open PDF measurements directly.")
-          : uiText("pdf.measureHint", "Choose Length or Area and click the measurement points on the drawing.");
+          : uiText("pdf.measureHint", "Choose Length, Area or Count and click on the drawing.");
   // The step bar under the drawing guides every step: while the drawing opens, while the page is
   // not calibrated (that is why Length and Area are disabled) and while measuring. It is always
   // there while a PDF is open, so it never covers a point and the drawing never shifts.
   const hintText = !source || readOnly ? ''
     : !pdf ? uiText("pdf.opening", "Opening the drawing.")
-      : tool === 'pan' ? (scale ? uiText("pdf.measureHint", "Choose Length or Area and click the measurement points on the drawing.") : uiText("pdf.calibrationHint", "First calibrate this page using two points and a known distance. You can also import Open PDF measurements directly."))
+      : tool === 'pan' ? (scale ? uiText("pdf.measureHint", "Choose Length, Area or Count and click on the drawing.") : uiText("pdf.calibrationHint", "First calibrate this page using two points and a known distance. You can also import Open PDF measurements directly."))
+        : counting ? countHint
         : rectangle && points.length < 2 ? (points.length
           ? uiText('pdf.shape.oppositeCorner', 'Click the opposite corner of the rectangle.')
           : uiText('pdf.shape.firstCorner', 'Click the first corner of the rectangle.'))
@@ -402,8 +432,9 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
           : uiText('pdf.pointsChosen', 'Selected points: {{count}}. Click “Finish measurement” when the shape is complete.', { count: points.length }))
           : tool === 'calibrate' ? uiText("pdf.twoPoints", "Choose exactly two points at a known distance.") : uiText("pdf.placePoints", "Click the measurement points on the drawing.");
   const editHint = !editing || !editResult ? ''
+    : editing.adding && editedMeasurement!.type === 'count' ? uiText('pdf.marks.addHint', 'Click the drawing where the new mark goes.')
     : editing.adding ? uiText('pdf.shape.addHint', 'Click the drawing where the new point goes. It is put on the nearest edge.')
-      : 'value' in editResult ? uiText('pdf.shape.editValue', '{{label}}: {{value}}. Drag a point to move it.', { label: editedMeasurement!.label, value: `${formatNumber(editResult.value, 3)} ${editedMeasurement!.type === 'area' ? 'm²' : 'm'}` })
+      : 'value' in editResult ? uiText('pdf.shape.editValue', '{{label}}: {{value}}. Drag a point to move it.', { label: editedMeasurement!.label, value: valueText(editedMeasurement!.type, editResult.value) })
         : editResult.error;
   const startCalibration = () => { setTool('calibrate'); setPoints([]); };
   const zoomOutLevel = nextZoomLevel(zoom, -1), zoomInLevel = nextZoomLevel(zoom, 1); // − / + step through fixed levels
@@ -413,6 +444,7 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
     { id: 'pan', label: uiText("pdf.pan", "Pan"), icon: ICONS.pan },
     { id: 'length', label: uiText("pdf.length", "Length"), icon: ICONS.length },
     { id: 'area', label: uiText("pdf.area", "Area"), icon: ICONS.area },
+    { id: 'count', label: uiText('pdf.marks.tool', 'Count'), icon: ICONS.count },
   ] as const;
   const measurements = source?.measurements ?? [];
   const shownPage = pageSize.current && pdf && rendered ? rotatedPageSize(pageSize.current, rotation) : null;
@@ -455,7 +487,7 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
           {tools.map(v => v.id === 'area'
             ? <AreaToolMenu key={v.id} label={v.label} shape={areaShape} active={tool === 'area'} disabled={!pdf || !scale}
               onSelect={shape => { setAreaShape(shape); setTool('area'); setPoints([]); }} />
-            : <button key={v.id} type="button" className="pdf-ws-segment" aria-pressed={tool === v.id} disabled={!pdf || (v.id !== 'pan' && !scale)} onClick={() => { setTool(v.id); setPoints([]); }} aria-label={v.label} title={v.label}>
+            : <button key={v.id} type="button" className="pdf-ws-segment" aria-pressed={tool === v.id} disabled={!pdf || (v.id === 'length' && !scale)} onClick={() => { setTool(v.id); setPoints([]); }} aria-label={v.label} title={v.label}>
               <Icon>{v.icon}</Icon><span className="pdf-ws-label">{v.label}</span>
             </button>)}
         </span>
@@ -499,23 +531,24 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
             <canvas ref={overlay} className={`pdf-ws-overlay${tool === 'pan' || readOnly ? '' : ' pdf-ws-overlay--measuring'}`} onClick={e => {
               if (readOnly || tool === 'pan' || rendering || !pdf || !overlay.current) return;
               if ((tool === 'calibrate' || rectangle) && points.length >= 2) return;
-              if (tool !== 'calibrate' && !scale) { setError(uiText("pdf.calibratePage", "Calibrate this page first.")); return; }
+              if (tool !== 'calibrate' && !counting && !scale) { setError(uiText("pdf.calibratePage", "Calibrate this page first.")); return; }
               stage.current?.focus({ preventScroll: true });
               // Points stay in PDF units of the unrotated page: the on-screen box of the (turned) page covers the whole page, whatever the zoom or pixel ratio.
               const hit = overlayPoint(e.clientX, e.clientY);
               if (!hit) return;
+              if (counting && isOnCountMark(hit.point, points, zoom)) return;
               if (rectangle && points[0] && (points[0].x === hit.point.x || points[0].y === hit.point.y)) return; // no rectangle without width or height
               setPoints(p => [...p, hit.point]);
-            }} onPointerMove={e => {
-              if (readOnly || tool === 'pan' || !pdf || (!snap && !(rectangle && points.length === 1))) return;
+            }} onDoubleClick={() => { if (placing && counting) complete(); }} onPointerMove={e => {
+              if (readOnly || tool === 'pan' || counting || !pdf || (!snap && !(rectangle && points.length === 1))) return;
               // Only what is drawn: the snap ring, or the rectangle following the pointer. Plain moves change nothing (no redraw).
               const found = overlayPoint(e.clientX, e.clientY);
               const hit = found && (found.snapped || (rectangle && points.length === 1)) ? found : null;
               setCursor(current => current?.snapped === hit?.snapped && current?.point.x === hit?.point.x && current?.point.y === hit?.point.y ? current : hit);
             }} onPointerLeave={() => setCursor(null)} />
             {editing && editedMeasurement && pageSize.current && !rendering && <PdfPolygonEditor
-              points={editing.points} closed={editedMeasurement.type === 'area'} width={pageSize.current.width} height={pageSize.current.height}
-              zoom={zoom} rotation={rotation} snap={snap} snapVertices={snapVertices(editing.id)} selected={editing.selected} adding={editing.adding}
+              points={editing.points} closed={editedMeasurement.type === 'area'} marks={editedMeasurement.type === 'count'} width={pageSize.current.width} height={pageSize.current.height}
+              zoom={zoom} rotation={rotation} snap={snap && editedMeasurement.type !== 'count'} snapVertices={snapVertices(editing.id)} selected={editing.selected} adding={editing.adding}
               onSelect={selected => setEditing(current => current && { ...current, selected })}
               onChange={(next, selected) => setEditing(current => current && { ...current, points: next, selected })} />}
           </div>
@@ -527,7 +560,7 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
             <span className="pdf-ws-hint-keys" aria-hidden="true">{uiText('pdf.shape.keysHint', 'Enter: save · Del: remove point · Esc: cancel')}</span>
             <button type="button" className="oa-button oa-button--compact" aria-pressed={editing.adding}
               onClick={() => setEditing({ ...editing, adding: !editing.adding, selected: null })}>{uiText('pdf.shape.addPoint', 'Add point')}</button>
-            <button type="button" className="oa-button oa-button--compact" disabled={editing.selected === null || !removeVertex(editing.points, editing.selected, editedMeasurement!.type === 'area')}
+            <button type="button" className="oa-button oa-button--compact" disabled={editing.selected === null || !withoutPoint(editedMeasurement!.type, editing.points, editing.selected)}
               onClick={removeSelectedPoint}>{uiText('pdf.shape.removePoint', 'Remove point')}</button>
             <button type="button" className="oa-button oa-button--primary oa-button--compact" disabled={!('value' in editResult)} onClick={saveEditing}>{uiText('pdf.shape.save', 'Save')}</button>
             <button type="button" className="oa-button oa-button--quiet oa-button--compact pdf-ws-hint-cancel" onClick={() => setEditing(null)}>{uiText('cancel', 'Cancel')}</button>
@@ -557,10 +590,10 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
                 {m.origin === 'open-pdf-studio' && !m.sourceVerified && <span className="pdf-ws-row-unverified"> · {uiText('revisions.unverified', 'Review source identity')}</span>}</span>
               <PdfMeasurementLinks measurementId={m.id} />
             </span>
-            <strong className="pdf-ws-row-value" dir="ltr">{formatNumber(m.value, 3)} {m.type === 'area' ? 'm²' : 'm'}</strong>
+            <strong className="pdf-ws-row-value" dir="ltr">{valueText(m.type, m.value)}</strong>
             {!readOnly && canEditPoints(m) && iconButton(uiText('pdf.shape.editPoints', 'Edit points'), <Icon>{ICONS.editPoints}</Icon>, () => startEditing(m), false, `oa-icon-button--small pdf-ws-row-edit${editing?.id === m.id ? ' pdf-ws-row-edit--active' : ''}`)}
             {!readOnly && iconButton(uiText("pdf.linkToRow", "Link to estimate row…"), <Icon>{ICONS.link}</Icon>, () => setLinkingId(m.id), false, 'oa-icon-button--small pdf-ws-row-link')}
-            {!readOnly && iconButton(uiText("remove", "Remove"), <Icon>{ICONS.remove}</Icon>, () => { if (window.confirm(uiText("pdf.removeConfirm", "Remove measurement? A linked individual quantity keeps its last known value; a linked total changes."))) changeSource(s => ({ ...s, measurements: s.measurements.filter(x => x.id !== m.id) })); }, false, 'oa-icon-button--small pdf-ws-row-remove')}
+            {!readOnly && iconButton(uiText("remove", "Remove"), <Icon>{ICONS.remove}</Icon>, () => { if (window.confirm(uiText("pdf.removeConfirm", "Remove measurement? A linked individual quantity keeps its last known value; a linked total changes."))) putMeasurement(m.id, null, `${uiText('remove', 'Remove')}: ${m.label}`); }, false, 'oa-icon-button--small pdf-ws-row-remove')}
           </li>)}
         </ul>
       </aside>}

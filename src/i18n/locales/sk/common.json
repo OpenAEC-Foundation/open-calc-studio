@@ -717,6 +717,12 @@
         "editValue": "{{label}}: {{value}}. Bod posuniete ťahaním.",
         "keysHint": "Enter: uložiť · Del: odstrániť bod · Esc: zrušiť"
       },
+      "marks": {
+        "tool": "Počet",
+        "hint": "Kliknite na každý prvok, ktorý chcete spočítať.",
+        "counted": "Spočítané: {{marks}}. Dokončite klávesom Enter alebo dvojklikom na posledný prvok.",
+        "addHint": "Kliknite do výkresu, kam má prísť nová značka."
+      },
       "twoPoints": "Vyberte presne dva body so známou vzdialenosťou.",
       "distancePrompt": "Skutočná vzdialenosť medzi týmito bodmi v metroch:",
       "positiveDistance": "Zadajte kladnú vzdialenosť.",
@@ -725,7 +731,7 @@
       "start": "Začnite pridaním výkresu PDF.",
       "opening": "Otvára sa výkres.",
       "calibrationHint": "Najprv kalibrujte túto stranu pomocou dvoch bodov a známej vzdialenosti. Merania z Open PDF môžete importovať aj priamo.",
-      "measureHint": "Vyberte Dĺžka alebo Plocha a kliknite na body merania na výkrese.",
+      "measureHint": "Vyberte Dĺžka, Plocha alebo Počet a kliknite do výkresu.",
       "title": "Merania PDF",
       "drawing": "1. Výkres",
       "add": "Pridať PDF",

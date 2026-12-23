@@ -715,6 +715,12 @@
         "editValue": "{{label}}: {{value}}. 점을 끌어 옮기세요.",
         "keysHint": "Enter: 저장 · Del: 점 제거 · Esc: 취소"
       },
+      "marks": {
+        "tool": "개수",
+        "hint": "셀 항목을 하나씩 클릭하세요.",
+        "counted": "센 개수: {{marks}}. Enter를 누르거나 마지막 항목을 두 번 클릭하면 완료됩니다.",
+        "addHint": "새 표시가 들어갈 곳을 클릭하세요."
+      },
       "twoPoints": "거리를 알고 있는 두 점을 정확히 선택하세요.",
       "distancePrompt": "두 점 사이의 실제 거리(미터):",
       "positiveDistance": "양수 거리를 입력하세요.",
@@ -723,7 +729,7 @@
       "start": "PDF 도면을 추가하여 시작하세요.",
       "opening": "도면을 여는 중입니다.",
       "calibrationHint": "먼저 두 점과 알려진 거리로 이 페이지의 축척을 보정하세요. Open PDF 측정값을 바로 가져올 수도 있습니다.",
-      "measureHint": "길이 또는 면적을 선택하고 도면에서 측정점을 클릭하세요.",
+      "measureHint": "길이, 면적 또는 개수를 선택하고 도면을 클릭하세요.",
       "title": "PDF 측정",
       "drawing": "1. 도면",
       "add": "PDF 추가",

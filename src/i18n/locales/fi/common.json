@@ -715,6 +715,12 @@
         "editValue": "{{label}}: {{value}}. Siirrä pistettä vetämällä.",
         "keysHint": "Enter: tallenna · Del: poista piste · Esc: peruuta"
       },
+      "marks": {
+        "tool": "Määrä",
+        "hint": "Napsauta jokaista kohdetta, jonka haluat laskea.",
+        "counted": "Laskettu: {{marks}}. Viimeistele painamalla Enter tai kaksoisnapsauttamalla viimeistä kohdetta.",
+        "addHint": "Napsauta piirustusta kohdasta, johon uusi merkki tulee."
+      },
       "twoPoints": "Valitse tasan kaksi pistettä, joiden välinen etäisyys tunnetaan.",
       "distancePrompt": "Todellinen etäisyys näiden pisteiden välillä metreinä:",
       "positiveDistance": "Anna positiivinen etäisyys.",
@@ -723,7 +729,7 @@
       "start": "Aloita lisäämällä PDF-piirustus.",
       "opening": "Avataan piirustusta.",
       "calibrationHint": "Kalibroi ensin tämä sivu kahden pisteen ja tunnetun etäisyyden avulla. Voit myös tuoda Open PDF -mittaukset suoraan.",
-      "measureHint": "Valitse Pituus tai Pinta-ala ja napsauta mittauspisteet piirustuksessa.",
+      "measureHint": "Valitse Pituus, Pinta-ala tai Määrä ja napsauta piirustusta.",
       "title": "PDF-mittaukset",
       "drawing": "1. Piirustus",
       "add": "Lisää PDF",

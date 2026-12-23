@@ -1,13 +1,15 @@
 /**
  * Modal to pick a quantity value from another tab:
  * - Spreadsheet cell (e.g. Blad 1!A5)
- * - PDF measurement (length/area or sum)
+ * - PDF measurement (length/area/count, or the sum of lengths or areas)
  * - IFC element quantity (volume/area/length/count)
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import type { QuantityLink } from '@/types/costModel';
+import { formatUnit } from '@/i18n/formatUnit';
+import { pdfLinkUnit } from '@/services/quantity/quantityOrigin';
 
 interface Props {
   onPick: (link: QuantityLink, value: number) => void;
@@ -155,8 +157,8 @@ export function QuantityPicker({ onPick, onClose }: Props) {
                         background: 'var(--theme-surface)',
                       }}
                     >
-                      <span>{m.type === 'length' ? '📏' : '⬛'} {m.label}</span>
-                      <b>{m.value.toFixed(2)} {m.type === 'length' ? 'm' : 'm²'}</b>
+                      <span>{m.type === 'length' ? '📏' : m.type === 'area' ? '⬛' : '🔢'} {m.label}</span>
+                      <b>{m.value.toFixed(m.type === 'count' ? 0 : 2)} {formatUnit(pdfLinkUnit(m.type))}</b>
                     </div>
                   ))}
                 </>

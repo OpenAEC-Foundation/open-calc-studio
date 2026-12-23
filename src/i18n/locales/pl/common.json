@@ -717,6 +717,12 @@
         "editValue": "{{label}}: {{value}}. Przeciągnij punkt, aby go przesunąć.",
         "keysHint": "Enter: zapisz · Del: usuń punkt · Esc: anuluj"
       },
+      "marks": {
+        "tool": "Liczba",
+        "hint": "Kliknij każdy element, który chcesz policzyć.",
+        "counted": "Policzono: {{marks}}. Naciśnij Enter lub kliknij dwukrotnie ostatni element, aby zakończyć.",
+        "addHint": "Kliknij rysunek w miejscu nowego znacznika."
+      },
       "twoPoints": "Wybierz dokładnie dwa punkty w znanej odległości.",
       "distancePrompt": "Rzeczywista odległość między tymi punktami, w metrach:",
       "positiveDistance": "Wprowadź dodatnią odległość.",
@@ -725,7 +731,7 @@
       "start": "Zacznij od dodania rysunku PDF.",
       "opening": "Otwieranie rysunku.",
       "calibrationHint": "Najpierw skalibruj tę stronę za pomocą dwóch punktów i znanej odległości. Możesz też bezpośrednio zaimportować pomiary z Open PDF.",
-      "measureHint": "Wybierz Długość lub Powierzchnia i klikaj punkty pomiaru na rysunku.",
+      "measureHint": "Wybierz Długość, Powierzchnia lub Liczba i klikaj na rysunku.",
       "title": "Pomiary PDF",
       "drawing": "1. Rysunek",
       "add": "Dodaj PDF",

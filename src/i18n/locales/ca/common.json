@@ -715,6 +715,12 @@
         "editValue": "{{label}}: {{value}}. Arrossegueu un punt per moure’l.",
         "keysHint": "Retorn: desa · Supr: treure punt · Esc: cancel·la"
       },
+      "marks": {
+        "tool": "Unitats",
+        "hint": "Feu clic a cada element que vulgueu comptar.",
+        "counted": "Comptats: {{marks}}. Premeu Retorn o feu doble clic a l'últim element per acabar.",
+        "addHint": "Feu clic al plànol on va la marca nova."
+      },
       "twoPoints": "Trieu exactament dos punts a una distància coneguda.",
       "distancePrompt": "Distància real entre aquests punts, en metres:",
       "positiveDistance": "Introduïu una distància positiva.",
@@ -723,7 +729,7 @@
       "start": "Comenceu afegint un plànol en PDF.",
       "opening": "S'està obrint el plànol.",
       "calibrationHint": "Calibreu primer aquesta pàgina amb dos punts i una distància coneguda. També podeu importar directament amidaments d'Open PDF.",
-      "measureHint": "Trieu Longitud o Superfície i feu clic als punts de l'amidament sobre el plànol.",
+      "measureHint": "Trieu Longitud, Superfície o Unitats i feu clic al plànol.",
       "title": "Amidaments en PDF",
       "drawing": "1. Plànol",
       "add": "Afegeix un PDF",

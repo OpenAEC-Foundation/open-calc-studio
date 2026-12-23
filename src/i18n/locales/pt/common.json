@@ -715,6 +715,12 @@
         "editValue": "{{label}}: {{value}}. Arraste um ponto para movê-lo.",
         "keysHint": "Enter: salvar · Del: remover ponto · Esc: cancelar"
       },
+      "marks": {
+        "tool": "Contagem",
+        "hint": "Clique em cada elemento que quer contar.",
+        "counted": "Contados: {{marks}}. Prima Enter ou faça duplo clique no último elemento para concluir.",
+        "addHint": "Clique no desenho onde fica a nova marca."
+      },
       "twoPoints": "Escolha exatamente dois pontos a uma distância conhecida.",
       "distancePrompt": "Distância real entre estes pontos, em metros:",
       "positiveDistance": "Introduza uma distância positiva.",
@@ -723,7 +729,7 @@
       "start": "Comece por adicionar um desenho em PDF.",
       "opening": "A abrir o desenho.",
       "calibrationHint": "Calibre primeiro esta página com dois pontos e uma distância conhecida. Também pode importar diretamente medições do Open PDF.",
-      "measureHint": "Escolha Comprimento ou Área e clique nos pontos de medição no desenho.",
+      "measureHint": "Escolha Comprimento, Área ou Contagem e clique no desenho.",
       "title": "Medições em PDF",
       "drawing": "1. Desenho",
       "add": "Adicionar PDF",

@@ -741,6 +741,12 @@
         "editValue": "{{label}}: {{value}}. Drag a point to move it.",
         "keysHint": "Enter: save · Del: remove point · Esc: cancel"
       },
+      "marks": {
+        "tool": "Count",
+        "hint": "Click each item you want to count.",
+        "counted": "Counted: {{marks}}. Press Enter or double-click the last item to finish.",
+        "addHint": "Click the drawing where the new mark goes."
+      },
       "twoPoints": "Choose exactly two points at a known distance.",
       "distancePrompt": "Actual distance between these points, in metres:",
       "positiveDistance": "Enter a positive distance.",
@@ -749,7 +755,7 @@
       "start": "Start by adding a PDF drawing.",
       "opening": "Opening the drawing.",
       "calibrationHint": "First calibrate this page using two points and a known distance. You can also import Open PDF measurements directly.",
-      "measureHint": "Choose Length or Area and click the measurement points on the drawing.",
+      "measureHint": "Choose Length, Area or Count and click on the drawing.",
       "title": "PDF measurements",
       "drawing": "1. Drawing",
       "add": "Add PDF",
