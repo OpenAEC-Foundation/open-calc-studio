@@ -1,7 +1,8 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
 import { useAppStore } from '@/state/appStore';
+import { placeMenu } from '@/utils/placeMenu';
 
 const ROW_COLOR_PRESETS: { nameKey: string; value: string | null }[] = [
   { nameKey: 'subsheet.colorNone', value: null },
@@ -28,6 +29,7 @@ export function SubSheetRowContextMenu({ sheetId, rowIndex, x, y, onClose }: Pro
   const setRowColor = useAppStore((s) => s.setSubSheetRowColor);
   const menuRef = useRef<HTMLDivElement>(null);
   const onMenuKeyDown = useMenuKeyboard(menuRef, onClose);
+  useLayoutEffect(() => placeMenu(menuRef.current, x, y), [x, y]);
   return (
     <div
       ref={menuRef}

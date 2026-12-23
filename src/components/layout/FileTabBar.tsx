@@ -1,5 +1,5 @@
 import { toHostCoords } from '@/lib/hostRoot';
-import React, { useCallback, useState, useEffect, useRef } from 'react';
+import React, { useCallback, useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import type { DocumentTab } from '@/types/costModel';
@@ -9,6 +9,7 @@ import { isTauriEnvironment } from '@/services/file/nativeFileService';
 import { onWindowBridgeMessage, sendCloseDetached } from '@/services/windowBridge';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
 import { uiText } from '@/i18n/uiText';
+import { placeMenu } from '@/utils/placeMenu';
 
 interface TabContextMenu {
   x: number;
@@ -90,16 +91,8 @@ export const FileTabBar: React.FC = () => {
     };
   }, [contextMenu]);
 
-  // Adjust context menu position to stay within viewport
-  useEffect(() => {
-    if (!contextMenu || !menuRef.current) return;
-    const rect = menuRef.current.getBoundingClientRect();
-    if (rect.right > window.innerWidth) {
-      menuRef.current.style.left = `${contextMenu.x - rect.width}px`;
-    }
-    if (rect.bottom > window.innerHeight) {
-      menuRef.current.style.top = `${contextMenu.y - rect.height}px`;
-    }
+  useLayoutEffect(() => {
+    if (contextMenu) placeMenu(menuRef.current, contextMenu.x, contextMenu.y);
   }, [contextMenu]);
 
   const handleOpenInNewWindow = useCallback(async () => {

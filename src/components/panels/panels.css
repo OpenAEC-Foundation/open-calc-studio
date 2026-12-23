@@ -925,6 +925,13 @@
 .rp-col-type { flex: 0 0 110px; text-align: center; }
 .rp-col-unit { flex: 0 0 60px; text-align: center; }
 .rp-col-price { flex: 0 0 100px; text-align: end; font-variant-numeric: tabular-nums; }
+/* Smal venster: de vaste kolommen geven ruimte aan de omschrijving. */
+@media (max-width: 900px) {
+  .resource-picker-side { width: 200px; min-width: 200px; }
+  .rp-col-type { flex-basis: 84px; }
+  .rp-col-unit { flex-basis: 48px; }
+  .rp-col-price { flex-basis: 80px; }
+}
 .rp-col-price.empty { color: var(--theme-text-muted, var(--theme-text-secondary)); font-style: italic; }
 .rp-col-code { font-family: var(--oa-font-mono, ui-monospace, monospace); font-size: 11px; color: var(--theme-text-secondary); }
 .resource-picker-row.selected .rp-col-code, .resource-picker-row.selected .rp-col-price.empty { color: inherit; }
