@@ -11,6 +11,7 @@
  * - add, remove, set (fill in fields, or set… with `on`, true or false), show (bring on the screen). An answer uses the same
  *   names: a list is under the name of what it lists, remove answers with `removedIds`, a change with before and after.
  * - An amount without "WithVat" in its name is without VAT.
+ * - Words that people use for it and that are not in its name or description go in keywords.mjs.
  * - Everything the assistant cannot guess is in the description: units, what a value is counted over, what goes with it.
  */
 const about = (schema, description) => ({ ...schema, description });

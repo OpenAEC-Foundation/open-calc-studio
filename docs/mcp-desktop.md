@@ -51,7 +51,7 @@ zonder voorvoegsel. Die blijven ongewijzigd werken.
 | `calc_undo` | Laatste wijziging in de actieve begroting ongedaan maken |
 | `calc_list_actions` | `app_list_actions`: groepen, namen met signatuur of de parameters van één actie |
 | `calc_action` | `app_action`: een actie uit `calc_list_actions` uitvoeren met benoemde parameters |
-| `calc_command_list` | Alle opdrachten van de app met hun vaste naam; met `search` ook de parameters. Werkt ook als de app dicht is |
+| `calc_command_search` | Opdrachten zoeken: met `search` de opdrachten die passen, de beste bovenaan en met hun parameters (hoogstens `max`, standaard 20); zonder `search` alleen alle namen. Werkt ook als de app dicht is |
 | `calc_command_run` | Opdrachten uit die lijst achter elkaar uitvoeren (`commands`) |
 
 De parameters zijn die van `src/services/mcp/siteAppTools.json`, hetzelfde
