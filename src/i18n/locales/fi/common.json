@@ -707,6 +707,27 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elementtiä)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Monikulmio (napsauta jokainen kulma)",
+        "rectangle": "Suorakulmio (kaksi vastakkaista kulmaa)",
+        "areaShape": "Alueen muoto",
+        "snap": "Kohdista olemassa oleviin pisteisiin",
+        "rotate": "Kierrä sivua 90° myötäpäivään",
+        "removeDrawing": "Poista piirustus",
+        "removeDrawingConfirm": "Poistetaanko ”{{name}}” tästä laskelmasta? Mittauksia piirustuksessa: {{count}}. Ne poistetaan samalla.",
+        "removeDrawingLinked": "Rivejä, joiden määrä tulee tämän piirustuksen mittauksesta: {{count}}. Ne säilyttävät viimeisen arvonsa, eivät enää päivity ja näyttävät, että lähde puuttuu.",
+        "removeDrawingTotals": "Rivejä, jotka käyttävät kaikkien PDF-mittausten summaa: {{count}}. Summa pienenee tämän piirustuksen mittauksilla.",
+        "removeDrawingUndo": "Tätä ei voi kumota Kumoa-toiminnolla. Sulje laskelma tallentamatta saadaksesi piirustuksen takaisin.",
+        "firstCorner": "Napsauta suorakulmion ensimmäistä kulmaa.",
+        "oppositeCorner": "Napsauta vastakkaista kulmaa.",
+        "editPoints": "Muokkaa pisteitä",
+        "addPoint": "Lisää piste",
+        "removePoint": "Poista piste",
+        "save": "Tallenna",
+        "addHint": "Napsauta piirustusta kohdasta, johon uusi piste tulee. Se sijoitetaan lähimmälle sivulle.",
+        "editValue": "{{label}}: {{value}}. Siirrä pistettä vetämällä.",
+        "keysHint": "Enter: tallenna · Del: poista piste · Esc: peruuta"
+      },
       "twoPoints": "Valitse tasan kaksi pistettä, joiden välinen etäisyys tunnetaan.",
       "distancePrompt": "Todellinen etäisyys näiden pisteiden välillä metreinä:",
       "positiveDistance": "Anna positiivinen etäisyys.",

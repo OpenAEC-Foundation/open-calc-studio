@@ -707,6 +707,27 @@
       "entry_other": "{{file}} · {{label}} ({{count}} eleman)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Çokgen (her köşeye tıklayın)",
+        "rectangle": "Dikdörtgen (iki karşı köşe)",
+        "areaShape": "Alan şekli",
+        "snap": "Mevcut noktalara yapış",
+        "rotate": "Sayfayı saat yönünde 90° döndür",
+        "removeDrawing": "Çizimi kaldır",
+        "removeDrawingConfirm": "“{{name}}” bu keşiften kaldırılsın mı? Çizimdeki ölçümler: {{count}}. Onlar da kaldırılır.",
+        "removeDrawingLinked": "Miktarını bu çizimdeki bir ölçümden alan satırlar: {{count}}. Son değerlerini korur, artık güncellenmez ve kaynağın eksik olduğunu gösterir.",
+        "removeDrawingTotals": "Tüm PDF ölçümlerinin toplamını kullanan satırlar: {{count}}. Toplam, bu çizimin ölçümleri kadar düşer.",
+        "removeDrawingUndo": "Bu, Geri Al ile geri alınamaz. Çizimi geri almak için keşfi kaydetmeden kapatın.",
+        "firstCorner": "Dikdörtgenin ilk köşesine tıklayın.",
+        "oppositeCorner": "Karşı köşeye tıklayın.",
+        "editPoints": "Noktaları düzenle",
+        "addPoint": "Nokta ekle",
+        "removePoint": "Noktayı kaldır",
+        "save": "Kaydet",
+        "addHint": "Yeni noktanın geleceği yere tıklayın. En yakın kenara yerleştirilir.",
+        "editValue": "{{label}}: {{value}}. Taşımak için bir noktayı sürükleyin.",
+        "keysHint": "Enter: kaydet · Del: noktayı kaldır · Esc: iptal"
+      },
       "twoPoints": "Bilinen bir uzaklıktaki tam olarak iki nokta seçin.",
       "distancePrompt": "Bu noktalar arasındaki gerçek uzaklık, metre olarak:",
       "positiveDistance": "Pozitif bir uzaklık girin.",

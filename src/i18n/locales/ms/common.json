@@ -707,6 +707,27 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elemen)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Poligon (klik setiap bucu)",
+        "rectangle": "Segi empat tepat (dua bucu bertentangan)",
+        "areaShape": "Bentuk luas",
+        "snap": "Lekat pada titik sedia ada",
+        "rotate": "Putar halaman 90° ikut jam",
+        "removeDrawing": "Buang lukisan",
+        "removeDrawingConfirm": "Buang “{{name}}” daripada anggaran ini? Ukuran pada lukisan: {{count}}. Ia turut dibuang.",
+        "removeDrawingLinked": "Baris yang kuantitinya daripada ukuran pada lukisan ini: {{count}}. Ia kekal nilai terakhir, tidak dikemas kini lagi dan menunjukkan sumbernya hilang.",
+        "removeDrawingTotals": "Baris yang guna jumlah semua ukuran PDF: {{count}}. Jumlah itu berkurang sebanyak ukuran lukisan ini.",
+        "removeDrawingUndo": "Tidak boleh dibuat asal dengan Buat Asal. Tutup anggaran tanpa simpan untuk mendapatkan semula lukisan.",
+        "firstCorner": "Klik bucu pertama segi empat tepat.",
+        "oppositeCorner": "Klik bucu bertentangan.",
+        "editPoints": "Edit titik",
+        "addPoint": "Tambah titik",
+        "removePoint": "Buang titik",
+        "save": "Simpan",
+        "addHint": "Klik lukisan di tempat titik baharu. Ia diletakkan pada sisi terdekat.",
+        "editValue": "{{label}}: {{value}}. Seret titik untuk mengalihkannya.",
+        "keysHint": "Enter: simpan · Del: buang titik · Esc: batal"
+      },
       "twoPoints": "Pilih tepat dua titik pada jarak yang diketahui.",
       "distancePrompt": "Jarak sebenar antara titik-titik ini, dalam meter:",
       "positiveDistance": "Masukkan jarak positif.",

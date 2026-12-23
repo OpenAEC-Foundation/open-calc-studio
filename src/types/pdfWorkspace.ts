@@ -25,3 +25,5 @@ export interface PdfWorkspace {
   activeSourceId: string | null;
   sources: PdfSource[];
 }
+/** Clockwise view rotation of a page, in degrees. Points stay in the unrotated page. */
+export type PdfPageRotation = 0 | 90 | 180 | 270;

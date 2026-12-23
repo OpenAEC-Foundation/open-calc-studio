@@ -707,6 +707,27 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elemen)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Poligon (klik tiap sudut)",
+        "rectangle": "Persegi panjang (dua sudut berseberangan)",
+        "areaShape": "Bentuk luas",
+        "snap": "Tempel ke titik yang ada",
+        "rotate": "Putar halaman 90° searah jarum jam",
+        "removeDrawing": "Hapus gambar",
+        "removeDrawingConfirm": "Hapus “{{name}}” dari anggaran ini? Pengukuran pada gambar: {{count}}. Ikut terhapus.",
+        "removeDrawingLinked": "Baris yang jumlahnya dari pengukuran di gambar ini: {{count}}. Tetap memakai nilai terakhir, tidak diperbarui lagi, dan menunjukkan sumbernya hilang.",
+        "removeDrawingTotals": "Baris yang memakai total semua pengukuran PDF: {{count}}. Total berkurang sebesar pengukuran gambar ini.",
+        "removeDrawingUndo": "Tidak bisa dibatalkan dengan Urungkan. Tutup anggaran tanpa menyimpan untuk mengembalikan gambar.",
+        "firstCorner": "Klik sudut pertama persegi panjang.",
+        "oppositeCorner": "Klik sudut seberangnya.",
+        "editPoints": "Edit titik",
+        "addPoint": "Tambah titik",
+        "removePoint": "Hapus titik",
+        "save": "Simpan",
+        "addHint": "Klik gambar di tempat titik baru. Titik diletakkan di sisi terdekat.",
+        "editValue": "{{label}}: {{value}}. Seret titik untuk memindahkannya.",
+        "keysHint": "Enter: simpan · Del: hapus titik · Esc: batal"
+      },
       "twoPoints": "Pilih tepat dua titik dengan jarak yang diketahui.",
       "distancePrompt": "Jarak sebenarnya antara kedua titik ini, dalam meter:",
       "positiveDistance": "Masukkan jarak yang positif.",

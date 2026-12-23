@@ -941,6 +941,27 @@
       "entry_other": "{{file}} · {{label}} ({{count}} Elemente)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Polygon (jede Ecke anklicken)",
+        "rectangle": "Rechteck (zwei gegenüberliegende Ecken)",
+        "areaShape": "Flächenform",
+        "snap": "An vorhandenen Punkten fangen",
+        "rotate": "Seite um 90° im Uhrzeigersinn drehen",
+        "removeDrawing": "Zeichnung entfernen",
+        "removeDrawingConfirm": "„{{name}}“ aus dieser Kalkulation entfernen? Messungen auf dieser Zeichnung: {{count}}. Sie werden mit entfernt.",
+        "removeDrawingLinked": "Positionen, deren Menge aus einer Messung auf dieser Zeichnung stammt: {{count}}. Sie behalten ihren letzten Wert, werden nicht mehr aktualisiert und zeigen, dass die Quelle fehlt.",
+        "removeDrawingTotals": "Positionen mit der Summe aller PDF-Messungen: {{count}}. Diese Summe sinkt um die Messungen dieser Zeichnung.",
+        "removeDrawingUndo": "Dies lässt sich nicht mit Rückgängig aufheben. Schließen Sie die Kalkulation ohne Speichern, um die Zeichnung zurückzubekommen.",
+        "firstCorner": "Klicken Sie die erste Ecke des Rechtecks an.",
+        "oppositeCorner": "Klicken Sie die gegenüberliegende Ecke an.",
+        "editPoints": "Punkte bearbeiten",
+        "addPoint": "Punkt hinzufügen",
+        "removePoint": "Punkt entfernen",
+        "save": "Speichern",
+        "addHint": "Klicken Sie in die Zeichnung, wo der neue Punkt hin soll. Er kommt auf die nächste Kante.",
+        "editValue": "{{label}}: {{value}}. Ziehen Sie einen Punkt, um ihn zu verschieben.",
+        "keysHint": "Enter: speichern · Entf: Punkt entfernen · Esc: abbrechen"
+      },
       "twoPoints": "Wählen Sie genau zwei Punkte mit bekanntem Abstand.",
       "distancePrompt": "Tatsächlicher Abstand zwischen diesen Punkten, in Metern:",
       "positiveDistance": "Geben Sie einen positiven Abstand ein.",

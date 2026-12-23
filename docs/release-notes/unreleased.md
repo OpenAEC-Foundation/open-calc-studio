@@ -22,6 +22,12 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   mee als je het aantal van de post wijzigt; ze hebben een pijltje ↑. Eigen
   recepten staan alleen op deze computer en hun prijzen staan vast op de dag van
   bewaren.
+- **Meten op PDF-tekeningen** (#161, idee en eerste versie van Juan): punten van een
+  getekende lengte of oppervlakte later nog verslepen, toevoegen of weghalen
+  (**Punten bewerken** in de lijst met metingen); klikken springen naar een bestaand
+  meetpunt in de buurt; een oppervlakte als **Rechthoek** met twee hoeken; een
+  pagina een kwartslag draaien; en een hele tekening verwijderen, met vooraf hoeveel
+  begrotingsregels eraan gekoppeld zijn.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de

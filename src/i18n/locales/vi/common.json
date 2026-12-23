@@ -707,6 +707,27 @@
       "entry_other": "{{file}} · {{label}} ({{count}} phần tử)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Đa giác (nhấp từng góc)",
+        "rectangle": "Hình chữ nhật (hai góc đối diện)",
+        "areaShape": "Hình dạng diện tích",
+        "snap": "Bắt dính vào điểm có sẵn",
+        "rotate": "Xoay trang 90° theo chiều kim đồng hồ",
+        "removeDrawing": "Xóa bản vẽ",
+        "removeDrawingConfirm": "Xóa “{{name}}” khỏi dự toán này? Số đo trên bản vẽ: {{count}}. Chúng bị xóa theo.",
+        "removeDrawingLinked": "Dòng lấy khối lượng từ một số đo trên bản vẽ này: {{count}}. Giữ giá trị cuối, không còn cập nhật và cho thấy nguồn bị thiếu.",
+        "removeDrawingTotals": "Dòng dùng tổng của mọi số đo PDF: {{count}}. Tổng giảm theo các số đo của bản vẽ này.",
+        "removeDrawingUndo": "Không thể hoàn tác bằng Hoàn tác. Đóng dự toán mà không lưu để lấy lại bản vẽ.",
+        "firstCorner": "Nhấp góc đầu tiên của hình chữ nhật.",
+        "oppositeCorner": "Nhấp góc đối diện.",
+        "editPoints": "Sửa điểm",
+        "addPoint": "Thêm điểm",
+        "removePoint": "Xóa điểm",
+        "save": "Lưu",
+        "addHint": "Nhấp vào bản vẽ nơi đặt điểm mới. Điểm được đặt trên cạnh gần nhất.",
+        "editValue": "{{label}}: {{value}}. Kéo một điểm để di chuyển.",
+        "keysHint": "Enter: lưu · Del: xóa điểm · Esc: hủy"
+      },
       "twoPoints": "Chọn đúng hai điểm có khoảng cách đã biết.",
       "distancePrompt": "Khoảng cách thực giữa hai điểm này, tính bằng mét:",
       "positiveDistance": "Hãy nhập một khoảng cách dương.",

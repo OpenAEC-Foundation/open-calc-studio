@@ -707,6 +707,27 @@
       "entry_other": "{{file}} · {{label}} ({{count}} element)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Polygon (klicka varje hörn)",
+        "rectangle": "Rektangel (två motsatta hörn)",
+        "areaShape": "Ytans form",
+        "snap": "Fäst mot befintliga punkter",
+        "rotate": "Rotera sidan 90° medurs",
+        "removeDrawing": "Ta bort ritning",
+        "removeDrawingConfirm": "Ta bort ”{{name}}” från kalkylen? Mätningar på ritningen: {{count}}. De tas bort också.",
+        "removeDrawingLinked": "Rader med mängd från en mätning på ritningen: {{count}}. De behåller sitt senaste värde, uppdateras inte längre och visar att källan saknas.",
+        "removeDrawingTotals": "Rader med summan av alla PDF-mätningar: {{count}}. Summan minskar med mätningarna på ritningen.",
+        "removeDrawingUndo": "Kan inte ångras med Ångra. Stäng kalkylen utan att spara för att få tillbaka ritningen.",
+        "firstCorner": "Klicka rektangelns första hörn.",
+        "oppositeCorner": "Klicka rektangelns motsatta hörn.",
+        "editPoints": "Redigera punkter",
+        "addPoint": "Lägg till punkt",
+        "removePoint": "Ta bort punkt",
+        "save": "Spara",
+        "addHint": "Klicka på ritningen där den nya punkten ska vara. Den läggs på närmaste kant.",
+        "editValue": "{{label}}: {{value}}. Dra en punkt för att flytta den.",
+        "keysHint": "Enter: spara · Del: ta bort punkt · Esc: avbryt"
+      },
       "twoPoints": "Välj exakt två punkter med känt avstånd.",
       "distancePrompt": "Verkligt avstånd mellan punkterna, i meter:",
       "positiveDistance": "Ange ett positivt avstånd.",

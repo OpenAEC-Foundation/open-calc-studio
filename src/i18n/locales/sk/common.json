@@ -709,6 +709,27 @@
       "entry_other": "{{file}} · {{label}} ({{count}} prvkov)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Mnohouholník (kliknite na každý roh)",
+        "rectangle": "Obdĺžnik (dva protiľahlé rohy)",
+        "areaShape": "Tvar plochy",
+        "snap": "Prichytiť k existujúcim bodom",
+        "rotate": "Otočiť stranu o 90° doprava",
+        "removeDrawing": "Odstrániť výkres",
+        "removeDrawingConfirm": "Odstrániť „{{name}}“ z tohto rozpočtu? Merania na výkrese: {{count}}. Odstránia sa s ním.",
+        "removeDrawingLinked": "Položky s množstvom z merania na tomto výkrese: {{count}}. Ponechajú poslednú hodnotu, už sa neaktualizujú a ukazujú, že zdroj chýba.",
+        "removeDrawingTotals": "Položky so súčtom všetkých meraní PDF: {{count}}. Súčet klesne o merania z tohto výkresu.",
+        "removeDrawingUndo": "Nedá sa vrátiť cez Späť. Zatvorte rozpočet bez uloženia, aby ste výkres získali späť.",
+        "firstCorner": "Kliknite na prvý roh obdĺžnika.",
+        "oppositeCorner": "Kliknite na protiľahlý roh obdĺžnika.",
+        "editPoints": "Upraviť body",
+        "addPoint": "Pridať bod",
+        "removePoint": "Odstrániť bod",
+        "save": "Uložiť",
+        "addHint": "Kliknite do výkresu, kam má prísť nový bod. Umiestni sa na najbližšiu hranu.",
+        "editValue": "{{label}}: {{value}}. Bod posuniete ťahaním.",
+        "keysHint": "Enter: uložiť · Del: odstrániť bod · Esc: zrušiť"
+      },
       "twoPoints": "Vyberte presne dva body so známou vzdialenosťou.",
       "distancePrompt": "Skutočná vzdialenosť medzi týmito bodmi v metroch:",
       "positiveDistance": "Zadajte kladnú vzdialenosť.",
