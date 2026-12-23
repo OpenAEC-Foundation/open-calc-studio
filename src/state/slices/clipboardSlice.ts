@@ -15,9 +15,8 @@ export interface ClipboardSlice {
   clipboardMode: 'copy' | 'cut' | null;
   /** Document the rows were cut from: a cut-paste in another document removes them there. */
   clipboardSourceDocumentId: string | null;
-  /** The clipboard holds rows or cells, never both: the last copy counts. */
+  /** The clipboard holds rows or cells, never both: the last copy counts. The grid sets it (gridCellActions.ts). */
   clipboardCells: CellClip | null;
-  copyCells: (cells: CellClip) => void;
   copyItems: (items: CostItem[]) => void;
   cutItems: (items: CostItem[]) => void;
   pasteItems: () => void;
@@ -80,7 +79,6 @@ export const createClipboardSlice: StateCreator<ClipboardSlice> = (set, get) => 
   clipboardMode: null,
   clipboardSourceDocumentId: null,
   clipboardCells: null,
-  copyCells: (cells) => set({ clipboardCells: cells, clipboardItems: [], clipboardMode: null, clipboardSourceDocumentId: null }),
   copyItems: (items) => set({ clipboardCells: null, clipboardItems: JSON.parse(JSON.stringify(clipboardTree(items, (get() as ClipboardSlice & { items: CostItem[] }).items))), clipboardMode: 'copy', clipboardSourceDocumentId: null }),
   cutItems: (items) => {
     const state = get() as ClipboardSlice & { items: CostItem[]; activeDocumentId?: string };

@@ -70,7 +70,7 @@ function write(rows: { item: CostItem; cells: { column: GridColumn; value: CellV
 export function copyCellRange(): boolean {
   const range = draggedRange();
   if (!range) return false;
-  const { items, schedule, gridView, getGridRows, copyCells } = store();
+  const { items, schedule, gridView, getGridRows } = store();
   const all = gridColumns();
   const { minCol, maxCol } = range;
   const columns = between(minCol, maxCol).map((c) => all.columns[c]).filter(all.shown);
@@ -85,7 +85,11 @@ export function copyCellRange(): boolean {
   };
   const text = rows.map((item) => columns.map((col) => tsvCell(cellClipboardText(item, col, ctx))).join('\t')).join('\n');
   void writeClipboardText(text);
-  copyCells({ text, rows: rows.map((item) => columns.map((col) => readCell(item, col, ctx))) });
+  // In plaats van eerder gekopieerde rijen: het laatst gekopieerde telt.
+  useAppStore.setState({
+    clipboardCells: { text, rows: rows.map((item) => columns.map((col) => readCell(item, col, ctx))) },
+    clipboardItems: [], clipboardMode: null, clipboardSourceDocumentId: null,
+  });
   return true;
 }
 

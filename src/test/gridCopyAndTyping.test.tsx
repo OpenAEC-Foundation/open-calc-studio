@@ -118,12 +118,15 @@ describe('copy and paste', () => {
   });
 
   it('text does not go into a number and the last rows are the end', async () => {
-    await drag([a, 'description'], [b, 'quantity']);
+    await drag([a, 'description'], [b, 'description']);
     await ctrl('c');
     await select(c, 'quantity');
     await ctrl('v');
     expect(quantities()).toEqual([1.23456, 2, 3]);
     expect(steps()).toBe(0);
+    await select(c, 'description');
+    await ctrl('v');
+    expect(childrenOf(post)).toEqual(['A', 'B', 'A']);
   });
 
   it('a block goes to a spreadsheet with full numbers', async () => {
