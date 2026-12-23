@@ -35,7 +35,7 @@ export function measurementSheetFor(
 export async function projectDocumentFor(
   reportView: string,
   items: CostItem[],
-  schedule: Pick<CostSchedule, 'measurementDecimals' | 'currency' | 'country'>,
+  schedule: Pick<CostSchedule, 'measurementDecimals' | 'currency' | 'country' | 'projectProperties'>,
 ): Promise<ProjectDocument | null> {
   if (!isProjectDocumentView(reportView)) return null;
   return buildProjectDocument(reportView, items, schedule, await getReportContext(undefined, schedule.country ?? null));

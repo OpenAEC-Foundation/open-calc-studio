@@ -39,7 +39,7 @@ import { variantCalculatedItems } from "@/services/grid/variantTotals";
 import type { ReportView } from "../../state/slices/uiSlice";
 import type { RibbonCommandId } from "./ribbonCommands";
 import { reportShowsSettlementMarks } from "../../services/project/settlementMarks";
-import { countryHasProjectDocuments, isProjectDocumentView, PROJECT_DOCUMENT_VIEWS, type ProjectDocumentView } from "../../services/report/projectDocumentViews";
+import { isProjectDocumentView, projectDocumentViewsFor, type ProjectDocumentView } from "../../services/report/projectDocumentViews";
 import { useMenuKeyboard } from "../../hooks/useMenuKeyboard";
 
 const REPORT_VIEWS: { value: ReportView; helpId: RibbonCommandId; labelKey: string; icon: string; titleKey: string }[] = [
@@ -64,10 +64,9 @@ export default function RapportageTab() {
   const setSchedule = (patch: Partial<typeof schedule>) => { setScheduleState(patch); const state = useAppStore.getState(); state.updateDocument(state.activeDocumentId, { isModified: true }); };
   const [showLogos, setShowLogos] = useState(false);
   const [showProps, setShowProps] = useState(false);
-  // Spaanse projectdocumenten (#161): één knop met een lijst, alleen bij Spanje en Mexico.
+  // Projectdocumenten: één knop met een lijst. De overzichten (#291) zijn er in elk land,
+  // de Spaanse documenten (#161) alleen bij Spanje en Mexico.
   // De lijst staat in een portal: het lint knipt alles af wat eronder uitsteekt.
-  // Ook als zo'n document nog gekozen is na een landwissel: anders blijft het zonder knop in beeld.
-  const showProjectDocuments = countryHasProjectDocuments(schedule.country) || isProjectDocumentView(reportView);
   const [docsPos, setDocsPos] = useState<{ top: number; left: number } | null>(null);
   const docsWrapRef = useRef<HTMLDivElement>(null);
   const docsMenuRef = useRef<HTMLDivElement>(null);
@@ -102,6 +101,8 @@ export default function RapportageTab() {
     resumen: t('rapportage.docResumen'),
     justificacionPrecios: t('rapportage.docJustificacionPrecios'),
     listadoRecursos: t('rapportage.docListadoRecursos'),
+    largestItems: t('rapportage.docLargestItems'),
+    chapterCosts: t('rapportage.docChapterCosts'),
   };
 
   const handleOutput = async (mode: 'print' | 'export') => {
@@ -169,36 +170,34 @@ export default function RapportageTab() {
           ))}
         </RibbonGroup>
 
-        {showProjectDocuments && (
-          <RibbonGroup label={t('rapportage.projectGroup')}>
-            <div className="ribbon-undo-dropdown-wrap ribbon-docs-wrap" ref={docsWrapRef}>
-              <RibbonButton helpId="reports.projectDocuments"
-                icon={reportProjectDocumentsIcon}
-                label={t('rapportage.projectDocuments')}
-                title={t('rapportage.projectDocumentsTitle')}
-                active={isProjectDocumentView(reportView)}
-                menuOpen={!!docsPos}
-                onClick={toggleDocs}
-              />
-            </div>
-            {docsPos && createPortal(
-              <div className="ribbon-undo-dropdown" ref={docsMenuRef} role="menu" tabIndex={-1} aria-label={t('rapportage.projectDocuments')} onKeyDown={onDocsMenuKeyDown} style={{ position: 'fixed', top: docsPos.top, left: docsPos.left }}>
-                {PROJECT_DOCUMENT_VIEWS.map((view) => (
-                  <button
-                    key={view}
-                    className={`ribbon-undo-dropdown-item${reportView === view ? ' active' : ''}`}
-                    role="menuitemradio"
-                    aria-checked={reportView === view}
-                    onClick={() => { handleViewClick(view); setDocsPos(null); }}
-                  >
-                    {DOC_LABELS[view]}
-                  </button>
-                ))}
-              </div>,
-              document.body,
-            )}
-          </RibbonGroup>
-        )}
+        <RibbonGroup label={t('rapportage.projectGroup')}>
+          <div className="ribbon-undo-dropdown-wrap ribbon-docs-wrap" ref={docsWrapRef}>
+            <RibbonButton helpId="reports.projectDocuments"
+              icon={reportProjectDocumentsIcon}
+              label={t('rapportage.projectDocuments')}
+              title={t('rapportage.projectDocumentsTitle')}
+              active={isProjectDocumentView(reportView)}
+              menuOpen={!!docsPos}
+              onClick={toggleDocs}
+            />
+          </div>
+          {docsPos && createPortal(
+            <div className="ribbon-undo-dropdown" ref={docsMenuRef} role="menu" tabIndex={-1} aria-label={t('rapportage.projectDocuments')} onKeyDown={onDocsMenuKeyDown} style={{ position: 'fixed', top: docsPos.top, left: docsPos.left }}>
+              {projectDocumentViewsFor(schedule.country, reportView).map((view) => (
+                <button
+                  key={view}
+                  className={`ribbon-undo-dropdown-item${reportView === view ? ' active' : ''}`}
+                  role="menuitemradio"
+                  aria-checked={reportView === view}
+                  onClick={() => { handleViewClick(view); setDocsPos(null); }}
+                >
+                  {DOC_LABELS[view]}
+                </button>
+              ))}
+            </div>,
+            document.body,
+          )}
+        </RibbonGroup>
 
         <RibbonGroup label={t('rapportage.display')}>
           <RibbonButton helpId="reports.properties"

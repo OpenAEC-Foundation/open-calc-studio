@@ -1,7 +1,7 @@
 import i18next from 'i18next';
 import { useAppStore } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
-import { countryHasProjectDocuments, isProjectDocumentView } from '@/services/report/projectDocumentViews';
+import { countryHasProjectDocuments } from '@/services/report/projectDocumentViews';
 
 /**
  * Every control of the ribbon that the help search can find (issue #148).
@@ -126,10 +126,11 @@ export const RIBBON_COMMANDS = {
   'reports.ibis': reports(reporting, r('rapportage.viewBouw2')),
   'reports.directie': reports(reporting, r('rapportage.viewDirectie')),
   'reports.afmetingenstaat': reports(reporting, r('rapportage.viewAfmetingenstaat')),
-  // Spaanse projectdocumenten (#161): alleen bij Spanje en Mexico.
+  // De overzichten (#291) zijn er in elk land, de Spaanse documenten (#161) alleen bij Spanje en Mexico.
   'reports.projectDocuments': reports(r('rapportage.projectGroup'), r('rapportage.projectDocuments'), {
-    keywords: words('rapportage.docPresupuestoMediciones', 'rapportage.docCuadroPrecios1', 'rapportage.docCuadroPrecios2'),
-    available: () => countryHasProjectDocuments(useAppStore.getState().schedule?.country) || isProjectDocumentView(useAppStore.getState().reportView),
+    keywords: () => words('rapportage.docListadoRecursos', 'rapportage.docLargestItems', 'rapportage.docChapterCosts',
+      ...(countryHasProjectDocuments(useAppStore.getState().schedule?.country)
+        ? ['rapportage.docPresupuestoMediciones', 'rapportage.docCuadroPrecios1', 'rapportage.docCuadroPrecios2'] : []))(),
   }),
   'reports.properties': reports(reportDisplay, r('rapportage.properties')),
   'reports.pageA4': reports(reportDisplay, literal('A4')),

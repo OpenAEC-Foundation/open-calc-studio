@@ -62,10 +62,11 @@ describe('more project documents (#161)', () => {
     { id: 'b', description: 'Zanja sur', count: 1, length: 9.5, width: 0.6, height: 0.8 },
   ];
 
-  it('lists all eight documents in the Spanish order', () => {
+  it('lists the eight documents in the Spanish order, then the overviews', () => {
     expect(PROJECT_DOCUMENT_VIEWS).toEqual([
       'mediciones', 'presupuestoMediciones', 'presupuesto', 'resumen',
       'cuadroPrecios1', 'cuadroPrecios2', 'justificacionPrecios', 'listadoRecursos',
+      'largestItems', 'chapterCosts',
     ]);
   });
 

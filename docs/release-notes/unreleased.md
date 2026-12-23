@@ -105,6 +105,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 - **Open in nieuw venster op Linux** (#218): werkt nu ook voor een begroting die
   nog niet is opgeslagen; er gebeurde niets. Op elk systeem krijgt zo'n venster
   een eigen bestand, ook als een eerdere begroting dezelfde naam had.
+- **Overzichten voor elk land** (#291): de knop **Projectdocumenten** op het
+  tabblad Rapportage staat er nu bij elke begroting, met de **Middelenlijst**
+  (alle middelen per soort opgeteld), **Grootste posten** (van groot naar klein,
+  met aandeel en opgeteld aandeel) en **Kosten per hoofdstuk** (met het bedrag
+  per m² als het kengetal BVO is ingevuld). Elk overzicht telt op tot de
+  directe kosten. De Spaanse documenten blijven alleen bij Spanje en Mexico.
 - **Kolom Verrekenbaarheid voluit:** in het raster (UI-1) heette de kolom met
   V/A/N/F "Verr." en was hij zo smal dat je alleen "V…" zag. De kop staat nu
   voluit, in elke taal, en de kolom is standaard breed genoeg.

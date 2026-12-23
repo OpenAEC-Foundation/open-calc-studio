@@ -2,7 +2,7 @@
 title: Rapporten, afdrukken en PDF
 section: reports
 order: 10
-keywords: afdrukken, printen, pdf, rapport, rapportage, papier, a4, a3, liggend, staand, logo, koptekst, aanneemsom, inschrijfstaat, werkomschrijving, taal, afmetingenstaat, projectdocumenten, presupuesto, cuadro de precios, prijzenlijst, resumen, justificación de precios, listado de recursos, mediciones, prijsverantwoording, middelenlijst, spanje, mexico
+keywords: afdrukken, printen, pdf, rapport, rapportage, papier, a4, a3, liggend, staand, logo, koptekst, aanneemsom, inschrijfstaat, werkomschrijving, taal, afmetingenstaat, projectdocumenten, presupuesto, cuadro de precios, prijzenlijst, resumen, justificación de precios, listado de recursos, mediciones, prijsverantwoording, middelenlijst, grootste posten, kosten per hoofdstuk, kosten per m2, spanje, mexico
 ---
 
 Met rapporten maak je van je begroting documenten voor anderen: een aanneemsom voor de opdrachtgever, een werkomschrijving zonder bedragen, een inschrijfstaat of een afmetingenstaat. Je kiest het soort rapport, bekijkt het op het scherm en drukt het af of slaat het op als PDF.
@@ -24,9 +24,23 @@ Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport d
 
 Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Zie [Varianten](help:variants).
 
-### Projectdocumenten voor Spanje en Mexico
+### Projectdocumenten
 
-Is het land van de begroting Spanje of Mexico, dan staat in de groep **Project** de knop **Projectdocumenten**. Die opent een lijst:
+In de groep **Project** opent de knop **Projectdocumenten** een lijst met overzichten:
+
+| Overzicht | Wat het toont |
+| --- | --- |
+| **Middelenlijst** | Alle middelen van de begroting bij elkaar, per soort (arbeid, materieel, materiaal, overig); gelijke middelen tellen op |
+| **Grootste posten** | De posten van groot naar klein, met bedrag, aandeel en opgeteld aandeel |
+| **Kosten per hoofdstuk** | Per hoofdstuk het bedrag en het aandeel, en het bedrag per m² |
+
+Elk overzicht telt op tot de directe kosten: het totaal van de begroting zonder opslagen en btw. Een prijs op de post zelf en opslagregels in een post (een percentage over de regels erboven) zijn geen middel; de middelenlijst zet die samen op één regel onderaan. Een verschil door afronding staat op de regel **Afronding**.
+
+Het bedrag per m² verschijnt als bij **Projectgegevens** het kengetal **BVO** (bruto vloeroppervlak) is ingevuld.
+
+### Documenten voor Spanje en Mexico
+
+Is het land van de begroting Spanje of Mexico, dan staan in dezelfde lijst ook deze documenten:
 
 | Document | Wat het toont |
 | --- | --- |
@@ -37,9 +51,8 @@ Is het land van de begroting Spanje of Mexico, dan staat in de groep **Project**
 | **Prijzenlijst nr. 1** (*Cuadro de precios nº 1*) | De eenheidsprijs van elke post in cijfers en in letters, in het Spaans |
 | **Prijzenlijst nr. 2** (*Cuadro de precios nº 2*) | De eenheidsprijs van elke post verdeeld over loon, materieel, materiaal en de rest |
 | **Prijsverantwoording** (*Justificación de precios*) | Per post de regels waaruit de prijs bestaat, per eenheid: hoeveelheid × prijs = bedrag, opgeteld tot de eenheidsprijs |
-| **Middelenlijst** (*Listado de recursos*) | Alle middelen van de begroting bij elkaar, per soort (arbeid, materieel, materiaal, overig); gelijke middelen tellen op |
 
-Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal. Opslagregels in een post (zoals *medios auxiliares*) staan wel in de prijsverantwoording, maar niet in de middelenlijst.
+Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal. De middelenlijst heet in het Spaans *Listado de recursos*.
 
 ## Instellingen
 
