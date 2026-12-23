@@ -94,7 +94,9 @@
     "resourceType": "Rodzaj",
     "resourceTypeTitle": "Pokaż lub ukryj kolumnę Rodzaj",
     "costRecipe": "Receptura kosztowa",
-    "costRecipeTitle": "Oblicz koszt jednego elementu budowlanego na podstawie jego wymiarów i wstaw go do kosztorysu"
+    "costRecipeTitle": "Oblicz koszt jednego elementu budowlanego na podstawie jego wymiarów i wstaw go do kosztorysu",
+    "resourcePrices": "Ceny zasobów",
+    "resourcePricesTitle": "Zmień cenę zasobu jeden raz dla całego kosztorysu"
   },
   "budget": {
     "rows": "Wiersze",

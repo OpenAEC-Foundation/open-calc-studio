@@ -92,7 +92,9 @@
     "resourceType": "Laji",
     "resourceTypeTitle": "Näytä tai piilota sarake Laji",
     "costRecipe": "Kustannusresepti",
-    "costRecipeTitle": "Laske yhden rakennusosan kustannukset sen mitoista ja lisää se kustannusarvioon"
+    "costRecipeTitle": "Laske yhden rakennusosan kustannukset sen mitoista ja lisää se kustannusarvioon",
+    "resourcePrices": "Hinnat panoksittain",
+    "resourcePricesTitle": "Muuta panoksen hinta kerralla koko laskelmaan"
   },
   "budget": {
     "rows": "Rivit",

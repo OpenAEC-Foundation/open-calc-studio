@@ -93,7 +93,9 @@
     "resourceType": "Tip cost",
     "resourceTypeTitle": "Afișează sau ascunde coloana Tip cost",
     "costRecipe": "Rețetă de cost",
-    "costRecipeTitle": "Calculează costul unui element de construcție din dimensiunile sale și îl plasează în deviz"
+    "costRecipeTitle": "Calculează costul unui element de construcție din dimensiunile sale și îl plasează în deviz",
+    "resourcePrices": "Prețuri pe resursă",
+    "resourcePricesTitle": "Modifică prețul unei resurse o singură dată pentru tot devizul"
   },
   "budget": {
     "rows": "Rânduri",

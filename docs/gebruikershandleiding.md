@@ -494,6 +494,10 @@ Dit kan ook via **Bestand › Importeren**, onder **Prijsbibliotheek**.
 
 Dit verandert alle prijzen in de begroting: prijs per middel, materiaal en arbeid. De staartpercentages blijven gelijk, en je kunt het ongedaan maken.
 
+### De prijs van één middel overal wijzigen
+
+Staat hetzelfde middel in veel posten, klik dan op het tabblad **Begroting** op **Prijzen per middel**. Elk middel staat één keer in de lijst, met het aantal regels, de totale hoeveelheid en de prijs. Typ een **Nieuwe prijs**, bekijk het nieuwe totaal onder de lijst en klik op **Toepassen**: alle regels met dat middel en die prijs veranderen, en je maakt het in één stap ongedaan. Regels met dezelfde code, omschrijving en eenheid maar een andere prijs zijn een eigen middel. Een prijs uit een bibliotheek wordt je eigen prijs, net als bij typen in het raster. Regels met een tariefgroep of eigen uurloon staan er niet bij: de tarieven van de groepen wijzig je bij **Uren & opslagen**, de rest op de regel zelf. Een prijs op de begrotingspost zelf staat er ook niet bij. Met varianten veranderen alleen de regels van de gekozen variant; een regel die andere varianten ook gebruiken, verandert daar mee.
+
 ### Een bouwdeel uitrekenen met een kostenrecept
 
 Een kostenrecept rekent de kosten van één bouwdeel uit zijn maten, bijvoorbeeld een houten balklaag of een paal.

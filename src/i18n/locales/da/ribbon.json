@@ -92,7 +92,9 @@
     "resourceType": "Art",
     "resourceTypeTitle": "Vis eller skjul kolonnen Art",
     "costRecipe": "Omkostningsopskrift",
-    "costRecipeTitle": "Beregn omkostningerne for én bygningsdel ud fra dens mål, og indsæt den i budgettet"
+    "costRecipeTitle": "Beregn omkostningerne for én bygningsdel ud fra dens mål, og indsæt den i budgettet",
+    "resourcePrices": "Priser pr. ressource",
+    "resourcePricesTitle": "Ret prisen på en ressource én gang for hele kalkulationen"
   },
   "budget": {
     "rows": "Linjer",

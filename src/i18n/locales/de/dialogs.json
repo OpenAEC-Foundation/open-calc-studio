@@ -142,5 +142,16 @@
     "insertVariants": "Varianten als Kalkulationsvarianten einfügen",
     "undoInsert": "Kostenrezept: {{name}}",
     "undoInsertVariants": "Kostenrezept: {{name}}, {{count}} Varianten"
+  },
+  "resourcePrices": {
+    "intro": "Geben Sie einen neuen Preis ein. Er gilt für jede Zeile mit dieser Ressource und diesem Preis.",
+    "filter": "Nach Code oder Beschreibung filtern",
+    "lines": "Zeilen",
+    "totalQuantity": "Gesamtmenge",
+    "newPrice": "Neuer Preis",
+    "changing": "Zeilen, die sich ändern: {{n}}",
+    "wageLines": "Nicht in dieser Liste: Zeilen mit Lohngruppe oder eigenem Stundenlohn ({{n}}). Die Sätze der Gruppen ändern Sie unter Stunden & Zuschläge, den Rest in der Zeile selbst.",
+    "variants": "Nur die Zeilen der gewählten Variante ändern sich. Zeilen, die andere Varianten mitbenutzen, ändern sich dort auch.",
+    "skipped": "Geänderte Zeilen: {{changed}}. Unverändert, weil sie sich änderten, während dieses Fenster offen war: {{skipped}}."
   }
 }

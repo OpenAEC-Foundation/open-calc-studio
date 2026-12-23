@@ -92,7 +92,9 @@
     "resourceType": "成本类型",
     "resourceTypeTitle": "显示或隐藏“成本类型”列",
     "costRecipe": "成本配方",
-    "costRecipeTitle": "根据尺寸计算一个建筑构件的成本并放入预算"
+    "costRecipeTitle": "根据尺寸计算一个建筑构件的成本并放入预算",
+    "resourcePrices": "资源价格",
+    "resourcePricesTitle": "一次更改整个预算中某项资源的价格"
   },
   "budget": {
     "rows": "行",

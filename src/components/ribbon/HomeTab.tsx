@@ -268,6 +268,8 @@ export default function HomeTab() {
             title={t('home.pricesPctTitle')}
             onClick={() => { setPricePct('10'); setShowPriceDialog(true); }}
           />
+          <RibbonButton helpId="home.resourcePrices" icon={resourceTypeIcon} label={t('home.resourcePrices')} title={t('home.resourcePricesTitle')}
+            onClick={() => void runCommand('view.openDialog', { dialog: 'resourcePrices' })} />
         </RibbonGroup>
         <RibbonGroup label={t("home.history")}>
           <RibbonButtonStack>

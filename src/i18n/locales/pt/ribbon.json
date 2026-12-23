@@ -92,7 +92,9 @@
     "resourceType": "Tipo de custo",
     "resourceTypeTitle": "Mostrar ou ocultar a coluna Tipo de custo",
     "costRecipe": "Receita de custo",
-    "costRecipeTitle": "Calcula o custo de um elemento construtivo a partir das suas dimensões e coloca-o no orçamento"
+    "costRecipeTitle": "Calcula o custo de um elemento construtivo a partir das suas dimensões e coloca-o no orçamento",
+    "resourcePrices": "Preços por recurso",
+    "resourcePricesTitle": "Alterar o preço de um recurso uma só vez para todo o orçamento"
   },
   "budget": {
     "rows": "Linhas",

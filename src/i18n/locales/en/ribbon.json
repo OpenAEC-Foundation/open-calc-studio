@@ -92,7 +92,9 @@
     "resourceType": "Cost type",
     "resourceTypeTitle": "Show or hide the Cost type column",
     "costRecipe": "Cost recipe",
-    "costRecipeTitle": "Work out the cost of one building element from its dimensions and place it in the estimate"
+    "costRecipeTitle": "Work out the cost of one building element from its dimensions and place it in the estimate",
+    "resourcePrices": "Resource prices",
+    "resourcePricesTitle": "Change the price of a resource once for the whole estimate"
   },
   "budget": {
     "rows": "Rows",

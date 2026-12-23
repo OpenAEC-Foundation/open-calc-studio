@@ -142,5 +142,16 @@
     "insertVariants": "Masukkan varian sebagai varian anggaran",
     "undoInsert": "Resep biaya: {{name}}",
     "undoInsertVariants": "Resep biaya: {{name}}, {{count}} varian"
+  },
+  "resourcePrices": {
+    "intro": "Ketik harga baru. Harga ini berlaku untuk setiap baris dengan sumber daya dan harga ini.",
+    "filter": "Saring menurut kode atau uraian",
+    "lines": "Baris",
+    "totalQuantity": "Jumlah total",
+    "newPrice": "Harga baru",
+    "changing": "Baris yang berubah: {{n}}",
+    "wageLines": "Tidak ada dalam daftar ini: baris dengan golongan tarif atau upah per jam sendiri ({{n}}). Tarif golongan diubah di Jam & biaya tambahan, sisanya di baris itu sendiri.",
+    "variants": "Hanya baris dari varian yang dipilih yang berubah. Baris yang juga dipakai varian lain ikut berubah di sana.",
+    "skipped": "Baris yang diubah: {{changed}}. Dibiarkan karena berubah saat jendela ini terbuka: {{skipped}}."
   }
 }

@@ -208,6 +208,10 @@ export const commands = [
       articles: list(object({ id: text, code: text, description: text, unit: text, price: { type: 'number', minimum: 0 }, priceDate: text, category: text }, ['id', 'unit', 'price'])) }, ['id', 'currency', 'articles']), 'New prices, instead of those in the libraries.')), ...paged }],
   ['priceUpdate.apply', 'Take over the new prices of a preview for these rows.', { proposalId: text, rowIds: some(text) }, changes],
   ['priceUpdate.discard', 'Drop a preview.', { proposalId: text }],
+  ['resourcePrice.list', 'The resources with their price, every one once: rows of the same kind, code, description, unit and price count together, with the total quantity. With variants: only the one on the screen. Not in it: rows with a labour rate, percentages over the rows above, and the own price of an item.',
+    { search: optional(about(text, 'Words in the code or description.')), ...paged }],
+  ['resourcePrice.set', 'Give resources another price in all their rows at once. Only rows that still have the price of resourcePrice.list change; the id says which. A price from a library becomes a price of your own.',
+    { changes: some(object({ id: about(text, 'From resourcePrice.list. It changes with the price.'), price: number, rowIds: about(some(text), 'Only these rows of the resource. Those that changed meanwhile come back as skippedRowIds.') }, ['id', 'price'])) }, changes],
 
   // Quantities, drawings and models
   ['quantity.getSource', 'Where the quantity of a row comes from.', { rowId: text }],
@@ -253,7 +257,7 @@ export const commands = [
   ['view.setZoom', 'Zoom the whole app, in percent.', { zoom: between(50, 200) }, screen],
   ['view.zoomIn', 'Make the whole app one step larger.', {}, screen],
   ['view.zoomOut', 'Make the whole app one step smaller.', {}, screen],
-  ['view.openDialog', 'Open a window. Not while another one is open: the person may be working in it.', { dialog: oneOf('priceUpdates', 'revisions', 'costRecipe') }, screen],
+  ['view.openDialog', 'Open a window. Not while another one is open: the person may be working in it.', { dialog: oneOf('priceUpdates', 'revisions', 'costRecipe', 'resourcePrices') }, screen],
   ['view.closeDialog', 'Close one of the windows of view.openDialog. What was filled in there and not applied is gone.', {}, screen],
   ['workspace.listLayouts', 'The layouts of the screen, built in and your own.', {}],
   ['workspace.applyLayout', 'Use a layout.', id, screen],

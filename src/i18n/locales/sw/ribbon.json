@@ -92,7 +92,9 @@
     "resourceType": "Aina ya gharama",
     "resourceTypeTitle": "Onyesha au ficha safu ya Aina ya gharama",
     "costRecipe": "Resipi ya gharama",
-    "costRecipeTitle": "Kokotoa gharama ya kipengele kimoja cha jengo kutokana na vipimo vyake na ukiweke kwenye makadirio"
+    "costRecipeTitle": "Kokotoa gharama ya kipengele kimoja cha jengo kutokana na vipimo vyake na ukiweke kwenye makadirio",
+    "resourcePrices": "Bei za rasilimali",
+    "resourcePricesTitle": "Badilisha bei ya rasilimali mara moja kwa makadirio yote"
   },
   "budget": {
     "rows": "Safu",

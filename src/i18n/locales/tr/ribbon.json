@@ -92,7 +92,9 @@
     "resourceType": "Maliyet türü",
     "resourceTypeTitle": "Maliyet türü sütununu göster veya gizle",
     "costRecipe": "Maliyet reçetesi",
-    "costRecipeTitle": "Bir yapı elemanının maliyetini ölçülerinden hesaplar ve keşfe yerleştirir"
+    "costRecipeTitle": "Bir yapı elemanının maliyetini ölçülerinden hesaplar ve keşfe yerleştirir",
+    "resourcePrices": "Kaynak fiyatları",
+    "resourcePricesTitle": "Bir kaynağın fiyatını tüm keşif için tek seferde değiştirin"
   },
   "budget": {
     "rows": "Satırlar",

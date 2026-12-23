@@ -92,7 +92,9 @@
     "resourceType": "Art",
     "resourceTypeTitle": "Spalte Art ein- oder ausblenden",
     "costRecipe": "Kostenrezept",
-    "costRecipeTitle": "Kosten eines Bauteils aus seinen Maßen berechnen und in die Kalkulation einfügen"
+    "costRecipeTitle": "Kosten eines Bauteils aus seinen Maßen berechnen und in die Kalkulation einfügen",
+    "resourcePrices": "Preise je Ressource",
+    "resourcePricesTitle": "Den Preis einer Ressource einmal für die ganze Kalkulation ändern"
   },
   "budget": {
     "rows": "Zeilen",

@@ -28,7 +28,7 @@ function open(tab: ContentTab): void {
 }
 
 /** The windows that a command opens and closes. */
-const DIALOGS = ['priceUpdates', 'revisions', 'costRecipe'] as const;
+const DIALOGS = ['priceUpdates', 'revisions', 'costRecipe', 'resourcePrices'] as const;
 
 function ownLayout(id: string) {
   return byId(store().settings.workspaceLayouts, id, 'layout of your own', 'workspace.listLayouts');

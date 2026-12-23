@@ -142,5 +142,16 @@
     "insertVariants": "将方案作为预算方案放入",
     "undoInsert": "成本配方：{{name}}",
     "undoInsertVariants": "成本配方：{{name}}，{{count}} 个方案"
+  },
+  "resourcePrices": {
+    "intro": "输入新价格。它适用于包含此资源和此价格的每一行。",
+    "filter": "按编码或说明筛选",
+    "lines": "行数",
+    "totalQuantity": "总数量",
+    "newPrice": "新价格",
+    "changing": "将更改的行：{{n}}",
+    "wageLines": "不在此列表中：有费率组或自定时薪的行（{{n}}）。费率组的费率在“工时与取费”中更改，其余在该行中更改。",
+    "variants": "只更改所选方案的行。与其他方案共用的行在那些方案中也会更改。",
+    "skipped": "已更改的行：{{changed}}。因在此窗口打开期间发生变化而保持原样的行：{{skipped}}。"
   }
 }

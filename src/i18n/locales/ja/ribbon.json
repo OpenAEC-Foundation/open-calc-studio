@@ -92,7 +92,9 @@
     "resourceType": "種別",
     "resourceTypeTitle": "種別列の表示・非表示",
     "costRecipe": "コストレシピ",
-    "costRecipeTitle": "1つの建築部位の費用を寸法から算出し、積算に配置します"
+    "costRecipeTitle": "1つの建築部位の費用を寸法から算出し、積算に配置します",
+    "resourcePrices": "資源の価格",
+    "resourcePricesTitle": "資源の価格を見積全体で一度に変更します"
   },
   "budget": {
     "rows": "行",

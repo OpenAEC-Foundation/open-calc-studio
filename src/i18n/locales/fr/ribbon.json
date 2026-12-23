@@ -92,7 +92,9 @@
     "resourceType": "Nature",
     "resourceTypeTitle": "Afficher ou masquer la colonne Nature",
     "costRecipe": "Recette de coût",
-    "costRecipeTitle": "Calcule le coût d'un élément de construction à partir de ses dimensions et le place dans le devis"
+    "costRecipeTitle": "Calcule le coût d'un élément de construction à partir de ses dimensions et le place dans le devis",
+    "resourcePrices": "Prix par ressource",
+    "resourcePricesTitle": "Modifier le prix d’une ressource une seule fois pour tout le devis"
   },
   "budget": {
     "rows": "Lignes",

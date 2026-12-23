@@ -142,5 +142,16 @@
     "insertVariants": "Lägg in varianter som kalkylvarianter",
     "undoInsert": "Kostnadsrecept: {{name}}",
     "undoInsertVariants": "Kostnadsrecept: {{name}}, {{count}} varianter"
+  },
+  "resourcePrices": {
+    "intro": "Skriv ett nytt pris. Det gäller för varje rad med denna resurs och detta pris.",
+    "filter": "Filtrera på kod eller beskrivning",
+    "lines": "Rader",
+    "totalQuantity": "Total mängd",
+    "newPrice": "Nytt pris",
+    "changing": "Rader som ändras: {{n}}",
+    "wageLines": "Inte i listan: rader med lönegrupp eller egen timlön ({{n}}). Gruppernas satser ändras under Timmar och påslag, resten på själva raden.",
+    "variants": "Bara raderna i den valda varianten ändras. Rader som andra varianter också använder ändras även där.",
+    "skipped": "Ändrade rader: {{changed}}. Lämnade som de var, eftersom de ändrades medan fönstret var öppet: {{skipped}}."
   }
 }

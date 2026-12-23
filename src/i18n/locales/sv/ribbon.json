@@ -92,7 +92,9 @@
     "resourceType": "Kostnadstyp",
     "resourceTypeTitle": "Visa eller dölj kolumnen Kostnadstyp",
     "costRecipe": "Kostnadsrecept",
-    "costRecipeTitle": "Räkna ut kostnaden för en byggdel utifrån dess mått och lägg in den i kalkylen"
+    "costRecipeTitle": "Räkna ut kostnaden för en byggdel utifrån dess mått och lägg in den i kalkylen",
+    "resourcePrices": "Priser per resurs",
+    "resourcePricesTitle": "Ändra priset på en resurs en gång för hela kalkylen"
   },
   "budget": {
     "rows": "Rader",

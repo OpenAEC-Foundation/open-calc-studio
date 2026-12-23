@@ -92,7 +92,9 @@
     "resourceType": "Jenis biaya",
     "resourceTypeTitle": "Tampilkan atau sembunyikan kolom Jenis biaya",
     "costRecipe": "Resep biaya",
-    "costRecipeTitle": "Hitung biaya satu elemen bangunan dari ukurannya dan masukkan ke anggaran"
+    "costRecipeTitle": "Hitung biaya satu elemen bangunan dari ukurannya dan masukkan ke anggaran",
+    "resourcePrices": "Harga per sumber daya",
+    "resourcePricesTitle": "Ubah harga sumber daya sekali untuk seluruh estimasi"
   },
   "budget": {
     "rows": "Baris",

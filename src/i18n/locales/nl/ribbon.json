@@ -92,7 +92,9 @@
     "resourceType": "Soort",
     "resourceTypeTitle": "Kolom Soort tonen of verbergen",
     "costRecipe": "Kostenrecept",
-    "costRecipeTitle": "Reken de kosten van één bouwdeel uit zijn maten en zet het in de begroting"
+    "costRecipeTitle": "Reken de kosten van één bouwdeel uit zijn maten en zet het in de begroting",
+    "resourcePrices": "Prijzen per middel",
+    "resourcePricesTitle": "De prijs van een middel één keer wijzigen voor de hele begroting"
   },
   "budget": {
     "rows": "Regels",

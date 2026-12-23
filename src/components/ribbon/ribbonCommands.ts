@@ -95,6 +95,7 @@ export const RIBBON_COMMANDS = {
   'home.priceLibrary': home(prices, () => uiText('pricing.library', 'Price library')),
   'home.costRecipe': home(prices, r('home.costRecipe')),
   'home.pricesPct': home(prices, r('home.pricesPct')),
+  'home.resourcePrices': home(prices, r('home.resourcePrices')),
   'home.undo': home(history, r('home.undo'), { shortcut: ['mod', 'Z'] }),
   'home.undoList': home(history, r('home.undoMultipleTitle')),
   'home.redo': home(history, r('home.redo'), { shortcut: ['mod', 'Y'] }),

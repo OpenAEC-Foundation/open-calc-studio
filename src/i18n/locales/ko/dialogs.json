@@ -142,5 +142,16 @@
     "insertVariants": "대안을 내역서 대안으로 넣기",
     "undoInsert": "비용 레시피: {{name}}",
     "undoInsertVariants": "비용 레시피: {{name}}, 대안 {{count}}개"
+  },
+  "resourcePrices": {
+    "intro": "새 가격을 입력하세요. 이 자원과 이 가격이 있는 모든 행에 적용됩니다.",
+    "filter": "코드 또는 설명으로 필터",
+    "lines": "행 수",
+    "totalQuantity": "총 수량",
+    "newPrice": "새 가격",
+    "changing": "변경될 행: {{n}}",
+    "wageLines": "이 목록에 없음: 노임 등급이나 자체 시급이 있는 행({{n}}). 등급 단가는 공수 및 간접비에서, 나머지는 해당 행에서 직접 변경합니다.",
+    "variants": "선택한 대안의 행만 변경됩니다. 다른 대안과 공유하는 행은 그곳에서도 변경됩니다.",
+    "skipped": "변경된 행: {{changed}}. 이 창이 열려 있는 동안 변경되어 그대로 둔 행: {{skipped}}."
   }
 }

@@ -94,7 +94,9 @@
     "resourceType": "Druh",
     "resourceTypeTitle": "Zobrazit nebo skrýt sloupec Druh",
     "costRecipe": "Nákladový recept",
-    "costRecipeTitle": "Vypočítá náklady jednoho stavebního prvku z jeho rozměrů a vloží jej do rozpočtu"
+    "costRecipeTitle": "Vypočítá náklady jednoho stavebního prvku z jeho rozměrů a vloží jej do rozpočtu",
+    "resourcePrices": "Ceny zdrojů",
+    "resourcePricesTitle": "Změnit cenu zdroje jednou pro celý rozpočet"
   },
   "budget": {
     "rows": "Řádky",

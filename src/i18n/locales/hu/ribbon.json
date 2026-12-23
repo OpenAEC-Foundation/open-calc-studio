@@ -92,7 +92,9 @@
     "resourceType": "Fajta",
     "resourceTypeTitle": "A Fajta oszlop megjelenítése vagy elrejtése",
     "costRecipe": "Költségrecept",
-    "costRecipeTitle": "Egy épületelem költségének kiszámítása a méreteiből és elhelyezése a költségvetésben"
+    "costRecipeTitle": "Egy épületelem költségének kiszámítása a méreteiből és elhelyezése a költségvetésben",
+    "resourcePrices": "Árak erőforrásonként",
+    "resourcePricesTitle": "Egy erőforrás árának módosítása egyszerre az egész költségvetésben"
   },
   "budget": {
     "rows": "Sorok",

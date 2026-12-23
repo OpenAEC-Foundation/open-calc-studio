@@ -94,7 +94,9 @@
     "resourceType": "Druh",
     "resourceTypeTitle": "Zobraziť alebo skryť stĺpec Druh",
     "costRecipe": "Nákladový recept",
-    "costRecipeTitle": "Vypočíta náklady jedného stavebného prvku z jeho rozmerov a vloží ho do rozpočtu"
+    "costRecipeTitle": "Vypočíta náklady jedného stavebného prvku z jeho rozmerov a vloží ho do rozpočtu",
+    "resourcePrices": "Ceny zdrojov",
+    "resourcePricesTitle": "Zmeniť cenu zdroja raz pre celý rozpočet"
   },
   "budget": {
     "rows": "Riadky",

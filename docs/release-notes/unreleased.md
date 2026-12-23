@@ -4,6 +4,11 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **De prijs van een middel één keer wijzigen** (#292): met **Prijzen per middel**
+  op de tab Begroting zie je elk middel één keer, met het aantal regels en de
+  totale hoeveelheid. Typ een nieuwe prijs, bekijk het nieuwe totaal en klik op
+  Toepassen: alle regels met dat middel en die prijs veranderen in één stap. Een
+  assistent doet hetzelfde met `resourcePrice.list` en `resourcePrice.set`.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de

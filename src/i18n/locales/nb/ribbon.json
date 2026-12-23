@@ -92,7 +92,9 @@
     "resourceType": "Kostnadstype",
     "resourceTypeTitle": "Vis eller skjul kolonnen Kostnadstype",
     "costRecipe": "Kostnadsoppskrift",
-    "costRecipeTitle": "Beregn kostnaden for én bygningsdel ut fra målene og sett den inn i kalkylen"
+    "costRecipeTitle": "Beregn kostnaden for én bygningsdel ut fra målene og sett den inn i kalkylen",
+    "resourcePrices": "Priser per ressurs",
+    "resourcePricesTitle": "Endre prisen på en ressurs én gang for hele kalkylen"
   },
   "budget": {
     "rows": "Linjer",

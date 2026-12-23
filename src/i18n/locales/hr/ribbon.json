@@ -93,7 +93,9 @@
     "resourceType": "Vrsta troška",
     "resourceTypeTitle": "Prikaži ili sakrij stupac Vrsta troška",
     "costRecipe": "Troškovni recept",
-    "costRecipeTitle": "Izračunajte trošak jednog građevnog elementa iz njegovih dimenzija i stavite ga u troškovnik"
+    "costRecipeTitle": "Izračunajte trošak jednog građevnog elementa iz njegovih dimenzija i stavite ga u troškovnik",
+    "resourcePrices": "Cijene resursa",
+    "resourcePricesTitle": "Promijeni cijenu resursa jednom za cijeli troškovnik"
   },
   "budget": {
     "rows": "Redci",

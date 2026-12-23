@@ -92,7 +92,9 @@
     "resourceType": "Tipo di costo",
     "resourceTypeTitle": "Mostra o nascondi la colonna Tipo di costo",
     "costRecipe": "Ricetta di costo",
-    "costRecipeTitle": "Calcola il costo di un elemento costruttivo dalle sue dimensioni e lo inserisce nel computo"
+    "costRecipeTitle": "Calcola il costo di un elemento costruttivo dalle sue dimensioni e lo inserisce nel computo",
+    "resourcePrices": "Prezzi per risorsa",
+    "resourcePricesTitle": "Modificare il prezzo di una risorsa una sola volta per tutto il preventivo"
   },
   "budget": {
     "rows": "Righe",

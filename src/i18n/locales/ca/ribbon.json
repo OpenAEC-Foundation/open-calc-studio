@@ -92,7 +92,9 @@
     "resourceType": "Tipus de cost",
     "resourceTypeTitle": "Mostra o amaga la columna Tipus de cost",
     "costRecipe": "Recepta de costos",
-    "costRecipeTitle": "Calcula el cost d'un element constructiu a partir de les dimensions i posa'l al pressupost"
+    "costRecipeTitle": "Calcula el cost d'un element constructiu a partir de les dimensions i posa'l al pressupost",
+    "resourcePrices": "Preus per recurs",
+    "resourcePricesTitle": "Canviar el preu d’un recurs una sola vegada per a tot el pressupost"
   },
   "budget": {
     "rows": "Línies",

@@ -261,6 +261,11 @@
                 "enum": [
                   "revisions"
                 ]
+              },
+              {
+                "enum": [
+                  "resourcePrices"
+                ]
               }
             ]
           }

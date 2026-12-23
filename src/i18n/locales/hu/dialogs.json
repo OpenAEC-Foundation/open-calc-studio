@@ -142,5 +142,16 @@
     "insertVariants": "Változatok elhelyezése költségvetés-változatként",
     "undoInsert": "Költségrecept: {{name}}",
     "undoInsertVariants": "Költségrecept: {{name}}, {{count}} változat"
+  },
+  "resourcePrices": {
+    "intro": "Írjon be egy új árat. Minden sorra érvényes, amelyben ez az erőforrás és ez az ár szerepel.",
+    "filter": "Szűrés kód vagy leírás szerint",
+    "lines": "Sorok",
+    "totalQuantity": "Teljes mennyiség",
+    "newPrice": "Új ár",
+    "changing": "Változó sorok: {{n}}",
+    "wageLines": "Nincsenek a listában: a bércsoporttal vagy saját órabérrel rendelkező sorok ({{n}}). A csoportok bérét az Órák és felárak résznél, a többit magában a sorban módosíthatja.",
+    "variants": "Csak a kiválasztott változat sorai módosulnak. A más változatokkal közös sorok ott is módosulnak.",
+    "skipped": "Módosított sorok: {{changed}}. Változatlanul maradtak, mert módosultak, amíg ez az ablak nyitva volt: {{skipped}}."
   }
 }

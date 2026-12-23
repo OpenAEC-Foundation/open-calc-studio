@@ -92,7 +92,9 @@
     "resourceType": "Jenis kos",
     "resourceTypeTitle": "Tunjuk atau sembunyikan lajur Jenis kos",
     "costRecipe": "Resipi kos",
-    "costRecipeTitle": "Kira kos satu elemen bangunan daripada dimensinya dan letakkannya dalam anggaran"
+    "costRecipeTitle": "Kira kos satu elemen bangunan daripada dimensinya dan letakkannya dalam anggaran",
+    "resourcePrices": "Harga mengikut sumber",
+    "resourcePricesTitle": "Ubah harga sumber sekali untuk seluruh anggaran"
   },
   "budget": {
     "rows": "Baris",
