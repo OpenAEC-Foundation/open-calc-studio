@@ -42,9 +42,7 @@ Werkt iets niet zoals je verwacht? Zoek je probleem hieronder op. Kom je er niet
 
 **Opslaan geeft een foutmelding dat het bestand alleen-lezen is.** Gebruik **Bestand › Opslaan als** en bewaar het onder een andere naam of in een andere map.
 
-**Opslaan vraagt om een bestandsnaam, terwijl de begroting al een naam heeft.** De begroting komt uit een geïmporteerd bestand of uit een ouder `.ifcCalc`- of `.ocs`-bestand. Het programma laat dat bestand zoals het is en vraagt om een nieuw `.ifcx`-bestand. Zie [Opslaan, openen en herstellen](help:save-and-recover).
-
-**Opslaan stopt met de melding dat gegevens verloren zouden gaan.** De melding noemt de gegevens die niet in het `.ifcx`-bestand passen. Er is geen bestand gewijzigd en je begroting staat nog open. Stuur ons de melding via **Feedback verzenden** en bewaar het oorspronkelijke bestand.
+**Opslaan vraagt om een bestandsnaam, terwijl de begroting al een naam heeft.** De begroting komt uit een geïmporteerd bestand. Het programma overschrijft dat bestand nooit en vraagt om een nieuw `.ifcCalc`-bestand.
 
 **Een recent bestand gaat niet open.** Het is verplaatst, hernoemd of verwijderd. Open het met **Bestand › Openen** vanaf de nieuwe plek.
 

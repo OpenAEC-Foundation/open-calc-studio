@@ -1,15 +1,15 @@
 {
-  "test/fixtures/legacy/voorbeeld.ifcCalc": {
+  "src/data/samples/voorbeeld.ifcCalc": {
     "lines": 21,
     "grand": 27059,
     "hash": "0a58c61173d708ec1acea02ec0255e4248cd5bc7686f66c80a1f670f720c5ff9"
   },
-  "test/fixtures/legacy/sample-en.ifcCalc": {
+  "src/data/samples/sample-en.ifcCalc": {
     "lines": 31,
     "grand": 39039.442443,
     "hash": "af599311500d710c7dfbac7252bd7d98d94b71a32c43837289ab72655b6b2ae0"
   },
-  "test/fixtures/legacy/sample-pt.ifcCalc": {
+  "src/data/samples/sample-pt.ifcCalc": {
     "lines": 31,
     "grand": 39039.442443,
     "hash": "af599311500d710c7dfbac7252bd7d98d94b71a32c43837289ab72655b6b2ae0"

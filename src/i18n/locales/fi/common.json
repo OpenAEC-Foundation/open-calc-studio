@@ -948,8 +948,7 @@
       "openFailed": "Tiedostoa ei voi avata: {{error}}",
       "reading": "Luetaan {{name}}…",
       "ifcxNoEstimate": "Tässä tiedostossa ei ole vielä kustannusarviota. Laatimasi arvio tallennetaan siihen, ja kaikki tiedostossa jo oleva säilyy.",
-      "ifcxNotKept": "Ei tallennettu: nämä tiedot katoaisivat .ifcx-tiedostosta: {{fields}}. Yhtään tiedostoa ei ole muutettu.",
-      "ifcxNameOnly": "Kustannusarvio tallennetaan .ifcx-tiedostona. Valitse nimi, jonka lopussa on .ifcx.",
+      "ifcxNotKept": "Ei tallennettu: tämän .ifcx-tiedoston muiden ohjelmien tiedot katoaisivat. Valitse Tallenna nimellä ja .ifcCalc.",
       "ifcxIncomplete": "Tämä IFCX-tiedosto on puutteellinen: siinä on osia kustannusarviosta, mutta ei itse arviota.",
       "ifcxChanged": "Ei tallennettu: toinen ohjelma on muuttanut tämän tiedoston kustannusarviota avaamisen jälkeen. Tallenna oma versiosi toisella nimellä."
     },

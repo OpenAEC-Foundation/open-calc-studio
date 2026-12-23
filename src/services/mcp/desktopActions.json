@@ -11207,15 +11207,6 @@
               "email": {
                 "type": "string"
               },
-              "kvk": {
-                "type": "string"
-              },
-              "btw": {
-                "type": "string"
-              },
-              "iban": {
-                "type": "string"
-              },
               "logoLeft": {
                 "type": "string"
               },
