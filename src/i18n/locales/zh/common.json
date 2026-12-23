@@ -431,7 +431,13 @@
     "explain": "像 git 分支树一样创建方案。预算中的每一行都可归属某个方案。双击名称即可重命名。",
     "empty": "暂无方案。点击下方创建“main”。",
     "createMain": "+ 创建主分支",
-    "assign": "分配到方案（包括子行）"
+    "assign": "分配到方案（包括子行）",
+    "incorporate": "采用",
+    "incorporateTitle": "将此选项纳入预算：其行移至 main，同一组中的其他选项连同其行一并删除。",
+    "incorporateConfirm": "将“{{name}}”纳入预算？移至 main 的行：{{moved}}。",
+    "incorporateDiscard": "连同其行一并删除：{{names}}。删除的行：{{deleted}}。",
+    "incorporateUndo": "可按 Ctrl+Z 撤销。",
+    "incorporateUndoLabel": "将选项纳入预算"
   },
   "projectInfo": {
     "title": "项目信息",

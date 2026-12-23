@@ -431,7 +431,13 @@
     "explain": "Erstellen Sie Varianten wie einen Git-Baum. Jede Zeile der Kalkulation lässt sich einer Variante zuordnen. Doppelklicken Sie auf einen Namen, um ihn umzubenennen.",
     "empty": "Noch keine Varianten. Klicken Sie unten, um „main“ anzulegen.",
     "createMain": "+ Haupt-Branch anlegen",
-    "assign": "Variante zuweisen (einschließlich untergeordneter Zeilen)"
+    "assign": "Variante zuweisen (einschließlich untergeordneter Zeilen)",
+    "incorporate": "Übernehmen",
+    "incorporateTitle": "Diese Option in die Kalkulation übernehmen: ihre Zeilen gehen nach main, die anderen Optionen desselben Sets werden mit ihren Zeilen entfernt.",
+    "incorporateConfirm": "'{{name}}' in die Kalkulation übernehmen? Zeilen, die nach main gehen: {{moved}}.",
+    "incorporateDiscard": "Mit ihren Zeilen entfernt: {{names}}. Gelöschte Zeilen: {{deleted}}.",
+    "incorporateUndo": "Mit Strg+Z rückgängig machen.",
+    "incorporateUndoLabel": "Option in die Kalkulation übernehmen"
   },
   "projectInfo": {
     "title": "Projektdaten",

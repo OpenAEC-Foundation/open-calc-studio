@@ -431,7 +431,13 @@
     "explain": "Opprett varianter som et git-tre. Hver linje i kalkylen kan tilordnes en variant. Dobbeltklikk på et navn for å endre det.",
     "empty": "Ingen varianter ennå. Klikk nedenfor for å opprette «main».",
     "createMain": "+ Opprett hovedgren",
-    "assign": "Tilordne variant (inkludert underliggende rader)"
+    "assign": "Tilordne variant (inkludert underliggende rader)",
+    "incorporate": "Velg",
+    "incorporateTitle": "Ta med dette alternativet i kalkylen: radene flyttes til main, og de andre alternativene i samme sett fjernes med radene sine.",
+    "incorporateConfirm": "Ta med '{{name}}' i kalkylen? Rader som flyttes til main: {{moved}}.",
+    "incorporateDiscard": "Fjernes med radene sine: {{names}}. Slettede rader: {{deleted}}.",
+    "incorporateUndo": "Du kan angre med Ctrl+Z.",
+    "incorporateUndoLabel": "Ta med alternativ i kalkylen"
   },
   "projectInfo": {
     "title": "Prosjektopplysninger",

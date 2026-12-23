@@ -431,7 +431,13 @@
     "explain": "Cree variantes como en un árbol de git. Cada línea del presupuesto puede asignarse a una variante. Haga doble clic en un nombre para cambiarlo.",
     "empty": "Todavía no hay variantes. Haga clic abajo para crear la variante principal.",
     "createMain": "+ Crear rama principal",
-    "assign": "Asignar a variante (incluidas las filas secundarias)"
+    "assign": "Asignar a variante (incluidas las filas secundarias)",
+    "incorporate": "Incorporar",
+    "incorporateTitle": "Incorporar esta opción al presupuesto: sus líneas pasan a main y las demás opciones del mismo conjunto se descartan con sus líneas.",
+    "incorporateConfirm": "¿Incorporar «{{name}}» al presupuesto? Líneas que pasan a main: {{moved}}.",
+    "incorporateDiscard": "Se descartan con sus líneas: {{names}}. Líneas borradas: {{deleted}}.",
+    "incorporateUndo": "Se puede deshacer con Ctrl+Z.",
+    "incorporateUndoLabel": "Incorporar opción al presupuesto"
   },
   "projectInfo": {
     "title": "Datos del proyecto",

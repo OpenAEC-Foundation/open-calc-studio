@@ -5,6 +5,7 @@ import { effectiveTarieven } from '@/services/calculation/calculator';
 import { normHours, regelHours } from '@/services/calculation/labourHours';
 import { markupBlocks } from '@/services/calculation/markupBlocks';
 import { hasContractInfo, readContractInfo } from '@/services/contract/contractInfo';
+import { planIncorporation } from '@/services/grid/branchIncorporation';
 import { estimateTotals } from '@/services/grid/estimateTotals';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { MEASUREMENT_DECIMALS, measurementDecimalsOf } from '@/services/measurement/measurementLines';
@@ -275,6 +276,19 @@ export const estimateHandlers: Handlers = {
     store().removeBranch(id);
     const after = variants();
     return { removedIds: before.filter(old => !after.variants.some(left => left.id === old.id)).map(old => old.id), activeId: after.activeId, totalWithoutVat: total() };
+  },
+  'variant.incorporate': ({ id }: { id: string }) => {
+    variantsOn();
+    notMain(id, 'added to the estimate');
+    variant(id);
+    const { items, schedule } = store();
+    const plan = planIncorporation(items, schedule.branches ?? [], id)
+      ?? fail(`${id} has options on top of it; add one of those options instead.`);
+    const gone = new Set([...plan.incorporated, ...plan.discarded]);
+    store().setItems(plan.items);
+    // The variant on the screen is gone: show main, which now holds the chosen option.
+    store().setSchedule({ branches: plan.branches, ...(gone.has(schedule.activeBranchId ?? '') ? { activeBranchId: 'main' } : {}) });
+    return { movedRowIds: plan.movedIds, deletedRowIds: plan.deletedIds, removedIds: [...plan.incorporated, ...plan.discarded], totalWithoutVat: total() };
   },
   'variant.activate': ({ id }: { id?: string }) => {
     variantsOn();

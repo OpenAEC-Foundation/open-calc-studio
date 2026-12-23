@@ -431,7 +431,13 @@
     "explain": "Git ağacı gibi varyantlar oluşturun. Keşifteki her satır bir varyanta atanabilir. Adı değiştirmek için çift tıklayın.",
     "empty": "Henüz varyant yok. 'main' oluşturmak için aşağıya tıklayın.",
     "createMain": "+ Ana dalı oluştur",
-    "assign": "Varyanta ata (alt satırlar dahil)"
+    "assign": "Varyanta ata (alt satırlar dahil)",
+    "incorporate": "Benimse",
+    "incorporateTitle": "Bu seçeneği keşife ekle: satırları main'e geçer, aynı kümedeki diğer seçenekler satırlarıyla birlikte kaldırılır.",
+    "incorporateConfirm": "'{{name}}' keşife eklensin mi? main'e geçen satırlar: {{moved}}.",
+    "incorporateDiscard": "Satırlarıyla birlikte kaldırılanlar: {{names}}. Silinen satırlar: {{deleted}}.",
+    "incorporateUndo": "Ctrl+Z ile geri alabilirsiniz.",
+    "incorporateUndoLabel": "Seçeneği keşife ekle"
   },
   "projectInfo": {
     "title": "Proje bilgileri",

@@ -496,7 +496,13 @@
     "explain": "Create variants like a git tree. Every row in the estimate can be assigned to a variant. Double-click a name to rename it.",
     "empty": "No variants yet. Click below to create 'main'.",
     "createMain": "+ Create main branch",
-    "assign": "Assign to variant (including child rows)"
+    "assign": "Assign to variant (including child rows)",
+    "incorporate": "Adopt",
+    "incorporateTitle": "Add this option to the estimate: its rows go to main, and the other options of the same set are removed with their rows.",
+    "incorporateConfirm": "Add '{{name}}' to the estimate? Rows that move to main: {{moved}}.",
+    "incorporateDiscard": "Removed with their rows: {{names}}. Rows deleted: {{deleted}}.",
+    "incorporateUndo": "You can undo this with Ctrl+Z.",
+    "incorporateUndoLabel": "Add option to the estimate"
   },
   "projectInfo": {
     "title": "Project details",

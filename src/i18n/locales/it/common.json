@@ -431,7 +431,13 @@
     "explain": "Crea varianti come un albero git. Ogni riga del computo può essere assegnata a una variante. Fai doppio clic su un nome per rinominarlo.",
     "empty": "Nessuna variante. Fai clic qui sotto per creare «main».",
     "createMain": "+ Crea il ramo principale",
-    "assign": "Assegna alla variante (incluse le righe subordinate)"
+    "assign": "Assegna alla variante (incluse le righe subordinate)",
+    "incorporate": "Adotta",
+    "incorporateTitle": "Adotta questa opzione nel preventivo: le sue righe passano a main, le altre opzioni dello stesso gruppo vengono rimosse con le loro righe.",
+    "incorporateConfirm": "Adottare '{{name}}' nel preventivo? Righe che passano a main: {{moved}}.",
+    "incorporateDiscard": "Rimosse con le loro righe: {{names}}. Righe eliminate: {{deleted}}.",
+    "incorporateUndo": "Puoi annullare con Ctrl+Z.",
+    "incorporateUndoLabel": "Adotta opzione nel preventivo"
   },
   "projectInfo": {
     "title": "Dati del progetto",

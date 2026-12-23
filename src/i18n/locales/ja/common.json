@@ -431,7 +431,13 @@
     "explain": "git のツリーのようにバリアントを作成できます。積算の各行をバリアントに割り当てられます。名前をダブルクリックすると変更できます。",
     "empty": "バリアントがありません。下をクリックして「main」を作成してください。",
     "createMain": "+ main ブランチを作成",
-    "assign": "バリアントに割り当て（子行を含む）"
+    "assign": "バリアントに割り当て（子行を含む）",
+    "incorporate": "採用",
+    "incorporateTitle": "このオプションを見積に採用します。行は main に移り、同じセットの他のオプションは行ごと削除されます。",
+    "incorporateConfirm": "「{{name}}」を見積に採用しますか？main に移る行: {{moved}}。",
+    "incorporateDiscard": "行ごと削除: {{names}}。削除される行: {{deleted}}。",
+    "incorporateUndo": "Ctrl+Z で元に戻せます。",
+    "incorporateUndoLabel": "オプションを見積に採用"
   },
   "projectInfo": {
     "title": "工事情報",

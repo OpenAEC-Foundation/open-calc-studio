@@ -431,7 +431,13 @@
     "explain": "Creeu variants com en un arbre de git. Cada línia del pressupost es pot assignar a una variant. Feu doble clic en un nom per canviar-lo.",
     "empty": "Encara no hi ha variants. Feu clic a sota per crear «main».",
     "createMain": "+ Crea la branca principal",
-    "assign": "Assigna a la variant (incloses les files secundàries)"
+    "assign": "Assigna a la variant (incloses les files secundàries)",
+    "incorporate": "Incorporar",
+    "incorporateTitle": "Incorpora aquesta opció al pressupost: les seves línies passen a main i les altres opcions del mateix conjunt es descarten amb les seves línies.",
+    "incorporateConfirm": "Incorporar «{{name}}» al pressupost? Línies que passen a main: {{moved}}.",
+    "incorporateDiscard": "Es descarten amb les seves línies: {{names}}. Línies esborrades: {{deleted}}.",
+    "incorporateUndo": "Es pot desfer amb Ctrl+Z.",
+    "incorporateUndoLabel": "Incorporar opció al pressupost"
   },
   "projectInfo": {
     "title": "Dades del projecte",

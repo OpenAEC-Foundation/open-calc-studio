@@ -431,7 +431,13 @@
     "explain": "Créez des variantes comme un arbre git. Chaque ligne du devis peut être affectée à une variante. Double-cliquez sur un nom pour le renommer.",
     "empty": "Aucune variante. Cliquez ci-dessous pour créer « main ».",
     "createMain": "+ Créer la branche principale",
-    "assign": "Affecter à une variante (avec les lignes enfants)"
+    "assign": "Affecter à une variante (avec les lignes enfants)",
+    "incorporate": "Retenir",
+    "incorporateTitle": "Retenir cette option dans le devis : ses lignes passent dans main, les autres options du même ensemble sont supprimées avec leurs lignes.",
+    "incorporateConfirm": "Retenir « {{name}} » dans le devis ? Lignes qui passent dans main : {{moved}}.",
+    "incorporateDiscard": "Supprimées avec leurs lignes : {{names}}. Lignes supprimées : {{deleted}}.",
+    "incorporateUndo": "Ctrl+Z permet d'annuler.",
+    "incorporateUndoLabel": "Retenir l'option dans le devis"
   },
   "projectInfo": {
     "title": "Informations du projet",

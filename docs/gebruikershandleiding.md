@@ -642,6 +642,7 @@ Klik nog eens op **Varianten** om ze weer uit te zetten.
 - Klik in het paneel **Eigenschappen** op **+** naast een variant om een sub-variant toe te voegen, typ de naam en druk op `Enter`.
 - Dubbelklik op een naam om die te wijzigen. Met **✕** verwijder je een variant met al zijn sub-varianten.
 - **Optieset** op het tabblad **Begroting** maakt in één klik een groep met twee opties, die je daarna een eigen naam geeft.
+- **Opnemen** naast een optie maakt die optie definitief: haar rijen gaan naar **main**, en de andere opties van dezelfde set verdwijnen met hun rijen. Bij een optieset zelf staat de knop niet; daar kies je eerst één optie. Ongedaan maken kan met `Ctrl+Z`.
 
 ### Een variant kiezen
 

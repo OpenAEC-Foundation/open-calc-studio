@@ -431,7 +431,13 @@
     "explain": "Cipta varian seperti pokok git. Setiap baris dalam anggaran boleh diumpukkan kepada satu varian. Klik dua kali pada nama untuk menamakannya semula.",
     "empty": "Belum ada varian. Klik di bawah untuk mencipta 'main'.",
     "createMain": "+ Cipta cabang utama",
-    "assign": "Tetapkan kepada varian (termasuk baris anak)"
+    "assign": "Tetapkan kepada varian (termasuk baris anak)",
+    "incorporate": "Terima pakai",
+    "incorporateTitle": "Masukkan pilihan ini ke dalam anggaran: barisnya beralih ke main, dan pilihan lain dalam set yang sama dibuang bersama barisnya.",
+    "incorporateConfirm": "Masukkan '{{name}}' ke dalam anggaran? Baris yang beralih ke main: {{moved}}.",
+    "incorporateDiscard": "Dibuang bersama barisnya: {{names}}. Baris dipadam: {{deleted}}.",
+    "incorporateUndo": "Boleh dibuat asal dengan Ctrl+Z.",
+    "incorporateUndoLabel": "Masukkan pilihan ke dalam anggaran"
   },
   "projectInfo": {
     "title": "Maklumat projek",

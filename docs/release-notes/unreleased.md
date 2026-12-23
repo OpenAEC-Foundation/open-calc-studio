@@ -41,6 +41,10 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
 - **Notities groter maken** (#161): het notitieveld in het Eigenschappen-paneel
   kun je nu aan de onderrand groter slepen, handig voor een lange omschrijving
   van een post. Idee van Juan.
+- **Een optie in de begroting opnemen** (#161, idee en eerste versie van Juan):
+  in de variantenboom zet **Opnemen** naast een optie die optie definitief. Haar
+  rijen gaan naar main, de andere opties van dezelfde set verdwijnen met hun rijen.
+  Eén stap terug met Ctrl+Z. De boom is ook compacter, zodat de knoppen in het paneel passen.
 - **Een begroting wordt alleen nog als `.ifcx` opgeslagen** (#244): Opslaan,
   Opslaan als, de download in de browser, de cloud en de MCP-server schrijven geen
   `.ifcCalc` en `.ocs` meer. Oude bestanden openen nog gewoon. De eerste keer opslaan

@@ -465,7 +465,13 @@
     "explain": "Maak varianten zoals een git-tree. Elke regel in de begroting kan aan een variant toegewezen worden. Dubbelklik op een naam om te hernoemen.",
     "empty": "Nog geen varianten. Klik hieronder om 'main' aan te maken.",
     "createMain": "+ main branch aanmaken",
-    "assign": "Toewijzen aan variant (inclusief onderliggende rijen)"
+    "assign": "Toewijzen aan variant (inclusief onderliggende rijen)",
+    "incorporate": "Opnemen",
+    "incorporateTitle": "Deze optie in de begroting opnemen: de rijen gaan naar main, de andere opties van dezelfde set verdwijnen met hun rijen.",
+    "incorporateConfirm": "'{{name}}' in de begroting opnemen? Rijen die naar main gaan: {{moved}}.",
+    "incorporateDiscard": "Verdwijnen met hun rijen: {{names}}. Verwijderde rijen: {{deleted}}.",
+    "incorporateUndo": "Ongedaan maken kan met Ctrl+Z.",
+    "incorporateUndoLabel": "Optie in de begroting opnemen"
   },
   "projectInfo": {
     "title": "Projectgegevens",

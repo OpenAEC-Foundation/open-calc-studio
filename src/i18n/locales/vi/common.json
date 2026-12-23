@@ -431,7 +431,13 @@
     "explain": "Tạo các phương án như một cây git. Mỗi dòng trong dự toán đều có thể gán cho một phương án. Bấm đúp vào tên để đổi tên.",
     "empty": "Chưa có phương án nào. Bấm bên dưới để tạo 'main'.",
     "createMain": "+ Tạo nhánh chính",
-    "assign": "Gán cho phương án (bao gồm các dòng con)"
+    "assign": "Gán cho phương án (bao gồm các dòng con)",
+    "incorporate": "Chấp nhận",
+    "incorporateTitle": "Đưa tùy chọn này vào dự toán: các dòng của nó chuyển sang main, các tùy chọn khác cùng bộ bị xóa cùng các dòng của chúng.",
+    "incorporateConfirm": "Đưa '{{name}}' vào dự toán? Số dòng chuyển sang main: {{moved}}.",
+    "incorporateDiscard": "Bị xóa cùng các dòng: {{names}}. Số dòng đã xóa: {{deleted}}.",
+    "incorporateUndo": "Có thể hoàn tác bằng Ctrl+Z.",
+    "incorporateUndoLabel": "Đưa tùy chọn vào dự toán"
   },
   "projectInfo": {
     "title": "Thông tin dự án",

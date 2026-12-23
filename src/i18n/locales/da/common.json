@@ -431,7 +431,13 @@
     "explain": "Opret varianter som et git-træ. Hver linje i budgettet kan tildeles en variant. Dobbeltklik på et navn for at omdøbe det.",
     "empty": "Ingen varianter endnu. Klik nedenfor for at oprette “main”.",
     "createMain": "+ Opret hovedgren",
-    "assign": "Tildel til variant (inklusive underliggende rækker)"
+    "assign": "Tildel til variant (inklusive underliggende rækker)",
+    "incorporate": "Vælg",
+    "incorporateTitle": "Tag denne mulighed med i overslaget: dens rækker flyttes til main, og de andre muligheder i samme sæt fjernes med deres rækker.",
+    "incorporateConfirm": "Tag '{{name}}' med i overslaget? Rækker der flyttes til main: {{moved}}.",
+    "incorporateDiscard": "Fjernes med deres rækker: {{names}}. Slettede rækker: {{deleted}}.",
+    "incorporateUndo": "Du kan fortryde med Ctrl+Z.",
+    "incorporateUndoLabel": "Tag mulighed med i overslaget"
   },
   "projectInfo": {
     "title": "Projektoplysninger",

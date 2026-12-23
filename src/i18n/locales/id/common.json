@@ -431,7 +431,13 @@
     "explain": "Buat varian seperti pohon git. Setiap baris anggaran dapat ditetapkan ke sebuah varian. Klik ganda pada nama untuk mengganti namanya.",
     "empty": "Belum ada varian. Klik di bawah untuk membuat 'main'.",
     "createMain": "+ Buat cabang utama",
-    "assign": "Tetapkan ke varian (termasuk baris turunan)"
+    "assign": "Tetapkan ke varian (termasuk baris turunan)",
+    "incorporate": "Terapkan",
+    "incorporateTitle": "Masukkan opsi ini ke anggaran: barisnya pindah ke main, dan opsi lain dalam set yang sama dihapus beserta barisnya.",
+    "incorporateConfirm": "Masukkan '{{name}}' ke anggaran? Baris yang pindah ke main: {{moved}}.",
+    "incorporateDiscard": "Dihapus beserta barisnya: {{names}}. Baris dihapus: {{deleted}}.",
+    "incorporateUndo": "Bisa dibatalkan dengan Ctrl+Z.",
+    "incorporateUndoLabel": "Masukkan opsi ke anggaran"
   },
   "projectInfo": {
     "title": "Rincian proyek",

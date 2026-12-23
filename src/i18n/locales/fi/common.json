@@ -431,7 +431,13 @@
     "explain": "Luo variantteja kuin git-puussa. Jokainen kustannusarvion rivi voidaan liittää varianttiin. Nimeä uudelleen kaksoisnapsauttamalla nimeä.",
     "empty": "Ei vielä variantteja. Luo 'main' napsauttamalla alta.",
     "createMain": "+ Luo päähaara",
-    "assign": "Määritä varianttiin (myös alirivit)"
+    "assign": "Määritä varianttiin (myös alirivit)",
+    "incorporate": "Valitse",
+    "incorporateTitle": "Ota tämä vaihtoehto mukaan laskelmaan: sen rivit siirtyvät mainiin ja saman joukon muut vaihtoehdot poistetaan riveineen.",
+    "incorporateConfirm": "Otetaanko '{{name}}' mukaan laskelmaan? Mainiin siirtyvät rivit: {{moved}}.",
+    "incorporateDiscard": "Poistetaan riveineen: {{names}}. Poistetut rivit: {{deleted}}.",
+    "incorporateUndo": "Voit kumota painamalla Ctrl+Z.",
+    "incorporateUndoLabel": "Ota vaihtoehto mukaan laskelmaan"
   },
   "projectInfo": {
     "title": "Projektin tiedot",

@@ -431,7 +431,13 @@
     "explain": "Hozzon létre változatokat git-fa módjára. A költségvetés minden sora hozzárendelhető egy változathoz. Az átnevezéshez kattintson duplán a névre.",
     "empty": "Még nincs változat. Kattintson lent a 'main' létrehozásához.",
     "createMain": "+ Fő ág létrehozása",
-    "assign": "Hozzárendelés változathoz (az alárendelt sorokkal együtt)"
+    "assign": "Hozzárendelés változathoz (az alárendelt sorokkal együtt)",
+    "incorporate": "Elfogad",
+    "incorporateTitle": "Ezt a lehetőséget beveszi a költségvetésbe: sorai a mainbe kerülnek, az azonos készlet többi lehetősége a soraival együtt törlődik.",
+    "incorporateConfirm": "Beveszi a(z) '{{name}}' lehetőséget a költségvetésbe? A mainbe kerülő sorok: {{moved}}.",
+    "incorporateDiscard": "Soraikkal együtt törölve: {{names}}. Törölt sorok: {{deleted}}.",
+    "incorporateUndo": "Ctrl+Z billentyűvel visszavonható.",
+    "incorporateUndoLabel": "Lehetőség bevétele a költségvetésbe"
   },
   "projectInfo": {
     "title": "Projektadatok",
