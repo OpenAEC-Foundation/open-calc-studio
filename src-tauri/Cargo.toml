@@ -28,6 +28,10 @@ path = "src/bin/render_view_pdf.rs"
 name = "app_lib"
 crate-type = ["cdylib", "staticlib", "rlib"]
 
+[features]
+# Only for the test that asks the file plugin what the page may reach (issue 218).
+file-access-test = ["tauri/test"]
+
 [build-dependencies]
 tauri-build = { version = "2.5.6", features = [] }
 
