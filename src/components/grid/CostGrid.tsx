@@ -11,11 +11,11 @@ import { useFindRequest } from './findRequest';
 import { useGridVirtualizer } from './useGridVirtualizer';
 import { useGridNavigation } from './useGridNavigation';
 import { useGridEditing } from './useGridEditing';
-import { gridShortcut, isCopiedBlock, pasteCells } from './gridCellActions';
-import { useAppStore, useAppStoreFields, type AppStore } from '@/state/appStore';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
 import { ROW_HEIGHT, getColumnWidth, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden, isHoursColumn } from './gridConstants';
 import { GridTotals } from './GridTotals';
+import { gridShortcut, isCopiedBlock, pasteCells } from './gridCellActions';
 import { GridSumBar } from './GridSumBar';
 import { isFooterRow, computeParentIds } from '@/services/grid/gridRows';
 import { computeResourceTotals } from '@/services/grid/resourceTotals';
@@ -216,7 +216,7 @@ export const CostGrid: React.FC = () => {
   const { commitEdit } = useGridEditing();
 
   // Typen in een lege begroting maakt een rij en vult die: samen één stap (#278).
-  const typedRowStep = useRef<AppStore['undoStack'][number] | null>(null);
+  const typedRowStep = useRef<ReturnType<typeof useAppStore.getState>['undoStack'][number] | null>(null);
   useEffect(() => { if (!isEditing) typedRowStep.current = null; }, [isEditing]);
   const commitCell = useCallback((item: CostItem, colIndex: number, value: string) => {
     commitEdit(item, colIndex, value);
