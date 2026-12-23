@@ -18,6 +18,12 @@ async function getTauriInvoke(): Promise<((cmd: string, args?: any) => Promise<a
   }
 }
 
+/**
+ * The report that is being made now, also after leaving this tab. Rust cannot
+ * stop halfway, so the next report starts when this one is ready.
+ */
+let rendering: Promise<void> | undefined;
+
 export const ReportPreview: React.FC = () => {
   const { t, i18n } = useTranslation();
   // Rapporttaal (instelling) — bij "auto" volgt hij i18n.language; beide
@@ -98,7 +104,13 @@ export const ReportPreview: React.FC = () => {
         // IBIS-stijl en de directiebegroting delen de IBIS Typst-generator
         // (dezelfde tabel; de directiebegroting is een stijlvariant).
         const previewCommand = (reportView === 'ibis' || reportView === 'directie') ? 'generate_ibis_preview' : 'generate_pdf_preview';
-        const bytes: number[] = await invoke(previewCommand, { request });
+
+        // One report at a time: of the changes made meanwhile only the last one is still wanted.
+        await rendering;
+        if (thisId !== generationIdRef.current) return;
+        const pdf: Promise<ArrayBuffer> = invoke(previewCommand, { request });
+        rendering = pdf.then(() => {}, () => {});
+        const bytes = await pdf;
 
         // If cancelled or a newer generation started, discard this result
         if (thisId !== generationIdRef.current) return;
@@ -129,6 +141,7 @@ export const ReportPreview: React.FC = () => {
   // Cleanup blob URL on unmount
   useEffect(() => {
     return () => {
+      generationIdRef.current += 1; // a report that is still being made is no longer wanted
       if (prevUrlRef.current) URL.revokeObjectURL(prevUrlRef.current);
     };
   }, []);
