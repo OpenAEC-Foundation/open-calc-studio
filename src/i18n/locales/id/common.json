@@ -1090,6 +1090,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: tidak ditemukan elemen LV (entwurfs-lv, ausschreibungs-lv, …)."
       },
       "dncSharedCode": "Pos {{code}} berbagi kode dengan pos lain; sumber daya dirangkum, bukan dirinci.",
+      "dncHourlyRate": "Tidak ditemukan tarif per jam yang terbaca di berkas, jadi digunakan € {{p0}} per jam. Periksa tarifnya.",
+      "bmecatUnreadablePrices": "Harga yang tidak dapat dibaca dibiarkan kosong: {{p0}} (misalnya \"{{p1}}\").",
+      "wpcalcSecondMarkup": "Biaya tambahan \"{{p0}}\" tidak diimpor: berkas memiliki lebih dari satu biaya tambahan jenis ini dan hanya yang pertama diimpor. Periksa biaya tambahannya.",
       "onlvTruncated": "{{count}} uraian yang lebih panjang dari 60 karakter dipendekkan dalam stichwort; teks lengkapnya dipertahankan dalam langtext.",
       "rsxFlattened": "RSX: bab bersarang di bawah \"{{name}}\" diratakan; CROW RSX hanya mendukung satu tingkat subanggaran.",
       "currencyNotInFormat": "{{format}} tidak memiliki kolom mata uang, sehingga penerima akan membaca jumlah ini sebagai euro. Estimasi ini dalam {{currency}}; jumlahnya tidak dikonversi.",

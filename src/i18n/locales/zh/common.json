@@ -1090,6 +1090,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063：未找到 LV 元素（entwurfs-lv、ausschreibungs-lv 等）。"
       },
       "dncSharedCode": "项目 {{code}} 与另一项目共用编码；资源已汇总而未逐项列出。",
+      "dncHourlyRate": "文件中未找到可读取的小时费率，因此使用了每小时 € {{p0}}。请检查该费率。",
+      "bmecatUnreadablePrices": "无法读取的价格已留空：{{p0}} 个（例如“{{p1}}”）。",
+      "wpcalcSecondMarkup": "取费“{{p0}}”未导入：文件中有多个同类取费，只导入了第一个。请检查取费。",
       "onlvTruncated": "{{count}} 条超过 60 个字符的名称已在 stichwort 中缩短；完整文本保留在 langtext 中。",
       "rsxFlattened": "RSX：“{{name}}”下的嵌套章节已展平；CROW RSX 仅支持一级子预算。",
       "currencyNotInFormat": "{{format}} 没有货币字段，接收方会把这些金额读作欧元。此预算的货币为 {{currency}}；金额未经换算。",

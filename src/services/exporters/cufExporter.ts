@@ -1,6 +1,7 @@
 import type { ExportInput, ExportResult } from './types';
 import type { CostItem } from '@/types/costModel';
 import { looseLinesAsItems } from './looseLines';
+import { computeBtwLaagDirect } from '@/services/calculation/calculator';
 import { buildXml, formatDutchPrecise, denormalizeUnit, wrapRootPosts, currencyNotInFormatWarning, type XmlNode } from './xmlBuilder';
 
 export function exportCuf(input: ExportInput): ExportResult {
@@ -20,11 +21,12 @@ export function exportCuf(input: ExportInput): ExportResult {
   // Staart: in this codebase staart items are regular items with rowType='staart_*'
   const staartItems = items.filter((it) => it.rowType?.startsWith('staart_'));
   if (staartItems.length > 0) {
+    const lowVatFromRows = computeBtwLaagDirect(input.items) > 0;
     children.push({
       tag: 'Staart',
       children: staartItems.map((s) => ({
         tag: 'Opslag',
-        attrs: { type: s.rowType?.replace(/^staart_/, ''), code: s.code },
+        attrs: { type: s.rowType?.replace(/^staart_/, ''), code: s.code, ...markupBase(s, lowVatFromRows) },
         children: [
           { tag: 'Omschrijving', children: [s.description ?? ''] },
           { tag: 'Percentage', children: [formatDutchPrecise((s as any).staartPercentage ?? s.quantity ?? 0)] },
@@ -34,6 +36,24 @@ export function exportCuf(input: ExportInput): ExportResult {
   }
 
   return { xml: buildXml({ tag: 'Calculatie', attrs: { version: '4.003' }, children }), format: 'cuf', warnings };
+}
+
+/**
+ * Waarover een opslag rekent, als attributen bij `<Opslag>`, zodat de staart na
+ * herimport hetzelfde bedrag geeft (knownbug 103). Dit is het eigen schema van
+ * deze export; een ander pakket kent de attributen niet en slaat ze over. De
+ * btw-markering per rij gaat niet mee: het lage tarief krijgt dan de grondslag
+ * die daaruit is berekend als vast bedrag.
+ */
+function markupBase(item: CostItem, lowVatFromRows: boolean): Record<string, string | undefined> {
+  const amount = (value: number | null | undefined) => (value == null ? undefined : formatDutchPrecise(value));
+  if (item.rowType === 'staart_afronding') {
+    return { vastbedrag: amount(item.staartVastBedrag), doelbedrag: amount(item.staartDoelbedrag), stap: amount(item.staartAfrondingStap) };
+  }
+  if (item.rowType === 'staart_btw_laag') {
+    return { btwgrondslag: amount(lowVatFromRows ? item.staartItemBreakdown?.bedrag : item.staartBtwBasis) };
+  }
+  return { grondslag: item.staartBasis ?? undefined };
 }
 
 function renderChapter(chapter: CostItem, all: CostItem[], warnings: string[]): XmlNode {

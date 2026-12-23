@@ -12,6 +12,7 @@
 import type { CostItem, CostSchedule, CompanyInfo, StagartRow, StaartItemBreakdown } from '@/types/costModel';
 import { isTauriEnvironment } from '@/services/file/nativeFileService';
 import { companyPostalLine } from '@/services/company/companyDetails';
+import { currencyNotInFormatWarning } from '@/services/exporters/xmlBuilder';
 import { computeKostprijsBreakdown, computeStaartItemBreakdowns, effectiveTarieven } from '@/services/calculation/calculator';
 import { markupBlocks } from '@/services/calculation/markupBlocks';
 import { regelParts } from '@/services/calculation/regelParts';
@@ -209,6 +210,11 @@ export function buildExportRequest(
 function valutaFieldText(currency: string | null | undefined): string {
   const code = (currency ?? '').trim().toUpperCase();
   return code === 'EUR' ? '€' : code === 'NLG' ? 'fl' : '';
+}
+
+/** Melding vóór het exporteren als de valuta niet in het bestand past en de ontvanger dus euro's leest (knownbug 273). */
+export function wpcalcCurrencyWarning(currency: string | null | undefined): string | null {
+  return valutaFieldText(currency) ? null : currencyNotInFormatWarning('WPCalc (.calc)', currency);
 }
 
 /** WpCalc-label en itemtype per staartsoort (1 = over de kolommen, 2 = over de kostprijs, 64 = btw, 128 = afronding). */

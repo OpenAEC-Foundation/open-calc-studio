@@ -1090,6 +1090,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: LV öğesi (entwurfs-lv, ausschreibungs-lv, …) bulunamadı."
       },
       "dncSharedCode": "{{code}} kalemi kodunu başka bir kalemle paylaşıyor; kaynaklar ayrı ayrı değil, özet olarak alındı.",
+      "dncHourlyRate": "Dosyada okunabilir bir saat ücreti bulunamadı, bu nedenle saat başına € {{p0}} kullanıldı. Ücreti kontrol edin.",
+      "bmecatUnreadablePrices": "Okunamayan fiyatlar boş bırakıldı: {{p0}} (örneğin \"{{p1}}\").",
+      "wpcalcSecondMarkup": "\"{{p0}}\" genel gideri içe aktarılmadı: dosyada bu türden birden fazla genel gider var ve yalnızca ilki içe aktarıldı. Genel giderleri kontrol edin.",
       "onlvTruncated": "60 karakterden uzun {{count}} açıklama stichwort alanında kısaltıldı; tam metin langtext alanında korunur.",
       "rsxFlattened": "RSX: \"{{name}}\" altındaki iç içe bölümler düzleştirildi; CROW RSX tek bir alt keşif düzeyini destekler.",
       "currencyNotInFormat": "{{format}} biçiminde para birimi alanı yoktur; alıcı bu tutarları avro olarak okur. Bu keşif {{currency}} cinsindendir; tutarlar dönüştürülmedi.",

@@ -1090,6 +1090,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: fant ikke noe LV-element (entwurfs-lv, ausschreibungs-lv, …)."
       },
       "dncSharedCode": "Post {{code}} deler kode med en annen post; ressursene ble oppsummert i stedet for spesifisert.",
+      "dncHourlyRate": "Det ble ikke funnet en lesbar timesats i filen, så € {{p0}} per time er brukt. Kontroller satsen.",
+      "bmecatUnreadablePrices": "Priser som ikke kunne leses, er latt stå tomme: {{p0}} (for eksempel «{{p1}}»).",
+      "wpcalcSecondMarkup": "Påslaget «{{p0}}» ble ikke importert: filen har mer enn ett påslag av denne typen, og bare det første ble importert. Kontroller påslagene.",
       "onlvTruncated": "{{count}} beskrivelser lengre enn 60 tegn ble forkortet i stichwort; den fullstendige teksten beholdes i langtext.",
       "rsxFlattened": "RSX: nestede kapitler under «{{name}}» ble slått sammen; CROW RSX støtter ett delkalkylenivå.",
       "currencyNotInFormat": "{{format}} har ikke noe valutafelt, så mottakeren leser beløpene som euro. Dette overslaget er i {{currency}}; beløpene er ikke regnet om.",

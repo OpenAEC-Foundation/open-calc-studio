@@ -1090,6 +1090,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: no s'ha trobat cap element LV (entwurfs-lv, ausschreibungs-lv, …)."
       },
       "dncSharedCode": "La partida {{code}} comparteix el codi amb una altra partida; els recursos s'han resumit en lloc de detallar-se.",
+      "dncHourlyRate": "No s'ha trobat cap tarifa horària llegible al fitxer; s'ha fet servir € {{p0}} per hora. Comproveu la tarifa.",
+      "bmecatUnreadablePrices": "Els preus que no s'han pogut llegir s'han deixat buits: {{p0}} (per exemple \"{{p1}}\").",
+      "wpcalcSecondMarkup": "No s'ha importat el recàrrec \"{{p0}}\": el fitxer té més d'un recàrrec d'aquest tipus i només s'ha importat el primer. Comproveu els recàrrecs.",
       "onlvTruncated": "{{count}} descripcions de més de 60 caràcters s'han escurçat al stichwort; el text complet es conserva al langtext.",
       "rsxFlattened": "RSX: els capítols imbricats sota \"{{name}}\" s'han aplanat; CROW RSX admet un sol nivell de subpressupost.",
       "currencyNotInFormat": "{{format}} no té camp de moneda, de manera que el destinatari llegirà aquests imports en euros. Aquest pressupost és en {{currency}}; els imports no s'han convertit.",

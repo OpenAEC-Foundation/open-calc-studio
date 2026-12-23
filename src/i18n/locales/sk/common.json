@@ -1094,6 +1094,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: nenašiel sa žiadny prvok LV (entwurfs-lv, ausschreibungs-lv, …)."
       },
       "dncSharedCode": "Položka {{code}} zdieľa svoj kód s inou položkou; zdroje boli zhrnuté namiesto rozpísania.",
+      "dncHourlyRate": "V súbore sa nenašla čitateľná hodinová sadzba, preto sa použilo € {{p0}} za hodinu. Skontrolujte sadzbu.",
+      "bmecatUnreadablePrices": "Ceny, ktoré sa nedali prečítať, zostali prázdne: {{p0}} (napríklad „{{p1}}“).",
+      "wpcalcSecondMarkup": "Prirážka „{{p0}}“ nebola importovaná: súbor má viac prirážok tohto druhu a importovala sa iba prvá. Skontrolujte prirážky.",
       "onlvTruncated": "{{count}} popisov dlhších ako 60 znakov bolo v poli stichwort skrátených; úplný text je zachovaný v poli langtext.",
       "rsxFlattened": "RSX: vnorené kapitoly pod „{{name}}“ boli zlúčené; CROW RSX podporuje jednu úroveň čiastkových rozpočtov.",
       "currencyNotInFormat": "{{format}} nemá pole pre menu, takže príjemca načíta tieto sumy ako eurá. Tento rozpočet je v {{currency}}; sumy neboli prepočítané.",

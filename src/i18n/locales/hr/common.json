@@ -1091,6 +1091,9 @@
         "normA2063NoLVElementEntwurfs": "ÖNORM A 2063: nije pronađen LV element (entwurfs-lv, ausschreibungs-lv, …)."
       },
       "dncSharedCode": "Stavka {{code}} dijeli šifru s drugom stavkom; resursi su sažeti umjesto raščlanjeni.",
+      "dncHourlyRate": "U datoteci nije pronađena čitljiva satnica, pa je korišteno € {{p0}} po satu. Provjerite satnicu.",
+      "bmecatUnreadablePrices": "Cijene koje se nisu mogle pročitati ostavljene su prazne: {{p0}} (na primjer \"{{p1}}\").",
+      "wpcalcSecondMarkup": "Dodatak \"{{p0}}\" nije uvezen: datoteka ima više dodataka ove vrste, a uvezen je samo prvi. Provjerite dodatke.",
       "onlvTruncated": "{{count}} opisa duljih od 60 znakova skraćeno je u polju stichwort; cijeli je tekst zadržan u polju langtext.",
       "rsxFlattened": "RSX: ugniježđena poglavlja pod \"{{name}}\" su spljoštena; CROW RSX podržava jednu razinu podtroškovnika.",
       "currencyNotInFormat": "{{format}} nema polje za valutu, pa će primatelj ove iznose čitati kao eure. Ovaj troškovnik je u {{currency}}; iznosi nisu preračunati.",
