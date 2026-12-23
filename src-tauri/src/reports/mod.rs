@@ -595,9 +595,17 @@ pub async fn generate_pdf_report(request: ReportRequest, output_path: String) ->
     off_main_thread(move || generator::generate(&request, &output_path)).await
 }
 
+/// Een voorbeeld gaat als ruwe bytes naar de webview (daar een ArrayBuffer).
+/// Als `Vec<u8>` werd elke byte een getal in een JSON-lijst.
+async fn preview(
+    work: impl FnOnce() -> Result<Vec<u8>, String> + Send + 'static,
+) -> Result<tauri::ipc::Response, String> {
+    off_main_thread(work).await.map(tauri::ipc::Response::new)
+}
+
 #[tauri::command]
-pub async fn generate_pdf_preview(request: ReportRequest) -> Result<Vec<u8>, String> {
-    off_main_thread(move || generator::generate_bytes(&request)).await
+pub async fn generate_pdf_preview(request: ReportRequest) -> Result<tauri::ipc::Response, String> {
+    preview(move || generator::generate_bytes(&request)).await
 }
 
 #[tauri::command]
@@ -610,8 +618,8 @@ pub async fn generate_ibis_report(request: ReportRequest, output_path: String) -
 }
 
 #[tauri::command]
-pub async fn generate_ibis_preview(request: ReportRequest) -> Result<Vec<u8>, String> {
-    off_main_thread(move || ibis::generate_ibis_typst(&request)).await
+pub async fn generate_ibis_preview(request: ReportRequest) -> Result<tauri::ipc::Response, String> {
+    preview(move || ibis::generate_ibis_typst(&request)).await
 }
 
 #[tauri::command]
@@ -620,8 +628,8 @@ pub async fn generate_offerte_pdf(request: OfferteReportRequest, output_path: St
 }
 
 #[tauri::command]
-pub async fn generate_offerte_preview(request: OfferteReportRequest) -> Result<Vec<u8>, String> {
-    off_main_thread(move || offerte::generate_bytes(&request)).await
+pub async fn generate_offerte_preview(request: OfferteReportRequest) -> Result<tauri::ipc::Response, String> {
+    preview(move || offerte::generate_bytes(&request)).await
 }
 
 /// Directe kosten (excl. staart) onder het lage btw-tarief, op basis van de
