@@ -1,6 +1,7 @@
 import i18next from 'i18next';
 import { useAppStore } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
+import { confirmThen } from '@/utils/confirmDialog';
 import { intoContract, readExecution } from '@/services/execution/executionStatement';
 import { canRelayBaseline, nextVariationNumber, orderItemPatches, setVariations } from '@/services/execution/variations';
 import type { ExecutionData, VariationOrder } from '@/types/costModel';
@@ -70,8 +71,9 @@ export function makeContractWork(itemId: string) {
   if (!order || !canRelayBaseline(data)) return;
   const items = useAppStore.getState().items;
   const name = [order.number, items.find(item => item.id === itemId)?.description || order.description].filter(Boolean).join(' ');
-  if (!window.confirm(i18next.t('execution.makeContractWorkConfirm', { name }))) return;
-  // The number of the order goes with it (see `orderItemPatches`): the contract does not keep it as a code.
-  const plain = items.map(item => (item.id === itemId && item.code?.trim() === order.number.trim() ? { ...item, code: '' } : item));
-  commitExecution(intoContract(setVariations(data, data.variations!.filter(other => other.id !== order.id)), plain, itemId));
+  confirmThen(i18next.t('execution.makeContractWorkConfirm', { name }), () => {
+    // The number of the order goes with it (see `orderItemPatches`): the contract does not keep it as a code.
+    const plain = items.map(item => (item.id === itemId && item.code?.trim() === order.number.trim() ? { ...item, code: '' } : item));
+    commitExecution(intoContract(setVariations(data, data.variations!.filter(other => other.id !== order.id)), plain, itemId));
+  });
 }

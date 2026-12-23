@@ -16,6 +16,7 @@ import {
   type ExecutionChapterRow, type ExecutionPostRow, type ExecutionRow, type ExecutionStatement, type PostFilter,
 } from '@/services/execution/executionStatement';
 import { canRelayBaseline, contractDeviations, contractLevel, extraWorkIn, isLessWork, postsInChapters, postsOfOrder, rowsOfOrders, setVariations, withOrderNames, withoutDropped, withoutExtra, type ContractLevel } from '@/services/execution/variations';
+import { confirmThen } from '@/utils/confirmDialog';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import type { ExecutionData, ExecutionTerm, MeasurementLine, VariationOrder } from '@/types/costModel';
@@ -581,10 +582,8 @@ export const ExecutionView: React.FC = () => {
     openDetails();
   };
   /** The estimate as it stands becomes the contract, again; not once a term is locked. */
-  const relayContract = () => {
-    if (!window.confirm(t('execution.layContractConfirm'))) return;
-    commitExecution(layContract(storedExecution(), items, todaySum, estimated, localIsoDate()));
-  };
+  const relayContract = () => confirmThen(t('execution.layContractConfirm'),
+    () => commitExecution(layContract(storedExecution(), items, todaySum, estimated, localIsoDate())));
   /**
    * To the work of an order in the estimate. An order that is only a line here
    * gets a chapter there, with a first post; from then on its
@@ -615,26 +614,31 @@ export const ExecutionView: React.FC = () => {
     state.revealItem(postId);
   };
   const deleteTerm = () => {
-    if (!term || !window.confirm(t('execution.removeTermConfirm', { number: termNumber }))) return;
-    commitExecution(removeTerm(storedExecution(), term.id));
-    setPickedId(null);
-    setEditing(false);
+    if (!term) return;
+    confirmThen(t('execution.removeTermConfirm', { number: termNumber }), () => {
+      commitExecution(removeTerm(storedExecution(), term.id));
+      setPickedId(null);
+      setEditing(false);
+    });
   };
   /** Locks the term with the estimate of this moment; earlier terms that are still open go with it, after a question. */
   const lock = () => {
     if (!term) return;
     const data = storedExecution();
-    if (openBefore(data, term.id) > 0 && !window.confirm(t('execution.lockEarlierConfirm'))) return;
     // Milestones that do not add up to the contract sum bill too little or too much in the end.
     const divided = milestonesTotal(termMilestones(data, term.id) ?? undefined);
-    if (termMilestones(data, term.id) && Math.abs(divided - 100) * level.contractSum / 100 >= 0.005 && !window.confirm(t('execution.milestonesNotWhole', { percent: formatDecimals(divided, 0, 2) || '0' }))) return;
-    commitExecution(lockTerm(data, term.id, items, paymentTermsOf(schedule.contract, items), localIsoDate()));
+    const notWhole = !!termMilestones(data, term.id) && Math.abs(divided - 100) * level.contractSum / 100 >= 0.005;
+    confirmThen(openBefore(data, term.id) > 0 && t('execution.lockEarlierConfirm'),
+      () => confirmThen(notWhole && t('execution.milestonesNotWhole', { percent: formatDecimals(divided, 0, 2) || '0' }),
+        () => commitExecution(lockTerm(data, term.id, items, paymentTermsOf(schedule.contract, items), localIsoDate()))));
   };
   /** Opening a term again drops the prices kept with it, so it asks first. */
   const unlock = () => {
-    if (!term || !window.confirm(t('execution.unlockConfirm', { number: termNumber }))) return;
-    focusTab.current = true;
-    commitExecution(unlockTerm(storedExecution(), term.id));
+    if (!term) return;
+    confirmThen(t('execution.unlockConfirm', { number: termNumber }), () => {
+      focusTab.current = true;
+      commitExecution(unlockTerm(storedExecution(), term.id));
+    });
   };
   useEffect(() => {
     if (!editing || !focusName.current) return;
@@ -801,17 +805,18 @@ export const ExecutionView: React.FC = () => {
     state.setActiveContentTab('rapport');
   };
   /** How the client pays is about the whole project: another term that is still open is worth something else after it, so that is asked first. */
-  const confirmPayBy = () => {
+  const confirmPayBy = (yes: () => void) => {
     const data = storedExecution();
-    return !data.terms.some(other => other.id !== term.id && !isFrozen(data, other.id)) || window.confirm(t('execution.payByConfirm'));
+    confirmThen(data.terms.some(other => other.id !== term.id && !isFrozen(data, other.id)) && t('execution.payByConfirm'), yes);
   };
   /** By the state of the work, or in fixed parts; the choice for parts brings the first one along. */
   const payBy = (by: 'work' | 'milestones') => {
     const data = storedExecution();
     if (data.terms.some(candidate => candidate.locked)) return;
-    if (!confirmPayBy()) return;
-    const ready = by === 'milestones' && !data.milestones?.length ? setMilestones(data, [{ id: crypto.randomUUID(), description: '', percent: 0 }]) : data;
-    commitExecution(setSettleBy(ready, by));
+    confirmPayBy(() => {
+      const ready = by === 'milestones' && !data.milestones?.length ? setMilestones(data, [{ id: crypto.randomUUID(), description: '', percent: 0 }]) : data;
+      commitExecution(setSettleBy(ready, by));
+    });
   };
   const byMilestones = !!milestoneBasis;
   /** Another milestone; the first one is what starts paying in parts. */
@@ -831,7 +836,8 @@ export const ExecutionView: React.FC = () => {
     <MilestoneRows key={term.id} execution={execution} term={term} numbers={numbers} contractSum={level.contractSum} showPrevious={showPrevious} sumBefore={previousLevel?.contractSum ?? null} payByFixed={payByFixed} money={moneyKeepZero}
       onMilestones={(milestones) => {
         // Without milestones the client pays by the work again, in every term that is open.
-        if (milestones.length > 0 || confirmPayBy()) commitExecution(setMilestones(storedExecution(), milestones));
+        const store = () => commitExecution(setMilestones(storedExecution(), milestones));
+        if (milestones.length > 0) store(); else confirmPayBy(store);
       }}
       onReach={(milestoneId, reached) => commitExecution(reachMilestone(storedExecution(), milestoneId, reached ? term.id : null))}
       onPayBy={payBy} />

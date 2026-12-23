@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { localStore } from '@/utils/browserStorage';
+import { confirmThen } from '@/utils/confirmDialog';
 import { formatDecimals, getNumberLocale } from '@/utils/formatting';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 import { orderTermNumber, progressOf, type ExecutionRow, type ExecutionStatement } from '@/services/execution/executionStatement';
@@ -193,22 +194,23 @@ export const VariationsList: React.FC<{
     const end = execution.terms[at]?.periodEnd;
     return end && end < today ? end : today;
   };
-  /** False when you would rather not take the agreement back. */
+  /** False when you would rather not take the agreement back, or have not answered yet (desktop). */
   const agree = (id: string, date: string): boolean => {
     const order = orders.find(candidate => candidate.id === id);
     const from = order ? countsFrom(execution, order) : null;
     // Billed on a term that is locked: taking the agreement back changes the next one.
-    if (order && !date && from !== null && execution.terms[from].locked && !window.confirm(t('execution.variationWithdrawConfirm', { name: [order.number, order.description.trim()].filter(Boolean).join(' '), number: numbers[from] }))) return false;
-    setAgreed(id, date);
-    return true;
+    const question = !!order && !date && from !== null && execution.terms[from].locked
+      && t('execution.variationWithdrawConfirm', { name: [order.number, order.description.trim()].filter(Boolean).join(' '), number: numbers[from] });
+    let stored = false;
+    confirmThen(question, () => { setAgreed(id, date); stored = true; });
+    return stored;
   };
   const setAgreed = (id: string, date: string) => onVariations(orders.map(order => (order.id === id ? agreeOrder(order, date, statement.rows, level.factor, orders) : order)));
   /** An agreed order goes only when you say so. */
-  const remove = (order: VariationOrder, name: string) => {
-    if (order.approvedOn && !window.confirm(t('execution.variationRemoveConfirm', { name }))) return;
+  const remove = (order: VariationOrder, name: string) => confirmThen(!!order.approvedOn && t('execution.variationRemoveConfirm', { name }), () => {
     focusNext.current = orders.indexOf(order);
     onVariations(orders.filter(other => other.id !== order.id));
-  };
+  });
   const add = (less: boolean) => {
     const id = crypto.randomUUID();
     // Less work starts with what is dropped: that gives it its name and its amount.
