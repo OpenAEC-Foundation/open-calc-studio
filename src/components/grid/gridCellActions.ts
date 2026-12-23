@@ -8,6 +8,7 @@ import { getScopedPostHours } from '@/services/grid/postHours';
 import { readCell, writeCells, type CellValue, type TransferContext } from '@/services/grid/cellTransfer';
 import { variantItems } from '@/services/grid/variantScope';
 import { useAppStore } from '@/state/appStore';
+import { confirmThen } from '@/utils/confirmDialog';
 import type { CostItem, GridColumn } from '@/types/costModel';
 import { getColumnsForView, hiddenByQuantityToggle, isColumnHidden } from './gridConstants';
 
@@ -58,9 +59,10 @@ function write(rows: { item: CostItem; cells: { column: GridColumn; value: CellV
   const results = rows.map(({ item, cells }) => writeCells(item, cells, { gridView, schedule }));
   const patches = results.flatMap((r) => r.patches);
   if (patches.length === 0) return;
-  if (results.some((r) => r.dropsMeasurementLines) && !window.confirm(i18next.t('grid:measurement.replaceConfirm'))) return;
-  store().pushHistory(store().items, label);
-  store().updateItems(patches);
+  confirmThen(results.some((r) => r.dropsMeasurementLines) && i18next.t('grid:measurement.replaceConfirm'), () => {
+    store().pushHistory(store().items, label);
+    store().updateItems(patches);
+  });
 }
 
 /**
