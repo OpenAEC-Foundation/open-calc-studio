@@ -6,11 +6,11 @@
   --theme-content-bg: var(--oa-workspace);
   --theme-docbar-bg: var(--oa-docbar);
   --theme-border: var(--oa-border);
-  --theme-border-subtle: var(--oa-border);
-  --theme-grid-vline: var(--oa-border);
+  --theme-border-subtle: var(--oa-border-subtle);
+  --theme-grid-vline: var(--oa-border-subtle);
   --theme-grid-header-bg: var(--oa-panel);
-  --theme-grid-line: var(--oa-border);
-  --theme-grid-cell-border: var(--oa-border);
+  --theme-grid-line: var(--oa-border-subtle);
+  --theme-grid-cell-border: var(--oa-border-subtle);
   --theme-grid-active-bg: var(--oa-accent);
   --theme-grid-active-text: var(--oa-text-on-accent);
   --theme-grid-chapter-bg: var(--oa-hover);
@@ -19,7 +19,7 @@
   --theme-grid-regel-bg: var(--oa-workspace);
   --theme-grid-tekstregel-bg: var(--oa-workspace);
   --theme-grid-witregel-bg: var(--oa-workspace);
-  --theme-grid-input-bg: var(--oa-raised);
+  --theme-grid-input-bg: var(--oa-field);
   --theme-grid-input-border: var(--oa-focus);
   --theme-text: var(--oa-text);
   --theme-text-secondary: var(--oa-text-secondary);
@@ -94,11 +94,11 @@
   --theme-ribbon-icon-active: var(--oa-accent-text);
   --theme-ribbon-group-label: var(--oa-text-secondary);
   --theme-ribbon-group-border: var(--oa-border);
-  --theme-ribbon-input-bg: var(--oa-raised);
+  --theme-ribbon-input-bg: var(--oa-field);
   --theme-ribbon-input-border: var(--oa-border-strong);
   --theme-ribbon-input-text: var(--oa-text);
   --theme-ribbon-input-focus-border: var(--oa-focus);
-  --theme-ribbon-input-focus-bg: var(--oa-raised);
+  --theme-ribbon-input-focus-bg: var(--oa-field);
   --theme-ribbon-input-label: var(--oa-text-secondary);
   --theme-ribbon-dropdown-arrow: var(--oa-text-secondary);
   --theme-ribbon-btn-label: var(--oa-text-secondary);
@@ -151,7 +151,7 @@
   --theme-dialog-content-bg: var(--oa-panel);
   --theme-dialog-content-text: var(--oa-text);
   --theme-dialog-content-secondary: var(--oa-text-secondary);
-  --theme-dialog-input-bg: var(--oa-raised);
+  --theme-dialog-input-bg: var(--oa-field);
   --theme-dialog-input-border: var(--oa-border-strong);
   --theme-dialog-input-text: var(--oa-text);
   --theme-dialog-btn-bg: var(--oa-accent);

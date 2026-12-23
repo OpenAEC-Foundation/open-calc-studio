@@ -1,9 +1,9 @@
 # OpenAEC Blueprint in Open Calc Studio
 
 De UI gebruikt de officiële webtokens, componentklassen en lokaal meegeleverde
-fonts van [OpenAEC-Blueprint](https://github.com/OpenAEC-Foundation/OpenAEC-Blueprint/tree/83916c9633e1893f332904e2337f77833f0f757a/web).
-De bronrepo heette eerder OpenAEC-Style-Repo. Vastgezette commit:
-`83916c9633e1893f332904e2337f77833f0f757a`, ontwerpversie **0.4.0**.
+fonts van [OpenAEC-Blueprint](https://github.com/OpenAEC-Foundation/OpenAEC-Blueprint/tree/fe7c6c8a035a365d1f2944c82699d91267a68d3b/web).
+De bronrepo heette eerder OpenAEC-Style-Repo. Vastgezet op release **v2026.45.0**,
+commit `fe7c6c8a035a365d1f2944c82699d91267a68d3b`, ontwerpversie **0.4.0**.
 
 `src/styles/blueprint/` bevat ongewijzigde bronbestanden. `SOURCE.json` legt de
 SHA-256-hash per bestand vast. Controleer met `npm run check:blueprint`.
@@ -12,7 +12,10 @@ vervangen en de vijf thema's opnieuw controleren. Een zwevende `main`-import
 of externe fontservice is niet nodig.
 
 `blueprintBridge.css` verbindt de bestaande calculatiecomponenten met de
-`--oa-*` kleur-, typografie- en focusrollen. Startknoppen, de wizard en de
+`--oa-*` kleur-, typografie- en focusrollen. Rasterlijnen gebruiken de zachte
+lijn `--oa-border-subtle`, invoervelden de veldkleur `--oa-field`. Gedempte tekst
+blijft op `--oa-text-secondary`: `--oa-text-muted` haalt op ingedrukte en
+geselecteerde vlakken niet in elk thema 4,5:1. Startknoppen, de wizard en de
 hostbestandskiezer gebruiken ook de officiële `oa-*` componentklassen.
 Instellingen bieden light, dark, blueprint, high-contrast-dark en
 high-contrast-light. Oud opgeslagen themanamen worden omgezet. Het

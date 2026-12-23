@@ -6,7 +6,7 @@ LGPL-3.0-only; zie `LICENSE` en de bijbehorende GPL-tekst in `COPYING`.
 
 De ongewijzigde web-CSS en lettertypen onder `src/styles/blueprint/` komen uit
 [OpenAEC Blueprint](https://github.com/OpenAEC-Foundation/OpenAEC-Blueprint),
-commit `83916c9633e1893f332904e2337f77833f0f757a`, ontwerp 0.4.0. De bron-CSS
+commit `fe7c6c8a035a365d1f2944c82699d91267a68d3b`, ontwerp 0.4.0. De bron-CSS
 valt onder CC-BY-SA-4.0 (`src/styles/blueprint/LICENSE`). De eigen adapter
 `src/styles/blueprintBridge.css` vertaalt bestaande Calc-selectoren naar de
 gedeelde tokens; de upstreambestanden zijn niet gewijzigd.
