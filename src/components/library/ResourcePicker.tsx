@@ -135,25 +135,29 @@ export const ResourcePicker: React.FC = () => {
     const postId = target.post?.id ?? store0.addItem(target.chapterId ?? store0.addChapter(null));
     const newId = addRegel(postId);
     if (newId) {
-      // Update the new regel with the library item's data, in one go
-      const set = (field: string, value: string | number | null) => ({ id: newId, field, value });
-      useAppStore.getState().updateItems([
-        set('code', item.code),
-        set('description', item.description),
-        set('unit', item.unit),
-        set('resourceType', item.resourceType),
-        set('resourceLibraryId', item.id),
-        // Unit 'uur' makes updateItem pick tariff A with norm 1 on an empty row,
-        // which fills laborPrice with the hourly rate. A library article costs
-        // exactly its library price: no tariff and no hidden labour on top of
-        // it, also when the library has no price (knownbug 190).
-        set('tariefGroep', null),
-        set('laborPrice', null),
-        set('normUnitPrice', item.defaultUnitPrice),
-        ...(item.defaultUnitPrice === null
-          ? [set('notes', uiText("pricing.missing", "Price missing: enter a verified price and source."))]
-          : [set('normQuantity', 1), set('normFactor', 1), set('normDivisor', 1)]),
-      ]);
+      // Update the new regel with the library item's data
+      const store = useAppStore.getState();
+      store.updateItem(newId, 'code', item.code);
+      store.updateItem(newId, 'description', item.description);
+      store.updateItem(newId, 'unit', item.unit);
+      store.updateItem(newId, 'resourceType', item.resourceType);
+      store.updateItem(newId, 'resourceLibraryId', item.id);
+      // Unit 'uur' makes updateItem pick tariff A with norm 1 on an empty row,
+      // which fills laborPrice with the hourly rate. A library article costs
+      // exactly its library price: no tariff and no hidden labour on top of
+      // it, also when the library has no price (knownbug 190).
+      store.updateItem(newId, 'tariefGroep', null);
+      store.updateItem(newId, 'laborPrice', null);
+      if (item.defaultUnitPrice === null) {
+        store.updateItem(newId, 'normUnitPrice', null);
+        store.updateItem(newId, 'notes', uiText("pricing.missing", "Price missing: enter a verified price and source."));
+      }
+      if (item.defaultUnitPrice !== null) {
+        store.updateItem(newId, 'normUnitPrice', item.defaultUnitPrice);
+        store.updateItem(newId, 'normQuantity', 1);
+        store.updateItem(newId, 'normFactor', 1);
+        store.updateItem(newId, 'normDivisor', 1);
+      }
       useAppStore.setState(s => ({ items: s.items.map(row => row.id === newId ? { ...row, priceOrigin } : row) }));
     }
     closeResourcePicker();

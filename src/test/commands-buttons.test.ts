@@ -32,7 +32,7 @@ const STILL_WITHOUT: Record<string, string[]> = {
   'components/layout/StatusBar.tsx': ['setActiveBranch', 'setGridZoom', 'setUiZoom', 'stepUiZoom'],
   'components/layout/WorkspaceLayoutBar.tsx': ['applyWorkspaceLayout', 'deleteWorkspaceLayout', 'saveWorkspaceLayout'],
   'components/layout/WorkspaceNavigation.tsx': ['addSubSheet'],
-  'components/library/ResourcePicker.tsx': ['addChapter', 'addItem', 'addRegel', 'pushHistory', 'updateItems'],
+  'components/library/ResourcePicker.tsx': ['addChapter', 'addItem', 'addRegel', 'pushHistory', 'updateItem'],
   'components/mobile/MobileWorkspace.tsx': ['addChapter', 'addItem', 'addSubSheet', 'deleteItem', 'insertRegelBelow', 'pushHistory', 'redo', 'setItems', 'setSubSheetCell', 'undo', 'updateDocument', 'updateItem'],
   'components/mobile/mobileDraft.ts': ['addDocument', 'setCompanyInfo', 'setSnapshots', 'setSubSheets'],
   'components/offerte/OfferteView.tsx': ['updateDocument'],

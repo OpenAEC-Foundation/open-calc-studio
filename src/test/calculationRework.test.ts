@@ -140,14 +140,11 @@ describe('velden van een nieuwe rij in één keer', () => {
   };
   const withoutTimes = (items: CostItem[]) => items.map(({ history, ifcGuid: _guid, ...item }) => ({ ...item, history: history?.map(({ timestamp: _time, ...change }) => change) }));
 
-  it('is hetzelfde als veld voor veld (desktop-API en bibliotheek)', () => {
+  it('is hetzelfde als veld voor veld (rij toevoegen via de desktop-API)', () => {
     for (let round = 0; round < 400; round++) {
       const items = estimate(round % 3 === 0), rounding = pick(...roundings);
       const parentId = pick(...items.filter(item => item.rowType === 'begrotingspost')).id, kind = pick('addRegel', 'addBewakingspost');
-      const patches = round % 4 === 0
-        // De volgorde van een artikel uit de bibliotheek.
-        ? [['code', 'c'], ['unit', pick('uur', 'm²')], ['resourceType', pick('arbeid', 'materiaal')], ['tariefGroep', null], ['laborPrice', null], ['normUnitPrice', pick(null, 4)], ['normQuantity', 1], ['normFactor', 1]]
-        : FIELDS.filter(() => random() < 0.5).map(field => [field, value(field)]);
+      const patches = FIELDS.filter(() => random() < 0.5).map(field => [field, value(field)]);
       for (const gridView of ['st', 'wpcalc'] as const) {
         const outcome = (fill: (id: string) => void) => {
           open(items, undefined, rounding);
