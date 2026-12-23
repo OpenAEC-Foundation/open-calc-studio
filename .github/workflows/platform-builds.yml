@@ -46,6 +46,10 @@ jobs:
       - name: Read product version
         id: version
         run: echo "value=$(node -p 'require("./package.json").version')" >> "$GITHUB_OUTPUT"
+      # The arm64 image is only copied together here; QEMU is needed to start it in the smoke test.
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         if: startsWith(github.ref, 'refs/tags/v')
@@ -53,43 +57,68 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      # One image per architecture, so exactly what was tested can be pushed.
       - uses: docker/build-push-action@v6
-        id: image
         with:
           context: .
           load: true
-          tags: ghcr.io/openaec-foundation/open-calc-studio-api:${{ steps.version.outputs.value }}
+          platforms: linux/amd64
+          tags: ghcr.io/openaec-foundation/open-calc-studio-api:${{ steps.version.outputs.value }}-amd64
           build-args: |
             VERSION=${{ steps.version.outputs.value }}
             REVISION=${{ github.sha }}
-      - name: Smoke test container as non-root with a read-only filesystem
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          platforms: linux/arm64
+          tags: ghcr.io/openaec-foundation/open-calc-studio-api:${{ steps.version.outputs.value }}-arm64
+          build-args: |
+            VERSION=${{ steps.version.outputs.value }}
+            REVISION=${{ github.sha }}
+      - name: Smoke test both containers as non-root, read-only and within 1 GB
         shell: bash
         run: |
           set -euo pipefail
-          image='ghcr.io/openaec-foundation/open-calc-studio-api:${{ steps.version.outputs.value }}'
-          test "$(docker image inspect "$image" --format '{{.Config.User}}')" = node
           digest=$(printf '%s' 'ci-container-test-key' | sha256sum | cut -d' ' -f1)
-          container=$(docker run -d --read-only --tmpfs /tmp -p 127.0.0.1:8080:8080 -e OPENAEC_API_SLEUTELS="$digest" "$image")
-          trap 'docker logs "$container"; docker rm -f "$container"' EXIT
-          for attempt in {1..20}; do
-            if curl -fsS http://127.0.0.1:8080/v1/health; then break; fi
-            sleep 1
-          done
-          curl -fsS http://127.0.0.1:8080/v1/health
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/v1/tools)" = 401
           node -e 'const fs=require("node:fs"); fs.writeFileSync("/tmp/ocs-api-input.json", JSON.stringify({project:JSON.parse(fs.readFileSync("public/data/voorbeeld.ifcCalc","utf8"))}));'
-          curl -fsS -H 'Authorization: Bearer ci-container-test-key' -H 'Content-Type: application/json' --data-binary @/tmp/ocs-api-input.json http://127.0.0.1:8080/v1/tools/calculate_project > /tmp/ocs-api-result.json
-          node -e 'if(!(require("/tmp/ocs-api-result.json").totals.aanneemsomAfgerond>0)) process.exit(1)'
-      - name: Push tested image on release tags
+          container=
+          trap 'if [ -n "$container" ]; then docker logs "$container"; docker rm -f "$container"; fi' EXIT
+          for arch in amd64 arm64; do
+            image="ghcr.io/openaec-foundation/open-calc-studio-api:${{ steps.version.outputs.value }}-$arch"
+            test "$(docker image inspect "$image" --format '{{.Config.User}}')" = node
+            test "$(docker image inspect "$image" --format '{{.Architecture}}')" = "$arch"
+            container=$(docker run -d --platform "linux/$arch" --read-only --tmpfs /tmp --memory 1g --cpus 2 -p 127.0.0.1:8080:8080 -e API_KEY_SHA256="$digest" "$image")
+            for attempt in {1..60}; do
+              if curl -fsS http://127.0.0.1:8080/v1/health; then break; fi
+              sleep 1
+            done
+            curl -fsS http://127.0.0.1:8080/v1/health
+            test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/v1/tools)" = 401
+            test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer ci-container-test-key' -H 'Content-Type: application/json' -d '{"project":{}}' http://127.0.0.1:8080/v1/tools/calculate_project)" = 422
+            curl -fsS -H 'Authorization: Bearer ci-container-test-key' -H 'Content-Type: application/json' --data-binary @/tmp/ocs-api-input.json http://127.0.0.1:8080/v1/tools/calculate_project > /tmp/ocs-api-result.json
+            node -e 'if(!(require("/tmp/ocs-api-result.json").totals.aanneemsomAfgerond>0)) process.exit(1)'
+            docker logs "$container"
+            docker rm -f "$container"
+            container=
+          done
+      - name: Push the tested images as one multi-architecture release tag
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: |
           set -euo pipefail
           image='ghcr.io/openaec-foundation/open-calc-studio-api:${{ steps.version.outputs.value }}'
-          docker push "$image"
-          reference=$(docker image inspect "$image" --format '{{index .RepoDigests 0}}')
+          references=()
+          for arch in amd64 arm64; do
+            docker push "$image-$arch"
+            references+=("$(docker image inspect "$image-$arch" --format '{{index .RepoDigests 0}}')")
+          done
+          docker buildx imagetools create -t "$image" "${references[@]}"
+          digest=$(docker buildx imagetools inspect "$image" --format '{{json .Manifest}}' | node -p 'JSON.parse(require("node:fs").readFileSync(0,"utf8")).digest')
+          [[ "$digest" == sha256:* ]]
+          reference="${image%:*}@$digest"
           mkdir -p release-platform
-          REFERENCE="$reference" node --input-type=module -e 'import fs from "node:fs"; fs.writeFileSync("release-platform/api-image-evidence.json", JSON.stringify({image:process.env.REFERENCE, commit:process.env.GITHUB_SHA, containerSmokeTest:true},null,2)+"\n");'
+          REFERENCE="$reference" AMD64="${references[0]}" ARM64="${references[1]}" node --input-type=module -e 'import fs from "node:fs"; fs.writeFileSync("release-platform/api-image-evidence.json", JSON.stringify({image:process.env.REFERENCE, platforms:{"linux/amd64":process.env.AMD64,"linux/arm64":process.env.ARM64}, commit:process.env.GITHUB_SHA, containerSmokeTest:true},null,2)+"\n");'
           echo "Tested image: $reference" >> "$GITHUB_STEP_SUMMARY"
       - name: Archive hosted and Node.js distributions
         run: |

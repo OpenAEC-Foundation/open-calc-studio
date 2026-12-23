@@ -1,4 +1,5 @@
-FROM node:22-bookworm-slim AS build
+# The bundle is plain JavaScript and the same for every architecture: build it once, on the machine's own.
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY vendor ./vendor
