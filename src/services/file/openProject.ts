@@ -55,6 +55,8 @@ export function openProjectJson(json: string, fileName: string, filePath: string
   const id = openProjectInStore(project, fileName, path);
   // Een `.ifcCalc` met een IFCX-bestand erin heeft de vergelijking al; een `.ifcx` zelf nog niet.
   if (project.ifcxSource && project.ifcxSource.base === undefined) useAppStore.getState().updateDocument(id, { openedAsIfcx: true });
+  // Ook wat Calc niet toont, zoals prijsartikelen die geen regel gebruikt, moet na opslaan nog in het bestand staan.
+  if (!project.ifcxSource) useAppStore.getState().updateDocument(id, { hostProject: project });
   return id;
 }
 
