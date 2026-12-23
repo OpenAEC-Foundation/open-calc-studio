@@ -1002,6 +1002,7 @@
       "gaebX84FileType": "Zabuni ya GAEB X84",
       "gaebX83FileType": "Orodha ya viasi ya GAEB X83",
       "bc3MarkupsLeftOut": "Nyongeza hazimo kwenye faili la BC3. BC3 ina asilimia moja tu ya gharama za jumla na asilimia moja ya faida juu ya gharama za moja kwa moja; makadirio haya yana nyongeza nyingine.",
+      "calcFlattened": "Faili la .calc lina sura, vipengee na mistari pekee. Sura zilizo ndani ya sura nyingine zimekuwa sura zinazojitegemea, vipengee visivyo na sura vimewekwa katika sura, na vipengee vidogo vimekuwa mistari ya kipengee kilicho juu yake. Kiasi cha fedha hakijabadilika.",
       "gaebX84PickX83": "Makadirio haya hayana GAEB X83 iliyoambatishwa. Chagua orodha ya viasi ya X83 inayojibiwa na zabuni.",
       "gaebX84": "Zabuni ya GAEB (.x84)",
       "gaebX84Help": "Zabuni yenye bei kwenye orodha ya viasi ya GAEB X83, pamoja na nambari za vipengele na muundo wake.",

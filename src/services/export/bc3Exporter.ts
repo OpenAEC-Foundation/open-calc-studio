@@ -25,6 +25,7 @@ import { encodeWindows1252, fitsWindows1252 } from '@/services/importers/windows
 import { normalizePriceRounding, roundHalfUp } from '@/services/calculation/priceRounding';
 import { evaluateLineExpression, normalizeLineExpression } from '@/services/measurement/lineExpression';
 import { foldMeasurementColumns, measurementDecimalsOf } from '@/services/measurement/measurementLines';
+import { looseLinesAsItems } from '@/services/exporters/looseLines';
 
 /**
  * Getal als BC3-tekst: punt als decimaalteken, geen exponentnotatie, geen
@@ -204,7 +205,7 @@ export function buildBc3(schedule: CostSchedule, items: CostItem[], charset: Bc3
   const byParent = new Map<string | null, CostItem[]>();
   /** Alle kinderen behalve staartregels, zoals de calculator ze ziet. */
   const kindsOf = new Map<string | null, string[]>();
-  for (const it of items) {
+  for (const it of looseLinesAsItems(items)) {
     if (it.rowType.startsWith('staart_')) continue;
     const kinds = kindsOf.get(it.parentId) ?? [];
     kinds.push(it.rowType);

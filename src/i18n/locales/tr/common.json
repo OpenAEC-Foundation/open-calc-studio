@@ -1002,6 +1002,7 @@
       "gaebX84FileType": "GAEB X84 teklifi",
       "gaebX83FileType": "GAEB X83 metraj cetveli",
       "bc3MarkupsLeftOut": "Ek maliyetler BC3 dosyasında yok. BC3 yalnızca doğrudan maliyetler üzerinden bir genel gider yüzdesi ve bir kâr yüzdesi tutar; bu keşifte başka ek maliyetler var.",
+      "calcFlattened": "Bir .calc dosyasında yalnızca bölümler, kalemler ve satırlar vardır. İç içe bölümler ayrı bölümler oldu, bölümü olmayan kalemler bir bölüme yerleştirildi ve alt kalemler üstlerindeki kalemin satırları oldu. Tutarlar aynı kaldı.",
       "gaebX84PickX83": "Bu maliyet tahmininde ekli bir GAEB X83 yok. Teklifin yanıt verdiği X83 metraj cetvelini seçin.",
       "gaebX84": "GAEB teklifi (.x84)",
       "gaebX84Help": "GAEB X83 metraj cetveli üzerinde fiyatlandırılmış teklif; poz numaraları ve yapısıyla birlikte.",

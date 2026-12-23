@@ -1002,6 +1002,7 @@
       "gaebX84FileType": "Proposta GAEB X84",
       "gaebX83FileType": "Mapa de quantidades GAEB X83",
       "bc3MarkupsLeftOut": "Os acréscimos não estão no ficheiro BC3. O BC3 só tem uma percentagem de despesas gerais e uma de lucro sobre os custos diretos; este orçamento tem outros acréscimos.",
+      "calcFlattened": "Um ficheiro .calc só tem capítulos, artigos e linhas. Os capítulos dentro de outros capítulos passaram a capítulos próprios, os artigos sem capítulo foram colocados num capítulo e os subartigos passaram a linhas do artigo acima. Os valores são os mesmos.",
       "gaebX84PickX83": "Esta estimativa não tem nenhum X83 GAEB associado. Escolha o mapa de quantidades X83 a que a proposta responde.",
       "gaebX84": "Proposta GAEB (.x84)",
       "gaebX84Help": "Proposta com preços sobre o mapa de quantidades GAEB X83, com os seus números de artigo e a sua estrutura.",

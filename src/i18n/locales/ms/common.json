@@ -1002,6 +1002,7 @@
       "gaebX84FileType": "Tawaran GAEB X84",
       "gaebX83FileType": "Senarai kuantiti GAEB X83",
       "bc3MarkupsLeftOut": "Tambahan kos tiada dalam fail BC3. BC3 hanya memuatkan satu peratus overhed dan satu peratus untung atas kos langsung; anggaran ini mempunyai tambahan kos lain.",
+      "calcFlattened": "Fail .calc hanya mempunyai bab, item dan baris. Bab di dalam bab menjadi bab tersendiri, item tanpa bab diletakkan dalam satu bab, dan subitem menjadi baris bagi item di atasnya. Jumlahnya tetap sama.",
       "gaebX84PickX83": "Anggaran ini tiada GAEB X83 dilampirkan. Pilih senarai kuantiti X83 yang dijawab oleh tawaran.",
       "gaebX84": "Tawaran GAEB (.x84)",
       "gaebX84Help": "Tawaran berharga pada senarai kuantiti GAEB X83, lengkap dengan nombor butiran dan strukturnya.",
