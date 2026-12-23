@@ -23,7 +23,8 @@
     "v2026.44.2-dev": "Kontrolní centrum pro ceny, zdroje a jednotky",
     "v2026.44.3-dev": "Bezpečnější zadávání, přístupné dialogy a úplné výběry IFC",
     "v2026.44.4-dev": "Kontroly tlačítek, bezpečný výběr a konzistentní tisk",
-    "v2026.44.5-dev": "Předvolby SuperCloud a příprava kontejneru"
+    "v2026.44.5-dev": "Předvolby SuperCloud a příprava kontejneru",
+    "v2026.51.1": "Cvičení, nákladové recepty a úplné soubory IFCX"
   },
   "highlights": {
     "v0.13.0": [
@@ -165,6 +166,13 @@
       "Hostované relace přebírají jazyk a motiv bez duplicitního záhlaví okna.",
       "Připraven nativní desktopový kontejner a soukromé HTTP MCP; skutečná akceptace kontejneru a publikace zatím čekají.",
       "Rozšířen sběr podpisů aktualizátoru; ověřen malý aritmetický prototyp DynLex."
+    ],
+    "v2026.51.1": [
+      "Pět cvičení v nápovědě: kroky děláte sami v samostatném cvičném rozpočtu. V zobrazení pro telefon nejsou.",
+      "UI-2: Cena ukazuje hodinovou mzdu na řádku s hodinovou mzdou, hodinami na jednotku a bez vlastní ceny.",
+      "Nákladový recept: spočítejte jeden stavební prvek z jeho rozměrů. Dodané ceny jsou orientační.",
+      "Celý rozpočet můžete uložit jako .ifcx; .ifcCalc zůstává běžným pracovním souborem.",
+      "Po odstranění varianty přejdou její řádky do nadřazené varianty. Součet této varianty se může zvýšit."
     ]
   },
   "status": {

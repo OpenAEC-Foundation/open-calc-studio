@@ -23,7 +23,8 @@
     "v2026.44.2-dev": "Prüfzentrum für Preise, Quellen und Einheiten",
     "v2026.44.3-dev": "Sicherere Eingabe, barrierefreie Dialoge und vollständige IFC-Auswahlen",
     "v2026.44.4-dev": "Schaltflächenprüfungen, sichere Auswahl und einheitliches Drucken",
-    "v2026.44.5-dev": "SuperCloud-Einstellungen und Container-Vorbereitung"
+    "v2026.44.5-dev": "SuperCloud-Einstellungen und Container-Vorbereitung",
+    "v2026.51.1": "Übungen, Kostenrezepte und vollständige IFCX-Dateien"
   },
   "highlights": {
     "v0.13.0": [
@@ -165,6 +166,13 @@
       "Gehostete Sitzungen folgen Sprache und Design ohne doppelte Titelleiste.",
       "Nativer Desktop-Container und privates HTTP-MCP vorbereitet; die eigentliche Container-Abnahme und Veröffentlichung stehen noch aus.",
       "Signaturerfassung des Updaters erweitert; ein kleiner DynLex-Arithmetik-Prototyp wurde verifiziert."
+    ],
+    "v2026.51.1": [
+      "Fünf Übungen in der Hilfe: Sie führen die Schritte selbst in einer eigenen Übungskalkulation aus. In der Telefonansicht gibt es sie nicht.",
+      "UI-2: Preis zeigt den Stundenlohn bei einer Zeile mit Stundenlohn, Stunden je Einheit und ohne eigenen Preis.",
+      "Kostenrezept: ein Bauteil aus seinen Abmessungen berechnen. Die mitgelieferten Preise sind Richtwerte.",
+      "Sie können die gesamte Kalkulation als .ifcx speichern; .ifcCalc bleibt die normale Arbeitsdatei.",
+      "Beim Entfernen einer Variante gehen ihre Zeilen in die übergeordnete Variante über. Deren Summe kann steigen."
     ]
   },
   "status": {
