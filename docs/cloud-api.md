@@ -18,7 +18,7 @@ API op 9742 is een ander productoppervlak: zie [desktop API](api/README.md).
 | `POST /v1/tools/compare_cost_variants` | Bearer | varianten op volgorde van kosten, met de goedkoopste die voldoet |
 | `POST /mcp` | Bearer | stateless MCP Streamable HTTP met JSON-responses |
 
-Beide rekentools nemen `{ "project": <native-project-object> }` aan. Ze lezen
+`calculate_project` en `get_project_totals` nemen `{ "project": <native-project-object> }` aan. Ze lezen
 geen serverpaden, benaderen geen desktop en bewaren geen bestanden. MCP biedt
 dezelfde tools; desktopmutaties en bestandsconversie horen bij de aparte
 stdio-server. Er is geen claim dat alle desktopfunctionaliteit via deze

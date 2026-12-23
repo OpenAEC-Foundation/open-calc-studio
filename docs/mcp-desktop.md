@@ -1,6 +1,6 @@
 # Desktopfuncties via één MCP-server
 
-De bestaande Open Calc Studio MCP-server bevat zowel bestandsbewerkingen zonder venster als bediening van de draaiende desktopapp. De nieuwe `app_*`-tools gebruiken de actuele desktopbegroting. De 211 JSON-aanroepbare store-acties worden uit de TypeScript-interfaces gegenereerd; daarnaast zijn er opdrachten voor bestanden, PDF-metingen, IFC-Lite en controlecentrum. Alleen drie interne uitbreidingshooks die JavaScript-functies als argument vereisen, zijn geen MCP-acties. Die hooks zijn geen gebruikerscommando's.
+De bestaande Open Calc Studio MCP-server bevat zowel bestandsbewerkingen zonder venster als bediening van de draaiende desktopapp. De nieuwe `app_*`-tools gebruiken de actuele desktopbegroting. De JSON-aanroepbare store-acties worden uit de TypeScript-interfaces gegenereerd; daarnaast zijn er opdrachten voor bestanden, PDF-metingen, IFC-Lite en controlecentrum. Alleen drie interne uitbreidingshooks die JavaScript-functies als argument vereisen, zijn geen MCP-acties. Die hooks zijn geen gebruikerscommando's.
 
 ## Controlecentrum
 
@@ -131,7 +131,7 @@ Zie [3D & Begroting](ifc-lite-splitview.md) voor de bediening met de muis en het
 
 ## Wat dit niet toevoegt
 
-De MCP-server maakt bestaande appfuncties bereikbaar. Niet-geïmplementeerde bestandsformaten worden hierdoor niet ondersteund: GAEB-export, SIA 451/CRBX, PriMus DCF/XPWE en OST/OSP ontbreken nog. WpCalc-export houdt zijn Windows/Access-driververeiste. IFC-hoeveelheden komen uit opgegeven quantitysets; ontbrekende hoeveelheden worden niet uit een omhullende doos geschat.
+De MCP-server maakt bestaande appfuncties bereikbaar. Niet-geïmplementeerde bestandsformaten worden hierdoor niet ondersteund: andere GAEB-exports dan de X84-aanbieding, SIA 451/CRBX, PriMus DCF en OST/OSP ontbreken nog. WpCalc-export houdt zijn Windows/Access-driververeiste. IFC-hoeveelheden komen uit opgegeven quantitysets; ontbrekende hoeveelheden worden niet uit een omhullende doos geschat.
 
 ## Ontwikkeling en controle
 

@@ -21,7 +21,7 @@ For an interface inside an existing web application, use `packages/embed`.
   can still own code/data from it. Restarting requires a new host process.
 - While the application runs, use the existing MCP server or loopback command API
   from another process/thread. See [MCP coverage](../../docs/mcp-desktop.md).
-  C exports provide lifecycle and metadata; they do not duplicate the 202 actions.
+  C exports provide lifecycle and metadata; they do not duplicate the actions.
 
 ## Windows x64
 
