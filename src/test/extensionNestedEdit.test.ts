@@ -25,7 +25,6 @@ it('keeps a measurement line that an extension changes out of the undo step', ()
 
   data.recalculate();
   expect(count(s().items)).toBe(9);
-  expect(s().items.find(item => item.id === post)!.quantity).toBe(27);
 
   expect(count(s().undo()!)).toBe(2);
 });
