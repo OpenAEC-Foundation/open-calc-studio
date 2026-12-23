@@ -55,8 +55,8 @@ export async function initMcpBridge(): Promise<() => void> {
     // bursts of mutations.
     let pushTimer: ReturnType<typeof setTimeout> | null = null;
     // What Rust already has. Rows, libraries and the schedule (with its PDF drawings)
-    // are large: what did not change is left out, and Rust keeps the one it has
-    // (`None` in api_push_state).
+    // are large: what did not change is left out, and Rust keeps the one it has.
+    // `null` is something else: Rust then has no value any more (ApiSnapshot::apply).
     let sent: Pick<AppStore, SnapshotField> | null = null;
     // Rust handles calls side by side. The next push starts only when the previous
     // one is finished, so an older state never replaces a newer one.
@@ -65,7 +65,7 @@ export async function initMcpBridge(): Promise<() => void> {
     const pushSnapshot = () => {
       const s = useAppStore.getState();
       const unchanged = (key: SnapshotField) => sent !== null && sent[key] === s[key];
-      const payload = {
+      const changes = {
         schedule: unchanged('schedule') ? undefined : s.schedule,
         items: unchanged('items') ? undefined : s.items,
         companyInfo: s.companyInfo,
@@ -82,7 +82,7 @@ export async function initMcpBridge(): Promise<() => void> {
       };
       sent = pickSnapshot(s);
       pushing = true;
-      invoke('api_push_state', payload).catch((e) => {
+      invoke('api_push_state', { changes }).catch((e) => {
         // Rust may have missed this one: send everything the next time.
         sent = null;
         console.warn('[MCP Bridge] api_push_state failed:', e);

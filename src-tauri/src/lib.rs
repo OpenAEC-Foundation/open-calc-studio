@@ -23,38 +23,18 @@ fn api_export_result(
 }
 
 /// Frontend pushes its current state snapshot here whenever it changes,
-/// so REST GET endpoints can return live data. What is `None` did not change.
+/// so REST GET endpoints can return live data (see `ApiSnapshot::apply`).
 /// Not on the main thread, because a large estimate would hold up the window. The
 /// frontend waits for the answer before it pushes again, so the order is kept.
 #[tauri::command(async)]
 fn api_push_state(
     snapshot: tauri::State<'_, api::SharedSnapshot>,
-    schedule: Option<serde_json::Value>,
-    items: Option<Vec<serde_json::Value>>,
-    company_info: Option<serde_json::Value>,
-    sub_sheets: Option<Vec<serde_json::Value>>,
-    branches: Option<Vec<serde_json::Value>>,
-    branches_enabled: Option<bool>,
-    active_branch_id: Option<String>,
-    resource_library: Option<Vec<serde_json::Value>>,
-    documents: Option<Vec<serde_json::Value>>,
-    active_document_id: Option<String>,
-    staart_breakdown: Option<serde_json::Value>,
+    changes: serde_json::Map<String, serde_json::Value>,
 ) -> Result<(), String> {
     let mut guard = snapshot
         .lock()
         .map_err(|_| "snapshot lock poisoned".to_string())?;
-    if let Some(v) = schedule { guard.schedule = Some(v); }
-    if let Some(v) = items { guard.items = v; }
-    if let Some(v) = company_info { guard.company_info = Some(v); }
-    if let Some(v) = sub_sheets { guard.sub_sheets = v; }
-    if let Some(v) = branches { guard.branches = v; }
-    if let Some(v) = branches_enabled { guard.branches_enabled = v; }
-    if active_branch_id.is_some() { guard.active_branch_id = active_branch_id; }
-    if let Some(v) = resource_library { guard.resource_library = v; }
-    if let Some(v) = documents { guard.documents = v; }
-    if active_document_id.is_some() { guard.active_document_id = active_document_id; }
-    if let Some(v) = staart_breakdown { guard.staart_breakdown = Some(v); }
+    guard.apply(changes);
     Ok(())
 }
 

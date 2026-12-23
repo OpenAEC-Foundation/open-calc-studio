@@ -6,7 +6,7 @@ const m = vi.hoisted(() => ({ pushes: [] as Push[] }));
 vi.mock('@tauri-apps/api/event', () => ({ listen: async () => () => {} }));
 vi.mock('@tauri-apps/api/window', () => ({ getCurrentWindow: () => ({ label: 'main' }) }));
 vi.mock('@tauri-apps/api/core', () => ({
-  invoke: (_command: string, payload: Record<string, unknown>) => new Promise<void>((resolve, reject) => {
+  invoke: (_command: string, { changes: payload }: { changes: Record<string, unknown> }) => new Promise<void>((resolve, reject) => {
     m.pushes.push({ payload, resolve, reject });
   }),
 }));
@@ -69,6 +69,31 @@ it('sends everything again after a failed push', async () => {
   expect(names()).toEqual(['first', 'second', 'second']);
   expect(m.pushes[2].payload.items).toBe(useAppStore.getState().items);
   expect(m.pushes[2].payload.resourceLibrary).toBe(useAppStore.getState().resourceLibrary);
+});
+
+it('says it when no variant is active any more, also in another document', async () => {
+  const store = useAppStore.getState();
+  const latest = async () => { await finish(m.pushes.length - 1); return m.pushes[m.pushes.length - 1].payload; };
+  await finish(0);
+  store.addBranch('variant', null, 'v1');
+  store.setActiveBranch('v1');
+  await settle();
+  expect((await latest()).activeBranchId).toBe('v1');
+
+  store.setActiveBranch(undefined);
+  await settle();
+  // JSON drops undefined, so only null reaches Rust as "no variant".
+  expect((await latest()).activeBranchId).toBeNull();
+
+  store.setActiveBranch('v1');
+  await settle();
+  expect((await latest()).activeBranchId).toBe('v1');
+  store.addDocument({ fileName: 'other' });
+  await settle();
+  const other = await latest();
+  expect(other.activeBranchId).toBeNull();
+  expect(other.activeDocumentId).toBe(useAppStore.getState().activeDocumentId);
+  expect(other.schedule).toBe(useAppStore.getState().schedule);
 });
 
 it('sends nothing more after closing', async () => {
