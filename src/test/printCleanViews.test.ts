@@ -68,6 +68,7 @@ describe('Clean besteksopmaak (HTML-print)', () => {
   it('een post erft V/N van het hoofdstuk erboven', async () => {
     const items = sampleItems();
     items[0].verrekenbaar = 'V';
+    items[1].verrekenbaar = null; // makeCostItem zet 'V' op elk hoofdstuk
     items[2].verrekenbaar = null;
     const html = await generatePrintHtml(schedule(), items, 'werkbeschrijving');
     expect(html).toMatch(/Verkennend onderzoek(?:(?!<\/tr>).)*?<td class="center">V<\/td>/);
@@ -77,7 +78,8 @@ describe('Clean besteksopmaak (HTML-print)', () => {
     const items = sampleItems();
     const [h1, p100] = items;
     h1.parentId = p100.id; // p100 hangt al onder h1
-    items[2].verrekenbaar = null; // de post zoekt dus omhoog, de kring in
+    // Nergens een V/N (makeCostItem zet 'V' op elk hoofdstuk): de post zoekt de hele kring af.
+    for (const item of [h1, p100, items[2]]) item.verrekenbaar = null;
     const html = await generatePrintHtml(schedule(), items, 'werkbeschrijving');
     expect(html).toMatch(/Verkennend onderzoek(?:(?!<\/tr>).)*?<td class="center"><\/td>/);
   });
