@@ -622,6 +622,17 @@ describe('execution view', () => {
     expect(JSON.stringify(s().items)).toBe(itemsBefore);
   });
 
+  it('in the desktop app, where the answer comes later, Cancel keeps the term and OK deletes it', async () => {
+    await act(async () => button('Nieuwe termijn').click());
+    const confirm = vi.spyOn(window, 'confirm') as unknown as { mockReturnValue(answer: Promise<boolean>): void };
+    confirm.mockReturnValue(Promise.resolve(false));
+    await act(async () => button('Termijn verwijderen').click());
+    expect(execution().terms).toHaveLength(1);
+    confirm.mockReturnValue(Promise.resolve(true));
+    await act(async () => button('Termijn verwijderen').click());
+    expect(s().schedule.execution).toBeUndefined();
+  });
+
   it('deleting a term asks first; the other terms keep their number', async () => {
     await act(async () => button('Nieuwe termijn').click());
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
