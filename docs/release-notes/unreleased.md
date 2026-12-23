@@ -4,7 +4,11 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
-Nog niets.
+- **Rustiger lint:** wat aan staat, heeft een dunne lijn en een zwaarder woord
+  in plaats van een oranje vlak. Past het lint niet in het venster, dan worden
+  grote knoppen klein en komen ze onder elkaar, in dezelfde volgorde. De
+  hover-tekst noemt nu ook de sneltoets, en een knop met een lijst heeft een
+  pijltje.
 
 ## 2026.52.0
 

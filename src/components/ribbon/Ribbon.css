@@ -255,10 +255,12 @@
   border: 1px solid transparent;
   border-radius: 4px;
   cursor: default;
-  transition: all 0.15s ease;
+  /* Alleen kleuren: met maten erbij meet fitRibbon halverwege een overgang. */
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   min-width: 44px;
   gap: 1px;
-  height: 66px;
+  /* Gelijk met drie kleine knoppen onder elkaar (3 × 22px plus 2 × 1px). */
+  height: 68px;
   box-shadow: none;
   color: var(--theme-ribbon-text);
   font-family: var(--oa-font-body);
@@ -266,13 +268,20 @@
 
 .ribbon-btn:hover {
   background: var(--theme-ribbon-btn-hover);
-  border-color: var(--theme-ribbon-btn-hover-border);
+  color: var(--theme-ribbon-text-hover);
 }
 
+/* Wat aan staat: een dunne lijn en een zwaarder woord, geen gekleurd vlak.
+   De kleur geldt ook voor de letters in een pictogram (A4, PDF). */
 .ribbon-btn.active {
-  background: var(--theme-ribbon-btn-active-bg);
-  border-color: var(--theme-ribbon-btn-active-border);
+  background: var(--theme-ribbon-btn-hover);
+  border-color: var(--theme-ribbon-btn-hover-border);
+  color: var(--theme-ribbon-text-hover);
 }
+
+/* Binnen de knop: het lint knipt een lijn buiten de knop af. */
+.ribbon-btn:focus-visible,
+.ribbon-undo-dropdown-toggle:focus-visible { outline-offset: -2px; }
 
 .ribbon-btn:active { background: var(--theme-ribbon-btn-hover); }
 
@@ -303,7 +312,7 @@
 }
 
 .ribbon-btn:hover .ribbon-btn-icon svg { stroke: var(--theme-ribbon-icon-hover); }
-.ribbon-btn.active .ribbon-btn-icon svg { stroke: var(--theme-ribbon-icon-active); }
+.ribbon-btn.active .ribbon-btn-icon svg { stroke: var(--theme-ribbon-icon-hover); }
 
 .ribbon-btn-label {
   font-size: 10px;
@@ -311,7 +320,7 @@
   color: var(--theme-ribbon-btn-label);
   text-align: center;
   line-height: 1.15;
-  max-width: 64px;
+  max-width: 80px;
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -330,9 +339,24 @@
 .ribbon-btn:hover .ribbon-btn-label { color: var(--theme-ribbon-text-hover); }
 
 .ribbon-btn.active .ribbon-btn-label {
-  color: var(--theme-ribbon-btn-active-text);
-  font-weight: 500;
+  color: var(--theme-ribbon-text-hover);
+  font-weight: 600;
 }
+
+/* Houdt bij een kleine aan/uit-knop de breedte van het zwaardere woord vrij,
+   zodat de buren niet verspringen bij het aanzetten. */
+.ribbon-btn.small .ribbon-btn-label[data-label] { display: inline-grid; }
+.ribbon-btn.small .ribbon-btn-label[data-label]::after {
+  content: attr(data-label);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+}
+
+/* Pijltje bij een knop die een lijst opent. */
+.ribbon-caret { flex-shrink: 0; }
+.ribbon-btn.small .ribbon-caret { margin-inline-start: auto; }
 
 .ribbon-btn.small {
   flex-direction: row;
@@ -374,18 +398,53 @@
   white-space: nowrap;
 }
 
+/* ── Smal venster ──
+   fitRibbon (Ribbon.tsx) zet data-compact op een groep als het lint niet past,
+   van rechts naar links. De grote knoppen worden dan klein en komen per drie
+   onder elkaar: zelfde volgorde, zelfde namen. Een groep met één knop of met
+   een volle kolom van drie wint er niets mee en blijft zoals hij is. */
+.ribbon-group[data-compact] .ribbon-group-content {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, 22px);
+  align-content: start;
+}
+.ribbon-group[data-compact] .ribbon-btn-stack { display: contents; }
+.ribbon-group[data-compact] .ribbon-btn {
+  flex-direction: row;
+  min-width: 70px;
+  height: 22px;
+  padding: 2px 8px 2px 4px;
+  gap: 6px;
+}
+.ribbon-group[data-compact] .ribbon-btn-icon { width: 16px; height: 16px; }
+.ribbon-group[data-compact] .ribbon-btn-icon svg { width: 14px; height: 14px; }
+.ribbon-group[data-compact] .ribbon-btn-label {
+  font-size: 11px;
+  text-align: start;
+  max-width: none;
+  white-space: nowrap;
+}
+.ribbon-group[data-compact] .ribbon-caret { margin-inline-start: auto; }
+
+.ribbon-groups[data-tight] .ribbon-group { padding-inline: 3px; margin-inline-end: 2px; }
+.ribbon-groups[data-tight] .ribbon-btn.small,
+.ribbon-groups[data-tight] .ribbon-group[data-compact] .ribbon-btn { min-width: 0; padding-inline: 3px 4px; gap: 4px; }
+
 /* ── Meerstaps ongedaan-dropdown (naast de Ongedaan-knop) ── */
 .ribbon-undo-dropdown-wrap {
   position: relative;
   display: flex;
   align-items: stretch;
 }
+/* Even breed als de andere knoppen in de kolom. */
+.ribbon-undo-dropdown-wrap > .ribbon-btn { flex: 1; }
 .ribbon-undo-dropdown-toggle {
   width: 16px;
+  padding: 0;
   border: none;
   background: transparent;
   color: var(--theme-text-secondary);
-  font-size: 10px;
   cursor: default;
   border-radius: 3px;
 }
@@ -448,11 +507,10 @@
 
 /* ── Keuzelijst in het lint (blad, getalnotatie, tekstgrootte) ── */
 .ribbon-select {
-  height: 24px;
+  height: 22px;
   min-width: 28px;
-  margin-top: 1px;
-  padding: 2px 6px;
-  font-size: 12px;
+  padding: 0 6px;
+  font-size: 11px;
   font-family: var(--oa-font-body);
   color: var(--theme-text);
   background: var(--theme-surface);

@@ -199,6 +199,17 @@ export function ribbonCommand(id: string): RibbonCommandDef | undefined {
     : undefined;
 }
 
+const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.userAgent);
+
+/** The shortcut of a command as the user reads it (`Ctrl+V`, or `⌘V` on a Mac), if it has one. */
+export function shortcutText(id: string): string | undefined {
+  const keys = ribbonCommand(id)?.shortcut;
+  if (!keys) return undefined;
+  const mac = isMac();
+  const names: Record<string, [string, string]> = { mod: ['Ctrl', '⌘'], Enter: ['Enter', '↩'] };
+  return keys.map((key) => names[key]?.[mac ? 1 : 0] ?? key).join(mac ? '' : '+');
+}
+
 /** Attributes for a ribbon control that is not a `RibbonButton`. */
 export function helpProps(id: RibbonCommandId): { 'data-help-id': RibbonCommandId } {
   return { 'data-help-id': id };
