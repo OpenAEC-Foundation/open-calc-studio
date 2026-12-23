@@ -97,7 +97,7 @@ export const ReportPreview: React.FC = () => {
           progressReport: progressReportFor(reportView, reportItems, schedule),
           paymentCertificate: paymentCertificateFor(reportView, reportItems, schedule),
           contractChanges: changes,
-          projectDocument: await projectDocumentFor(reportView, reportItems, schedule),
+          projectDocument: await projectDocumentFor(reportView, reportItems, schedule, changes),
           pageSize,
           pageOrientation,
           showHoeveelheid: reportShowQuantities,

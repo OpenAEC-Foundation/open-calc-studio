@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ExecutionView } from '@/components/execution/ExecutionView';
 import { GridTotals } from '@/components/grid/GridTotals';
+import StatusBar from '@/components/layout/StatusBar';
 import i18next from '@/i18n/config';
 import { recalculateItems } from '@/services/calculation/calculator';
 import { buildExecutionStatement, layContract, lockTerm, readExecution } from '@/services/execution/executionStatement';
@@ -16,6 +17,7 @@ import { makeCostItem } from '@/services/importers/core';
 import { handleApiExport } from '@/services/mcp/apiExports';
 import { buildOfferteRequest } from '@/services/offerte/offerteRequest';
 import { generatePrintHtml } from '@/services/print/printService';
+import type { ProjectDocument } from '@/services/report/projectDocuments';
 import { useAppStore } from '@/state/appStore';
 import type { CostItem, ExecutionData, GridColumn, VariationOrder } from '@/types/costModel';
 import { fullProject } from './helpers/fullProject';
@@ -52,7 +54,7 @@ describe('extra work that is not agreed stays off the documents for the client (
   const pdfRequest = async (reportView: string) => {
     invoke.mockClear();
     await handleApiExport('export_pdf_request', { reportView, outputPath: 'C:/uit/r.pdf' });
-    return (invoke.mock.calls.find(call => /^generate_/.test(String(call[0])))![1] as { request: { items: CostItem[]; contractChanges?: { after: number } | null } }).request;
+    return (invoke.mock.calls.find(call => /^generate_/.test(String(call[0])))![1] as { request: { items: CostItem[]; contractChanges?: { after: number } | null; projectDocument?: ProjectDocument | null } }).request;
   };
 
   it('not on the prints, not in the PDF request, not in the quotation', async () => {
@@ -78,6 +80,38 @@ describe('extra work that is not agreed stays off the documents for the client (
     const request = await pdfRequest('bouw1');
     expect(request.items.map(item => item.id)).toEqual(['h1', 'a']);
     expect(request.contractChanges!.after).toBeCloseTo(6000);
+  });
+
+  it('the Spanish estimate and summary list what was agreed after their total; the measurements have the work itself', async () => {
+    s().setSchedule({ country: 'ES' });
+    for (const view of ['presupuesto', 'presupuestoMediciones', 'resumen'] as const) {
+      withOrder(open);
+      expect(plain(await generatePrintHtml(s().schedule, s().items, view)), view).not.toContain('Dakkapel');
+      withOrder(agreed);
+      const html = await generatePrintHtml(s().schedule, s().items, view);
+      expect(plain(html), view).toMatch(/5\.000,00.*Dakkapel.*1\.000,00.*6\.000,00/);
+      expect(html.match(/Dakkapel/g), view).toHaveLength(1);
+      const { projectDocument } = await pdfRequest(view);
+      expect(projectDocument!.rows.slice(-3).map(row => row.cells.filter(Boolean).pop()), view).toEqual(['5.000,00', '1.000,00', '6.000,00']);
+      expect(projectDocument!.rows.every(row => row.cells.length === projectDocument!.columns.length), view).toBe(true);
+    }
+    expect(plain(await generatePrintHtml(s().schedule, s().items, 'mediciones'))).toContain('Dakkapel plaatsen');
+    withOrder(open);
+    expect(plain(await generatePrintHtml(s().schedule, s().items, 'mediciones'))).not.toContain('Dakkapel');
+  });
+
+  it('the status bar shows the same sum as the footer', async () => {
+    const shown = async (order: VariationOrder) => {
+      withOrder(order);
+      const node = document.createElement('div');
+      const root = createRoot(node);
+      await act(async () => root.render(<StatusBar />));
+      const text = plain(node.innerHTML);
+      await act(async () => root.unmount());
+      return text;
+    };
+    expect(await shown(open)).toMatch(/Aanneemsom na wijzigingen: .*5\.000,00/);
+    expect(await shown(agreed)).toMatch(/Aanneemsom na wijzigingen: .*6\.000,00/);
   });
 
   it('the footer of the estimate counts it only once agreed', async () => {

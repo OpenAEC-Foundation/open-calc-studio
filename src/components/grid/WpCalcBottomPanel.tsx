@@ -1,4 +1,5 @@
 import { estimateTotals } from '@/services/grid/estimateTotals';
+import { contractSummary } from '@/services/execution/contractChanges';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
@@ -163,6 +164,8 @@ function KeyFigures() {
   const scopedItems = useVariantItems();
   const { totaalUren } = useHoursByGroup();
   const showIndirect = useShowIndirectCosts(scopedItems);
+  const schedule = useAppStore((s) => s.schedule);
+  const agreed = useMemo(() => contractSummary(scopedItems, schedule), [scopedItems, schedule]);
   const figures = useMemo(() => {
     const totals = estimateTotals(scopedItems);
     const breakdown = getStaartBreakdown(scopedItems);
@@ -187,6 +190,8 @@ function KeyFigures() {
       {figures.costPrice != null && <Figure label={t('wpcalc.costPrice')} value={money(figures.costPrice)} />}
       <Figure label={t('wpcalc.totalExcl')} value={money(figures.excl)} />
       {figures.incl != null && <Figure label={t('wpcalc.totalIncl')} value={money(figures.incl)} />}
+      {/* These are the calculation, with the extra work in it; what was agreed with the client is another sum (#46). */}
+      {agreed && <Figure label={t('execution.contractSumAfter')} value={money(agreed.after)} />}
     </div>
   );
 }

@@ -58,7 +58,9 @@ export interface ContractChanges {
 /** Reports that go by the term: they get every row there is. */
 const BY_TERM = new Set(['standvanhetwerk', 'termijnstaat']);
 /** Reports that say what is to be done, without a sum under it: agreed extra work belongs in them, other extra work does not. */
-const WORK_LISTS = new Set(['afmetingenstaat', 'werkbeschrijving']);
+const WORK_LISTS = new Set(['afmetingenstaat', 'mediciones', 'werkbeschrijving']);
+/** Of those the ones that show what was measured: cut down to the quantity agreed, a post would lose its lines. */
+const MEASURED = new Set(['afmetingenstaat', 'mediciones']);
 
 /**
  * A post of the contract with the quantity agreed, where an order for extra
@@ -92,8 +94,7 @@ export function contractDocument(reportView: string, items: CostItem[], schedule
   const listsWork = WORK_LISTS.has(reportView);
   const out = data.variations!.filter(order => !listsWork || !order.approvedOn).map(order => order.chapterId).filter((id): id is string => !!id);
   const extra = new Set(out.filter(id => !posts[id]));
-  // A measurement sheet shows what was measured: cut down to the quantity agreed, the post would lose its lines.
-  const more = new Map(out.filter(id => posts[id] && reportView !== 'afmetingenstaat').map(id => [id, posts[id].quantity]));
+  const more = new Map(out.filter(id => posts[id] && !MEASURED.has(reportView)).map(id => [id, posts[id].quantity]));
   // Work of the contract that stands in a chapter of extra work keeps that chapter, and itself.
   const kept = new Set<string>();
   for (const item of items) {

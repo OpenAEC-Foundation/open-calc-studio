@@ -1,5 +1,5 @@
 import { contractDocument } from '@/services/execution/contractChanges';
-import { contractChangeLines } from './contractChangeLines';
+import { contractChangeLines, projectDocumentWithChanges } from './contractChangeLines';
 import { printFontCss, printHtmlInPage } from './browserPrint';
 import type { CostItem, CostSchedule, CompanyInfo } from '@/types/costModel';
 import type { ReportView, PageOrientation, PageSize } from '@/state/slices/uiSlice';
@@ -263,7 +263,7 @@ function buildHtml(
   // Calculate content height per page for page-break visualization
   const pageHeightMm = paperMm(paperSize, orientation).height;
   const pageContentHeightMm = pageHeightMm - 35; // 15mm top + 20mm bottom margin
-  const projectDocument = isProjectDocumentView(view) ? buildProjectDocument(view, items, schedule, ctx) : null;
+  const projectDocument = isProjectDocumentView(view) ? projectDocumentWithChanges(buildProjectDocument(view, items, schedule, ctx), contractDoc.changes, ctx) : null;
   let columns = projectDocument
     ? projectDocument.columns.map(c => ({ key: c.key, label: c.label, cssClass: c.align === 'right' ? 'number' : c.key === 'description' ? 'desc' : c.key }))
     : getColumnsForView(view, t, showHoeveelheid);

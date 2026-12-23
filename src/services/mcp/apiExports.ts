@@ -71,7 +71,7 @@ export async function exportPdf(data: Record<string, unknown>): Promise<string> 
     progressReport: progressReportFor(reportView, reportItems, schedule),
     paymentCertificate: paymentCertificateFor(reportView, reportItems, schedule),
     contractChanges: changes,
-    projectDocument: await projectDocumentFor(reportView, reportItems, schedule),
+    projectDocument: await projectDocumentFor(reportView, reportItems, schedule, changes),
     pageSize: (data.pageSize as string) || store.pageSize,
     pageOrientation: (data.pageOrientation as string) || store.pageOrientation,
     showHoeveelheid: reportShowQuantities,
