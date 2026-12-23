@@ -1,7 +1,9 @@
 import type { StateCreator } from 'zustand';
 import type { Branch, CostItem } from '@/types/costModel';
+import type { PdfMeasurementStep } from '@/types/pdfWorkspace';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { activeLibrariesOf, priceCountryOf } from '@/services/pricing/priceLibraries';
+import { swapPdfMeasurement } from '@/services/pdf/pdfWorkspace';
 
 interface HistoryEntry {
   /**
@@ -40,9 +42,16 @@ interface HistoryEntry {
   branchesEnabled?: boolean;
   /** Gekozen variant vóór deze stap; alleen gezet als de stap varianten wijzigt (#236). `null` = geen keuze, alles samen. */
   activeBranchId?: string | null;
+  /**
+   * Eén meting op een PDF-tekening vóór deze stap; alleen gezet als de stap die
+   * meting maakt, wijzigt of verwijdert (#293). Alleen die meting, zodat een
+   * tekening of meting van later blijft staan.
+   * @internal
+   */
+  pdfMeasurement?: PdfMeasurementStep;
 }
 
-type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'measurementDecimals' | 'branches' | 'branchesEnabled' | 'activeBranchId'>;
+type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'measurementDecimals' | 'branches' | 'branchesEnabled' | 'activeBranchId' | 'pdfMeasurement'>;
 
 /**
  * Zet valuta en land van de prijsbibliotheek terug en geeft de huidige terug
@@ -78,7 +87,11 @@ function swapScheduleExtra(state: any, entry: HistoryEntry): ScheduleExtra {
   // '' in de stap = geen land; in het schema staat dan niets.
   const country = entry.country !== undefined ? { country: entry.country || undefined } : {};
   if (entry.country !== undefined) back.country = typeof state.schedule?.country === 'string' ? state.schedule.country : '';
-  if (Object.keys(restore).length > 0 || entry.country !== undefined) state.setSchedule?.({ ...restore, ...country });
+  const drawings = entry.pdfMeasurement ? swapPdfMeasurement(state.schedule?.pdfWorkspace, entry.pdfMeasurement) : null;
+  if (entry.pdfMeasurement) back.pdfMeasurement = drawings?.back ?? entry.pdfMeasurement;
+  if (Object.keys(restore).length > 0 || entry.country !== undefined || drawings) {
+    state.setSchedule?.({ ...restore, ...country, ...(drawings ? { pdfWorkspace: drawings.workspace } : {}) });
+  }
   return back;
 }
 
@@ -93,6 +106,7 @@ function definedExtra(extra: ScheduleExtra | undefined): ScheduleExtra {
   if (extra?.branches !== undefined) out.branches = extra.branches ? [...extra.branches] : null;
   if (extra?.branchesEnabled !== undefined) out.branchesEnabled = extra.branchesEnabled;
   if (extra?.activeBranchId !== undefined) out.activeBranchId = extra.activeBranchId;
+  if (extra?.pdfMeasurement !== undefined) out.pdfMeasurement = extra.pdfMeasurement;
   return out;
 }
 

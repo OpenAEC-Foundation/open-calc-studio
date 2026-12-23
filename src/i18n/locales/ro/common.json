@@ -695,6 +695,33 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elemente)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Poligon (clic pe fiecare colț)",
+        "rectangle": "Dreptunghi (două colțuri opuse)",
+        "areaShape": "Forma suprafeței",
+        "snap": "Aliniere la punctele existente",
+        "rotate": "Rotește pagina cu 90° spre dreapta",
+        "removeDrawing": "Elimină planșa",
+        "removeDrawingConfirm": "Elimini „{{name}}” din acest deviz? Măsurători pe planșă: {{count}}. Sunt eliminate odată cu ea.",
+        "removeDrawingLinked": "Rânduri cu cantitatea dintr-o măsurătoare de pe această planșă: {{count}}. Își păstrează ultima valoare, nu se mai actualizează și arată că sursa lipsește.",
+        "removeDrawingTotals": "Rânduri care folosesc totalul tuturor măsurătorilor PDF: {{count}}. Totalul scade cu măsurătorile acestei planșe.",
+        "removeDrawingUndo": "Nu se poate anula cu Anulează. Închide devizul fără salvare pentru a recupera planșa.",
+        "firstCorner": "Fă clic pe primul colț al dreptunghiului.",
+        "oppositeCorner": "Fă clic pe colțul opus al dreptunghiului.",
+        "editPoints": "Editează punctele",
+        "addPoint": "Adaugă punct",
+        "removePoint": "Elimină punctul",
+        "save": "Salvează",
+        "addHint": "Fă clic pe planșă unde vine noul punct. Este pus pe latura cea mai apropiată.",
+        "editValue": "{{label}}: {{value}}. Trage un punct pentru a-l muta.",
+        "keysHint": "Enter: salvează · Del: elimină punctul · Esc: anulează"
+      },
+      "marks": {
+        "tool": "Bucăți",
+        "hint": "Faceți clic pe fiecare element pe care doriți să îl numărați.",
+        "counted": "Numărate: {{marks}}. Apăsați Enter sau faceți dublu clic pe ultimul element pentru a finaliza.",
+        "addHint": "Faceți clic pe planșă unde vine noul marcaj."
+      },
       "twoPoints": "Alegeți exact două puncte aflate la o distanță cunoscută.",
       "distancePrompt": "Distanța reală dintre aceste puncte, în metri:",
       "positiveDistance": "Introduceți o distanță pozitivă.",
@@ -703,7 +730,7 @@
       "start": "Începeți prin a adăuga o planșă PDF.",
       "opening": "Se deschide planșa.",
       "calibrationHint": "Calibrați mai întâi această pagină folosind două puncte și o distanță cunoscută. Puteți importa direct și măsurători din Open PDF.",
-      "measureHint": "Alegeți Lungime sau Suprafață și faceți clic pe punctele de măsurare de pe planșă.",
+      "measureHint": "Alegeți Lungime, Suprafață sau Bucăți și faceți clic pe planșă.",
       "title": "Măsurători PDF",
       "drawing": "1. Planșă",
       "add": "Adăugare PDF",

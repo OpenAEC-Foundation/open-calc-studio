@@ -694,6 +694,33 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elementen)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Veelhoek (klik elke hoek aan)",
+        "rectangle": "Rechthoek (twee tegenoverliggende hoeken)",
+        "areaShape": "Vorm van de oppervlakte",
+        "snap": "Vastklikken op bestaande punten",
+        "rotate": "Pagina 90° rechtsom draaien",
+        "removeDrawing": "Tekening verwijderen",
+        "removeDrawingConfirm": "“{{name}}” uit deze begroting verwijderen? Metingen op deze tekening: {{count}}. Die gaan mee.",
+        "removeDrawingLinked": "Begrotingsregels die hun hoeveelheid uit een meting op deze tekening halen: {{count}}. Ze houden hun laatste waarde, worden niet meer bijgewerkt en tonen dat hun bron ontbreekt.",
+        "removeDrawingTotals": "Begrotingsregels met het totaal van alle PDF-metingen: {{count}}. Dat totaal zakt met de metingen op deze tekening.",
+        "removeDrawingUndo": "Dit kun je niet met Ongedaan maken terugdraaien. Sluit de begroting zonder op te slaan om de tekening terug te krijgen.",
+        "firstCorner": "Klik de eerste hoek van de rechthoek aan.",
+        "oppositeCorner": "Klik de tegenoverliggende hoek van de rechthoek aan.",
+        "editPoints": "Punten bewerken",
+        "addPoint": "Punt toevoegen",
+        "removePoint": "Punt verwijderen",
+        "save": "Opslaan",
+        "addHint": "Klik op de tekening waar het nieuwe punt moet komen. Het komt op de dichtstbijzijnde zijde.",
+        "editValue": "{{label}}: {{value}}. Sleep een punt om het te verplaatsen.",
+        "keysHint": "Enter: opslaan · Del: punt verwijderen · Esc: annuleren"
+      },
+      "marks": {
+        "tool": "Stuks",
+        "hint": "Klik alles aan wat je wilt tellen.",
+        "counted": "Geteld: {{marks}}. Druk op Enter of dubbelklik op het laatste om af te ronden.",
+        "addHint": "Klik op de tekening waar de nieuwe stip moet komen."
+      },
       "twoPoints": "Kies precies twee punten van een bekende afstand.",
       "distancePrompt": "Werkelijke afstand tussen deze punten, in meter:",
       "positiveDistance": "Voer een positieve afstand in.",
@@ -702,7 +729,7 @@
       "start": "Begin met een PDF-tekening toevoegen.",
       "opening": "De tekening wordt geopend.",
       "calibrationHint": "Kalibreer eerst deze pagina met twee punten en een bekende afstand. Open PDF-metingen kun je ook direct importeren.",
-      "measureHint": "Kies Lengte of Oppervlakte en klik de meetpunten op de tekening.",
+      "measureHint": "Kies Lengte, Oppervlakte of Stuks en klik op de tekening.",
       "title": "PDF-metingen",
       "drawing": "1. Tekening",
       "add": "PDF toevoegen",

@@ -720,6 +720,33 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elements)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Polygon (click each corner)",
+        "rectangle": "Rectangle (two opposite corners)",
+        "areaShape": "Area shape",
+        "snap": "Snap to existing points",
+        "rotate": "Rotate page 90° clockwise",
+        "removeDrawing": "Remove drawing",
+        "removeDrawingConfirm": "Remove “{{name}}” from this estimate? Measurements on this drawing: {{count}}. They are removed with it.",
+        "removeDrawingLinked": "Estimate rows that take their quantity from a measurement on this drawing: {{count}}. They keep their last value, are no longer updated and show that their source is missing.",
+        "removeDrawingTotals": "Estimate rows that use the total of all PDF measurements: {{count}}. That total drops by the measurements on this drawing.",
+        "removeDrawingUndo": "This cannot be undone with Undo. Close the estimate without saving to get the drawing back.",
+        "firstCorner": "Click the first corner of the rectangle.",
+        "oppositeCorner": "Click the opposite corner of the rectangle.",
+        "editPoints": "Edit points",
+        "addPoint": "Add point",
+        "removePoint": "Remove point",
+        "save": "Save",
+        "addHint": "Click the drawing where the new point goes. It is put on the nearest edge.",
+        "editValue": "{{label}}: {{value}}. Drag a point to move it.",
+        "keysHint": "Enter: save · Del: remove point · Esc: cancel"
+      },
+      "marks": {
+        "tool": "Count",
+        "hint": "Click each item you want to count.",
+        "counted": "Counted: {{marks}}. Press Enter or double-click the last item to finish.",
+        "addHint": "Click the drawing where the new mark goes."
+      },
       "twoPoints": "Choose exactly two points at a known distance.",
       "distancePrompt": "Actual distance between these points, in metres:",
       "positiveDistance": "Enter a positive distance.",
@@ -728,7 +755,7 @@
       "start": "Start by adding a PDF drawing.",
       "opening": "Opening the drawing.",
       "calibrationHint": "First calibrate this page using two points and a known distance. You can also import Open PDF measurements directly.",
-      "measureHint": "Choose Length or Area and click the measurement points on the drawing.",
+      "measureHint": "Choose Length, Area or Count and click on the drawing.",
       "title": "PDF measurements",
       "drawing": "1. Drawing",
       "add": "Add PDF",

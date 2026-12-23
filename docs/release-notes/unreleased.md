@@ -4,6 +4,16 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Meten op PDF-tekeningen** (#161, idee en eerste versie van Juan): punten van een
+  getekende lengte of oppervlakte later nog verslepen, toevoegen of weghalen
+  (**Punten bewerken** in de lijst met metingen); klikken springen naar een bestaand
+  meetpunt in de buurt; een oppervlakte als **Rechthoek** met twee hoeken; een
+  pagina een kwartslag draaien; en een hele tekening verwijderen, met vooraf hoeveel
+  begrotingsregels eraan gekoppeld zijn.
+- **Stuks tellen op een PDF-tekening** (#293): met **Stuks** klik je deuren,
+  stopcontacten of palen aan. Elke klik zet een genummerde stip; het aantal is
+  te koppelen aan een regel, net als een lengte, en heeft geen schaal nodig. Een
+  meting maken, bewerken of verwijderen kun je nu ongedaan maken.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de

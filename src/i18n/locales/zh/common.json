@@ -694,6 +694,33 @@
       "entry_other": "{{file}} · {{label}}（{{count}} 个元素）"
     },
     "pdf": {
+      "shape": {
+        "polygon": "多边形（逐个点击角点）",
+        "rectangle": "矩形（两个对角）",
+        "areaShape": "面积形状",
+        "snap": "吸附到已有点",
+        "rotate": "页面顺时针旋转 90°",
+        "removeDrawing": "移除图纸",
+        "removeDrawingConfirm": "从此预算中移除“{{name}}”？此图纸上的测量：{{count}}。它们将一并移除。",
+        "removeDrawingLinked": "数量取自此图纸测量的行：{{count}}。它们保留最后的值，不再更新，并显示来源缺失。",
+        "removeDrawingTotals": "使用所有 PDF 测量总和的行：{{count}}。该总和会减去此图纸的测量。",
+        "removeDrawingUndo": "无法通过撤销恢复。不保存关闭预算即可找回图纸。",
+        "firstCorner": "点击矩形的第一个角。",
+        "oppositeCorner": "点击对角。",
+        "editPoints": "编辑点",
+        "addPoint": "添加点",
+        "removePoint": "删除点",
+        "save": "保存",
+        "addHint": "在图纸上点击新点的位置。它会放在最近的边上。",
+        "editValue": "{{label}}：{{value}}。拖动点即可移动。",
+        "keysHint": "Enter：保存 · Del：删除点 · Esc：取消"
+      },
+      "marks": {
+        "tool": "数量",
+        "hint": "点击每个要计数的对象。",
+        "counted": "已计数：{{marks}}。按 Enter 或双击最后一个对象即可完成。",
+        "addHint": "在图纸上点击新标记的位置。"
+      },
       "twoPoints": "请恰好选择两个已知距离的点。",
       "distancePrompt": "这两点之间的实际距离（米）：",
       "positiveDistance": "请输入正数距离。",
@@ -702,7 +729,7 @@
       "start": "请先添加一张 PDF 图纸。",
       "opening": "正在打开图纸。",
       "calibrationHint": "请先用两个点和一个已知距离校准本页。也可以直接导入 Open PDF 的测量结果。",
-      "measureHint": "选择“长度”或“面积”，然后在图纸上点击测量点。",
+      "measureHint": "选择“长度”“面积”或“数量”，然后在图纸上点击。",
       "title": "PDF 测量",
       "drawing": "1. 图纸",
       "add": "添加 PDF",

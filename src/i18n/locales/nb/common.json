@@ -694,6 +694,33 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elementer)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Polygon (klikk hvert hjørne)",
+        "rectangle": "Rektangel (to motsatte hjørner)",
+        "areaShape": "Arealform",
+        "snap": "Fest til eksisterende punkter",
+        "rotate": "Roter siden 90° med klokka",
+        "removeDrawing": "Fjern tegning",
+        "removeDrawingConfirm": "Fjerne «{{name}}» fra dette kalkylen? Målinger på tegningen: {{count}}. De fjernes også.",
+        "removeDrawingLinked": "Poster med mengde fra en måling på denne tegningen: {{count}}. De beholder siste verdi, oppdateres ikke lenger og viser at kilden mangler.",
+        "removeDrawingTotals": "Poster med summen av alle PDF-målinger: {{count}}. Summen synker med målingene på denne tegningen.",
+        "removeDrawingUndo": "Kan ikke angres med Angre. Lukk kalkylen uten å lagre for å få tegningen tilbake.",
+        "firstCorner": "Klikk første hjørne av rektangelet.",
+        "oppositeCorner": "Klikk motsatt hjørne av rektangelet.",
+        "editPoints": "Rediger punkter",
+        "addPoint": "Legg til punkt",
+        "removePoint": "Fjern punkt",
+        "save": "Lagre",
+        "addHint": "Klikk på tegningen der det nye punktet skal være. Det legges på nærmeste kant.",
+        "editValue": "{{label}}: {{value}}. Dra et punkt for å flytte det.",
+        "keysHint": "Enter: lagre · Del: fjern punkt · Esc: avbryt"
+      },
+      "marks": {
+        "tool": "Antall",
+        "hint": "Klikk på hvert element du vil telle.",
+        "counted": "Talt: {{marks}}. Trykk Enter eller dobbeltklikk på det siste elementet for å fullføre.",
+        "addHint": "Klikk på tegningen der det nye merket skal være."
+      },
       "twoPoints": "Velg nøyaktig to punkter med kjent avstand.",
       "distancePrompt": "Faktisk avstand mellom disse punktene, i meter:",
       "positiveDistance": "Skriv inn en positiv avstand.",
@@ -702,7 +729,7 @@
       "start": "Begynn med å legge til en PDF-tegning.",
       "opening": "Åpner tegningen.",
       "calibrationHint": "Kalibrer først denne siden med to punkter og en kjent avstand. Du kan også importere Open PDF-målinger direkte.",
-      "measureHint": "Velg Lengde eller Areal og klikk på målepunktene i tegningen.",
+      "measureHint": "Velg Lengde, Areal eller Antall og klikk på tegningen.",
       "title": "PDF-målinger",
       "drawing": "1. Tegning",
       "add": "Legg til PDF",

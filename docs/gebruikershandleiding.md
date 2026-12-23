@@ -1011,6 +1011,10 @@ De balk toont nu de schaal, bijvoorbeeld "Schaal ≈ 1:100". Klopte het niet, ka
 
 De meting komt rechts in de lijst **PDF-metingen**, met de pagina en de waarde. Lengtes zijn in meters (m), oppervlaktes in vierkante meters (m²). Kies **Bekijken** om rond te kijken zonder punten te zetten.
 
+### Stuks tellen
+
+Met **Stuks** tel je deuren, stopcontacten of palen. Klik ze één voor één aan; elke klik zet een genummerde stip. Druk op `Enter` of dubbelklik op het laatste om af te ronden; met `Ctrl+Z` haal je de laatste stip weer weg. Je hebt er geen schaal voor nodig en opnieuw kalibreren verandert het aantal niet. Achteraf verplaats of verwijder je een stip met **Punten bewerken** in de lijst.
+
 ### Een meting koppelen aan de begroting
 
 1. Klik in de lijst op de koppelknop naast een meting (**Koppelen aan begrotingsregel…**).

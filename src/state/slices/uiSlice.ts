@@ -52,11 +52,11 @@ export type GridView = 'st' | 'wpcalc' | 'inschrijfstaat' | 'simple';
 export interface UiSlice {
   pdfPage: number;
   pdfZoom: number;
-  pdfTool: 'pan' | 'length' | 'area' | 'calibrate';
+  pdfTool: 'pan' | 'length' | 'area' | 'count' | 'calibrate';
   ifcSplitPercent: number;
   setPdfPage: (page: number) => void;
   setPdfZoom: (zoom: number) => void;
-  setPdfTool: (tool: 'pan' | 'length' | 'area' | 'calibrate') => void;
+  setPdfTool: (tool: 'pan' | 'length' | 'area' | 'count' | 'calibrate') => void;
   setIfcSplitPercent: (percent: number) => void;
   theme: ThemeName;
   activeDialog: DialogType;

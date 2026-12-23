@@ -1010,6 +1010,10 @@ The bar now shows the scale, for example "Scale ≈ 1:100". Calibrate again if t
 
 The measurement appears in the list **PDF measurements** on the right, with its page and value. Lengths are in metres (m), areas in square metres (m²). Choose **Pan** to look around without placing points.
 
+### Counting items
+
+Use **Count** for doors, sockets or piles. Click them one by one; each click places a numbered mark. Press `Enter` or double-click the last one to finish; `Ctrl+Z` takes the last mark away again. You need no scale for it, and calibrating again does not change the count. To move or remove a mark later, use **Edit points** in the list.
+
 ### Linking a measurement to the estimate
 
 1. In the list, click the link button next to a measurement (**Link to estimate row…**).

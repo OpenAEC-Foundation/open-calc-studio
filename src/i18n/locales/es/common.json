@@ -791,6 +791,33 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elementos)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Polígono (clic en cada esquina)",
+        "rectangle": "Rectángulo (dos esquinas opuestas)",
+        "areaShape": "Forma de la superficie",
+        "snap": "Ajustar a puntos existentes",
+        "rotate": "Girar página 90° a la derecha",
+        "removeDrawing": "Quitar plano",
+        "removeDrawingConfirm": "¿Quitar «{{name}}» de este presupuesto? Mediciones en este plano: {{count}}. Se quitan con él.",
+        "removeDrawingLinked": "Partidas que toman su cantidad de una medición de este plano: {{count}}. Conservan su último valor, ya no se actualizan y muestran que falta su origen.",
+        "removeDrawingTotals": "Partidas que usan el total de todas las mediciones PDF: {{count}}. Ese total baja con las mediciones de este plano.",
+        "removeDrawingUndo": "No se puede deshacer con Deshacer. Cierre el presupuesto sin guardar para recuperar el plano.",
+        "firstCorner": "Haga clic en la primera esquina del rectángulo.",
+        "oppositeCorner": "Haga clic en la esquina opuesta del rectángulo.",
+        "editPoints": "Editar puntos",
+        "addPoint": "Añadir punto",
+        "removePoint": "Quitar punto",
+        "save": "Guardar",
+        "addHint": "Haga clic en el plano donde va el nuevo punto. Se coloca en el lado más cercano.",
+        "editValue": "{{label}}: {{value}}. Arrastre un punto para moverlo.",
+        "keysHint": "Intro: guardar · Supr: quitar punto · Esc: cancelar"
+      },
+      "marks": {
+        "tool": "Unidades",
+        "hint": "Haga clic en cada elemento que quiera contar.",
+        "counted": "Contados: {{marks}}. Pulse Intro o haga doble clic en el último elemento para terminar.",
+        "addHint": "Haga clic en el plano donde va la nueva marca."
+      },
       "twoPoints": "Elija exactamente dos puntos a una distancia conocida.",
       "distancePrompt": "Distancia real entre estos puntos, en metros:",
       "positiveDistance": "Introduzca una distancia positiva.",
@@ -799,7 +826,7 @@
       "start": "Empiece añadiendo un plano en PDF.",
       "opening": "Abriendo el plano.",
       "calibrationHint": "Calibre primero esta página con dos puntos y una distancia conocida. También puede importar directamente mediciones de Open PDF.",
-      "measureHint": "Elija Longitud o Superficie y haga clic en los puntos de medición sobre el plano.",
+      "measureHint": "Elija Longitud, Superficie o Unidades y haga clic en el plano.",
       "title": "Mediciones en PDF",
       "drawing": "1. Plano",
       "add": "Añadir PDF",

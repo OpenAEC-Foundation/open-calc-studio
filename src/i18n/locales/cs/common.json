@@ -696,6 +696,33 @@
       "entry_other": "{{file}} · {{label}} ({{count}} prvků)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Mnohoúhelník (klikněte na každý roh)",
+        "rectangle": "Obdélník (dva protilehlé rohy)",
+        "areaShape": "Tvar plochy",
+        "snap": "Přichytit k existujícím bodům",
+        "rotate": "Otočit stránku o 90° doprava",
+        "removeDrawing": "Odebrat výkres",
+        "removeDrawingConfirm": "Odebrat „{{name}}“ z tohoto rozpočtu? Měření na výkresu: {{count}}. Budou odebrána s ním.",
+        "removeDrawingLinked": "Položky s množstvím z měření na tomto výkresu: {{count}}. Ponechají poslední hodnotu, už se neaktualizují a ukazují, že zdroj chybí.",
+        "removeDrawingTotals": "Položky se součtem všech měření PDF: {{count}}. Součet klesne o měření z tohoto výkresu.",
+        "removeDrawingUndo": "Nelze vrátit pomocí Zpět. Zavřete rozpočet bez uložení, abyste výkres získali zpět.",
+        "firstCorner": "Klikněte na první roh obdélníku.",
+        "oppositeCorner": "Klikněte na protilehlý roh obdélníku.",
+        "editPoints": "Upravit body",
+        "addPoint": "Přidat bod",
+        "removePoint": "Odebrat bod",
+        "save": "Uložit",
+        "addHint": "Klikněte do výkresu, kam má přijít nový bod. Umístí se na nejbližší hranu.",
+        "editValue": "{{label}}: {{value}}. Přetažením bod posunete.",
+        "keysHint": "Enter: uložit · Del: odebrat bod · Esc: zrušit"
+      },
+      "marks": {
+        "tool": "Počet",
+        "hint": "Klikněte na každý prvek, který chcete spočítat.",
+        "counted": "Spočítáno: {{marks}}. Dokončete klávesou Enter nebo dvojklikem na poslední prvek.",
+        "addHint": "Klikněte do výkresu, kam má přijít nová značka."
+      },
       "twoPoints": "Zvolte přesně dva body ve známé vzdálenosti.",
       "distancePrompt": "Skutečná vzdálenost mezi těmito body v metrech:",
       "positiveDistance": "Zadejte kladnou vzdálenost.",
@@ -704,7 +731,7 @@
       "start": "Začněte přidáním výkresu PDF.",
       "opening": "Otevírání výkresu.",
       "calibrationHint": "Nejprve tuto stranu zkalibrujte pomocí dvou bodů a známé vzdálenosti. Můžete také přímo importovat měření z Open PDF.",
-      "measureHint": "Zvolte Délka nebo Plocha a klikejte na měřicí body ve výkresu.",
+      "measureHint": "Zvolte Délka, Plocha nebo Počet a klikejte do výkresu.",
       "title": "Měření PDF",
       "drawing": "1. Výkres",
       "add": "Přidat PDF",

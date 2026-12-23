@@ -90,7 +90,14 @@
   /* Backdrop slightly off the workspace colour so the white page stands out in every theme. */
   background: color-mix(in srgb, var(--theme-text) 9%, var(--theme-content-bg, var(--theme-bg))); }
 .pdf-ws-paper { position: relative; width: fit-content; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); background: #fff; }
-.pdf-ws-paper[hidden] { display: none; }
+/* Turned page (#161): the frame has the size of the turned page; the paper is drawn unrotated
+   and turned around its top-left corner, then moved back into the frame. */
+.pdf-ws-page-frame { width: fit-content; overflow: clip; overflow-clip-margin: 6px; }
+.pdf-ws-page-frame[hidden] { display: none; }
+.pdf-ws-paper { transform-origin: top left; }
+.pdf-ws-paper[data-rotation="90"] { transform: rotate(90deg) translateY(-100%); }
+.pdf-ws-paper[data-rotation="180"] { transform: rotate(180deg) translate(-100%, -100%); }
+.pdf-ws-paper[data-rotation="270"] { transform: rotate(270deg) translateX(-100%); }
 .pdf-ws-canvas { display: block; }
 .pdf-ws-overlay { position: absolute; top: 0; left: 0; cursor: default; } /* exactly over the page canvas */
 .pdf-ws-overlay--measuring { cursor: crosshair; }
@@ -162,3 +169,42 @@
   .pdf-ws-segment, .pdf-ws-button { padding-inline: 7px; }
   .pdf-ws-source { max-width: 180px; }
 }
+
+/* ---------- Area shape menu, snapping, point editing (#161) ---------- */
+/* The shape menu hangs below the toolbar, so this group must not clip it. */
+.pdf-ws-segmented:has(.pdf-ws-area-menu) { overflow: visible; }
+.pdf-ws-area-menu { position: relative; display: inline-flex; border-inline-end: 1px solid var(--theme-border); }
+.pdf-ws-area-menu:last-child { border-inline-end: 0; }
+.pdf-ws-area-menu > .pdf-ws-segment:first-child { padding-inline-end: 4px; }
+.pdf-ws-area-menu > .pdf-ws-area-caret { padding-inline: 2px 5px; border-inline-end: 0; }
+.pdf-ws-caret { width: 12px; height: 12px; }
+.pdf-ws-area-options {
+  position: absolute; z-index: 8; inset-block-start: calc(100% + 4px); inset-inline-start: 0;
+  display: grid; min-width: max-content; padding: 4px; border: 1px solid var(--theme-border); border-radius: 6px;
+  background: var(--theme-surface); box-shadow: var(--theme-popover-shadow, 0 4px 14px rgba(0, 0, 0, 0.25));
+}
+.pdf-ws-area-option {
+  display: flex; align-items: center; gap: 8px; height: 28px; padding-inline: 8px; border: 0; border-radius: 4px;
+  background: transparent; color: var(--theme-text); font: inherit; text-align: start; white-space: nowrap; cursor: pointer;
+}
+.pdf-ws-area-option:hover { background: var(--theme-hover); }
+.pdf-ws-area-option[aria-checked="true"] { font-weight: 600; }
+
+.pdf-ws-polygon-editor { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; outline: 0; }
+.pdf-ws-polygon-editor polygon { fill: #3498db33; stroke: #d97706; stroke-width: 2px; }
+.pdf-ws-polygon-editor polyline { fill: none; stroke: #d97706; stroke-width: 2px; }
+.pdf-ws-polygon-editor circle[data-vertex] { fill: #fff; stroke: #d97706; stroke-width: 2px; pointer-events: all; cursor: move; touch-action: none; }
+.pdf-ws-polygon-editor circle[data-vertex]:hover, .pdf-ws-polygon-editor circle[data-selected] { fill: #d97706; }
+/* Marks of a count (#293): thinner than a corner handle, with the number inside. */
+.pdf-ws-polygon-editor circle.pdf-ws-count-mark { stroke-width: 1px; stroke: #b45309; }
+.pdf-ws-polygon-editor text { fill: #b45309; font-family: sans-serif; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; user-select: none; }
+.pdf-ws-polygon-editor circle:hover + text, .pdf-ws-polygon-editor circle[data-selected] + text { fill: #fff; }
+.pdf-ws-polygon-editor circle.pdf-ws-count-mark:hover, .pdf-ws-polygon-editor circle.pdf-ws-count-mark[data-selected] { fill: #b45309; }
+.pdf-ws-polygon-editor--adding { pointer-events: all; cursor: crosshair; }
+.pdf-ws-polygon-editor--adding circle[data-vertex] { cursor: inherit; }
+.pdf-ws-snap-marker { fill: none; stroke: #e90; stroke-width: 1.5px; pointer-events: none; }
+.pdf-ws-row-edit { color: var(--theme-text-secondary); }
+.pdf-ws-row-edit--active { color: var(--theme-text); background: var(--theme-hover); }
+.pdf-ws-hint .oa-button[aria-pressed="true"] { background: var(--theme-accent-soft); border-color: var(--theme-accent); }
+.pdf-ws-remove-dialog p { margin: 0 0 10px; max-width: 460px; }
+.pdf-ws-remove-note { color: var(--theme-text-secondary); }

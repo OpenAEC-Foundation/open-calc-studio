@@ -694,6 +694,33 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elementi)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Poligono (clic su ogni angolo)",
+        "rectangle": "Rettangolo (due angoli opposti)",
+        "areaShape": "Forma dell’area",
+        "snap": "Aggancia ai punti esistenti",
+        "rotate": "Ruota pagina di 90° in senso orario",
+        "removeDrawing": "Rimuovi disegno",
+        "removeDrawingConfirm": "Rimuovere «{{name}}» da questo preventivo? Misure su questo disegno: {{count}}. Vengono rimosse con esso.",
+        "removeDrawingLinked": "Righe che prendono la quantità da una misura di questo disegno: {{count}}. Mantengono l’ultimo valore, non vengono più aggiornate e mostrano che la fonte manca.",
+        "removeDrawingTotals": "Righe che usano il totale di tutte le misure PDF: {{count}}. Il totale cala delle misure di questo disegno.",
+        "removeDrawingUndo": "Non si può annullare con Annulla. Chiudi il preventivo senza salvare per riavere il disegno.",
+        "firstCorner": "Fai clic sul primo angolo del rettangolo.",
+        "oppositeCorner": "Fai clic sull’angolo opposto del rettangolo.",
+        "editPoints": "Modifica punti",
+        "addPoint": "Aggiungi punto",
+        "removePoint": "Rimuovi punto",
+        "save": "Salva",
+        "addHint": "Fai clic sul disegno dove va il nuovo punto. Viene messo sul lato più vicino.",
+        "editValue": "{{label}}: {{value}}. Trascina un punto per spostarlo.",
+        "keysHint": "Invio: salva · Canc: rimuovi punto · Esc: annulla"
+      },
+      "marks": {
+        "tool": "Conteggio",
+        "hint": "Fai clic su ogni elemento da contare.",
+        "counted": "Contati: {{marks}}. Premi Invio o fai doppio clic sull'ultimo elemento per terminare.",
+        "addHint": "Fai clic sul disegno dove va il nuovo segno."
+      },
       "twoPoints": "Scegli esattamente due punti a una distanza nota.",
       "distancePrompt": "Distanza reale tra questi punti, in metri:",
       "positiveDistance": "Inserisci una distanza positiva.",
@@ -702,7 +729,7 @@
       "start": "Inizia aggiungendo un disegno PDF.",
       "opening": "Apertura del disegno.",
       "calibrationHint": "Calibra prima questa pagina usando due punti e una distanza nota. Puoi anche importare direttamente le misurazioni di Open PDF.",
-      "measureHint": "Scegli Lunghezza o Area e fai clic sui punti di misura nel disegno.",
+      "measureHint": "Scegli Lunghezza, Area o Conteggio e fai clic sul disegno.",
       "title": "Misurazioni PDF",
       "drawing": "1. Disegno",
       "add": "Aggiungi PDF",

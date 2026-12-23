@@ -694,6 +694,33 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elemen)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Poligon (klik tiap sudut)",
+        "rectangle": "Persegi panjang (dua sudut berseberangan)",
+        "areaShape": "Bentuk luas",
+        "snap": "Tempel ke titik yang ada",
+        "rotate": "Putar halaman 90° searah jarum jam",
+        "removeDrawing": "Hapus gambar",
+        "removeDrawingConfirm": "Hapus “{{name}}” dari anggaran ini? Pengukuran pada gambar: {{count}}. Ikut terhapus.",
+        "removeDrawingLinked": "Baris yang jumlahnya dari pengukuran di gambar ini: {{count}}. Tetap memakai nilai terakhir, tidak diperbarui lagi, dan menunjukkan sumbernya hilang.",
+        "removeDrawingTotals": "Baris yang memakai total semua pengukuran PDF: {{count}}. Total berkurang sebesar pengukuran gambar ini.",
+        "removeDrawingUndo": "Tidak bisa dibatalkan dengan Urungkan. Tutup anggaran tanpa menyimpan untuk mengembalikan gambar.",
+        "firstCorner": "Klik sudut pertama persegi panjang.",
+        "oppositeCorner": "Klik sudut seberangnya.",
+        "editPoints": "Edit titik",
+        "addPoint": "Tambah titik",
+        "removePoint": "Hapus titik",
+        "save": "Simpan",
+        "addHint": "Klik gambar di tempat titik baru. Titik diletakkan di sisi terdekat.",
+        "editValue": "{{label}}: {{value}}. Seret titik untuk memindahkannya.",
+        "keysHint": "Enter: simpan · Del: hapus titik · Esc: batal"
+      },
+      "marks": {
+        "tool": "Jumlah",
+        "hint": "Klik setiap benda yang ingin dihitung.",
+        "counted": "Terhitung: {{marks}}. Tekan Enter atau klik ganda benda terakhir untuk selesai.",
+        "addHint": "Klik gambar di tempat tanda baru."
+      },
       "twoPoints": "Pilih tepat dua titik dengan jarak yang diketahui.",
       "distancePrompt": "Jarak sebenarnya antara kedua titik ini, dalam meter:",
       "positiveDistance": "Masukkan jarak yang positif.",
@@ -702,7 +729,7 @@
       "start": "Mulai dengan menambahkan gambar PDF.",
       "opening": "Membuka gambar.",
       "calibrationHint": "Kalibrasi halaman ini terlebih dahulu dengan dua titik dan jarak yang diketahui. Anda juga dapat langsung mengimpor pengukuran Open PDF.",
-      "measureHint": "Pilih Panjang atau Luas lalu klik titik-titik pengukuran pada gambar.",
+      "measureHint": "Pilih Panjang, Luas atau Jumlah lalu klik pada gambar.",
       "title": "Pengukuran PDF",
       "drawing": "1. Gambar",
       "add": "Tambah PDF",

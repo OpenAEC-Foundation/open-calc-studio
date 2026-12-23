@@ -2,7 +2,7 @@
 title: Measuring on a PDF drawing
 section: models
 order: 20
-keywords: pdf, drawing, plan, measure, takeoff, scale, calibrate, length, area, square metres, link
+keywords: pdf, drawing, plan, measure, takeoff, scale, calibrate, length, area, square metres, count, number, pieces, link
 ---
 
 Use this page when you want to measure lengths and areas on a PDF drawing and use them as quantities in the estimate.
@@ -34,6 +34,10 @@ The bar now shows the scale, for example "Scale ≈ 1:100". Calibrate again if t
 3. Click **Finish measurement** or press `Enter`. `Esc` cancels the points.
 
 The measurement appears in the list **PDF measurements** on the right, with its page and value. Lengths are in metres (m), areas in square metres (m²). Choose **Pan** to look around without placing points.
+
+## Counting items
+
+Use **Count** for doors, sockets or piles. Click them one by one; each click places a numbered mark. Press `Enter` or double-click the last one to finish; `Ctrl+Z` takes the last mark away again. You need no scale for it, and calibrating again does not change the count. To move or remove a mark later, use **Edit points** in the list.
 
 ## Linking a measurement to the estimate
 

@@ -1,5 +1,7 @@
 import { useAppStore } from '@/state/appStore';
-import { createPdfQuantityResolver, createPdfSource, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, remeasure, replaceOpenPdfMeasurements } from '@/services/pdf/pdfWorkspace';
+import { createPdfQuantityResolver, createPdfSource, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, calibratePage, replaceOpenPdfMeasurements } from '@/services/pdf/pdfWorkspace';
+import { storePdfMeasurement } from '@/services/pdf/storeMeasurement';
+import { uiText } from '@/i18n/uiText';
 import type { PdfPoint, SavedPdfMeasurement } from '@/types/pdfWorkspace';
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
@@ -10,7 +12,8 @@ export async function pdfCommand(action:string,p:Record<string,unknown>) {
   const s=useAppStore.getState(); const docId=s.activeDocumentId;
   if(!docId)throw Error('Open eerst een begroting.');
   const w=structuredClone(s.schedule.pdfWorkspace??emptyPdfWorkspace());
-  const commit=()=>{const current=useAppStore.getState();if(current.activeDocumentId!==docId||current.schedule.pdfWorkspace!==s.schedule.pdfWorkspace)throw Error('Begroting of PDF-workspace gewijzigd; probeer opnieuw.');current.setSchedule({pdfWorkspace:w});
+  const unchanged=()=>{const current=useAppStore.getState();if(current.activeDocumentId!==docId||current.schedule.pdfWorkspace!==s.schedule.pdfWorkspace)throw Error('Begroting of PDF-workspace gewijzigd; probeer opnieuw.');return current;};
+  const commit=()=>{const current=unchanged();current.setSchedule({pdfWorkspace:w});
     const pdf = createPdfQuantityResolver(w);
     const items=current.items.map(item=>{const link=item.quantityLink;if(link?.source!=='pdf')return item;
       const value=pdf.resolve(link);
@@ -28,7 +31,7 @@ export async function pdfCommand(action:string,p:Record<string,unknown>) {
   const source=w.sources[index];
   if(action==='select'){w.activeSourceId=source.id;commit();return {sourceId:source.id};}
   if(action==='removeSource'){w.sources.splice(index,1);if(w.activeSourceId===source.id)w.activeSourceId=w.sources[0]?.id??null;commit();return {removed:true};}
-  if(action==='removeMeasurement') {if(!source.measurements.some(m=>m.id===p.measurementId))throw Error('Onbekende meting.');source.measurements=source.measurements.filter(m=>m.id!==p.measurementId);commit();return {removed:true};}
+  if(action==='removeMeasurement') {const m=source.measurements.find(m=>m.id===p.measurementId);if(!m)throw Error('Onbekende meting.');storePdfMeasurement(source.id,m.id,null,`${uiText('remove','Remove')}: ${m.label}`);return {removed:true};}
   if(action==='link') {
     const measurement=source.measurements.find(m=>m.id===p.measurementId);if(!measurement)throw Error('Onbekende meting.');
     const item=s.items.find(i=>i.id===p.itemId);if(!item||!['regel','begrotingspost','bewakingspost'].includes(item.rowType))throw Error('Selecteer een begrotingspost of rekenregel.');
@@ -48,15 +51,14 @@ export async function pdfCommand(action:string,p:Record<string,unknown>) {
       const points=p.points as PdfPoint[];const distance=Number(p.distanceMeters);
       if(!Array.isArray(points)||points.length!==2||!Number.isFinite(distance)||distance<=0)throw Error('Gebruik twee punten en een positieve afstand in meters.');
       const pointDistance=measurePoints(points,'length',1000);if(pointDistance<=0)throw Error('Kalibratiepunten vallen samen.');
-      const scale=distance*1000/pointDistance;source.pageScales[String(page)]=scale;
-      source.measurements=source.measurements.map(m=>m.page===page&&m.origin==='open-calc-studio'?{...m,mmPerPoint:scale,value:remeasure(m,scale)}:m);commit();return {mmPerPoint:scale};
+      const scale=distance*1000/pointDistance;w.sources[index]=calibratePage(source,page,scale);commit();return {mmPerPoint:scale};
     }
     if(action==='measure') {
-      if(p.type!=='length'&&p.type!=='area')throw Error('type moet length of area zijn.');
+      if(p.type!=='length'&&p.type!=='area'&&p.type!=='count')throw Error('type moet length, area of count zijn.');
       const points=p.points as PdfPoint[];if(!Array.isArray(points))throw Error('Meetpunten ontbreken.');
       const scale=source.pageScales[String(page)];const value=measurePoints(points,p.type,scale);
-      const m:SavedPdfMeasurement={id:crypto.randomUUID(),label:String(p.label??'MCP-meting'),type:p.type,page,points,mmPerPoint:scale,value,origin:'open-calc-studio'};
-      source.measurements.push(m);commit();return m;
+      const m:SavedPdfMeasurement={id:crypto.randomUUID(),label:String(p.label??'MCP-meting'),type:p.type,page,points,mmPerPoint:p.type==='count'?null:scale,value,origin:'open-calc-studio'};
+      unchanged();storePdfMeasurement(source.id,m.id,m,m.label);return m;
     }
     throw Error(`Onbekende PDF-actie: ${action}`);
   }finally{await task.destroy();}

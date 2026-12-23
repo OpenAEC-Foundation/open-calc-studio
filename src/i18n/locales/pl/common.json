@@ -696,6 +696,33 @@
       "entry_other": "{{file}} · {{label}} ({{count}} elementów)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "Wielokąt (kliknij każdy narożnik)",
+        "rectangle": "Prostokąt (dwa przeciwległe narożniki)",
+        "areaShape": "Kształt powierzchni",
+        "snap": "Przyciągaj do istniejących punktów",
+        "rotate": "Obróć stronę o 90° w prawo",
+        "removeDrawing": "Usuń rysunek",
+        "removeDrawingConfirm": "Usunąć „{{name}}” z tego kosztorysu? Pomiary na rysunku: {{count}}. Zostaną usunięte razem z nim.",
+        "removeDrawingLinked": "Pozycje, których ilość pochodzi z pomiaru na tym rysunku: {{count}}. Zachowują ostatnią wartość, nie są już aktualizowane i pokazują brak źródła.",
+        "removeDrawingTotals": "Pozycje używające sumy wszystkich pomiarów PDF: {{count}}. Suma zmniejszy się o pomiary z tego rysunku.",
+        "removeDrawingUndo": "Nie można tego cofnąć przez Cofnij. Zamknij kosztorys bez zapisywania, aby odzyskać rysunek.",
+        "firstCorner": "Kliknij pierwszy narożnik prostokąta.",
+        "oppositeCorner": "Kliknij przeciwległy narożnik prostokąta.",
+        "editPoints": "Edytuj punkty",
+        "addPoint": "Dodaj punkt",
+        "removePoint": "Usuń punkt",
+        "save": "Zapisz",
+        "addHint": "Kliknij rysunek w miejscu nowego punktu. Trafi na najbliższą krawędź.",
+        "editValue": "{{label}}: {{value}}. Przeciągnij punkt, aby go przesunąć.",
+        "keysHint": "Enter: zapisz · Del: usuń punkt · Esc: anuluj"
+      },
+      "marks": {
+        "tool": "Liczba",
+        "hint": "Kliknij każdy element, który chcesz policzyć.",
+        "counted": "Policzono: {{marks}}. Naciśnij Enter lub kliknij dwukrotnie ostatni element, aby zakończyć.",
+        "addHint": "Kliknij rysunek w miejscu nowego znacznika."
+      },
       "twoPoints": "Wybierz dokładnie dwa punkty w znanej odległości.",
       "distancePrompt": "Rzeczywista odległość między tymi punktami, w metrach:",
       "positiveDistance": "Wprowadź dodatnią odległość.",
@@ -704,7 +731,7 @@
       "start": "Zacznij od dodania rysunku PDF.",
       "opening": "Otwieranie rysunku.",
       "calibrationHint": "Najpierw skalibruj tę stronę za pomocą dwóch punktów i znanej odległości. Możesz też bezpośrednio zaimportować pomiary z Open PDF.",
-      "measureHint": "Wybierz Długość lub Powierzchnia i klikaj punkty pomiaru na rysunku.",
+      "measureHint": "Wybierz Długość, Powierzchnia lub Liczba i klikaj na rysunku.",
       "title": "Pomiary PDF",
       "drawing": "1. Rysunek",
       "add": "Dodaj PDF",

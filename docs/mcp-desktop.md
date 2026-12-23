@@ -85,8 +85,9 @@ uitgave niet meer; er kunnen er wel bij komen.
 - Een opdracht lukt helemaal of verandert niets. Een onbekende parameter geeft een
   fout die zegt welke er wel zijn.
 - Mislukt er onderweg een, dan blijven de opdrachten ervoor staan; de fout zegt welke.
-- Een wijziging van regels is één stap ongedaan maken (`edit.undo`). Projectgegevens,
-  tekeningen en rekenbladen gaan niet mee terug; een rekenblad heeft `sheet.undo`.
+- Een wijziging van regels is één stap ongedaan maken (`edit.undo`), en een meting op
+  een tekening maken of verwijderen ook. Projectgegevens, de tekening zelf en
+  rekenbladen gaan niet mee terug; een rekenblad heeft `sheet.undo`.
 - Na 60 seconden begint er geen volgende opdracht meer; de fout zegt welke er zijn
   uitgevoerd.
 - Is een antwoord te lang, dan staat er dat de opdracht wel is uitgevoerd.
@@ -121,7 +122,7 @@ andere tools, die gewoon blijven werken.
 
 ## PDF-metingen
 
-Gebruik `app_open_pdf` met een absoluut bestandspad. Het resultaat bevat `sourceId`. Kalibreer met `pdf.calibrate`: `sourceId`, `page` (vanaf 1), twee `points` op PDF-viewport-schaal 1 en `distanceMeters`. Maak daarna met `pdf.measure` een `length` of `area`. `pdf.link` koppelt de teruggegeven `measurementId` aan een bestaande `itemId`. Herkalibreren werkt ook de gekoppelde begrotingshoeveelheid bij. `pdf.importMeasurements` neemt de export uit Open PDF Studio over.
+Gebruik `app_open_pdf` met een absoluut bestandspad. Het resultaat bevat `sourceId`. Kalibreer met `pdf.calibrate`: `sourceId`, `page` (vanaf 1), twee `points` op PDF-viewport-schaal 1 en `distanceMeters`. Maak daarna met `pdf.measure` een `length` of `area`. Met `count` tel je stuks: één punt per stuk, ook zonder kalibratie. `pdf.link` koppelt de teruggegeven `measurementId` aan een bestaande `itemId`. Herkalibreren werkt ook de gekoppelde begrotingshoeveelheid bij. `pdf.importMeasurements` neemt de export uit Open PDF Studio over.
 
 ## IFC en 3D-splitview
 

@@ -694,6 +694,33 @@
       "entry_other": "{{file}} · {{label}}(요소 {{count}}개)"
     },
     "pdf": {
+      "shape": {
+        "polygon": "다각형(각 모서리 클릭)",
+        "rectangle": "직사각형(마주 보는 두 모서리)",
+        "areaShape": "면적 모양",
+        "snap": "기존 점에 스냅",
+        "rotate": "페이지를 시계 방향으로 90° 회전",
+        "removeDrawing": "도면 제거",
+        "removeDrawingConfirm": "이 견적에서 “{{name}}”을(를) 제거할까요? 이 도면의 측정: {{count}}. 함께 제거됩니다.",
+        "removeDrawingLinked": "이 도면의 측정에서 수량을 가져오는 행: {{count}}. 마지막 값을 유지하고 더 이상 갱신되지 않으며 원본이 없음을 표시합니다.",
+        "removeDrawingTotals": "모든 PDF 측정의 합계를 쓰는 행: {{count}}. 합계가 이 도면의 측정만큼 줄어듭니다.",
+        "removeDrawingUndo": "실행 취소로 되돌릴 수 없습니다. 도면을 되찾으려면 저장하지 않고 견적을 닫으세요.",
+        "firstCorner": "직사각형의 첫 모서리를 클릭하세요.",
+        "oppositeCorner": "마주 보는 모서리를 클릭하세요.",
+        "editPoints": "점 편집",
+        "addPoint": "점 추가",
+        "removePoint": "점 제거",
+        "save": "저장",
+        "addHint": "새 점이 들어갈 곳을 클릭하세요. 가장 가까운 변에 놓입니다.",
+        "editValue": "{{label}}: {{value}}. 점을 끌어 옮기세요.",
+        "keysHint": "Enter: 저장 · Del: 점 제거 · Esc: 취소"
+      },
+      "marks": {
+        "tool": "개수",
+        "hint": "셀 항목을 하나씩 클릭하세요.",
+        "counted": "센 개수: {{marks}}. Enter를 누르거나 마지막 항목을 두 번 클릭하면 완료됩니다.",
+        "addHint": "새 표시가 들어갈 곳을 클릭하세요."
+      },
       "twoPoints": "거리를 알고 있는 두 점을 정확히 선택하세요.",
       "distancePrompt": "두 점 사이의 실제 거리(미터):",
       "positiveDistance": "양수 거리를 입력하세요.",
@@ -702,7 +729,7 @@
       "start": "PDF 도면을 추가하여 시작하세요.",
       "opening": "도면을 여는 중입니다.",
       "calibrationHint": "먼저 두 점과 알려진 거리로 이 페이지의 축척을 보정하세요. Open PDF 측정값을 바로 가져올 수도 있습니다.",
-      "measureHint": "길이 또는 면적을 선택하고 도면에서 측정점을 클릭하세요.",
+      "measureHint": "길이, 면적 또는 개수를 선택하고 도면을 클릭하세요.",
       "title": "PDF 측정",
       "drawing": "1. 도면",
       "add": "PDF 추가",
