@@ -53,7 +53,7 @@ it('undo of another edit leaves a linked measurement line at the value of its ce
   const sheet = store().addSubSheet('Maten');
   store().setSubSheetCell(sheet, 'A1', '10');
   const link = { source: 'spreadsheet' as const, sheetId: sheet, cellRef: 'A1', field: 'length' as const };
-  store().setMeasurementLines(d, [{ id: 'l1', length: 10, link }]);
+  store().setMeasurementLines(d, [{ id: 'l1', description: '', count: null, length: 10, width: null, height: null, link }]);
   store().setActiveContentTab('grid');
   await act(async () => root.render(<Sync />));
   expect(item(d).quantity).toBe(10);
@@ -71,7 +71,7 @@ it('undo of another edit leaves a linked measurement line at the value of its ce
 it('deleting a sheet names a row of which only a measurement line is linked to it', () => {
   const sheet = store().addSubSheet('Maten');
   const link = { source: 'spreadsheet' as const, sheetId: sheet, cellRef: 'A1', field: 'length' as const };
-  store().setMeasurementLines(d, [{ id: 'l1', length: 10, link }]);
+  store().setMeasurementLines(d, [{ id: 'l1', description: '', count: null, length: 10, width: null, height: null, link }]);
   const ask = vi.spyOn(window, 'confirm').mockReturnValue(false);
   askDeleteSheet(sheet);
   expect(ask).toHaveBeenCalledWith(expect.stringMatching(/ D$/));
