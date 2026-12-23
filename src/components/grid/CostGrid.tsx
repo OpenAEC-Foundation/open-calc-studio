@@ -11,7 +11,8 @@ import { useFindRequest } from './findRequest';
 import { useGridVirtualizer } from './useGridVirtualizer';
 import { useGridNavigation } from './useGridNavigation';
 import { useGridEditing } from './useGridEditing';
-import { useAppStore, useAppStoreFields } from '@/state/appStore';
+import { gridShortcut, isCopiedBlock, pasteCells } from './gridCellActions';
+import { useAppStore, useAppStoreFields, type AppStore } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
 import { ROW_HEIGHT, getColumnWidth, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden, isHoursColumn } from './gridConstants';
 import { GridTotals } from './GridTotals';
@@ -213,6 +214,17 @@ export const CostGrid: React.FC = () => {
   );
   const { handleKeyDown } = useGridNavigation(visibleItems.length, visibleItems);
   const { commitEdit } = useGridEditing();
+
+  // Typen in een lege begroting maakt een rij en vult die: samen één stap (#278).
+  const typedRowStep = useRef<AppStore['undoStack'][number] | null>(null);
+  useEffect(() => { if (!isEditing) typedRowStep.current = null; }, [isEditing]);
+  const commitCell = useCallback((item: CostItem, colIndex: number, value: string) => {
+    commitEdit(item, colIndex, value);
+    const added = typedRowStep.current;
+    const { undoStack } = useAppStore.getState();
+    if (added && undoStack[undoStack.length - 2] === added) useAppStore.setState({ undoStack: undoStack.slice(0, -1) });
+    typedRowStep.current = null;
+  }, [commitEdit]);
 
   // Compute normalized cell selection bounds
   const cellSelBounds = useMemo(() => {
@@ -504,9 +516,15 @@ export const CostGrid: React.FC = () => {
       if (visibleItems.length === 0 && !e.ctrlKey && !e.metaKey) {
         if (e.key === 'Enter' || (e.key.length === 1 && !e.altKey)) {
           e.preventDefault();
+          pushHistory(useAppStore.getState().items, t('addRow'));
           const newId = addItem(null);
-          setActiveCell(0, 1, newId);
-          if (e.key.length === 1) startEditing(e.key);
+          // In Omschrijving: kolom 1 is niet in te vullen, daar ging de getypte letter verloren (#278).
+          setActiveCell(0, Math.max(0, columns.findIndex((c) => c.key === 'description')), newId);
+          if (e.key.length === 1) {
+            const { undoStack } = useAppStore.getState();
+            typedRowStep.current = undoStack[undoStack.length - 1] ?? null;
+            startEditing(e.key);
+          }
           return;
         }
       }
@@ -517,8 +535,28 @@ export const CostGrid: React.FC = () => {
       }
       handleKeyDown(e);
     },
-    [visibleItems.length, handleKeyDown, handleContextMenu, addItem, setActiveCell, startEditing]
+    [visibleItems.length, handleKeyDown, handleContextMenu, addItem, setActiveCell, startEditing, pushHistory, columns, t]
   );
+
+  // Alt+pijl en Ctrl+D gelden ook terwijl een cel openstaat, want een klik op
+  // een cel opent hem al. Eerst de cel verlaten: dat legt hem vast, net als
+  // ergens anders klikken.
+  const handleShortcutWhileEditing = useCallback((e: React.KeyboardEvent) => {
+    const shortcut = (e.target as HTMLElement).classList.contains('grid-cell-editor') ? gridShortcut(e) : null;
+    if (!shortcut) return;
+    e.preventDefault();
+    e.stopPropagation();
+    containerRef.current?.focus({ preventScroll: true });
+    shortcut();
+  }, []);
+  // Een klik op de doelcel opent hem: een gekopieerd blok cellen gaat ook dan over de cellen.
+  const handlePasteWhileEditing = useCallback((e: React.ClipboardEvent) => {
+    if (!(e.target as HTMLElement).classList.contains('grid-cell-editor') || !isCopiedBlock(e.clipboardData.getData('text/plain'))) return;
+    e.preventDefault();
+    e.stopPropagation();
+    containerRef.current?.focus({ preventScroll: true });
+    pasteCells();
+  }, []);
 
   // Drag-and-drop handlers
   // ── Pointer-gebaseerd rij-slepen ──
@@ -630,6 +668,8 @@ export const CostGrid: React.FC = () => {
         aria-colcount={columns.length}
         aria-activedescendant={visibleItems[activeRow] ? `${gridId}-active` : undefined}
         onKeyDown={handleContainerKeyDown}
+        onKeyDownCapture={handleShortcutWhileEditing}
+        onPasteCapture={handlePasteWhileEditing}
         onScroll={handleScroll}
         onContextMenu={handleContextMenu}
         style={{ zoom: gridZoom / 100, display: showGrid ? undefined : 'none' }}
@@ -704,7 +744,7 @@ export const CostGrid: React.FC = () => {
                 height: getMainRowHeight(activeRow),
                 zIndex: 10,
               }}
-              onCommit={commitEdit}
+              onCommit={commitCell}
             />
           )}
         </div>

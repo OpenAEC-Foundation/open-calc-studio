@@ -2,7 +2,8 @@
  * Excel clipboard service — copies cost items to the system clipboard
  * in TSV format so they can be pasted directly into Excel/Google Sheets.
  */
-import type { CostItem } from '@/types/costModel';
+import type { CostItem, GridColumn } from '@/types/costModel';
+import { cellNumber, isNumberColumn, type TransferContext } from '@/services/grid/cellTransfer';
 import { regelHours } from '@/services/calculation/labourHours';
 import { priceIsHourlyRate, regelHourlyRate } from '@/services/calculation/regelParts';
 import i18next from 'i18next';
@@ -15,14 +16,15 @@ const BIDI_MARKS = new RegExp(`[${String.fromCharCode(0x200e, 0x200f)}]`, 'g');
 const formatNumber = (v: number | null) => fmtNumber(v).replace(BIDI_MARKS, '');
 const formatCurrency = (v: number | null) => fmtCurrency(v).replace(BIDI_MARKS, '');
 
+/** `header`: de kolomnaam in grid.json, zodat de koppen de taal van de app volgen (#278). */
 const COLUMNS = [
-  { key: 'nr', header: 'Nr' },
-  { key: 'code', header: 'Code' },
-  { key: 'description', header: 'Omschrijving' },
-  { key: 'unit', header: 'Eenheid' },
-  { key: 'quantity', header: 'Hoeveelheid' },
-  { key: 'unitPrice', header: 'Eenheidsprijs' },
-  { key: 'total', header: 'Totaal' },
+  { key: 'nr', header: 'nr' },
+  { key: 'code', header: 'code' },
+  { key: 'description', header: 'description' },
+  { key: 'unit', header: 'unit' },
+  { key: 'quantity', header: 'hoeveelheid' },
+  { key: 'unitPrice', header: 'unitPrice' },
+  { key: 'total', header: 'total' },
 ] as const;
 
 /**
@@ -74,12 +76,12 @@ export function getGridCellDisplayValue(
       return '';
     case 'rowType': {
       switch (rt) {
-        case 'chapter': return 'hfdst';
-        case 'begrotingspost': return 'bgrps';
-        case 'bewakingspost': return 'bwkps';
-        case 'regel': return 'regel';
-        case 'tekstregel': return 'tekst';
-        case 'witregel': return 'witrl';
+        case 'chapter':
+        case 'begrotingspost':
+        case 'bewakingspost':
+        case 'regel':
+        case 'tekstregel':
+        case 'witregel': return i18next.t(`grid:rowTypeAbbr.${rt}`).trim();
         default: return '';
       }
     }
@@ -139,6 +141,17 @@ export function getGridCellDisplayValue(
 }
 
 /**
+ * De cel als tekst voor een spreadsheet: getallen heel, in de notatie van de
+ * app en zonder valuta of duizendtallen, zoals bij hele rijen (#278). Overige
+ * cellen zoals ze in het grid staan.
+ */
+export function cellClipboardText(item: CostItem, column: GridColumn, ctx: TransferContext): string {
+  if (isNumberColumn(column)) return clipboardNumber(cellNumber(item, column, ctx));
+  if (column.key === 'tarief' && item.rowType === 'regel' && item.labourRate != null) return clipboardNumber(item.labourRate);
+  return getGridCellDisplayValue(item, column.key);
+}
+
+/**
  * Eén TSV-cel. Tekst met een tab, regeleinde of `"` gaat tussen aanhalingstekens
  * met verdubbelde `"`, zoals Excel en Sheets dat lezen; anders schuiven de
  * kolommen bij het plakken (knownbug 27).
@@ -149,7 +162,7 @@ export function tsvCell(value: string): string {
 
 /** Build a TSV string from cost items */
 function itemsToTsv(items: CostItem[]): string {
-  const header = COLUMNS.map(c => c.header).join('\t');
+  const header = COLUMNS.map(c => i18next.t(`grid:columns.${c.header}`)).join('\t');
   const rows = items.map(item =>
     COLUMNS.map(c => tsvCell(getCellValue(item, c.key))).join('\t')
   );
@@ -158,18 +171,25 @@ function itemsToTsv(items: CostItem[]): string {
 
 /** Copy items to the system clipboard as TSV (for Excel paste) */
 export async function copyItemsToExcel(items: CostItem[]): Promise<void> {
-  const tsv = itemsToTsv(items);
+  await writeClipboardText(itemsToTsv(items));
+}
+
+/** Text on the system clipboard, also where the browser does not offer the clipboard API. */
+export async function writeClipboardText(text: string): Promise<void> {
   try {
-    await navigator.clipboard.writeText(tsv);
+    await navigator.clipboard.writeText(text);
   } catch {
     // Fallback for older browsers / restricted contexts
     const textarea = document.createElement('textarea');
-    textarea.value = tsv;
+    textarea.value = text;
     textarea.style.position = 'fixed';
     textarea.style.opacity = '0';
+    // Selecting the text takes the focus; give it back, or the next key goes nowhere.
+    const focused = document.activeElement;
     document.body.appendChild(textarea);
     textarea.select();
-    document.execCommand('copy');
+    document.execCommand?.('copy');
     document.body.removeChild(textarea);
+    if (focused instanceof HTMLElement) focused.focus({ preventScroll: true });
   }
 }

@@ -287,7 +287,8 @@
     "measurementLines": "Redigera mätrader",
     "markupName": "Namn påslag",
     "markupBase": "Underlag påslag",
-    "markupOrder": "Ordning påslag"
+    "markupOrder": "Ordning påslag",
+    "fillDown": "Fyll nedåt"
   },
   "pdfLinkMissing": "PDF-källmätningen saknas; den senast kända mängden behålls. Koppla mätningen på nytt.",
   "measurement": {

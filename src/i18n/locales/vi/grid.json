@@ -287,7 +287,8 @@
     "measurementLines": "Sửa dòng đo bóc",
     "markupName": "Tên phụ phí",
     "markupBase": "Cơ sở phụ phí",
-    "markupOrder": "Thứ tự phụ phí"
+    "markupOrder": "Thứ tự phụ phí",
+    "fillDown": "Điền xuống dưới"
   },
   "pdfLinkMissing": "Thiếu phép đo nguồn PDF; khối lượng cuối cùng đã biết được giữ lại. Hãy liên kết lại phép đo.",
   "measurement": {

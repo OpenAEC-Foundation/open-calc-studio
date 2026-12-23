@@ -15,6 +15,10 @@ Klik op een cel die je kunt wijzigen en begin te typen. Of ga er met de pijltjes
 - `Tab` bevestigt en gaat naar de volgende cel die je kunt wijzigen; `Shift+Tab` gaat terug.
 - `Escape` stopt met bewerken; de cursor blijft op de cel staan.
 - `Delete` maakt de cel leeg, of die kolom in alle geselecteerde regels. Regels verwijder je er niet mee; zie [Regels en opbouw](help:structure).
+- `Backspace` maakt de cel leeg en begint met bewerken.
+- `Ctrl+D` neemt de waarde over uit de regel erboven. Zijn er meer regels of een blok cellen geselecteerd, dan gaat de bovenste cel naar alle cellen eronder.
+
+Wijs een tekst aan die niet in zijn cel past om hem helemaal te lezen.
 
 Berekende cellen, zoals totalen, kun je niet invullen.
 
@@ -30,11 +34,13 @@ Berekende cellen, zoals totalen, kun je niet invullen.
 3. Klik op de regel waarna de regels moeten komen.
 4. Druk op `Ctrl+V` of klik op **Plakken**.
 
+Regels een klein stukje verplaatsen: selecteer ze en druk op `Alt+Pijl omhoog` of `Alt+Pijl omlaag`. Ze blijven in hun eigen hoofdstuk of post.
+
 Regels onder een gekopieerd hoofdstuk of een gekopieerde post gaan mee. Geknipte regels verdwijnen pas van hun oude plek als je plakt. Plakken in een andere geopende begroting kan ook.
 
 ### Van en naar Excel
 
-Kopieer je regels, dan komen ze ook als tekst op het klembord, zodat je ze direct in Excel kunt plakken. Een geselecteerd blok cellen gaat op dezelfde manier mee. Ook rechtermuisknop › **Kopiëren naar Excel** doet dit.
+Kopieer je regels, dan komen ze ook als tekst op het klembord, zodat je ze direct in Excel kunt plakken. Een geselecteerd blok cellen gaat op dezelfde manier mee, met hele getallen. Met `Ctrl+V` plak je dat blok ook in het grid, vanaf de actieve cel. Ook rechtermuisknop › **Kopiëren naar Excel** doet dit.
 
 Cellen uit Excel plakken in het begrotingsgrid kan niet. Wil je een spreadsheet binnenhalen, gebruik dan [Importeren](help:import), of plak hem in een blad onder [Rekenbladen](help:spreadsheet).
 

@@ -287,7 +287,8 @@
     "measurementLines": "Hariri mistari ya vipimo",
     "markupName": "Jina la nyongeza",
     "markupBase": "Msingi wa nyongeza",
-    "markupOrder": "Mpangilio wa nyongeza"
+    "markupOrder": "Mpangilio wa nyongeza",
+    "fillDown": "Jaza kwenda chini"
   },
   "pdfLinkMissing": "Kipimo cha chanzo cha PDF hakipo; kiasi cha mwisho kinachojulikana kimehifadhiwa. Unganisha kipimo tena.",
   "measurement": {

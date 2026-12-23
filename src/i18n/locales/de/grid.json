@@ -287,7 +287,8 @@
     "measurementLines": "Aufmaßzeilen bearbeiten",
     "markupName": "Name Zuschlag",
     "markupBase": "Basis Zuschlag",
-    "markupOrder": "Reihenfolge Zuschläge"
+    "markupOrder": "Reihenfolge Zuschläge",
+    "fillDown": "Nach unten ausfüllen"
   },
   "pdfLinkMissing": "Die PDF-Quellmessung fehlt; die letzte bekannte Menge bleibt erhalten. Verknüpfen Sie die Messung erneut.",
   "measurement": {

@@ -287,7 +287,8 @@
     "measurementLines": "Editează liniile de măsurătoare",
     "markupName": "Nume adaos",
     "markupBase": "Bază adaos",
-    "markupOrder": "Ordinea adaosurilor"
+    "markupOrder": "Ordinea adaosurilor",
+    "fillDown": "Umplere în jos"
   },
   "pdfLinkMissing": "Măsurătoarea sursă din PDF lipsește; ultima cantitate cunoscută este păstrată. Legați din nou măsurătoarea.",
   "measurement": {

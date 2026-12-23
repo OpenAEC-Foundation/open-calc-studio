@@ -2,6 +2,8 @@ import type { CostItem } from "@/types/costModel";
 import type { NewRowKind } from "@/commands/rowFields";
 import { selectedGridItems } from '@/services/grid/selectedItems';
 import { getColumnsForView } from '@/components/grid/gridConstants';
+import { copyCellRange, pasteCells } from '@/components/grid/gridCellActions';
+import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { MEASUREMENT_VIEWS } from '@/components/grid/MeasurementLinesBlock';
 import { canHaveMeasurementLines } from '@/services/measurement/measurementLines';
 import { uiText } from '@/i18n/uiText';
@@ -29,11 +31,11 @@ export default function HomeTab() {
   const { t: tGrid } = useTranslation("grid");
   const {
     canUndo, canRedo, setItems, undoStack,
-    activeItemId, clipboardItems, items, pushHistory,
+    activeItemId, clipboardItems, clipboardCells, items, pushHistory,
     showHoeveelheid, toggleHoeveelheid, showSoort, toggleSoort,
     gridView, schedule,
   } = useAppStoreFields(
-    'canUndo', 'canRedo', 'setItems', 'undoStack', 'activeItemId', 'clipboardItems', 'items', 'pushHistory',
+    'canUndo', 'canRedo', 'setItems', 'undoStack', 'activeItemId', 'clipboardItems', 'clipboardCells', 'items', 'pushHistory',
     'showHoeveelheid', 'toggleHoeveelheid', 'showSoort', 'toggleSoort', 'gridView', 'schedule',
     // Voor canRedo() en de geselecteerde rijen hieronder.
     'redoStack', 'activeRow', 'selectionStart', 'selectionEnd',
@@ -135,6 +137,12 @@ export default function HomeTab() {
   const state = useAppStore.getState();
   const selectedItems = activeItem || state.selectionStart != null ? selectedGridItems(state.getGridRows(), state.getSelectedRowIndices()) : [];
   const selectedIds = selectedItems.map((item) => item.id);
+  /** Zoals Ctrl+C (#278): een gekozen blok cellen, anders de rijen; ook als tekst voor een ander programma. */
+  const handleCopy = () => {
+    if (copyCellRange()) return;
+    void runCommand('edit.copy', { ids: selectedIds });
+    void copyItemsToExcel(selectedItems);
+  };
   const canAddMonitor = !!placeAtCursor('controlItem', activeItemId);
   const percentage = Number(pricePct.trim().replace(',', '.'));
   const validPercentage = !!pricePct.trim() && Number.isFinite(percentage) && percentage !== 0 && percentage > -100;
@@ -248,10 +256,10 @@ export default function HomeTab() {
         </RibbonGroup>
 
         <RibbonGroup label={t("home.clipboard")}>
-          <RibbonButton helpId="home.paste" icon={clipboardIcon} label={t("home.paste")} onClick={() => void runCommand('edit.paste')} disabled={clipboardItems.length === 0} />
+          <RibbonButton helpId="home.paste" icon={clipboardIcon} label={t("home.paste")} onClick={() => { if (clipboardCells) pasteCells(); else void runCommand('edit.paste'); }} disabled={clipboardItems.length === 0 && !clipboardCells} />
           <RibbonButtonStack>
             <RibbonButton helpId="home.cut" icon={cutIcon} label={t("home.cut")} size="small" disabled={!selectedItems.length} onClick={() => void runCommand('edit.cut', { ids: selectedIds })} />
-            <RibbonButton helpId="home.copy" icon={copyIcon} label={t("home.copy")} size="small" disabled={!selectedItems.length} onClick={() => void runCommand('edit.copy', { ids: selectedIds })} />
+            <RibbonButton helpId="home.copy" icon={copyIcon} label={t("home.copy")} size="small" disabled={!selectedItems.length} onClick={handleCopy} />
           </RibbonButtonStack>
         </RibbonGroup>
 

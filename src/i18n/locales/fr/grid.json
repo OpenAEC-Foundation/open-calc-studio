@@ -287,7 +287,8 @@
     "measurementLines": "Modifier les lignes de métré",
     "markupName": "Nom de la majoration",
     "markupBase": "Base de la majoration",
-    "markupOrder": "Ordre des majorations"
+    "markupOrder": "Ordre des majorations",
+    "fillDown": "Recopier vers le bas"
   },
   "pdfLinkMissing": "La mesure source PDF est manquante ; la dernière quantité connue est conservée. Reliez la mesure.",
   "measurement": {

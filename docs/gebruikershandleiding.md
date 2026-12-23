@@ -360,6 +360,10 @@ Klik op een cel die je kunt wijzigen en begin te typen. Of ga er met de pijltjes
 - `Tab` bevestigt en gaat naar de volgende cel die je kunt wijzigen; `Shift+Tab` gaat terug.
 - `Escape` stopt met bewerken; de cursor blijft op de cel staan.
 - `Delete` maakt de cel leeg, of die kolom in alle geselecteerde regels. Regels verwijder je er niet mee; zie [Regels en opbouw](#regels-en-opbouw).
+- `Backspace` maakt de cel leeg en begint met bewerken.
+- `Ctrl+D` neemt de waarde over uit de regel erboven. Zijn er meer regels of een blok cellen geselecteerd, dan gaat de bovenste cel naar alle cellen eronder.
+
+Wijs een tekst aan die niet in zijn cel past om hem helemaal te lezen.
 
 Berekende cellen, zoals totalen, kun je niet invullen.
 
@@ -375,11 +379,13 @@ Berekende cellen, zoals totalen, kun je niet invullen.
 3. Klik op de regel waarna de regels moeten komen.
 4. Druk op `Ctrl+V` of klik op **Plakken**.
 
+Regels een klein stukje verplaatsen: selecteer ze en druk op `Alt+Pijl omhoog` of `Alt+Pijl omlaag`. Ze blijven in hun eigen hoofdstuk of post.
+
 Regels onder een gekopieerd hoofdstuk of een gekopieerde post gaan mee. Geknipte regels verdwijnen pas van hun oude plek als je plakt. Plakken in een andere geopende begroting kan ook.
 
 #### Van en naar Excel
 
-Kopieer je regels, dan komen ze ook als tekst op het klembord, zodat je ze direct in Excel kunt plakken. Een geselecteerd blok cellen gaat op dezelfde manier mee. Ook rechtermuisknop › **Kopiëren naar Excel** doet dit.
+Kopieer je regels, dan komen ze ook als tekst op het klembord, zodat je ze direct in Excel kunt plakken. Een geselecteerd blok cellen gaat op dezelfde manier mee, met hele getallen. Met `Ctrl+V` plak je dat blok ook in het grid, vanaf de actieve cel. Ook rechtermuisknop › **Kopiëren naar Excel** doet dit.
 
 Cellen uit Excel plakken in het begrotingsgrid kan niet. Wil je een spreadsheet binnenhalen, gebruik dan [Importeren](#bestanden-importeren), of plak hem in een blad onder [Rekenbladen](#rekenbladen-en-excel-koppelingen).
 
@@ -1315,7 +1321,9 @@ Alle sneltoetsen in één overzicht. Op macOS gebruik je Command in plaats van C
 | `Ctrl+Y` of `Ctrl+Shift+Z` | Opnieuw |
 | `Ctrl+C` | Geselecteerde regels kopiëren, of een gesleept blok cellen als tekst voor Excel |
 | `Ctrl+X` | Geselecteerde regels knippen |
-| `Ctrl+V` | Gekopieerde of geknipte regels plakken |
+| `Ctrl+V` | Gekopieerde of geknipte regels plakken, of het gekopieerde blok cellen |
+| `Ctrl+D` | Doorvoeren: de bovenste geselecteerde cel gaat naar de geselecteerde cellen eronder; bij één geselecteerde regel komt de waarde uit de regel erboven |
+| `Alt+Pijl omhoog` / `Alt+Pijl omlaag` | Geselecteerde regels omhoog / omlaag verplaatsen binnen hun hoofdstuk of post |
 | `Ctrl+Enter` | Nieuwe rekenregel onder de huidige regel |
 | `Ctrl+F` | Zoeken en vervangen (in de weergave Begroting) |
 | `Ctrl`+muiswiel | Grid in- of uitzoomen |
@@ -1329,6 +1337,7 @@ Alle sneltoetsen in één overzicht. Op macOS gebruik je Command in plaats van C
 | `Tab` / `Shift+Tab` | Volgende / vorige cel die je kunt wijzigen, en bewerken |
 | `Enter` of `F2` | De cel bewerken |
 | Een letter of cijfer | Meteen in de cel typen |
+| `Backspace` | De cel leegmaken en bewerken; `Escape` zet de waarde terug |
 | `Delete` | De cel leegmaken, of deze kolom in alle geselecteerde regels |
 | `Home` / `End` | Eerste / laatste kolom van de regel |
 | `Ctrl+Home` / `Ctrl+End` | Eerste / laatste regel |

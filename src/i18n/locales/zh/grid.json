@@ -287,7 +287,8 @@
     "measurementLines": "编辑计量明细行",
     "markupName": "加价项名称",
     "markupBase": "加价项基数",
-    "markupOrder": "加价项顺序"
+    "markupOrder": "加价项顺序",
+    "fillDown": "向下填充"
   },
   "pdfLinkMissing": "PDF 来源测量缺失；已保留最后已知的工程量。请重新关联测量。",
   "measurement": {

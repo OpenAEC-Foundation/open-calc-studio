@@ -287,7 +287,8 @@
     "measurementLines": "Muokkaa mittarivejä",
     "markupName": "Lisän nimi",
     "markupBase": "Lisän peruste",
-    "markupOrder": "Lisien järjestys"
+    "markupOrder": "Lisien järjestys",
+    "fillDown": "Täytä alas"
   },
   "pdfLinkMissing": "PDF-lähdemittaus puuttuu; viimeinen tunnettu määrä säilytetään. Linkitä mittaus uudelleen.",
   "measurement": {

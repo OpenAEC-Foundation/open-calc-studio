@@ -287,7 +287,8 @@
     "measurementLines": "পরিমাপ সারি সম্পাদনা",
     "markupName": "মার্কআপের নাম",
     "markupBase": "মার্কআপের ভিত্তি",
-    "markupOrder": "মার্কআপের ক্রম"
+    "markupOrder": "মার্কআপের ক্রম",
+    "fillDown": "নিচে পূরণ"
   },
   "pdfLinkMissing": "PDF উৎস পরিমাপ অনুপস্থিত; শেষ পরিচিত পরিমাণ রাখা হয়েছে। পরিমাপটি আবার লিঙ্ক করুন।",
   "measurement": {

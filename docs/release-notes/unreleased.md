@@ -100,6 +100,14 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   andere taal voorlopig in het Engels (voorheen altijd Nederlands met Engelse
   meldingen). Een variant heet nu naar wat er anders is, bijvoorbeeld
   "Balkhoogte 221 mm", of "Standaardmaten".
+- **Kopiëren en typen in de tabel** (#278): een gekopieerd blok cellen plak je
+  met Ctrl+V ook in het grid; voorheen kwamen de regels terug die je eerder
+  kopieerde. De knop **Kopiëren** zet ook iets klaar voor een ander programma.
+  Naar Excel gaan hele getallen in plaats van afgeronde, en de koppen staan in
+  de taal van de app. Je eerste letter in een lege begroting blijft staan,
+  Backspace opent de cel leeg, en een afgekapte tekst lees je helemaal als je
+  hem aanwijst. Nieuwe toetsen: Ctrl+D voert een waarde door naar beneden,
+  Alt+pijl omhoog of omlaag verplaatst regels.
 
 ## 2026.51.1: kostenrecepten, bekende fouten en rapporten
 

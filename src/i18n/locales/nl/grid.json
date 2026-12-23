@@ -287,7 +287,8 @@
     "measurementLines": "Meetregels bewerken",
     "markupName": "Naam opslag",
     "markupBase": "Grondslag opslag",
-    "markupOrder": "Volgorde opslagen"
+    "markupOrder": "Volgorde opslagen",
+    "fillDown": "Doorvoeren naar beneden"
   },
   "pdfLinkMissing": "PDF-bronmeting ontbreekt; de laatst bekende hoeveelheid blijft staan. Koppel de meting opnieuw.",
   "measurement": {

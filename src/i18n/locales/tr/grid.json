@@ -287,7 +287,8 @@
     "measurementLines": "Metraj satırlarını düzenle",
     "markupName": "Ek maliyet adı",
     "markupBase": "Ek maliyet matrahı",
-    "markupOrder": "Ek maliyet sırası"
+    "markupOrder": "Ek maliyet sırası",
+    "fillDown": "Aşağı doldur"
   },
   "pdfLinkMissing": "PDF kaynak ölçümü eksik; son bilinen miktar korunur. Ölçümü yeniden bağlayın.",
   "measurement": {

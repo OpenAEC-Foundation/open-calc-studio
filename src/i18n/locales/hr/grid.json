@@ -287,7 +287,8 @@
     "measurementLines": "Uredi retke izmjere",
     "markupName": "Naziv dodatka",
     "markupBase": "Osnovica dodatka",
-    "markupOrder": "Redoslijed dodataka"
+    "markupOrder": "Redoslijed dodataka",
+    "fillDown": "Ispuni prema dolje"
   },
   "pdfLinkMissing": "Nedostaje izvorno PDF mjerenje; zadržana je zadnja poznata količina. Ponovno povežite mjerenje.",
   "measurement": {

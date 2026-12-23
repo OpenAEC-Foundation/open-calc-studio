@@ -287,7 +287,8 @@
     "measurementLines": "Rediger opmålingslinjer",
     "markupName": "Navn tillæg",
     "markupBase": "Grundlag tillæg",
-    "markupOrder": "Rækkefølge tillæg"
+    "markupOrder": "Rækkefølge tillæg",
+    "fillDown": "Fyld nedad"
   },
   "pdfLinkMissing": "PDF-kildemålingen mangler; den sidst kendte mængde er bevaret. Forbind målingen igen.",
   "measurement": {

@@ -287,7 +287,8 @@
     "measurementLines": "数量明細行を編集",
     "markupName": "加算の名前",
     "markupBase": "加算の基準",
-    "markupOrder": "加算の順序"
+    "markupOrder": "加算の順序",
+    "fillDown": "下方向へコピー"
   },
   "pdfLinkMissing": "PDF ソースの計測が見つかりません。最後に取得した数量を保持しています。計測を再リンクしてください。",
   "measurement": {

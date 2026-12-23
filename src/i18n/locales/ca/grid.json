@@ -287,7 +287,8 @@
     "measurementLines": "Edita les línies d'amidament",
     "markupName": "Nom del recàrrec",
     "markupBase": "Base del recàrrec",
-    "markupOrder": "Ordre dels recàrrecs"
+    "markupOrder": "Ordre dels recàrrecs",
+    "fillDown": "Omple cap avall"
   },
   "pdfLinkMissing": "Falta l'amidament d'origen del PDF; es conserva el darrer amidament conegut. Torneu a enllaçar l'amidament.",
   "measurement": {

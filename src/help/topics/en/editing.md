@@ -15,6 +15,10 @@ Click a cell you can change and start typing; or select it with the arrow keys a
 - `Tab` confirms and moves to the next cell you can change; `Shift+Tab` goes back.
 - `Escape` stops editing and leaves the cursor on the cell.
 - `Delete` empties the cell, or that column in all selected rows. It does not delete rows; see [Rows and structure](help:structure).
+- `Backspace` empties the cell and starts editing it.
+- `Ctrl+D` takes over the value from the row above. With several rows or a block of cells selected, the top cell goes to all cells below it.
+
+Point at a text that does not fit in its cell to read all of it.
 
 Cells that are calculated, such as totals, cannot be typed in.
 
@@ -30,11 +34,13 @@ Cells that are calculated, such as totals, cannot be typed in.
 3. Click the row after which the rows should go.
 4. Press `Ctrl+V` or click **Paste**.
 
+To move rows a little, select them and press `Alt+Arrow up` or `Alt+Arrow down`. They stay in their own chapter or item.
+
 Rows below a copied chapter or item come along. Cut rows only leave their old place when you paste. You can paste into another open estimate too.
 
 ### To and from Excel
 
-When you copy rows, they are also put on the clipboard as text, so you can paste them straight into Excel. A selected block of cells is copied the same way. Right-click and **Copy to Excel** does this too.
+When you copy rows, they are also put on the clipboard as text, so you can paste them straight into Excel. A selected block of cells is copied the same way, with full numbers. `Ctrl+V` in the grid pastes that block too, from the active cell on. Right-click and **Copy to Excel** does this too.
 
 Pasting cells from Excel into the estimate grid is not possible. To bring a spreadsheet in, use [Import](help:import), or paste it into a sheet under [Spreadsheets](help:spreadsheet).
 

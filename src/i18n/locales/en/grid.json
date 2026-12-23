@@ -287,7 +287,8 @@
     "measurementLines": "Edit measurement lines",
     "markupName": "Markup name",
     "markupBase": "Markup base",
-    "markupOrder": "Markup order"
+    "markupOrder": "Markup order",
+    "fillDown": "Fill down"
   },
   "pdfLinkMissing": "PDF source measurement is missing; the last known quantity is retained. Relink the measurement.",
   "measurement": {
