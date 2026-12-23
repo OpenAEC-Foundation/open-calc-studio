@@ -544,6 +544,7 @@
     "variationRemove": "Премахване на поръчка",
     "variationsTotal": "Допълнителни и отпаднали работи, съгласувани",
     "contractSumAfter": "Договорна цена след промените",
+    "contractSumAfterExclVat": "Договорна цена след промените без {{taxName, tax:ДДС}}",
     "baselineSet": "Договорната сметка е запазена на {{date}}: {{amount}}.",
     "deviations": "Позиции, които се отклоняват от договора без поръчка: {{count}}",
     "deviationsMore": "и още {{count}}",

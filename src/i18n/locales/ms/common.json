@@ -544,6 +544,7 @@
     "variationRemove": "Buang perintah",
     "variationsTotal": "Kerja tambah dan kurang, dipersetujui",
     "contractSumAfter": "Jumlah kontrak selepas perubahan",
+    "contractSumAfterExclVat": "Jumlah kontrak selepas perubahan tidak termasuk {{taxName, tax:SST}}",
     "baselineSet": "Anggaran kontrak disimpan pada {{date}}: {{amount}}.",
     "deviations": "Item yang berbeza daripada kontrak tanpa perintah: {{count}}",
     "deviationsMore": "dan {{count}} lagi",

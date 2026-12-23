@@ -820,7 +820,9 @@ export const ExecutionView: React.FC = () => {
     const data = storedExecution();
     commitExecution(setMilestones(data, [...(data.milestones ?? []), { id: crypto.randomUUID(), description: '', percent: 0 }]));
   };
-  const milestoneButton = !frozen && (byMilestones || !payByFixed) && (
+  const milestoneButton = frozen ? null : !byMilestones && payByFixed ? (
+    <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-add" disabled title={t('execution.makeContractWorkLocked')}>{t('execution.milestoneAdd')}</button>
+  ) : (
     <button type="button" className="oa-button oa-button--quiet oa-button--compact exec-add exec-milestones-start" title={byMilestones ? undefined : `${t('execution.howPaid')} ${t('execution.payInParts')}`} onClick={addMilestone}>
       {t(!byMilestones && execution.milestones?.length ? 'execution.milestonesUse' : 'execution.milestoneAdd')}
     </button>
@@ -843,7 +845,7 @@ export const ExecutionView: React.FC = () => {
       onShare={(orderId, share) => commitExecution(setOrderShare(storedExecution(), term.id, orderId, share))} />
   );
 
-  const contractHelp = milestoneBasis ? undefined : t('execution.valueOfWorkHelp', { amount: moneyKeepZero(level.contractSum) });
+  const contractHelp = milestoneBasis ? undefined : t('execution.valueOfWorkHelp', { amount: moneyKeepZero(level.sumAfter) });
   const shareLabel = t('execution.shareBelow');
   const totalLabel = `${tr('columns.total')} · ${t('workspace.proposal.direct')}`;
   const collapseLabel = t(allCollapsed ? 'execution.expandAll' : 'execution.collapseAll');

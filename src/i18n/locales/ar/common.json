@@ -548,6 +548,7 @@
     "variationRemove": "حذف أمر تغيير",
     "variationsTotal": "الأعمال الإضافية والمحذوفة، المعتمدة",
     "contractSumAfter": "قيمة العقد بعد التغييرات",
+    "contractSumAfterExclVat": "قيمة العقد بعد التغييرات بدون {{taxName, tax:ضريبة القيمة المضافة}}",
     "baselineSet": "تم حفظ تقدير العقد في {{date}}: {{amount}}.",
     "deviations": "بنود تختلف عن العقد بدون أمر: {{count}}",
     "deviationsMore": "و{{count}} أخرى",

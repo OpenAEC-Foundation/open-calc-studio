@@ -658,6 +658,14 @@ bestaande rijen en maakt geen extra kopieën voor andere varianten.
 
 Deze pagina is voor als het werk is begonnen en je per periode wilt vastleggen hoe ver elke post is. Je vult per post een percentage, een hoeveelheid of een bedrag in, en het programma laat zien wat het uitgevoerde werk waard is. De begroting zelf verandert niet.
 
+### Elke termijn in het kort
+
+1. Klik op **Nieuwe termijn** en controleer de periode.
+2. Vul per post in hoe ver het werk is.
+3. Kijk in het paneel rechts of **Te betalen incl. BTW** klopt.
+4. Klik op **Vastzetten**.
+5. Klik op **Termijnstaat openen**, maak de PDF en stuur die naar de opdrachtgever.
+
 ### De weergave openen en een termijn beginnen
 
 Een termijn is een periode, meestal een maand, waarover je de stand van het werk opneemt.
@@ -686,6 +694,8 @@ Elke post heeft vier velden. Vul het veld in dat je weet; de andere rekenen mee.
 | **Hoev.** onder **Totaal gereed** | De hoeveelheid die in totaal gereed is, tot en met deze termijn |
 | **Hoev.** onder **Deze termijn** | De hoeveelheid die alleen deze termijn erbij komt, bijvoorbeeld 20 van de 869 m² |
 | **Bedrag** onder **Deze termijn** | Wat alleen deze termijn erbij komt, in geld |
+
+Past de tabel niet op je scherm? Schuif hem naar rechts, of klap het paneel **Termijnstaat** in.
 
 - `Enter` of pijl omlaag slaat de waarde op en gaat naar de post eronder; pijl omhoog slaat op en gaat naar de post erboven. Ergens anders klikken slaat ook op. `Esc` zet terug wat er stond, zolang je nog in het veld staat.
 - Maak een veld leeg om voor deze termijn niets vast te leggen; de post blijft dan staan waar hij na de eerdere termijnen stond. Een `0` in **%** of **Hoev.** is iets anders: dan boekt deze termijn af wat eerdere termijnen hadden vastgelegd.
@@ -809,11 +819,11 @@ Bij elke termijn horen twee rapporten: de **Termijnstaat** zegt wat de opdrachtg
 ### Een rapport maken
 
 1. Vul de termijn in. Zie [Termijnen: hoe ver is het werk](#termijnen-hoe-ver-is-het-werk).
-2. Klik in het paneel rechts op **Termijnstaat openen**. Op het tabblad **Rapportage** staan beide rapporten in de groep **Uitvoering**.
+2. Klik in het paneel rechts op **Termijnstaat openen**, en daarna bovenaan op het tabblad **Rapportage**. Daar staan beide rapporten in de groep **Uitvoering**.
 3. Kies de termijn in de balk boven het rapport.
 4. Klik op **PDF Export** of **Afdrukken**.
 
-Zolang de termijn open staat, zegt de termijnstaat dat de bedragen nog kunnen wijzigen. [Zet de termijn vast](#een-termijn-vastzetten) als je hem verstuurt: dan is die regel weg.
+Zolang de termijn open staat, zegt de termijnstaat dat de bedragen nog kunnen wijzigen. [Zet de termijn vast](#een-termijn-vastzetten) voordat je hem verstuurt: dan is die regel weg. Versturen doe je zelf, bijvoorbeeld met de PDF in een e-mail.
 
 ### De termijnstaat
 
@@ -834,7 +844,7 @@ Een regel die niet van toepassing is, blijft weg. Het paneel naast de tabel heef
 
 Die vul je één keer in voor het project: **Begroting › Projectgegevens**, kaart **Contract**. Met de knop **Ondertekening termijnstaat** in het paneel open je dezelfde kaart. Daar vul je in wie er tekent en waar. Vink **Vakken om te tekenen afdrukken** aan voor twee regels om te tekenen onder de termijnstaat.
 
-Het voorschot wordt verrekend in de maat van het werk: is 40% van het contractwerk gereed, dan is 40% ervan verrekend. De inhouding aan het eind terugbetalen kan het programma nog niet.
+De **inhouding** is het deel dat de opdrachtgever achterhoudt tot het werk klaar is. Het **voorschot** is geld dat hij vooraf heeft betaald: elke termijn gaat er een deel van af, tot het op is. Is 40% van het contractwerk gereed, dan is 40% van het voorschot verrekend. Meerwerk telt daarvoor niet mee. De inhouding aan het eind terugbetalen kan het programma nog niet.
 
 ### Stand werk
 
@@ -848,7 +858,7 @@ Een uitwisselbestand voor een ander programma, zoals IFC of BC3, bevat de hele b
 
 ## Een termijn vastzetten
 
-Zet een termijn vast zodra de cijfers ervan naar de opdrachtgever zijn, bijvoorbeeld met de factuur. Vanaf dan verandert er niets meer in.
+Zet een termijn vast als de cijfers kloppen, vlak voordat je de termijnstaat naar de opdrachtgever stuurt. Vanaf dan verandert er niets meer in.
 
 ### Vastzetten
 

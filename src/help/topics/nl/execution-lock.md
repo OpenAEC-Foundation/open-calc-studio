@@ -5,7 +5,7 @@ order: 50
 keywords: vastzetten, openzetten, vergrendelen, bevriezen, definitief, afgerekend, factuur verstuurd, momentopname, slotje, termijn
 ---
 
-Zet een termijn vast zodra de cijfers ervan naar de opdrachtgever zijn, bijvoorbeeld met de factuur. Vanaf dan verandert er niets meer in.
+Zet een termijn vast als de cijfers kloppen, vlak voordat je de termijnstaat naar de opdrachtgever stuurt. Vanaf dan verandert er niets meer in.
 
 ## Vastzetten
 

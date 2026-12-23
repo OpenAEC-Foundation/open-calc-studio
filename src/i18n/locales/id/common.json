@@ -544,6 +544,7 @@
     "variationRemove": "Hapus pekerjaan tambah/kurang",
     "variationsTotal": "Pekerjaan tambah kurang, disetujui",
     "contractSumAfter": "Nilai kontrak setelah perubahan",
+    "contractSumAfterExclVat": "Nilai kontrak setelah perubahan tanpa {{taxName, tax:PPN}}",
     "baselineSet": "Estimasi kontrak disimpan pada {{date}}: {{amount}}.",
     "deviations": "Item yang berbeda dari kontrak tanpa perintah: {{count}}",
     "deviationsMore": "dan {{count}} lainnya",

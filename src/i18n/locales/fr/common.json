@@ -544,6 +544,7 @@
     "variationRemove": "Supprimer l'avenant",
     "variationsTotal": "Avenants, acceptés",
     "contractSumAfter": "Montant du marché après avenants",
+    "contractSumAfterExclVat": "Montant du marché après avenants HT{{taxName, tax:__optional__}}",
     "baselineSet": "Estimation du marché conservée le {{date}} : {{amount}}.",
     "deviations": "Postes qui s'écartent du marché sans avenant : {{count}}",
     "deviationsMore": "et {{count}} de plus",

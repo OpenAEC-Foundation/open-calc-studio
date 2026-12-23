@@ -544,6 +544,7 @@
     "variationRemove": "Poista lisä- tai muutostyö",
     "variationsTotal": "Lisä- ja muutostyöt, sovitut",
     "contractSumAfter": "Urakkasumma muutosten jälkeen",
+    "contractSumAfterExclVat": "Urakkasumma muutosten jälkeen ilman {{taxName, tax:alv}}:tä",
     "baselineSet": "Sopimuskustannusarvio tallennettu {{date}}: {{amount}}.",
     "deviations": "Nimikkeet, jotka poikkeavat sopimuksesta ilman tilausta: {{count}}",
     "deviationsMore": "ja {{count}} lisää",

@@ -544,6 +544,7 @@
     "variationRemove": "Αφαίρεση εντολής",
     "variationsTotal": "Πρόσθετες και μειωτικές εργασίες, συμφωνημένες",
     "contractSumAfter": "Συμβατικό τίμημα μετά τις αλλαγές",
+    "contractSumAfterExclVat": "Συμβατικό τίμημα μετά τις αλλαγές χωρίς {{taxName, tax:ΦΠΑ}}",
     "baselineSet": "Ο συμβατικός προϋπολογισμός διατηρήθηκε στις {{date}}: {{amount}}.",
     "deviations": "Θέσεις που διαφέρουν από τη σύμβαση χωρίς εντολή: {{count}}",
     "deviationsMore": "και άλλες {{count}}",

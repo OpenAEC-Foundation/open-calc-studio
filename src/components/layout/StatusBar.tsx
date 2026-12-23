@@ -253,7 +253,7 @@ export default function StatusBar() {
       <div className="status-bar-right">
         <SelectionSummary />
         <div className="status-item">
-          <span className="status-item-label">{agreed ? t('execution.contractSumAfter') : totals.hasVat ? t("totalInclVat") : t("totalExclVat")}:</span>
+          <span className="status-item-label">{agreed ? t('execution.contractSumAfterExclVat') : totals.hasVat ? t("totalInclVat") : t("totalExclVat")}:</span>
           <span className="status-item-value" style={{ fontWeight: 600 }}>{money(agreed ? agreed.after : totals.incl)}</span>
         </div>
         <div className="status-separator" />

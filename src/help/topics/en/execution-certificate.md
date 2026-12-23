@@ -10,11 +10,11 @@ For every term there are two reports: the **Certificate** says what the client p
 ## Make a report
 
 1. Fill in the term. See [Terms: how far the work is](help:execution).
-2. Click **Open payment certificate** in the panel on the right. On the **Reports** tab both reports are in the group **Execution**.
+2. Click **Open payment certificate** in the panel on the right, and then the **Reports** tab at the top. Both reports are there, in the group **Execution**.
 3. Choose the term in the bar above the report.
 4. Click **PDF Export** or **Print**.
 
-As long as the term is open, the certificate says that the amounts may still change. [Lock the term](help:execution-lock) when you send it: then that line is gone.
+As long as the term is open, the certificate says that the amounts may still change. [Lock the term](help:execution-lock) before you send it: then that line is gone. You send it yourself, for example with the PDF in an e-mail.
 
 ## The payment certificate
 
@@ -35,7 +35,7 @@ A line that does not apply is left out. The panel next to the table has the same
 
 You fill these in once for the project: **Budget › Project details**, card **Contract**. The button **Signing the payment certificate** in the panel opens the same card. There you enter who signs and where. Tick **Print boxes to sign** for two lines to sign under the certificate.
 
-The advance is settled in step with the work: when 40% of the contract work is done, 40% of it is settled. Paying back the retention at the end is not in the app yet.
+The **retention** is the part the client keeps back until the work is finished. The **advance** is money the client paid beforehand: every term takes off a part of it, until it is used up. When 40% of the contract work is done, 40% of the advance is settled. Extra work does not count for that. Paying back the retention at the end is not in the app yet.
 
 ## Progress
 

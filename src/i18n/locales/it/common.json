@@ -544,6 +544,7 @@
     "variationRemove": "Rimuovi variante",
     "variationsTotal": "Varianti, concordate",
     "contractSumAfter": "Importo contrattuale dopo le varianti",
+    "contractSumAfterExclVat": "Importo contrattuale dopo le varianti {{taxName, tax:IVA}} esclusa",
     "baselineSet": "Preventivo di contratto conservato il {{date}}: {{amount}}.",
     "deviations": "Voci che si discostano dal contratto senza una variante: {{count}}",
     "deviationsMore": "e altre {{count}}",

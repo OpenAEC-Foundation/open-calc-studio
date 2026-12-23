@@ -544,6 +544,7 @@
     "variationRemove": "Уклони налог",
     "variationsTotal": "Вишак и мањак радова, договорено",
     "contractSumAfter": "Уговорена цена након измена",
+    "contractSumAfterExclVat": "Уговорена цена након измена без {{taxName, tax:ПДВ}}-а",
     "baselineSet": "Уговорени предмер сачуван дана {{date}}: {{amount}}.",
     "deviations": "Позиције које одступају од уговора без налога: {{count}}",
     "deviationsMore": "и још {{count}}",

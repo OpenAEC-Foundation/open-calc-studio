@@ -546,6 +546,7 @@
     "variationRemove": "Odebrat vícepráci nebo méněpráci",
     "variationsTotal": "Vícepráce a méněpráce, odsouhlasené",
     "contractSumAfter": "Cena díla po změnách",
+    "contractSumAfterExclVat": "Cena díla po změnách bez {{taxName, tax:DPH}}",
     "baselineSet": "Smluvní rozpočet uložen dne {{date}}: {{amount}}.",
     "deviations": "Položky, které se od smlouvy odchylují bez změnového listu: {{count}}",
     "deviationsMore": "a {{count}} dalších",

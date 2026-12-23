@@ -544,6 +544,7 @@
     "variationRemove": "আদেশ মুছুন",
     "variationsTotal": "বাড়তি ও বাদ দেওয়া কাজ, সম্মত",
     "contractSumAfter": "পরিবর্তনের পরে চুক্তিমূল্য",
+    "contractSumAfterExclVat": "পরিবর্তনের পরে চুক্তিমূল্য ({{taxName, tax:ভ্যাট}} ছাড়া)",
     "baselineSet": "চুক্তির প্রাক্কলন {{date}} তারিখে সংরক্ষিত হয়েছে: {{amount}}।",
     "deviations": "আদেশ ছাড়া চুক্তি থেকে ভিন্ন আইটেম: {{count}}",
     "deviationsMore": "আরও {{count}}টি",

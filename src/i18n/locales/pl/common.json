@@ -546,6 +546,7 @@
     "variationRemove": "Usuń zlecenie",
     "variationsTotal": "Roboty dodatkowe i zaniechane, uzgodnione",
     "contractSumAfter": "Wartość umowy po zmianach",
+    "contractSumAfterExclVat": "Wartość umowy po zmianach netto{{taxName, tax:__optional__}}",
     "baselineSet": "Kosztorys umowny zapisano dnia {{date}}: {{amount}}.",
     "deviations": "Pozycje odbiegające od umowy bez zlecenia: {{count}}",
     "deviationsMore": "i jeszcze {{count}}",

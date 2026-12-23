@@ -544,6 +544,7 @@
     "variationRemove": "변경 지시 삭제",
     "variationsTotal": "추가·감액 공사, 합의",
     "contractSumAfter": "변경 후 도급금액",
+    "contractSumAfterExclVat": "변경 후 도급금액({{taxName, tax:부가세}} 제외)",
     "baselineSet": "계약 견적을 {{date}}에 보관했습니다: {{amount}}.",
     "deviations": "변경 지시 없이 계약과 다른 항목: {{count}}",
     "deviationsMore": "외 {{count}}건",

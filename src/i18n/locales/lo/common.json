@@ -545,6 +545,7 @@
     "variationRemove": "ລຶບຄຳສັ່ງ",
     "variationsTotal": "ວຽກເພີ່ມ ແລະ ວຽກຫຼຸດ, ຕົກລົງແລ້ວ",
     "contractSumAfter": "ມູນຄ່າສັນຍາຫຼັງການປ່ຽນແປງ",
+    "contractSumAfterExclVat": "ມູນຄ່າສັນຍາຫຼັງການປ່ຽນແປງບໍ່ລວມ{{taxName, tax:ອາກອນ}}",
     "baselineSet": "ເກັບການຄາດຄະເນສັນຍາໄວ້ເມື່ອ {{date}}: {{amount}}.",
     "deviations": "ລາຍການທີ່ຕ່າງຈາກສັນຍາໂດຍບໍ່ມີຄຳສັ່ງ: {{count}}",
     "deviationsMore": "ແລະ ອີກ {{count}}",

@@ -544,6 +544,7 @@
     "variationRemove": "Удалить допсоглашение",
     "variationsTotal": "Дополнительные и исключённые работы, согласовано",
     "contractSumAfter": "Договорная цена после изменений",
+    "contractSumAfterExclVat": "Договорная цена после изменений без {{taxName, tax:НДС}}",
     "baselineSet": "Договорная смета сохранена {{date}}: {{amount}}.",
     "deviations": "Позиции, отклоняющиеся от договора без допсоглашения: {{count}}",
     "deviationsMore": "и ещё {{count}}",

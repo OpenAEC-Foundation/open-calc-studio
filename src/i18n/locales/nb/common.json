@@ -544,6 +544,7 @@
     "variationRemove": "Fjern endringsordre",
     "variationsTotal": "Endringer, avtalt",
     "contractSumAfter": "Kontraktssum etter endringer",
+    "contractSumAfterExclVat": "Kontraktssum etter endringer eks. {{taxName, tax:mva.}}",
     "baselineSet": "Kontraktskalkylen ble lagret {{date}}: {{amount}}.",
     "deviations": "Poster som avviker fra kontrakten uten endringsordre: {{count}}",
     "deviationsMore": "og {{count}} til",

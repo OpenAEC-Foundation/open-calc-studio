@@ -544,6 +544,7 @@
     "variationRemove": "删除变更令",
     "variationsTotal": "增减工程，已确认",
     "contractSumAfter": "变更后合同总价",
+    "contractSumAfterExclVat": "变更后合同总价（不含{{taxName, tax:增值税}}）",
     "baselineSet": "合同估算已于 {{date}} 保存：{{amount}}。",
     "deviations": "无变更令而与合同不符的项目：{{count}}",
     "deviationsMore": "另有 {{count}} 项",

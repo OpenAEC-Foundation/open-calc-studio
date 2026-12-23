@@ -7,6 +7,14 @@ keywords: progress, term, measurement lines, measuring, take-off, period, month,
 
 Use this page once the work has started and you want to record, per period, how far each item is. You fill in a percentage, a quantity or an amount per item, and the app shows what the work done is worth. The estimate itself does not change.
 
+## Every term in short
+
+1. Click **New term** and check the period.
+2. Fill in how far the work is, per item.
+3. Check **Payable incl. VAT** in the panel on the right.
+4. Click **Lock**.
+5. Click **Open payment certificate**, make the PDF and send it to the client.
+
 ## Open the view and start a term
 
 A term is a period, usually a month, over which you record the state of the work.
@@ -35,6 +43,8 @@ Every item has four fields. Fill in the one you know; the others follow.
 | **Qty** under **Total complete** | The quantity done in total, up to and including this term |
 | **Qty** under **This term** | The quantity this term alone adds, for example 20 of the 869 m² |
 | **Amount** under **This term** | What this term alone adds, in money |
+
+Does the table not fit on your screen? Scroll it to the right, or fold the panel **Payment certificate**.
 
 - `Enter` or the down arrow stores the value and moves to the item below; the up arrow stores it and moves up. Clicking elsewhere stores it too. `Esc` puts back what was there, as long as you are still in the field.
 - Make a field empty to record nothing for this term; the item stays where the earlier terms left it. A `0` in **%** or **Qty** is different: this term then takes off what earlier terms recorded.

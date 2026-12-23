@@ -544,6 +544,7 @@
     "variationRemove": "ลบคำสั่ง",
     "variationsTotal": "งานเพิ่มและงานลด, ตกลงแล้ว",
     "contractSumAfter": "ราคาค่าจ้างเหมาหลังการเปลี่ยนแปลง",
+    "contractSumAfterExclVat": "ราคาค่าจ้างเหมาหลังการเปลี่ยนแปลงก่อน{{taxName, tax:ภาษีมูลค่าเพิ่ม}}",
     "baselineSet": "เก็บประมาณการสัญญาไว้เมื่อ {{date}}: {{amount}}",
     "deviations": "รายการที่ต่างจากสัญญาโดยไม่มีคำสั่ง: {{count}}",
     "deviationsMore": "และอีก {{count}}",

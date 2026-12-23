@@ -544,6 +544,7 @@
     "variationRemove": "حذف کار اضافه یا کسر کار",
     "variationsTotal": "کارهای اضافه و کسر کار، توافق‌شده",
     "contractSumAfter": "مبلغ پیمان پس از تغییرات",
+    "contractSumAfterExclVat": "مبلغ پیمان پس از تغییرات بدون {{taxName, tax:مالیات بر ارزش افزوده}}",
     "baselineSet": "برآورد پیمان در {{date}} نگه داشته شد: {{amount}}.",
     "deviations": "ردیف‌هایی که بدون دستور با پیمان تفاوت دارند: {{count}}",
     "deviationsMore": "و {{count}} مورد دیگر",

@@ -544,6 +544,7 @@
     "variationRemove": "Fjern tillæg eller fradrag",
     "variationsTotal": "Tillæg og fradrag, aftalt",
     "contractSumAfter": "Entreprisesum efter ændringer",
+    "contractSumAfterExclVat": "Entreprisesum efter ændringer ekskl. {{taxName, tax:moms}}",
     "baselineSet": "Kontraktoverslaget blev gemt den {{date}}: {{amount}}.",
     "deviations": "Poster, der afviger fra kontrakten uden en ordre: {{count}}",
     "deviationsMore": "og {{count}} flere",
