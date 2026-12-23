@@ -53,6 +53,7 @@
   "newChapter": "Новий розділ",
   "newBudgetPost": "Нова позиція кошторису",
   "newMonitorPost": "Нова контрольна позиція",
+  "newSheetName": "Аркуш {{n}}",
   "newCalculationRule": "Новий розрахунковий рядок",
   "newTextLine": "Новий текстовий рядок",
   "newBlankLine": "Новий порожній рядок",

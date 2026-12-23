@@ -53,6 +53,7 @@
   "newChapter": "Nouveau lot",
   "newBudgetPost": "Nouvel ouvrage",
   "newMonitorPost": "Nouveau poste de suivi",
+  "newSheetName": "Feuille {{n}}",
   "newCalculationRule": "Nouvelle ligne de calcul",
   "newTextLine": "Nouvelle ligne de texte",
   "newBlankLine": "Nouvelle ligne vide",

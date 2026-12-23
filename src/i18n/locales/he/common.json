@@ -53,6 +53,7 @@
   "newChapter": "פרק חדש",
   "newBudgetPost": "סעיף אומדן חדש",
   "newMonitorPost": "סעיף מעקב חדש",
+  "newSheetName": "גיליון {{n}}",
   "newCalculationRule": "שורת חישוב חדשה",
   "newTextLine": "שורת טקסט חדשה",
   "newBlankLine": "שורה ריקה חדשה",

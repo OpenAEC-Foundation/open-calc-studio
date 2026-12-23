@@ -87,6 +87,7 @@
   "newChapter": "Nieuw hoofdstuk",
   "newBudgetPost": "Nieuwe begrotingspost",
   "newMonitorPost": "Nieuwe bewakingspost",
+  "newSheetName": "Blad {{n}}",
   "newCalculationRule": "Nieuwe rekenregel",
   "newTextLine": "Nieuwe tekstregel",
   "newBlankLine": "Nieuwe witregel",

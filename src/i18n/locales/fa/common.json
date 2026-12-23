@@ -53,6 +53,7 @@
   "newChapter": "فصل جدید",
   "newBudgetPost": "ردیف برآورد جدید",
   "newMonitorPost": "ردیف کنترل جدید",
+  "newSheetName": "برگه {{n}}",
   "newCalculationRule": "سطر محاسبه جدید",
   "newTextLine": "سطر متنی جدید",
   "newBlankLine": "سطر خالی جدید",

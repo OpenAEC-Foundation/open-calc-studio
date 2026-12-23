@@ -53,6 +53,7 @@
   "newChapter": "Новый раздел",
   "newBudgetPost": "Новая позиция сметы",
   "newMonitorPost": "Новая контрольная позиция",
+  "newSheetName": "Лист {{n}}",
   "newCalculationRule": "Новая расчётная строка",
   "newTextLine": "Новая текстовая строка",
   "newBlankLine": "Новая пустая строка",

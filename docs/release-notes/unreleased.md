@@ -60,6 +60,12 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   begroting. Regels worden op code gekoppeld en elke offerte wordt geprijsd op de
   hoeveelheden van de begroting. Je kunt één offerte als gekozen markeren en de
   tabel downloaden als Excel of CSV. De offertes worden met het project opgeslagen.
+- **Formules typen in het rekenblad zoals in Excel** (#161, idee van Juan):
+  sleep tijdens het typen van een formule over cellen en het bereik (`A1:C3`)
+  komt in de formule, op de plek van de cursor; de cellen van een bereik
+  worden gemarkeerd. Vergeten sluithaakjes worden bij Enter aangevuld
+  (`=SUM(A1:A3` wordt `=SUM(A1:A3)`). Een nieuw blad heet in de taal van het
+  programma, bijvoorbeeld "Sheet 2" of "Hoja 2".
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de
