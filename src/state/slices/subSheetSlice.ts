@@ -396,6 +396,10 @@ export function recalcSheetCells(
 ): Record<string, SubSheetCell> {
   const result: Record<string, SubSheetCell> = { ...cells };
   const formulaKeys = Object.keys(result).filter((k) => isFormula(result[k]));
+  // Eén keer op volgorde gezet, en pas bij een bereik dat groter is dan het blad.
+  const cellCount = Object.keys(cells).length;
+  let filled: FilledCell[] | undefined;
+  const filledCells: FilledCells = (size) => (size > cellCount ? (filled ??= listFilledCells(cells)) : null);
 
   // Afhankelijkheden: de formulecellen die een formule leest, via een droge run.
   const deps = new Map<string, string[]>();
@@ -405,7 +409,7 @@ export function recalcSheetCells(
       const k = cellRefToKey(ref);
       if (isFormula(result[k])) refs.add(k);
       return 0;
-    });
+    }, filledCells);
     deps.set(key, [...refs]);
   }
 
@@ -448,7 +452,7 @@ export function recalcSheetCells(
   };
   for (const key of order) {
     const cell = result[key];
-    const computed = cyclic.has(key) ? null : evaluateFormula(cell.value.slice(1), read);
+    const computed = cyclic.has(key) ? null : evaluateFormula(cell.value.slice(1), read, filledCells);
     const updated: SubSheetCell = { ...cell };
     if (computed !== null) updated.computed = computed;
     else delete updated.computed;
@@ -482,6 +486,7 @@ const SLOT_RE = new RegExp(SLOT, 'g');
 function evaluateFormula(
   expr: string,
   read: CellReader,
+  filledCells: FilledCells,
 ): number | null {
   try {
     if (expr.includes(SLOT)) return null;
@@ -500,7 +505,7 @@ function evaluateFormula(
 
     // Handle SUM(range)
     processed = processed.replace(SUM_RE, (_match, start: string, end: string) =>
-      slot(sumRange(start, end, read)),
+      slot(sumRange(start, end, read, filledCells)),
     );
 
     // Replace cell references with a slot for their value
@@ -527,10 +532,27 @@ function evaluateFormula(
   }
 }
 
+/** Een cel die in het blad staat; `col` is 0-gebaseerd. */
+interface FilledCell { ref: string; col: number; row: number }
+/** De cellen van het blad als een bereik van `size` cellen er meer telt, anders null. */
+type FilledCells = (size: number) => FilledCell[] | null;
+
+/** De cellen van het blad in de volgorde waarin een bereik gelezen wordt: per kolom omlaag. */
+function listFilledCells(cells: Record<string, SubSheetCell>): FilledCell[] {
+  const list: FilledCell[] = [];
+  for (const ref of Object.keys(cells)) {
+    if (!/^[A-Z]+(0|[1-9]\d*)$/.test(ref)) continue;
+    const { col, row } = parseRef(ref);
+    list.push({ ref, col: colIndexFromLabel(col), row });
+  }
+  return list.sort((a, b) => a.col - b.col || a.row - b.row);
+}
+
 function sumRange(
   start: string,
   end: string,
   read: CellReader,
+  filledCells: FilledCells,
 ): CellRead {
   const a = parseRef(cellRefToKey(start));
   const b = parseRef(cellRefToKey(end));
@@ -540,6 +562,18 @@ function sumRange(
   const rowTo = Math.max(a.row, b.row);
 
   let sum = 0;
+  // Een lege cel telt als 0, dus bij een bereik dat groter is dan het blad
+  // (`=SUM(A1:A1000000)`) volstaan de cellen die er staan.
+  const filled = filledCells((colTo - colFrom + 1) * (rowTo - rowFrom + 1));
+  if (filled) {
+    for (const cell of filled) {
+      if (cell.col < colFrom || cell.col > colTo || cell.row < rowFrom || cell.row > rowTo) continue;
+      const v = read(cell.ref);
+      if (v === 'error') return 'error';
+      if (typeof v === 'number') sum += v;
+    }
+    return sum;
+  }
   for (let c = colFrom; c <= colTo; c++) {
     const col = colLabelFromIndex(c);
     for (let r = rowFrom; r <= rowTo; r++) {
