@@ -4,6 +4,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Meten op een DXF-tekening** (#161, idee en eerste versie van Juan): de nieuwe
+  weergave **DXF-tekeningen** opent een DXF en toont per laag de totale lengte,
+  het oppervlak van gesloten vormen en het aantal blokken. Klik een laag of blok,
+  klik vormen aan of meet met de hand een lengte, oppervlak of aantal, en zet de
+  uitkomst in een post als meetregel of als hoeveelheid. DWG eerst als DXF opslaan
+  in het CAD-programma; de tekening zelf blijft alleen open tot je de app sluit.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de
