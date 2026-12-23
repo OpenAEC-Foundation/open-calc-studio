@@ -48,7 +48,7 @@ describe('assistant chat history (knownbug 173)', () => {
     const body = invoke.mock.calls[0][1];
     expect(body.messages.length).toBeLessThanOrEqual(21);
     expect(body.messages[0].role).toBe('user');
-    expect(body.messages.at(-1)).toEqual({ role: 'user', content: 'Nog een vraag' });
+    expect(body.messages.slice(-1)[0]).toEqual({ role: 'user', content: 'Nog een vraag' });
   });
 
   it('can clear the conversation of the open estimate', async () => {
