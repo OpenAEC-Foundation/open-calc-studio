@@ -9,6 +9,8 @@ import { loadSettings, saveSettings, sanitizeWorkspaceLayouts, defaultSettings }
 import { changeLanguage } from '@/i18n/config';
 
 const initial = useAppStore.getState();
+/** A stored workspace of your own; the built-in ones carry no table settings (#279). */
+const stored = { ...builtinWorkspaceLayouts()[0], gridView: 'wpcalc', gridZoom: 100, hiddenColumns: {} };
 let root: Root | undefined, container: HTMLDivElement;
 beforeEach(async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -27,6 +29,14 @@ describe('task workspaces', () => {
     expect(useAppStore.getState()).toMatchObject({ activeContentTab: 'grid', showPropertiesPanel: true, showSchedulePanel: true, rightPanelWidth: 340 });
     expect(useAppStore.getState().items).toBe(items); expect(useAppStore.getState().schedule).toBe(schedule); expect(useAppStore.getState().undoStack).toBe(undo);
     expect(useAppStore.getState().documents[0].isModified).toBe(false);
+  });
+  it('leaves the table alone in a built-in workspace (knownbug 213, #279)', () => {
+    const table = { gridView: 'simple' as const, gridZoom: 125, hiddenColumns: { 'simple:notes': true } };
+    useAppStore.setState(table);
+    for (const { id } of builtinWorkspaceLayouts()) {
+      useAppStore.getState().applyWorkspaceLayout(id);
+      expect(useAppStore.getState()).toMatchObject(table);
+    }
   });
   it('persists custom panel widths, zoom, column visibility and the selected workspace', async () => {
     useAppStore.setState({ activeContentTab: 'viewer3d', leftPanelWidth: 275, rightPanelWidth: 380, pdfZoom: 2, gridZoom: 125, ifcSplitPercent: 65, hiddenColumns: { 'wpcalc:notes': true } });
@@ -53,13 +63,13 @@ describe('task workspaces', () => {
     expect(builtinWorkspaceLayouts()).toHaveLength(3);
   });
   it('rejects malformed persisted layouts and clamps panel dimensions', () => {
-    const layout = { ...builtinWorkspaceLayouts()[0], id: 'valid', leftPanelWidth: 20000, rightPanelWidth: -2 };
+    const layout = { ...stored, id: 'valid', leftPanelWidth: 20000, rightPanelWidth: -2 };
     const layouts = sanitizeWorkspaceLayouts([null, {}, layout, layout, { ...layout, id: 'bad', activeContentTab: 'anything' }]);
     expect(layouts).toHaveLength(1); expect(layouts[0].leftPanelWidth).toBe(480); expect(layouts[0].rightPanelWidth).toBe(200);
     expect(sanitizeWorkspaceLayouts({})).toEqual([]);
   });
   it('keeps a layout saved on the removed Summary view and points it at Reports (#128)', () => {
-    const layouts = sanitizeWorkspaceLayouts([{ ...builtinWorkspaceLayouts()[0], id: 'old-summary', activeContentTab: 'samenvatting' }]);
+    const layouts = sanitizeWorkspaceLayouts([{ ...stored, id: 'old-summary', activeContentTab: 'samenvatting' }]);
     expect(layouts.map(l => [l.id, l.activeContentTab])).toEqual([['old-summary', 'rapport']]);
   });
   it('renders functional task buttons and updates their labels when the language changes', async () => {

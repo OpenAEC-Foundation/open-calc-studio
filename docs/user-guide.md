@@ -1196,6 +1196,10 @@ A workspace is a saved arrangement: which view is open, the width of the side pa
 | **Estimate** | The estimate with the **Properties** panel |
 | **Review** | The estimate with the **Structure** panel on the left and **Properties** on the right |
 
+These three leave the estimate table as you set it: its layout, zoom and hidden columns stay. A workspace of your own does set them.
+
+The program also remembers these by itself, together with the report you chose last. It opens the way you left it, whichever estimate you open. This is kept with your own settings, not in the estimate.
+
 To keep your own arrangement:
 
 1. Arrange the screen the way you want it.

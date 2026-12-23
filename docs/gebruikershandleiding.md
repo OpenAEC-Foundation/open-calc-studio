@@ -1197,6 +1197,10 @@ Een werkplek is een bewaarde indeling: welke weergave open staat, hoe breed de z
 | **Begroten** | De begroting met het paneel **Eigenschappen** |
 | **Controleren** | De begroting met links het paneel **Structuur** en rechts **Eigenschappen** |
 
+Deze drie laten de begrotingstabel zoals jij hem hebt ingesteld: de indeling, de zoom en de verborgen kolommen blijven staan. Een eigen werkplek stelt die wel in.
+
+Het programma onthoudt ze ook vanzelf, samen met het rapport dat je het laatst koos. Het opent zoals je het achterliet, welke begroting je ook opent. Dit staat bij je eigen instellingen, niet in de begroting.
+
 Zo bewaar je je eigen indeling:
 
 1. Richt het scherm in zoals je het wilt.

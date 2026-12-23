@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState, useEffect } from 'react';
+import React, { useId, useMemo, useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '../common/Modal';
 import { useAppStore } from '@/state/appStore';
@@ -18,7 +18,8 @@ type Filter = 'all' | CodeScheme;
 /**
  * Coderingskiezer (STABU / NL-SfB) voor het Nr-veld. Toont de ingebouwde lijst
  * plus eigen coderingen, met zoekfilter en een formuliertje om zelf een
- * codering toe te voegen. Dubbelklik/Enter kiest een codering.
+ * codering toe te voegen. Pijltje omhoog/omlaag loopt door de lijst; klikken
+ * of Enter kiest een codering.
  */
 // memo: de lijst telt honderden codes, en het grid eromheen tekent bij elke celwissel.
 export const CodePickerModal: React.FC<Props> = React.memo(({ open, onClose, onPick }) => {
@@ -35,6 +36,9 @@ export const CodePickerModal: React.FC<Props> = React.memo(({ open, onClose, onP
   const [newDesc, setNewDesc] = useState('');
   const [newScheme, setNewScheme] = useState<CodeScheme>('stabu');
   const searchRef = useRef<HTMLInputElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const listId = useId();
+  const optionId = (index: number) => `${listId}-${index}`;
 
   // customCodes meenemen als dependency zodat een toegevoegde code direct verschijnt.
   const all = useMemo(() => getAllCodes(), [getAllCodes, customCodes]);
@@ -51,6 +55,12 @@ export const CodePickerModal: React.FC<Props> = React.memo(({ open, onClose, onP
       return e.code.toLowerCase().includes(q) || e.description.toLowerCase().includes(q);
     });
   }, [all, query, filter]);
+  // De lijst kan korter worden (een eigen codering verwijderd).
+  const active = Math.min(activeIndex, results.length - 1);
+
+  // Een andere zoekopdracht begint weer bovenaan.
+  useEffect(() => { setActiveIndex(0); }, [query, filter, open]);
+  useEffect(() => { document.getElementById(`${listId}-${active}`)?.scrollIntoView?.({ block: 'nearest' }); }, [listId, active, results]);
 
   useEffect(() => {
     if (open) {
@@ -86,8 +96,19 @@ export const CodePickerModal: React.FC<Props> = React.memo(({ open, onClose, onP
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && results.length > 0) pick(results[0]);
+              if (results.length === 0) return;
+              if (e.key === 'Enter') pick(results[active]);
+              else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                setActiveIndex(Math.max(0, Math.min(results.length - 1, active + (e.key === 'ArrowDown' ? 1 : -1))));
+              }
             }}
+            role="combobox"
+            aria-label={t('codePicker.searchPlaceholder')}
+            aria-expanded="true"
+            aria-controls={listId}
+            aria-autocomplete="list"
+            aria-activedescendant={results.length > 0 ? optionId(active) : undefined}
           />
           <div style={{ display: 'flex', gap: 2 }}>
             {(['all', 'stabu', 'nlsfb'] as Filter[]).map((f) => (
@@ -108,25 +129,29 @@ export const CodePickerModal: React.FC<Props> = React.memo(({ open, onClose, onP
         </div>
 
         {/* Resultatenlijst */}
-        <div style={{ maxHeight: 320, overflowY: 'auto', border: '1px solid var(--theme-border)', borderRadius: 4 }}>
+        <div id={listId} role="listbox" aria-label={t('codePicker.title')} style={{ maxHeight: 320, overflowY: 'auto', border: '1px solid var(--theme-border)', borderRadius: 4 }}>
           {results.length === 0 ? (
             <div style={{ padding: 12, color: 'var(--theme-text-secondary)', fontStyle: 'italic' }}>
               {t('codePicker.noResults')}
             </div>
           ) : (
-            results.map((e) => {
+            results.map((e, index) => {
               const isCustom = customKeys.has(`${e.scheme}:${e.code}`);
               return (
                 <div
                   key={`${e.scheme}:${e.code}`}
+                  id={optionId(index)}
+                  role="option"
+                  aria-selected={index === active}
                   onClick={() => pick(e)}
                   onDoubleClick={() => pick(e)}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 8, padding: '4px 8px',
                     cursor: 'pointer', borderBottom: '1px solid var(--theme-border-subtle, var(--theme-border))',
+                    background: index === active ? 'var(--theme-accent-soft)' : undefined,
                   }}
-                  onMouseEnter={(ev) => (ev.currentTarget.style.background = 'var(--theme-hover, rgba(125,125,125,0.12))')}
-                  onMouseLeave={(ev) => (ev.currentTarget.style.background = 'transparent')}
+                  // mousemove, niet mouseenter: de lijst schuift bij de pijltjes ook onder een stilstaande muis door.
+                  onMouseMove={() => { if (index !== active) setActiveIndex(index); }}
                 >
                   <span style={{ fontFamily: 'JetBrains Mono, monospace', fontWeight: 600, minWidth: 72 }}>{e.code}</span>
                   <span style={{ flex: 1 }}>{e.description}</span>

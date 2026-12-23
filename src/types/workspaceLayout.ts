@@ -22,3 +22,7 @@ export interface WorkspaceLayout {
   pdfZoom: number;
   hiddenColumns: Record<string, boolean>;
 }
+
+type TableChoice = 'gridView' | 'gridZoom' | 'hiddenColumns';
+/** A built-in workspace arranges the view and the panels and leaves the table alone (#279). */
+export type BuiltinWorkspaceLayout = Omit<WorkspaceLayout, TableChoice> & Partial<Pick<WorkspaceLayout, TableChoice>>;
