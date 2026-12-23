@@ -165,22 +165,25 @@ export function useFileOperations() {
   }, []);
 
   // ─── OPEN RECENT FILE ───
-  const openRecentFile = useCallback(async (filePath: string) => {
+  /** Geeft terug of het bestand echt open is. */
+  const openRecentFile = useCallback(async (filePath: string): Promise<boolean> => {
     if (filePath.startsWith(HOST_RECENT_PREFIX)) {
-      try { await openHostedFile(decodeURIComponent(filePath.slice(HOST_RECENT_PREFIX.length))); }
+      try { await openHostedFile(decodeURIComponent(filePath.slice(HOST_RECENT_PREFIX.length))); return true; }
       catch (err) { await showError(`Failed to open: ${err instanceof Error ? err.message : String(err)}`); }
-      return;
+      return false;
     }
-    if (!isTauriEnvironment()) return;
+    if (!isTauriEnvironment()) return false;
     try {
       await openDesktopFile(filePath);
       addRecentFile(filePath);
+      return true;
     } catch (err) {
-      if (isImportCancelled(err)) return;
+      if (isImportCancelled(err)) return false;
       // Remove invalid path from recent files
       const current = settings.recentFiles ?? [];
       updateSettings({ recentFiles: current.filter((p: string) => p !== filePath) });
       await showError(uiText('files.openFailed', 'Cannot open file: {{error}}', { error: String(err) }));
+      return false;
     }
   }, [settings.recentFiles, updateSettings]);
 

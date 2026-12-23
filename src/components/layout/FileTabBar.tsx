@@ -106,12 +106,13 @@ export const FileTabBar: React.FC = () => {
     // If no filePath, save to temp location first
     if (!filePath) {
       try {
-        const { appDataDir } = await import('@tauri-apps/api/path');
+        const { appDataDir, join } = await import('@tauri-apps/api/path');
         const { writeTextFile, mkdir } = await import('@tauri-apps/plugin-fs');
-        const tempDir = await appDataDir();
-        const dir = `${tempDir}temp`;
-        try { await mkdir(dir, { recursive: true }); } catch { /* exists */ }
-        filePath = `${dir}/${doc.fileName || 'begroting'}.ifcCalc`;
+        // A folder of its own: an earlier window may still work in a file of the same name.
+        const dir = await join(await appDataDir(), 'temp', String(Date.now()));
+        await mkdir(dir, { recursive: true });
+        // On Linux the file scope does not let a name start with a dot.
+        filePath = await join(dir, `${(doc.fileName || 'begroting').replace(/[\\/:*?"<>|]+|^\./g, '_')}.ifcCalc`);
         const store = useAppStore.getState();
         const { serializeProject } = await import('@/services/file/fileService');
         const active = doc.id === store.activeDocumentId;
@@ -205,8 +206,8 @@ export const FileTabBar: React.FC = () => {
     const existing = useAppStore.getState().documents.find((d) => d.filePath === filePath);
     if (existing) {
       setActiveDocument(existing.id);
-    } else {
-      await openRecentFile(filePath);
+    } else if (!await openRecentFile(filePath)) {
+      return; // Not open here: the detached window stays.
     }
     // Tell the detached window to close itself
     sendCloseDetached(windowLabel);

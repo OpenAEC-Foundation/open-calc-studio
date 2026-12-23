@@ -100,4 +100,35 @@ describe('moveItems', () => {
     const child = useAppStore.getState().items.find((it) => it.id === 'child')!;
     expect(child.parentId).toBe('root1');
   });
+
+  describe('two rows that are each other\'s parent', () => {
+    const parents = () => Object.fromEntries(useAppStore.getState().items.map((it) => [it.id, it.parentId]));
+    const setCycle = () => useAppStore.setState({
+      items: [
+        mkItem({ id: 'x', rowType: 'regel', depth: 0, sortOrder: 0 }),
+        mkItem({ id: 'y', rowType: 'chapter', depth: 0, sortOrder: 1 }),
+        mkItem({ id: 'a', rowType: 'chapter', parentId: 'b', depth: 1, sortOrder: 0 }),
+        mkItem({ id: 'b', rowType: 'chapter', parentId: 'a', depth: 1, sortOrder: 0 }),
+      ],
+    } as any);
+
+    it('does not hang when the target is one of them', () => {
+      setCycle();
+      useAppStore.getState().moveItems(['x'], 'a', 'inside');
+      expect(parents()).toEqual({ x: 'a', y: null, a: 'b', b: 'a' });
+    });
+
+    it('does not hang when one of them moves along with another row', () => {
+      setCycle();
+      useAppStore.getState().moveItems(['x', 'a'], 'y', 'inside');
+      expect(parents()).toEqual({ x: 'y', y: null, a: 'y', b: 'a' });
+    });
+
+    it('still refuses to drop one of them into the other', () => {
+      setCycle();
+      const before = useAppStore.getState().items;
+      useAppStore.getState().moveItems(['a'], 'b', 'inside');
+      expect(useAppStore.getState().items).toBe(before);
+    });
+  });
 });

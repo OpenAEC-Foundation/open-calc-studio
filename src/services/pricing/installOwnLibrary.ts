@@ -2,6 +2,7 @@
 // open estimate (#104). One path for the library dialog, Backstage BMEcat/ZSX
 // and the estimate import's "Import as price library instead".
 import { uiText } from '@/i18n/uiText';
+import { confirmDialog } from '@/utils/confirmDialog';
 import { activateOwnLibrary } from './choosePriceCountry';
 import { saveOwnLibrary } from './ownLibraries';
 import type { PreparedOwnLibrary } from './ownLibraryImport';
@@ -15,7 +16,7 @@ const listCodes = (codes: string[]) => codes.slice(0, 10).join(', ') + (codes.le
  */
 export async function installOwnLibrary(prepared: PreparedOwnLibrary, { askReplace = true }: { askReplace?: boolean } = {}): Promise<boolean> {
   if (askReplace && prepared.replaces
-    && !window.confirm(uiText('pricing.ownReplace', 'There is already an own library “{{name}}” on this computer. Replace it with this file? Price links in estimates stay valid.', { name: prepared.replaces.name }))) return false;
+    && !await confirmDialog(uiText('pricing.ownReplace', 'There is already an own library “{{name}}” on this computer. Replace it with this file? Price links in estimates stay valid.', { name: prepared.replaces.name }))) return false;
   await saveOwnLibrary(prepared.library);
   activateOwnLibrary(prepared.library.id);
   return true;

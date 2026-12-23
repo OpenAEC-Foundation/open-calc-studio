@@ -219,7 +219,9 @@ export function evaluateRecipe(
     description: p.component.description,
     unit: p.component.labour ? 'uur' : p.component.unit,
     quantity: p.quantity,
-    normUnitPrice: p.unitPrice,
+    // Arbeid als elke arbeidsregel in uren: norm 1 en geen eigen prijs. De rekenkern haalt
+    // het loon dan uit de groep, zodat een later gewijzigd tarief meetelt.
+    ...(p.component.labour ? { normQuantity: 1 } : { normUnitPrice: p.unitPrice }),
     resourceType: p.component.resourceType,
     tariefGroep: p.priceSource === 'tariff' ? p.component.labour?.tariefGroep ?? null : null,
     labourRate: p.component.labour && p.priceSource !== 'tariff' ? p.unitPrice : undefined,

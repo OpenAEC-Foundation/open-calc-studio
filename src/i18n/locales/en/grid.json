@@ -375,5 +375,6 @@
       "cone": "Cone",
       "sphere": "Sphere"
     }
-  }
+  },
+  "wageAboveZero": "Enter an hourly wage above 0."
 }

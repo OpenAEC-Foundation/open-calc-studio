@@ -4,7 +4,7 @@ export { listRecipes, getRecipe, localizeRecipe, applyRecipeTexts } from './libr
 export type { RecipeTexts } from './library';
 export { recipeMessages, recipeLanguage } from './messages';
 export { validateRecipe } from './validate';
-export { recipeEstimateItems, recipePlacementFor } from './toEstimate';
+export { recipeEstimateItems, recipePlacementFor, recipeVariantParent } from './toEstimate';
 export type { RecipePlacement, RecipeIdSource } from './toEstimate';
 export { parseRecipeFile, recipeFileText } from './ownRecipes';
 export { evaluateFormula, RecipeFormulaError } from './expression';

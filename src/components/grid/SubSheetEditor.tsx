@@ -460,6 +460,10 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
         commitEdit();
         moveTo(colIdx + (e.shiftKey ? -1 : 1), row);
         focusGrid();
+      } else if (mod && ['n', 's', 'o', 'p'].includes(e.key.toLowerCase())) {
+        // Nieuw, opslaan, openen en afdrukken lezen het blad meteen: niet wachten op het verlaten van het vak.
+        commitEdit();
+        focusGrid();
       }
       return;
     }

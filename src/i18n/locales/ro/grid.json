@@ -375,5 +375,6 @@
       "cone": "Con",
       "sphere": "Sferă"
     }
-  }
+  },
+  "wageAboveZero": "Introduceți un tarif orar mai mare decât 0."
 }
