@@ -25,7 +25,7 @@ const VERSION_KIND = { draft: 'concept', sent: 'verstuurd', final: 'definitief',
 const wordOf = <T extends string>(words: Record<T, string>, stored: string) => (Object.keys(words) as T[]).find(word => words[word] === stored);
 
 /** 2026-02-31 has the right form but is no day. */
-function realDate(date: string | null | undefined): void {
+export function realDate(date: string | null | undefined): void {
   if (date == null) return;
   const read = new Date(`${date}T00:00:00Z`);
   if (Number.isNaN(read.getTime()) || read.toISOString().slice(0, 10) !== date) fail(`${date} is not a date.`);
