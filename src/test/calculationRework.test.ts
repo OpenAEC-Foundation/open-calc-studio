@@ -34,6 +34,8 @@ function estimate(percentages: boolean): CostItem[] {
       add('regel', parentId, {
         normQuantity: share ? 0.05 : number(), normFactor: pick(null, 2), normUnitPrice: number(), laborPrice: pick(null, null, 38), labourRate: pick(undefined, undefined, 51),
         tariefGroep: pick(null, 'A', 'B'), resourceType: pick('arbeid', 'materiaal', 'onderaannemer', 'materieel', 'overig', null), ...(share ? { percentageBase: pick('running', 'labour', 'subtotal') } : {}),
+        // Volgt het aantal van zijn post (#233): inspringen moet die verhouding loslaten.
+        ...(!share && random() < 0.2 ? { quantityPerParent: 0.6 } : {}),
       });
     }
   };
@@ -105,6 +107,23 @@ describe('de velden die de herberekening schrijft', () => {
 });
 
 describe('row.indent in één keer', () => {
+  it('een regel die zijn post volgt (#233) houdt zijn aantal en bedrag onder een andere post', async () => {
+    open([], undefined, null);
+    const chapter = store().addChapter(null), post = store().addItem(chapter);
+    store().updateItem(post, 'quantity', 10);
+    const control = store().addBewakingspost(post);
+    store().updateItem(control, 'quantity', 3);
+    const id = store().addRegel(post);
+    store().updateItem(id, 'normQuantity', 1);
+    store().updateItem(id, 'normUnitPrice', 50);
+    store().setItems(store().items.map(item => item.id === id ? { ...item, quantityPerParent: 0.6 } : item));
+    const line = () => store().items.find(item => item.id === id)!;
+    expect(line()).toMatchObject({ parentId: post, quantity: 6, total: 300 });
+    await execute('row.indent', { ids: [id] });
+    expect(line()).toMatchObject({ parentId: control, quantity: 6, total: 300 });
+    expect(line().quantityPerParent).toBeUndefined();
+  });
+
   it('geeft dezelfde begroting als rij voor rij, en ongedaan maken zet alles terug', async () => {
     let moved = 0;
     for (let round = 0; round < 250; round++) {

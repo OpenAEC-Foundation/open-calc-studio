@@ -1,3 +1,4 @@
+import { withoutQuantityPerParent } from '@/services/calculation/perUnitQuantity';
 import type { CostItem, CostSchedule } from '@/types/costModel';
 import { variantItems } from './variantScope';
 
@@ -29,7 +30,8 @@ export function indentRows(items: CostItem[], ids: readonly string[], schedule: 
     siblings.splice(at, 1);
     const list = childrenOf.get(parent.id);
     if (list) list.push(id); else childrenOf.set(parent.id, [id]);
-    byId.set(id, { ...item, parentId: parent.id, depth: parent.depth + 1 });
+    // Een verhouding (#233) hoort bij de oude post; het aantal blijft staan, net als bij indentItem.
+    byId.set(id, { ...withoutQuantityPerParent(item), parentId: parent.id, depth: parent.depth + 1 });
     moved.add(id);
   }
   if (!moved.size) return items;
