@@ -443,7 +443,7 @@ Type a percentage in the **%** column and press `Enter`; all totals follow at on
 - **Name:** click the name of a markup and type a new one. Press `Enter` to keep it or `Esc` to cancel.
 - **Order:** drag a markup by the handle (⋮⋮) in front of its name, or select the handle and use the arrow keys. Markups are calculated from top to bottom, so the order can change the amounts. A markup stays in its own block: above or below **Cost price**. Rounding and VAT stay at the bottom.
 - **Base:** the grey amount in the **Basis** column is what the markup is calculated on. Click it to choose: the costs alone, or the costs plus the markups above. The list shows the amount for each. In Spain, for example, overheads and profit are both on the direct costs. The overheads on subcontracting are on the subcontracted part alone, unless you choose **With markups above**: then the amounts of the markups above are added to it.
-- **Add:** click **+ Markup on direct costs** (it becomes part of the cost price) or **+ Markup on cost price**, and type its name and percentage.
+- **Add:** click **+ Markup on direct costs** (it becomes part of the cost price) or **+ Markup on cost price**, and type its name and percentage. If an estimate has no markups at all yet, as after some imports, click **+ Add markup**: rows for VAT and rounding come with it.
 - **Remove:** point at a markup and click the **×** behind its name.
 
 #### Rounding and a fixed final amount
@@ -812,7 +812,7 @@ If you made a planning in Open Planner Studio, you can open it here as an estima
 2. Here, choose **File › Open** and pick that file. **File › Import › From IFC file** works too.
 3. Read the **Import notices** window: it says what was read and what was not.
 
-The planning opens as a new estimate. An estimate you had open stays as it was.
+The planning opens as a new estimate, with the markup rows at 0% and the VAT of your country. An estimate you had open stays as it was.
 
 ### What comes over from the planning
 
@@ -835,7 +835,7 @@ A planning says how long work takes, not how much you build. So add yourself:
 
 - the quantities of the work, such as m² or m³;
 - material prices;
-- markups and VAT, in [Hours and markups](#hours-and-markups).
+- the markup percentages, in [Hours and markups](#hours-and-markups). They are at 0%, so the total excluding VAT is the same as in the planning. Check the VAT there too.
 
 Relations between tasks, calendars, constraints, baselines and progress do not come over. If the planning already has progress, the hours are the planned hours of the whole task.
 

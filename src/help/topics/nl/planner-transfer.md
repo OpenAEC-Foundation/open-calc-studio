@@ -13,7 +13,7 @@ Heb je een planning gemaakt in Open Planner Studio, dan open je die hier als beg
 2. Kies hier **Bestand › Openen** en kies dat bestand. **Bestand › Importeren › Uit IFC-bestand** werkt ook.
 3. Lees het venster **Importmeldingen**: daar staat wat er is ingelezen en wat niet.
 
-De planning opent als nieuwe begroting. Een begroting die je open had, blijft zoals hij is.
+De planning opent als nieuwe begroting, met de opslagregels op 0% en de btw van je land. Een begroting die je open had, blijft zoals hij is.
 
 ## Wat er van de planning overkomt
 
@@ -36,7 +36,7 @@ Een planning zegt hoe lang iets duurt, niet hoeveel je maakt. Vul daarom zelf aa
 
 - de hoeveelheden van het werk, zoals m² of m³;
 - materiaalprijzen;
-- de opslagen en de btw, bij [Uren en opslagen](help:hours-and-markups).
+- de percentages van de opslagen, bij [Uren en opslagen](help:hours-and-markups). Ze staan op 0%, zodat het totaal exclusief btw gelijk is aan dat van de planning. Kijk daar ook of de btw klopt.
 
 Relaties tussen taken, kalenders, voorwaarden, baselines en voortgang komen niet over. Heeft de planning al voortgang, dan zijn de uren de geplande uren van de hele taak.
 

@@ -429,6 +429,7 @@ type StaartRow =
   | { kind: 'subtotal'; key: string; label: string; total: number }
   | { kind: 'pct'; key: string; item: CostItem; markup?: boolean }
   | { kind: 'add'; key: string; inCostPrice: boolean }
+  | { kind: 'none'; key: string }
   | { kind: 'rounding'; key: string; item: CostItem }
   | { kind: 'excl'; key: string; id: string; total: number }
   | { kind: 'vatLow'; key: string; item: CostItem }
@@ -474,7 +475,9 @@ function StaartFullScreen() {
       .reduce((s, i) => s + i.total, 0);
     const find = (rt: string) => staartItems.find(i => i.rowType === rt);
 
-    if (staartItems.length > 0) {
+    // Without any tail row (an import) the table is there too, to add a markup (#330).
+    // Only the rows of an old WpCalc import, when it still has nothing else, go below.
+    if (staartItems.length > 0 || !schedule.staartRows?.length) {
       const out: StaartRow[] = [];
       if (showIndirect) {
         // Indirect costs (#161): a line in every item, so part of the direct costs above.
@@ -500,6 +503,7 @@ function StaartFullScreen() {
           out.push({ kind: 'subtotal', key: 'costPrice', label: t('wpcalc.costPrice'), total: kostprijs });
         }
       });
+      if (staartItems.length === 0) out.push({ kind: 'none', key: 'none' });
       out.push({ kind: 'add', key: 'add', inCostPrice: false });
 
       // Afronding hoort ín het excl.-blok (vóór het excl.-subtotaal); het
@@ -528,14 +532,11 @@ function StaartFullScreen() {
       return out;
     }
 
-    // Fallback: use schedule.staartRows if available (from WpCalc import)
-    if (schedule.staartRows && schedule.staartRows.length > 0) {
-      return schedule.staartRows.map((r, i) => ({
-        kind: 'plain' as const, key: `imp-${i}`, label: r.label, percentage: r.percentage, total: r.totaal ?? 0,
-        bold: [32, 4, 64, 128].includes(r.itemtype),
-      }));
-    }
-    return [];
+    // Fallback: schedule.staartRows (from WpCalc import)
+    return schedule.staartRows.map((r, i) => ({
+      kind: 'plain' as const, key: `imp-${i}`, label: r.label, percentage: r.percentage, total: r.totaal ?? 0,
+      bold: [32, 4, 64, 128].includes(r.itemtype),
+    }));
   }, [scopedItems, schedule, t, lowRateMissing, showIndirect]);
 
   const handlePercentageChange = (id: string, input: HTMLInputElement, current: number | null) => {
@@ -922,6 +923,8 @@ function StaartFullScreen() {
             </td>
           </tr>
         );
+      case 'none':
+        return <tr key={r.key}><td colSpan={4} className="hm-muted">{t('grid:staart.noTailCosts')}</td></tr>;
       case 'rounding': {
         const item = r.item;
         const shown = editText(item.total);
@@ -1071,14 +1074,12 @@ function StaartFullScreen() {
       </colgroup>
       <TableHead columns={[t('wpcalc.colDescription'), t('wpcalc.colPercentage'), t('wpcalc.headerBasis'), amountHeader]} />
       <tbody>
-        {rows.length > 0 ? rows.flatMap(r => (
+        {rows.flatMap(r => (
           // A little air before each subtotal, so the blocks (direct costs, cost price, excl., incl.) read apart.
           r.kind === 'subtotal' || r.kind === 'excl' || r.kind === 'final'
             ? [<tr key={`gap-${r.key}`} className="hm-gap" aria-hidden="true"><td colSpan={4} /></tr>, renderRow(r)]
             : [renderRow(r)]
-        )) : (
-          <tr><td colSpan={4} className="hm-muted">{t('grid:staart.noTailCosts')}</td></tr>
-        )}
+        ))}
       </tbody>
     </table>
     </Panel>

@@ -11,6 +11,7 @@
  * bedragen blijven 0. De samenvatting verwijst daarom naar het .ifc-bestand.
  */
 import { uiText } from '../../i18n/uiText';
+import { importedTail, NO_MARKUPS } from '@/services/project/importedTail';
 import { BudgetBuilder, parseAmount } from './core';
 import type { TabularData } from './genericTabularImporter';
 import { milestoneText, scheduleNote } from './plannerNotes';
@@ -141,8 +142,10 @@ export function importPlannerCsv(data: TabularData): ImportResult {
 
   const name = data.sourceName.replace(/\.[^./\\]+$/, '').trim();
   return {
-    schedule: { name: name || uiText('diagnostics.plannerIfcImporter.defaultName', 'Planning') },
-    items: builder.items,
+    schedule: { name: name || uiText('diagnostics.plannerIfcImporter.defaultName', 'Planning'), ...NO_MARKUPS },
+    // Een planning heeft geen opslagen of btw: de staart van een nieuwe begroting, op 0 % (#330).
+    items: [...builder.items, ...importedTail(null)],
+    isNewEstimate: true,
     warnings,
     format: 'planner-csv',
   };

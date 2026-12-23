@@ -441,7 +441,7 @@ Typ een percentage in de kolom **%** en druk op `Enter`; alle totalen rekenen di
 - **Naam:** klik op de naam van een opslag en typ een nieuwe. `Enter` bewaart, `Esc` zet de oude terug.
 - **Volgorde:** sleep een opslag aan het greepje (⋮⋮) voor de naam, of kies het greepje en gebruik de pijltjestoetsen. De opslagen rekenen van boven naar beneden, dus de volgorde kan de bedragen veranderen. Een opslag blijft in zijn eigen blok: boven of onder **Kostprijs**. Afronding en btw blijven onderaan.
 - **Grondslag:** het grijze bedrag in de kolom **Grondslag** is waarover de opslag rekent. Klik erop om te kiezen: alleen de kosten, of de kosten plus de opslagen erboven. De lijst toont bij elke keuze het bedrag. In Spanje rekenen algemene kosten en winst bijvoorbeeld allebei over de directe kosten. De opslag over onderaanneming rekent alleen over het onderaangenomen deel, tenzij je **Met opslagen erboven** kiest: dan komen de bedragen van de opslagen erboven erbij.
-- **Toevoegen:** klik op **+ Opslag op directe kosten** (die hoort dan bij de kostprijs) of **+ Opslag op kostprijs**, en typ de naam en het percentage.
+- **Toevoegen:** klik op **+ Opslag op directe kosten** (die hoort dan bij de kostprijs) of **+ Opslag op kostprijs**, en typ de naam en het percentage. Heeft een begroting nog helemaal geen opslagen, zoals na sommige imports, klik dan op **+ Opslag toevoegen**: je krijgt er meteen regels voor btw en afronding bij.
 - **Verwijderen:** wijs een opslag aan en klik op het **×** achter de naam.
 
 #### Afronden en een vast eindbedrag
@@ -813,7 +813,7 @@ Heb je een planning gemaakt in Open Planner Studio, dan open je die hier als beg
 2. Kies hier **Bestand › Openen** en kies dat bestand. **Bestand › Importeren › Uit IFC-bestand** werkt ook.
 3. Lees het venster **Importmeldingen**: daar staat wat er is ingelezen en wat niet.
 
-De planning opent als nieuwe begroting. Een begroting die je open had, blijft zoals hij is.
+De planning opent als nieuwe begroting, met de opslagregels op 0% en de btw van je land. Een begroting die je open had, blijft zoals hij is.
 
 ### Wat er van de planning overkomt
 
@@ -836,7 +836,7 @@ Een planning zegt hoe lang iets duurt, niet hoeveel je maakt. Vul daarom zelf aa
 
 - de hoeveelheden van het werk, zoals m² of m³;
 - materiaalprijzen;
-- de opslagen en de btw, bij [Uren en opslagen](#uren-en-opslagen).
+- de percentages van de opslagen, bij [Uren en opslagen](#uren-en-opslagen). Ze staan op 0%, zodat het totaal exclusief btw gelijk is aan dat van de planning. Kijk daar ook of de btw klopt.
 
 Relaties tussen taken, kalenders, voorwaarden, baselines en voortgang komen niet over. Heeft de planning al voortgang, dan zijn de uren de geplande uren van de hele taak.
 
