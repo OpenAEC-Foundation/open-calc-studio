@@ -60,13 +60,13 @@ it('totals the "+" row under a chapter over the active variant', async () => {
 
 it.each(['total', 'materiaalTotal'])('sums a selection in %s over the variant that is active now', async (key) => {
   const col = getColumnsForView('wpcalc', true).findIndex(column => column.key === key);
-  // The chapter shows no amounts in UI-2; the item is the only amount in the selection.
+  // The item and its first line, which is in both variants.
   const row = s().getGridRows().findIndex(item => item.id === post);
   await act(async () => root.render(<StatusBar />));
-  await act(async () => s().setCellSelection({ row: row - 1, col }, { row, col }));
+  await act(async () => s().setCellSelection({ row, col }, { row: row + 1, col }));
   const sum = () => node.querySelector('.status-selection .status-item-value')!.textContent;
-  expect(sum()).toContain('100');
+  expect(sum()).toContain('200');
 
   await act(async () => s().setActiveBranch('v1'));
-  expect(sum()).toContain('111');
+  expect(sum()).toContain('211');
 });
