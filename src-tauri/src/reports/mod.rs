@@ -3,7 +3,7 @@ pub mod numfmt;
 pub mod offerte;
 mod fonts;
 mod bouw1;
-mod ibis;
+pub mod ibis;
 mod staart;
 pub mod measurements;
 pub mod progress;
