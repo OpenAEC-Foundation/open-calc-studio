@@ -189,6 +189,14 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   met aandeel en opgeteld aandeel) en **Kosten per hoofdstuk** (met het bedrag
   per m² als het kengetal BVO is ingevuld). Elk overzicht telt op tot de
   directe kosten. De Spaanse documenten blijven alleen bij Spanje en Mexico.
+  het vinkje in Rapportage. In het opslagenpaneel staat onder de grondslag
+  "Directe kosten" als een opslag over de directe kosten rekent in plaats van
+  over de regel erboven, zoals de Spaanse gastos generales en het beneficio
+  industrial.
+- **Een bestand openen met dubbelklikken** (knownbug 187): het bestand opent
+  zodra de app klaar is, ook bij een trage start, en zonder de
+  voorbeeldbegroting ernaast. Op macOS opent het nu ook. De desktop-app wacht bij
+  het opstarten niet meer op het klaarzetten van de MCP-server.
 - **Kolom Verrekenbaarheid voluit:** in het raster (UI-1) heette de kolom met
   V/A/N/F "Verr." en was hij zo smal dat je alleen "V…" zag. De kop staat nu
   voluit, in elke taal, en de kolom is standaard breed genoeg.
