@@ -287,7 +287,8 @@
     "measurementLines": "माप पंक्तियाँ संपादित करें",
     "markupName": "मार्कअप का नाम",
     "markupBase": "मार्कअप का आधार",
-    "markupOrder": "मार्कअप का क्रम"
+    "markupOrder": "मार्कअप का क्रम",
+    "fillDown": "नीचे भरें"
   },
   "pdfLinkMissing": "PDF स्रोत माप अनुपस्थित है; अंतिम ज्ञात मात्रा रखी गई है। माप फिर से लिंक करें।",
   "measurement": {

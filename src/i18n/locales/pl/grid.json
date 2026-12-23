@@ -287,7 +287,8 @@
     "measurementLines": "Edytuj wiersze obmiaru",
     "markupName": "Nazwa narzutu",
     "markupBase": "Podstawa narzutu",
-    "markupOrder": "Kolejność narzutów"
+    "markupOrder": "Kolejność narzutów",
+    "fillDown": "Wypełnij w dół"
   },
   "pdfLinkMissing": "Brak źródłowego pomiaru PDF; zachowano ostatnią znaną ilość. Powiąż pomiar ponownie.",
   "measurement": {

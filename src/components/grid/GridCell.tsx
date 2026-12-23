@@ -19,6 +19,12 @@ import { resourceTypeLabel } from './resourceTypeLabel';
 import { regelKostenEd } from '@/services/grid/cellValue';
 import { formatPerUnit, formatPerUnitPlain, hasNormDivisor, normDivisor, perUnitNorm } from '@/services/grid/perUnit';
 
+/** Past de tekst niet in de cel, dan staat hij bij aanwijzen helemaal in beeld (#278). */
+function showCutOffText({ currentTarget: el }: React.MouseEvent<HTMLElement>) {
+  if (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight) el.title = el.textContent ?? '';
+  else el.removeAttribute('title');
+}
+
 // Eén opzoektabel per items-lijst, gedeeld door alle cellen (geen find per cel).
 const itemIndex = new WeakMap<CostItem[], Map<string, CostItem>>();
 function itemById(items: CostItem[]): Map<string, CostItem> {
@@ -542,7 +548,7 @@ ${t('common:tooltip.priceAddsToRate')}`;
       {(isWitregel || item.rowType === 'tekstregel') && isDescCol ? (
         // Wit- en tekstregels: terugloop — de rij groeit mee (getRowHeight).
         // Opmaak geldt voor de hele regel (zie tabblad Tekstopmaak).
-        <span style={{
+        <span onMouseEnter={showCutOffText} style={{
           whiteSpace: 'pre-wrap',
           overflow: 'hidden',
           wordBreak: 'break-word',
@@ -555,7 +561,7 @@ ${t('common:tooltip.priceAddsToRate')}`;
           fontSize: item.textSize ? `${item.textSize}px` : undefined,
         }}>{getValue()}</span>
       ) : (
-        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{getValue()}</span>
+        <span onMouseEnter={cellTooltip ? undefined : showCutOffText} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{getValue()}</span>
       )}
       {/* Btw-tarief-markering: klein label achter de omschrijving zodat
           zichtbaar is welke onderdelen laag/hoog belast zijn (rechtermuisknop

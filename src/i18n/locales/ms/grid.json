@@ -287,7 +287,8 @@
     "measurementLines": "Sunting baris ukuran",
     "markupName": "Nama tambahan kos",
     "markupBase": "Asas tambahan kos",
-    "markupOrder": "Susunan tambahan kos"
+    "markupOrder": "Susunan tambahan kos",
+    "fillDown": "Isi ke bawah"
   },
   "pdfLinkMissing": "Ukuran sumber PDF tiada; kuantiti terakhir yang diketahui dikekalkan. Pautkan semula ukuran tersebut.",
   "measurement": {

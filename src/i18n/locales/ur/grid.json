@@ -287,7 +287,8 @@
     "measurementLines": "پیمائشی سطریں ترمیم کریں",
     "markupName": "اضافے کا نام",
     "markupBase": "اضافے کی بنیاد",
-    "markupOrder": "اضافوں کی ترتیب"
+    "markupOrder": "اضافوں کی ترتیب",
+    "fillDown": "نیچے بھریں"
   },
   "pdfLinkMissing": "PDF ماخذ پیمائش غائب ہے؛ آخری معلوم مقدار برقرار ہے۔ پیمائش دوبارہ منسلک کریں۔",
   "measurement": {

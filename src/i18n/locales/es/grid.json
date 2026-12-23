@@ -287,7 +287,8 @@
     "measurementLines": "Editar líneas de medición",
     "markupName": "Nombre del recargo",
     "markupBase": "Base del recargo",
-    "markupOrder": "Orden de los recargos"
+    "markupOrder": "Orden de los recargos",
+    "fillDown": "Rellenar hacia abajo"
   },
   "pdfLinkMissing": "Falta la medición de origen en el PDF; se conserva la última medición conocida. Vuelva a vincular la medición.",
   "measurement": {

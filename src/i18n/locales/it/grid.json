@@ -287,7 +287,8 @@
     "measurementLines": "Modifica righe di misura",
     "markupName": "Nome maggiorazione",
     "markupBase": "Base maggiorazione",
-    "markupOrder": "Ordine maggiorazioni"
+    "markupOrder": "Ordine maggiorazioni",
+    "fillDown": "Ricopia in basso"
   },
   "pdfLinkMissing": "La misurazione di origine PDF è mancante; l'ultima quantità nota viene conservata. Ricollega la misurazione.",
   "measurement": {

@@ -287,7 +287,8 @@
     "measurementLines": "수량 산출 행 편집",
     "markupName": "가산 항목 이름",
     "markupBase": "가산 기준",
-    "markupOrder": "가산 순서"
+    "markupOrder": "가산 순서",
+    "fillDown": "아래로 채우기"
   },
   "pdfLinkMissing": "PDF 원본 측정값이 없어 마지막으로 알려진 수량을 유지합니다. 측정을 다시 연결하세요.",
   "measurement": {

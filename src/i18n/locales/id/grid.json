@@ -287,7 +287,8 @@
     "measurementLines": "Edit baris pengukuran",
     "markupName": "Nama tambahan biaya",
     "markupBase": "Dasar tambahan biaya",
-    "markupOrder": "Urutan tambahan biaya"
+    "markupOrder": "Urutan tambahan biaya",
+    "fillDown": "Isi ke bawah"
   },
   "pdfLinkMissing": "Pengukuran sumber PDF hilang; volume terakhir yang diketahui dipertahankan. Tautkan kembali pengukurannya.",
   "measurement": {

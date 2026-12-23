@@ -24,6 +24,8 @@ const STILL_WITHOUT: Record<string, string[]> = {
   'components/grid/SubSheetRowContextMenu.tsx': ['setSubSheetRowColor'],
   'components/grid/SubSheetTabBar.tsx': ['addSubSheet', 'removeSubSheet', 'renameSubSheet'],
   'components/grid/WpCalcBottomPanel.tsx': ['addMarkup', 'deleteItem', 'moveMarkup', 'prorateUrenByTariefGroep', 'prorateUrenTotal', 'pushHistory', 'setItems', 'updateDocument', 'updateItem', 'updateTarieven'],
+  // Pasting and filling cells: like typing in the grid (useGridEditing), with the question about measurement lines.
+  'components/grid/gridCellActions.ts': ['pushHistory', 'updateItems'],
   'components/grid/hourLineChoice.ts': ['updateItem'],
   'components/grid/useGridEditing.ts': ['addRegel', 'prorateUrenForChapter', 'pushHistory', 'updateItem'],
   'components/grid/useGridNavigation.ts': ['copyItems', 'pushHistory', 'updateItem', 'updateItems'],

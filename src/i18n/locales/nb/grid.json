@@ -287,7 +287,8 @@
     "measurementLines": "Rediger målelinjer",
     "markupName": "Navn påslag",
     "markupBase": "Grunnlag påslag",
-    "markupOrder": "Rekkefølge påslag"
+    "markupOrder": "Rekkefølge påslag",
+    "fillDown": "Fyll nedover"
   },
   "pdfLinkMissing": "PDF-kildemålingen mangler; den siste kjente mengden beholdes. Koble målingen på nytt.",
   "measurement": {

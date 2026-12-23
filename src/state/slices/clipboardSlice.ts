@@ -7,12 +7,18 @@ import { isFooterRow } from '@/services/grid/gridRows';
 import { variantItems } from '@/services/grid/variantScope';
 import { generateIfcGuid } from '@/services/ifc/ifcHelpers';
 import { remapPostReferences } from '@/services/measurement/measurementRefs';
+import type { CellValue } from '@/services/grid/cellTransfer';
+
+/** A copied block of cells: its rows, and the same as the text on the system clipboard. */
+export interface CellClip { text: string; rows: (CellValue | undefined)[][] }
 
 export interface ClipboardSlice {
   clipboardItems: CostItem[];
   clipboardMode: 'copy' | 'cut' | null;
   /** Document the rows were cut from: a cut-paste in another document removes them there. */
   clipboardSourceDocumentId: string | null;
+  /** The clipboard holds rows or cells, never both: the last copy counts. The grid sets it (gridCellActions.ts). */
+  clipboardCells: CellClip | null;
   copyItems: (items: CostItem[]) => void;
   cutItems: (items: CostItem[]) => void;
   pasteItems: () => void;
@@ -74,10 +80,11 @@ export const createClipboardSlice: StateCreator<ClipboardSlice> = (set, get) => 
   clipboardItems: [],
   clipboardMode: null,
   clipboardSourceDocumentId: null,
-  copyItems: (items) => set({ clipboardItems: JSON.parse(JSON.stringify(clipboardTree(items, (get() as ClipboardSlice & { items: CostItem[] }).items))), clipboardMode: 'copy', clipboardSourceDocumentId: null }),
+  clipboardCells: null,
+  copyItems: (items) => set({ clipboardCells: null, clipboardItems: JSON.parse(JSON.stringify(clipboardTree(items, (get() as ClipboardSlice & { items: CostItem[] }).items))), clipboardMode: 'copy', clipboardSourceDocumentId: null }),
   cutItems: (items) => {
     const state = get() as ClipboardSlice & { items: CostItem[]; activeDocumentId?: string };
-    set({ clipboardItems: JSON.parse(JSON.stringify(clipboardTree(items, state.items))), clipboardMode: 'cut', clipboardSourceDocumentId: state.activeDocumentId || null });
+    set({ clipboardCells: null, clipboardItems: JSON.parse(JSON.stringify(clipboardTree(items, state.items))), clipboardMode: 'cut', clipboardSourceDocumentId: state.activeDocumentId || null });
   },
 
   pasteItems: () => {
@@ -239,5 +246,5 @@ export const createClipboardSlice: StateCreator<ClipboardSlice> = (set, get) => 
     set(updates);
   },
 
-  clearClipboard: () => set({ clipboardItems: [], clipboardMode: null, clipboardSourceDocumentId: null }),
+  clearClipboard: () => set({ clipboardCells: null, clipboardItems: [], clipboardMode: null, clipboardSourceDocumentId: null }),
 });

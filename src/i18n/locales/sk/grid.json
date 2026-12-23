@@ -287,7 +287,8 @@
     "measurementLines": "Upraviť riadky výmer",
     "markupName": "Názov prirážky",
     "markupBase": "Základ prirážky",
-    "markupOrder": "Poradie prirážok"
+    "markupOrder": "Poradie prirážok",
+    "fillDown": "Vyplniť nadol"
   },
   "pdfLinkMissing": "Zdrojové meranie PDF chýba; posledné známe množstvo zostáva zachované. Prepojte meranie znova.",
   "measurement": {

@@ -363,6 +363,10 @@ Click a cell you can change and start typing; or select it with the arrow keys a
 - `Escape` stops editing and leaves the cursor on the cell.
 - A number that is not right, such as `12,5x`, keeps the cell open, with a red border and a short hint. Correct it, or press `Escape` to keep the old value.
 - `Delete` empties the cell, or that column in all selected rows. It does not delete rows; see [Rows and structure](#rows-and-structure).
+- `Backspace` empties the cell and starts editing it.
+- `Ctrl+D` takes over the value from the row above. With several rows or a block of cells selected, the top cell goes to all cells below it.
+
+Point at a text that does not fit in its cell to read all of it.
 
 Cells that are calculated, such as totals, cannot be typed in.
 
@@ -378,11 +382,13 @@ Cells that are calculated, such as totals, cannot be typed in.
 3. Click the row after which the rows should go.
 4. Press `Ctrl+V` or click **Paste**.
 
+To move rows a little, select them and press `Alt+Arrow up` or `Alt+Arrow down`. They stay in their own chapter or item.
+
 Rows below a copied chapter or item come along. Cut rows only leave their old place when you paste. You can paste into another open estimate too.
 
 #### To and from Excel
 
-When you copy rows, they are also put on the clipboard as text, so you can paste them straight into Excel. A selected block of cells is copied the same way. Right-click and **Copy to Excel** does this too.
+When you copy rows, they are also put on the clipboard as text, so you can paste them straight into Excel. A selected block of cells is copied the same way, with full numbers. `Ctrl+V` in the grid pastes that block too, from the active cell on. Right-click and **Copy to Excel** does this too.
 
 Pasting cells from Excel into the estimate grid is not possible. To bring a spreadsheet in, use [Import](#importing-files), or paste it into a sheet under [Spreadsheets](#spreadsheets-and-excel-links).
 
@@ -1315,7 +1321,9 @@ All keyboard shortcuts in one list. On macOS use Command instead of Ctrl.
 | `Ctrl+Y` or `Ctrl+Shift+Z` | Redo |
 | `Ctrl+C` | Copy the selected rows, or a dragged block of cells as text for Excel |
 | `Ctrl+X` | Cut the selected rows |
-| `Ctrl+V` | Paste the copied or cut rows |
+| `Ctrl+V` | Paste the copied or cut rows, or the copied block of cells |
+| `Ctrl+D` | Fill down: the top selected cell goes to the selected cells below it; with one row selected the value comes from the row above |
+| `Alt+Arrow up` / `Alt+Arrow down` | Move the selected rows up / down within their chapter or item |
 | `Ctrl+Enter` | New calculation line below the current row |
 | `Ctrl+F` | Find and replace (in the Estimate view) |
 | `Ctrl`+mouse wheel | Zoom the grid in or out |
@@ -1329,6 +1337,7 @@ All keyboard shortcuts in one list. On macOS use Command instead of Ctrl.
 | `Tab` / `Shift+Tab` | Next / previous cell you can change, and start editing |
 | `Enter` or `F2` | Start editing the cell |
 | Any letter or digit | Start typing in the cell |
+| `Backspace` | Empty the cell and start editing it; `Escape` puts the value back |
 | `Delete` | Empty the cell, or this column in all selected rows |
 | `Home` / `End` | First / last column of the row |
 | `Ctrl+Home` / `Ctrl+End` | First / last row |

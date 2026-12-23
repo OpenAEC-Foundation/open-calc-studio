@@ -287,7 +287,8 @@
     "measurementLines": "تعديل أسطر القياس",
     "markupName": "اسم الإضافة",
     "markupBase": "أساس الإضافة",
-    "markupOrder": "ترتيب الإضافات"
+    "markupOrder": "ترتيب الإضافات",
+    "fillDown": "تعبئة لأسفل"
   },
   "pdfLinkMissing": "قياس مصدر PDF مفقود؛ تم الاحتفاظ بآخر كمية معروفة. أعد ربط القياس.",
   "measurement": {

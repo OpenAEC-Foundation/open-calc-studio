@@ -287,7 +287,8 @@
     "measurementLines": "Felmérési sorok szerkesztése",
     "markupName": "Pótlék neve",
     "markupBase": "Pótlék alapja",
-    "markupOrder": "Pótlékok sorrendje"
+    "markupOrder": "Pótlékok sorrendje",
+    "fillDown": "Kitöltés lefelé"
   },
   "pdfLinkMissing": "A PDF-forrásmérés hiányzik; az utolsó ismert mennyiség megmarad. Kapcsolja össze újra a mérést.",
   "measurement": {

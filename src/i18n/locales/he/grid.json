@@ -287,7 +287,8 @@
     "measurementLines": "עריכת שורות מדידה",
     "markupName": "שם תוספת",
     "markupBase": "בסיס תוספת",
-    "markupOrder": "סדר תוספות"
+    "markupOrder": "סדר תוספות",
+    "fillDown": "מילוי כלפי מטה"
   },
   "pdfLinkMissing": "מדידת מקור ה-PDF חסרה; הכמות הידועה האחרונה נשמרת. יש לקשר את המדידה מחדש.",
   "measurement": {
