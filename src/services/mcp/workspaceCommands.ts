@@ -1,3 +1,4 @@
+import { withoutQuantityPerParent } from '@/services/calculation/perUnitQuantity';
 import { useAppStore } from '@/state/appStore';
 import { createPdfQuantityResolver, createPdfSource, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, remeasure, replaceOpenPdfMeasurements } from '@/services/pdf/pdfWorkspace';
 import type { PdfPoint, SavedPdfMeasurement } from '@/types/pdfWorkspace';
@@ -35,7 +36,7 @@ export async function pdfCommand(action:string,p:Record<string,unknown>) {
     s.pushHistory(s.items,'PDF-hoeveelheid koppelen');
     const link = {source:'pdf' as const,measurementId:measurement.id,kind:measurement.type};
     // Een koppeling vervangt meetregels (#96), net als via updateItem.
-    useAppStore.setState({items:recalculateItems(s.items.map(i=>i.id===p.itemId?{...withoutMeasurementLines(i),quantity:measurement.value,unit:pdfLinkUnit(measurement.type),quantityLink:link,quantityOrigin:captureQuantityOrigin(link,s)}:i),effectiveTarieven(s.schedule),s.schedule.priceRounding, s.schedule.measurementDecimals)});
+    useAppStore.setState({items:recalculateItems(s.items.map(i=>i.id===p.itemId?{...withoutQuantityPerParent(withoutMeasurementLines(i)),quantity:measurement.value,unit:pdfLinkUnit(measurement.type),quantityLink:link,quantityOrigin:captureQuantityOrigin(link,s)}:i),effectiveTarieven(s.schedule),s.schedule.priceRounding, s.schedule.measurementDecimals)});
     s.updateDocument(docId,{isModified:true});return {quantity:measurement.value};
   }
   const pdfjs=await import('pdfjs-dist');pdfjs.GlobalWorkerOptions.workerSrc=workerUrl;

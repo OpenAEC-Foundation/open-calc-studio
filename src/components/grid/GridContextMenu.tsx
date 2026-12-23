@@ -4,6 +4,7 @@ import { runCommand } from '@/commands/buttons';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { isFooterRow } from '@/services/grid/gridRows';
+import { variantItems } from '@/services/grid/variantScope';
 import { canHaveMeasurementLines, hasMeasurementLines } from '@/services/measurement/measurementLines';
 import { MEASUREMENT_VIEWS } from './MeasurementLinesBlock';
 import { reducedRateUnavailable } from '@/services/project/projectCountry';
@@ -21,9 +22,10 @@ interface Props {
   onClose: () => void;
   onExcelLink?: (item: import('@/types/costModel').CostItem) => void;
   onQuantityLink?: (item: import('@/types/costModel').CostItem) => void;
+  onSaveRecipe?: (item: import('@/types/costModel').CostItem) => void;
 }
 
-export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClose, onExcelLink, onQuantityLink }) => {
+export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClose, onExcelLink, onQuantityLink, onSaveRecipe }) => {
   const { t, i18n } = useTranslation();
   const menuRef = useRef<HTMLDivElement>(null);
   const {
@@ -190,6 +192,13 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
   const handleRemoveMeasurementLines = () => confirmThen(t('grid:measurement.removeConfirm'),
     () => run('row.setMeasurementLines', { id: item.id, lines: [] }, t('grid:undo.measurementLines')));
 
+  // Een post met regels bewaren als eigen recept (#233); regels mogen ook onder een bewakingspost staan.
+  const canSaveRecipe = !!onSaveRecipe && !hasMultipleSelected && item.rowType === 'begrotingspost' && (() => {
+    const active = variantItems(items, schedule);
+    const parents = new Set([item.id, ...active.filter((row) => row.parentId === item.id).map((row) => row.id)]);
+    return active.some((line) => line.rowType === 'regel' && !!line.parentId && parents.has(line.parentId));
+  })();
+
   // Btw-tarief per onderdeel: hoofdstukken, posten en regels. Kinderen erven
   // het tarief van hun ouder (default hoog).
   const canSetBtw = ['chapter', 'begrotingspost', 'bewakingspost', 'regel'].includes(item.rowType);
@@ -235,6 +244,10 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     { label: copyLabel, action: handleCopy, shortcut: 'Ctrl+C' },
     { label: t('grid:contextMenu.copyToExcel'), action: handleCopyToExcel },
     { label: t('paste'), action: handlePaste, disabled: clipboardItems.length === 0, shortcut: 'Ctrl+V' },
+    ...(canSaveRecipe ? [
+      { label: '-' },
+      { label: `${t('dialogs:saveRecipe.title')}…`, action: () => { onSaveRecipe?.(item); onClose(); } },
+    ] : []),
     { label: '-' },
     { label: t('indent'), action: handleIndent },
     { label: t('outdent'), action: handleOutdent },

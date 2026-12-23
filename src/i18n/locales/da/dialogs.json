@@ -143,5 +143,20 @@
     "insertVariants": "Indsæt varianter som budgetvarianter",
     "undoInsert": "Omkostningsopskrift: {{name}}",
     "undoInsertVariants": "Omkostningsopskrift: {{name}}, {{count}} varianter"
+  },
+  "saveRecipe": {
+    "title": "Gem som opskrift",
+    "now": "Nu, ved {{quantity}}",
+    "inRecipe": "I opskriften",
+    "follows": "Følger med",
+    "fixed": "Fast",
+    "frozen": "Disse procentlinjer gemmes som et beløb, ikke som en procent: {{names}}.",
+    "noQuantity": "Denne post har ingen mængde. Angiv den først; opskriften skal bruge den til at beregne mængden pr. enhed.",
+    "unknownUnit": "En opskrift kender ikke denne enhed: {{units}}. Vælg først en enhed fra listen.",
+    "saved": "Gemt under Egne opskrifter. Indsæt den med Omkostningsopskrift.",
+    "ratio": "{{quantity}} pr. {{unit}}",
+    "noLines": "Denne post har ingen linjer eller pris at gemme.",
+    "notStored": "Ikke gemt: denne browser kan ikke opbevare opskriften.",
+    "replaces": "Der findes allerede en egen opskrift med dette navn. Når du gemmer, erstattes den."
   }
 }

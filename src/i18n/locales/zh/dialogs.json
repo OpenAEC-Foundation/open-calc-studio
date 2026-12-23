@@ -143,5 +143,20 @@
     "insertVariants": "将方案作为预算方案放入",
     "undoInsert": "成本配方：{{name}}",
     "undoInsertVariants": "成本配方：{{name}}，{{count}} 个方案"
+  },
+  "saveRecipe": {
+    "title": "保存为配方",
+    "now": "当前（{{quantity}}）",
+    "inRecipe": "在配方中",
+    "follows": "随量变化",
+    "fixed": "固定",
+    "frozen": "以下百分比行按金额保存，而不是按百分比：{{names}}。",
+    "noQuantity": "此项没有工程量。请先填写；配方需要它来计算单位用量。",
+    "unknownUnit": "配方不识别此单位：{{units}}。请先从列表中选择单位。",
+    "saved": "已保存到自定义配方。可通过“成本配方”插入。",
+    "ratio": "{{quantity}} 每{{unit}}",
+    "noLines": "此项没有可保存的行或单价。",
+    "notStored": "未保存：此浏览器无法存储配方。",
+    "replaces": "已有同名的自定义配方。保存会将其替换。"
   }
 }

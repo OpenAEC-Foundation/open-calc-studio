@@ -172,7 +172,12 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
     const result = parseRecipeFile(await file.text());
     setImportErrors(result.errors);
     if (!result.recipe) return;
-    setOwn(saveOwnRecipe(result.recipe));
+    try {
+      setOwn(saveOwnRecipe(result.recipe));
+    } catch {
+      setImportErrors([t('dialogs:saveRecipe.notStored')]);
+      return;
+    }
     select(result.recipe);
   };
 
@@ -199,11 +204,13 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
   };
 
   const remove = () => {
+    if (!window.confirm(`${t('dialogs:costRecipe.remove')}: ${recipe.name}?`)) return;
     setOwn(removeOwnRecipe(recipe.id));
     if (builtIn[0]) select(builtIn[0]);
   };
 
   const quantity = (value: number) => formatDecimals(value, 0, 3);
+  const priceDate = isOwn && recipe.priceDate ? new Date(`${recipe.priceDate}T00:00:00`) : null;
   const best = comparison?.variants.find((v) => v.rank === 1);
 
   return (
@@ -291,6 +298,7 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
                     </tr>
                   </tfoot>
                 </table>
+                {priceDate && !Number.isNaN(priceDate.getTime()) && <p className="cost-recipe-note">{t('common:workspace.pricing.date')}: {priceDate.toLocaleDateString(language)}</p>}
                 {indicative && <p className="cost-recipe-note" role="note">* {t('dialogs:costRecipe.indicative')}</p>}
                 {otherCurrency && <p className="cost-recipe-note" role="note">{t('dialogs:costRecipe.otherCurrency', { recipe: recipeCurrency, estimate: estimateCurrency })}</p>}
               </>}

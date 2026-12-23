@@ -143,5 +143,20 @@
     "insertVariants": "Lägg in varianter som kalkylvarianter",
     "undoInsert": "Kostnadsrecept: {{name}}",
     "undoInsertVariants": "Kostnadsrecept: {{name}}, {{count}} varianter"
+  },
+  "saveRecipe": {
+    "title": "Spara som recept",
+    "now": "Nu, vid {{quantity}}",
+    "inRecipe": "I receptet",
+    "follows": "Följer med",
+    "fixed": "Fast",
+    "frozen": "Dessa procentrader sparas som ett belopp, inte som en procentsats: {{names}}.",
+    "noQuantity": "Posten har ingen mängd. Fyll i den först; receptet behöver den för att räkna ut mängden per enhet.",
+    "unknownUnit": "Ett recept känner inte till enheten: {{units}}. Välj först en enhet i listan.",
+    "saved": "Sparat under Egna recept. Infoga det med Kostnadsrecept.",
+    "ratio": "{{quantity}} per {{unit}}",
+    "noLines": "Posten har inga rader eller pris att spara.",
+    "notStored": "Inte sparat: den här webbläsaren kan inte lagra receptet.",
+    "replaces": "Det finns redan ett eget recept med det här namnet. När du sparar ersätts det."
   }
 }

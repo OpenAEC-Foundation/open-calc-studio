@@ -157,5 +157,20 @@
     "insertVariants": "Vložiť varianty ako varianty rozpočtu",
     "undoInsert": "Nákladový recept: {{name}}",
     "undoInsertVariants": "Nákladový recept: {{name}}, varianty: {{count}}"
+  },
+  "saveRecipe": {
+    "title": "Uložiť ako recept",
+    "now": "Teraz, pri {{quantity}}",
+    "inRecipe": "V recepte",
+    "follows": "Prepočítava sa",
+    "fixed": "Pevné",
+    "frozen": "Tieto percentuálne riadky sa uložia ako suma, nie ako percento: {{names}}.",
+    "noQuantity": "Táto položka nemá množstvo. Najprv ho zadajte; recept ho potrebuje na výpočet množstva na jednotku.",
+    "unknownUnit": "Recept nepozná túto jednotku: {{units}}. Najprv vyberte jednotku zo zoznamu.",
+    "saved": "Uložené v časti Vlastné recepty. Vložte ho príkazom Nákladový recept.",
+    "ratio": "{{quantity}} na {{unit}}",
+    "noLines": "Táto položka nemá riadky ani cenu na uloženie.",
+    "notStored": "Neuložené: tento prehliadač nemôže recept uchovať.",
+    "replaces": "Vlastný recept s týmto názvom už existuje. Uložením sa nahradí."
   }
 }

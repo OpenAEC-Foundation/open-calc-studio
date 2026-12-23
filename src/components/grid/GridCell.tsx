@@ -8,6 +8,7 @@ import { formatNumber, formatCurrency } from '@/utils/formatting';
 import { isHoursColumn, valueColumnKey, isCellEditable } from './gridConstants';
 import { useAppStore, type AppStore } from '@/state/appStore';
 import { followsPostQuantity } from '@/services/measurement/measurementLines';
+import { perUnitPostIds } from '@/services/calculation/perUnitQuantity';
 import { formatUnit } from '@/i18n/formatUnit';
 import { resolvePdfQuantity } from '@/services/pdf/pdfWorkspace';
 import { getScopedPostHours } from '@/services/grid/postHours';
@@ -89,7 +90,7 @@ function valueFromOtherRows(state: AppStore, item: CostItem, key: string, isChap
     case 'branch': return schedule.branches?.find((b) => b.id === (item.branchId ?? 'main'))?.name;
     // Rekenregel die het aantal van zijn post volgt (#165).
     case 'quantity': return item.rowType === 'regel' && !!item.parentId
-      && followsPostQuantity(item, itemById(items).get(item.parentId));
+      && followsPostQuantity(item, itemById(items).get(item.parentId), perUnitPostIds(items).has(item.parentId));
     default: return undefined;
   }
 }

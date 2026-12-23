@@ -1,3 +1,4 @@
+import { perUnitPostIds, withoutQuantityPerParent } from '@/services/calculation/perUnitQuantity';
 import { hasHourlyRate } from '@/services/calculation/regelParts';
 import { isHourUnit } from '@/services/calculation/labourHours';
 import type { StateCreator } from 'zustand';
@@ -245,6 +246,11 @@ function applyFieldUpdate(item: any, field: string, value: ItemFieldValue, s: an
     if (field === 'normQuantity' && value != null && item.rowType === 'regel' && (s as any).gridView === 'wpcalc'
       && !item.resourceType && !item.tariefGroep) {
       updated.resourceType = 'arbeid';
+    }
+    // Een regel die zijn post met een vaste verhouding volgt (#233): een ander
+    // getal intypen of een koppeling kiezen stopt dat voor deze regel.
+    if ((field === 'quantity' && !sameQuantity(item.quantity, value as number | null)) || ((field === 'excelLink' || field === 'quantityLink') && value)) {
+      delete updated.quantityPerParent;
     }
     if (field === 'quantityLink') updated.quantityOrigin = value ? captureQuantityOrigin(value as QuantityLink, s) : undefined;
     // Een andere hoeveelheid dan de som van de meetregels: de regels
@@ -702,8 +708,9 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const changed = !sameQuantity(oldQty, newQty);
     // Middelen volgen alleen een echt aantal: vanaf leeg of 0 zou elk middel
     // met aantal 0 of leeg (bv. een 0%-regel uit BC3) ineens meetellen.
+    // Een post met vaste verhoudingen (#233): die regels zet de herberekening, de andere staan vast.
     // Alleen de eigen prijs met indirecte kosten volgt ook dan (followItemQuantity).
-    const scaleResources = changed && oldQty != null && oldQty !== 0;
+    const scaleResources = changed && oldQty != null && oldQty !== 0 && !perUnitPostIds(state.items).has(id);
     const edited = new Set([id]);
     set((s: any) => ({
       items: withReferenceHistory(s.items, recalculateItems(
@@ -864,7 +871,9 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     for (const id of topLevelMovers) {
       const root = byId.get(id)!;
       const delta = (newParentDepth + 1) - root.depth;
-      replaced.set(id, { ...root, parentId: newParentId, depth: Math.max(0, root.depth + delta) });
+      // Een verhouding (#233) hoort bij de oude post; onder een andere post blijft het aantal staan.
+      const moved = root.parentId === newParentId ? root : withoutQuantityPerParent(root);
+      replaced.set(id, { ...moved, parentId: newParentId, depth: Math.max(0, root.depth + delta) });
       if (delta !== 0) shiftSubtree(id, delta, new Set([id]));
     }
     // Destination group gets fresh sortOrders matching its new visible order.
@@ -971,7 +980,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     // Can only indent into a container row type
     if (newParent.rowType !== 'chapter' && newParent.rowType !== 'begrotingspost' && newParent.rowType !== 'bewakingspost') return;
     const newItems = state.items.map((i) =>
-      i.id === id ? { ...i, parentId: newParent.id, depth: newParent.depth + 1 } : i
+      i.id === id ? { ...withoutQuantityPerParent(i), parentId: newParent.id, depth: newParent.depth + 1 } : i
     );
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
@@ -984,7 +993,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const parent = state.items.find((i) => i.id === item.parentId);
     if (!parent) return;
     const newItems = state.items.map((i) =>
-      i.id === id ? { ...i, parentId: parent.parentId, depth: Math.max(0, item.depth - 1) } : i
+      i.id === id ? { ...withoutQuantityPerParent(i), parentId: parent.parentId, depth: Math.max(0, item.depth - 1) } : i
     );
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();

@@ -517,9 +517,23 @@ To compare designs, click **Add these dimensions as a variant** for each set of 
 
 A line marked with * uses an indicative value: a price or labour norm from the recipe, or a reference price from the library. Enter your own price in the price library. The included recipes calculate in euros; if the estimate uses another currency, the dialog says so. The recipe works out cost only; it does not check whether a design is strong enough.
 
-Under **Own recipes** you can import a recipe as a JSON file and export one. The same file works in the library, the calculation service and the MCP server.
-
 To check whether a newer catalogue has other prices, see [Price sources and updates](#price-sources-and-updates).
+
+#### Make your own recipe from an item
+
+If you use an item more often, for example from a master estimate, save it as a recipe.
+
+1. Right-click the item and choose **Save as recipe…**. This is only there for an item with lines.
+2. Choose for each line whether it follows. **Per m** (the unit of the item) follows the quantity; **Fixed** stays the same, such as a one-off delivery.
+3. Click **Save**. The recipe is now under **Own recipes** in the **Cost recipe** dialog. A recipe with the same name is replaced.
+
+Own recipes are kept on this computer only, not in the estimate file. To use one on another computer, export it and import it there.
+
+The prices are fixed on the day you save the recipe; the dialog shows that date. If a price changes later, save the item again under the same name. Only labour with a rate group uses the hourly rate of the estimate you place the recipe in. A percentage line goes along as an amount. Codes, notes, text lines and a reduced VAT rate do not go along; check the VAT rate after placing the recipe.
+
+When you place the recipe in an estimate, the lines follow the quantity of the item. They have an arrow ↑. Change 25 m to 50 m and they double; lines set to **Fixed** stay the same. If you type another quantity in a line yourself, that line stops following. The lines of the included recipes do not follow; place such a recipe again when the dimensions change.
+
+Under **Own recipes** you can import a recipe as a JSON file and export one. The same file works in the library, the calculation service and the MCP server.
 
 ## Measurement lines
 
@@ -1107,7 +1121,7 @@ Use this page when you want to know where a number in the estimate comes from: t
 
 ### Opening the quantity origin
 
-A row whose quantity is linked to a source shows a small link symbol in its quantity cell. A row whose quantity is the sum of its measurement lines shows a **Σ**. A calculation line with exactly the quantity of its item shows an **↑**: it follows the item when the measurement lines change. Type another number there and the symbol goes away; the line no longer follows the item.
+A row whose quantity is linked to a source shows a small link symbol in its quantity cell. A row whose quantity is the sum of its measurement lines shows a **Σ**. A calculation line with exactly the quantity of its item shows an **↑**: it follows the item when the measurement lines change. Type another number there and the symbol goes away; the line no longer follows the item. Lines from your own cost recipe show an **↑** too: they follow the item at a fixed ratio, such as 0.6 m² per m, also without measurement lines.
 
 1. Click the symbol in the quantity cell.
 2. The window **Quantity origin** opens.

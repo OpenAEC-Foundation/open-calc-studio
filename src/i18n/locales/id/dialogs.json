@@ -143,5 +143,20 @@
     "insertVariants": "Masukkan varian sebagai varian anggaran",
     "undoInsert": "Resep biaya: {{name}}",
     "undoInsertVariants": "Resep biaya: {{name}}, {{count}} varian"
+  },
+  "saveRecipe": {
+    "title": "Simpan sebagai resep",
+    "now": "Sekarang, pada {{quantity}}",
+    "inRecipe": "Dalam resep",
+    "follows": "Mengikuti",
+    "fixed": "Tetap",
+    "frozen": "Baris persentase ini disimpan sebagai jumlah uang, bukan persentase: {{names}}.",
+    "noQuantity": "Item ini tidak memiliki volume. Isi dahulu; resep memerlukannya untuk menghitung jumlah per satuan.",
+    "unknownUnit": "Resep tidak mengenal satuan ini: {{units}}. Pilih dahulu satuan dari daftar.",
+    "saved": "Disimpan di Resep sendiri. Sisipkan dengan Resep biaya.",
+    "ratio": "{{quantity}} per {{unit}}",
+    "noLines": "Item ini tidak memiliki baris atau harga untuk disimpan.",
+    "notStored": "Tidak disimpan: peramban ini tidak dapat menyimpan resep.",
+    "replaces": "Sudah ada resep sendiri dengan nama ini. Menyimpan akan menggantikannya."
   }
 }

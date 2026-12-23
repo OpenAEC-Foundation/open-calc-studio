@@ -958,6 +958,9 @@
                             }
                           ]
                         },
+                        "quantityPerParent": {
+                          "type": "number"
+                        },
                         "materialPrice": {
                           "anyOf": [
                             {
@@ -3583,6 +3586,9 @@
                       "type": "number"
                     }
                   ]
+                },
+                "quantityPerParent": {
+                  "type": "number"
                 },
                 "materialPrice": {
                   "anyOf": [
@@ -6277,6 +6283,9 @@
                     }
                   ]
                 },
+                "quantityPerParent": {
+                  "type": "number"
+                },
                 "materialPrice": {
                   "anyOf": [
                     {
@@ -8618,6 +8627,9 @@
                     }
                   ]
                 },
+                "quantityPerParent": {
+                  "type": "number"
+                },
                 "materialPrice": {
                   "anyOf": [
                     {
@@ -9952,6 +9964,9 @@
                       "type": "number"
                     }
                   ]
+                },
+                "quantityPerParent": {
+                  "type": "number"
                 },
                 "materialPrice": {
                   "anyOf": [
@@ -14134,6 +14149,9 @@
                         }
                       ]
                     },
+                    "quantityPerParent": {
+                      "type": "number"
+                    },
                     "materialPrice": {
                       "anyOf": [
                         {
@@ -15508,6 +15526,9 @@
                                   "type": "number"
                                 }
                               ]
+                            },
+                            "quantityPerParent": {
+                              "type": "number"
                             },
                             "materialPrice": {
                               "anyOf": [
@@ -17985,6 +18006,9 @@
                         }
                       ]
                     },
+                    "quantityPerParent": {
+                      "type": "number"
+                    },
                     "materialPrice": {
                       "anyOf": [
                         {
@@ -19359,6 +19383,9 @@
                                   "type": "number"
                                 }
                               ]
+                            },
+                            "quantityPerParent": {
+                              "type": "number"
                             },
                             "materialPrice": {
                               "anyOf": [
@@ -24039,6 +24066,9 @@
                                   }
                                 ]
                               },
+                              "quantityPerParent": {
+                                "type": "number"
+                              },
                               "materialPrice": {
                                 "anyOf": [
                                   {
@@ -26434,6 +26464,9 @@
                             "type": "number"
                           }
                         ]
+                      },
+                      "quantityPerParent": {
+                        "type": "number"
                       },
                       "materialPrice": {
                         "anyOf": [
@@ -28859,6 +28892,9 @@
                         }
                       ]
                     },
+                    "quantityPerParent": {
+                      "type": "number"
+                    },
                     "materialPrice": {
                       "anyOf": [
                         {
@@ -30233,6 +30269,9 @@
                                   "type": "number"
                                 }
                               ]
+                            },
+                            "quantityPerParent": {
+                              "type": "number"
                             },
                             "materialPrice": {
                               "anyOf": [
@@ -32779,6 +32818,9 @@
                                 }
                               ]
                             },
+                            "quantityPerParent": {
+                              "type": "number"
+                            },
                             "materialPrice": {
                               "anyOf": [
                                 {
@@ -34100,6 +34142,9 @@
                                   "type": "number"
                                 }
                               ]
+                            },
+                            "quantityPerParent": {
+                              "type": "number"
                             },
                             "materialPrice": {
                               "anyOf": [
@@ -35548,6 +35593,9 @@
                         }
                       ]
                     },
+                    "quantityPerParent": {
+                      "type": "number"
+                    },
                     "materialPrice": {
                       "anyOf": [
                         {
@@ -36922,6 +36970,9 @@
                                   "type": "number"
                                 }
                               ]
+                            },
+                            "quantityPerParent": {
+                              "type": "number"
                             },
                             "materialPrice": {
                               "anyOf": [
@@ -39468,6 +39519,9 @@
                                 }
                               ]
                             },
+                            "quantityPerParent": {
+                              "type": "number"
+                            },
                             "materialPrice": {
                               "anyOf": [
                                 {
@@ -40789,6 +40843,9 @@
                                   "type": "number"
                                 }
                               ]
+                            },
+                            "quantityPerParent": {
+                              "type": "number"
                             },
                             "materialPrice": {
                               "anyOf": [

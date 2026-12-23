@@ -9,7 +9,7 @@ Deze pagina is voor als je wilt weten waar een getal in de begroting vandaan kom
 
 ## De herkomst openen
 
-Een regel waarvan de hoeveelheid aan een bron gekoppeld is, heeft een klein koppelteken in de cel van de hoeveelheid. Een regel waarvan de hoeveelheid de som van zijn meetregels is, toont een **Σ**. Een rekenregel met precies het aantal van zijn post toont een **↑**: die volgt de post als de meetregels veranderen. Typ je daar een ander getal, dan verdwijnt het teken en volgt de regel de post niet meer.
+Een regel waarvan de hoeveelheid aan een bron gekoppeld is, heeft een klein koppelteken in de cel van de hoeveelheid. Een regel waarvan de hoeveelheid de som van zijn meetregels is, toont een **Σ**. Een rekenregel met precies het aantal van zijn post toont een **↑**: die volgt de post als de meetregels veranderen. Typ je daar een ander getal, dan verdwijnt het teken en volgt de regel de post niet meer. Regels uit een eigen kostenrecept tonen ook een **↑**: die volgen de post met een vaste verhouding, zoals 0,6 m² per m, ook zonder meetregels.
 
 1. Klik op het teken in de cel van de hoeveelheid.
 2. Het venster **Herkomst hoeveelheid** gaat open.

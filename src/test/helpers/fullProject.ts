@@ -19,7 +19,7 @@ const base = (id: string, parentId: string | null, rowType: RowType, sortOrder: 
 
 const everyField: Required<CostItem> = {
   ...base('post-1', 'hoofdstuk-1', 'begrotingspost', 1, 1, 2),
-  code: '21.01', description: 'Beton storten\nC30/37, "ruw" ≤ 5 mm', unit: 'm³', quantity: 12.5, materialPrice: 0, laborPrice: 43.21, unitPrice: 101.1, total: 1263.75,
+  code: '21.01', description: 'Beton storten\nC30/37, "ruw" ≤ 5 mm', unit: 'm³', quantity: 12.5, quantityPerParent: 0.6, materialPrice: 0, laborPrice: 43.21, unitPrice: 101.1, total: 1263.75,
   isCollapsed: true, notes: 'Let op: <pomp> nodig', nr: '7', staartPercentage: 0, resourceLibraryId: 'lib-1', verrekenbaar: 'F',
   staartItemBreakdown: { loon: 1, materiaal: 2, materieel: 3, stelpost: 4, onderaanneming: 5, bedrag: 6, subtotaal: 7, totaal: 8 },
   textBold: true, textItalic: false, textUnderline: true, textAlign: 'center', textSize: 14,

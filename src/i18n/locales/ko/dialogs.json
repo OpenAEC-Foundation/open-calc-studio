@@ -143,5 +143,20 @@
     "insertVariants": "대안을 내역서 대안으로 넣기",
     "undoInsert": "비용 레시피: {{name}}",
     "undoInsertVariants": "비용 레시피: {{name}}, 대안 {{count}}개"
+  },
+  "saveRecipe": {
+    "title": "레시피로 저장",
+    "now": "현재, {{quantity}} 기준",
+    "inRecipe": "레시피 내",
+    "follows": "연동",
+    "fixed": "고정",
+    "frozen": "다음 백분율 행은 비율이 아니라 금액으로 저장됩니다: {{names}}",
+    "noQuantity": "이 항목에는 수량이 없습니다. 단위당 수량을 계산하려면 먼저 수량을 입력하세요.",
+    "unknownUnit": "레시피에서 사용할 수 없는 단위입니다: {{units}}. 먼저 목록에서 단위를 선택하세요.",
+    "saved": "사용자 레시피에 저장했습니다. 비용 레시피로 삽입하세요.",
+    "ratio": "{{quantity}} {{unit}}당",
+    "noLines": "이 항목에는 저장할 행이나 가격이 없습니다.",
+    "notStored": "저장되지 않았습니다. 이 브라우저는 레시피를 보관할 수 없습니다.",
+    "replaces": "같은 이름의 사용자 레시피가 있습니다. 저장하면 바뀝니다."
   }
 }

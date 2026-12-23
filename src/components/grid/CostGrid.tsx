@@ -7,6 +7,7 @@ import { GridRow } from './GridRow';
 import { GridCellEditor } from './GridCellEditor';
 import { GridContextMenu } from './GridContextMenu';
 import FindReplaceDialog from './FindReplaceDialog';
+import SaveRecipeDialog from '@/components/recipes/SaveRecipeDialog';
 import { useFindRequest } from './findRequest';
 import { useGridVirtualizer } from './useGridVirtualizer';
 import { useGridNavigation } from './useGridNavigation';
@@ -102,6 +103,7 @@ export const CostGrid: React.FC = () => {
   const [draggingIds, setDraggingIds] = useState<Set<string>>(new Set());
   const [excelPickerItem, setExcelPickerItem] = useState<CostItem | null>(null);
   const [quantityLinkItem, setQuantityLinkItem] = useState<CostItem | null>(null);
+  const [saveRecipeItem, setSaveRecipeItem] = useState<CostItem | null>(null);
   const [codePickerItem, setCodePickerItem] = useState<CostItem | null>(null);
 
   const activeBranchId = useAppStore(s => s.schedule.activeBranchId);
@@ -765,9 +767,11 @@ export const CostGrid: React.FC = () => {
             onClose={() => setContextMenu(null)}
             onExcelLink={(item) => { setContextMenu(null); setExcelPickerItem(item); }}
             onQuantityLink={(item) => { setContextMenu(null); setQuantityLinkItem(item); }}
+            onSaveRecipe={(item) => { setContextMenu(null); setSaveRecipeItem(item); }}
           />
         )}
       </div>
+      {saveRecipeItem && <SaveRecipeDialog post={saveRecipeItem} onClose={() => setSaveRecipeItem(null)} />}
       {showSumBar && <GridSumBar item={visibleItems[activeRow]} />}
       <ExcelCellPicker
         open={!!excelPickerItem}

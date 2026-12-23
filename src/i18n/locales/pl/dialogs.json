@@ -157,5 +157,20 @@
     "insertVariants": "Wstaw warianty jako warianty kosztorysu",
     "undoInsert": "Receptura kosztowa: {{name}}",
     "undoInsertVariants": "Receptura kosztowa: {{name}}, warianty: {{count}}"
+  },
+  "saveRecipe": {
+    "title": "Zapisz jako recepturę",
+    "now": "Teraz, przy {{quantity}}",
+    "inRecipe": "W recepturze",
+    "follows": "Przelicza się",
+    "fixed": "Stała",
+    "frozen": "Te pozycje procentowe są zapisywane jako kwota, a nie procent: {{names}}.",
+    "noQuantity": "Ta pozycja nie ma ilości. Najpierw ją wpisz; receptura potrzebuje jej do obliczenia ilości na jednostkę.",
+    "unknownUnit": "Receptura nie zna tej jednostki: {{units}}. Najpierw wybierz jednostkę z listy.",
+    "saved": "Zapisano w sekcji Własne receptury. Wstaw ją poleceniem Receptura kosztowa.",
+    "ratio": "{{quantity}} na {{unit}}",
+    "noLines": "Ta pozycja nie ma wierszy ani ceny do zapisania.",
+    "notStored": "Nie zapisano: ta przeglądarka nie może przechować receptury.",
+    "replaces": "Istnieje już własna receptura o tej nazwie. Zapisanie ją zastąpi."
   }
 }

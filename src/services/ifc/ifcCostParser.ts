@@ -193,6 +193,8 @@ export function parseIfcCostFile(content: string): { schedule: CostSchedule; ite
       const vk = text('verrekenbaar');
       if (vk === 'V' || vk === 'A' || vk === 'N' || vk === 'F') item.verrekenbaar = vk;
       if (text('unit')) item.unit = text('unit') as CostUnit;
+      const perParent = own.get('quantityPerParent');
+      if (typeof perParent === 'number' && item.rowType === 'regel') item.quantityPerParent = perParent;
       const pct = own.get('staartPercentage');
       if (typeof pct === 'number' && item.rowType.startsWith('staart_')) item.staartPercentage = pct;
     }

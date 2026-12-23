@@ -1196,7 +1196,11 @@ server.tool("update_item", "Update a cost item by ID", {
     const item = b.items.find(i => i.id === id);
     if (!item) throw new Error(`Item "${id}" not found`);
     if (changes.description !== undefined) item.description = changes.description;
-    if (changes.quantity !== undefined) item.quantity = changes.quantity;
+    if (changes.quantity !== undefined) {
+      // Een eigen aantal op een regel die zijn post volgt: het volgen stopt, anders zet de herberekening het terug.
+      if (changes.quantity !== item.quantity) delete item.quantityPerParent;
+      item.quantity = changes.quantity;
+    }
     if (changes.unit !== undefined) item.unit = changes.unit as CostUnit;
     if (changes.normUnitPrice !== undefined) item.normUnitPrice = changes.normUnitPrice;
     if (changes.materialPrice !== undefined) item.materialPrice = changes.materialPrice;

@@ -117,6 +117,9 @@ Een recept is gegevens (JSON), geen code:
 - `components`: `quantity` is een formule; `wastePct` komt er bovenop (niet bij
   arbeid); `condition` laat een onderdeel alleen meedoen als de formule waar is.
   Arbeid heeft `labour` met `hoursPerUnit` en een `tariefGroep` of `rate`.
+- `followsOutput`: `true` als de hoeveelheid recht evenredig is met
+  `outputQuantity`. In de begroting volgt de regel dan het aantal van zijn post.
+  Laat het weg bij een vaste hoeveelheid of bij afronden op hele stuks.
 - `constraints`: moet waar zijn, anders is de variant ongeldig.
 - `currency`: valuta van de prijzen in het recept (`EUR` als je het weglaat).
   De app meldt het als de begroting een andere valuta heeft; omrekenen doet
@@ -124,6 +127,16 @@ Een recept is gegevens (JSON), geen code:
 
 Controleer een recept van buiten met `validateRecipe(recept)`: een lege lijst
 betekent bruikbaar.
+
+### Van een post een recept maken
+
+`recipeFromPost(items, postId, { id, quantityLabel, fixedIds })` rekent de regels
+van een begrotingspost om naar één eenheid van die post: bij 25 m balk met 15 m²
+bekisting wordt dat 0,6 m² per m. De regels krijgen `followsOutput`; de regels in
+`fixedIds` (eenmalige aanvoer) houden hun aantal. Bewakingsposten gaan op in
+hun regels, tekstregels gaan niet mee, en een procentuele opslagregel wordt een
+bedrag in plaats van een percentage (`frozenPercentages`). Codes, notities en het
+btw-tarief gaan niet mee.
 
 ### Formules
 
@@ -169,6 +182,9 @@ meerekent terwijl je typt.
 - De prijzen komen eerst uit de prijsbibliotheek van de begroting (op
   artikelcode), dan uit het recept. Een regel met een richtprijs uit het recept
   heeft een *.
+- **Bewaren als recept…** in het rechtsklikmenu van een post met regels maakt
+  er een eigen recept van, met per regel de keuze meerekenen of vast. Na het
+  invoegen volgen die regels het aantal van de post.
 - **Eigen recepten:** importeer een recept als JSON-bestand en exporteer het
   gekozen recept. Eigen recepten staan op deze computer (in de opslag van de
   browser of de app), niet in het begrotingsbestand. Hetzelfde bestand werkt in
@@ -183,7 +199,8 @@ het hoofdstuk van een rij. Beide staan in `/core`.
 
 ## Nog niet
 
-- Een recept in de app bewerken of maken; dat gaat via het JSON-bestand.
+- Een recept in de app bewerken, of er een maken met eigen formules; dat gaat
+  via het JSON-bestand. Van een post een recept maken kan wel.
 - Eigen recepten in het begrotingsbestand of in een gedeelde bibliotheek.
 - De teksten van de meegeleverde recepten in andere talen dan Nederlands.
 - Milieukosten naast geld.
