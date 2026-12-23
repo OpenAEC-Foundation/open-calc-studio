@@ -1482,6 +1482,7 @@
     "expandBelow": "Minden alatta lévő kibontása",
     "collapseBelow": "Minden alatta lévő összecsukása",
     "deleteConfirmOne": "Törli a(z) „{{name}}” elemet?",
+    "deleteConfirmHidden": "Ebből másik változatból, most nem látható: {{hidden}}.",
     "makeParagraphOf": "Szakasz legyen ebben:",
     "makeChapter": "Fejezet legyen",
     "whyNoOtherChapter": "Nincs másik fejezet.",

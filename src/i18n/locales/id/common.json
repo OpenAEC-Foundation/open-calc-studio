@@ -1482,6 +1482,7 @@
     "expandBelow": "Bentangkan semua di bawahnya",
     "collapseBelow": "Ciutkan semua di bawahnya",
     "deleteConfirmOne": "Hapus \"{{name}}\"?",
+    "deleteConfirmHidden": "Di antaranya dari varian lain dan sekarang tidak terlihat: {{hidden}}.",
     "makeParagraphOf": "Jadikan subbagian dari",
     "makeChapter": "Jadikan bab",
     "whyNoOtherChapter": "Tidak ada bab lain.",

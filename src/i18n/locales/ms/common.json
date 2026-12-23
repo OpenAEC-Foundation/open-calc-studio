@@ -1482,6 +1482,7 @@
     "expandBelow": "Kembangkan semua di bawah",
     "collapseBelow": "Runtuhkan semua di bawah",
     "deleteConfirmOne": "Padam \"{{name}}\"?",
+    "deleteConfirmHidden": "Antaranya daripada varian lain dan tidak kelihatan sekarang: {{hidden}}.",
     "makeParagraphOf": "Jadikan seksyen bagi",
     "makeChapter": "Jadikan bab",
     "whyNoOtherChapter": "Tiada bab lain.",

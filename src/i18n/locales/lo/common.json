@@ -1483,6 +1483,7 @@
     "expandBelow": "ຂະຫຍາຍທັງໝົດທີ່ຢູ່ລຸ່ມ",
     "collapseBelow": "ຫຍໍ້ທັງໝົດທີ່ຢູ່ລຸ່ມ",
     "deleteConfirmOne": "ລຶບ \"{{name}}\" ບໍ?",
+    "deleteConfirmHidden": "ໃນນັ້ນ, ມາຈາກຮູບແບບທາງເລືອກອື່ນ ແລະ ບໍ່ເຫັນໃນຕອນນີ້: {{hidden}}.",
     "makeParagraphOf": "ເຮັດເປັນວັກຂອງ",
     "makeChapter": "ເຮັດເປັນໝວດວຽກ",
     "whyNoOtherChapter": "ບໍ່ມີໝວດວຽກອື່ນ.",

@@ -1483,6 +1483,7 @@
     "expandBelow": "Expandeix tot el que hi ha a sota",
     "collapseBelow": "Replega tot el que hi ha a sota",
     "deleteConfirmOne": "Voleu eliminar «{{name}}»?",
+    "deleteConfirmHidden": "D'aquestes, d'una altra variant i ara no visibles: {{hidden}}.",
     "makeParagraphOf": "Converteix en apartat de",
     "makeChapter": "Converteix en capítol",
     "whyNoOtherChapter": "No hi ha cap altre capítol.",

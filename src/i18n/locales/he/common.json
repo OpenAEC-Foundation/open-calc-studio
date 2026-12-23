@@ -1487,6 +1487,7 @@
     "expandBelow": "הרחב את כל מה שמתחת",
     "collapseBelow": "כווץ את כל מה שמתחת",
     "deleteConfirmOne": "למחוק את \"{{name}}\"?",
+    "deleteConfirmHidden": "מתוכן, מחלופה אחרת שאינן מוצגות כעת: {{hidden}}.",
     "makeParagraphOf": "הפוך לסעיף של",
     "makeChapter": "הפוך לפרק",
     "whyNoOtherChapter": "אין פרק אחר.",

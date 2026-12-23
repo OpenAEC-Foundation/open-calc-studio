@@ -1484,6 +1484,7 @@
     "expandBelow": "Proširi sve ispod",
     "collapseBelow": "Sažmi sve ispod",
     "deleteConfirmOne": "Izbrisati „{{name}}”?",
+    "deleteConfirmHidden": "Od toga iz druge varijante, trenutačno nevidljivo: {{hidden}}.",
     "makeParagraphOf": "Učini odjeljkom u",
     "makeChapter": "Učini poglavljem",
     "whyNoOtherChapter": "Nema drugog poglavlja.",

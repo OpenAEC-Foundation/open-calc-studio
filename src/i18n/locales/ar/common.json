@@ -1494,6 +1494,7 @@
     "expandBelow": "توسيع كل ما تحته",
     "collapseBelow": "طي كل ما تحته",
     "deleteConfirmOne": "هل تريد حذف \"{{name}}\"؟",
+    "deleteConfirmHidden": "منها صفوف من بديل آخر غير ظاهرة الآن: {{hidden}}.",
     "makeParagraphOf": "اجعله فقرة من",
     "makeChapter": "اجعله فصلًا",
     "whyNoOtherChapter": "لا يوجد فصل آخر.",

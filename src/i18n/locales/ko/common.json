@@ -1482,6 +1482,7 @@
     "expandBelow": "아래 항목 모두 펼치기",
     "collapseBelow": "아래 항목 모두 접기",
     "deleteConfirmOne": "\"{{name}}\"을(를) 삭제할까요?",
+    "deleteConfirmHidden": "이 중 다른 대안에 속해 지금 보이지 않는 행: {{hidden}}.",
     "makeParagraphOf": "다음의 하위 절로 만들기",
     "makeChapter": "장으로 만들기",
     "whyNoOtherChapter": "다른 장이 없습니다.",

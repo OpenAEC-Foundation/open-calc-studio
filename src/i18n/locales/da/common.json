@@ -1482,6 +1482,7 @@
     "expandBelow": "Udvid alt herunder",
     "collapseBelow": "Skjul alt herunder",
     "deleteConfirmOne": "Slet \"{{name}}\"?",
+    "deleteConfirmHidden": "Heraf fra en anden variant, ikke synlige nu: {{hidden}}.",
     "makeParagraphOf": "Gør til afsnit under",
     "makeChapter": "Gør til kapitel",
     "whyNoOtherChapter": "Der er intet andet kapitel.",

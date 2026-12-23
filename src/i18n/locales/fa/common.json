@@ -1482,6 +1482,7 @@
     "expandBelow": "باز کردن همه موارد زیر",
     "collapseBelow": "بستن همه موارد زیر",
     "deleteConfirmOne": "«{{name}}» حذف شود؟",
+    "deleteConfirmHidden": "از این میان، متعلق به گونه‌ای دیگر که اکنون دیده نمی‌شود: {{hidden}}.",
     "makeParagraphOf": "تبدیل به بندی از",
     "makeChapter": "تبدیل به فصل",
     "whyNoOtherChapter": "فصل دیگری وجود ندارد.",

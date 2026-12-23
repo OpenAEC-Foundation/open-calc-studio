@@ -128,23 +128,23 @@ export function createTreeActions({ items, byId, fullByParent, foldParents, rule
     const store = useAppStore.getState();
     const item = store.items.find((i) => i.id === id);
     if (!item) return;
-    // Alleen rijen tellen die je in de actieve variant ziet (zoals het
-    // raster): rijen van een andere variant staan nergens in beeld, dus ook
-    // niet in de vraag. Let op: `row.remove` haalt ze wél mee weg (net als
-    // Delete in het raster).
-    const gone = descendantIds(variantItems(store.items, store.schedule), id);
+    // Alles tellen wat `row.remove` weghaalt, ook rijen van een andere
+    // variant. Die staan nu niet in beeld, dus de vraag noemt ze apart (#277).
+    const gone = descendantIds(store.items, id);
+    const hidden = gone.size - descendantIds(variantItems(store.items, store.schedule), id).size;
     // Zelfde naam als in de boom (met of zonder code, zoals ingesteld).
     const name = label(item, item.rowType === 'chapter' ? t('chapter') : '—', number);
     const question = gone.size > 0
       ? t('structureTree.deleteConfirm', { name, count: gone.size })
       : t('structureTree.deleteConfirmOne', { name });
+    const note = hidden > 0 ? `\n${t('structureTree.deleteConfirmHidden', { hidden })}` : '';
     gone.add(id);
     const index = nodeIndex.get(id) ?? -1;
     let nextId: string | null = null;
     for (let i = index + 1; i < nodes.length && !nextId; i++) if (!gone.has(nodes[i].item.id)) nextId = nodes[i].item.id;
     for (let i = index - 1; i >= 0 && !nextId; i--) if (!gone.has(nodes[i].item.id)) nextId = nodes[i].item.id;
 
-    confirmThen(question, () => {
+    confirmThen(question + note, () => {
       const before = useAppStore.getState().items;
       void runCommand('row.remove', { ids: [id] }, t('history.delete'));
       if (useAppStore.getState().items === before) return;

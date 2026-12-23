@@ -1482,6 +1482,7 @@
     "expandBelow": "Altındakilerin tümünü genişlet",
     "collapseBelow": "Altındakilerin tümünü daralt",
     "deleteConfirmOne": "\"{{name}}\" silinsin mi?",
+    "deleteConfirmHidden": "Bunlardan başka bir varyantta olup şu anda görünmeyenler: {{hidden}}.",
     "makeParagraphOf": "Şunun altında paragraf yap",
     "makeChapter": "Bölüm yap",
     "whyNoOtherChapter": "Başka bölüm yok.",

@@ -1485,6 +1485,7 @@
     "expandBelow": "Extinde tot ce este dedesubt",
     "collapseBelow": "Restrânge tot ce este dedesubt",
     "deleteConfirmOne": "Ștergeți „{{name}}”?",
+    "deleteConfirmHidden": "Dintre acestea, din altă variantă și care nu se văd acum: {{hidden}}.",
     "makeParagraphOf": "Transformă în paragraf al",
     "makeChapter": "Transformă în capitol",
     "whyNoOtherChapter": "Nu există alt capitol.",

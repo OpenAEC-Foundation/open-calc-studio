@@ -1483,6 +1483,7 @@
     "expandBelow": "Espandi tutto sotto",
     "collapseBelow": "Comprimi tutto sotto",
     "deleteConfirmOne": "Eliminare \"{{name}}\"?",
+    "deleteConfirmHidden": "Di cui di un’altra variante e ora non visibili: {{hidden}}.",
     "makeParagraphOf": "Rendi paragrafo di",
     "makeChapter": "Rendi capitolo",
     "whyNoOtherChapter": "Non c’è un altro capitolo.",

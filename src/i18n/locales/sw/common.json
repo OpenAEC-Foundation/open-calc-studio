@@ -1482,6 +1482,7 @@
     "expandBelow": "Panua vyote vilivyo chini",
     "collapseBelow": "Kunja vyote vilivyo chini",
     "deleteConfirmOne": "Futa \"{{name}}\"?",
+    "deleteConfirmHidden": "Kati ya hizo, za toleo lingine na hazionekani sasa: {{hidden}}.",
     "makeParagraphOf": "Fanya fungu la",
     "makeChapter": "Fanya sura",
     "whyNoOtherChapter": "Hakuna sura nyingine.",

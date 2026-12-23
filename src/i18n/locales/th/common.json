@@ -1482,6 +1482,7 @@
     "expandBelow": "ขยายทั้งหมดที่อยู่ข้างใต้",
     "collapseBelow": "ยุบทั้งหมดที่อยู่ข้างใต้",
     "deleteConfirmOne": "ลบ \"{{name}}\" หรือไม่?",
+    "deleteConfirmHidden": "ในจำนวนนี้ มาจากทางเลือกอื่นและไม่แสดงอยู่ในขณะนี้: {{hidden}}",
     "makeParagraphOf": "ทำเป็นตอนของ",
     "makeChapter": "ทำเป็นหมวด",
     "whyNoOtherChapter": "ไม่มีหมวดงานอื่น",
