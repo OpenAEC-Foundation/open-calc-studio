@@ -9,7 +9,7 @@ const mocks=vi.hoisted(()=>({choice:'save',save:vi.fn(),newFile:vi.fn(),write:vi
 vi.mock('@/hooks/useFileOperations',()=>({useFileOperations:()=>({saveFile:mocks.save,newFile:mocks.newFile,openRecentFile:vi.fn()})}));
 vi.mock('@/components/common/UnsavedChangesDialog',()=>({showUnsavedChangesDialog:vi.fn(async()=>mocks.choice)}));
 vi.mock('@/services/windowBridge',()=>({onWindowBridgeMessage:()=>()=>{},sendCloseDetached:vi.fn()}));
-vi.mock('@tauri-apps/api/path',()=>({appDataDir:async()=>'/audit/'}));
+vi.mock('@tauri-apps/api/path',()=>({appDataDir:async()=>'/audit',join:async(...parts:string[])=>parts.join('/')}));
 vi.mock('@tauri-apps/plugin-fs',()=>({mkdir:async()=>{},writeTextFile:mocks.write}));
 vi.mock('@tauri-apps/api/webviewWindow',()=>({WebviewWindow:class{constructor(...args:unknown[]){mocks.window(...args);}}}));
 const initial=useAppStore.getState();let root:Root,node:HTMLDivElement;
@@ -26,6 +26,10 @@ it.each(['cancel','discard'])('%s on the close prompt preserves or removes the i
 it('cancelled Save As does not close a modified document',async()=>{mocks.save.mockImplementation(async()=>{});await mount();await act(async()=>tab('A').querySelector<HTMLElement>('.file-tab-close')!.click());expect(useAppStore.getState().documents.some(doc=>doc.id==='A')).toBe(true);});
 it('Open in new window serializes the requested inactive tab with its own project and company',async()=>{
  Object.defineProperty(window,'__TAURI_INTERNALS__',{value:{},configurable:true});await mount();await context('A');await act(async()=>menu('openInNewWindow').click());await vi.waitFor(()=>expect(mocks.window).toHaveBeenCalledOnce());const project=deserializeProject(String(mocks.write.mock.calls[0][1]));expect(project.schedule.projectName).toBe('Project A');expect(project.companyInfo?.name).toBe('Company A');expect((JSON.parse(String(mocks.write.mock.calls[0][1])) as {items:{id:string}[]}).items.map(i=>i.id)).toEqual(useAppStore.getState().documents.find(d=>d.id==='A')!.items.map(i=>i.id));expect(useAppStore.getState().activeDocumentId).toBe('B');
+});
+it('Open in new window keeps an unsaved estimate in the temp folder inside app data, each in a folder of its own (#218)',async()=>{
+ Object.defineProperty(window,'__TAURI_INTERNALS__',{value:{},configurable:true});useAppStore.getState().updateDocument('A',{fileName:'Project A 1/2'});const now=vi.spyOn(Date,'now');await mount();
+ for(const time of [1000,2000]){now.mockReturnValue(time);vi.clearAllMocks();await context('A');await act(async()=>menu('openInNewWindow').click());await vi.waitFor(()=>expect(mocks.window).toHaveBeenCalledOnce());expect(mocks.write.mock.calls[0][0]).toBe(`/audit/temp/${time}/Project A 1_2.ifcCalc`);expect((mocks.window.mock.calls[0][1] as {url:string}).url).toBe(`/?file=${encodeURIComponent(`/audit/temp/${time}/Project A 1_2.ifcCalc`)}`);}
 });
 it('View beside targets the context tab without switching the active document',async()=>{await mount();await context('A');await act(async()=>menu('viewBeside').click());expect(useAppStore.getState().splitDocumentId).toBe('A');expect(useAppStore.getState().activeDocumentId).toBe('B');});
 it('document tabs switch content and the add-tab button calls New',async()=>{await mount();await act(async()=>tab('A').click());expect(useAppStore.getState().activeDocumentId).toBe('A');await act(async()=>node.querySelector<HTMLButtonElement>('.file-tab-add')!.click());expect(mocks.newFile).toHaveBeenCalledOnce();});

@@ -7,6 +7,8 @@ pub mod ws_bridge;
 mod project_save;
 #[cfg(desktop)]
 mod native_library;
+#[cfg(all(test, unix, feature = "file-access-test"))]
+mod file_access_tests;
 
 use std::sync::{Arc, Mutex};
 use tauri::Manager;
