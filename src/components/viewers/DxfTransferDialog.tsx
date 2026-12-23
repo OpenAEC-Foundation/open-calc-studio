@@ -5,6 +5,7 @@ import Modal from '@/components/common/Modal';
 import '@/components/common/ExcelCellPicker.css'; // shared .modal-footer / .modal-btn styles
 import { useAppStore } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
+import { confirmThen } from '@/utils/confirmDialog';
 import { formatDecimals } from '@/utils/formatting';
 import type { PdfPoint } from '@/types/pdfWorkspace';
 import { toMeters, type DxfMeasureKind } from '@/services/measurement/dxfGeometry';
@@ -49,10 +50,12 @@ export function DxfTransferDialog({ result, fileName, metersPerUnit, onClose }: 
   const shown = `${formatDecimals(amount, kind === 'count' ? 0 : 3) || '0'} ${unit}`;
   const description = `${fileName} · ${result.label}`;
 
-  function confirm() {
+  function transfer() {
     if (!chosen || needsUnit) return;
-    if (mode === 'quantity' && chosen.measurementLines?.length && !window.confirm(uiText('dxf.replaceLines', 'This row has measurement lines. Replace them with this quantity?'))) return;
-    if (applyDxfAmount(chosen.id, amount, kind, description, mode, uiText('dxf.undo', 'Add DXF amount'))) onClose();
+    const replaces = mode === 'quantity' && !!chosen.measurementLines?.length;
+    confirmThen(replaces && uiText('dxf.replaceLines', 'This row has measurement lines. Replace them with this quantity?'), () => {
+      if (applyDxfAmount(chosen.id, amount, kind, description, mode, uiText('dxf.undo', 'Add DXF amount'))) onClose();
+    });
   }
 
   return <Modal open onClose={onClose} title={uiText('dxf.toRow', 'Add to estimate row…')} className="pdf-link-dialog dxf-transfer-dialog" helpTopic="pdf">
@@ -86,7 +89,7 @@ export function DxfTransferDialog({ result, fileName, metersPerUnit, onClose }: 
     {!visible.length && <p className="pdf-link-empty" role="status">{rows.length ? uiText('pdf.linkNoMatch', 'No estimate rows match your search.') : uiText('pdf.linkNoRows', 'This estimate has no rows that can take a quantity yet.')}</p>}
     <div className="modal-footer">
       <button type="button" className="modal-btn modal-btn-secondary" onClick={onClose}>{uiText('cancel', 'Cancel')}</button>
-      <button type="button" className="modal-btn modal-btn-primary" disabled={!chosen || needsUnit} onClick={confirm}>{uiText('dxf.addConfirm', 'Add')}</button>
+      <button type="button" className="modal-btn modal-btn-primary" disabled={!chosen || needsUnit} onClick={transfer}>{uiText('dxf.addConfirm', 'Add')}</button>
     </div>
   </Modal>;
 }
