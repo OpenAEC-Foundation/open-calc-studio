@@ -61,7 +61,3 @@ button:disabled { cursor: not-allowed; }
     transition-duration: 0.01ms !important;
   }
 }
-
-/* Hide decorum plugin's overlay titlebar buttons (we use our own) */
-div[data-tauri-decorum-tb] { display: none !important; }
-

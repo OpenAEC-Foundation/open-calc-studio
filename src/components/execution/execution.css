@@ -220,11 +220,7 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-over { color: var(--oa-warning); font-weight: var(--oa-weight-semibold); }
 
 /* The side panel of a term, in the place and the frame of Properties: its rules stand at the end of this file. */
-.exec-panel-note { color: var(--oa-text-secondary); }
-
 .right-panel-body.exec-panel-body { padding: 0; }
-
-:dir(rtl) .exec-section-head > .panel-section-chevron:not(.open) { transform: rotate(90deg); }
 
 /* Names of milestones and orders, and their fold-outs, in the table of the term. */
 .exec-quantity.exec-item-name, .exec-quantity.exec-line-text { text-align: start; font-family: inherit; font-variant-numeric: normal; }
