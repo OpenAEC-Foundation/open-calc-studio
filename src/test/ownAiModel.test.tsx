@@ -108,6 +108,8 @@ describe('the assistant with an AI model of your own', () => {
 
   it('points out the prices that come from the model and changes nothing by itself', async () => {
     connect(CLAUDE);
+    const store = useAppStore.getState();
+    store.addItem(store.addChapter(null));
     const items = useAppStore.getState().items;
     const parent = items.find(item => item.rowType === 'begrotingspost')!.nr;
     const line = (omschrijving: string, prijs?: number) => ({ type: 'add_regel', onderNr: parent, omschrijving, aantal: 1, eenheid: 'm³', prijs, resourceType: 'materiaal' });
