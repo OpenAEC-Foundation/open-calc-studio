@@ -375,5 +375,6 @@
       "cone": "Stožac",
       "sphere": "Kugla"
     }
-  }
+  },
+  "wageAboveZero": "Unesite satnicu veću od 0."
 }

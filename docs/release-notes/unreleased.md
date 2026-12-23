@@ -4,6 +4,10 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Een fout getal verdwijnt niet meer stil** (#276): typ je iets in een
+  getalkolom dat geen getal is, zoals `12,5x`, dan blijft de cel bij Enter, Tab
+  of een pijltje open, met een rode rand en een korte uitleg. Escape of ergens
+  anders klikken zet de oude waarde terug.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de

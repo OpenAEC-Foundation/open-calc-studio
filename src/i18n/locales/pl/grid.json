@@ -375,5 +375,6 @@
       "cone": "Stożek",
       "sphere": "Kula"
     }
-  }
+  },
+  "wageAboveZero": "Wprowadź stawkę godzinową większą niż 0."
 }

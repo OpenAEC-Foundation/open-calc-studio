@@ -375,5 +375,6 @@
       "cone": "Hình nón",
       "sphere": "Hình cầu"
     }
-  }
+  },
+  "wageAboveZero": "Hãy nhập lương giờ lớn hơn 0."
 }

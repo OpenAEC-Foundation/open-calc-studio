@@ -375,5 +375,6 @@
       "cone": "Con",
       "sphere": "Esfera"
     }
-  }
+  },
+  "wageAboveZero": "Introduïu un sou per hora superior a 0."
 }

@@ -375,5 +375,6 @@
       "cone": "Cône",
       "sphere": "Sphère"
     }
-  }
+  },
+  "wageAboveZero": "Saisissez un taux horaire supérieur à 0."
 }
