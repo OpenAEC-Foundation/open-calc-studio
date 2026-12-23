@@ -9,6 +9,7 @@ import { summarizeCellSelection, needsResourceTotals } from "../../services/grid
 import { getScopedPostHours } from "../../services/grid/postHours";
 import { computeResourceTotals } from "../../services/grid/resourceTotals";
 import { effectiveTarieven } from "../../services/calculation/calculator";
+import { isStagartRowType } from "@/types/costModel";
 import { RecoverySavedStatus } from "../common/RecoveryBar";
 import "./StatusBar.css";
 import { useVariantItems } from '@/hooks/useVariantItems';
@@ -126,7 +127,8 @@ function ZoomControl() {
 /** Excel-achtige samenvatting van een celselectie: som, aantal en gemiddelde. */
 function SelectionSummary() {
   const { t } = useTranslation();
-  const items = useAppStore((s) => s.items);
+  // De rijen van de actieve variant: bij een andere variant telt de som opnieuw.
+  const items = useVariantItems();
   const gridView = useAppStore((s) => s.gridView);
   const branchesEnabled = useAppStore((s) => s.schedule.branchesEnabled ?? false);
   const currency = useAppStore((s) => s.schedule.currency);
@@ -203,8 +205,8 @@ function UiZoomControl() {
 
 export default function StatusBar() {
   const { t } = useTranslation();
-  const money = useMoney();
-  const { items, activeRow, activeCol, schedule, setActiveBranch } = useAppStoreFields('items', 'activeRow', 'activeCol', 'schedule', 'setActiveBranch');
+  const money = useMoney({ keepZero: true });
+  const { activeRow, activeCol, schedule, setActiveBranch } = useAppStoreFields('activeRow', 'activeCol', 'schedule', 'setActiveBranch');
   const scopedItems = useVariantItems();
   const totals = useMemo(() => estimateTotals(scopedItems), [scopedItems]);
   const grandTotal = totals.incl;
@@ -216,12 +218,13 @@ export default function StatusBar() {
     <div className="status-bar">
       <div className="status-bar-left">
         <div className="status-item">
-          <span className="status-item-label">{schedule.status}</span>
+          <span className="status-item-label">{schedule.status ? t(`report:status.${schedule.status}`, { defaultValue: schedule.status }) : ''}</span>
         </div>
         <div className="status-separator" />
         <div className="status-item">
           <span className="status-item-label">{t("items")}:</span>
-          <span className="status-item-value">{items.length}</span>
+          {/* De rijen van het raster, ook ingeklapte; opslagen en btw staan eronder (#277). */}
+          <span className="status-item-value">{scopedItems.filter((i) => !isStagartRowType(i.rowType)).length}</span>
         </div>
         <div className="status-separator" />
         <div className="status-item">

@@ -1,6 +1,6 @@
 import { uiText } from '../../i18n/uiText';
 import { parseXml, getText, getDescendantText } from './xmlHelpers';
-import { genId, matchUnit, unknownUnitsWarning } from './core';
+import { genId, matchUnit, parseAmount, unknownUnitsWarning } from './core';
 import type { CostUnit, ResourceLibraryItem, ResourceType } from '@/types/costModel';
 
 /**
@@ -73,6 +73,8 @@ export function importBmecat(xml: string): PriceImportResult {
 
   const seen = new Set<string>();
   const unknownUnits = new Set<string>();
+  // Een prijs die niet te lezen is blijft leeg, met een melding (knownbug 278). Een 0 zou een gratis artikel zijn.
+  const unreadable: string[] = [];
   for (const node of nodes) {
     // Sla de mime/feature-subknopen over die per ongeluk ARTICLE kunnen heten.
     const code =
@@ -102,13 +104,14 @@ export function importBmecat(xml: string): PriceImportResult {
     // Eerste prijs uit de eerste ARTICLE_PRICE.
     const priceEl = node.getElementsByTagName('PRICE_AMOUNT')[0];
     const priceText = priceEl?.textContent?.trim() ?? '';
-    const price = priceText ? parseFloat(priceText.replace(/\./g, '').replace(',', '.')) : NaN;
-    // BMEcat is EN-decimaal ("12.50"); alleen NL-normaliseren als er een komma is.
-    const priceEn = priceText && priceText.indexOf(',') < 0 ? parseFloat(priceText) : price;
+    const price = parseAmount(priceText);
     // PRICE_AMOUNT geldt voor PRICE_QUANTITY bestel-eenheden (€ 145 per 100 m);
     // de middelenbibliotheek wil de prijs per eenheid (knownbug 72).
-    const priceQuantity = order ? parseFloat(getText(order, 'PRICE_QUANTITY').replace(',', '.')) : NaN;
-    const unitPrice = Number.isFinite(priceQuantity) && priceQuantity > 0 ? priceEn / priceQuantity : priceEn;
+    const quantityText = order ? getText(order, 'PRICE_QUANTITY').trim() : '';
+    const priceQuantity = parseAmount(quantityText);
+    const bad = price.invalid ? priceText : priceText && priceQuantity.invalid ? quantityText : '';
+    if (bad) unreadable.push(bad);
+    const unitPrice = !priceText || bad ? null : price.value / (priceQuantity.value > 0 ? priceQuantity.value : 1);
 
     const featSys = getDescendantText(node, 'REFERENCE_FEATURE_SYSTEM_NAME');
     const keywords = Array.from(node.getElementsByTagName('KEYWORD'))
@@ -121,13 +124,16 @@ export function importBmecat(xml: string): PriceImportResult {
       description,
       unit,
       resourceType: guessType(`${description} ${keywords}`),
-      defaultUnitPrice: Number.isFinite(unitPrice) ? unitPrice : null,
+      defaultUnitPrice: unitPrice,
       category: featSys || 'BMEcat',
     });
   }
 
   const unitWarning = unknownUnitsWarning(unknownUnits);
   if (unitWarning) warnings.push(unitWarning);
+  if (unreadable.length > 0) {
+    warnings.push(uiText('diagnostics.bmecatUnreadablePrices', 'Prices that could not be read were left empty: {{p0}} (for example "{{p1}}").', { p0: unreadable.length, p1: unreadable[0] }));
+  }
   if (resources.length === 0) warnings.push(uiText("diagnostics.bmecatImporter.noUsableArticlesWithACodeOr", "No usable articles with a code or description found."));
 
   return { resources, warnings, format: 'bmecat' };

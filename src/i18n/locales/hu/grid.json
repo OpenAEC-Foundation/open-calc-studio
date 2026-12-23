@@ -375,5 +375,6 @@
       "cone": "Kúp",
       "sphere": "Gömb"
     }
-  }
+  },
+  "wageAboveZero": "Adjon meg 0-nál nagyobb órabért."
 }

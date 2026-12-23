@@ -3,9 +3,10 @@ import { createDefaultItems } from '@/data/defaultBudget';
 import { uiText } from '@/i18n/uiText';
 import { estimateTotals } from '@/services/grid/estimateTotals';
 import { addRecentFile } from '@/services/file/recentFiles';
+import { syncLinkedQuantities } from '@/services/quantity/syncLinkedQuantities';
 import { isStagartRowType, type CostItem, type DocumentTab } from '@/types/costModel';
 import { safeCurrency } from '@/utils/formatting';
-import { byId, checkFullPath, checkPath, desktop, fail, filled, store, type Handlers } from './common';
+import { byId, checkFullPath, checkPath, desktop, fail, filled, keepSelection, store, type Handlers } from './common';
 import { countedRows } from './markups';
 import { REPORT, TAB } from './screen';
 
@@ -21,9 +22,17 @@ function freeName(base: string): string {
 
 const last = <T,>(stack: T[]): T | undefined => stack[stack.length - 1];
 
-function travel(restored: CostItem[] | null, description: string) {
-  // The rates are back already; the rows are calculated with them, as the shortcut does.
+/** `step` takes the step from its list and gives the rows of then. Every undo and redo of the rows goes through here. */
+function travel(step: () => CostItem[] | null, description: string) {
+  const shown = () => store().getGridRows().map(item => item.id).join();
+  const before = shown();
+  const restored = step();
+  // The rates are back already; the rows are calculated with them.
   store().setItems(restored!);
+  // The sources of linked quantities do not go back, so an old quantity would stay.
+  syncLinkedQuantities();
+  // With the same rows on the screen a selected range still means the same rows.
+  if (shown() !== before) keepSelection();
   return { description, canUndo: store().canUndo(), canRedo: store().canRedo() };
 }
 
@@ -138,8 +147,9 @@ export const fileHandlers: Handlers = {
   },
 
   'file.export': async ({ path, format, overwrite }: { path: string; format: string; overwrite?: boolean }) => {
-    const { activeDocumentId, items } = store();
+    const { activeDocumentId } = store();
     if (!activeDocumentId) fail('no estimate is open. file.new opens one.');
+    const items = countedRows();
     await checkPath(path, overwrite);
     if (format === 'ifc') return { path: (await desktop<{ outputPath: string }>('export.ifc', { outputPath: path })).outputPath };
     const { outputPath, warnings = [] } = await desktop<{ outputPath: string; warnings?: string[] }>('file.export',
@@ -152,11 +162,11 @@ export const fileHandlers: Handlers = {
 
   'edit.undo': () => {
     const step = last(store().undoStack) ?? fail('there is nothing to undo.');
-    return travel(store().undo(), step.description);
+    return travel(() => store().undo(), step.description);
   },
 
   'edit.redo': () => {
     const step = last(store().redoStack) ?? fail('there is nothing to do again.');
-    return travel(store().redo(), step.description);
+    return travel(() => store().redo(), step.description);
   },
 };

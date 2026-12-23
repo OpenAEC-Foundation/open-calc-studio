@@ -3,6 +3,7 @@ import { toHostCoords } from '@/lib/hostRoot';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
+import { confirmThen } from '@/utils/confirmDialog';
 import './SubSheetEditor.css';
 
 export function SpreadsheetReturnBar() {
@@ -73,7 +74,7 @@ export function SubSheetTabBar({ sheetsOnly = false }: { sheetsOnly?: boolean })
   };
 
   const handleDelete = (id: string) => {
-    if (window.confirm(t('grid:subsheet.deleteConfirm'))) removeSubSheet(id);
+    confirmThen(t('grid:subsheet.deleteConfirm'), () => removeSubSheet(id));
     setMenu(null);
   };
 

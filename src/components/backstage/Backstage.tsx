@@ -17,14 +17,16 @@ import { importPlannerIfc, isPlannerIfc } from "../../services/importers/planner
 import { importPlannerCsv, isPlannerCsv } from "../../services/importers/plannerCsvImporter";
 import { effectiveTarieven, recalculateItems } from "../../services/calculation/calculator";
 import { exportInschrijfstaatAsync } from "../../services/export/inschrijfstaatExporter";
-import { exportWpCalcFile } from "../../services/export/wpcalcExporter";
+import { exportWpCalcFile, wpcalcCurrencyWarning } from "../../services/export/wpcalcExporter";
 import { outputCurrentReport } from "@/services/report/reportOutput";
+import { variantCalculatedItems } from "@/services/grid/variantTotals";
 import { isTauriEnvironment } from "../../services/file/nativeFileService";
 import {
   importCuf, importTradxml, importRsx, importRsu, importZsx, importNsx, importS01, importSufx, importBmecat, importOnlv, importGaeb,
   buildFromMapping,
   type ImportResult, type TabularData, type ColumnMapping,
 } from "../../services/importers";
+import { decodeCsvText } from "../../services/importers/genericTabularImporter";
 import { exportCuf, exportTradxml, exportRsx, exportOnlv, type ExportInput, type ExportResult } from "../../services/exporters";
 import { applyGaebX84 } from '../../services/importers/gaebImporter';
 import ExtensionManagerPanel from "./ExtensionManagerPanel";
@@ -52,6 +54,16 @@ import { rememberCompany } from "@/services/company/rememberCompany";
 
 // The help page and its topic texts load on first use, not at start-up.
 const HelpPanel = lazy(loadHelpPanel);
+
+/**
+ * Native open dialog for an XML file, read as bytes: UTF-8, or else Windows-1252.
+ * As text a list with other accents than UTF-8 would arrive garbled.
+ */
+const openXmlFileNative = async (filterName: string, extensions: string[]): Promise<{ path: string; content: string } | null> => {
+  const { openBinaryFileNative } = await import('../../services/file/nativeFileService');
+  const res = await openBinaryFileNative(filterName, extensions);
+  return res && { path: res.path, content: decodeCsvText(res.data) };
+};
 
 /** After a price-library import: open the library dialog, with what was imported in it. */
 const showImportedLibrary = (prepared: PreparedOwnLibrary) =>
@@ -341,8 +353,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
     try {
       if (isTauriEnvironment()) {
-        const { openTextFileNative } = await import('../../services/file/nativeFileService');
-        const res = await openTextFileNative(t('importPanel.zsxTitle'), ['zsx', 'xml']);
+        const res = await openXmlFileNative(t('importPanel.zsxTitle'), ['zsx', 'xml']);
         if (!res) return;
         const baseName = (res.path.split(/[\\/]/).pop() || 'import');
         await applyResult(res.content, baseName);
@@ -353,7 +364,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         input.onchange = async (e) => {
           const file = (e.target as HTMLInputElement).files?.[0];
           if (!file) return;
-          const xml = await file.text();
+          const xml = decodeCsvText(await file.arrayBuffer());
           await applyResult(xml, file.name);
         };
         input.click();
@@ -389,8 +400,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
     try {
       if (isTauriEnvironment()) {
-        const { openTextFileNative } = await import('../../services/file/nativeFileService');
-        const res = await openTextFileNative(t('importPanel.nsxFilterName'), ['nsx', 'xml']);
+        const res = await openXmlFileNative(t('importPanel.nsxFilterName'), ['nsx', 'xml']);
         if (!res) return;
         const baseName = (res.path.split(/[\\/]/).pop() || 'import');
         applyResult(res.content, baseName);
@@ -401,7 +411,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         input.onchange = async (e) => {
           const file = (e.target as HTMLInputElement).files?.[0];
           if (!file) return;
-          const xml = await file.text();
+          const xml = decodeCsvText(await file.arrayBuffer());
           applyResult(xml, file.name);
         };
         input.click();
@@ -545,8 +555,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     };
     try {
       if (isTauriEnvironment()) {
-        const { openTextFileNative } = await import('../../services/file/nativeFileService');
-        const res = await openTextFileNative(t('importPanel.bmecatFilterName'), ['xml', 'bmecat']);
+        const res = await openXmlFileNative(t('importPanel.bmecatFilterName'), ['xml', 'bmecat']);
         if (!res) return;
         applyResult(res.content, res.path.split(/[\\/]/).pop() || 'import');
       } else {
@@ -556,7 +565,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         input.onchange = async (e) => {
           const file = (e.target as HTMLInputElement).files?.[0];
           if (!file) return;
-          applyResult(await file.text(), file.name);
+          applyResult(decodeCsvText(await file.arrayBuffer()), file.name);
         };
         input.click();
       }
@@ -590,8 +599,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
       try {
         if (isTauriEnvironment()) {
-          const { openTextFileNative } = await import('../../services/file/nativeFileService');
-          const res = await openTextFileNative(formatLabel, extensions);
+          const res = await openXmlFileNative(formatLabel, extensions);
           if (!res) return;
           const baseName = (res.path.split(/[\\/]/).pop() || 'import').replace(/\.[^.]+$/, '');
           const result = run(res.content);
@@ -604,7 +612,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
             const file = (e.target as HTMLInputElement).files?.[0];
             if (!file) return;
             try {
-              const xml = await file.text();
+              const xml = decodeCsvText(await file.arrayBuffer());
               const result = run(xml);
               loadResult(result, file.name.replace(/\.[^.]+$/, ''));
             } catch (err: any) {
@@ -700,8 +708,11 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
   if (!visible) return null;
 
+  // Een export bevat de gekozen variant, net als het grid en de rapporten.
+  const exportItems = variantCalculatedItems(items, schedule);
+
   const handleExportIfc = () => {
-    const ifc = generateIfcCostFile(schedule, items, offerte);
+    const ifc = generateIfcCostFile(schedule, exportItems, offerte);
     const blob = new Blob([ifc], { type: 'application/x-step' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -714,7 +725,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
   const handleExportInschrijfstaat = async () => {
     try {
-      const blob = await exportInschrijfstaatAsync(schedule, items, companyInfo);
+      const blob = await exportInschrijfstaatAsync(schedule, exportItems, companyInfo);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -736,7 +747,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     const baseName = (schedule.projectName || schedule.name || 'begroting').replace(/\.(ifcCalc|ifcx|ocs)$/i, '');
     const defaultPath = `${baseName}.${ext}`;
 
-    const input: ExportInput = { schedule, items };
+    const input: ExportInput = { schedule, items: exportItems };
     let result: Pick<ExportResult, 'xml' | 'warnings'>;
     try {
       if (format === 'xpwe' || format === 'xc4') {
@@ -822,7 +833,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       const { exportGaebX84, bidderFromCompany } = await import('@/services/export/gaebX84Exporter');
       // Eerst controleren wat niet aan de inschrijver ligt (fase, versie, valuta), dan pas de inschrijver vragen.
       // De waarschuwingen (geen prijs, andere hoeveelheid ...) staan dan al in hetzelfde venster, vóór Exporteren.
-      const { warnings } = exportGaebX84({ schedule, items, x83, bidder: { name: '-', street: '-', postalCode: '', city: '-' } });
+      const { warnings } = exportGaebX84({ schedule, items: exportItems, x83, bidder: { name: '-', street: '-', postalCode: '', city: '-' } });
       // An estimate without a company (an older file) offers the one from the preferences.
       setGaebExport({ x83, warnings, initial: bidderFromCompany(withCompanyDefaults(companyInfo, settings.companyDefaults)) });
     } catch (err: any) {
@@ -853,7 +864,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     onClose();
     try {
       const { exportGaebX84 } = await import('@/services/export/gaebX84Exporter');
-      const result = exportGaebX84({ schedule, items, x83: pending.x83, bidder, appVersion: __APP_VERSION__ });
+      const result = exportGaebX84({ schedule, items: exportItems, x83: pending.x83, bidder, appVersion: __APP_VERSION__ });
       const baseName = (schedule.gaebSource?.fileName || schedule.projectName || schedule.name || 'angebot').replace(/\.(x83|ifcCalc|ifcx|ocs)$/i, '');
       // Wat het venster al toonde, niet nog eens als melding na het opslaan.
       const unseen = result.warnings.filter((w) => !pending.warnings.includes(w));
@@ -865,10 +876,13 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   };
 
   const handleExportWpCalc = async () => {
+    const currencyWarning = wpcalcCurrencyWarning(schedule.currency);
+    if (currencyWarning) alert(currencyWarning);
     try {
-      const result = await exportWpCalcFile(schedule, items, companyInfo);
+      const result = await exportWpCalcFile(schedule, exportItems, companyInfo);
       if (result) {
-        console.log('[Export] WPCalc saved to:', result);
+        console.log('[Export] WPCalc saved to:', result.path);
+        if (result.warnings.length > 0) alert(result.warnings.join('\n'));
       }
     } catch (err: any) {
       console.error('[Export] WPCalc failed:', err);
@@ -1209,10 +1223,10 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
                 className="bs-panel-option"
                 onClick={async () => {
                   const { exportBc3, bc3MarkupsLeftOut } = await import('@/services/export/bc3Exporter');
-                  if (bc3MarkupsLeftOut(items)) {
+                  if (bc3MarkupsLeftOut(exportItems)) {
                     alert(uiText('export.bc3MarkupsLeftOut', 'The markups are not in the BC3 file. BC3 holds only one overheads percentage and one profit percentage on the direct costs; this estimate has other markups.'));
                   }
-                  exportBc3(schedule, items);
+                  exportBc3(schedule, exportItems);
                   onClose();
                 }}
               >

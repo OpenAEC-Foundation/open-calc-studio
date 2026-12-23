@@ -13,7 +13,7 @@ import { printFontCss } from './browserPrint';
  */
 
 import type { CostItem, CostSchedule, CompanyInfo } from '@/types/costModel';
-import { computeKostprijsBreakdown, effectiveTarieven, getStaartBreakdown } from '@/services/calculation/calculator';
+import { computeKostprijsBreakdown, getStaartBreakdown, type KostprijsBreakdown } from '@/services/calculation/calculator';
 import { isStagartRowType } from '@/types/costModel';
 import { markupBlocks } from '@/services/calculation/markupBlocks';
 import { markupCaption } from './markupCaption';
@@ -55,8 +55,8 @@ function makeBouw1Fmt(ctx: ReportContext): Bouw1Fmt {
 
 /**
  * Compute per-item column breakdowns for Bouw1 view.
- * For a 'regel' row: loon/materiaal/materieel/stelpost/onderaanneming based on resourceType.
- * For parent rows: sum of children.
+ * For a leaf row: the same split as the cost price columns (computeKostprijsBreakdown).
+ * For parent rows: sum of children, or the row's own price when the children add up to 0.
  */
 interface Bouw1Row {
   item: CostItem;
@@ -69,7 +69,6 @@ interface Bouw1Row {
   stelpost: number;
   ondaann: number;
   uren: number;
-  tarief: number;
   kostenEh: number;
   subtotaal: number;
 }
@@ -79,11 +78,18 @@ const BOUW1_NUMBERED_ROW_TYPES: ReadonlySet<string> = new Set(['chapter', 'begro
 /** Code uit alleen cijfergroepen met punten ertussen: "12", "12.01", "17.01.003". */
 const NUMERIC_CODE = /^\d+(\.\d+)*$/;
 
-function computeBouw1Rows(items: CostItem[], schedule: CostSchedule): Bouw1Row[] {
-  // Zelfde tarieven als de rekenkern: een lege of ontbrekende tabel valt
-  // terug op de standaardtarieven (knownbug 288).
-  const tarieven = effectiveTarieven(schedule);
+/**
+ * Komt deze rij in de rapporttabel? Met "alleen hoofdstuktotalen" alleen
+ * hoofdstukken, plus losse regels zonder hoofdstuk (die tellen in het totaal
+ * en blijven dus zichtbaar). Zoals shows_row in Rust.
+ */
+export function showsReportRow(schedule: CostSchedule, item: CostItem): boolean {
+  return !schedule.reportChapterTotalsOnly || item.rowType === 'chapter' || item.parentId === null;
+}
 
+type Bouw1Breakdown = KostprijsBreakdown & { uren: number };
+
+function computeBouw1Rows(items: CostItem[]): Bouw1Row[] {
   // Build a map of item -> its direct children
   const childrenMap = new Map<string | null, CostItem[]>();
   for (const item of items) {
@@ -94,99 +100,24 @@ function computeBouw1Rows(items: CostItem[], schedule: CostSchedule): Bouw1Row[]
   }
 
   // Compute breakdown per item (bottom-up)
-  const breakdownMap = new Map<string, { loon: number; materiaal: number; materieel: number; stelpost: number; ondaann: number; uren: number }>();
+  const breakdownMap = new Map<string, Bouw1Breakdown>();
 
-  function computeBreakdown(item: CostItem): { loon: number; materiaal: number; materieel: number; stelpost: number; ondaann: number; uren: number } {
+  function computeBreakdown(item: CostItem): Bouw1Breakdown {
     const cached = breakdownMap.get(item.id);
     if (cached) return cached;
 
+    const result: Bouw1Breakdown = { loon: 0, materiaal: 0, materieel: 0, stelpost: 0, onderaanneming: 0, uren: 0 };
+    const add = (part: Bouw1Breakdown) => {
+      for (const key of Object.keys(result) as (keyof Bouw1Breakdown)[]) result[key] += part[key];
+    };
     const children = childrenMap.get(item.id) ?? [];
-    if (children.length > 0) {
-      // Sum children
-      let loon = 0, materiaal = 0, materieel = 0, stelpost = 0, ondaann = 0, uren = 0;
-      for (const child of children) {
-        const cb = computeBreakdown(child);
-        loon += cb.loon;
-        materiaal += cb.materiaal;
-        materieel += cb.materieel;
-        stelpost += cb.stelpost;
-        ondaann += cb.ondaann;
-        uren += cb.uren;
-      }
-      const result = { loon, materiaal, materieel, stelpost, ondaann, uren };
-      breakdownMap.set(item.id, result);
-      return result;
+    for (const child of children) add(computeBreakdown(child));
+    // Leveren de kinderen niets op (geen kinderen, of alleen een tekstregel),
+    // dan telt de rij met haar eigen bedrag, zoals in de rekenkern. Uren volgens
+    // dezelfde regel als het grid en Uren & opslagen (labourHours.ts).
+    if (children.reduce((sum, child) => sum + child.total, 0) === 0) {
+      add({ ...computeKostprijsBreakdown([item]), uren: regelHours(item) });
     }
-
-    // Leaf node (regel or begrotingspost without children)
-    const total = item.total;
-    const rt = item.resourceType;
-    let loon = 0, materiaal = 0, materieel = 0, stelpost = 0, ondaann = 0, uren = 0;
-
-    if (item.rowType === 'regel') {
-      // Uren volgens de canonieke normformule: aantal × norm / capaciteit
-      // (zoals calculator.ts en urenProrate.ts — normFactor is een deler).
-      // Kolom Uren: dezelfde regel als het grid en Uren & opslagen
-      // (labourHours.ts), dus ook arbeid direct in uren en geen beton- of %-norm.
-      uren = regelHours(item);
-      // De loon/materiaal-schatting hieronder (regel zonder soort) blijft de
-      // norm als uren nemen, zodat de bedragen per kolom niet verschuiven.
-      let normUren = (item.quantity ?? 0) * (item.normQuantity ?? 0);
-      if (item.normFactor != null && item.normFactor !== 0) normUren /= item.normFactor;
-      if (item.normDivisor != null && item.normDivisor !== 0) normUren /= item.normDivisor;
-
-      // Get tarief for this row
-      const tg = item.tariefGroep ?? 'A';
-      // Groep niet in de tabel: tarief 0, net als recalculateItems.
-      const tarief = tarieven[tg] ?? 0;
-
-      if (rt === 'arbeid') {
-        loon = total;
-      } else if (rt === 'materiaal') {
-        materiaal = total;
-      } else if (rt === 'materieel') {
-        materieel = total;
-      } else if (rt === 'onderaannemer') {
-        ondaann = total;
-      } else if (rt === 'overig') {
-        stelpost = total;
-      } else {
-        // No resource type set: if has normUnitPrice, try to figure from pricing
-        if (item.normUnitPrice != null && item.normUnitPrice > 0) {
-          // Has a unit price set: materiaal-like
-          const laborPart = normUren * tarief;
-          if (laborPart > 0) {
-            loon = laborPart;
-            materiaal = total - laborPart;
-            if (materiaal < 0) { loon = total; materiaal = 0; }
-          } else {
-            materiaal = total;
-          }
-        } else if (normUren > 0) {
-          loon = normUren * tarief;
-          if (total > loon) {
-            materiaal = total - loon;
-          } else {
-            loon = total;
-          }
-        } else {
-          // Default: put in onderaanneming if it looks like a subcontract, else materiaal
-          materiaal = total;
-        }
-      }
-    } else if (item.rowType === 'begrotingspost') {
-      // Standalone begrotingspost without children
-      if (rt === 'arbeid') loon = total;
-      else if (rt === 'materiaal') materiaal = total;
-      else if (rt === 'materieel') materieel = total;
-      else if (rt === 'onderaannemer') ondaann = total;
-      else if (rt === 'overig') stelpost = total;
-      else ondaann = total; // default: onderaanneming for standalone posts
-    } else if (item.rowType === 'tekstregel') {
-      // No values
-    }
-
-    const result = { loon, materiaal, materieel, stelpost, ondaann, uren };
     breakdownMap.set(item.id, result);
     return result;
   }
@@ -218,10 +149,6 @@ function computeBouw1Rows(items: CostItem[], schedule: CostSchedule): Bouw1Row[]
       if (parts.length >= 3) nr = parts.slice(2).join('.');
     }
 
-    // Determine tarief
-    const tg = item.tariefGroep ?? 'A';
-    const tarief = tarieven[tg] ?? 0;
-
     // Kosten/eh
     let kostenEh = 0;
     if (item.quantity && item.quantity > 0 && item.total > 0) {
@@ -237,9 +164,8 @@ function computeBouw1Rows(items: CostItem[], schedule: CostSchedule): Bouw1Row[]
       materiaal: bd.materiaal,
       materieel: bd.materieel,
       stelpost: bd.stelpost,
-      ondaann: bd.ondaann,
+      ondaann: bd.onderaanneming,
       uren: bd.uren,
-      tarief,
       kostenEh,
       subtotaal: item.total,
     });
@@ -260,7 +186,9 @@ export function buildBouw1Html(
   const fx = makeBouw1Fmt(ctx);
   const { t } = ctx;
   const today = formatReportDate(schedule.reportDate, ctx.intlLocale);
-  const bouw1Rows = computeBouw1Rows(items, schedule);
+  // De bedragen per kolom tellen over alle regels; "alleen hoofdstuktotalen"
+  // laat daarna alleen rijen weg.
+  const bouw1Rows = computeBouw1Rows(items).filter(row => showsReportRow(schedule, row.item));
   const hasStaart = items.some(item => isStagartRowType(item.rowType));
   const breakdown = hasStaart ? getStaartBreakdown(items) : null;
 
@@ -476,7 +404,7 @@ function dataRowNumbers(dr: Bouw1Row, fx: Bouw1Fmt): Record<NumCol, string> {
   return {
     qty: fx.num(item.quantity),
     price,
-    norm: fx.norm(item.normFactor),
+    norm: fx.norm(item.normQuantity),
     ...subtotalNumbers(dr, fx),
     keh: fx.num(dr.kostenEh),
     sub: fx.num(item.total),
@@ -486,13 +414,15 @@ function dataRowNumbers(dr: Bouw1Row, fx: Bouw1Fmt): Record<NumCol, string> {
 
 /** De getallen van een hoofdstuk-subtotaalregel. */
 function subtotalNumbers(dr: Bouw1Row, fx: Bouw1Fmt): Pick<Record<NumCol, string>, 'uren' | 'loon' | 'mat' | 'meel' | 'stel' | 'ond'> {
+  // Minder dan een halve cent is rekenruis van de splitsing: lege cel, geen 0,00.
+  const amount = (value: number) => (Math.abs(value) < 0.005 ? '' : fx.num(value));
   return {
     uren: fx.num(dr.uren),
-    loon: fx.num(dr.loon),
-    mat: fx.num(dr.materiaal),
-    meel: fx.num(dr.materieel),
-    stel: fx.num(dr.stelpost),
-    ond: fx.num(dr.ondaann),
+    loon: amount(dr.loon),
+    mat: amount(dr.materiaal),
+    meel: amount(dr.materieel),
+    stel: amount(dr.stelpost),
+    ond: amount(dr.ondaann),
   };
 }
 

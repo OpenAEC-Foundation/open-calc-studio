@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { redoHere, undoHere } from '@/commands/buttons';
 import { useAppStore } from '@/state/appStore';
 import { parseNumericInput } from '@/utils/numericInput';
 import { decimalSeparator, formatDecimals, formatNumberForEdit } from '@/utils/formatting';
@@ -52,6 +53,7 @@ import {
   type ReferenceContext,
   type ReferenceField,
 } from '@/services/measurement/measurementRefs';
+import { confirmThen } from '@/utils/confirmDialog';
 import type { TFunction } from 'i18next';
 import type { CostItem, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementLine } from '@/types/costModel';
 
@@ -285,17 +287,20 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
     const live = useAppStore.getState().items.find((i) => i.id === item.id);
     const from = live?.unit || '–';
     const to = shape && shape.unit !== live?.unit ? shape.unit : undefined;
+    let question: string | false = false;
     if (to) {
       const otherLines = lines.some((l, i) => !touched.has(i) && !l.subtotal && lineValue(l, decimals) !== 0);
       const priced = (live?.unitPrice ?? 0) !== 0;
       const shapeName = t(`grid:measurement.shapes.${shape!.key}`);
-      if ((otherLines || priced) && !window.confirm(t('grid:measurement.shapeUnitConfirm', { from, to, shape: shapeName }))) return;
+      if (otherLines || priced) question = t('grid:measurement.shapeUnitConfirm', { from, to, shape: shapeName });
     }
-    commit(next);
-    if (to) {
-      updateItem(item.id, 'unit', to);
-      setPasteNotice({ text: t('grid:measurement.shapeUnitChanged', { from, to }), lines: current(), unit: to });
-    }
+    confirmThen(question, () => {
+      commit(next);
+      if (to) {
+        updateItem(item.id, 'unit', to);
+        setPasteNotice({ text: t('grid:measurement.shapeUnitChanged', { from, to }), lines: current(), unit: to });
+      }
+    });
   };
 
   /**
@@ -332,14 +337,17 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
    * decimaalteken.
    */
   const pasteBlock = (lineId: string, field: 'description' | MeasurementCell, text: string) => {
+    if (!current().some((l) => l.id === lineId)) return;
+    const live = useAppStore.getState().items.find((i) => i.id === item.id);
+    confirmThen(!!(live?.excelLink || live?.quantityLink) && t('grid:measurement.dropLinkConfirm'),
+      () => pasteLines(lineId, field, text),
+      () => focusCell(lineId, field)); // geannuleerd: terug naar het vak
+  };
+
+  const pasteLines = (lineId: string, field: 'description' | MeasurementCell, text: string) => {
     const lines = current();
     const index = lines.findIndex((l) => l.id === lineId);
     if (index < 0) return;
-    const live = useAppStore.getState().items.find((i) => i.id === item.id);
-    if ((live?.excelLink || live?.quantityLink) && !window.confirm(t('grid:measurement.dropLinkConfirm'))) {
-      focusCell(lineId, field); // geannuleerd: terug naar het vak
-      return;
-    }
     const pasteColumns = liveColumns();
     const result = pasteIntoMeasurementLines(lines, index, field, parseClipboardBlock(text), decimalSeparator(), pasteColumns.map((c) => c.key));
     commit(result.lines, t('grid:measurement.pasteUndo'));
@@ -372,9 +380,7 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
       e.preventDefault();
       e.stopPropagation();
       (e.target as HTMLElement).blur?.();
-      const st = useAppStore.getState();
-      const restored = key === 'y' || e.shiftKey ? st.redo() : st.undo();
-      if (restored) st.setItems(restored);
+      if (key === 'y' || e.shiftKey) redoHere(); else undoHere();
       return;
     }
     if (ctrl && APP_SHORTCUTS.has(key)) return;
@@ -577,11 +583,11 @@ export const MeasurementLinesBlock: React.FC<Props> = ({ item, left, width, pinn
     const live = liveColumns();
     const column = live.find((c) => c.key === key);
     if (!column) return;
-    const lines = current();
     // Ook als een regelformule of verwijzing de kolom gebruikt: dan verandert de uitkomst.
-    if (columnInUse(lines, key) && !window.confirm(t('grid:measurement.columnRemoveConfirm', { name: column.name }))) return;
-    const removed = removeMeasurementColumn(live, lines, key);
-    commitColumns(removed.lines, removed.columns);
+    confirmThen(columnInUse(current(), key) && t('grid:measurement.columnRemoveConfirm', { name: column.name }), () => {
+      const removed = removeMeasurementColumn(liveColumns(), current(), key);
+      commitColumns(removed.lines, removed.columns);
+    });
   };
 
   const columnsTemplate = `minmax(${DESCRIPTION_MIN}px, 1fr) repeat(${cells.length}, ${FIELD_WIDTH}px) ${ADD_WIDTH}px ${VALUE_WIDTH}px ${VALUE_WIDTH}px ${ACTION_WIDTH}px`;

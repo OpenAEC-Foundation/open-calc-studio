@@ -375,5 +375,6 @@
       "cone": "Kon",
       "sphere": "Klot"
     }
-  }
+  },
+  "wageAboveZero": "Ange en timlön över 0."
 }

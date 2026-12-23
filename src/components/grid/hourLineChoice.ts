@@ -42,23 +42,22 @@ function hasPrice(item: CostItem): boolean {
 }
 
 /**
- * 'none': de regel wordt geen uurregel, niets te doen.
- * 'convert': wordt een uurregel; na de wijziging convertToHourLine aanroepen.
- * 'cancel': er stond een prijs en je koos Annuleren; verander niets.
+ * `convert`: de regel wordt een uurregel; na de wijziging convertToHourLine aanroepen.
+ * `question`: er staat een prijs die dan vervalt; verander pas iets na OK.
  */
-export function askHourLine(
+export function hourLineChange(
   item: CostItem,
   after: CostItem | undefined,
   schedule: Pick<CostSchedule, 'currency' | 'tarieven'>,
-): 'none' | 'convert' | 'cancel' {
-  if (item.rowType !== 'regel' || !after || !shouldBeHourLine(after)) return 'none';
-  if (!hasPrice(item)) return 'convert';
-  const ok = window.confirm(i18next.t('grid:hourLine.priceBecomesRate', {
+): { convert: boolean; question: string | false } {
+  if (item.rowType !== 'regel' || !after || !shouldBeHourLine(after)) return { convert: false, question: false };
+  if (!hasPrice(item)) return { convert: true, question: false };
+  const question = i18next.t('grid:hourLine.priceBecomesRate', {
     price: formatCurrency(priceWithoutNorm(item), schedule.currency),
     rate: formatCurrency(regelHourlyRate(after, effectiveTarieven(schedule)) ?? 0, schedule.currency),
     column: i18next.t('grid:columns.perUnit'),
-  }));
-  return ok ? 'convert' : 'cancel';
+  });
+  return { convert: true, question };
 }
 
 /** Prijs en loonbedrag weg, dan Per eenheid 1: het loon rekent dan uit norm × uurloon. */

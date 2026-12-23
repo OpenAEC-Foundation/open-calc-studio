@@ -7,7 +7,7 @@ import { useAppStore } from '@/state/appStore';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { generateIfcGuid } from '@/services/ifc/ifcHelpers';
 import {
-  compareRecipeVariants, evaluateRecipe, listRecipes, recipeEstimateItems, recipePlacementFor,
+  compareRecipeVariants, evaluateRecipe, listRecipes, recipeEstimateItems, recipePlacementFor, recipeVariantParent,
   type CostRecipe, type RecipeContext, type RecipeParameter, type RecipeVariantInput,
 } from '@/services/recipes';
 import { loadOwnRecipes, parseRecipeFile, recipeFileText, removeOwnRecipe, saveOwnRecipe } from '@/services/recipes/ownRecipes';
@@ -112,6 +112,13 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
     setVariants((list) => [...list.filter((v) => v.name !== name), { name, parameters }]);
   };
 
+  const placementNow = () => {
+    const state = useAppStore.getState();
+    // De cursor kan op een rij staan zonder dat die als actieve post is vastgelegd.
+    const activeId = state.activeItemId ?? state.getGridRows()[state.activeRow]?.id ?? null;
+    return recipePlacementFor(state.items, activeId);
+  };
+
   /**
    * Zet één of meer doorgerekende recepten als post met regels in de begroting: één ongedaan-stap.
    * `before`: de varianten vóór deze stap, als de stap varianten heeft gemaakt; ongedaan maken zet die terug.
@@ -122,9 +129,7 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
     before?: { branches: NonNullable<typeof schedule.branches> | null; branchesEnabled: boolean },
   ) => {
     const state = useAppStore.getState();
-    // De cursor kan op een rij staan zonder dat die als actieve post is vastgelegd.
-    const activeId = state.activeItemId ?? state.getGridRows()[state.activeRow]?.id ?? null;
-    const placement = recipePlacementFor(state.items, activeId);
+    const placement = placementNow();
     const rows = entries.flatMap((entry) => recipeEstimateItems(
       entry.evaluation,
       { ...placement, description: entry.description, branchId: entry.branchId },
@@ -153,10 +158,11 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
       branchesEnabled: state.schedule.branchesEnabled === true,
     };
     if (!state.schedule.branchesEnabled) state.toggleBranchesEnabled();
+    const parentVariant = recipeVariantParent(state.items, placementNow().parentId);
     const entries = valid.map((v) => ({
       evaluation: v.evaluation,
       description: `${recipe.name}: ${v.name}`,
-      branchId: useAppStore.getState().addBranch(v.name, null),
+      branchId: useAppStore.getState().addBranch(v.name, parentVariant),
     }));
     place(entries, t('dialogs:costRecipe.undoInsertVariants', { name: recipe.name, count: entries.length }), before);
   };
