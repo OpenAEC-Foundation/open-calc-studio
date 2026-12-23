@@ -294,7 +294,9 @@ function buildHtml(
   const verrOf = (item: CostItem): string => {
     let v = item.verrekenbaar ?? '';
     let cur = item.parentId;
-    while (!v && cur) {
+    const seen = new Set<string>(); // kring in het bestand: niet blijven lopen
+    while (!v && cur && !seen.has(cur)) {
+      seen.add(cur);
       const p = byId.get(cur);
       if (!p) break;
       v = p.verrekenbaar ?? '';

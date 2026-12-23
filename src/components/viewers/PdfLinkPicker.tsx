@@ -38,7 +38,12 @@ export function PdfLinkPicker({ measurement, onClose }: Props) {
     const byId = new Map(items.map(item => [item.id, item] as const));
     const chapterOf = (item: CostItem) => {
       let parent = item.parentId ? byId.get(item.parentId) : undefined;
-      while (parent && parent.rowType !== 'chapter') parent = parent.parentId ? byId.get(parent.parentId) : undefined;
+      const seen = new Set<string>(); // cycle guard
+      while (parent && parent.rowType !== 'chapter') {
+        if (seen.has(parent.id)) return '';
+        seen.add(parent.id);
+        parent = parent.parentId ? byId.get(parent.parentId) : undefined;
+      }
       return parent ? [parent.code, parent.description].filter(Boolean).join(' ') : '';
     };
     return items.filter(item => PDF_LINKABLE_ROW_TYPES.includes(item.rowType)).map(item => ({

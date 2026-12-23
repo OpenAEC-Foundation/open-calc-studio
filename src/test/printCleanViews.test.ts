@@ -64,4 +64,21 @@ describe('Clean besteksopmaak (HTML-print)', () => {
     expect(hits.length).toBe(1);
     expect(html).toMatch(/Totaal excl\. BTW[\s\S]{0,120}2\.320,00/);
   });
+
+  it('een post erft V/N van het hoofdstuk erboven', async () => {
+    const items = sampleItems();
+    items[0].verrekenbaar = 'V';
+    items[2].verrekenbaar = null;
+    const html = await generatePrintHtml(schedule(), items, 'werkbeschrijving');
+    expect(html).toMatch(/Verkennend onderzoek(?:(?!<\/tr>).)*?<td class="center">V<\/td>/);
+  });
+
+  it('loopt niet vast op twee hoofdstukken die elkaars ouder zijn', async () => {
+    const items = sampleItems();
+    const [h1, p100] = items;
+    h1.parentId = p100.id; // p100 hangt al onder h1
+    items[2].verrekenbaar = null; // de post zoekt dus omhoog, de kring in
+    const html = await generatePrintHtml(schedule(), items, 'werkbeschrijving');
+    expect(html).toMatch(/Verkennend onderzoek(?:(?!<\/tr>).)*?<td class="center"><\/td>/);
+  });
 });
