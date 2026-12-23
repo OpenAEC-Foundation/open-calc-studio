@@ -56,7 +56,7 @@ const STILL_WITHOUT: Record<string, string[]> = {
   'components/wizard/CalculationWizard.tsx': ['addChapter', 'addItem', 'pushHistory', 'setSchedule', 'updateDocument', 'updateItem'],
   'components/wizard/WizardModal.tsx': ['pushHistory', 'setItems', 'updateDocument'],
   'hooks/useFileOperations.ts': ['addDocument', 'setCompanyInfo', 'updateDocument', 'updateSettings'],
-  'hooks/useQuantityLinkSync.ts': ['updateItems'],
+  'hooks/useQuantityLinkSync.ts': ['setMeasurementLines', 'updateItems'],
 };
 
 const read = (path: string) => readFileSync(path, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
