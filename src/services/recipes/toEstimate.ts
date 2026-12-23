@@ -57,3 +57,19 @@ export function recipePlacementFor(items: readonly CostItem[], activeItemId: str
   }
   return current && current.rowType === 'chapter' ? { parentId: current.id, depth: current.depth + 1 } : { parentId: null, depth: 0 };
 }
+
+/**
+ * Onder welke variant de varianten van een recept komen: die van het hoofdstuk
+ * `parentId`, of van de dichtstbijzijnde rij erboven met een eigen variant.
+ * Anders is het hoofdstuk verborgen zodra je de receptvariant kiest. `null` =
+ * het hoofdstuk hoort bij alle varianten.
+ */
+export function recipeVariantParent(items: readonly CostItem[], parentId: string | null): string | null {
+  const byId = new Map(items.map((item) => [item.id, item]));
+  const seen = new Set<string>();
+  for (let row = parentId ? byId.get(parentId) : undefined; row && !seen.has(row.id); row = row.parentId ? byId.get(row.parentId) : undefined) {
+    seen.add(row.id);
+    if (row.branchId && row.branchId !== 'main') return row.branchId;
+  }
+  return null;
+}

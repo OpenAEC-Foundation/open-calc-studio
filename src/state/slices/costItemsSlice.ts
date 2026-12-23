@@ -9,6 +9,7 @@ import { makeStaartItem } from '@/services/calculation/staartDefaults';
 import { isMarkupRow, markupBlocks, ownMarkupType } from '@/services/calculation/markupBlocks';
 import i18next from 'i18next';
 import { recalculateItems, effectiveTarieven } from '@/services/calculation/calculator';
+import { followItemQuantity } from '@/services/calculation/indirectCosts';
 import { withVariantTotals } from '@/services/grid/variantTotals';
 import { variantItems } from '@/services/grid/variantScope';
 
@@ -348,7 +349,7 @@ export function patchedItems(
   if (edited.size === 0) return null;
   // Eén herberekening voor alle rijen samen (knownbug 224).
   return withReferenceHistory(s.items, recalculateItems(
-    next,
+    followItemQuantity(s.items, next, edited),
     effectiveTarieven(s.schedule),
     s.schedule?.priceRounding,
     s.schedule?.measurementDecimals,
@@ -648,10 +649,11 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       : undefined;
     const historyUser = getCachedOsUsername();
     const historyNow = Date.now();
+    const edited = new Set([id]);
     set((s: any) => ({
       // Posten die via een verwijzing (#45) meeveranderen, krijgen ook een regel in hun historie (#139).
       items: withReferenceHistory(s.items, recalculateItems(
-        s.items.map((item: any) => item.id === id ? applyFieldUpdate(item, field, value, s, historyUser, historyNow) : item),
+        followItemQuantity(s.items, s.items.map((item: any) => item.id === id ? applyFieldUpdate(item, field, value, s, historyUser, historyNow) : item), edited),
         tarieven ?? effectiveTarieven(s.schedule),
         s.schedule?.priceRounding,
         s.schedule?.measurementDecimals,
@@ -700,10 +702,12 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const changed = !sameQuantity(oldQty, newQty);
     // Middelen volgen alleen een echt aantal: vanaf leeg of 0 zou elk middel
     // met aantal 0 of leeg (bv. een 0%-regel uit BC3) ineens meetellen.
+    // Alleen de eigen prijs met indirecte kosten volgt ook dan (followItemQuantity).
     const scaleResources = changed && oldQty != null && oldQty !== 0;
+    const edited = new Set([id]);
     set((s: any) => ({
       items: withReferenceHistory(s.items, recalculateItems(
-        s.items.map((item: any) => {
+        followItemQuantity(s.items, s.items.map((item: any) => {
           if (item.id === id) {
             const updated = { ...withColumns(item), measurementLines: lines, quantity: newQty, excelLink: null, quantityLink: null, quantityOrigin: undefined };
             if (changed) updated.history = appendHistory(item, 'quantity', item.quantity, newQty, historyUser, historyNow);
@@ -716,7 +720,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
             return { ...item, quantity: newQty };
           }
           return item;
-        }),
+        }), edited),
         effectiveTarieven(s.schedule),
         s.schedule?.priceRounding,
         s.schedule?.measurementDecimals,
