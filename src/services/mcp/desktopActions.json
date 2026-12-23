@@ -3218,25 +3218,69 @@
                 "type": "object",
                 "properties": {
                   "placeDate": {
-                    "type": "boolean"
+                    "anyOf": [
+                      {
+                        "enum": [
+                          false
+                        ]
+                      },
+                      {
+                        "enum": [
+                          true
+                        ]
+                      }
+                    ]
                   },
                   "place": {
                     "type": "string"
                   },
                   "prepared": {
-                    "type": "boolean"
+                    "anyOf": [
+                      {
+                        "enum": [
+                          false
+                        ]
+                      },
+                      {
+                        "enum": [
+                          true
+                        ]
+                      }
+                    ]
                   },
                   "preparedBy": {
                     "type": "string"
                   },
                   "approved": {
-                    "type": "boolean"
+                    "anyOf": [
+                      {
+                        "enum": [
+                          false
+                        ]
+                      },
+                      {
+                        "enum": [
+                          true
+                        ]
+                      }
+                    ]
                   },
                   "approvedBy": {
                     "type": "string"
                   },
                   "client": {
-                    "type": "boolean"
+                    "anyOf": [
+                      {
+                        "enum": [
+                          false
+                        ]
+                      },
+                      {
+                        "enum": [
+                          true
+                        ]
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -17805,25 +17849,69 @@
                     "type": "object",
                     "properties": {
                       "placeDate": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       },
                       "place": {
                         "type": "string"
                       },
                       "prepared": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       },
                       "preparedBy": {
                         "type": "string"
                       },
                       "approved": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       },
                       "approvedBy": {
                         "type": "string"
                       },
                       "client": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       }
                     },
                     "required": [
@@ -21692,25 +21780,69 @@
                     "type": "object",
                     "properties": {
                       "placeDate": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       },
                       "place": {
                         "type": "string"
                       },
                       "prepared": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       },
                       "preparedBy": {
                         "type": "string"
                       },
                       "approved": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       },
                       "approvedBy": {
                         "type": "string"
                       },
                       "client": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       }
                     },
                     "required": [
@@ -26407,25 +26539,69 @@
                       "type": "object",
                       "properties": {
                         "placeDate": {
-                          "type": "boolean"
+                          "anyOf": [
+                            {
+                              "enum": [
+                                false
+                              ]
+                            },
+                            {
+                              "enum": [
+                                true
+                              ]
+                            }
+                          ]
                         },
                         "place": {
                           "type": "string"
                         },
                         "prepared": {
-                          "type": "boolean"
+                          "anyOf": [
+                            {
+                              "enum": [
+                                false
+                              ]
+                            },
+                            {
+                              "enum": [
+                                true
+                              ]
+                            }
+                          ]
                         },
                         "preparedBy": {
                           "type": "string"
                         },
                         "approved": {
-                          "type": "boolean"
+                          "anyOf": [
+                            {
+                              "enum": [
+                                false
+                              ]
+                            },
+                            {
+                              "enum": [
+                                true
+                              ]
+                            }
+                          ]
                         },
                         "approvedBy": {
                           "type": "string"
                         },
                         "client": {
-                          "type": "boolean"
+                          "anyOf": [
+                            {
+                              "enum": [
+                                false
+                              ]
+                            },
+                            {
+                              "enum": [
+                                true
+                              ]
+                            }
+                          ]
                         }
                       },
                       "required": [
@@ -32638,25 +32814,69 @@
                     "type": "object",
                     "properties": {
                       "placeDate": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       },
                       "place": {
                         "type": "string"
                       },
                       "prepared": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       },
                       "preparedBy": {
                         "type": "string"
                       },
                       "approved": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       },
                       "approvedBy": {
                         "type": "string"
                       },
                       "client": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       }
                     },
                     "required": [
@@ -39363,25 +39583,69 @@
                     "type": "object",
                     "properties": {
                       "placeDate": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       },
                       "place": {
                         "type": "string"
                       },
                       "prepared": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       },
                       "preparedBy": {
                         "type": "string"
                       },
                       "approved": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       },
                       "approvedBy": {
                         "type": "string"
                       },
                       "client": {
-                        "type": "boolean"
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       }
                     },
                     "required": [
