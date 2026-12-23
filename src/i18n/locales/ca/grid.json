@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Fórmula o valor...",
     "renamePrompt": "Canvia el nom del full:",
     "deleteConfirm": "Voleu suprimir aquest full?",
+    "deleteLinked": "Aquestes línies prenen la quantitat d'aquest full. Conserven el número actual, però ja no canviarà:",
     "rename": "Canvia el nom",
     "delete": "Suprimeix",
     "backToBudget": "Torna al pressupost"

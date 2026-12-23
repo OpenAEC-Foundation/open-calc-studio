@@ -135,7 +135,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `sheet.get` | id | Read a spreadsheet with its cells: what was typed, with a decimal point, and for a number or formula the result (null: it cannot be calculated). |
 | `sheet.add` | name? | Add a spreadsheet of 10 columns and 50 rows. Returns the id. |
 | `sheet.rename` | id, name | Rename a spreadsheet. |
-| `sheet.remove` | id | Remove a spreadsheet. This cannot be taken back. |
+| `sheet.remove` | id | Remove a spreadsheet. Rows that take their quantity from it keep the number they have; review.list shows them. sheet.undo with the same id brings it back. |
 | `sheet.show` | id | Show a spreadsheet; view.showTab goes back to the grid. |
 | `sheet.setCells` | id, cells | Type in cells, such as {"A1": "Wall", "B1": "2.5", "B2": "=B1*3", "B3": "=SUM(B1:B2)"}. A number has a decimal point. An empty text clears a cell. Returns the cells as sheet.get does. |
 | `sheet.format` | id, cells, values | Set the looks of cells, such as ["A1", "B1"]. |
@@ -143,7 +143,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `sheet.setRowColor` | id, row, color? | Colour a row; without color none. |
 | `sheet.setColumnWidth` | id, column, width | Set the width of a column in pixels. |
 | `sheet.setZoom` | id, zoom | Zoom a spreadsheet, in percent. |
-| `sheet.undo` | id | Take the last change in a spreadsheet back. |
+| `sheet.undo` | id | Take the last change in a spreadsheet back, or its removal. |
 | `sheet.redo` | id | Do the change in a spreadsheet again. |
 
 ## code

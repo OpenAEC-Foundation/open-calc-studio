@@ -29,13 +29,6 @@ stand van `main` op die datum.
 
 ## Spreadsheets
 
-56. **Het verwijderen van een deelspreadsheet is niet ongedaan te maken.** `removeSubSheet` legt wel een stap
-    vast, maar daarna is er geen editor van dat blad meer om Ctrl+Z in te drukken (zonder open blad gaat Ctrl+Z
-    naar de begroting), en `undoSpreadsheet` vervangt alleen bladen die nog bestaan. Sinds de geschiedenis per
-    blad (punt 55) verbruikt Ctrl+Z in een ander blad die stap niet meer. Open vraag: waar hoort het terugzetten
-    van een verwijderd blad (Ctrl+Z in de begroting, een knop)? Voorstel: het blad op zijn oude plek opnieuw
-    invoegen als het niet meer bestaat. — B
-
 ## Bestanden, import en export
 
 77. **GAEB-Bedarfspositionen (`Provis WithoutTotal`) en alternatieven (`ALNGroupNo`) tellen mee in het totaal**,

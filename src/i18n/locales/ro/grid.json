@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formulă sau valoare...",
     "renamePrompt": "Redenumire foaie:",
     "deleteConfirm": "Ștergeți această foaie?",
+    "deleteLinked": "Aceste rânduri își iau cantitatea din această foaie. Păstrează numărul actual, dar acesta nu se va mai schimba:",
     "rename": "Redenumire",
     "delete": "Ștergere",
     "backToBudget": "Înapoi la deviz"

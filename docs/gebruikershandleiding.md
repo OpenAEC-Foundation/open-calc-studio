@@ -1040,6 +1040,7 @@ De bladen worden met de begroting opgeslagen.
 
 - Open ze met **Rekenbladen** in het menu links, of met **Nieuw blad** op het tabblad **Spreadsheet**.
 - Elk blad heeft onderin een eigen tab. Klik op **+** om er een toe te voegen; klik met de rechtermuisknop op een tab om te **Hernoemen** of te **Verwijderen**.
+- Een verwijderd blad haal je terug met `Ctrl+Z`. Regels die hun hoeveelheid uit dat blad haalden, houden het laatste getal; de vraag vooraf noemt ze.
 - Typ waarden of formules in de cellen. Het tabblad **Spreadsheet** heeft knoppen voor vet, uitlijning, getalnotatie, decimalen en tekstgrootte.
 - Met **Terug naar begroting** ga je terug naar de begroting.
 

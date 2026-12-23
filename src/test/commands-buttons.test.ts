@@ -22,7 +22,7 @@ const STILL_WITHOUT: Record<string, string[]> = {
   'components/grid/SubSheetBorderPicker.tsx': ['setSubSheetSelectionBorders'],
   'components/grid/SubSheetEditor.tsx': ['redoSpreadsheet', 'setSubSheetCell', 'setSubSheetCellValues', 'setSubSheetCells', 'setSubSheetColumnWidth', 'setSubSheetZoomLevel', 'undoSpreadsheet'],
   'components/grid/SubSheetRowContextMenu.tsx': ['setSubSheetRowColor'],
-  'components/grid/SubSheetTabBar.tsx': ['addSubSheet', 'removeSubSheet', 'renameSubSheet'],
+  'components/grid/SubSheetTabBar.tsx': ['addSubSheet', 'renameSubSheet'],
   'components/grid/WpCalcBottomPanel.tsx': ['addMarkup', 'deleteItem', 'moveMarkup', 'prorateUrenByTariefGroep', 'prorateUrenTotal', 'pushHistory', 'setItems', 'updateDocument', 'updateItem', 'updateTarieven'],
   // Pasting and filling cells: like typing in the grid (useGridEditing), with the question about measurement lines.
   'components/grid/gridCellActions.ts': ['pushHistory', 'updateItems'],
@@ -50,7 +50,7 @@ const STILL_WITHOUT: Record<string, string[]> = {
   'components/ribbon/HomeTab.tsx': ['pushHistory', 'setItems', 'updateDocument'],
   'components/ribbon/OfferteTab.tsx': ['createSnapshot'],
   'components/ribbon/RapportageTab.tsx': ['setPageOrientation', 'setPageSize', 'setReportShowChanges', 'setReportView', 'setSchedule', 'toggleReportShowQuantities', 'updateDocument'],
-  'components/ribbon/SpreadsheetTab.tsx': ['addSubSheet', 'removeSubSheet'],
+  'components/ribbon/SpreadsheetTab.tsx': ['addSubSheet'],
   'components/ribbon/TekstopmaakTab.tsx': ['pushHistory', 'updateItems'],
   'components/settings/SettingsDialog.tsx': ['updateSettings'],
   'components/viewers/PdfViewer.tsx': ['setPdfPage', 'setSchedule', 'updateDocument'],

@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formel eller værdi …",
     "renamePrompt": "Omdøb ark:",
     "deleteConfirm": "Slet dette ark?",
+    "deleteLinked": "Disse rækker får deres mængde fra dette ark. De beholder det nuværende tal, men det ændrer sig ikke længere:",
     "rename": "Omdøb",
     "delete": "Slet",
     "backToBudget": "Tilbage til budgettet"

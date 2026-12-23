@@ -175,7 +175,7 @@ export const commands = [
   ['sheet.get', 'Read a spreadsheet with its cells: what was typed, with a decimal point, and for a number or formula the result (null: it cannot be calculated).', id],
   ['sheet.add', 'Add a spreadsheet of 10 columns and 50 rows. Returns the id.', { name: optional(name) }, changes],
   ['sheet.rename', 'Rename a spreadsheet.', { id: text, name }, changes],
-  ['sheet.remove', 'Remove a spreadsheet. This cannot be taken back.', id, changes],
+  ['sheet.remove', 'Remove a spreadsheet. Rows that take their quantity from it keep the number they have; review.list shows them. sheet.undo with the same id brings it back.', id, changes],
   ['sheet.show', 'Show a spreadsheet; view.showTab goes back to the grid.', id, screen],
   ['sheet.setCells', 'Type in cells, such as {"A1": "Wall", "B1": "2.5", "B2": "=B1*3", "B3": "=SUM(B1:B2)"}. A number has a decimal point. An empty text clears a cell. Returns the cells as sheet.get does.',
     { id: text, cells: { type: 'object', additionalProperties: { type: ['string', 'number'] }, minProperties: 1 } }, changes],
@@ -185,7 +185,7 @@ export const commands = [
   ['sheet.setRowColor', 'Colour a row; without color none.', { id: text, row: about(page, 'As in the cell names: the first is 1.'), color: optional(about({ type: 'string', pattern: '^#[0-9a-fA-F]{6}$' }, 'Such as #ffeeaa.')) }, changes],
   ['sheet.setColumnWidth', 'Set the width of a column in pixels.', { id: text, column: about(text, 'Such as A.'), width: between(40, 2000) }, changes],
   ['sheet.setZoom', 'Zoom a spreadsheet, in percent.', { id: text, zoom: between(50, 200) }, screen],
-  ['sheet.undo', 'Take the last change in a spreadsheet back.', id, changes],
+  ['sheet.undo', 'Take the last change in a spreadsheet back, or its removal.', id, changes],
   ['sheet.redo', 'Do the change in a spreadsheet again.', id, changes],
 
   // Codes, prices and libraries

@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formel eller verdi …",
     "renamePrompt": "Gi arket nytt navn:",
     "deleteConfirm": "Slette dette arket?",
+    "deleteLinked": "Disse radene får mengden sin fra dette arket. De beholder tallet de har nå, men det endrer seg ikke lenger:",
     "rename": "Gi nytt navn",
     "delete": "Slett",
     "backToBudget": "Tilbake til kalkylen"

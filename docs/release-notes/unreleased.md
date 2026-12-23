@@ -8,6 +8,10 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   getalkolom dat geen getal is, zoals `12,5x`, dan blijft de cel bij Enter, Tab
   of een pijltje open, met een rode rand en een korte uitleg. Escape of ergens
   anders klikken zet de oude waarde terug.
+- **Een rekenblad verwijderen** (#271): het rechtermuisknopmenu op de tab van een
+  blad gaat naar boven open. **Verwijderen** viel onder de rand van het venster.
+  De vraag vooraf noemt de regels die hun hoeveelheid uit het blad halen; die
+  houden hun getal. Met Ctrl+Z komt het blad terug.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de

@@ -220,6 +220,7 @@
     "formulaPlaceholder": "Formule of waarde...",
     "renamePrompt": "Hernoem blad:",
     "deleteConfirm": "Dit blad verwijderen?",
+    "deleteLinked": "Deze regels halen hun hoeveelheid uit dit blad. Ze houden het getal van nu, maar dat verandert niet meer mee:",
     "rename": "Hernoemen",
     "delete": "Verwijderen"
   },

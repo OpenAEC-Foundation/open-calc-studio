@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formula ili vrijednost...",
     "renamePrompt": "Preimenuj list:",
     "deleteConfirm": "Izbrisati ovaj list?",
+    "deleteLinked": "Ovi retci uzimaju količinu iz ovog lista. Zadržavaju sadašnji broj, ali se on više neće mijenjati:",
     "rename": "Preimenuj",
     "delete": "Izbriši",
     "backToBudget": "Natrag na troškovnik"

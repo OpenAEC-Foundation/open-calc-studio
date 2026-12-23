@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formule ou valeur…",
     "renamePrompt": "Renommer la feuille :",
     "deleteConfirm": "Supprimer cette feuille ?",
+    "deleteLinked": "Ces lignes prennent leur quantité dans cette feuille. Elles gardent le nombre actuel, mais il ne changera plus :",
     "rename": "Renommer",
     "delete": "Supprimer",
     "backToBudget": "Retour au devis"

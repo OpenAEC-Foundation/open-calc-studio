@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formel oder Wert …",
     "renamePrompt": "Blatt umbenennen:",
     "deleteConfirm": "Dieses Blatt löschen?",
+    "deleteLinked": "Diese Zeilen beziehen ihre Menge aus diesem Blatt. Sie behalten die jetzige Zahl, die sich aber nicht mehr mitändert:",
     "rename": "Umbenennen",
     "delete": "Löschen",
     "backToBudget": "Zurück zur Kalkulation"

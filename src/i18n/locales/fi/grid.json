@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Kaava tai arvo...",
     "renamePrompt": "Nimeä taulukko uudelleen:",
     "deleteConfirm": "Poistetaanko tämä taulukko?",
+    "deleteLinked": "Nämä rivit saavat määränsä tästä taulukosta. Nykyinen luku säilyy, mutta se ei enää muutu mukana:",
     "rename": "Nimeä uudelleen",
     "delete": "Poista",
     "backToBudget": "Takaisin kustannusarvioon"

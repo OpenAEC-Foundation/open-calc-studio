@@ -16,7 +16,7 @@ import {
 } from "./icons";
 import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { currencySymbol } from '@/utils/formatting';
-import { confirmThen } from '@/utils/confirmDialog';
+import { askDeleteSheet } from '@/components/grid/deleteSheet';
 import { colIndexFromLabel, colLabelFromIndex } from '@/services/spreadsheet/formulaRefs';
 import type { SubSheetCell } from '@/types/costModel';
 
@@ -35,11 +35,10 @@ const sheetAction = (detail: string) => {
 
 export default function SpreadsheetTab() {
   const { t } = useTranslation("ribbon");
-  const { t: tGrid } = useTranslation("grid");
   const {
-    subSheets, addSubSheet, removeSubSheet, activeSubSheetId, setActiveSubSheet, setActiveContentTab,
+    subSheets, addSubSheet, activeSubSheetId, setActiveSubSheet, setActiveContentTab,
   } = useAppStoreFields(
-    'subSheets', 'addSubSheet', 'removeSubSheet', 'activeSubSheetId', 'setActiveSubSheet',
+    'subSheets', 'addSubSheet', 'activeSubSheetId', 'setActiveSubSheet',
     'setActiveContentTab',
   );
 
@@ -83,11 +82,7 @@ export default function SpreadsheetTab() {
     setActiveContentTab('spreadsheet');
   };
 
-  // Een verwijderd blad komt niet terug met Ongedaan maken: eerst vragen, net
-  // als het rechtsklikmenu op de bladtab.
-  const deleteSheet = () => {
-    if (activeSubSheetId) confirmThen(tGrid('subsheet.deleteConfirm'), () => removeSubSheet(activeSubSheetId));
-  };
+  const deleteSheet = () => { if (activeSubSheetId) askDeleteSheet(activeSubSheetId); };
 
   return (
     <div className="ribbon-content">

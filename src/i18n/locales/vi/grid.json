@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Công thức hoặc giá trị...",
     "renamePrompt": "Đổi tên trang tính:",
     "deleteConfirm": "Xóa trang tính này?",
+    "deleteLinked": "Các dòng này lấy khối lượng từ trang tính này. Con số hiện tại được giữ lại nhưng sẽ không còn thay đổi theo:",
     "rename": "Đổi tên",
     "delete": "Xóa",
     "backToBudget": "Quay lại dự toán"

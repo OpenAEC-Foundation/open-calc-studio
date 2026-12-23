@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Fórmula ou valor…",
     "renamePrompt": "Mudar o nome da folha:",
     "deleteConfirm": "Eliminar esta folha?",
+    "deleteLinked": "Estas linhas obtêm a quantidade desta folha. Mantêm o número atual, mas este deixa de se alterar:",
     "rename": "Mudar o nome",
     "delete": "Eliminar",
     "backToBudget": "Voltar ao orçamento"

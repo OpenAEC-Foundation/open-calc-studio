@@ -219,6 +219,7 @@
     "formulaPlaceholder": "公式或数值…",
     "renamePrompt": "重命名工作表：",
     "deleteConfirm": "删除此工作表？",
+    "deleteLinked": "以下行的数量取自此工作表。它们会保留当前数值，但不再随之变化：",
     "rename": "重命名",
     "delete": "删除",
     "backToBudget": "返回预算"

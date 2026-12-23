@@ -1039,6 +1039,7 @@ The sheets are saved with the estimate.
 
 - Open them with **Spreadsheets** in the menu on the left, or with **New sheet** on the **Spreadsheet** tab.
 - Each sheet has its own tab at the bottom. Click **+** to add one; right-click a tab to **Rename** or **Delete** it.
+- `Ctrl+Z` brings a deleted sheet back. Rows that took their quantity from that sheet keep the last number; the question beforehand names them.
 - Type values or formulas in the cells. The **Spreadsheet** tab has buttons for bold, alignment, number format, decimals and text size.
 - **Back to estimate** takes you back to the estimate.
 
