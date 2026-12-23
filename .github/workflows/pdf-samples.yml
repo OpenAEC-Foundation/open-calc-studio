@@ -30,7 +30,7 @@ jobs:
           npm --prefix mcp-server run bundle
           npm run build
       - run: npx vitest run src/test/pdfSamples46.test.ts
-      - run: cargo test --manifest-path src-tauri/Cargo.toml --lib reports:: --features tauri/custom-protocol
+      - run: 'cargo test --manifest-path src-tauri/Cargo.toml --lib reports:: --features tauri/custom-protocol'
         continue-on-error: true
       - run: |
           cargo build --manifest-path src-tauri/Cargo.toml --bin render_request_pdf --features tauri/custom-protocol
