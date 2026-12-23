@@ -1,7 +1,7 @@
 {
   "name": "open-calc-studio",
   "private": true,
-  "version": "2026.51.1",
+  "version": "2026.52.0",
   "type": "module",
   "scripts": {
     "dev": "vite",

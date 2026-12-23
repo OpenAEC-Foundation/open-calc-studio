@@ -1,27 +1,67 @@
 # Open Calc Studio — releasehistorie en voorbereiding
 
-Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
-
-`main` heeft versienummer 2026.51.1, maar die versie is nog niet uitgebracht; de
-laatste download is 2026.51.0. Een release van de huidige `main` bevat zowel de
-punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
+Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
 
 ## Nog niet uitgebracht
 
-- **Een fout getal verdwijnt niet meer stil** (#276): typ je iets in een
-  getalkolom dat geen getal is, zoals `12,5x`, dan blijft de cel bij Enter, Tab
-  of een pijltje open, met een rode rand en een korte uitleg. Escape of ergens
-  anders klikken zet de oude waarde terug.
 - **Een rekenblad verwijderen** (#271): het rechtermuisknopmenu op de tab van een
   blad gaat naar boven open. **Verwijderen** viel onder de rand van het venster.
   De vraag vooraf noemt de regels die hun hoeveelheid uit het blad halen; die
   houden hun getal. Met Ctrl+Z komt het blad terug.
+- **Kopiëren en typen in de tabel** (#278): een gekopieerd blok cellen plak je
+  met Ctrl+V ook in het grid; voorheen kwamen de regels terug die je eerder
+  kopieerde. De knop **Kopiëren** zet ook iets klaar voor een ander programma.
+  Naar Excel gaan hele getallen in plaats van afgeronde, en de koppen staan in
+  de taal van de app. Je eerste letter in een lege begroting blijft staan,
+  Backspace opent de cel leeg, en een afgekapte tekst lees je helemaal als je
+  hem aanwijst. Nieuwe toetsen: Ctrl+D voert een waarde door naar beneden,
+  Alt+pijl omhoog of omlaag verplaatst regels.
 - **Eigen recept van een post** (#233): klik met rechts op een post met regels en
   kies **Bewaren als recept…**. Per regel kies je of hij het aantal van de post
   volgt of vast blijft. Zet je het recept in een begroting, dan rekenen de regels
   mee als je het aantal van de post wijzigt; ze hebben een pijltje ↑. Eigen
   recepten staan alleen op deze computer en hun prijzen staan vast op de dag van
   bewaren.
+- **Overzichten voor elk land** (#291): de knop **Projectdocumenten** op het
+  tabblad Rapportage staat er nu bij elke begroting, met de **Middelenlijst**
+  (alle middelen per soort opgeteld), **Grootste posten** (van groot naar klein,
+  met aandeel en opgeteld aandeel) en **Kosten per hoofdstuk** (met het bedrag
+  per m² als het kengetal BVO is ingevuld). Elk overzicht telt op tot de
+  directe kosten. De Spaanse documenten blijven alleen bij Spanje en Mexico.
+- **Eigen sjablonen** (#234): bewaar een begroting als sjabloon en begin er een
+  nieuwe begroting mee. Projectgegevens en koppelingen gaan niet mee.
+- **Met twee mensen in hetzelfde `.ifcx`-bestand** (#250): sloeg een collega het
+  bestand op terwijl jij het open had, dan blijven bij Opslaan die
+  wijzigingen en die van jou allebei staan. Calc meldt dat; open het bestand opnieuw
+  om die van je collega te zien. Veranderden jullie allebei hetzelfde, dan slaat Calc
+  niets op, noemt het de regels en kun je jouw versie onder een andere naam bewaren.
+  Ook `save_budget` in de MCP-server werkt zo.
+
+## 2026.52.0
+
+- **Opslaan als `.ifcx`** wordt niet meer geweigerd als je een regel boven een
+  regel met dezelfde naam zet.
+- **Je werk blijft bewaard:** Ctrl+S en Ctrl+N nemen de cel mee die je nog aan het
+  typen bent, een verwijderde variant komt met Ongedaan maken terug met haar
+  rijen, en een los venster terugzetten vraagt eerst of je wilt opslaan.
+- **Bedragen:** een post met indirecte kosten volgt een nieuw aantal, geplakte
+  arbeid neemt meteen het uurloon van deze begroting, en een geplakte rij komt in
+  de gekozen variant.
+- **Offerte, inschrijfstaat en PDF's:** de offerteprijs telt ook posten buiten een
+  hoofdstuk mee, en de inschrijfstaat via de browser toont geen rekenregels met
+  inkoopprijzen meer.
+- **Exports** bevatten alleen de gekozen variant en de prijzen die je getypt hebt.
+  De knop Excel op het tabblad Rapporten werkt weer.
+- **Overal dezelfde rijen als de tabel** (#277): zoeken en vervangen,
+  eigenschappen, statusbalk en verwijderen rekenen met de gekozen variant.
+- **Import** meldt nu bij meer formaten welke bedragen en opslagen niet te lezen
+  waren, in plaats van ze stil op 0 te zetten.
+- **Een beschadigd bestand** waarin twee rijen onder elkaar hangen, laat het
+  programma niet meer vastlopen.
+- **Een fout getal verdwijnt niet meer stil** (#276): typ je iets in een
+  getalkolom dat geen getal is, zoals `12,5x`, dan blijft de cel bij Enter, Tab
+  of een pijltje open, met een rode rand en een korte uitleg. Escape of ergens
+  anders klikken zet de oude waarde terug.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de
@@ -55,12 +95,6 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   de begroting erbij krijgen. Een beschadigd bestand geeft een fout in plaats van
   een lege begroting. De knop voor het gedeelde kostenprofiel heet nu
   **Download uittreksel (OpenAEC IFCX)**, want daar staat niet alles in.
-- **Met twee mensen in hetzelfde `.ifcx`-bestand** (#250): sloeg een collega het
-  bestand op terwijl jij het open had, dan blijven bij Opslaan die
-  wijzigingen en die van jou allebei staan. Calc meldt dat; open het bestand opnieuw
-  om die van je collega te zien. Veranderden jullie allebei hetzelfde, dan slaat Calc
-  niets op, noemt het de regels en kun je jouw versie onder een andere naam bewaren.
-  Ook `save_budget` in de MCP-server werkt zo.
 - **Schemaversie zichtbaar** (#222): **Bestand › Over** toont welke versie van het
   IFCX-schema het programma gebruikt, en **Recente bestanden** de versie van elk
   `.ifcx`-bestand. Bij een bestand met een nieuwere versie vraagt het programma
@@ -107,19 +141,13 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   het vinkje in Rapportage. Een nieuwe begroting begint met de opslagen die
   daar gebruikelijk zijn, en Mexico krijgt 16 % IVA. In **Uren & opslagen** zet
   je één percentage indirecte kosten op alle posten.
-- **Annuleren doet in de desktop-app weer niets:** bij een vraag als "Dit blad
+- **Annuleren annuleert weer in de desktop-app:** bij een vraag als "Dit blad
   verwijderen?" ging het programma na Annuleren toch door. Dat gold voor
   hoofdstukken en posten verwijderen in de structuurboom, meetregels, bladen,
   varianten, PDF-metingen, eigen prijsbibliotheken en het land van de begroting.
 - **Open in nieuw venster op Linux** (#218): werkt nu ook voor een begroting die
   nog niet is opgeslagen; er gebeurde niets. Op elk systeem krijgt zo'n venster
   een eigen bestand, ook als een eerdere begroting dezelfde naam had.
-- **Overzichten voor elk land** (#291): de knop **Projectdocumenten** op het
-  tabblad Rapportage staat er nu bij elke begroting, met de **Middelenlijst**
-  (alle middelen per soort opgeteld), **Grootste posten** (van groot naar klein,
-  met aandeel en opgeteld aandeel) en **Kosten per hoofdstuk** (met het bedrag
-  per m² als het kengetal BVO is ingevuld). Elk overzicht telt op tot de
-  directe kosten. De Spaanse documenten blijven alleen bij Spanje en Mexico.
 - **Kolom Verrekenbaarheid voluit:** in het raster (UI-1) heette de kolom met
   V/A/N/F "Verr." en was hij zo smal dat je alleen "V…" zag. De kop staat nu
   voluit, in elke taal, en de kolom is standaard breed genoeg.
@@ -136,14 +164,6 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   andere taal voorlopig in het Engels (voorheen altijd Nederlands met Engelse
   meldingen). Een variant heet nu naar wat er anders is, bijvoorbeeld
   "Balkhoogte 221 mm", of "Standaardmaten".
-- **Kopiëren en typen in de tabel** (#278): een gekopieerd blok cellen plak je
-  met Ctrl+V ook in het grid; voorheen kwamen de regels terug die je eerder
-  kopieerde. De knop **Kopiëren** zet ook iets klaar voor een ander programma.
-  Naar Excel gaan hele getallen in plaats van afgeronde, en de koppen staan in
-  de taal van de app. Je eerste letter in een lege begroting blijft staan,
-  Backspace opent de cel leeg, en een afgekapte tekst lees je helemaal als je
-  hem aanwijst. Nieuwe toetsen: Ctrl+D voert een waarde door naar beneden,
-  Alt+pijl omhoog of omlaag verplaatst regels.
 - **Vijf oefeningen in Help** (#171): je eerste begroting, meten, de
   prijsbibliotheek, uren en opslagen, en de offerte. Je doet de stappen zelf in
   een aparte oefenbegroting; **Laat zien** doet een stap voor je. Openen gaat met
@@ -178,7 +198,7 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   mag worden.
 - **Opslaan als** maakt geen `.ifcCalc.ifcCalc` meer.
 
-## 2026.51.1: kostenrecepten, bekende fouten en rapporten
+### 2026.52.0: kostenrecepten, bekende fouten en rapporten
 
 - **Kostenrecept in de app:** de knop **Kostenrecept** op het tabblad Begroting
   rekent de kosten van één bouwdeel uit zijn maten en zet het als post met
