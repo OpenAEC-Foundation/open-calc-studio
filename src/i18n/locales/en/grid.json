@@ -383,7 +383,6 @@
     "onlySelected": "Only selected elements ({{count}})",
     "empty": "This project has no work activities yet.",
     "noMatch": "Nothing found.",
-    "newHere": "New in this estimate",
     "fromModel": "Follows the model link",
     "elements": "Elements ({{count}})",
     "planning": "Planning",

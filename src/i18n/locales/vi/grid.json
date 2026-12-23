@@ -383,7 +383,6 @@
     "onlySelected": "Chỉ các cấu kiện đã chọn ({{count}})",
     "empty": "Dự án này chưa có công việc nào.",
     "noMatch": "Không tìm thấy gì.",
-    "newHere": "Mới trong dự toán này",
     "fromModel": "Theo liên kết với mô hình",
     "elements": "Cấu kiện ({{count}})",
     "planning": "Tiến độ",

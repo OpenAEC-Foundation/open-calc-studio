@@ -383,7 +383,6 @@
     "onlySelected": "Csak a kijelölt elemek ({{count}})",
     "empty": "Ebben a projektben még nincsenek munkák.",
     "noMatch": "Nincs találat.",
-    "newHere": "Új ebben a költségvetésben",
     "fromModel": "A modellkapcsolatot követi",
     "elements": "Elemek ({{count}})",
     "planning": "Ütemterv",

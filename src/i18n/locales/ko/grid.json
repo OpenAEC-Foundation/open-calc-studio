@@ -383,7 +383,6 @@
     "onlySelected": "선택한 부재만({{count}})",
     "empty": "이 프로젝트에는 아직 작업이 없습니다.",
     "noMatch": "찾은 항목이 없습니다.",
-    "newHere": "이 견적에서 새로 추가됨",
     "fromModel": "모델 연결을 따름",
     "elements": "부재({{count}})",
     "planning": "공정표",

@@ -53,7 +53,7 @@ export function LinkWorkDialog({ rowId, onClose }: { rowId: string; onClose: () 
   /** De naam van een nieuwe werkzaamheid; `null` zolang er een uit de lijst wordt gekozen. */
   const [name, setName] = useState<string | null>(null);
 
-  const sourceOf = (work: ProjectWork) => (work.source === 'file' ? doc?.fileName ?? '' : t(work.source === 'new' ? 'grid:work.newHere' : 'grid:work.fromModel'));
+  const sourceOf = (work: ProjectWork) => (work.source === 'model' ? t('grid:work.fromModel') : work.source === 'file' && doc ? doc.fileName : 'Open Calc Studio');
   const shown = filterWorks(works, search, sourceOf, onlySelected ? selectedElements : undefined);
   const chosen = shown.find((work) => work.id === workId);
   const elements = part && chosen && part.length < chosen.elements.length ? part : undefined;

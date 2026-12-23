@@ -383,7 +383,6 @@
     "onlySelected": "Només els elements seleccionats ({{count}})",
     "empty": "Aquest projecte encara no té activitats.",
     "noMatch": "No s'ha trobat res.",
-    "newHere": "Nova en aquest pressupost",
     "fromModel": "Segueix l'enllaç amb el model",
     "elements": "Elements ({{count}})",
     "planning": "Planificació",

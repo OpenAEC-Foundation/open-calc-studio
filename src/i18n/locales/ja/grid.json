@@ -383,7 +383,6 @@
     "onlySelected": "選択した部材のみ（{{count}}）",
     "empty": "このプロジェクトにはまだ作業がありません。",
     "noMatch": "見つかりませんでした。",
-    "newHere": "この積算で新規作成",
     "fromModel": "モデルのリンクに従う",
     "elements": "部材（{{count}}）",
     "planning": "工程",

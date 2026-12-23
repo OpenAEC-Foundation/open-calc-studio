@@ -383,7 +383,6 @@
     "onlySelected": "Doar elementele selectate ({{count}})",
     "empty": "Acest proiect nu are încă lucrări.",
     "noMatch": "Nu s-a găsit nimic.",
-    "newHere": "Nouă în acest deviz",
     "fromModel": "Urmează legătura cu modelul",
     "elements": "Elemente ({{count}})",
     "planning": "Planificare",

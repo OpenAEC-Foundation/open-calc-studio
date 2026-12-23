@@ -383,7 +383,6 @@
     "onlySelected": "Yalnızca seçili elemanlar ({{count}})",
     "empty": "Bu projede henüz iş yok.",
     "noMatch": "Hiçbir şey bulunamadı.",
-    "newHere": "Bu keşifte yeni",
     "fromModel": "Model bağlantısını izler",
     "elements": "Elemanlar ({{count}})",
     "planning": "İş programı",

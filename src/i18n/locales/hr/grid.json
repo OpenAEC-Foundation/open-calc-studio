@@ -383,7 +383,6 @@
     "onlySelected": "Samo odabrani elementi ({{count}})",
     "empty": "Ovaj projekt još nema aktivnosti.",
     "noMatch": "Ništa nije pronađeno.",
-    "newHere": "Nova u ovom troškovniku",
     "fromModel": "Prati poveznicu s modelom",
     "elements": "Elementi ({{count}})",
     "planning": "Vremenski plan",

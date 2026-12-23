@@ -383,7 +383,6 @@
     "onlySelected": "Alleen geselecteerde bouwdelen ({{count}})",
     "empty": "Dit project heeft nog geen werkzaamheden.",
     "noMatch": "Niets gevonden.",
-    "newHere": "Nieuw in deze begroting",
     "fromModel": "Volgt de modelkoppeling",
     "elements": "Bouwdelen ({{count}})",
     "planning": "Planning",

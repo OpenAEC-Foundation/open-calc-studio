@@ -383,7 +383,6 @@
     "onlySelected": "Nur ausgewählte Bauteile ({{count}})",
     "empty": "Dieses Projekt hat noch keine Arbeiten.",
     "noMatch": "Nichts gefunden.",
-    "newHere": "Neu in dieser Kalkulation",
     "fromModel": "Folgt der Modellverknüpfung",
     "elements": "Bauteile ({{count}})",
     "planning": "Terminplan",

@@ -383,7 +383,6 @@
     "onlySelected": "Solo elementos seleccionados ({{count}})",
     "empty": "Este proyecto aún no tiene actividades.",
     "noMatch": "No se ha encontrado nada.",
-    "newHere": "Nueva en este presupuesto",
     "fromModel": "Sigue el vínculo con el modelo",
     "elements": "Elementos ({{count}})",
     "planning": "Planificación",

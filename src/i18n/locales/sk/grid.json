@@ -383,7 +383,6 @@
     "onlySelected": "Iba vybrané prvky ({{count}})",
     "empty": "Tento projekt zatiaľ nemá žiadne činnosti.",
     "noMatch": "Nič sa nenašlo.",
-    "newHere": "Nová v tomto rozpočte",
     "fromModel": "Riadi sa väzbou na model",
     "elements": "Prvky ({{count}})",
     "planning": "Harmonogram",

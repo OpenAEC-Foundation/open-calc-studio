@@ -383,7 +383,6 @@
     "onlySelected": "Hanya elemen yang dipilih ({{count}})",
     "empty": "Proyek ini belum memiliki pekerjaan.",
     "noMatch": "Tidak ada yang ditemukan.",
-    "newHere": "Baru di estimasi ini",
     "fromModel": "Mengikuti tautan model",
     "elements": "Elemen ({{count}})",
     "planning": "Jadwal",

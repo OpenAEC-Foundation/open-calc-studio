@@ -383,7 +383,6 @@
     "onlySelected": "Bare valgte bygningsdeler ({{count}})",
     "empty": "Dette prosjektet har ingen aktiviteter ennå.",
     "noMatch": "Ingenting funnet.",
-    "newHere": "Ny i denne kalkylen",
     "fromModel": "Følger modellkoblingen",
     "elements": "Bygningsdeler ({{count}})",
     "planning": "Fremdriftsplan",

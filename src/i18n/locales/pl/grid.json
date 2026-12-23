@@ -383,7 +383,6 @@
     "onlySelected": "Tylko wybrane elementy ({{count}})",
     "empty": "W tym projekcie nie ma jeszcze robót.",
     "noMatch": "Nic nie znaleziono.",
-    "newHere": "Nowa w tym kosztorysie",
     "fromModel": "Zgodna z powiązaniem z modelem",
     "elements": "Elementy ({{count}})",
     "planning": "Harmonogram",

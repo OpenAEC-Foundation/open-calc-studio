@@ -383,7 +383,6 @@
     "onlySelected": "Kun valgte bygningsdele ({{count}})",
     "empty": "Dette projekt har endnu ingen aktiviteter.",
     "noMatch": "Intet fundet.",
-    "newHere": "Ny i denne kalkulation",
     "fromModel": "Følger modelforbindelsen",
     "elements": "Bygningsdele ({{count}})",
     "planning": "Tidsplan",
