@@ -24,6 +24,10 @@ path = "src/bin/gen_pdf.rs"
 name = "render_view_pdf"
 path = "src/bin/render_view_pdf.rs"
 
+[[bin]]
+name = "render_request_pdf"
+path = "src/bin/render_request_pdf.rs"
+
 [lib]
 name = "app_lib"
 crate-type = ["cdylib", "staticlib", "rlib"]
