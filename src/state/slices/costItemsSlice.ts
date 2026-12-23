@@ -741,8 +741,10 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     // Reject if target is a descendant of any moving item
     const isDescendantOf = (candidateId: string, ancestorId: string): boolean => {
       let cur = byId.get(candidateId);
-      while (cur?.parentId) {
+      const seen = new Set<string>(); // cycle guard
+      while (cur?.parentId && !seen.has(cur.id)) {
         if (cur.parentId === ancestorId) return true;
+        seen.add(cur.id);
         cur = byId.get(cur.parentId);
       }
       return false;

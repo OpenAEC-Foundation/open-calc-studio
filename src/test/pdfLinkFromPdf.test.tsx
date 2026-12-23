@@ -134,6 +134,16 @@ it('shows which rows are linked to a measurement, max two then +n, and marks the
   expect(option('Masonry')!.textContent).not.toContain(tr('pdf.linked'));
 });
 
+it('opens when two rows are each other\'s parent; those rows show no chapter', async () => {
+  const parent: Record<string, string> = { [wall]: floor, [floor]: wall };
+  useAppStore.setState(s => ({ items: s.items.map(i => parent[i.id] ? { ...i, parentId: parent[i.id] } : i) }));
+  await render();
+  await openPicker();
+  expect(option('Brick wall')!.querySelector('.pdf-link-chapter')).toBeNull();
+  expect(option('Floor screed')!.querySelector('.pdf-link-chapter')).toBeNull();
+  expect(option('Roof tiles')!.querySelector('.pdf-link-chapter')?.textContent).toContain('Shell');
+});
+
 it('read-only view shows the linked rows but no link button', async () => {
   useAppStore.getState().updateItem(wall, 'quantityLink', { source: 'pdf', measurementId: 'm-len', kind: 'length' });
   await render(true);
