@@ -89,7 +89,7 @@ describe('copy and paste', () => {
     expect(childrenOf(post)).toEqual(['A', 'B', 'C']); // geen regel erbij
     expect(item(b)).toMatchObject({ quantity: 1.23456, normUnitPrice: 1234.5, description: 'B' });
     expect(steps()).toBe(1);
-    await act(async () => { s().undo(); });
+    await act(async () => { s().setItems(s().undo()!); });
     expect(item(b)).toMatchObject({ quantity: 2, normUnitPrice: 20 });
   });
 
