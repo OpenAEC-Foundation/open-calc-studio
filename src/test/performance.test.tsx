@@ -90,7 +90,7 @@ describe('herberekenen', () => {
     expect(changedIds(before, store().items)).toEqual(['a1']);
     const edited = store().items.find((i) => i.id === 'a1')!;
     expect(edited.notes).toBe('navragen');
-    expect(edited.history?.at(-1)).toMatchObject({ field: 'notes' });
+    expect(edited.history?.slice(-1)[0]).toMatchObject({ field: 'notes' });
     expect(store().documents.find((d) => d.id === 'doc')!.isModified).toBe(true);
     expect(store().undo()!.find((i) => i.id === 'a1')!.notes).toBe('');
   });
