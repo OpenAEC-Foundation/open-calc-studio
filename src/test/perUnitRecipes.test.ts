@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { CostItem } from '@/types/costModel';
 import { computeKostprijsBreakdown, recalculateItems } from '@/services/calculation/calculator';
+import { applyIndirectCosts } from '@/services/calculation/indirectCosts';
 import { keepChangedQuantities } from '@/services/calculation/perUnitQuantity';
 import { generateIfcCostFile } from '@/services/ifc/ifcCostGenerator';
 import { parseIfcCostFile } from '@/services/ifc/ifcCostParser';
@@ -9,6 +10,7 @@ import { getQuantityOrigin } from '@/services/quantity/quantityOrigin';
 import { evaluateRecipe, recipeEstimateItems, recipeFromPost, validateRecipe } from '@/services/recipes';
 import { createDefaultItem } from '@/state/slices/costItemsSlice';
 import { useAppStore } from '@/state/appStore';
+import { freshEstimate, run } from './commandsHelper';
 
 const TARIEVEN = { A: 60, B: 43, C: 82 };
 const row = (id: string, parentId: string | null, rowType: CostItem['rowType'], fields: Partial<CostItem> = {}): CostItem =>
@@ -197,6 +199,27 @@ describe('regels volgen het aantal van hun post (#233)', () => {
     const origin = getQuantityOrigin(find('bekisting'), { schedule: store().schedule, items: store().items } as never);
     expect(origin).toMatchObject({ source: 'post', value: 15, unit: 'm²', unitMismatch: false });
     expect(getQuantityOrigin(find('aanvoer'), { schedule: store().schedule, items: store().items } as never).source).toBe('manual');
+  });
+
+  it('indirecte kosten blijven het percentage van de meegeschaalde regels', () => {
+    const before = post().total;
+    store().setItems(applyIndirectCosts(store().items, 5));
+    expect(post().total).toBeCloseTo(before * 1.05, 8);
+    store().updateItem(post().id, 'quantity', 50);
+    expect(find('bekisting').quantity).toBe(30);
+    expect(post().total).toBeCloseTo(((before - 350) * 2 + 350) * 1.05, 8);
+  });
+
+  it('ook via de opdrachten van #236: de regels volgen, en een regel onder een andere post houdt zijn aantal', async () => {
+    const items = store().items;
+    freshEstimate();
+    store().setItems([row('ander', null, 'begrotingspost', { quantity: 3, unit: 'm' }), ...items]);
+    const id = items.find((i) => i.rowType === 'begrotingspost')!.id;
+    await run('row.set', { id, values: { quantity: 50 } });
+    expect([find('bekisting').quantity, find('aanvoer').quantity]).toEqual([30, 1]);
+    expect((await run('row.get', { id: find('bekisting').id })).quantitySource).toBe('item');
+    await run('row.move', { ids: [find('bekisting').id], targetId: 'ander', position: 'last' });
+    expect([find('bekisting').parentId, find('bekisting').quantity, find('bekisting').quantityPerParent]).toEqual(['ander', 30, undefined]);
   });
 
   it('een koppeling wint van de verhouding', () => {

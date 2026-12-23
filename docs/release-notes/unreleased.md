@@ -4,6 +4,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Eigen recept van een post** (#233): klik met rechts op een post met regels en
+  kies **Bewaren als recept…**. Per regel kies je of hij het aantal van de post
+  volgt of vast blijft. Zet je het recept in een begroting, dan rekenen de regels
+  mee als je het aantal van de post wijzigt; ze hebben een pijltje ↑. Eigen
+  recepten staan alleen op deze computer en hun prijzen staan vast op de dag van
+  bewaren.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de

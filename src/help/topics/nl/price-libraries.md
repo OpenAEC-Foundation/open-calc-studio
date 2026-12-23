@@ -64,9 +64,11 @@ Heb je een post die je vaker gebruikt, bijvoorbeeld in een moederbegroting, bewa
 
 1. Klik met rechts op de post en kies **Bewaren als recept…**. Dit staat er alleen bij een post met regels.
 2. Kies per regel of hij meerekent. **Per m** (de eenheid van de post) rekent mee met het aantal; **Vast** blijft gelijk, zoals een eenmalige aanvoer.
-3. Klik op **Opslaan**. Het recept staat nu bij **Eigen recepten** in het venster **Kostenrecept**, op deze computer. Een recept met dezelfde naam wordt vervangen.
+3. Klik op **Opslaan**. Het recept staat nu bij **Eigen recepten** in het venster **Kostenrecept**. Een recept met dezelfde naam wordt vervangen.
 
-De prijzen zijn die van de dag waarop je het recept bewaart; het venster toont die datum. Een procentregel gaat mee als bedrag. Codes, notities, tekstregels en een laag btw-tarief gaan niet mee; controleer het btw-tarief na het invoegen.
+Eigen recepten staan alleen op deze computer, niet in het begrotingsbestand. Op een andere computer gebruiken? Exporteer het recept en importeer het daar.
+
+De prijzen staan vast op de dag waarop je het recept bewaart; het venster toont die datum. Wijzigt een prijs later, bewaar de post dan opnieuw onder dezelfde naam. Alleen arbeid met een tariefgroep rekent met het uurtarief van de begroting waarin je het recept zet. Een procentregel gaat mee als bedrag. Codes, notities, tekstregels en een laag btw-tarief gaan niet mee; controleer het btw-tarief na het invoegen.
 
 Zet je het recept in een begroting, dan volgen de regels het aantal van de post. Ze hebben een pijltje ↑. Verander je 25 m in 50 m, dan verdubbelen ze; regels op **Vast** blijven gelijk. Typ je zelf een ander aantal in een regel, dan volgt die regel niet meer. De regels van de meegeleverde recepten volgen niet; voeg zo'n recept opnieuw in als de maten veranderen.
 
