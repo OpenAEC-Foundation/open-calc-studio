@@ -4,7 +4,10 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
-Nog niets.
+- **Rekendienst (API) voor de SuperCloud** (#273): werkt nu ook op ARM-servers,
+  zegt bij onvolledige invoer wat er ontbreekt, en telt bij een gekozen variant
+  alleen die variant mee, net als het programma. Standaard nu hoogstens 2 MB per
+  verzoek en 2 berekeningen tegelijk; beide zijn in te stellen.
 
 ## 2026.52.0
 
