@@ -15,18 +15,6 @@ use super::{CostItem, NumberFormat, ReportRequest};
 //
 // Getallen, bedragen en datums lopen via `request.number_format` (numfmt.rs).
 
-#[allow(dead_code)]
-fn today_str() -> String {
-    let now = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .unwrap_or_default()
-        .as_secs();
-    let days = now / 86400;
-    let y = 1970 + (days * 400 / 146097);
-    // Simplified date formatting
-    format!("{:04}", y)
-}
-
 /// Titel van de rapportview in de rapporttaal (Nederlands zonder labels).
 fn view_title(request: &ReportRequest) -> &str {
     // Spaanse projectdocumenten (#161) brengen hun titel in de rapporttaal mee.

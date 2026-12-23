@@ -15,8 +15,6 @@ on:
         type: string
         default: all
         required: false
-  push:
-    branches: [codex/signed-test-builds]
 
 # Signing only runs for explicitly dispatched/trusted branch builds and releases,
 # never for pull_request_target or unreviewed fork code.
