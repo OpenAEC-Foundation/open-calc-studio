@@ -1,5 +1,5 @@
 //! What the page may read and write on Linux and macOS, asked of the real file plugin with the real capability file
-//! (issue 218). There the app-data folder is also the folder that `fs:default` closes, and on Linux it is a hidden one.
+//! (issue 218). On Linux the app-data folder is in a hidden one, which "**" in the file scope skips.
 
 use std::path::{Path, PathBuf};
 use tauri::{
