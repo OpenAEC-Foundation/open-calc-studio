@@ -1,6 +1,6 @@
 import { APP_VERSION } from './version.js';
 import { createHttpMcp } from './httpTransport';
-import { registerAppTools } from './appTools';
+import { desktopRequest, registerAppTools } from './appTools';
 import { desktopAuthorization } from './desktopKey';
 import { registerCalcTools } from './calcTools';
 import { registerRecipeTools } from './recipeTools';
@@ -74,7 +74,7 @@ const REPO_ROOT = resolve(__dirname, "..", "..");
 // WebSocket Bridge to Tauri App (ws://127.0.0.1:9741)
 // ===========================================================================
 
-const WS_BRIDGE_PORT = 9741;
+const WS_BRIDGE_PORT = Number(process.env.OCS_BRIDGE_PORT ?? 9741);
 const WS_BRIDGE_URL = `ws://127.0.0.1:${WS_BRIDGE_PORT}`;
 let wsBridge: WebSocket | null = null;
 let wsReconnectTimer: ReturnType<typeof setTimeout> | null = null;
@@ -118,18 +118,60 @@ function scheduleReconnect() {
   }, 5000);
 }
 
-/** Send a mutation to the Tauri app via WebSocket (fire-and-forget). */
-function sendBridgeMutation(action: string, data: Record<string, unknown> = {}) {
-  if (process.env.OCS_DISABLE_BRIDGE === '1') return;
+/** Changes that are not about the rows, sheets or project data of the open budget. */
+const NOT_FOR_THE_BUDGET = new Set(['open_budget', 'add_document', 'switch_document', 'remove_document',
+  'add_resource', 'update_resource', 'remove_resource', 'set_resource_library', 'import_nsx']);
+/** One change at a time, in the order they were made. */
+let bridgeQueue: Promise<unknown> = Promise.resolve();
+
+/**
+ * Send a change to the app and wait until it is made there. Throws with the reason when the app refuses it.
+ * False: the app is not running or does not have this budget, so the change is only made here.
+ */
+function sendBridgeMutation(action: string, data: Record<string, unknown> = {}, documentId?: string): Promise<boolean> {
+  if (process.env.OCS_DISABLE_BRIDGE === '1') return Promise.resolve(false);
   if (!wsBridge || wsBridge.readyState !== WebSocket.OPEN) {
     // Try to connect for future mutations
     connectBridge();
-    return;
+    return Promise.resolve(false);
   }
+  if (currentBudget && !NOT_FOR_THE_BUDGET.has(action)) {
+    documentId = currentBudget.documentId;
+    if (!documentId) return Promise.resolve(false);
+  }
+  const sent = bridgeQueue.then(() => deliverMutation(action, data, documentId));
+  bridgeQueue = sent.catch(() => {});
+  return sent;
+}
+
+async function deliverMutation(action: string, data: Record<string, unknown>, documentId?: string): Promise<boolean> {
   try {
-    wsBridge.send(JSON.stringify({ action, data }));
+    await desktopRequest('mcp.mutate', { action, data, documentId });
+    return true;
   } catch (e) {
-    console.error("[MCP Bridge] Send error:", e);
+    // An app from before mcp.mutate only takes changes without an answer.
+    if (e instanceof Error && e.message.includes('Unknown action: mcp.mutate')) {
+      wsBridge?.send(JSON.stringify({ action, data }));
+      return true;
+    }
+    // fetch could not reach the app at all.
+    if (e instanceof TypeError) {
+      console.error("[MCP Bridge] Send error:", e);
+      return false;
+    }
+    throw e;
+  }
+}
+
+/** Send the rows after an edit. When the app refuses them the edit is undone here too, so trying again does not add a row twice. */
+async function sendRows(): Promise<void> {
+  const b = req();
+  try {
+    await sendBridgeMutation('set_items', { items: b.items });
+    if (b.documentId) b.rowsInApp = JSON.stringify(b.items);
+  } catch (e) {
+    if (b.rowsInApp) b.items = JSON.parse(b.rowsInApp);
+    throw e;
   }
 }
 
@@ -857,6 +899,10 @@ let currentBudget: {
   project: ProjectFile;
   items: CostItem[];
   schedule: CostSchedule;
+  /** The tab in the app with this budget; absent when the app does not have it. */
+  documentId?: string;
+  /** The rows (JSON) before the edit that is being made. */
+  rowsInApp?: string;
 } | null = null;
 
 function req() {
@@ -1069,13 +1115,17 @@ server.tool("open_budget", "Open a budget file and load it into memory. Supports
 
     // Push full budget to Tauri app
     const { schedule: _schedule, items: _items, resourceLibrary: _library, ...rest } = project;
-    sendBridgeMutation("open_budget", { schedule: project.schedule, items, fileName: project.schedule.name || project.schedule.projectName || basename(p), filePath: nativePath || null, project: rest });
+    const notInApp: string[] = [];
+    try {
+      await openInApp({ schedule: project.schedule, items, fileName: project.schedule.name || project.schedule.projectName || basename(p), filePath: nativePath || null, project: rest });
+    } catch (e) { notInApp.push(`Not opened in the app: ${(e as Error).message}`); }
 
     return ok({
       success: true, filePath: p,
       name: project.schedule.name, projectName: project.schedule.projectName,
       itemCount: items.length, chapterCount: chapters.length, chapters,
-      grandTotal: bd.aanneemsomAfgerond, kostprijs: bd.kostprijs, warnings,
+      grandTotal: bd.aanneemsomAfgerond, kostprijs: bd.kostprijs,
+      openInApp: !!currentBudget.documentId, warnings: [...warnings, ...notInApp],
     });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -1087,7 +1137,7 @@ server.tool("apply_gaeb_x84", "Apply prices from a GAEB X84 offer to the matchin
     const b = req();
     const merged = applyGaebX84(readFileSync(resolve(filePath), 'utf-8'), b.items);
     b.items = recalculateItems(merged.items, effectiveTarieven(b.schedule), b.schedule?.priceRounding, b.schedule?.measurementDecimals);
-    sendBridgeMutation('set_items', { items: b.items });
+    await sendRows();
     return ok({ success: true, pricedCount: merged.pricedCount, warnings: merged.warnings });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -1166,7 +1216,7 @@ server.tool("add_item", "Add a cost item (begrotingspost, bewakingspost, or rege
     doRecalc();
 
     // Push full state to Tauri app (simplest approach for correct recalculation)
-    sendBridgeMutation("set_items", { items: b.items });
+    await sendRows();
 
     return ok({ success: true, item: itemSummary(b.items.find(i => i.id === item.id)!) });
   } catch (e: unknown) { return err((e as Error).message); }
@@ -1216,7 +1266,7 @@ server.tool("update_item", "Update a cost item by ID", {
     doRecalc();
 
     // Push full state to Tauri app
-    sendBridgeMutation("set_items", { items: b.items });
+    await sendRows();
 
     return ok({ success: true, item: itemSummary(b.items.find(i => i.id === id)!) });
   } catch (e: unknown) { return err((e as Error).message); }
@@ -1240,7 +1290,7 @@ server.tool("remove_item", "Remove a cost item and all its descendants", {
     doRecalc();
 
     // Push full state to Tauri app
-    sendBridgeMutation("set_items", { items: b.items });
+    await sendRows();
 
     return ok({ success: true, removedCount: rm.size, removedIds: [...rm] });
   } catch (e: unknown) { return err((e as Error).message); }
@@ -1306,7 +1356,7 @@ server.tool("set_staart", "Set staartkosten (tail costs / markups). Use preset='
     }
 
     doRecalc();
-    sendBridgeMutation("set_items", { items: b.items });
+    await sendRows();
 
     const staartItems = b.items.filter(i => i.rowType.startsWith('staart_'));
     return ok({
@@ -1347,7 +1397,7 @@ server.tool("add_chapter", "Add a chapter (hoofdstuk) to the budget", {
     doRecalc();
 
     // Push full state to Tauri app
-    sendBridgeMutation("set_items", { items: b.items });
+    await sendRows();
 
     return ok({ success: true, chapter: itemSummary(b.items.find(i => i.id === item.id)!) });
   } catch (e: unknown) { return err((e as Error).message); }
@@ -1443,7 +1493,7 @@ server.tool("recalculate", "Recalculate all totals, staartkosten, and hierarchic
     const bd = getStaartBreakdown(req().items);
 
     // Push full state to Tauri app
-    sendBridgeMutation("set_items", { items: req().items });
+    await sendRows();
 
     return ok({ success: true, grandTotal: bd.aanneemsomAfgerond, kostprijs: bd.kostprijs, breakdown: bd });
   } catch (e: unknown) { return err((e as Error).message); }
@@ -1487,14 +1537,9 @@ server.tool("update_schedule", "Update schedule/project metadata", {
     if (changes.winstRisico !== undefined) { const w = b.items.find(i => i.rowType === 'staart_wr'); if (w) w.staartPercentage = changes.winstRisico; }
     doRecalc();
 
-    // Push schedule and items to Tauri app
-    sendBridgeMutation("update_schedule", {
-      name: s.name, projectName: s.projectName, projectNumber: s.projectNumber,
-      client: s.client, author: s.author, description: s.description,
-      algemeneKosten: s.algemeneKosten, winstRisico: s.winstRisico,
-      uitvoeringskosten: s.uitvoeringskosten,
-    });
-    sendBridgeMutation("set_items", { items: b.items });
+    // Push items and the changed fields to Tauri app; the other fields may be changed there
+    await sendRows();
+    await sendBridgeMutation("update_schedule", changes);
 
     return ok({
       success: true,
@@ -1640,7 +1685,7 @@ server.tool("create_budget_structure", "Create a complete hierarchical budget st
     }
 
     doRecalc();
-    sendBridgeMutation("set_items", { items: b.items });
+    await sendRows();
 
     const bd = getStaartBreakdown(b.items);
     return ok({
@@ -1753,7 +1798,7 @@ server.tool("import_uittrekstaat", "Parse a tab-separated quantity takeoff table
     }
 
     doRecalc();
-    sendBridgeMutation("set_items", { items: b.items });
+    await sendRows();
 
     const bd = getStaartBreakdown(b.items);
     return ok({
@@ -2009,6 +2054,17 @@ function ensureShadowFromBudget() {
   shadow.activeSheetId = spreadsheets?.activeSheetId ?? (carry ? shadow.activeSheetId : null);
 }
 
+/** Open the current budget as a new tab in the app; from then on every change names that tab. */
+async function openInApp(data: { fileName: string; filePath?: string | null } & Record<string, unknown>): Promise<void> {
+  const b = req();
+  const documentId = crypto.randomUUID();
+  if (!await sendBridgeMutation('open_budget', data, documentId)) return;
+  b.documentId = documentId;
+  b.rowsInApp = JSON.stringify(b.items);
+  shadow.documents.push({ id: documentId, fileName: data.fileName, filePath: data.filePath ?? null, isModified: false });
+  shadow.activeDocumentId = documentId;
+}
+
 // ===========================================================================
 // New tools: Spreadsheet (sub-sheets)
 // ===========================================================================
@@ -2021,9 +2077,9 @@ server.tool("add_sheet", "Create a new spreadsheet (sub-sheet/deelberekening). R
     const id = crypto.randomUUID();
     const sheetName = name || `Blad ${shadow.sheets.length + 1}`;
     const sheet: SubSheet = { id, name: sheetName, columns: 10, rows: 50, cells: {} };
+    await sendBridgeMutation("add_sheet", { id, name: sheetName });
     shadow.sheets.push(sheet);
     shadow.activeSheetId = id;
-    sendBridgeMutation("add_sheet", { id, name: sheetName });
     return ok({ success: true, id, name: sheetName, sheet });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2050,7 +2106,7 @@ server.tool("rename_sheet", "Rename an existing spreadsheet.", {
     const s = shadow.sheets.find(x => x.id === id);
     if (!s) throw new Error(`Sheet "${id}" not found`);
     s.name = name;
-    sendBridgeMutation("rename_sheet", { id, name });
+    await sendBridgeMutation("rename_sheet", { id, name });
     return ok({ success: true, id, name });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2063,7 +2119,7 @@ server.tool("remove_sheet", "Remove a spreadsheet.", {
     const before = shadow.sheets.length;
     shadow.sheets = shadow.sheets.filter(s => s.id !== id);
     if (shadow.activeSheetId === id) shadow.activeSheetId = null;
-    sendBridgeMutation("remove_sheet", { id });
+    await sendBridgeMutation("remove_sheet", { id });
     return ok({ success: true, removed: before - shadow.sheets.length });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2084,7 +2140,7 @@ server.tool("set_cell", "Set a single cell value in a spreadsheet. ref is e.g. '
     const s = shadow.sheets.find(x => x.id === sheetId);
     if (!s) throw new Error(`Sheet "${sheetId}" not found`);
     setShadowCellValues(s, { [ref.toUpperCase()]: value });
-    sendBridgeMutation("set_cell", { sheetId, ref: ref.toUpperCase(), value });
+    await sendBridgeMutation("set_cell", { sheetId, ref: ref.toUpperCase(), value });
     return ok({ success: true, sheetId, ref: ref.toUpperCase(), value });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2116,7 +2172,7 @@ server.tool("set_cells_batch", "Set multiple cells in one call. Useful for bulk 
     const values: Record<string, string> = {};
     for (const c of cells) values[c.ref.toUpperCase()] = c.value;
     setShadowCellValues(s, values);
-    sendBridgeMutation("set_cells_batch", { sheetId, cells: cells.map(c => ({ ref: c.ref.toUpperCase(), value: c.value })) });
+    await sendBridgeMutation("set_cells_batch", { sheetId, cells: cells.map(c => ({ ref: c.ref.toUpperCase(), value: c.value })) });
     return ok({ success: true, sheetId, written: cells.length });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2145,8 +2201,8 @@ server.tool("add_branch", "Add a new budget variant branch (optionally as a chil
     ensureShadowFromBudget();
     const id = crypto.randomUUID();
     const branch: BranchInfo = { id, name, parentId: parentId ?? null };
+    await sendBridgeMutation("add_branch", { id, name, parentId: parentId ?? null });
     shadow.branches.push(branch);
-    sendBridgeMutation("add_branch", { id, name, parentId: parentId ?? null });
     return ok({ success: true, branch });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2171,7 +2227,7 @@ server.tool("remove_branch", "Remove a branch (and all its descendants). 'main' 
     const before = shadow.branches.length;
     shadow.branches = shadow.branches.filter(b => !toRemove.has(b.id));
     if (shadow.activeBranchId && toRemove.has(shadow.activeBranchId)) shadow.activeBranchId = null;
-    sendBridgeMutation("remove_branch", { id });
+    await sendBridgeMutation("remove_branch", { id });
     return ok({ success: true, removed: before - shadow.branches.length, removedIds: [...toRemove] });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2185,7 +2241,7 @@ server.tool("rename_branch", "Rename a branch.", {
     const b = shadow.branches.find(x => x.id === id);
     if (!b) throw new Error(`Branch "${id}" not found`);
     b.name = name;
-    sendBridgeMutation("rename_branch", { id, name });
+    await sendBridgeMutation("rename_branch", { id, name });
     return ok({ success: true, id, name });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2196,7 +2252,7 @@ server.tool("set_active_branch", "Set the active branch for filtering. Pass null
   try {
     ensureShadowFromBudget();
     shadow.activeBranchId = id ?? null;
-    sendBridgeMutation("set_active_branch", { id: id ?? null });
+    await sendBridgeMutation("set_active_branch", { id: id ?? null });
     return ok({ success: true, activeBranchId: shadow.activeBranchId });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2204,11 +2260,11 @@ server.tool("set_active_branch", "Set the active branch for filtering. Pass null
 server.tool("toggle_branches_enabled", "Toggle whether branches/variants are visible in the grid.", {}, async () => {
   try {
     ensureShadowFromBudget();
+    await sendBridgeMutation("toggle_branches_enabled", { enabled: !shadow.branchesEnabled });
     shadow.branchesEnabled = !shadow.branchesEnabled;
     if (shadow.branchesEnabled && shadow.branches.length === 0) {
       shadow.branches.push({ id: 'main', name: 'main', parentId: null, color: '#3b82f6' });
     }
-    sendBridgeMutation("toggle_branches_enabled", { enabled: shadow.branchesEnabled });
     return ok({ success: true, enabled: shadow.branchesEnabled });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2239,7 +2295,7 @@ server.tool("update_company_info", "Update the company info / letterhead used in
       if (v !== undefined) (ci as any)[k] = v;
     }
     b.project.companyInfo = ci;
-    sendBridgeMutation("update_company_info", changes);
+    await sendBridgeMutation("update_company_info", changes);
     return ok({ success: true, companyInfo: ci });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2284,7 +2340,7 @@ server.tool("update_project_info", "Update project metadata (projectName, projec
     for (const [k, v] of Object.entries(changes)) {
       if (v !== undefined) s[k] = v;
     }
-    sendBridgeMutation("update_schedule", changes);
+    await sendBridgeMutation("update_schedule", changes);
     return ok({
       success: true,
       schedule: {
@@ -2362,7 +2418,7 @@ server.tool("add_resource", "Add a single resource to the library.", {
       category: category ?? '',
     };
     shadow.resourceLibrary.push(item);
-    sendBridgeMutation("add_resource", { item });
+    await sendBridgeMutation("add_resource", { item });
     return ok({ success: true, item });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2387,7 +2443,7 @@ server.tool("update_resource", "Update fields of an existing resource library it
       if (k === 'unit' && typeof v === 'string') (item as any).unit = mapUnitGeneric(v);
       else (item as any)[k] = v;
     }
-    sendBridgeMutation("update_resource", { id, partial });
+    await sendBridgeMutation("update_resource", { id, partial });
     return ok({ success: true, item });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2399,7 +2455,7 @@ server.tool("remove_resource", "Remove a resource library item.", {
     ensureShadowFromBudget();
     const before = shadow.resourceLibrary.length;
     shadow.resourceLibrary = shadow.resourceLibrary.filter(r => r.id !== id);
-    sendBridgeMutation("remove_resource", { id });
+    await sendBridgeMutation("remove_resource", { id });
     return ok({ success: true, removed: before - shadow.resourceLibrary.length });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2425,7 +2481,7 @@ server.tool("bulk_set_resource_library", "Replace the entire resource library wi
       defaultUnitPrice: i.defaultUnitPrice ?? null,
       category: i.category ?? '',
     }));
-    sendBridgeMutation("set_resource_library", { items: shadow.resourceLibrary });
+    await sendBridgeMutation("set_resource_library", { items: shadow.resourceLibrary });
     return ok({ success: true, count: shadow.resourceLibrary.length });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2519,8 +2575,7 @@ server.tool("move_items", "Move one or more items relative to a target (before /
     });
     b.items = newList;
     doRecalc();
-    sendBridgeMutation("move_items", { ids, targetId, position });
-    sendBridgeMutation("set_items", { items: b.items });
+    await sendRows();
     return ok({ success: true, moved: ids.length, targetId, position });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2541,8 +2596,7 @@ server.tool("indent_item", "Indent an item (move under its previous sibling).", 
       i.id === id ? { ...i, parentId: newParent.id, depth: newParent.depth + 1 } : i,
     );
     doRecalc();
-    sendBridgeMutation("indent_item", { id });
-    sendBridgeMutation("set_items", { items: b.items });
+    await sendRows();
     return ok({ success: true, id, newParentId: newParent.id });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2561,8 +2615,7 @@ server.tool("outdent_item", "Outdent an item (move up one level).", {
       i.id === id ? { ...i, parentId: parent.parentId, depth: Math.max(0, item.depth - 1) } : i,
     );
     doRecalc();
-    sendBridgeMutation("outdent_item", { id });
-    sendBridgeMutation("set_items", { items: b.items });
+    await sendRows();
     return ok({ success: true, id, newParentId: parent.parentId });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2574,8 +2627,8 @@ server.tool("toggle_collapse", "Collapse or expand a container item.", {
     const b = req();
     const item = b.items.find(i => i.id === id);
     if (!item) throw new Error(`Item "${id}" not found`);
+    await sendBridgeMutation("toggle_collapse", { id });
     item.isCollapsed = !item.isCollapsed;
-    sendBridgeMutation("toggle_collapse", { id });
     return ok({ success: true, id, isCollapsed: item.isCollapsed });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2611,7 +2664,7 @@ server.tool("add_document", "Open a new document tab (optionally pre-seeded with
     };
     shadow.documents.push(doc);
     shadow.activeDocumentId = id;
-    sendBridgeMutation("add_document", { id, fileName: doc.fileName, filePath: doc.filePath });
+    await sendBridgeMutation("add_document", { id, fileName: doc.fileName, filePath: doc.filePath });
     return ok({ success: true, id, document: doc });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2623,7 +2676,7 @@ server.tool("switch_document", "Make a document tab active.", {
     const d = shadow.documents.find(x => x.id === id);
     if (!d && shadow.documents.length > 0) throw new Error(`Document "${id}" not found`);
     shadow.activeDocumentId = id;
-    sendBridgeMutation("switch_document", { id });
+    await sendBridgeMutation("switch_document", { id });
     return ok({ success: true, activeDocumentId: id });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2637,7 +2690,7 @@ server.tool("remove_document", "Close a document tab.", {
     if (shadow.activeDocumentId === id) {
       shadow.activeDocumentId = shadow.documents[0]?.id ?? null;
     }
-    sendBridgeMutation("remove_document", { id });
+    await sendBridgeMutation("remove_document", { id });
     return ok({ success: true, removed: before - shadow.documents.length });
   } catch (e: unknown) { return err((e as Error).message); }
 });
@@ -2987,7 +3040,7 @@ function importNsxXml(xml: string): { norms: any[]; warnings: string[] } {
   return { norms, warnings };
 }
 
-function ensureBudgetForImport() {
+async function ensureBudgetForImport() {
   if (!currentBudget) {
     const schedule = defaultSchedule();
     currentBudget = {
@@ -3000,6 +3053,8 @@ function ensureBudgetForImport() {
       items: [],
       schedule,
     };
+    // Its own tab: without one the import replaced the estimate that was open in the app.
+    await openInApp({ fileName: 'MCP Budget', items: [] });
   }
 }
 
@@ -3008,7 +3063,7 @@ server.tool("import_cuf_xml", "Import a CUF-XML (Calculatie Uitwisselings Formaa
   replace: z.boolean().optional().describe("Replace existing items (default: false, append)"),
 }, async ({ xmlContent, replace }) => {
   try {
-    ensureBudgetForImport();
+    await ensureBudgetForImport();
     const b = req();
     const res = importCufXml(xmlContent);
     const baseItems = replace ? [] : b.items.filter(i => !isStagart(i.rowType));
@@ -3016,7 +3071,7 @@ server.tool("import_cuf_xml", "Import a CUF-XML (Calculatie Uitwisselings Formaa
     b.items = [...baseItems, ...res.items, ...staart];
     if (res.schedule.name) b.schedule.name = res.schedule.name;
     doRecalc();
-    sendBridgeMutation("set_items", { items: b.items });
+    await sendRows();
     return ok({
       success: true, format: 'cuf', importedCount: res.items.length,
       warnings: res.warnings,
@@ -3029,7 +3084,7 @@ server.tool("import_tradxml", "Import an IBIS-TRAD XML string (Hoofdstuk → Ele
   replace: z.boolean().optional().describe("Replace existing items (default: false)"),
 }, async ({ xmlContent, replace }) => {
   try {
-    ensureBudgetForImport();
+    await ensureBudgetForImport();
     const b = req();
     const res = importTradxmlXml(xmlContent);
     const baseItems = replace ? [] : b.items.filter(i => !isStagart(i.rowType));
@@ -3037,7 +3092,7 @@ server.tool("import_tradxml", "Import an IBIS-TRAD XML string (Hoofdstuk → Ele
     b.items = [...baseItems, ...res.items, ...staart];
     if (res.schedule.name) b.schedule.name = res.schedule.name;
     doRecalc();
-    sendBridgeMutation("set_items", { items: b.items });
+    await sendRows();
     return ok({
       success: true, format: 'tradxml', importedCount: res.items.length,
       warnings: res.warnings,
@@ -3050,7 +3105,7 @@ server.tool("import_rsx", "Import a RAW RSX (CROW) XML string into the current b
   replace: z.boolean().optional().describe("Replace existing items (default: false)"),
 }, async ({ xmlContent, replace }) => {
   try {
-    ensureBudgetForImport();
+    await ensureBudgetForImport();
     const b = req();
     const res = importRsxXml(xmlContent);
     const baseItems = replace ? [] : b.items.filter(i => !isStagart(i.rowType));
@@ -3058,7 +3113,7 @@ server.tool("import_rsx", "Import a RAW RSX (CROW) XML string into the current b
     b.items = [...baseItems, ...res.items, ...staart];
     if (res.schedule.name) b.schedule.name = res.schedule.name;
     doRecalc();
-    sendBridgeMutation("set_items", { items: b.items });
+    await sendRows();
     return ok({
       success: true, format: 'rsx', importedCount: res.items.length,
       warnings: res.warnings,
@@ -3107,7 +3162,7 @@ server.tool("import_excel_csv", "Import a generic Excel (.xlsx/.xls) or CSV begr
       return err('Geen kolom aan "description" gekoppeld. Roep aan met dryRun:true om de koppen te zien en geef een expliciete mapping mee.');
     }
 
-    ensureBudgetForImport();
+    await ensureBudgetForImport();
     const b = req();
     const res = buildFromMapping({ ...parsed, sourceName }, usedMapping);
     const baseItems = replace ? [] : b.items.filter(i => !isStagart(i.rowType));
@@ -3115,7 +3170,7 @@ server.tool("import_excel_csv", "Import a generic Excel (.xlsx/.xls) or CSV begr
     b.items = [...baseItems, ...res.items, ...staart];
     if (res.schedule.name && !b.schedule.name) b.schedule.name = res.schedule.name;
     doRecalc();
-    sendBridgeMutation("set_items", { items: b.items });
+    await sendRows();
 
     const bd = getStaartBreakdown(b.items);
     return ok({
@@ -3137,7 +3192,7 @@ server.tool("import_zsx", "Import a ZSX prijzenbestand (price list) into the res
     const res = importZsxXml(xmlContent);
     if (replace) shadow.resourceLibrary = res.resources;
     else shadow.resourceLibrary = [...shadow.resourceLibrary, ...res.resources];
-    sendBridgeMutation("set_resource_library", { items: shadow.resourceLibrary });
+    await sendBridgeMutation("set_resource_library", { items: shadow.resourceLibrary });
     return ok({
       success: true, format: 'zsx', importedCount: res.resources.length,
       libraryTotal: shadow.resourceLibrary.length, warnings: res.warnings,
@@ -3150,7 +3205,7 @@ server.tool("import_nsx", "Import an NSX normenbestand (norms file). Returns par
 }, async ({ xmlContent }) => {
   try {
     const res = importNsxXml(xmlContent);
-    sendBridgeMutation("import_nsx", { norms: res.norms });
+    await sendBridgeMutation("import_nsx", { norms: res.norms });
     return ok({
       success: true, format: 'nsx', importedCount: res.norms.length,
       norms: res.norms.slice(0, 50), warnings: res.warnings,
