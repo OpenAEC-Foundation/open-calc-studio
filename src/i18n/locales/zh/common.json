@@ -1481,6 +1481,7 @@
     "expandBelow": "展开下方全部",
     "collapseBelow": "折叠下方全部",
     "deleteConfirmOne": "删除\"{{name}}\"？",
+    "deleteConfirmHidden": "其中属于其他方案、当前未显示的行：{{hidden}}。",
     "makeParagraphOf": "设为以下章节的小节",
     "makeChapter": "设为章节",
     "whyNoOtherChapter": "没有其他章节。",

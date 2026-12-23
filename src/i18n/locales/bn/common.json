@@ -1481,6 +1481,7 @@
     "expandBelow": "নিচের সবকিছু প্রসারিত করুন",
     "collapseBelow": "নিচের সবকিছু সংকুচিত করুন",
     "deleteConfirmOne": "\"{{name}}\" মুছবেন?",
+    "deleteConfirmHidden": "এর মধ্যে অন্য ভ্যারিয়েন্টের, যা এখন দেখা যাচ্ছে না: {{hidden}}।",
     "makeParagraphOf": "নিচের অধ্যায়ের অনুচ্ছেদ করুন",
     "makeChapter": "অধ্যায় করুন",
     "whyNoOtherChapter": "অন্য কোনো অধ্যায় নেই।",

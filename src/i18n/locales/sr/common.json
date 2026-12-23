@@ -1483,6 +1483,7 @@
     "expandBelow": "Прошири све испод",
     "collapseBelow": "Скупи све испод",
     "deleteConfirmOne": "Обрисати „{{name}}“?",
+    "deleteConfirmHidden": "Од тога из друге варијанте, тренутно се не виде: {{hidden}}.",
     "makeParagraphOf": "Претвори у параграф у",
     "makeChapter": "Претвори у поглавље",
     "whyNoOtherChapter": "Нема другог поглавља.",

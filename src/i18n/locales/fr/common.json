@@ -1482,6 +1482,7 @@
     "expandBelow": "Tout développer en dessous",
     "collapseBelow": "Tout réduire en dessous",
     "deleteConfirmOne": "Supprimer « {{name}} » ?",
+    "deleteConfirmHidden": "Dont, d’une autre variante et non visibles actuellement : {{hidden}}.",
     "makeParagraphOf": "Rendre paragraphe de",
     "makeChapter": "Faire un lot",
     "whyNoOtherChapter": "Il n’y a pas d’autre lot.",

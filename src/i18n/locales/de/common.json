@@ -1481,6 +1481,7 @@
     "expandBelow": "Alles darunter aufklappen",
     "collapseBelow": "Alles darunter zuklappen",
     "deleteConfirmOne": "„{{name}}“ löschen?",
+    "deleteConfirmHidden": "Davon aus einer anderen Variante, jetzt nicht sichtbar: {{hidden}}.",
     "makeParagraphOf": "Zum Abschnitt machen unter",
     "makeChapter": "Zum Titel machen",
     "whyNoOtherChapter": "Es gibt keinen anderen Titel.",

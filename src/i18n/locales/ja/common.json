@@ -1481,6 +1481,7 @@
     "expandBelow": "下の階層をすべて展開",
     "collapseBelow": "下の階層をすべて折りたたむ",
     "deleteConfirmOne": "「{{name}}」を削除しますか？",
+    "deleteConfirmHidden": "うち、別のバリアントにあり現在表示されていない行: {{hidden}}。",
     "makeParagraphOf": "次の章の節にする",
     "makeChapter": "章にする",
     "whyNoOtherChapter": "他の章はありません。",

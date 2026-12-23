@@ -1487,6 +1487,7 @@
     "expandBelow": "Rozwiń wszystko poniżej",
     "collapseBelow": "Zwiń wszystko poniżej",
     "deleteConfirmOne": "Usunąć „{{name}}”?",
+    "deleteConfirmHidden": "W tym z innego wariantu, teraz niewidoczne: {{hidden}}.",
     "makeParagraphOf": "Ustaw jako paragraf w",
     "makeChapter": "Ustaw jako dział",
     "whyNoOtherChapter": "Nie ma innego działu.",

@@ -1481,6 +1481,7 @@
     "expandBelow": "Mở rộng tất cả bên dưới",
     "collapseBelow": "Thu gọn tất cả bên dưới",
     "deleteConfirmOne": "Xóa \"{{name}}\"?",
+    "deleteConfirmHidden": "Trong đó thuộc phương án khác và hiện không hiển thị: {{hidden}}.",
     "makeParagraphOf": "Chuyển thành mục con của",
     "makeChapter": "Chuyển thành chương",
     "whyNoOtherChapter": "Không có chương nào khác.",

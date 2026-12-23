@@ -1487,6 +1487,7 @@
     "expandBelow": "Rozbaliť všetko pod tým",
     "collapseBelow": "Zbaliť všetko pod tým",
     "deleteConfirmOne": "Odstrániť „{{name}}“?",
+    "deleteConfirmHidden": "Z toho z iného variantu, teraz neviditeľné: {{hidden}}.",
     "makeParagraphOf": "Urobiť oddielom v",
     "makeChapter": "Urobiť kapitolou",
     "whyNoOtherChapter": "Iná kapitola neexistuje.",

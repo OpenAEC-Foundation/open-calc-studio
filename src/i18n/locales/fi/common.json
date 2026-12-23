@@ -1481,6 +1481,7 @@
     "expandBelow": "Laajenna kaikki alla olevat",
     "collapseBelow": "Tiivistä kaikki alla olevat",
     "deleteConfirmOne": "Poistetaanko \"{{name}}\"?",
+    "deleteConfirmHidden": "Näistä toisesta variantista, ei nyt näkyvissä: {{hidden}}.",
     "makeParagraphOf": "Tee kohdaksi lukuun",
     "makeChapter": "Tee pääluvuksi",
     "whyNoOtherChapter": "Muuta lukua ei ole.",

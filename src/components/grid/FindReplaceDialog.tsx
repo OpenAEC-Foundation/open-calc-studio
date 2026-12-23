@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
+import { useVariantItems } from '@/hooks/useVariantItems';
 import './FindReplaceDialog.css';
 
 /**
@@ -8,7 +9,8 @@ import './FindReplaceDialog.css';
  *
  * Zoekt in omschrijving, code en nr van alle regels (ook ingeklapte); bij
  * springen worden ingeklapte ouders opengeklapt zodat de treffer zichtbaar
- * en actief wordt. Vervangen werkt op omschrijving en code.
+ * en actief wordt. Vervangen werkt op omschrijving en code. Met een gekozen
+ * variant tellen alleen de rijen van die variant, zoals in het raster (#277).
  */
 interface Props {
   open: boolean;
@@ -18,6 +20,7 @@ interface Props {
 export default function FindReplaceDialog({ open, onClose }: Props) {
   const { t } = useTranslation('grid');
   const items = useAppStore((s) => s.items);
+  const scopedItems = useVariantItems();
   const updateItem = useAppStore((s) => s.updateItem);
   const updateItems = useAppStore((s) => s.updateItems);
   const toggleCollapse = useAppStore(s => s.toggleCollapse);
@@ -42,7 +45,7 @@ export default function FindReplaceDialog({ open, onClose }: Props) {
     const q = query.trim().toLowerCase();
     if (!q) return [] as { id: string; field: 'description' | 'code' | 'nr'; text: string }[];
     const out: { id: string; field: 'description' | 'code' | 'nr'; text: string }[] = [];
-    for (const item of items) {
+    for (const item of scopedItems) {
       if (item.rowType === 'witregel') continue;
       // Eén treffer per VELD: met code "BET" en omschrijving "Beton" moeten
       // beide vervangen worden (knownbug 23).
@@ -51,7 +54,7 @@ export default function FindReplaceDialog({ open, onClose }: Props) {
       if (item.nr?.toLowerCase().includes(q)) out.push({ id: item.id, field: 'nr', text: item.nr });
     }
     return out;
-  }, [items, query]);
+  }, [scopedItems, query]);
 
   const current = matches.length > 0 ? matches[Math.min(cursor, matches.length - 1)] : null;
 

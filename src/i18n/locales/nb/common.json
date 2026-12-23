@@ -1481,6 +1481,7 @@
     "expandBelow": "Utvid alt under",
     "collapseBelow": "Skjul alt under",
     "deleteConfirmOne": "Slette «{{name}}»?",
+    "deleteConfirmHidden": "Av disse fra en annen variant, ikke synlige nå: {{hidden}}.",
     "makeParagraphOf": "Gjør til avsnitt under",
     "makeChapter": "Gjør til kapittel",
     "whyNoOtherChapter": "Det finnes ikke noe annet kapittel.",

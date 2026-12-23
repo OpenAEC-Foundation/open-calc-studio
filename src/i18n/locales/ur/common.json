@@ -1481,6 +1481,7 @@
     "expandBelow": "نیچے سب کچھ پھیلائیں",
     "collapseBelow": "نیچے سب کچھ سمیٹیں",
     "deleteConfirmOne": "کیا \"{{name}}\" حذف کریں؟",
+    "deleteConfirmHidden": "ان میں سے کسی اور متبادل کی، جو ابھی نظر نہیں آ رہیں: {{hidden}}۔",
     "makeParagraphOf": "درج ذیل باب کا پیراگراف بنائیں",
     "makeChapter": "باب بنائیں",
     "whyNoOtherChapter": "کوئی اور باب نہیں ہے۔",

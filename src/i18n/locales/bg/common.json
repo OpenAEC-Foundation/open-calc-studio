@@ -1481,6 +1481,7 @@
     "expandBelow": "Разгъване на всичко отдолу",
     "collapseBelow": "Свиване на всичко отдолу",
     "deleteConfirmOne": "Да се изтрие ли „{{name}}“?",
+    "deleteConfirmHidden": "От тях от друг вариант, които сега не се виждат: {{hidden}}.",
     "makeParagraphOf": "Направи параграф на",
     "makeChapter": "Направи раздел",
     "whyNoOtherChapter": "Няма друг раздел.",

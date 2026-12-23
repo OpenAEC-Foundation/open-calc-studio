@@ -1481,6 +1481,7 @@
     "expandBelow": "नीचे सब कुछ विस्तृत करें",
     "collapseBelow": "नीचे सब कुछ संक्षिप्त करें",
     "deleteConfirmOne": "\"{{name}}\" हटाएँ?",
+    "deleteConfirmHidden": "इनमें से दूसरे वैरिएंट की, जो अभी दिखाई नहीं दे रहीं: {{hidden}}।",
     "makeParagraphOf": "निम्न अध्याय का पैराग्राफ बनाएँ",
     "makeChapter": "अध्याय बनाएँ",
     "whyNoOtherChapter": "कोई अन्य अध्याय नहीं है।",

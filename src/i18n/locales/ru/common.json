@@ -1485,6 +1485,7 @@
     "expandBelow": "Развернуть всё ниже",
     "collapseBelow": "Свернуть всё ниже",
     "deleteConfirmOne": "Удалить «{{name}}»?",
+    "deleteConfirmHidden": "Из них из другого варианта, сейчас не видны: {{hidden}}.",
     "makeParagraphOf": "Сделать параграфом в",
     "makeChapter": "Сделать разделом",
     "whyNoOtherChapter": "Другого раздела нет.",

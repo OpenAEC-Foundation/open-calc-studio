@@ -1481,6 +1481,7 @@
     "expandBelow": "Alles hieronder uitklappen",
     "collapseBelow": "Alles hieronder inklappen",
     "deleteConfirmOne": "\"{{name}}\" verwijderen?",
+    "deleteConfirmHidden": "Daarvan uit een andere variant en nu niet zichtbaar: {{hidden}}.",
     "makeParagraphOf": "Maak paragraaf van",
     "makeChapter": "Maak hoofdstuk",
     "whyNoOtherChapter": "Er is geen ander hoofdstuk.",

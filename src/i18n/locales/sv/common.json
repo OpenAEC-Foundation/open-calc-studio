@@ -1481,6 +1481,7 @@
     "expandBelow": "Expandera allt under",
     "collapseBelow": "Fäll ihop allt under",
     "deleteConfirmOne": "Ta bort \"{{name}}\"?",
+    "deleteConfirmHidden": "Varav från en annan variant och inte synliga nu: {{hidden}}.",
     "makeParagraphOf": "Gör till avsnitt under",
     "makeChapter": "Gör till kapitel",
     "whyNoOtherChapter": "Det finns inget annat kapitel.",

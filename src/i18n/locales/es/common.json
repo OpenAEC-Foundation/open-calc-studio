@@ -1482,6 +1482,7 @@
     "expandBelow": "Expandir todo lo de debajo",
     "collapseBelow": "Contraer todo lo de debajo",
     "deleteConfirmOne": "¿Eliminar «{{name}}»?",
+    "deleteConfirmHidden": "De ellas, de otra variante y no visibles ahora: {{hidden}}.",
     "makeParagraphOf": "Convertir en apartado de",
     "makeChapter": "Convertir en capítulo",
     "whyNoOtherChapter": "No hay otro capítulo.",

@@ -55,6 +55,7 @@
     "expandBelow": "Expand all below",
     "collapseBelow": "Collapse all below",
     "deleteConfirmOne": "Delete \"{{name}}\"?",
+    "deleteConfirmHidden": "Of these, from another variant and not visible now: {{hidden}}.",
     "makeParagraphOf": "Make paragraph under",
     "makeChapter": "Make chapter",
     "whyNoOtherChapter": "There is no other chapter.",
