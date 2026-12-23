@@ -10,8 +10,10 @@ export function orderLabel(t: ReportContext['t'], amount: number, ...name: strin
 /** The lines under the total of a report about the estimate (issue #46): every agreed order, and the sum after them. The PDF has the same in `contract_change_lines`. */
 export function contractChangeLines(changes: ContractChanges | null, t: ReportContext['t']): { label: string; amount: number; strong: boolean }[] {
   if (!changes) return [];
+  // The estimate above says "contract sum" too, of another amount: this one is of the contract.
+  const agreed = `${t('totals.contractSumExclVat')} · ${t('certificate.contractNumber', { number: changes.contractNumber }).trim()}`;
   return [
-    ...(changes.contractSum !== null ? [{ label: t('totals.contractSumExclVat'), amount: changes.contractSum, strong: false }] : []),
+    ...(changes.contractSum !== null ? [{ label: agreed, amount: changes.contractSum, strong: false }] : []),
     ...changes.orders.map(({ label, amount }) => ({ label: orderLabel(t, amount, label), amount, strong: false })),
     { label: t('totals.contractSumAfterExclVat'), amount: changes.after, strong: true },
   ];
@@ -26,7 +28,7 @@ export function projectDocumentWithChanges(document: ProjectDocument, changes: C
   const money = new Intl.NumberFormat(intlLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const row = (kind: ProjectDocumentRowKind, label = '', amount = '') =>
     ({ kind, depth: 0, cells: document.columns.map(({ key }) => (key === 'description' ? label : key === 'amount' ? amount : '')) });
-  const contractSum = changes.contractSum ?? changes.after - changes.orders.reduce((sum, order) => sum + order.amount, 0);
-  const lines = contractChangeLines({ ...changes, contractSum }, t);
+  const lines = contractChangeLines(changes, t);
+  if (changes.contractSum === null) lines.unshift({ label: t('totals.contractSumExclVat'), amount: changes.after - changes.orders.reduce((sum, order) => sum + order.amount, 0), strong: false });
   return { ...document, rows: [...document.rows, row('spacer'), ...lines.map(line => row(line.strong ? 'chapterTotal' : 'line', line.label, money.format(line.amount)))] };
 }

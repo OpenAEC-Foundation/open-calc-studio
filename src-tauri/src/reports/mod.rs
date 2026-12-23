@@ -22,6 +22,8 @@ pub struct ContractChanges {
     /// De aanneemsom, als het totaal boven deze regels een ander bedrag is.
     #[serde(default)]
     pub contract_sum: Option<f64>,
+    #[serde(default)]
+    pub contract_number: String,
     pub orders: Vec<ContractChange>,
     pub after: f64,
 }
@@ -117,7 +119,9 @@ impl ReportRequest {
         let Some(changes) = &self.contract_changes else { return Vec::new() };
         let mut out = Vec::new();
         if let Some(sum) = changes.contract_sum {
-            out.push((self.lbl("totals.contractSumExclVat", "Aanneemsom excl. BTW").to_string(), sum, false));
+            // De begroting erboven noemt haar totaal ook "Aanneemsom": deze is van het contract.
+            let contract = self.lbl_fmt("certificate.contractNumber", "Contract {{number}}", &[("number", &changes.contract_number)]);
+            out.push((format!("{} · {}", self.lbl("totals.contractSumExclVat", "Aanneemsom excl. BTW"), contract.trim()), sum, false));
         }
         out.extend(changes.orders.iter().map(|order| (self.order_label(order.amount, &[&order.label]), order.amount, false)));
         out.push((self.lbl("totals.contractSumAfterExclVat", "Aanneemsom na wijzigingen excl. BTW").to_string(), changes.after, true));
@@ -762,6 +766,13 @@ mod label_tests {
             assert_eq!(lines[1], ("Meerwerk VO-01 Wand".to_string(), 1200.0, false));
             assert_eq!(lines[2], ("Aanneemsom na wijzigingen excl. BTW".to_string(), 9600.0, true));
         }
+        // Een ander bedrag dan de begroting erboven: dan staat erbij dat het van het contract is.
+        let req: ReportRequest = serde_json::from_value(serde_json::json!({
+            "schedule": { "name": "Test" }, "items": [], "reportView": "hoofdaanneming",
+            "contractChanges": { "contractSum": 8500.0, "contractNumber": "OK-14", "orders": [], "after": 8500.0 }
+        }))
+        .unwrap();
+        assert_eq!(req.contract_change_lines()[0].0, "Aanneemsom excl. BTW · Contract OK-14");
         assert_eq!(literal("Wand <100 mm"), "Wand \u{2039}100 mm");
     }
 

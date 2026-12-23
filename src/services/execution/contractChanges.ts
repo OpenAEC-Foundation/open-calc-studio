@@ -50,6 +50,7 @@ export function contractSummary(items: readonly CostItem[], schedule: Scope): Co
 export interface ContractChanges {
   /** The contract sum, when the total above the lines is another amount: the sum was agreed apart, or the estimate changed since. */
   contractSum: number | null;
+  contractNumber: string;
   /** The agreed orders by number and name, with their amounts. */
   orders: { label: string; amount: number }[];
   after: number;
@@ -112,5 +113,5 @@ export function contractDocument(reportView: string, items: CostItem[], schedule
     .map(order => ({ label: [order.number.trim(), order.description.trim()].filter(Boolean).join(' '), amount: order.amount }));
   if (orders.length === 0) return { items: rows, changes: null };
   const total = estimateTotals(rows).excl;
-  return { items: rows, changes: { contractSum: Math.abs(total - level.contractSum) >= 0.01 ? level.contractSum : null, orders, after: level.sumAfter } };
+  return { items: rows, changes: { contractSum: Math.abs(total - level.contractSum) >= 0.01 ? level.contractSum : null, contractNumber: readContractInfo(schedule.contract).contractNumber.trim(), orders, after: level.sumAfter } };
 }
