@@ -51,3 +51,12 @@ export function withVariantTotals(rows: CostItem[], items: CostItem[], schedule:
   const byId = new Map(calculated.map(item => [item.id, item]));
   return rows.map(row => byId.get(row.id) ?? row);
 }
+
+/**
+ * Als `withVariantTotals`, maar elke rij houdt haar eigen Nr. De assistent
+ * wijst rijen met het Nr uit de opgeslagen lijst aan; het Nr binnen een
+ * variant slaat verborgen rijen over en zou een andere rij aanwijzen.
+ */
+export function withVariantAmounts(rows: CostItem[], items: CostItem[], schedule: VariantScope): CostItem[] {
+  return withVariantTotals(rows, items, schedule).map((row, i) => (row === rows[i] ? row : { ...row, nr: rows[i].nr }));
+}

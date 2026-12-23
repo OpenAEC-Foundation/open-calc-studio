@@ -31,7 +31,7 @@ De app-opdrachten gebruiken standaard `http://127.0.0.1:9742/api/v1/command`. Me
 
 Voorbeeld spreadsheet: `addSubSheet` met `name` geeft een `result` met de echte blad-ID terug. Gebruik die ID in `setSubSheetCell` met `sheetId`, `cellRef` en `value`.
 
-De oude tools zoals `open_budget` en `add_item` werken op het afzonderlijke document in het MCP-proces. Gebruik voor de live app consequent de `app_*`-tools. De automatisch geschreven configuratie schakelt de oudere ongecontroleerde achtergrondbrug uit.
+De oude tools zoals `open_budget` en `add_item` werken op het afzonderlijke document in het MCP-proces. Gebruik voor de live app consequent de `app_*`-tools. De automatisch geschreven configuratie schakelt de oudere achtergrondbrug uit. Staat die aan (`OCS_DISABLE_BRIDGE` is niet `1`), dan opent `open_budget` de begroting ook als tabblad in de app en gaat elke wijziging naar dat tabblad. De app weigert een wijziging, met de reden, als dat tabblad niet vooraan staat, gesloten is, of als de gebruiker intussen de regels heeft veranderd.
 
 ## De `calc_*`-tools van de SuperCloud-assistent
 

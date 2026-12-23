@@ -50,27 +50,33 @@ function notInBrowser(action: string): Error {
 function itemSummary(item: CostItem) {
   const row: Record<string, unknown> = { id: item.id, parentId: item.parentId, nr: item.nr, code: item.code, description: item.description,
     rowType: item.rowType, unit: item.unit, quantity: item.quantity, materialPrice: item.materialPrice, laborPrice: item.laborPrice,
-    unitPrice: item.unitPrice, total: item.total, normQuantity: item.normQuantity, normUnitPrice: item.normUnitPrice,
+    unitPrice: item.unitPrice, total: item.total, variantId: item.branchId, normQuantity: item.normQuantity, normUnitPrice: item.normUnitPrice,
     resourceType: item.resourceType, tariefGroep: item.tariefGroep, staartPercentage: item.staartPercentage };
   return Object.fromEntries(Object.entries(row).filter(([, value]) => value !== null && value !== undefined && value !== ''));
 }
 
 async function budgetSummary() {
-  const [{ useAppStore }, { getStaartBreakdown }] = await Promise.all([import('@/state/appStore'), import('@/services/calculation/calculator')]);
+  const [{ useAppStore }, { getStaartBreakdown }, { variantItems }, { variantCalculatedItems, withVariantAmounts }] = await Promise.all([
+    import('@/state/appStore'), import('@/services/calculation/calculator'), import('@/services/grid/variantScope'), import('@/services/grid/variantTotals'),
+  ]);
   const state = useAppStore.getState();
   const documents = state.documents.map(doc => ({ id: doc.id, fileName: doc.fileName, isModified: doc.isModified, readOnly: doc.hostFile?.readOnly ?? false }));
   if (!state.activeDocumentId) return { documents, activeDocumentId: null };
-  const { name, projectName, projectNumber, client, author, status, currency, tarieven } = state.schedule;
+  const { name, projectName, projectNumber, client, author, status, currency, tarieven, branchesEnabled, activeBranchId } = state.schedule;
+  // The rows and amounts of the variant on the screen, with the numbers that the actions use.
+  const shown = withVariantAmounts(variantItems(state.items, state.schedule), state.items, state.schedule);
   return { documents, activeDocumentId: state.activeDocumentId,
     schedule: { name, projectName, projectNumber, client, author, status, currency, tarieven },
-    chapters: state.items.filter(item => item.parentId === null && item.rowType === 'chapter').map(({ id, nr, code, description, total }) => ({ id, nr, code, description, total })),
-    staartItems: state.items.filter(item => item.rowType.startsWith('staart_')).map(({ rowType, description, staartPercentage, total }) => ({ rowType, description, percentage: staartPercentage, total })),
-    breakdown: getStaartBreakdown(state.items), itemCount: state.items.length, canUndo: state.canUndo() };
+    ...(branchesEnabled && activeBranchId ? { variantId: activeBranchId } : {}),
+    chapters: shown.filter(item => item.parentId === null && item.rowType === 'chapter').map(({ id, nr, code, description, total }) => ({ id, nr, code, description, total })),
+    staartItems: shown.filter(item => item.rowType.startsWith('staart_')).map(({ rowType, description, staartPercentage, total }) => ({ rowType, description, percentage: staartPercentage, total })),
+    breakdown: getStaartBreakdown(variantCalculatedItems(state.items, state.schedule)), itemCount: state.items.length, canUndo: state.canUndo() };
 }
 
 async function getItems(args: Args) {
-  const { useAppStore } = await import('@/state/appStore');
-  let rows = useAppStore.getState().items;
+  const [{ useAppStore }, { withVariantAmounts }] = await Promise.all([import('@/state/appStore'), import('@/services/grid/variantTotals')]);
+  const { items, schedule } = useAppStore.getState();
+  let rows = withVariantAmounts(items, items, schedule);
   if (typeof args.parentId === 'string') {
     const parent = args.parentId === 'root' ? null : args.parentId;
     rows = rows.filter(item => item.parentId === parent);
@@ -103,8 +109,8 @@ interface StructureChapter { code?: string; description: string; posts?: Structu
 
 /** Chapter by chapter through the rules of the assistant actions, published as one undo step. */
 async function createStructure(args: Args) {
-  const [{ useAppStore }, actions, { getStaartBreakdown }] = await Promise.all([
-    import('@/state/appStore'), import('@/services/assistant/assistantActions'), import('@/services/calculation/calculator'),
+  const [{ useAppStore }, actions, { getStaartBreakdown }, { variantCalculatedItems }] = await Promise.all([
+    import('@/state/appStore'), import('@/services/assistant/assistantActions'), import('@/services/calculation/calculator'), import('@/services/grid/variantTotals'),
   ]);
   const chapters = args.chapters as StructureChapter[];
   if (!chapters.length) throw new Error('chapters must not be empty');
@@ -135,7 +141,7 @@ async function createStructure(args: Args) {
     }
   }
   actions.commitAssistantItems(items, 'calc_create_budget_structure');
-  return { ...counts, grandTotal: getStaartBreakdown(items).aanneemsomAfgerond };
+  return { ...counts, grandTotal: getStaartBreakdown(variantCalculatedItems(items, state.schedule)).aanneemsomAfgerond };
 }
 
 /** assistant.preview without whole rows: enough to report and to decide. */

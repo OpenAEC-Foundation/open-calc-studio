@@ -30,6 +30,13 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   directe kosten. De Spaanse documenten blijven alleen bij Spanje en Mexico.
 - **Eigen sjablonen** (#234): bewaar een begroting als sjabloon en begin er een
   nieuwe begroting mee. Projectgegevens en koppelingen gaan niet mee.
+- **Opslagen en btw bij een planning uit Open Planner Studio** (#330): een
+  geïmporteerde planning (.ifc of .csv) krijgt nu de opslagregels van een nieuwe
+  begroting, op 0 % en zelf in te vullen, met de btw en valuta van je land en een
+  regel voor afronding. Het totaal exclusief btw verandert daardoor niet.
+- **Opslag toevoegen kan altijd** (#330): ook in een begroting zonder
+  opslagregels, zoals na sommige imports, staat nu **+ Opslag toevoegen**. De
+  regels voor btw en afronding komen er dan meteen bij.
 - **Bij welke optieset hoort een optie** (#325): de lijstjes bij **Variant:** en
   **Toewijzen aan variant** tonen "Optieset 6 › Optie A". Een nieuwe optieset
   krijgt ook na verwijderen geen naam die al bestaat.

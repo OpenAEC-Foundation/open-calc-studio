@@ -126,7 +126,7 @@ export const commands = [
 
   // Markups, VAT and rounding
   ['markup.list', 'The markups in the order they are calculated in, such as overheads, profit and risk, then VAT and rounding: id, kind, description, percentage, base and amount. Indirect costs that are lines in the items come separately; the direct costs hold them already.', {}],
-  ['markup.add', 'Add a markup below the others. Look at markup.list first: a new estimate already has overheads, profit and risk, and markup.set changes these.',
+  ['markup.add', 'Add a markup below the others. Look at markup.list first: a new estimate already has overheads, profit and risk, and markup.set changes these. In an estimate without any markup, VAT or rounding row, the VAT and rounding rows are added with it.',
     { description: name, percentage: optional(number), inCostPrice: optional(about(yes, 'Part of the cost price, and calculated over the direct costs. Only when the estimate has overheads.')) }, changes],
   ['markup.set', 'Change a markup, such as overheads, profit or risk, or a VAT row.',
     { id: text, values: fields({ description: name, percentage: number, base: about(oneOf('runningTotal', 'directCosts'), 'What the percentage is over: everything above it, or only the direct costs. Overheads on subcontracting count only that, and general overheads, guarantees and preparation only labour, material and equipment. Markups only.'),

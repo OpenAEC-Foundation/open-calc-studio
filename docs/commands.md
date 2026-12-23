@@ -71,7 +71,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | Command | Parameters | What |
 |---|---|---|
 | `markup.list` |  | The markups in the order they are calculated in, such as overheads, profit and risk, then VAT and rounding: id, kind, description, percentage, base and amount. Indirect costs that are lines in the items come separately; the direct costs hold them already. |
-| `markup.add` | description, percentage?, inCostPrice? | Add a markup below the others. Look at markup.list first: a new estimate already has overheads, profit and risk, and markup.set changes these. |
+| `markup.add` | description, percentage?, inCostPrice? | Add a markup below the others. Look at markup.list first: a new estimate already has overheads, profit and risk, and markup.set changes these. In an estimate without any markup, VAT or rounding row, the VAT and rounding rows are added with it. |
 | `markup.set` | id, values | Change a markup, such as overheads, profit or risk, or a VAT row. |
 | `markup.setRounding` | step?, fixedAmount?, targetAmount? | Round the total without VAT: to a step (such as 10, or 0 for no rounding), by a fixed amount, or so that the total is exactly a target. Give one of the three; it replaces the others. |
 | `markup.remove` | id | Remove a markup. VAT and rounding stay. |

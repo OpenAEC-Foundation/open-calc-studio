@@ -19,6 +19,8 @@ await build({
   target: 'node18',
   format: 'esm',
   outfile: 'dist/ocs-mcp.mjs',
+  // Vite-only wasm URL in the app's .xtb importer; the MCP server opens the SQLite file itself.
+  external: ['*.wasm?url'],
   banner: {
     js: "#!/usr/bin/env node\nimport { createRequire as __ocsCreateRequire } from 'node:module';\nconst require = __ocsCreateRequire(import.meta.url);",
   },
