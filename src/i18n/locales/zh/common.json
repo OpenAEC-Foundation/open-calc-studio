@@ -637,6 +637,19 @@
     "version": "版本 {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "从模板新建",
+      "saveAs": "另存为模板",
+      "exists": "已有同名模板。",
+      "keepQuantities": "保留工程量",
+      "leftOut": "不包含项目信息、客户、版本以及与图纸和模型的链接。描述和备注保持不变。",
+      "replaceConfirm": "替换模板“{{name}}”？",
+      "removeConfirm": "从这台电脑中删除模板“{{name}}”？用它创建的预算保持不变。",
+      "none": "您还没有自己的模板。",
+      "stabu": "STABU 章节（荷兰语）",
+      "openFile": "打开模板文件…",
+      "storage": "无法读取或保存这台电脑上的模板：{{error}}"
+    },
     "host": {
       "savedAsCopy": "在此期间，其他人保存了此文件的较新版本。你的更改已另存为副本：{{name}}。之后将保存到该副本。",
       "versionConflict": "未保存：在此期间，其他人保存了此文件的较新版本。你的更改仍在此处。请使用“另存为”将其保存到新文件中。"

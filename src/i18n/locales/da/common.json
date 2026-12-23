@@ -637,6 +637,19 @@
     "version": "Version {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Ny fra skabelon",
+      "saveAs": "Gem som skabelon",
+      "exists": "Der findes allerede en skabelon med dette navn.",
+      "keepQuantities": "Behold mængderne",
+      "leftOut": "Projektdata, kunde, versioner og links til tegninger og modeller kommer ikke med. Beskrivelser og noter forbliver, som de er.",
+      "replaceConfirm": "Erstat skabelonen “{{name}}”?",
+      "removeConfirm": "Fjern skabelonen “{{name}}” fra denne computer? Kalkulationer, der er lavet med den, ændres ikke.",
+      "none": "Du har endnu ingen egne skabeloner.",
+      "stabu": "STABU-kapitler (hollandsk)",
+      "openFile": "Åbn skabelonfil…",
+      "storage": "Skabelonerne på denne computer kunne ikke læses eller gemmes: {{error}}"
+    },
     "host": {
       "savedAsCopy": "En anden har i mellemtiden gemt en nyere version af denne fil. Dine ændringer er gemt som en kopi: {{name}}. Fremover gemmes der i den kopi.",
       "versionConflict": "Ikke gemt: en anden har i mellemtiden gemt en nyere version af denne fil. Dine ændringer er her stadig. Brug \"Gem som\" for at gemme dem i en ny fil."

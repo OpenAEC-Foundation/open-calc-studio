@@ -637,6 +637,19 @@
     "version": "Verzija {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Novo iz predloška",
+      "saveAs": "Spremi kao predložak",
+      "exists": "Predložak s tim nazivom već postoji.",
+      "keepQuantities": "Zadrži količine",
+      "leftOut": "Podaci o projektu, klijent, verzije i veze s crtežima i modelima se izostavljaju. Opisi i bilješke ostaju nepromijenjeni.",
+      "replaceConfirm": "Zamijeniti predložak „{{name}}”?",
+      "removeConfirm": "Ukloniti predložak „{{name}}” s ovog računala? Troškovnici izrađeni iz njega ostaju nepromijenjeni.",
+      "none": "Još nemate vlastitih predložaka.",
+      "stabu": "Poglavlja STABU (nizozemski)",
+      "openFile": "Otvori datoteku predloška…",
+      "storage": "Predlošci na ovom računalu nisu se mogli pročitati ili spremiti: {{error}}"
+    },
     "host": {
       "savedAsCopy": "U međuvremenu je netko drugi spremio noviju verziju ove datoteke. Vaše su promjene spremljene kao kopija: {{name}}. Od sada se sprema u tu kopiju.",
       "versionConflict": "Nije spremljeno: u međuvremenu je netko drugi spremio noviju verziju ove datoteke. Vaše su promjene i dalje ovdje. Upotrijebite „Spremi kao” da ih sačuvate u novoj datoteci."

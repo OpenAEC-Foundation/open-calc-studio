@@ -637,6 +637,19 @@
     "version": "Versió {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Nou des de plantilla",
+      "saveAs": "Desa com a plantilla",
+      "exists": "Ja hi ha una plantilla amb aquest nom.",
+      "keepQuantities": "Conserva les quantitats",
+      "leftOut": "No s’hi inclouen les dades del projecte, el client, les versions ni els enllaços amb plànols i models. Les descripcions i les notes queden com estan.",
+      "replaceConfirm": "Voleu substituir la plantilla «{{name}}»?",
+      "removeConfirm": "Voleu eliminar la plantilla «{{name}}» d’aquest ordinador? Els pressupostos que s’hi han fet no canvien.",
+      "none": "Encara no teniu plantilles pròpies.",
+      "stabu": "Capítols STABU (neerlandès)",
+      "openFile": "Obre un fitxer de plantilla…",
+      "storage": "No s’han pogut llegir o desar les plantilles d’aquest ordinador: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Mentrestant algú altre ha desat una versió més nova d'aquest fitxer. Els teus canvis s'han desat com a còpia: {{name}}. A partir d'ara es desa en aquesta còpia.",
       "versionConflict": "No s'ha desat: mentrestant algú altre ha desat una versió més nova d'aquest fitxer. Els teus canvis encara són aquí. Fes servir «Anomena i desa» per conservar-los en un fitxer nou."

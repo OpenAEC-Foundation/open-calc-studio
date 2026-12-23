@@ -637,6 +637,19 @@
     "version": "Versi {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Baharu daripada templat",
+      "saveAs": "Simpan sebagai templat",
+      "exists": "Sudah ada templat dengan nama ini.",
+      "keepQuantities": "Kekalkan kuantiti",
+      "leftOut": "Data projek, pelanggan, versi serta pautan ke lukisan dan model tidak disertakan. Penerangan dan nota kekal seperti sedia ada.",
+      "replaceConfirm": "Gantikan templat “{{name}}”?",
+      "removeConfirm": "Alih keluar templat “{{name}}” daripada komputer ini? Anggaran yang dibuat daripadanya tidak berubah.",
+      "none": "Anda belum mempunyai templat sendiri.",
+      "stabu": "Bab STABU (bahasa Belanda)",
+      "openFile": "Buka fail templat…",
+      "storage": "Templat pada komputer ini tidak dapat dibaca atau disimpan: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Sementara itu orang lain telah menyimpan versi yang lebih baharu bagi fail ini. Perubahan anda disimpan sebagai salinan: {{name}}. Mulai sekarang simpanan dibuat ke salinan itu.",
       "versionConflict": "Tidak disimpan: sementara itu orang lain telah menyimpan versi yang lebih baharu bagi fail ini. Perubahan anda masih ada di sini. Gunakan \"Simpan sebagai\" untuk menyimpannya dalam fail baharu."

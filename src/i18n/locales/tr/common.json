@@ -637,6 +637,19 @@
     "version": "Sürüm {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Şablondan yeni",
+      "saveAs": "Şablon olarak kaydet",
+      "exists": "Bu adda bir şablon zaten var.",
+      "keepQuantities": "Miktarları koru",
+      "leftOut": "Proje bilgileri, müşteri, sürümler ve çizim ile model bağlantıları dahil edilmez. Açıklamalar ve notlar olduğu gibi kalır.",
+      "replaceConfirm": "“{{name}}” şablonu değiştirilsin mi?",
+      "removeConfirm": "“{{name}}” şablonu bu bilgisayardan kaldırılsın mı? Bu şablondan yapılan keşifler olduğu gibi kalır.",
+      "none": "Henüz kendi şablonunuz yok.",
+      "stabu": "STABU bölümleri (Felemenkçe)",
+      "openFile": "Şablon dosyası aç…",
+      "storage": "Bu bilgisayardaki şablonlar okunamadı veya kaydedilemedi: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Bu arada başka biri bu dosyanın daha yeni bir sürümünü kaydetti. Değişiklikleriniz bir kopya olarak kaydedildi: {{name}}. Bundan sonra kayıt bu kopyaya yapılır.",
       "versionConflict": "Kaydedilmedi: bu arada başka biri bu dosyanın daha yeni bir sürümünü kaydetti. Değişiklikleriniz hâlâ burada. Bunları yeni bir dosyada tutmak için \"Farklı kaydet\" komutunu kullanın."

@@ -637,6 +637,19 @@
     "version": "Phiên bản {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Mới từ mẫu",
+      "saveAs": "Lưu làm mẫu",
+      "exists": "Đã có mẫu với tên này.",
+      "keepQuantities": "Giữ khối lượng",
+      "leftOut": "Dữ liệu dự án, khách hàng, các phiên bản và liên kết đến bản vẽ và mô hình không được lưu kèm. Mô tả và ghi chú được giữ nguyên.",
+      "replaceConfirm": "Thay thế mẫu “{{name}}”?",
+      "removeConfirm": "Xóa mẫu “{{name}}” khỏi máy tính này? Các dự toán đã tạo từ mẫu này vẫn giữ nguyên.",
+      "none": "Bạn chưa có mẫu nào của riêng mình.",
+      "stabu": "Các chương STABU (tiếng Hà Lan)",
+      "openFile": "Mở tệp mẫu…",
+      "storage": "Không thể đọc hoặc lưu các mẫu trên máy tính này: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Trong lúc đó, người khác đã lưu một phiên bản mới hơn của tệp này. Các thay đổi của bạn đã được lưu thành một bản sao: {{name}}. Từ giờ việc lưu sẽ vào bản sao đó.",
       "versionConflict": "Chưa lưu: trong lúc đó, người khác đã lưu một phiên bản mới hơn của tệp này. Các thay đổi của bạn vẫn còn ở đây. Dùng \"Lưu thành\" để giữ chúng trong một tệp mới."

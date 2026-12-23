@@ -637,6 +637,19 @@
     "version": "Versio {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Uusi mallista",
+      "saveAs": "Tallenna malliksi",
+      "exists": "Tämänniminen malli on jo olemassa.",
+      "keepQuantities": "Säilytä määrät",
+      "leftOut": "Projektin tiedot, asiakas, versiot ja linkit piirustuksiin ja tietomalleihin jätetään pois. Kuvaukset ja muistiinpanot säilyvät ennallaan.",
+      "replaceConfirm": "Korvataanko malli ”{{name}}”?",
+      "removeConfirm": "Poistetaanko malli ”{{name}}” tältä tietokoneelta? Sillä tehdyt laskelmat säilyvät ennallaan.",
+      "none": "Sinulla ei ole vielä omia malleja.",
+      "stabu": "STABU-luvut (hollanti)",
+      "openFile": "Avaa mallitiedosto…",
+      "storage": "Tämän tietokoneen malleja ei voitu lukea tai tallentaa: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Joku muu on sillä välin tallentanut tästä tiedostosta uudemman version. Muutoksesi tallennettiin kopioksi: {{name}}. Tallennus tehdään nyt tähän kopioon.",
       "versionConflict": "Ei tallennettu: joku muu on sillä välin tallentanut tästä tiedostosta uudemman version. Muutoksesi ovat yhä tallessa täällä. Valitse ”Tallenna nimellä” säilyttääksesi ne uudessa tiedostossa."

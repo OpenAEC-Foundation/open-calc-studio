@@ -637,6 +637,19 @@
     "version": "Versão {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Novo a partir de modelo",
+      "saveAs": "Guardar como modelo",
+      "exists": "Já existe um modelo com este nome.",
+      "keepQuantities": "Manter as quantidades",
+      "leftOut": "Os dados do projeto, o cliente, as versões e as ligações a desenhos e maquetes não são incluídos. As descrições e as notas ficam como estão.",
+      "replaceConfirm": "Substituir o modelo “{{name}}”?",
+      "removeConfirm": "Remover o modelo “{{name}}” deste computador? Os orçamentos criados a partir dele não mudam.",
+      "none": "Ainda não tem modelos próprios.",
+      "stabu": "Capítulos STABU (neerlandês)",
+      "openFile": "Abrir ficheiro de modelo…",
+      "storage": "Não foi possível ler ou guardar os modelos neste computador: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Entretanto, outra pessoa guardou uma versão mais recente deste ficheiro. As suas alterações foram guardadas como cópia: {{name}}. A partir de agora, a gravação é feita nessa cópia.",
       "versionConflict": "Não guardado: entretanto, outra pessoa guardou uma versão mais recente deste ficheiro. As suas alterações continuam aqui. Use «Guardar como» para as manter num ficheiro novo."

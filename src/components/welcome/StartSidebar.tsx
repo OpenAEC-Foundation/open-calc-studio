@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { useFileOperations } from '@/hooks/useFileOperations';
 import { ReleaseNotesPanel } from './ReleaseNotesPanel';
+import { openTemplates } from '../templates/TemplatesDialog';
+import { uiText } from '@/i18n/uiText';
 import './StartSidebar.css';
 
 interface StartSidebarProps {
@@ -52,6 +54,14 @@ export function StartSidebar({ onLoadVoorbeeld, onClose }: StartSidebarProps) {
               <path d="M12 18v-6m-3 3h6" />
             </svg>
             <span>{t('newBudget')}</span>
+          </button>
+          <button className="oa-button start-action-btn" onClick={() => { void openTemplates(); onClose(); }}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+              <path d="M14 2v6h6" />
+              <path d="M8 13h8M8 17h5" />
+            </svg>
+            <span>{uiText('templates.newFrom', 'New from template')}</span>
           </button>
           <button className="oa-button start-action-btn" onClick={() => { void openFile(); onClose(); }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

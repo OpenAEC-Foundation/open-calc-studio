@@ -637,6 +637,19 @@
     "version": "Version {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Ny från mall",
+      "saveAs": "Spara som mall",
+      "exists": "Det finns redan en mall med det här namnet.",
+      "keepQuantities": "Behåll mängderna",
+      "leftOut": "Projektdata, kund, versioner och länkar till ritningar och modeller följer inte med. Beskrivningar och anteckningar förblir som de är.",
+      "replaceConfirm": "Ersätta mallen ”{{name}}”?",
+      "removeConfirm": "Ta bort mallen ”{{name}}” från den här datorn? Kalkyler som gjorts med den ändras inte.",
+      "none": "Du har inga egna mallar än.",
+      "stabu": "STABU-kapitel (nederländska)",
+      "openFile": "Öppna mallfil…",
+      "storage": "Mallarna på den här datorn kunde inte läsas eller sparas: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Någon annan har under tiden sparat en nyare version av den här filen. Dina ändringar sparades som en kopia: {{name}}. Från och med nu sparas det i den kopian.",
       "versionConflict": "Inte sparat: någon annan har under tiden sparat en nyare version av den här filen. Dina ändringar finns kvar här. Använd ”Spara som” för att behålla dem i en ny fil."

@@ -557,6 +557,19 @@
     "paste": "Pegar"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Nuevo desde plantilla",
+      "saveAs": "Guardar como plantilla",
+      "exists": "Ya existe una plantilla con este nombre.",
+      "keepQuantities": "Conservar las cantidades",
+      "leftOut": "No se incluyen los datos del proyecto, el cliente, las versiones ni los vínculos con planos y modelos. Las descripciones y las notas quedan como están.",
+      "replaceConfirm": "¿Reemplazar la plantilla «{{name}}»?",
+      "removeConfirm": "¿Eliminar la plantilla «{{name}}» de este equipo? Los presupuestos creados con ella no cambian.",
+      "none": "Aún no tiene plantillas propias.",
+      "stabu": "Capítulos STABU (neerlandés)",
+      "openFile": "Abrir archivo de plantilla…",
+      "storage": "No se pudieron leer o guardar las plantillas de este equipo: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Mientras tanto, otra persona ha guardado una versión más reciente de este archivo. Tus cambios se han guardado como copia: {{name}}. A partir de ahora se guarda en esa copia.",
       "versionConflict": "No guardado: mientras tanto, otra persona ha guardado una versión más reciente de este archivo. Tus cambios siguen aquí. Usa «Guardar como» para conservarlos en un archivo nuevo."

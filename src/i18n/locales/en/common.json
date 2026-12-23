@@ -667,6 +667,19 @@
     "version": "Version {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "New from template",
+      "saveAs": "Save as template",
+      "exists": "There is already a template with this name.",
+      "keepQuantities": "Keep the quantities",
+      "leftOut": "Project data, client, versions and links to drawings and models are left out. Descriptions and notes stay as they are.",
+      "replaceConfirm": "Replace the template “{{name}}”?",
+      "removeConfirm": "Remove the template “{{name}}” from this computer? Estimates that were made from it stay as they are.",
+      "none": "You have no templates of your own yet.",
+      "stabu": "STABU chapters (Dutch)",
+      "openFile": "Open template file…",
+      "storage": "The templates on this computer could not be read or saved: {{error}}"
+    },
     "prompt": {
       "title": "Prompt & Estimate",
       "help": "Describe the work on the left; review and edit the estimate on the right.",

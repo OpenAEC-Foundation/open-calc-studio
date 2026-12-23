@@ -557,6 +557,19 @@
     "paste": "Einfügen"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Neu aus Vorlage",
+      "saveAs": "Als Vorlage speichern",
+      "exists": "Es gibt bereits eine Vorlage mit diesem Namen.",
+      "keepQuantities": "Mengen beibehalten",
+      "leftOut": "Projektdaten, Auftraggeber, Versionen und Verknüpfungen mit Zeichnungen und Modellen werden weggelassen. Beschreibungen und Notizen bleiben unverändert.",
+      "replaceConfirm": "Die Vorlage „{{name}}“ ersetzen?",
+      "removeConfirm": "Die Vorlage „{{name}}“ von diesem Computer entfernen? Daraus erstellte Kalkulationen bleiben unverändert.",
+      "none": "Sie haben noch keine eigenen Vorlagen.",
+      "stabu": "STABU-Kapitel (Niederländisch)",
+      "openFile": "Vorlagendatei öffnen…",
+      "storage": "Die Vorlagen auf diesem Computer konnten nicht gelesen oder gespeichert werden: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Jemand anderes hat inzwischen eine neuere Version dieser Datei gespeichert. Deine Änderungen wurden als Kopie gespeichert: {{name}}. Speichern geht ab jetzt in diese Kopie.",
       "versionConflict": "Nicht gespeichert: Jemand anderes hat inzwischen eine neuere Version dieser Datei gespeichert. Deine Änderungen sind noch da. Wähle „Speichern unter“, um sie in einer neuen Datei zu behalten."
