@@ -10,6 +10,7 @@ import { MEASUREMENT_VIEWS } from './MeasurementLinesBlock';
 import { reducedRateUnavailable } from '@/services/project/projectCountry';
 import { countryName } from '@/utils/countries';
 import { assignBranch } from '@/services/grid/branchAssignment';
+import { variantPath } from '@/services/grid/variantNames';
 import { formatNumberForEdit } from '@/utils/formatting';
 import { confirmThen } from '@/utils/confirmDialog';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
@@ -311,12 +312,13 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
               run('variant.assignRows', { variantId: event.target.value, rowIds: ids }, t('branches.assign'));
             }}>
             <option value="" disabled>{t('grid:columns.branch')}</option>
-            {(schedule.branches ?? []).map(branch => {
+            {(schedule.branches ?? []).map((branch, _index, branches) => {
               const ids = selectedItems.some(selected => selected.id === item.id)
                 ? selectedItems.map(selected => selected.id) : [item.id];
               let disabled = false;
               try { assignBranch(items, schedule, ids, branch.id); } catch { disabled = true; }
-              return <option key={branch.id} value={branch.id} disabled={disabled}>{branch.name}</option>;
+              const name = variantPath(branches, branch);
+              return <option key={branch.id} value={branch.id} disabled={disabled} title={name}>{name}</option>;
             })}
           </select>
         </label>

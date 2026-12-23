@@ -12,6 +12,7 @@ import { perUnitPostIds } from '@/services/calculation/perUnitQuantity';
 import { formatUnit } from '@/i18n/formatUnit';
 import { resolvePdfQuantity } from '@/services/pdf/pdfWorkspace';
 import { getScopedPostHours } from '@/services/grid/postHours';
+import { variantPath } from '@/services/grid/variantNames';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { isDirectHourLine, isNormHourLine, regelHours } from '@/services/calculation/labourHours';
 import { effectiveTarieven } from '@/services/calculation/calculator';
@@ -121,6 +122,11 @@ export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, r
   // Bedragen met het aantal decimalen van de begrotingsvaluta (JPY 0, EUR 2).
   const currency = useAppStore((s) => s.schedule.currency);
   const eigenTarieven = useAppStore((s) => s.schedule.tarieven);
+  // De cel houdt de korte naam (de kolom is smal); bij aanwijzen staat de optieset erbij (#325).
+  const variantName = useAppStore((s) => {
+    const own = column.key === 'branch' ? s.schedule.branches?.find((b) => b.id === item.branchId) : undefined;
+    return own && own.id !== 'main' ? variantPath(s.schedule.branches!, own) : undefined;
+  });
   const pdfWorkspace = useAppStore((s) =>
     (isHoursColumn(column.key) || column.key === 'quantity') && item.quantityLink?.source === 'pdf'
       ? s.schedule.pdfWorkspace : undefined);
@@ -448,6 +454,8 @@ ${t('common:tooltip.priceAddsToRate')}`;
         if (isBgr) return t('common:tooltip.totalSumMonitorPosts', { result: fmtC(item.total) });
         if (rt === 'chapter') return t('common:tooltip.totalSumChildren', { result: fmtC(item.total) });
         return '';
+      case 'branch':
+        return variantName ?? column.tooltip ?? '';
       default:
         return column.tooltip ?? '';
     }

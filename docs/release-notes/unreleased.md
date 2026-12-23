@@ -30,6 +30,9 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   directe kosten. De Spaanse documenten blijven alleen bij Spanje en Mexico.
 - **Eigen sjablonen** (#234): bewaar een begroting als sjabloon en begin er een
   nieuwe begroting mee. Projectgegevens en koppelingen gaan niet mee.
+- **Bij welke optieset hoort een optie** (#325): de lijstjes bij **Variant:** en
+  **Toewijzen aan variant** tonen "Optieset 6 › Optie A". Een nieuwe optieset
+  krijgt ook na verwijderen geen naam die al bestaat.
 
 ## 2026.52.0
 

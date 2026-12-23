@@ -645,7 +645,7 @@ Klik nog eens op **Varianten** om ze weer uit te zetten.
 
 ### Een variant kiezen
 
-Kies onderin het venster, in de statusbalk, een variant bij **Variant:**. Kies **(alle)** om weer alle regels te zien.
+Kies onderin het venster, in de statusbalk, een variant bij **Variant:**. Bij een sub-variant staat ervoor waar hij bij hoort, bijvoorbeeld **Optieset 1 › Optie A**. Kies **(alle)** om weer alle regels te zien.
 
 ### Wat de gekozen variant volgt
 
