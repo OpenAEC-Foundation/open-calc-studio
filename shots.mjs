@@ -6,6 +6,7 @@ const page = await (await browser.newContext({ locale: 'nl-NL', viewport: { widt
 page.on('pageerror', e => console.log('PAGEERROR', e.message));
 page.on('dialog', d => { console.log('DIALOG', d.message()); void d.accept(); });
 const wait = ms => page.waitForTimeout(ms);
+page.setDefaultTimeout(8000);
 let n = 0;
 const shot = async (name, clip) => {
   await wait(700);
@@ -29,7 +30,7 @@ const seed = kind => page.evaluate(async kind => {
   const { makeCostItem } = await import('/src/services/importers/core.ts');
   window.__store = useAppStore;
   const s = () => useAppStore.getState();
-  s().updateSettings({ welcomeSeen: true });
+  s().updateSettings({ welcomeSeen: true, locale: 'nl' }); await (await import('/src/i18n/config.ts')).changeLanguage('nl');
   const post = (id, parentId, code, description, unit, quantity, price) => makeCostItem({ id, code, description, rowType: 'begrotingspost', depth: 1, parentId, unit, quantity, materialPrice: price, unitPrice: price });
   const chapter = (id, code, description) => makeCostItem({ id, code, description, rowType: 'chapter', depth: 0, parentId: null });
   const tail = (rowType, description, staartPercentage) => makeCostItem({ id: rowType, description, rowType, depth: 0, parentId: null, staartPercentage });
@@ -70,7 +71,7 @@ await step('start', async () => {
 });
 await step('invullen', async () => {
   const inputs = page.locator('.exec-table tbody tr:not(.exec-chapter) input');
-  console.log('inputs', await inputs.count(), await inputs.evaluateAll(l => l.slice(0, 8).map(i => i.getAttribute('aria-label'))));
+  console.log('inputs', await inputs.evaluateAll(l => l.slice(0, 8).map(i => i.getAttribute('aria-label'))));
   const row = page.locator('.exec-table tbody tr', { hasText: 'Wand beton' }).first();
   const fields = row.locator('input');
   console.log('row inputs', await fields.evaluateAll(l => l.map(i => i.getAttribute('aria-label') + '|' + i.value)));
@@ -92,6 +93,7 @@ await step('vol', async () => {
   await page.keyboard.press('Escape');
   await page.getByText('Alle termijnen').first().click(); await shot('alle-termijnen');
   await tab('grid'); await shot('begroting-met-meerwerk');
+  await page.setViewportSize({ width: 1920, height: 1000 }); await tab('uitvoering'); await page.getByText(/Termijn 2/).first().click(); await page.keyboard.press('Escape'); await shot('termijn-2-breed-scherm');
 });
 await step('tekenen', async () => {
   await tab('uitvoering'); await page.getByText(/Termijn 2/).first().click(); await page.keyboard.press('Escape'); await page.locator('.exec-panel-signing').click(); await shot('contractgegevens-ondertekening');
@@ -102,7 +104,7 @@ await step('rapport', async () => {
   const r = page.getByText('Rapporten', { exact: true }).first(); await r.click().catch(() => {}); await shot('lint-rapporten');
 });
 await step('mijlpalen', async () => {
-  await seed('milestones'); await tab('uitvoering'); await shot('mijlpalen');
+  await page.setViewportSize({ width: 1500, height: 900 }); await seed('milestones'); await tab('uitvoering'); await shot('mijlpalen');
   await page.evaluate(() => document.querySelectorAll('.exec-table-wrap').forEach(e => { e.scrollTop = 99999; })); await shot('mijlpalen-naar-beneden');
 });
 await step('help', async () => { await page.keyboard.press('F1'); await wait(3000); await shot('help'); });
