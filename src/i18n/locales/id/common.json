@@ -1457,6 +1457,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "Bandingkan penawaran",
+      "intro": "Tambahkan penawaran subkontraktor atau pemasok (BC3, Excel, CSV, atau file anggaran lain). Baris dicocokkan menurut kode dan setiap penawaran dihitung dengan kuantitas anggaran.",
+      "add": "Tambah penawaran…",
+      "reading": "Membaca penawaran…",
+      "mappingIntro": "Hubungkan setidaknya kode dan harga satuan.",
+      "mappingRequired": "Hubungkan kolom kode terlebih dahulu",
+      "noLines": "Tidak ada baris berharga dengan kode di {{file}}.",
+      "readFailed": "Penawaran tidak dapat dibaca: {{error}}",
+      "downloadExcel": "Unduh Excel",
+      "downloadCsv": "Unduh CSV",
+      "downloadFailed": "Tabel tidak dapat disimpan: {{error}}",
+      "empty": "Belum ada penawaran.",
+      "choose": "Pilih",
+      "chosen": "Dipilih",
+      "remove": "Hapus penawaran {{name}}",
+      "total": "Total",
+      "notPriced": "Tanpa harga: {{count}}",
+      "lowest": "Penawaran lengkap terendah",
+      "status": {
+        "missing": "Tanpa harga",
+        "unit": "Satuan lain",
+        "ambiguous": "Kode tidak unik"
+      },
+      "columns": {
+        "item": "Item",
+        "chapter": "Bab",
+        "code": "Kode",
+        "unit": "Satuan",
+        "quantity": "Kuantitas",
+        "offeredQuantity": "Kuantitas ditawarkan",
+        "unitPrice": "Harga satuan",
+        "amount": "Jumlah pada kuantitas anggaran"
+      }
+    },
     "title": "Pusat pemeriksaan",
     "badge": "{{count}} temuan pemeriksaan",
     "summary": "{{count}} temuan pada {{affected}} dari {{rows}} baris anggaran",

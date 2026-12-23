@@ -1457,6 +1457,41 @@
     "version": "Version {{version}}"
   },
   "review": {
+    "offers": {
+      "title": "Angebote vergleichen",
+      "intro": "Fügen Sie Angebote von Nachunternehmern oder Lieferanten hinzu: eine BC3-, Excel-, CSV- oder andere Kalkulationsdatei. Zeilen werden über den Code der Kalkulation zugeordnet, und jedes Angebot wird mit den Mengen der Kalkulation bewertet, damit die Summen vergleichbar sind.",
+      "add": "Angebot hinzufügen…",
+      "reading": "Angebot wird gelesen…",
+      "mappingIntro": "Verknüpfen Sie mindestens Code und Einheitspreis. Zeilen werden über ihren Code zugeordnet.",
+      "mappingRequired": "Verknüpfen Sie zuerst die Code-Spalte",
+      "noLines": "Keine Zeilen mit Code und Preis in {{file}} gefunden.",
+      "readFailed": "Das Angebot konnte nicht gelesen werden: {{error}}",
+      "downloadExcel": "Excel herunterladen",
+      "downloadCsv": "CSV herunterladen",
+      "downloadFailed": "Die Tabelle konnte nicht gespeichert werden: {{error}}",
+      "empty": "Noch keine Angebote. Fügen Sie das erste mit „Angebot hinzufügen…“ hinzu.",
+      "choose": "Wählen",
+      "chosen": "Gewählt",
+      "remove": "Angebot {{name}} entfernen",
+      "total": "Summe",
+      "notPriced": "Ohne Preis: {{count}}",
+      "lowest": "Niedrigstes vollständiges Angebot",
+      "status": {
+        "missing": "Ohne Preis",
+        "unit": "Andere Einheit",
+        "ambiguous": "Code nicht eindeutig"
+      },
+      "columns": {
+        "item": "Position",
+        "chapter": "Kapitel",
+        "code": "Code",
+        "unit": "Einheit",
+        "quantity": "Menge",
+        "offeredQuantity": "Angebotene Menge",
+        "unitPrice": "Einheitspreis",
+        "amount": "Betrag bei Kalkulationsmenge"
+      }
+    },
     "title": "Prüfzentrum",
     "badge": "{{count}} Prüfhinweise",
     "summary": "{{count}} Hinweise in {{affected}} von {{rows}} Kalkulationszeilen",

@@ -1457,6 +1457,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "Comparer les offres",
+      "intro": "Ajoutez des offres de sous-traitants ou de fournisseurs : un fichier BC3, Excel, CSV ou un autre devis. Les lignes sont reliées au devis par leur code et chaque offre est chiffrée sur les quantités du devis, afin que les totaux soient comparables.",
+      "add": "Ajouter une offre…",
+      "reading": "Lecture de l'offre…",
+      "mappingIntro": "Reliez au moins le code et le prix unitaire. Les lignes sont reliées au devis par leur code.",
+      "mappingRequired": "Reliez d'abord la colonne du code",
+      "noLines": "Aucune ligne avec code et prix trouvée dans {{file}}.",
+      "readFailed": "Impossible de lire l'offre : {{error}}",
+      "downloadExcel": "Télécharger Excel",
+      "downloadCsv": "Télécharger CSV",
+      "downloadFailed": "Impossible d'enregistrer le tableau : {{error}}",
+      "empty": "Aucune offre pour l'instant. Ajoutez la première avec « Ajouter une offre… ».",
+      "choose": "Choisir",
+      "chosen": "Choisie",
+      "remove": "Retirer l'offre {{name}}",
+      "total": "Total",
+      "notPriced": "Sans prix : {{count}}",
+      "lowest": "Offre complète la plus basse",
+      "status": {
+        "missing": "Sans prix",
+        "unit": "Autre unité",
+        "ambiguous": "Code non unique"
+      },
+      "columns": {
+        "item": "Poste",
+        "chapter": "Chapitre",
+        "code": "Code",
+        "unit": "Unité",
+        "quantity": "Quantité",
+        "offeredQuantity": "Quantité offerte",
+        "unitPrice": "Prix unitaire",
+        "amount": "Montant à la quantité du devis"
+      }
+    },
     "title": "Centre de contrôle",
     "badge": "{{count}} points à contrôler",
     "summary": "{{count}} points dans {{affected}} des {{rows}} lignes de devis",

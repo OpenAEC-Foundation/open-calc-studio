@@ -54,6 +54,12 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
   inbouwt: `getProjectIfcx()` geeft de tekst voor een `.ifcx`-bestand, en de
   converters heten nu `convertToIfcx` en `convertFromProject`. Een eigen host moet
   `.ifcx` toestaan in de map met begrotingen.
+- **Offertes vergelijken** (#161, idee en eerste versie van Juan): in het
+  controlecentrum zet **Offertes vergelijken** offertes van onderaannemers of
+  leveranciers (BC3, Excel, CSV of een ander begrotingsbestand) naast de
+  begroting. Regels worden op code gekoppeld en elke offerte wordt geprijsd op de
+  hoeveelheden van de begroting. Je kunt één offerte als gekozen markeren en de
+  tabel downloaden als Excel of CSV. De offertes worden met het project opgeslagen.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de

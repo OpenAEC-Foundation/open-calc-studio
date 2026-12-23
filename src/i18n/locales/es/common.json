@@ -1457,6 +1457,41 @@
     "version": "Versión {{version}}"
   },
   "review": {
+    "offers": {
+      "title": "Comparar ofertas",
+      "intro": "Añada ofertas de subcontratistas o proveedores: un archivo BC3, Excel, CSV u otro presupuesto. Las líneas se enlazan con el presupuesto por su código y cada oferta se valora con las mediciones del presupuesto, de modo que los totales son comparables.",
+      "add": "Añadir oferta…",
+      "reading": "Leyendo la oferta…",
+      "mappingIntro": "Enlace al menos el código y el precio unitario. Las líneas se enlazan con el presupuesto por su código.",
+      "mappingRequired": "Enlace primero la columna del código",
+      "noLines": "No se han encontrado líneas con código y precio en {{file}}.",
+      "readFailed": "No se ha podido leer la oferta: {{error}}",
+      "downloadExcel": "Descargar Excel",
+      "downloadCsv": "Descargar CSV",
+      "downloadFailed": "No se ha podido guardar la tabla: {{error}}",
+      "empty": "Todavía no hay ofertas. Añada la primera con \"Añadir oferta…\".",
+      "choose": "Elegir",
+      "chosen": "Elegida",
+      "remove": "Quitar la oferta {{name}}",
+      "total": "Total",
+      "notPriced": "Sin precio: {{count}}",
+      "lowest": "Oferta completa más baja",
+      "status": {
+        "missing": "Sin precio",
+        "unit": "Otra unidad",
+        "ambiguous": "Código no único"
+      },
+      "columns": {
+        "item": "Partida",
+        "chapter": "Capítulo",
+        "code": "Código",
+        "unit": "Unidad",
+        "quantity": "Cantidad",
+        "offeredQuantity": "Cantidad ofertada",
+        "unitPrice": "Precio unitario",
+        "amount": "Importe con la medición del presupuesto"
+      }
+    },
     "title": "Centro de revisión",
     "badge": "{{count}} incidencias de revisión",
     "summary": "{{count}} incidencias en {{affected}} de {{rows}} líneas del presupuesto",

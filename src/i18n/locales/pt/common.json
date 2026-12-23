@@ -1457,6 +1457,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "Comparar propostas",
+      "intro": "Adicione propostas de subempreiteiros ou fornecedores: um ficheiro BC3, Excel, CSV ou outro orçamento. As linhas são ligadas ao orçamento pelo código e cada proposta é valorizada com as quantidades do orçamento, para que os totais sejam comparáveis.",
+      "add": "Adicionar proposta…",
+      "reading": "A ler a proposta…",
+      "mappingIntro": "Ligue pelo menos o código e o preço unitário. As linhas são ligadas pelo seu código.",
+      "mappingRequired": "Ligue primeiro a coluna do código",
+      "noLines": "Não foram encontradas linhas com código e preço em {{file}}.",
+      "readFailed": "Não foi possível ler a proposta: {{error}}",
+      "downloadExcel": "Transferir Excel",
+      "downloadCsv": "Transferir CSV",
+      "downloadFailed": "Não foi possível guardar a tabela: {{error}}",
+      "empty": "Ainda sem propostas. Adicione a primeira com \"Adicionar proposta…\".",
+      "choose": "Escolher",
+      "chosen": "Escolhida",
+      "remove": "Remover proposta {{name}}",
+      "total": "Total",
+      "notPriced": "Sem preço: {{count}}",
+      "lowest": "Proposta completa mais baixa",
+      "status": {
+        "missing": "Sem preço",
+        "unit": "Outra unidade",
+        "ambiguous": "Código não único"
+      },
+      "columns": {
+        "item": "Artigo",
+        "chapter": "Capítulo",
+        "code": "Código",
+        "unit": "Unidade",
+        "quantity": "Quantidade",
+        "offeredQuantity": "Quantidade proposta",
+        "unitPrice": "Preço unitário",
+        "amount": "Valor na quantidade do orçamento"
+      }
+    },
     "title": "Centro de revisão",
     "badge": "{{count}} questões de revisão",
     "summary": "{{count}} questões em {{affected}} de {{rows}} linhas do orçamento",

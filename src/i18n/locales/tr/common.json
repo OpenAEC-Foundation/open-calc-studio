@@ -1457,6 +1457,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "Teklifleri karşılaştır",
+      "intro": "Taşeron veya tedarikçi tekliflerini ekleyin (BC3, Excel, CSV veya başka bir keşif dosyası). Satırlar koda göre eşleştirilir ve her teklif keşfin miktarlarıyla fiyatlandırılır.",
+      "add": "Teklif ekle…",
+      "reading": "Teklif okunuyor…",
+      "mappingIntro": "En az kodu ve birim fiyatı bağlayın.",
+      "mappingRequired": "Önce kod sütununu bağlayın",
+      "noLines": "{{file}} içinde kodlu ve fiyatlı satır bulunamadı.",
+      "readFailed": "Teklif okunamadı: {{error}}",
+      "downloadExcel": "Excel indir",
+      "downloadCsv": "CSV indir",
+      "downloadFailed": "Tablo kaydedilemedi: {{error}}",
+      "empty": "Henüz teklif yok.",
+      "choose": "Seç",
+      "chosen": "Seçildi",
+      "remove": "{{name}} teklifini kaldır",
+      "total": "Toplam",
+      "notPriced": "Fiyatsız: {{count}}",
+      "lowest": "En düşük eksiksiz teklif",
+      "status": {
+        "missing": "Fiyatsız",
+        "unit": "Farklı birim",
+        "ambiguous": "Kod benzersiz değil"
+      },
+      "columns": {
+        "item": "Kalem",
+        "chapter": "Bölüm",
+        "code": "Kod",
+        "unit": "Birim",
+        "quantity": "Miktar",
+        "offeredQuantity": "Teklif edilen miktar",
+        "unitPrice": "Birim fiyat",
+        "amount": "Keşif miktarındaki tutar"
+      }
+    },
     "title": "İnceleme merkezi",
     "badge": "{{count}} inceleme bulgusu",
     "summary": "{{rows}} keşif satırının {{affected}} tanesinde {{count}} bulgu",

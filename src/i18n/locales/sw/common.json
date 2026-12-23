@@ -1457,6 +1457,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "Linganisha zabuni",
+      "intro": "Ongeza zabuni za wakandarasi wadogo au wasambazaji (BC3, Excel, CSV au faili jingine la makadirio). Mistari inalinganishwa kwa msimbo na kila zabuni inakokotolewa kwa kiasi cha makadirio.",
+      "add": "Ongeza zabuni…",
+      "reading": "Inasoma zabuni…",
+      "mappingIntro": "Unganisha angalau msimbo na bei ya kipimo.",
+      "mappingRequired": "Unganisha safu ya msimbo kwanza",
+      "noLines": "Hakuna mistari yenye msimbo na bei katika {{file}}.",
+      "readFailed": "Zabuni haikuweza kusomwa: {{error}}",
+      "downloadExcel": "Pakua Excel",
+      "downloadCsv": "Pakua CSV",
+      "downloadFailed": "Jedwali halikuweza kuhifadhiwa: {{error}}",
+      "empty": "Bado hakuna zabuni.",
+      "choose": "Chagua",
+      "chosen": "Imechaguliwa",
+      "remove": "Ondoa zabuni {{name}}",
+      "total": "Jumla",
+      "notPriced": "Bila bei: {{count}}",
+      "lowest": "Zabuni kamili ya chini kabisa",
+      "status": {
+        "missing": "Bila bei",
+        "unit": "Kipimo kingine",
+        "ambiguous": "Msimbo si wa kipekee"
+      },
+      "columns": {
+        "item": "Kipengee",
+        "chapter": "Sura",
+        "code": "Msimbo",
+        "unit": "Kipimo",
+        "quantity": "Kiasi",
+        "offeredQuantity": "Kiasi kilichotolewa",
+        "unitPrice": "Bei ya kipimo",
+        "amount": "Kiasi cha fedha kwa kiasi cha makadirio"
+      }
+    },
     "title": "Kituo cha ukaguzi",
     "badge": "Masuala {{count}} ya ukaguzi",
     "summary": "Masuala {{count}} katika safu {{affected}} kati ya {{rows}} za makadirio",

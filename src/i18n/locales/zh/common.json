@@ -1457,6 +1457,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "比较报价",
+      "intro": "添加分包商或供应商的报价（BC3、Excel、CSV 或其他预算文件）。各行按编码匹配，每份报价都按预算工程量计价。",
+      "add": "添加报价…",
+      "reading": "正在读取报价…",
+      "mappingIntro": "至少关联编码和单价。",
+      "mappingRequired": "请先关联编码列",
+      "noLines": "在 {{file}} 中未找到带编码和价格的行。",
+      "readFailed": "无法读取报价：{{error}}",
+      "downloadExcel": "下载 Excel",
+      "downloadCsv": "下载 CSV",
+      "downloadFailed": "无法保存表格：{{error}}",
+      "empty": "暂无报价。",
+      "choose": "选择",
+      "chosen": "已选择",
+      "remove": "移除报价 {{name}}",
+      "total": "合计",
+      "notPriced": "无价格：{{count}}",
+      "lowest": "最低的完整报价",
+      "status": {
+        "missing": "无价格",
+        "unit": "单位不同",
+        "ambiguous": "编码不唯一"
+      },
+      "columns": {
+        "item": "项目",
+        "chapter": "章节",
+        "code": "编码",
+        "unit": "单位",
+        "quantity": "数量",
+        "offeredQuantity": "报价数量",
+        "unitPrice": "单价",
+        "amount": "按预算工程量的金额"
+      }
+    },
     "title": "审核中心",
     "badge": "{{count}} 个审核问题",
     "summary": "{{rows}} 个预算行中有 {{affected}} 行存在 {{count}} 个问题",

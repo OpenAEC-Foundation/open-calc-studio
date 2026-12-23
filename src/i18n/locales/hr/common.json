@@ -1458,6 +1458,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "Usporedi ponude",
+      "intro": "Dodajte ponude podizvođača ili dobavljača (BC3, Excel, CSV ili drugi troškovnik). Stavke se povezuju prema šifri, a svaka ponuda vrednuje se na količinama troškovnika.",
+      "add": "Dodaj ponudu…",
+      "reading": "Čitanje ponude…",
+      "mappingIntro": "Povežite barem šifru i jediničnu cijenu.",
+      "mappingRequired": "Najprije povežite stupac sa šifrom",
+      "noLines": "U {{file}} nisu pronađene stavke sa šifrom i cijenom.",
+      "readFailed": "Ponudu nije moguće pročitati: {{error}}",
+      "downloadExcel": "Preuzmi Excel",
+      "downloadCsv": "Preuzmi CSV",
+      "downloadFailed": "Tablicu nije moguće spremiti: {{error}}",
+      "empty": "Još nema ponuda.",
+      "choose": "Odaberi",
+      "chosen": "Odabrana",
+      "remove": "Ukloni ponudu {{name}}",
+      "total": "Ukupno",
+      "notPriced": "Bez cijene: {{count}}",
+      "lowest": "Najniža potpuna ponuda",
+      "status": {
+        "missing": "Bez cijene",
+        "unit": "Druga jedinica",
+        "ambiguous": "Šifra nije jedinstvena"
+      },
+      "columns": {
+        "item": "Stavka",
+        "chapter": "Poglavlje",
+        "code": "Šifra",
+        "unit": "Jedinica",
+        "quantity": "Količina",
+        "offeredQuantity": "Ponuđena količina",
+        "unitPrice": "Jedinična cijena",
+        "amount": "Iznos na količini troškovnika"
+      }
+    },
     "title": "Centar za provjeru",
     "badge": "{{count}} nalaza provjere",
     "summary": "{{count}} nalaza u {{affected}} od {{rows}} redaka troškovnika",

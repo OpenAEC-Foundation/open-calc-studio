@@ -1457,6 +1457,41 @@
     }
   },
   "review": {
+    "offers": {
+      "title": "Confronta offerte",
+      "intro": "Aggiungi offerte di subappaltatori o fornitori: un file BC3, Excel, CSV o un altro computo. Le righe sono collegate al computo tramite il codice e ogni offerta è valutata sulle quantità del computo, così i totali sono confrontabili.",
+      "add": "Aggiungi offerta…",
+      "reading": "Lettura dell'offerta…",
+      "mappingIntro": "Collega almeno il codice e il prezzo unitario. Le righe sono collegate tramite il loro codice.",
+      "mappingRequired": "Collega prima la colonna del codice",
+      "noLines": "Nessuna riga con codice e prezzo trovata in {{file}}.",
+      "readFailed": "Impossibile leggere l'offerta: {{error}}",
+      "downloadExcel": "Scarica Excel",
+      "downloadCsv": "Scarica CSV",
+      "downloadFailed": "Impossibile salvare la tabella: {{error}}",
+      "empty": "Ancora nessuna offerta. Aggiungi la prima con \"Aggiungi offerta…\".",
+      "choose": "Scegli",
+      "chosen": "Scelta",
+      "remove": "Rimuovi offerta {{name}}",
+      "total": "Totale",
+      "notPriced": "Senza prezzo: {{count}}",
+      "lowest": "Offerta completa più bassa",
+      "status": {
+        "missing": "Senza prezzo",
+        "unit": "Altra unità",
+        "ambiguous": "Codice non univoco"
+      },
+      "columns": {
+        "item": "Voce",
+        "chapter": "Capitolo",
+        "code": "Codice",
+        "unit": "Unità",
+        "quantity": "Quantità",
+        "offeredQuantity": "Quantità offerta",
+        "unitPrice": "Prezzo unitario",
+        "amount": "Importo alla quantità del computo"
+      }
+    },
     "title": "Centro di revisione",
     "badge": "{{count}} segnalazioni di revisione",
     "summary": "{{count}} segnalazioni in {{affected}} di {{rows}} righe di computo",
