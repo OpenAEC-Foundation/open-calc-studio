@@ -10,7 +10,8 @@
     "shortcuts": "Njia za mkato",
     "plugins": "Programu-jalizi",
     "about": "Kuhusu",
-    "company": "Kampuni"
+    "company": "Kampuni",
+    "aiModel": "Modeli ya AI"
   },
   "general": {
     "application": "Programu",
@@ -76,5 +77,34 @@
     "framework": "Mfumo-msingi",
     "license": "Leseni",
     "description": "Programu huria ya makadirio ya gharama kwa sekta ya ujenzi ya Uholanzi. Uhifadhi katika umbizo la IFC."
+  },
+  "aiModel": {
+    "connection": "Muunganisho",
+    "none": "Hakuna",
+    "local": "Modeli ya ndani (Ollama)",
+    "other": "Anwani nyingine (muundo wa OpenAI)",
+    "address": "Anwani",
+    "model": "Jina la modeli",
+    "key": "Ufunguo (API key)",
+    "keySaved": "Umehifadhiwa; andika ili kubadilisha",
+    "keyHelp": "Ufunguo unabaki kwenye hifadhi ya manenosiri ya kompyuta hii, si kwenye makadirio yako.",
+    "removeKey": "Ondoa ufunguo",
+    "test": "Jaribu muunganisho",
+    "testOk": "{{model}} inajibu. Muunganisho unafanya kazi.",
+    "desktopOnly": "Unaweza kuunganisha modeli yako ya AI katika programu ya kompyuta. Kivinjari hakina mahali salama pa ufunguo.",
+    "noModel": "Hakuna modeli ya AI iliyounganishwa. Msaidizi hujibu maswali machache kutoka kwenye makadirio yenyewe.",
+    "open": "Mipangilio ya modeli ya AI",
+    "sendsTo": "Kila swali hutumwa kwa {{name}} pamoja na makadirio na bei zake.",
+    "staysLocal": "Maswali yako na makadirio hubaki kwenye kompyuta hii.",
+    "priceCheck": "Kagua bei hizi. Zinatoka kwa modeli ya AI, si kwenye swali lako wala makadirio:",
+    "errAddress": "Anwani hii hairuhusiwi. Tumia https://, au http:// kwa programu iliyo kwenye kompyuta hii.",
+    "errKey": "Ufunguo wa {{name}} haupo au haukukubaliwa. Uweke kwenye Modeli ya AI katika Mapendeleo.",
+    "errKeyStore": "Hifadhi ya manenosiri ya kompyuta hii ilitoa hitilafu: {{detail}}",
+    "errUnreachable": "Hakuna jibu kutoka {{address}}. Kagua anwani na muunganisho wako. Kwa modeli ya ndani, hakikisha Ollama inafanya kazi.",
+    "errModel": "{{name}} haijui modeli {{model}}. Kagua jina.",
+    "errQuota": "Salio lako kwa {{name}} limekwisha. Kagua akaunti yako huko.",
+    "errBusy": "{{name}} ina shughuli nyingi au inachukua muda mrefu. Jaribu tena baada ya dakika moja.",
+    "errTooLarge": "Makadirio ni makubwa mno kwa modeli hii. Chagua modeli inayopokea maandishi mengi zaidi.",
+    "errOther": "{{name}} ilitoa hitilafu: {{detail}}"
   }
 }

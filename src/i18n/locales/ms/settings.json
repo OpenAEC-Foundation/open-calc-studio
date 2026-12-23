@@ -10,7 +10,8 @@
     "shortcuts": "Pintasan",
     "plugins": "Pemalam",
     "about": "Perihal",
-    "company": "Syarikat"
+    "company": "Syarikat",
+    "aiModel": "Model AI"
   },
   "general": {
     "application": "Aplikasi",
@@ -76,5 +77,34 @@
     "framework": "Rangka kerja",
     "license": "Lesen",
     "description": "Perisian anggaran kos sumber terbuka untuk industri pembinaan Belanda. Simpanan dalam format IFC."
+  },
+  "aiModel": {
+    "connection": "Sambungan",
+    "none": "Tiada",
+    "local": "Model setempat (Ollama)",
+    "other": "Alamat lain (format OpenAI)",
+    "address": "Alamat",
+    "model": "Nama model",
+    "key": "Kunci (API key)",
+    "keySaved": "Disimpan; taip untuk menggantikannya",
+    "keyHelp": "Kunci kekal dalam storan kata laluan komputer ini, bukan dalam anggaran anda.",
+    "removeKey": "Buang kunci",
+    "test": "Uji sambungan",
+    "testOk": "{{model}} menjawab. Sambungan berfungsi.",
+    "desktopOnly": "Anda boleh menyambungkan model AI sendiri dalam program desktop. Pelayar tiada tempat selamat untuk kunci.",
+    "noModel": "Tiada model AI disambungkan. Pembantu menjawab beberapa soalan daripada anggaran itu sendiri.",
+    "open": "Tetapan model AI",
+    "sendsTo": "Setiap soalan dihantar kepada {{name}} bersama anggaran dan harganya.",
+    "staysLocal": "Soalan anda dan anggaran kekal pada komputer ini.",
+    "priceCheck": "Semak harga ini. Harga ini datang daripada model AI, bukan daripada soalan anda atau anggaran:",
+    "errAddress": "Alamat ini tidak dibenarkan. Gunakan https://, atau http:// untuk program pada komputer ini.",
+    "errKey": "Kunci untuk {{name}} tiada atau tidak diterima. Masukkannya di Model AI dalam Keutamaan.",
+    "errKeyStore": "Storan kata laluan komputer ini memberi ralat: {{detail}}",
+    "errUnreachable": "Tiada jawapan daripada {{address}}. Semak alamat dan sambungan anda. Untuk model setempat, pastikan Ollama sedang berjalan.",
+    "errModel": "{{name}} tidak mengenali model {{model}}. Semak namanya.",
+    "errQuota": "Kredit anda di {{name}} sudah habis. Semak akaun anda di sana.",
+    "errBusy": "{{name}} sibuk atau mengambil masa terlalu lama. Cuba lagi dalam seminit.",
+    "errTooLarge": "Anggaran terlalu besar untuk model ini. Pilih model yang menerima lebih banyak teks.",
+    "errOther": "{{name}} memberi ralat: {{detail}}"
   }
 }

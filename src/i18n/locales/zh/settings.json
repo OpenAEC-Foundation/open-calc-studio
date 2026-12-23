@@ -10,7 +10,8 @@
     "shortcuts": "快捷键",
     "plugins": "插件",
     "about": "关于",
-    "company": "公司"
+    "company": "公司",
+    "aiModel": "AI 模型"
   },
   "general": {
     "application": "应用程序",
@@ -76,5 +77,34 @@
     "framework": "框架",
     "license": "许可证",
     "description": "面向荷兰建筑业的开源工程预算软件。以 IFC 格式存储。"
+  },
+  "aiModel": {
+    "connection": "连接",
+    "none": "无",
+    "local": "本地模型 (Ollama)",
+    "other": "其他地址（OpenAI 格式）",
+    "address": "地址",
+    "model": "模型名称",
+    "key": "密钥 (API key)",
+    "keySaved": "已保存；输入即可替换",
+    "keyHelp": "密钥保存在这台电脑的密码存储中，不会写入您的预算。",
+    "removeKey": "删除密钥",
+    "test": "测试连接",
+    "testOk": "{{model}} 已应答，连接正常。",
+    "desktopOnly": "您可以在桌面程序中连接自己的 AI 模型。浏览器没有安全存放密钥的地方。",
+    "noModel": "未连接 AI 模型。助手根据预算本身回答部分问题。",
+    "open": "AI 模型设置",
+    "sendsTo": "每个问题都会连同预算及其价格一起发送给 {{name}}。",
+    "staysLocal": "您的问题和预算只保留在这台电脑上。",
+    "priceCheck": "请核对以下价格。它们来自 AI 模型，而不是您的问题或预算：",
+    "errAddress": "不允许使用此地址。请使用 https://，或对这台电脑上的程序使用 http://。",
+    "errKey": "{{name}} 的密钥缺失或未被接受。请在首选项的“AI 模型”中输入。",
+    "errKeyStore": "这台电脑的密码存储出错：{{detail}}",
+    "errUnreachable": "{{address}} 没有应答。请检查地址和网络连接。如果是本地模型，请确认 Ollama 正在运行。",
+    "errModel": "{{name}} 没有模型 {{model}}。请检查名称。",
+    "errQuota": "您在 {{name}} 的额度已用完。请到那里查看您的账户。",
+    "errBusy": "{{name}} 繁忙或应答时间过长。请一分钟后重试。",
+    "errTooLarge": "预算对此模型来说太大。请选择能接受更多文本的模型。",
+    "errOther": "{{name}} 出错：{{detail}}"
   }
 }

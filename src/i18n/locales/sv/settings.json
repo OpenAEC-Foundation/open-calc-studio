@@ -10,7 +10,8 @@
     "shortcuts": "Kortkommandon",
     "plugins": "Insticksmoduler",
     "about": "Om",
-    "company": "Företag"
+    "company": "Företag",
+    "aiModel": "AI-modell"
   },
   "general": {
     "application": "Program",
@@ -76,5 +77,34 @@
     "framework": "Ramverk",
     "license": "Licens",
     "description": "Öppen källkod för kalkylering i nederländskt byggande. Lagring i IFC-format."
+  },
+  "aiModel": {
+    "connection": "Anslutning",
+    "none": "Ingen",
+    "local": "Lokal modell (Ollama)",
+    "other": "Annan adress (OpenAI-format)",
+    "address": "Adress",
+    "model": "Modellnamn",
+    "key": "Nyckel (API-nyckel)",
+    "keySaved": "Sparad; skriv för att ersätta",
+    "keyHelp": "Nyckeln stannar i datorns lösenordsvalv, inte i dina kalkyler.",
+    "removeKey": "Ta bort nyckel",
+    "test": "Testa anslutning",
+    "testOk": "{{model}} svarar. Anslutningen fungerar.",
+    "desktopOnly": "Du kan ansluta en egen AI-modell i skrivbordsprogrammet. En webbläsare har ingen säker plats för nyckeln.",
+    "noModel": "Ingen AI-modell är ansluten. Assistenten svarar på några frågor utifrån själva kalkylen.",
+    "open": "Inställningar för AI-modell",
+    "sendsTo": "Varje fråga skickas till {{name}} tillsammans med kalkylen och dess priser.",
+    "staysLocal": "Dina frågor och kalkylen stannar på den här datorn.",
+    "priceCheck": "Kontrollera dessa priser. De kommer från AI-modellen, inte från din fråga eller kalkylen:",
+    "errAddress": "Adressen är inte tillåten. Använd https://, eller http:// för ett program på den här datorn.",
+    "errKey": "Nyckeln för {{name}} saknas eller godtas inte. Ange den under AI-modell i Inställningar.",
+    "errKeyStore": "Datorns lösenordsvalv gav ett fel: {{detail}}",
+    "errUnreachable": "Inget svar från {{address}}. Kontrollera adressen och anslutningen. För en lokal modell: kontrollera att Ollama körs.",
+    "errModel": "{{name}} känner inte till modellen {{model}}. Kontrollera namnet.",
+    "errQuota": "Ditt saldo hos {{name}} är slut. Kontrollera ditt konto där.",
+    "errBusy": "{{name}} är upptagen eller tar för lång tid. Försök igen om en minut.",
+    "errTooLarge": "Kalkylen är för stor för den här modellen. Välj en modell som klarar mer text.",
+    "errOther": "{{name}} gav ett fel: {{detail}}"
   }
 }

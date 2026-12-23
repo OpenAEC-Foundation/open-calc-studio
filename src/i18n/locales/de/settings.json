@@ -10,7 +10,8 @@
     "shortcuts": "Tastenkürzel",
     "plugins": "Plug-ins",
     "about": "Über",
-    "company": "Unternehmen"
+    "company": "Unternehmen",
+    "aiModel": "KI-Modell"
   },
   "general": {
     "application": "Anwendung",
@@ -76,5 +77,34 @@
     "framework": "Framework",
     "license": "Lizenz",
     "description": "Open-Source-Kalkulationssoftware für das niederländische Bauwesen. Speicherung im IFC-Format."
+  },
+  "aiModel": {
+    "connection": "Verbindung",
+    "none": "Keine",
+    "local": "Lokales Modell (Ollama)",
+    "other": "Andere Adresse (OpenAI-Format)",
+    "address": "Adresse",
+    "model": "Modellname",
+    "key": "Schlüssel (API-Key)",
+    "keySaved": "Gespeichert; zum Ersetzen neu eingeben",
+    "keyHelp": "Der Schlüssel bleibt im Passwortspeicher dieses Computers, nicht in Ihren Kalkulationen.",
+    "removeKey": "Schlüssel entfernen",
+    "test": "Verbindung testen",
+    "testOk": "{{model}} antwortet. Die Verbindung funktioniert.",
+    "desktopOnly": "Ein eigenes KI-Modell verbinden Sie im Desktop-Programm. Ein Browser hat keinen sicheren Platz für den Schlüssel.",
+    "noModel": "Es ist kein KI-Modell verbunden. Der Assistent beantwortet einige Fragen aus der Kalkulation selbst.",
+    "open": "Einstellungen KI-Modell",
+    "sendsTo": "Jede Frage geht zusammen mit der Kalkulation und ihren Preisen an {{name}}.",
+    "staysLocal": "Ihre Fragen und die Kalkulation bleiben auf diesem Computer.",
+    "priceCheck": "Prüfen Sie diese Preise. Sie stammen vom KI-Modell, nicht aus Ihrer Frage oder der Kalkulation:",
+    "errAddress": "Diese Adresse ist nicht erlaubt. Verwenden Sie https:// oder http:// für ein Programm auf diesem Computer.",
+    "errKey": "Der Schlüssel für {{name}} fehlt oder wird nicht akzeptiert. Geben Sie ihn in den Einstellungen unter KI-Modell ein.",
+    "errKeyStore": "Der Passwortspeicher dieses Computers meldet einen Fehler: {{detail}}",
+    "errUnreachable": "Keine Antwort von {{address}}. Prüfen Sie die Adresse und Ihre Verbindung. Prüfen Sie bei einem lokalen Modell, ob Ollama läuft.",
+    "errModel": "{{name}} kennt das Modell {{model}} nicht. Prüfen Sie den Namen.",
+    "errQuota": "Ihr Guthaben bei {{name}} ist aufgebraucht. Prüfen Sie Ihr Konto dort.",
+    "errBusy": "{{name}} ist ausgelastet oder braucht zu lange. Versuchen Sie es in einer Minute erneut.",
+    "errTooLarge": "Die Kalkulation ist zu groß für dieses Modell. Wählen Sie ein Modell, das mehr Text annimmt.",
+    "errOther": "{{name}} meldet einen Fehler: {{detail}}"
   }
 }

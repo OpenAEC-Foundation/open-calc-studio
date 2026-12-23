@@ -3,6 +3,9 @@ import { localStore } from '@/utils/browserStorage';
 import { setHostAttribute } from "@/lib/hostRoot";
 import { useState, useEffect, useId, useRef } from "react";
 import { CompanyFields } from "@/components/common/CompanyFields";
+import { AiModelSettings, aiModelDraft, formComplete, saveAiModel } from "./AiModelSettings";
+import { ownModelAvailable } from "@/services/assistant/ownModel";
+import { useOwnAssistant } from "@/hooks/useOwnAssistant";
 import { companyDefaultsOf, type CompanyDefaults } from "@/services/company/companyDetails";
 import { useTranslation } from "react-i18next";
 import i18next from "i18next";
@@ -73,12 +76,14 @@ function normalizeReportLang(code: string | undefined): string {
 
 interface SettingsDialogProps {
   open: boolean;
+  /** Open on this tab; without it the last one stays. */
+  tab?: string;
   onClose: () => void;
   theme: string;
   onThemeChange: (theme: string) => void;
 }
 
-export default function SettingsDialog({ open, onClose, theme, onThemeChange }: SettingsDialogProps) {
+export default function SettingsDialog({ open, tab, onClose, theme, onThemeChange }: SettingsDialogProps) {
   const { t } = useTranslation("settings");
   const { t: tCommon } = useTranslation("common");
   const fieldId = useId();
@@ -100,6 +105,23 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
   const savedRemember = useAppStore((s) => s.settings.companyRemember !== false);
   const [draftRemember, setDraftRemember] = useState(savedRemember);
   const originalTheme = useRef(theme);
+  const ownAssistant = useOwnAssistant();
+  const savedAiModel = useAppStore((s) => s.settings.aiModel);
+  const [draftAi, setDraftAi] = useState(() => aiModelDraft(savedAiModel));
+  const [aiError, setAiError] = useState("");
+  const aiForm = useRef<HTMLDivElement>(null);
+  // Set when Save has to show the AI model tab first, because a field there is still empty.
+  const [showMissing, setShowMissing] = useState(false);
+
+  useEffect(() => { if (open && tab) setActiveTab(tab); }, [open, tab]);
+  useEffect(() => {
+    // Also on close: a typed key does not stay in the window.
+    setDraftAi(aiModelDraft(savedAiModel));
+    setAiError("");
+  }, [open, savedAiModel]);
+  useEffect(() => {
+    if (showMissing && activeTab === "aiModel") { formComplete(aiForm.current); setShowMissing(false); }
+  }, [showMissing, activeTab]);
 
   useEffect(() => {
     if (open) {
@@ -120,15 +142,31 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
     onClose();
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    // The rest is saved only when the key is safe, so the window can stay open with the message.
+    let aiModel = savedAiModel;
+    if (ownAssistant && ownModelAvailable()) {
+      const incomplete = draftAi.provider !== "none" && (!draftAi.model.trim() || (draftAi.provider === "other" && !draftAi.address.trim()));
+      if (incomplete || (activeTab === "aiModel" && !formComplete(aiForm.current))) {
+        setActiveTab("aiModel");
+        setShowMissing(true);
+        return;
+      }
+      try { aiModel = await saveAiModel(draftAi); } catch (error) {
+        setActiveTab("aiModel");
+        setAiError((error as Error).message);
+        return;
+      }
+    }
     onThemeChange(draftTheme);
     applyTheme(draftTheme);
     changeLanguage(draftLang);
-    updateSettings({ locale: draftLang, reportLocale: draftReportLang, numberFormat: draftNumberFormat, showChatBubble: draftChatBubble, showSumBar: draftSumBar, companyDefaults: companyDefaultsOf(draftCompany), companyRemember: draftRemember });
+    updateSettings({ locale: draftLang, reportLocale: draftReportLang, numberFormat: draftNumberFormat, showChatBubble: draftChatBubble, showSumBar: draftSumBar, companyDefaults: companyDefaultsOf(draftCompany), companyRemember: draftRemember, aiModel });
     onClose();
   };
 
-  const TAB_IDS = ["general", "appearance", "company", "about"] as const;
+  // Inside another website the assistant is that of the site, so there is no model to connect.
+  const TAB_IDS = ["general", "appearance", "company", ...(ownAssistant ? ["aiModel"] : []), "about"];
 
   return (
     <Modal open={open} onClose={handleCancel} title={tCommon("preferences")} className="settings-dialog" helpTopic="settings">
@@ -240,6 +278,9 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
               </label>
             </div>
           )}
+          {activeTab === "aiModel" && (
+            <AiModelSettings draft={draftAi} onChange={(next) => { setAiError(""); setDraftAi(next); }} saveError={aiError} formRef={aiForm} />
+          )}
           {activeTab === "about" && (
             <div className="settings-section">
               <h3>{t("about.appName")}</h3>
@@ -257,7 +298,7 @@ export default function SettingsDialog({ open, onClose, theme, onThemeChange }: 
       <div className="settings-footer">
         <div className="settings-footer-right">
           <button className="settings-btn settings-btn-secondary" onClick={handleCancel}>{tCommon("cancel")}</button>
-          <button className="settings-btn settings-btn-primary" onClick={handleSave}>{tCommon("save")}</button>
+          <button className="settings-btn settings-btn-primary" onClick={() => void handleSave()}>{tCommon("save")}</button>
         </div>
       </div>
     </Modal>

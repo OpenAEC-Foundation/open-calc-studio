@@ -10,7 +10,8 @@
     "shortcuts": "Shortcuts",
     "plugins": "Plugins",
     "about": "About",
-    "company": "Company"
+    "company": "Company",
+    "aiModel": "AI model"
   },
   "general": {
     "application": "Application",
@@ -76,5 +77,34 @@
     "framework": "Framework",
     "license": "License",
     "description": "Open source budgeting software for Dutch construction. Storage in IFC format."
+  },
+  "aiModel": {
+    "connection": "Connection",
+    "none": "None",
+    "local": "Local model (Ollama)",
+    "other": "Other address (OpenAI format)",
+    "address": "Address",
+    "model": "Model name",
+    "key": "Key (API key)",
+    "keySaved": "Saved; type to replace it",
+    "keyHelp": "The key stays in the password store of this computer, not in your estimates.",
+    "removeKey": "Remove key",
+    "test": "Test connection",
+    "testOk": "{{model}} answers. The connection works.",
+    "desktopOnly": "You can connect an AI model of your own in the desktop program. A browser has no safe place for the key.",
+    "noModel": "No AI model is connected. The assistant answers a few questions from the estimate itself.",
+    "open": "AI model settings",
+    "sendsTo": "Each question goes to {{name}}, together with the estimate and its prices.",
+    "staysLocal": "Your questions and the estimate stay on this computer.",
+    "priceCheck": "Check these prices. They come from the AI model, not from your question or the estimate:",
+    "errAddress": "This address is not allowed. Use https://, or http:// for a program on this computer.",
+    "errKey": "The key for {{name}} is missing or not accepted. Enter it under AI model in Preferences.",
+    "errKeyStore": "The password store of this computer gave an error: {{detail}}",
+    "errUnreachable": "No answer from {{address}}. Check the address and your connection. For a local model, check that Ollama is running.",
+    "errModel": "{{name}} does not know the model {{model}}. Check the name.",
+    "errQuota": "Your credit with {{name}} is used up. Check your account there.",
+    "errBusy": "{{name}} is busy or takes too long. Try again in a minute.",
+    "errTooLarge": "The estimate is too large for this model. Choose a model that accepts more text.",
+    "errOther": "{{name}} gave an error: {{detail}}"
   }
 }

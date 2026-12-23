@@ -10,7 +10,8 @@
     "shortcuts": "단축키",
     "plugins": "플러그인",
     "about": "정보",
-    "company": "회사"
+    "company": "회사",
+    "aiModel": "AI 모델"
   },
   "general": {
     "application": "애플리케이션",
@@ -76,5 +77,34 @@
     "framework": "프레임워크",
     "license": "라이선스",
     "description": "네덜란드 건설업을 위한 오픈소스 적산 소프트웨어. IFC 형식으로 저장합니다."
+  },
+  "aiModel": {
+    "connection": "연결",
+    "none": "없음",
+    "local": "로컬 모델(Ollama)",
+    "other": "다른 주소(OpenAI 형식)",
+    "address": "주소",
+    "model": "모델 이름",
+    "key": "키(API 키)",
+    "keySaved": "저장됨. 바꾸려면 입력하세요",
+    "keyHelp": "키는 이 컴퓨터의 암호 저장소에 보관되며 내역서에는 들어가지 않습니다.",
+    "removeKey": "키 삭제",
+    "test": "연결 테스트",
+    "testOk": "{{model}} 모델이 응답했습니다. 연결이 작동합니다.",
+    "desktopOnly": "데스크톱 프로그램에서 자신의 AI 모델을 연결할 수 있습니다. 브라우저에는 키를 안전하게 보관할 곳이 없습니다.",
+    "noModel": "연결된 AI 모델이 없습니다. 도우미가 내역서 자체에서 몇 가지 질문에 답합니다.",
+    "open": "AI 모델 설정",
+    "sendsTo": "모든 질문은 내역서 및 단가와 함께 {{name}}(으)로 전송됩니다.",
+    "staysLocal": "질문과 내역서는 이 컴퓨터에만 남습니다.",
+    "priceCheck": "다음 가격을 확인하세요. 질문이나 내역서가 아니라 AI 모델에서 나온 가격입니다:",
+    "errAddress": "허용되지 않는 주소입니다. https://를 사용하거나, 이 컴퓨터의 프로그램에는 http://를 사용하세요.",
+    "errKey": "{{name}} 키가 없거나 승인되지 않았습니다. 환경 설정의 AI 모델에서 입력하세요.",
+    "errKeyStore": "이 컴퓨터의 암호 저장소에서 오류가 발생했습니다: {{detail}}",
+    "errUnreachable": "{{address}}에서 응답이 없습니다. 주소와 연결을 확인하세요. 로컬 모델이면 Ollama가 실행 중인지 확인하세요.",
+    "errModel": "{{name}}에 {{model}} 모델이 없습니다. 이름을 확인하세요.",
+    "errQuota": "{{name}} 잔액이 모두 사용되었습니다. 해당 계정을 확인하세요.",
+    "errBusy": "{{name}}이(가) 바쁘거나 응답이 너무 오래 걸립니다. 1분 후 다시 시도하세요.",
+    "errTooLarge": "내역서가 이 모델에 너무 큽니다. 더 많은 텍스트를 받는 모델을 선택하세요.",
+    "errOther": "{{name}}에서 오류가 발생했습니다: {{detail}}"
   }
 }

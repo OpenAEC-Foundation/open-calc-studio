@@ -4,6 +4,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Eigen AI-model voor de assistent**: bij **Voorkeuren › AI-model** koppel je
+  in het bureaubladprogramma Claude, OpenAI, een lokaal model (Ollama) of een
+  ander adres in OpenAI-formaat, met een knop om de verbinding te testen. De
+  sleutel staat in de wachtwoordkluis van je computer, niet in de begroting.
+  **Prompt & Begroot** zegt vooraf waar je begroting heen gaat, en noemt prijzen
+  in een voorstel die van het model komen apart.
 - **Andere programma's hebben een sleutel nodig** (#236): een AI-assistent of
   script dat met de open app werkt, moet nu een sleutel laten zien die bij elke
   start nieuw is. De MCP-server zoekt de

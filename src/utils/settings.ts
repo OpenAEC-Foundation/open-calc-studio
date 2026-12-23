@@ -1,4 +1,5 @@
 import type { PageSize } from '@/state/slices/uiSlice';
+import { localStore } from './browserStorage';
 import { storeGet, storeSet } from './store';
 import { migrateRemovedContentTab, type WorkspaceLayout } from '@/types/workspaceLayout';
 import type { NumberFormatPreference } from './formatting';
@@ -52,6 +53,12 @@ export interface AppSettings {
   reportLogoDefaults?: { logoLeft: string; logoRight: string };
   /** Report logos chosen in an estimate become the logos of new estimates. Unset = off. */
   reportLogoRemember?: boolean;
+  /**
+   * The AI model of the user's own for the assistant; unset = none. Its key is not here but in the credential store of
+   * the operating system. Another program cannot set it: it decides where the estimate is sent.
+   * @internal
+   */
+  aiModel?: import('@/services/assistant/ownModel').OwnModel | null;
 }
 
 const SETTINGS_KEY = 'settings';
@@ -84,6 +91,8 @@ export async function loadSettings(): Promise<AppSettings> {
   // knows the program, so only a new installation is offered the tour.
   if (stored && stored.welcomeSeen === undefined) settings.welcomeSeen = true;
   settings.workspaceLayouts = sanitizeWorkspaceLayouts(settings.workspaceLayouts);
+  // Earlier versions read a Claude key from here, without a screen to enter it. A key does not belong in this storage.
+  localStore.removeItem('ocs-anthropic-key');
   return settings;
 }
 

@@ -10,7 +10,8 @@
     "shortcuts": "Skróty klawiszowe",
     "plugins": "Wtyczki",
     "about": "O programie",
-    "company": "Firma"
+    "company": "Firma",
+    "aiModel": "Model AI"
   },
   "general": {
     "application": "Aplikacja",
@@ -76,5 +77,34 @@
     "framework": "Framework",
     "license": "Licencja",
     "description": "Otwartoźródłowy program do kosztorysowania dla holenderskiego budownictwa. Zapis w formacie IFC."
+  },
+  "aiModel": {
+    "connection": "Połączenie",
+    "none": "Brak",
+    "local": "Model lokalny (Ollama)",
+    "other": "Inny adres (format OpenAI)",
+    "address": "Adres",
+    "model": "Nazwa modelu",
+    "key": "Klucz (API key)",
+    "keySaved": "Zapisany; wpisz, aby zastąpić",
+    "keyHelp": "Klucz pozostaje w magazynie haseł tego komputera, a nie w kosztorysach.",
+    "removeKey": "Usuń klucz",
+    "test": "Testuj połączenie",
+    "testOk": "{{model}} odpowiada. Połączenie działa.",
+    "desktopOnly": "Własny model AI można podłączyć w programie na komputer. Przeglądarka nie ma bezpiecznego miejsca na klucz.",
+    "noModel": "Nie podłączono modelu AI. Asystent odpowiada na kilka pytań na podstawie samego kosztorysu.",
+    "open": "Ustawienia modelu AI",
+    "sendsTo": "Każde pytanie trafia do {{name}} razem z kosztorysem i jego cenami.",
+    "staysLocal": "Pytania i kosztorys pozostają na tym komputerze.",
+    "priceCheck": "Sprawdź te ceny. Pochodzą z modelu AI, a nie z pytania ani z kosztorysu:",
+    "errAddress": "Ten adres jest niedozwolony. Użyj https:// albo http:// dla programu na tym komputerze.",
+    "errKey": "Brakuje klucza do {{name}} lub nie został przyjęty. Wpisz go w Preferencjach, w zakładce Model AI.",
+    "errKeyStore": "Magazyn haseł tego komputera zgłosił błąd: {{detail}}",
+    "errUnreachable": "Brak odpowiedzi z {{address}}. Sprawdź adres i połączenie. W przypadku modelu lokalnego sprawdź, czy Ollama działa.",
+    "errModel": "{{name}} nie zna modelu {{model}}. Sprawdź nazwę.",
+    "errQuota": "Środki w {{name}} się skończyły. Sprawdź swoje konto.",
+    "errBusy": "{{name}} jest zajęty lub odpowiada zbyt długo. Spróbuj ponownie za minutę.",
+    "errTooLarge": "Kosztorys jest za duży dla tego modelu. Wybierz model, który przyjmuje więcej tekstu.",
+    "errOther": "{{name}} zgłosił błąd: {{detail}}"
   }
 }

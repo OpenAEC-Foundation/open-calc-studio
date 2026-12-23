@@ -10,7 +10,8 @@
     "shortcuts": "Scurtături",
     "plugins": "Pluginuri",
     "about": "Despre",
-    "company": "Companie"
+    "company": "Companie",
+    "aiModel": "Model IA"
   },
   "general": {
     "application": "Aplicație",
@@ -76,5 +77,34 @@
     "framework": "Framework",
     "license": "Licență",
     "description": "Software de devize open source pentru construcțiile din Țările de Jos. Stocare în format IFC."
+  },
+  "aiModel": {
+    "connection": "Conexiune",
+    "none": "Niciuna",
+    "local": "Model local (Ollama)",
+    "other": "Altă adresă (format OpenAI)",
+    "address": "Adresă",
+    "model": "Numele modelului",
+    "key": "Cheie (API key)",
+    "keySaved": "Salvată; tastați pentru a o înlocui",
+    "keyHelp": "Cheia rămâne în seiful de parole al acestui computer, nu în devizele dvs.",
+    "removeKey": "Elimină cheia",
+    "test": "Testează conexiunea",
+    "testOk": "{{model}} răspunde. Conexiunea funcționează.",
+    "desktopOnly": "Puteți conecta propriul model IA în programul desktop. Un browser nu are un loc sigur pentru cheie.",
+    "noModel": "Nu este conectat niciun model IA. Asistentul răspunde la câteva întrebări din devizul însuși.",
+    "open": "Setări model IA",
+    "sendsTo": "Fiecare întrebare este trimisă la {{name}}, împreună cu devizul și prețurile sale.",
+    "staysLocal": "Întrebările dvs. și devizul rămân pe acest computer.",
+    "priceCheck": "Verificați aceste prețuri. Provin de la modelul IA, nu din întrebarea dvs. sau din deviz:",
+    "errAddress": "Această adresă nu este permisă. Folosiți https:// sau http:// pentru un program de pe acest computer.",
+    "errKey": "Cheia pentru {{name}} lipsește sau nu este acceptată. Introduceți-o la Model IA în Preferințe.",
+    "errKeyStore": "Seiful de parole al acestui computer a dat o eroare: {{detail}}",
+    "errUnreachable": "Niciun răspuns de la {{address}}. Verificați adresa și conexiunea. Pentru un model local, verificați dacă Ollama rulează.",
+    "errModel": "{{name}} nu cunoaște modelul {{model}}. Verificați numele.",
+    "errQuota": "Creditul dvs. la {{name}} s-a epuizat. Verificați contul de acolo.",
+    "errBusy": "{{name}} este ocupat sau durează prea mult. Încercați din nou peste un minut.",
+    "errTooLarge": "Devizul este prea mare pentru acest model. Alegeți un model care acceptă mai mult text.",
+    "errOther": "{{name}} a dat o eroare: {{detail}}"
   }
 }

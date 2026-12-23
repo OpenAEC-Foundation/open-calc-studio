@@ -10,7 +10,8 @@
     "shortcuts": "Klávesové zkratky",
     "plugins": "Zásuvné moduly",
     "about": "O aplikaci",
-    "company": "Firma"
+    "company": "Firma",
+    "aiModel": "Model AI"
   },
   "general": {
     "application": "Aplikace",
@@ -76,5 +77,34 @@
     "framework": "Framework",
     "license": "Licence",
     "description": "Open source rozpočtový software pro nizozemské stavebnictví. Ukládání ve formátu IFC."
+  },
+  "aiModel": {
+    "connection": "Připojení",
+    "none": "Žádné",
+    "local": "Místní model (Ollama)",
+    "other": "Jiná adresa (formát OpenAI)",
+    "address": "Adresa",
+    "model": "Název modelu",
+    "key": "Klíč (API klíč)",
+    "keySaved": "Uloženo; napsáním nahradíte",
+    "keyHelp": "Klíč zůstává v úložišti hesel tohoto počítače, ne ve vašich rozpočtech.",
+    "removeKey": "Odebrat klíč",
+    "test": "Otestovat připojení",
+    "testOk": "{{model}} odpovídá. Připojení funguje.",
+    "desktopOnly": "Vlastní model AI můžete připojit v programu pro počítač. Prohlížeč nemá pro klíč bezpečné místo.",
+    "noModel": "Není připojen žádný model AI. Asistent odpovídá na několik otázek přímo z rozpočtu.",
+    "open": "Nastavení modelu AI",
+    "sendsTo": "Každá otázka se odesílá do {{name}} spolu s rozpočtem a jeho cenami.",
+    "staysLocal": "Vaše otázky a rozpočet zůstávají v tomto počítači.",
+    "priceCheck": "Zkontrolujte tyto ceny. Pocházejí z modelu AI, ne z vaší otázky ani z rozpočtu:",
+    "errAddress": "Tato adresa není povolena. Použijte https://, nebo http:// pro program v tomto počítači.",
+    "errKey": "Klíč pro {{name}} chybí nebo nebyl přijat. Zadejte ho v Předvolbách na kartě Model AI.",
+    "errKeyStore": "Úložiště hesel tohoto počítače ohlásilo chybu: {{detail}}",
+    "errUnreachable": "{{address}} neodpovídá. Zkontrolujte adresu a připojení. U místního modelu ověřte, že běží Ollama.",
+    "errModel": "{{name}} nezná model {{model}}. Zkontrolujte název.",
+    "errQuota": "Váš kredit u {{name}} je vyčerpán. Zkontrolujte tam svůj účet.",
+    "errBusy": "{{name}} je vytížen nebo odpovídá příliš dlouho. Zkuste to znovu za minutu.",
+    "errTooLarge": "Rozpočet je pro tento model příliš velký. Zvolte model, který přijme více textu.",
+    "errOther": "{{name}} ohlásil chybu: {{detail}}"
   }
 }

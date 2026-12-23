@@ -76,7 +76,8 @@ Toegestane acties (verwijs altijd met het exacte "nr" uit de begrotingsregels):
 - {"type":"add_regel","onderNr":"21.01","omschrijving":"Beton C30","aantal":12,"eenheid":"m³","prijs":145,"resourceType":"materiaal"} — resourceType: arbeid | materiaal | materieel | onderaannemer | overig. Voor uren-regels: eenheid "uur" en tariefgroep meegeven; het loon wordt automatisch via de tariefgroep gerekend (geef GEEN prijs op).
 - {"type":"verwijder","nr":"21.01.02"}
 
-Regels: alleen een acties-blok opnemen als de gebruiker echt een wijziging vraagt. Leg in gewone tekst kort uit wat je doet. Bedragen zijn excl. btw. Verzin geen nr's die niet in de lijst staan.`;
+Regels: alleen een acties-blok opnemen als de gebruiker echt een wijziging vraagt. Leg in gewone tekst kort uit wat je doet. Bedragen zijn excl. btw. Verzin geen nr's die niet in de lijst staan.
+Prijzen: verzin nooit een prijs. Geef "prijs" alleen op als de gebruiker die prijs noemt, als hij rechtstreeks volgt uit wat de gebruiker vraagt, of als hij al bij vergelijkbaar werk in deze begroting staat; noem dan het nr waar hij vandaan komt. Weet je de prijs niet, laat "prijs" dan weg en zeg in je antwoord welke regels nog een prijs nodig hebben.`;
 
 // ── 2. Parsen ───────────────────────────────────────────────────────────
 

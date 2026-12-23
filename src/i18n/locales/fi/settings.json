@@ -10,7 +10,8 @@
     "shortcuts": "Pikanäppäimet",
     "plugins": "Liitännäiset",
     "about": "Tietoja",
-    "company": "Yritys"
+    "company": "Yritys",
+    "aiModel": "Tekoälymalli"
   },
   "general": {
     "application": "Sovellus",
@@ -76,5 +77,34 @@
     "framework": "Kehys",
     "license": "Lisenssi",
     "description": "Avoimen lähdekoodin kustannuslaskentaohjelmisto Alankomaiden rakennusalalle. Tallennus IFC-muodossa."
+  },
+  "aiModel": {
+    "connection": "Yhteys",
+    "none": "Ei mitään",
+    "local": "Paikallinen malli (Ollama)",
+    "other": "Muu osoite (OpenAI-muoto)",
+    "address": "Osoite",
+    "model": "Mallin nimi",
+    "key": "Avain (API-avain)",
+    "keySaved": "Tallennettu; korvaa kirjoittamalla",
+    "keyHelp": "Avain pysyy tämän tietokoneen salasanavarastossa, ei kustannusarvioissasi.",
+    "removeKey": "Poista avain",
+    "test": "Testaa yhteys",
+    "testOk": "{{model}} vastaa. Yhteys toimii.",
+    "desktopOnly": "Voit yhdistää oman tekoälymallin työpöytäohjelmassa. Selaimessa ei ole turvallista paikkaa avaimelle.",
+    "noModel": "Tekoälymallia ei ole yhdistetty. Avustaja vastaa muutamiin kysymyksiin itse kustannusarvion perusteella.",
+    "open": "Tekoälymallin asetukset",
+    "sendsTo": "Jokainen kysymys lähetetään palveluun {{name}} kustannusarvion ja sen hintojen kanssa.",
+    "staysLocal": "Kysymyksesi ja kustannusarvio pysyvät tällä tietokoneella.",
+    "priceCheck": "Tarkista nämä hinnat. Ne tulevat tekoälymallilta, eivät kysymyksestäsi tai kustannusarviosta:",
+    "errAddress": "Tämä osoite ei ole sallittu. Käytä https://-osoitetta tai http://-osoitetta tällä tietokoneella toimivalle ohjelmalle.",
+    "errKey": "Palvelun {{name}} avain puuttuu tai sitä ei hyväksytä. Anna se Asetusten kohdassa Tekoälymalli.",
+    "errKeyStore": "Tämän tietokoneen salasanavarasto antoi virheen: {{detail}}",
+    "errUnreachable": "{{address}} ei vastaa. Tarkista osoite ja yhteys. Jos malli on paikallinen, tarkista, että Ollama on käynnissä.",
+    "errModel": "{{name}} ei tunne mallia {{model}}. Tarkista nimi.",
+    "errQuota": "Saldosi palvelussa {{name}} on lopussa. Tarkista tilisi siellä.",
+    "errBusy": "{{name}} on ruuhkautunut tai vastaus kestää liian kauan. Yritä uudelleen minuutin kuluttua.",
+    "errTooLarge": "Kustannusarvio on liian suuri tälle mallille. Valitse malli, joka hyväksyy enemmän tekstiä.",
+    "errOther": "{{name}} antoi virheen: {{detail}}"
   }
 }

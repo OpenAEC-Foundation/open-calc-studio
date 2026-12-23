@@ -10,7 +10,8 @@
     "shortcuts": "Sneltoetsen",
     "plugins": "Plugins",
     "about": "Over",
-    "company": "Bedrijf"
+    "company": "Bedrijf",
+    "aiModel": "AI-model"
   },
   "general": {
     "application": "Applicatie",
@@ -76,5 +77,34 @@
     "framework": "Framework",
     "license": "Licentie",
     "description": "Open source begrotingsprogramma voor de Nederlandse bouw. Opslag in IFC-formaat."
+  },
+  "aiModel": {
+    "connection": "Verbinding",
+    "none": "Geen",
+    "local": "Lokaal model (Ollama)",
+    "other": "Ander adres (OpenAI-formaat)",
+    "address": "Adres",
+    "model": "Modelnaam",
+    "key": "Sleutel (API-key)",
+    "keySaved": "Bewaard; typ om te vervangen",
+    "keyHelp": "De sleutel blijft in de wachtwoordkluis van deze computer, niet in je begrotingen.",
+    "removeKey": "Sleutel verwijderen",
+    "test": "Verbinding testen",
+    "testOk": "{{model}} antwoordt. De verbinding werkt.",
+    "desktopOnly": "Een eigen AI-model koppel je in het bureaubladprogramma. Een browser heeft geen veilige plek voor de sleutel.",
+    "noModel": "Er is geen AI-model gekoppeld. De assistent beantwoordt een paar vragen uit de begroting zelf.",
+    "open": "Instellingen AI-model",
+    "sendsTo": "Elke vraag gaat naar {{name}}, samen met de begroting en de prijzen.",
+    "staysLocal": "Je vragen en de begroting blijven op deze computer.",
+    "priceCheck": "Controleer deze prijzen. Ze komen van het AI-model, niet uit je vraag of de begroting:",
+    "errAddress": "Dit adres is niet toegestaan. Gebruik https://, of http:// voor een programma op deze computer.",
+    "errKey": "De sleutel voor {{name}} ontbreekt of wordt niet geaccepteerd. Vul hem in bij AI-model in Voorkeuren.",
+    "errKeyStore": "De wachtwoordkluis van deze computer gaf een fout: {{detail}}",
+    "errUnreachable": "Geen antwoord van {{address}}. Controleer het adres en je verbinding. Kijk bij een lokaal model of Ollama draait.",
+    "errModel": "{{name}} kent het model {{model}} niet. Controleer de naam.",
+    "errQuota": "Je tegoed bij {{name}} is op. Kijk in je account daar.",
+    "errBusy": "{{name}} is druk of doet er te lang over. Probeer het over een minuut opnieuw.",
+    "errTooLarge": "De begroting is te groot voor dit model. Kies een model dat meer tekst aankan.",
+    "errOther": "{{name}} gaf een fout: {{detail}}"
   }
 }

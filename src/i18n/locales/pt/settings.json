@@ -10,7 +10,8 @@
     "shortcuts": "Atalhos",
     "plugins": "Extras",
     "about": "Acerca de",
-    "company": "Empresa"
+    "company": "Empresa",
+    "aiModel": "Modelo de IA"
   },
   "general": {
     "application": "Aplicação",
@@ -76,5 +77,34 @@
     "framework": "Framework",
     "license": "Licença",
     "description": "Software de orçamentação open source para a construção neerlandesa. Armazenamento em formato IFC."
+  },
+  "aiModel": {
+    "connection": "Ligação",
+    "none": "Nenhuma",
+    "local": "Modelo local (Ollama)",
+    "other": "Outro endereço (formato OpenAI)",
+    "address": "Endereço",
+    "model": "Nome do modelo",
+    "key": "Chave (API key)",
+    "keySaved": "Guardada; escreva para substituir",
+    "keyHelp": "A chave fica no cofre de palavras-passe deste computador, não nos seus orçamentos.",
+    "removeKey": "Remover chave",
+    "test": "Testar ligação",
+    "testOk": "{{model}} responde. A ligação funciona.",
+    "desktopOnly": "Pode ligar um modelo de IA próprio no programa de computador. Um navegador não tem um local seguro para a chave.",
+    "noModel": "Não há nenhum modelo de IA ligado. O assistente responde a algumas perguntas a partir do próprio orçamento.",
+    "open": "Definições do modelo de IA",
+    "sendsTo": "Cada pergunta é enviada para {{name}}, juntamente com o orçamento e os seus preços.",
+    "staysLocal": "As suas perguntas e o orçamento ficam neste computador.",
+    "priceCheck": "Verifique estes preços. Vêm do modelo de IA, não da sua pergunta nem do orçamento:",
+    "errAddress": "Este endereço não é permitido. Use https://, ou http:// para um programa neste computador.",
+    "errKey": "A chave de {{name}} falta ou não é aceite. Introduza-a em Modelo de IA, nas Preferências.",
+    "errKeyStore": "O cofre de palavras-passe deste computador deu um erro: {{detail}}",
+    "errUnreachable": "Sem resposta de {{address}}. Verifique o endereço e a ligação. Num modelo local, verifique se o Ollama está a funcionar.",
+    "errModel": "{{name}} não conhece o modelo {{model}}. Verifique o nome.",
+    "errQuota": "O seu crédito em {{name}} acabou. Verifique a sua conta.",
+    "errBusy": "{{name}} está ocupado ou demora demasiado. Tente novamente dentro de um minuto.",
+    "errTooLarge": "O orçamento é demasiado grande para este modelo. Escolha um modelo que aceite mais texto.",
+    "errOther": "{{name}} deu um erro: {{detail}}"
   }
 }

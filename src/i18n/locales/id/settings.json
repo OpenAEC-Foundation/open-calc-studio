@@ -10,7 +10,8 @@
     "shortcuts": "Pintasan",
     "plugins": "Plugin",
     "about": "Tentang",
-    "company": "Perusahaan"
+    "company": "Perusahaan",
+    "aiModel": "Model AI"
   },
   "general": {
     "application": "Aplikasi",
@@ -76,5 +77,34 @@
     "framework": "Kerangka kerja",
     "license": "Lisensi",
     "description": "Perangkat lunak anggaran biaya sumber terbuka untuk industri konstruksi Belanda. Penyimpanan dalam format IFC."
+  },
+  "aiModel": {
+    "connection": "Koneksi",
+    "none": "Tidak ada",
+    "local": "Model lokal (Ollama)",
+    "other": "Alamat lain (format OpenAI)",
+    "address": "Alamat",
+    "model": "Nama model",
+    "key": "Kunci (API key)",
+    "keySaved": "Tersimpan; ketik untuk mengganti",
+    "keyHelp": "Kunci tetap berada di penyimpanan kata sandi komputer ini, bukan di anggaran Anda.",
+    "removeKey": "Hapus kunci",
+    "test": "Uji koneksi",
+    "testOk": "{{model}} menjawab. Koneksi berfungsi.",
+    "desktopOnly": "Anda dapat menghubungkan model AI sendiri di program desktop. Peramban tidak punya tempat aman untuk kunci.",
+    "noModel": "Tidak ada model AI yang terhubung. Asisten menjawab beberapa pertanyaan dari anggaran itu sendiri.",
+    "open": "Pengaturan model AI",
+    "sendsTo": "Setiap pertanyaan dikirim ke {{name}} bersama anggaran dan harganya.",
+    "staysLocal": "Pertanyaan Anda dan anggaran tetap di komputer ini.",
+    "priceCheck": "Periksa harga ini. Harga ini berasal dari model AI, bukan dari pertanyaan Anda atau anggaran:",
+    "errAddress": "Alamat ini tidak diizinkan. Gunakan https://, atau http:// untuk program di komputer ini.",
+    "errKey": "Kunci untuk {{name}} tidak ada atau tidak diterima. Masukkan di Model AI pada Preferensi.",
+    "errKeyStore": "Penyimpanan kata sandi komputer ini memberi kesalahan: {{detail}}",
+    "errUnreachable": "Tidak ada jawaban dari {{address}}. Periksa alamat dan koneksi Anda. Untuk model lokal, pastikan Ollama berjalan.",
+    "errModel": "{{name}} tidak mengenal model {{model}}. Periksa namanya.",
+    "errQuota": "Kredit Anda di {{name}} sudah habis. Periksa akun Anda di sana.",
+    "errBusy": "{{name}} sibuk atau terlalu lama menjawab. Coba lagi dalam satu menit.",
+    "errTooLarge": "Anggaran terlalu besar untuk model ini. Pilih model yang menerima lebih banyak teks.",
+    "errOther": "{{name}} memberi kesalahan: {{detail}}"
   }
 }
