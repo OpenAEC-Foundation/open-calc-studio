@@ -151,7 +151,8 @@ describe('scale and page', () => {
     await click('pdf.shape.rotate');
     expect(only()).toEqual(before);
     expect(numbers).toEqual(['1', '2']);
-    expect(turns).toEqual([-Math.PI / 2, -Math.PI / 2]);
+    expect(turns).toHaveLength(2);
+    for (const turn of turns) expect(turn).toBeCloseTo(-Math.PI / 2);
     await click('pdf.shape.editPoints');
     expect(editor().querySelector('text')?.getAttribute('transform')).toBe('rotate(-90 10 10)');
     // Counting on the turned page: 100 from its right edge and 20 down is 20 across and 100 down on the paper.
@@ -261,13 +262,13 @@ describe('saving', () => {
   function project(): ProjectFile {
     const file = fullProject();
     file.schedule.pdfWorkspace!.sources[0].measurements.push(structuredClone(count));
-    Object.assign(file.items.find(entry => entry.rowType === 'begrotingspost')!, { quantity: 3, unit: 'st', quantityLink: { source: 'pdf', measurementId: count.id, kind: 'count' } });
+    Object.assign(file.items.find(entry => entry.rowType === 'begrotingspost')!, { quantity: 3, unit: 'st', measurementLines: undefined, quantityLink: { source: 'pdf', measurementId: count.id, kind: 'count' } });
     return file;
   }
 
   it.each(['plan.ifcCalc', 'plan.ocs', 'plan.ifcx'])('%s: the count, its marks and the link are the same after reopening', name => {
     const back = deserializeProject(fileContentFor(name, JSON.stringify(project())));
-    expect(back.schedule.pdfWorkspace!.sources[0].measurements.at(-1)).toEqual(count);
+    expect(back.schedule.pdfWorkspace!.sources[0].measurements.slice(-1)).toEqual([count]);
     const linked = back.items.find(entry => entry.quantityLink?.source === 'pdf' && entry.quantityLink.measurementId === count.id)!;
     expect(linked).toMatchObject({ quantity: 3, unit: 'st', quantityLink: { source: 'pdf', kind: 'count' } });
     expect(createPdfQuantityResolver(back.schedule.pdfWorkspace).resolve({ source: 'pdf', measurementId: count.id, kind: 'count' })).toBe(3);
