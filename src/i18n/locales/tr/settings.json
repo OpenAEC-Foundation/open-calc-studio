@@ -10,7 +10,8 @@
     "shortcuts": "Kısayollar",
     "plugins": "Eklentiler",
     "about": "Hakkında",
-    "company": "Firma"
+    "company": "Firma",
+    "aiModel": "Yapay zekâ modeli"
   },
   "general": {
     "application": "Uygulama",
@@ -76,5 +77,34 @@
     "framework": "Çatı",
     "license": "Lisans",
     "description": "Hollanda inşaat sektörü için açık kaynaklı keşif yazılımı. IFC biçiminde saklama."
+  },
+  "aiModel": {
+    "connection": "Bağlantı",
+    "none": "Yok",
+    "local": "Yerel model (Ollama)",
+    "other": "Başka adres (OpenAI biçimi)",
+    "address": "Adres",
+    "model": "Model adı",
+    "key": "Anahtar (API anahtarı)",
+    "keySaved": "Kayıtlı; değiştirmek için yazın",
+    "keyHelp": "Anahtar bu bilgisayarın parola deposunda kalır, keşiflerinizde değil.",
+    "removeKey": "Anahtarı kaldır",
+    "test": "Bağlantıyı sına",
+    "testOk": "{{model}} yanıt veriyor. Bağlantı çalışıyor.",
+    "desktopOnly": "Kendi yapay zekâ modelinizi masaüstü programında bağlayabilirsiniz. Tarayıcıda anahtar için güvenli bir yer yoktur.",
+    "noModel": "Bağlı bir yapay zekâ modeli yok. Asistan birkaç soruyu keşfin kendisinden yanıtlar.",
+    "open": "Yapay zekâ modeli ayarları",
+    "sendsTo": "Her soru, keşif ve fiyatlarıyla birlikte {{name}} hizmetine gider.",
+    "staysLocal": "Sorularınız ve keşif bu bilgisayarda kalır.",
+    "priceCheck": "Bu fiyatları kontrol edin. Sorunuzdan veya keşiften değil, yapay zekâ modelinden geliyorlar:",
+    "errAddress": "Bu adrese izin verilmiyor. https:// veya bu bilgisayardaki bir program için http:// kullanın.",
+    "errKey": "{{name}} anahtarı eksik veya kabul edilmedi. Tercihler'de Yapay zekâ modeli bölümüne girin.",
+    "errKeyStore": "Bu bilgisayarın parola deposu hata verdi: {{detail}}",
+    "errUnreachable": "{{address}} yanıt vermiyor. Adresi ve bağlantınızı kontrol edin. Yerel modelde Ollama'nın çalıştığını kontrol edin.",
+    "errModel": "{{name}}, {{model}} modelini tanımıyor. Adı kontrol edin.",
+    "errQuota": "{{name}} bakiyeniz bitti. Oradaki hesabınızı kontrol edin.",
+    "errBusy": "{{name}} meşgul veya yanıt çok uzun sürüyor. Bir dakika sonra yeniden deneyin.",
+    "errTooLarge": "Keşif bu model için çok büyük. Daha fazla metin kabul eden bir model seçin.",
+    "errOther": "{{name}} hata verdi: {{detail}}"
   }
 }

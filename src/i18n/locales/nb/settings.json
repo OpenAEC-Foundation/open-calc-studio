@@ -10,7 +10,8 @@
     "shortcuts": "Hurtigtaster",
     "plugins": "Programtillegg",
     "about": "Om",
-    "company": "Firma"
+    "company": "Firma",
+    "aiModel": "AI-modell"
   },
   "general": {
     "application": "Program",
@@ -76,5 +77,34 @@
     "framework": "Rammeverk",
     "license": "Lisens",
     "description": "Kalkyleprogramvare med åpen kildekode for nederlandsk byggenæring. Lagring i IFC-format."
+  },
+  "aiModel": {
+    "connection": "Tilkobling",
+    "none": "Ingen",
+    "local": "Lokal modell (Ollama)",
+    "other": "Annen adresse (OpenAI-format)",
+    "address": "Adresse",
+    "model": "Modellnavn",
+    "key": "Nøkkel (API-nøkkel)",
+    "keySaved": "Lagret; skriv for å erstatte",
+    "keyHelp": "Nøkkelen blir i passordlageret på denne datamaskinen, ikke i kalkylene dine.",
+    "removeKey": "Fjern nøkkel",
+    "test": "Test tilkobling",
+    "testOk": "{{model}} svarer. Tilkoblingen virker.",
+    "desktopOnly": "Du kan koble til din egen AI-modell i skrivebordsprogrammet. En nettleser har ikke et trygt sted for nøkkelen.",
+    "noModel": "Ingen AI-modell er koblet til. Assistenten svarer på noen få spørsmål ut fra selve kalkylen.",
+    "open": "Innstillinger for AI-modell",
+    "sendsTo": "Hvert spørsmål sendes til {{name}} sammen med kalkylen og prisene.",
+    "staysLocal": "Spørsmålene dine og kalkylen blir på denne datamaskinen.",
+    "priceCheck": "Kontroller disse prisene. De kommer fra AI-modellen, ikke fra spørsmålet ditt eller kalkylen:",
+    "errAddress": "Denne adressen er ikke tillatt. Bruk https://, eller http:// for et program på denne datamaskinen.",
+    "errKey": "Nøkkelen for {{name}} mangler eller godtas ikke. Skriv den inn under AI-modell i Innstillinger.",
+    "errKeyStore": "Passordlageret på denne datamaskinen ga en feil: {{detail}}",
+    "errUnreachable": "Ikke svar fra {{address}}. Kontroller adressen og tilkoblingen. For en lokal modell: kontroller at Ollama kjører.",
+    "errModel": "{{name}} kjenner ikke modellen {{model}}. Kontroller navnet.",
+    "errQuota": "Saldoen din hos {{name}} er brukt opp. Kontroller kontoen din der.",
+    "errBusy": "{{name}} er opptatt eller bruker for lang tid. Prøv igjen om et minutt.",
+    "errTooLarge": "Kalkylen er for stor for denne modellen. Velg en modell som tar mer tekst.",
+    "errOther": "{{name}} ga en feil: {{detail}}"
   }
 }

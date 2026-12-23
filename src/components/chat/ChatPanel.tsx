@@ -1,6 +1,5 @@
 import { uiText } from '@/i18n/uiText';
-import { localStore } from '@/utils/browserStorage';
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import i18next from 'i18next';
 import { buildAssistantSystemPrompt } from '@/services/assistant/promptLanguage';
@@ -10,6 +9,8 @@ import { stageAssistantProposal, summarizeAssistantProposal, applyAssistantPropo
 import { ProposalPreview } from './ProposalPreview';
 import { begrotenKennis } from '@/services/assistant/begrotenKennis';
 import { localAnswer, localAddLineExample, type LocalAnswerContext } from '@/services/assistant/localAnswer';
+import { askOwnModel, describeOwnModelError, modelPriceNote, ownModelAvailable, ownModelPrivacy, pricesFromModel, usableOwnModel } from '@/services/assistant/ownModel';
+import { requestPreferences } from '@/components/settings/openPreferences';
 import { regelHours } from '@/services/calculation/labourHours';
 import { OPENAEC_ENABLED, allowsExternalServices } from '@/services/buildFlags';
 import { formatMoneyKeepZero, formatMoneyWhole } from '@/utils/formatting';
@@ -55,6 +56,8 @@ function describeProposal(action: AssistantActie): string {
 
 /** Het antwoord liep tegen `max_tokens` aan; het actieblok is dan onvolledig (knownbug 170). */
 class TruncatedAnswerError extends Error {}
+/** An error of the user's own model; its message is already the text for the user. */
+class OwnModelError extends Error {}
 
 /**
  * Maakt van een ruwe AI-aanroepfout een specifieke, diagnosticeerbare melding.
@@ -63,6 +66,7 @@ class TruncatedAnswerError extends Error {}
  */
 function describeAiError(err: unknown): string {
   if (err instanceof TruncatedAnswerError) return i18next.t('chat.errTruncated');
+  if (err instanceof OwnModelError) return err.message;
   const raw = String((err as { message?: string })?.message ?? err ?? '').trim();
   const status = raw.match(/\bgaf (\d{3})\b/)?.[1] ?? raw.match(/\b(40\d|41\d|42\d|50\d)\b/)?.[1] ?? null;
   // Servermelding uit een JSON-body, bv. {"message":"AI bridge exited 1: ..."}
@@ -120,8 +124,11 @@ export function ChatPanel({ embedded = false }: { embedded?: boolean }) {
   // Zonder AI-dienst beantwoordt de assistent alleen vragen uit de begroting zelf;
   // een vrije opdracht als "verhoog met 10%" bieden we dan niet als voorbeeld aan,
   // en de voorbeeldregel alleen als de lokale grammatica hem in deze taal begrijpt.
-  const aiAvailable = allowsExternalServices()
-    && ((OPENAEC_ENABLED && !!accountsUser) || !!localStore.getItem('ocs-anthropic-key'));
+  const canConnectModel = ownModelAvailable();
+  const savedModel = useAppStore(s => s.settings.aiModel);
+  const own = useMemo(() => (canConnectModel ? usableOwnModel(savedModel) : null), [canConnectModel, savedModel]);
+  const accountAi = allowsExternalServices() && OPENAEC_ENABLED && !!accountsUser;
+  const aiAvailable = !!own || accountAi;
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -161,45 +168,27 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
     contextBlock: string,
     local: Omit<LocalAnswerContext, 'formatMoney'>,
   ): Promise<string> => {
-    const apiKey = allowsExternalServices() ? (localStore.getItem('ocs-anthropic-key') || '') : '';
+    // (1) A model of the user's own: a deliberate choice, so it goes before the account.
+    if (own) {
+      const answer = await askOwnModel(own, `${buildSystemPrompt()}\n\n${contextBlock}`, [...chatHistory, { role: 'user', content: text }])
+        .catch(error => { throw new OwnModelError(describeOwnModelError(own, error)); });
+      if (answer.truncated || hasUnclosedActionBlock(answer.text)) throw new TruncatedAnswerError();
+      return answer.text || i18next.t('chat.noAnswer');
+    }
 
-    // (1) OpenAEC-account
-    if (OPENAEC_ENABLED && allowsExternalServices() && accountsUser) {
+    // (2) OpenAEC-account
+    if (accountAi) {
       const prompt = `${contextBlock}\n\n${historyText}\n\nAssistent:`;
       const answer = await accountsAiComplete(prompt, buildSystemPrompt());
       if (hasUnclosedActionBlock(answer)) throw new TruncatedAnswerError();
       return answer || i18next.t('chat.noAnswer');
     }
 
-    // (3) eigen Anthropic API-key
-    if (apiKey) {
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true',
-        },
-        body: JSON.stringify({
-          model: 'claude-sonnet-4-6',
-          // 1024 was te krap: ±25 regels in een actieblok liepen er al overheen (knownbug 170).
-          max_tokens: 8192,
-          system: `${buildSystemPrompt()}\n\n${contextBlock}`,
-          messages: [...chatHistory, { role: 'user', content: text }],
-        }),
-      });
-      if (!res.ok) throw new Error(`API error: ${res.status}`);
-      const data = await res.json();
-      if (data.stop_reason === 'max_tokens' || hasUnclosedActionBlock(data.content?.[0]?.text ?? '')) throw new TruncatedAnswerError();
-      return data.content?.[0]?.text || i18next.t('chat.noAnswer');
-    }
-
-    // (2) geen AI — lokaal antwoord uit de snapshot
+    // (3) geen AI — lokaal antwoord uit de snapshot
     const localActions = parseLocalBudgetCommand(text);
     if (localActions) return `${uiText('chat.localProposal', 'I propose one estimate line. Check the details, then click Apply.')}\n\n\`\`\`ocs-acties\n${JSON.stringify({ acties: localActions })}\n\`\`\``;
     return localAnswer(text, { ...local, formatMoney: formatWholeMoney });
-  }, [accountsUser, accountsAiComplete, buildSystemPrompt]);
+  }, [own, accountAi, accountsAiComplete, buildSystemPrompt]);
 
   const handleSend = useCallback(async () => {
     const text = input.trim();
@@ -231,7 +220,9 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
       const raw = await computeAnswer(text, historyText, chatHistory, contextBlock, { chapters, bvo, hours });
       const { acties, cleanText } = parseActies(raw);
       const errors = validateActies(acties, store.items);
-      const inhoud = [cleanText || (acties.length ? '' : raw), errors.map(error => `✖ ${error}`).join('\n')].filter(Boolean).join('\n\n');
+      const questions = [...priorMessages.filter(m => m.role === 'user').map(m => m.content), text];
+      const priceNote = errors.length ? '' : modelPriceNote(pricesFromModel(acties, questions, store.items), formatPrice);
+      const inhoud = [cleanText || (acties.length ? '' : raw), priceNote, errors.map(error => `✖ ${error}`).join('\n')].filter(Boolean).join('\n\n');
       updateChatMessage(docId, pendingId, {
         content: inhoud || (acties.length ? uiText('proposal.review', 'Review the proposed estimate changes.') : i18next.t('chat.noAnswer')),
         status: 'done',
@@ -333,6 +324,11 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
           ))}
         </div>
       )}
+      {/* Before the first question: who gets it, together with the estimate. */}
+      {(own || !accountAi) && <div className="chat-model-note">
+        {own ? ownModelPrivacy(own) : t(canConnectModel ? 'settings:aiModel.noModel' : 'settings:aiModel.desktopOnly')}
+        {canConnectModel && <>{' '}<button type="button" onClick={() => requestPreferences('aiModel')}>{t('settings:aiModel.open')}</button></>}
+      </div>}
       <div className="chat-input-area">
         <textarea
           ref={inputRef}

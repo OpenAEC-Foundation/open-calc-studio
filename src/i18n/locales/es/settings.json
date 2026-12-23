@@ -10,7 +10,8 @@
     "shortcuts": "Atajos",
     "plugins": "Complementos",
     "about": "Acerca de",
-    "company": "Empresa"
+    "company": "Empresa",
+    "aiModel": "Modelo de IA"
   },
   "general": {
     "application": "Aplicación",
@@ -76,5 +77,34 @@
     "framework": "Framework",
     "license": "Licencia",
     "description": "Software libre de presupuestos para la construcción neerlandesa. Almacenamiento en formato IFC."
+  },
+  "aiModel": {
+    "connection": "Conexión",
+    "none": "Ninguna",
+    "local": "Modelo local (Ollama)",
+    "other": "Otra dirección (formato OpenAI)",
+    "address": "Dirección",
+    "model": "Nombre del modelo",
+    "key": "Clave (API key)",
+    "keySaved": "Guardada; escriba para reemplazarla",
+    "keyHelp": "La clave se guarda en el almacén de contraseñas de este ordenador, no en sus presupuestos.",
+    "removeKey": "Eliminar clave",
+    "test": "Probar conexión",
+    "testOk": "{{model}} responde. La conexión funciona.",
+    "desktopOnly": "Puede conectar su propio modelo de IA en el programa de escritorio. Un navegador no tiene un lugar seguro para la clave.",
+    "noModel": "No hay ningún modelo de IA conectado. El asistente responde algunas preguntas a partir del propio presupuesto.",
+    "open": "Ajustes del modelo de IA",
+    "sendsTo": "Cada pregunta se envía a {{name}} junto con el presupuesto y sus precios.",
+    "staysLocal": "Sus preguntas y el presupuesto se quedan en este ordenador.",
+    "priceCheck": "Revise estos precios. Proceden del modelo de IA, no de su pregunta ni del presupuesto:",
+    "errAddress": "Esta dirección no está permitida. Use https://, o http:// para un programa en este ordenador.",
+    "errKey": "Falta la clave de {{name}} o no se acepta. Introdúzcala en Modelo de IA, en Preferencias.",
+    "errKeyStore": "El almacén de contraseñas de este ordenador dio un error: {{detail}}",
+    "errUnreachable": "{{address}} no responde. Compruebe la dirección y su conexión. Si es un modelo local, compruebe que Ollama esté en marcha.",
+    "errModel": "{{name}} no conoce el modelo {{model}}. Compruebe el nombre.",
+    "errQuota": "Su saldo en {{name}} se ha agotado. Revise su cuenta allí.",
+    "errBusy": "{{name}} está ocupado o tarda demasiado. Inténtelo de nuevo en un minuto.",
+    "errTooLarge": "El presupuesto es demasiado grande para este modelo. Elija uno que admita más texto.",
+    "errOther": "{{name}} dio un error: {{detail}}"
   }
 }

@@ -10,7 +10,8 @@
     "shortcuts": "Phím tắt",
     "plugins": "Trình cắm",
     "about": "Giới thiệu",
-    "company": "Công ty"
+    "company": "Công ty",
+    "aiModel": "Mô hình AI"
   },
   "general": {
     "application": "Ứng dụng",
@@ -76,5 +77,34 @@
     "framework": "Nền tảng",
     "license": "Giấy phép",
     "description": "Phần mềm lập dự toán mã nguồn mở cho ngành xây dựng Hà Lan. Lưu trữ ở định dạng IFC."
+  },
+  "aiModel": {
+    "connection": "Kết nối",
+    "none": "Không có",
+    "local": "Mô hình cục bộ (Ollama)",
+    "other": "Địa chỉ khác (định dạng OpenAI)",
+    "address": "Địa chỉ",
+    "model": "Tên mô hình",
+    "key": "Khóa (API key)",
+    "keySaved": "Đã lưu; nhập để thay thế",
+    "keyHelp": "Khóa nằm trong kho mật khẩu của máy tính này, không nằm trong dự toán của bạn.",
+    "removeKey": "Xóa khóa",
+    "test": "Kiểm tra kết nối",
+    "testOk": "{{model}} trả lời. Kết nối hoạt động.",
+    "desktopOnly": "Bạn có thể kết nối mô hình AI của riêng mình trong chương trình trên máy tính. Trình duyệt không có chỗ an toàn cho khóa.",
+    "noModel": "Chưa kết nối mô hình AI. Trợ lý trả lời một vài câu hỏi từ chính dự toán.",
+    "open": "Cài đặt mô hình AI",
+    "sendsTo": "Mỗi câu hỏi được gửi đến {{name}} cùng với dự toán và các đơn giá.",
+    "staysLocal": "Câu hỏi của bạn và dự toán ở lại trên máy tính này.",
+    "priceCheck": "Hãy kiểm tra các giá này. Chúng đến từ mô hình AI, không phải từ câu hỏi của bạn hay dự toán:",
+    "errAddress": "Địa chỉ này không được phép. Dùng https://, hoặc http:// cho chương trình trên máy tính này.",
+    "errKey": "Khóa cho {{name}} bị thiếu hoặc không được chấp nhận. Nhập khóa ở mục Mô hình AI trong Tùy chọn.",
+    "errKeyStore": "Kho mật khẩu của máy tính này báo lỗi: {{detail}}",
+    "errUnreachable": "{{address}} không trả lời. Kiểm tra địa chỉ và kết nối. Với mô hình cục bộ, hãy kiểm tra Ollama đang chạy.",
+    "errModel": "{{name}} không biết mô hình {{model}}. Kiểm tra tên.",
+    "errQuota": "Số dư của bạn tại {{name}} đã hết. Kiểm tra tài khoản của bạn ở đó.",
+    "errBusy": "{{name}} đang bận hoặc mất quá nhiều thời gian. Hãy thử lại sau một phút.",
+    "errTooLarge": "Dự toán quá lớn đối với mô hình này. Chọn mô hình nhận được nhiều văn bản hơn.",
+    "errOther": "{{name}} báo lỗi: {{detail}}"
   }
 }

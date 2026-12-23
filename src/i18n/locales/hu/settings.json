@@ -10,7 +10,8 @@
     "shortcuts": "Gyorsbillentyűk",
     "plugins": "Bővítmények",
     "about": "Névjegy",
-    "company": "Cég"
+    "company": "Cég",
+    "aiModel": "MI-modell"
   },
   "general": {
     "application": "Alkalmazás",
@@ -76,5 +77,34 @@
     "framework": "Keretrendszer",
     "license": "Licenc",
     "description": "Nyílt forráskódú költségvetési szoftver a holland építőipar számára. Tárolás IFC formátumban."
+  },
+  "aiModel": {
+    "connection": "Kapcsolat",
+    "none": "Nincs",
+    "local": "Helyi modell (Ollama)",
+    "other": "Más cím (OpenAI-formátum)",
+    "address": "Cím",
+    "model": "Modell neve",
+    "key": "Kulcs (API-kulcs)",
+    "keySaved": "Mentve; írja be a cseréhez",
+    "keyHelp": "A kulcs a számítógép jelszótárában marad, nem a költségvetéseiben.",
+    "removeKey": "Kulcs eltávolítása",
+    "test": "Kapcsolat tesztelése",
+    "testOk": "A(z) {{model}} válaszol. A kapcsolat működik.",
+    "desktopOnly": "Saját MI-modellt az asztali programban csatlakoztathat. A böngészőben nincs biztonságos hely a kulcsnak.",
+    "noModel": "Nincs csatlakoztatott MI-modell. Az asszisztens néhány kérdésre magából a költségvetésből válaszol.",
+    "open": "MI-modell beállításai",
+    "sendsTo": "Minden kérdés a költségvetéssel és az áraival együtt ide kerül: {{name}}.",
+    "staysLocal": "A kérdései és a költségvetés ezen a számítógépen maradnak.",
+    "priceCheck": "Ellenőrizze ezeket az árakat. Az MI-modelltől származnak, nem a kérdéséből vagy a költségvetésből:",
+    "errAddress": "Ez a cím nem engedélyezett. Használjon https:// címet, vagy http:// címet az ezen a számítógépen futó programhoz.",
+    "errKey": "A(z) {{name}} kulcsa hiányzik, vagy nem fogadták el. Adja meg a Beállítások MI-modell lapján.",
+    "errKeyStore": "A számítógép jelszótára hibát jelzett: {{detail}}",
+    "errUnreachable": "Nincs válasz innen: {{address}}. Ellenőrizze a címet és a kapcsolatot. Helyi modellnél ellenőrizze, hogy fut-e az Ollama.",
+    "errModel": "A(z) {{name}} nem ismeri a(z) {{model}} modellt. Ellenőrizze a nevet.",
+    "errQuota": "Elfogyott az egyenlege itt: {{name}}. Ellenőrizze ott a fiókját.",
+    "errBusy": "A(z) {{name}} foglalt, vagy túl sokáig tart a válasz. Próbálja újra egy perc múlva.",
+    "errTooLarge": "A költségvetés túl nagy ehhez a modellhez. Válasszon olyan modellt, amely több szöveget fogad.",
+    "errOther": "A(z) {{name}} hibát jelzett: {{detail}}"
   }
 }

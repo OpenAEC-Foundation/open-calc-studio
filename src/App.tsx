@@ -22,6 +22,7 @@ import Ribbon from "./components/ribbon/Ribbon";
 import StatusBar from "./components/layout/StatusBar";
 import Backstage from "./components/backstage/Backstage";
 import SettingsDialog, { applyTheme, followSystemTheme } from "./components/settings/SettingsDialog";
+import { onPreferencesRequest } from "./components/settings/openPreferences";
 import FeedbackDialog from "./components/common/FeedbackDialog";
 import UnsavedChangesDialog, { registerUnsavedDialogSetter, handleUnsavedResult, showUnsavedChangesDialog, isUnsavedDialogOpen } from "./components/common/UnsavedChangesDialog";
 import { shouldAutoSave, startAutoSaveTimer } from "./services/file/autoSave";
@@ -132,6 +133,8 @@ function App() {
     });
   }, [settingsReady]);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsTab, setSettingsTab] = useState<string>();
+  useEffect(() => onPreferencesRequest(tab => { setSettingsTab(tab); setSettingsOpen(true); }), []);
   const [backstageOpen, setBackstageOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [unsavedDialog, setUnsavedDialog] = useState({ open: false, fileName: "" });
@@ -733,7 +736,8 @@ function App() {
       )}
       <SettingsDialog
         open={settingsOpen}
-        onClose={() => setSettingsOpen(false)}
+        tab={settingsTab}
+        onClose={() => { setSettingsOpen(false); setSettingsTab(undefined); }}
         theme={theme}
         onThemeChange={(t: string) => { setTheme(t as typeof theme); updateSettings({ theme: t as any }); }}
       />

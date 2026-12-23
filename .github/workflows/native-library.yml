@@ -59,6 +59,8 @@ jobs:
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib ws_bridge::tests --features tauri/custom-protocol
       - name: Test account configuration
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib accounts::config_tests --features tauri/custom-protocol
+      - name: Test the connection with an AI model of your own
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib ai_model::tests --features tauri/custom-protocol
       - name: Test quotation VAT regressions
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib reports::offerte::tests --features tauri/custom-protocol
       - name: Test that every PDF report contains text (issue 99)

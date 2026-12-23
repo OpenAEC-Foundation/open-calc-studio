@@ -109,6 +109,12 @@
   box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
 }
 
+.settings-field { width: 240px; box-sizing: border-box; }
+input.settings-field { cursor: text; }
+.settings-link { padding: 0; border: none; background: none; font: inherit; color: var(--theme-dialog-content-text); text-decoration: underline; cursor: pointer; }
+.settings-test-result { font-size: 11px; }
+.settings-error { margin: 4px 0 0; font-size: 11px; color: var(--theme-danger-color, #dc2626); }
+
 .settings-select option {
   background: var(--theme-dialog-bg);
   color: var(--theme-dialog-content-text);

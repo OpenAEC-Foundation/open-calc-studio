@@ -10,7 +10,8 @@
     "shortcuts": "Prečaci",
     "plugins": "Dodaci",
     "about": "O programu",
-    "company": "Tvrtka"
+    "company": "Tvrtka",
+    "aiModel": "AI model"
   },
   "general": {
     "application": "Aplikacija",
@@ -76,5 +77,34 @@
     "framework": "Okvir",
     "license": "Licenca",
     "description": "Softver otvorenog koda za izradu troškovnika u nizozemskom graditeljstvu. Pohrana u IFC formatu."
+  },
+  "aiModel": {
+    "connection": "Veza",
+    "none": "Nema",
+    "local": "Lokalni model (Ollama)",
+    "other": "Druga adresa (format OpenAI)",
+    "address": "Adresa",
+    "model": "Naziv modela",
+    "key": "Ključ (API ključ)",
+    "keySaved": "Spremljeno; upišite za zamjenu",
+    "keyHelp": "Ključ ostaje u spremištu lozinki ovog računala, a ne u vašim troškovnicima.",
+    "removeKey": "Ukloni ključ",
+    "test": "Provjeri vezu",
+    "testOk": "{{model}} odgovara. Veza radi.",
+    "desktopOnly": "Vlastiti AI model možete povezati u programu za računalo. Preglednik nema sigurno mjesto za ključ.",
+    "noModel": "Nijedan AI model nije povezan. Asistent odgovara na nekoliko pitanja iz samog troškovnika.",
+    "open": "Postavke AI modela",
+    "sendsTo": "Svako pitanje šalje se na {{name}} zajedno s troškovnikom i njegovim cijenama.",
+    "staysLocal": "Vaša pitanja i troškovnik ostaju na ovom računalu.",
+    "priceCheck": "Provjerite ove cijene. Dolaze od AI modela, a ne iz vašeg pitanja ili troškovnika:",
+    "errAddress": "Ova adresa nije dopuštena. Koristite https:// ili http:// za program na ovom računalu.",
+    "errKey": "Ključ za {{name}} nedostaje ili nije prihvaćen. Unesite ga pod AI model u Postavkama.",
+    "errKeyStore": "Spremište lozinki ovog računala javilo je pogrešku: {{detail}}",
+    "errUnreachable": "Nema odgovora s adrese {{address}}. Provjerite adresu i vezu. Za lokalni model provjerite radi li Ollama.",
+    "errModel": "{{name}} ne poznaje model {{model}}. Provjerite naziv.",
+    "errQuota": "Vaš kredit na {{name}} je potrošen. Provjerite svoj račun ondje.",
+    "errBusy": "{{name}} je zauzet ili mu treba predugo. Pokušajte ponovno za minutu.",
+    "errTooLarge": "Troškovnik je prevelik za ovaj model. Odaberite model koji prihvaća više teksta.",
+    "errOther": "{{name}} je javio pogrešku: {{detail}}"
   }
 }

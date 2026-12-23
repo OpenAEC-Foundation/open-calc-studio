@@ -10,7 +10,8 @@
     "shortcuts": "Klávesové skratky",
     "plugins": "Zásuvné moduly",
     "about": "O aplikácii",
-    "company": "Firma"
+    "company": "Firma",
+    "aiModel": "Model AI"
   },
   "general": {
     "application": "Aplikácia",
@@ -76,5 +77,34 @@
     "framework": "Framework",
     "license": "Licencia",
     "description": "Open source rozpočtový softvér pre holandské stavebníctvo. Ukladanie vo formáte IFC."
+  },
+  "aiModel": {
+    "connection": "Pripojenie",
+    "none": "Žiadne",
+    "local": "Miestny model (Ollama)",
+    "other": "Iná adresa (formát OpenAI)",
+    "address": "Adresa",
+    "model": "Názov modelu",
+    "key": "Kľúč (API kľúč)",
+    "keySaved": "Uložené; napísaním nahradíte",
+    "keyHelp": "Kľúč zostáva v úložisku hesiel tohto počítača, nie vo vašich rozpočtoch.",
+    "removeKey": "Odstrániť kľúč",
+    "test": "Otestovať pripojenie",
+    "testOk": "{{model}} odpovedá. Pripojenie funguje.",
+    "desktopOnly": "Vlastný model AI môžete pripojiť v programe pre počítač. Prehliadač nemá pre kľúč bezpečné miesto.",
+    "noModel": "Nie je pripojený žiadny model AI. Asistent odpovedá na niekoľko otázok priamo z rozpočtu.",
+    "open": "Nastavenia modelu AI",
+    "sendsTo": "Každá otázka sa odosiela do {{name}} spolu s rozpočtom a jeho cenami.",
+    "staysLocal": "Vaše otázky a rozpočet zostávajú v tomto počítači.",
+    "priceCheck": "Skontrolujte tieto ceny. Pochádzajú z modelu AI, nie z vašej otázky ani z rozpočtu:",
+    "errAddress": "Táto adresa nie je povolená. Použite https://, alebo http:// pre program v tomto počítači.",
+    "errKey": "Kľúč pre {{name}} chýba alebo nebol prijatý. Zadajte ho v Predvoľbách na karte Model AI.",
+    "errKeyStore": "Úložisko hesiel tohto počítača ohlásilo chybu: {{detail}}",
+    "errUnreachable": "{{address}} neodpovedá. Skontrolujte adresu a pripojenie. Pri miestnom modeli overte, či beží Ollama.",
+    "errModel": "{{name}} nepozná model {{model}}. Skontrolujte názov.",
+    "errQuota": "Váš kredit v {{name}} sa minul. Skontrolujte si tam svoj účet.",
+    "errBusy": "{{name}} je vyťažený alebo odpovedá príliš dlho. Skúste to znova o minútu.",
+    "errTooLarge": "Rozpočet je pre tento model príliš veľký. Vyberte model, ktorý prijme viac textu.",
+    "errOther": "{{name}} ohlásil chybu: {{detail}}"
   }
 }

@@ -10,7 +10,8 @@
     "shortcuts": "Dreceres",
     "plugins": "Connectors",
     "about": "Quant a",
-    "company": "Empresa"
+    "company": "Empresa",
+    "aiModel": "Model d'IA"
   },
   "general": {
     "application": "Aplicació",
@@ -76,5 +77,34 @@
     "framework": "Framework",
     "license": "Llicència",
     "description": "Programari lliure de pressupostos per a la construcció neerlandesa. Emmagatzematge en format IFC."
+  },
+  "aiModel": {
+    "connection": "Connexió",
+    "none": "Cap",
+    "local": "Model local (Ollama)",
+    "other": "Una altra adreça (format OpenAI)",
+    "address": "Adreça",
+    "model": "Nom del model",
+    "key": "Clau (API key)",
+    "keySaved": "Desada; escriviu per substituir-la",
+    "keyHelp": "La clau es desa al magatzem de contrasenyes d'aquest ordinador, no als vostres pressupostos.",
+    "removeKey": "Suprimeix la clau",
+    "test": "Prova la connexió",
+    "testOk": "{{model}} respon. La connexió funciona.",
+    "desktopOnly": "Podeu connectar el vostre propi model d'IA al programa d'escriptori. Un navegador no té un lloc segur per a la clau.",
+    "noModel": "No hi ha cap model d'IA connectat. L'assistent respon algunes preguntes a partir del mateix pressupost.",
+    "open": "Configuració del model d'IA",
+    "sendsTo": "Cada pregunta s'envia a {{name}} juntament amb el pressupost i els seus preus.",
+    "staysLocal": "Les vostres preguntes i el pressupost es queden en aquest ordinador.",
+    "priceCheck": "Reviseu aquests preus. Provenen del model d'IA, no de la vostra pregunta ni del pressupost:",
+    "errAddress": "Aquesta adreça no està permesa. Feu servir https://, o http:// per a un programa d'aquest ordinador.",
+    "errKey": "Falta la clau de {{name}} o no s'accepta. Introduïu-la a Model d'IA, a Preferències.",
+    "errKeyStore": "El magatzem de contrasenyes d'aquest ordinador ha donat un error: {{detail}}",
+    "errUnreachable": "{{address}} no respon. Comproveu l'adreça i la connexió. Si és un model local, comproveu que Ollama estigui en marxa.",
+    "errModel": "{{name}} no coneix el model {{model}}. Comproveu el nom.",
+    "errQuota": "El vostre saldo a {{name}} s'ha exhaurit. Reviseu-hi el vostre compte.",
+    "errBusy": "{{name}} està ocupat o triga massa. Torneu-ho a provar d'aquí a un minut.",
+    "errTooLarge": "El pressupost és massa gran per a aquest model. Trieu-ne un que admeti més text.",
+    "errOther": "{{name}} ha donat un error: {{detail}}"
   }
 }

@@ -10,7 +10,8 @@
     "shortcuts": "Raccourcis",
     "plugins": "Modules",
     "about": "À propos",
-    "company": "Entreprise"
+    "company": "Entreprise",
+    "aiModel": "Modèle d'IA"
   },
   "general": {
     "application": "Application",
@@ -76,5 +77,34 @@
     "framework": "Framework",
     "license": "Licence",
     "description": "Logiciel d'estimation open source pour la construction néerlandaise. Stockage au format IFC."
+  },
+  "aiModel": {
+    "connection": "Connexion",
+    "none": "Aucune",
+    "local": "Modèle local (Ollama)",
+    "other": "Autre adresse (format OpenAI)",
+    "address": "Adresse",
+    "model": "Nom du modèle",
+    "key": "Clé (clé API)",
+    "keySaved": "Enregistrée ; saisissez pour remplacer",
+    "keyHelp": "La clé reste dans le coffre de mots de passe de cet ordinateur, pas dans vos devis.",
+    "removeKey": "Supprimer la clé",
+    "test": "Tester la connexion",
+    "testOk": "{{model}} répond. La connexion fonctionne.",
+    "desktopOnly": "Vous pouvez connecter votre propre modèle d'IA dans le programme de bureau. Un navigateur n'a pas d'endroit sûr pour la clé.",
+    "noModel": "Aucun modèle d'IA n'est connecté. L'assistant répond à quelques questions à partir du devis lui-même.",
+    "open": "Paramètres du modèle d'IA",
+    "sendsTo": "Chaque question est envoyée à {{name}}, avec le devis et ses prix.",
+    "staysLocal": "Vos questions et le devis restent sur cet ordinateur.",
+    "priceCheck": "Vérifiez ces prix. Ils viennent du modèle d'IA, pas de votre question ni du devis :",
+    "errAddress": "Cette adresse n'est pas autorisée. Utilisez https://, ou http:// pour un programme sur cet ordinateur.",
+    "errKey": "La clé pour {{name}} manque ou n'est pas acceptée. Saisissez-la sous Modèle d'IA dans les Préférences.",
+    "errKeyStore": "Le coffre de mots de passe de cet ordinateur a signalé une erreur : {{detail}}",
+    "errUnreachable": "Pas de réponse de {{address}}. Vérifiez l'adresse et votre connexion. Pour un modèle local, vérifiez qu'Ollama est lancé.",
+    "errModel": "{{name}} ne connaît pas le modèle {{model}}. Vérifiez le nom.",
+    "errQuota": "Votre crédit chez {{name}} est épuisé. Vérifiez votre compte.",
+    "errBusy": "{{name}} est occupé ou met trop de temps. Réessayez dans une minute.",
+    "errTooLarge": "Le devis est trop volumineux pour ce modèle. Choisissez un modèle qui accepte plus de texte.",
+    "errOther": "{{name}} a signalé une erreur : {{detail}}"
   }
 }

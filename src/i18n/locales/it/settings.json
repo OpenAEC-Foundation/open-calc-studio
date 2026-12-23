@@ -10,7 +10,8 @@
     "shortcuts": "Scorciatoie",
     "plugins": "Plugin",
     "about": "Informazioni",
-    "company": "Azienda"
+    "company": "Azienda",
+    "aiModel": "Modello IA"
   },
   "general": {
     "application": "Applicazione",
@@ -76,5 +77,34 @@
     "framework": "Framework",
     "license": "Licenza",
     "description": "Software di computo open source per l'edilizia olandese. Archiviazione in formato IFC."
+  },
+  "aiModel": {
+    "connection": "Connessione",
+    "none": "Nessuna",
+    "local": "Modello locale (Ollama)",
+    "other": "Altro indirizzo (formato OpenAI)",
+    "address": "Indirizzo",
+    "model": "Nome del modello",
+    "key": "Chiave (API key)",
+    "keySaved": "Salvata; digitare per sostituirla",
+    "keyHelp": "La chiave resta nell'archivio password di questo computer, non nei computi.",
+    "removeKey": "Rimuovi chiave",
+    "test": "Prova connessione",
+    "testOk": "{{model}} risponde. La connessione funziona.",
+    "desktopOnly": "È possibile collegare un proprio modello IA nel programma desktop. Un browser non ha un posto sicuro per la chiave.",
+    "noModel": "Nessun modello IA collegato. L'assistente risponde ad alcune domande in base al computo stesso.",
+    "open": "Impostazioni modello IA",
+    "sendsTo": "Ogni domanda viene inviata a {{name}} insieme al computo e ai suoi prezzi.",
+    "staysLocal": "Le domande e il computo restano su questo computer.",
+    "priceCheck": "Controllare questi prezzi. Provengono dal modello IA, non dalla domanda o dal computo:",
+    "errAddress": "Questo indirizzo non è consentito. Usare https://, oppure http:// per un programma su questo computer.",
+    "errKey": "La chiave per {{name}} manca o non è accettata. Inserirla in Modello IA nelle Preferenze.",
+    "errKeyStore": "L'archivio password di questo computer ha dato un errore: {{detail}}",
+    "errUnreachable": "Nessuna risposta da {{address}}. Controllare l'indirizzo e la connessione. Per un modello locale, verificare che Ollama sia in esecuzione.",
+    "errModel": "{{name}} non conosce il modello {{model}}. Controllare il nome.",
+    "errQuota": "Il credito presso {{name}} è esaurito. Controllare il proprio account.",
+    "errBusy": "{{name}} è occupato o impiega troppo tempo. Riprovare tra un minuto.",
+    "errTooLarge": "Il computo è troppo grande per questo modello. Scegliere un modello che accetti più testo.",
+    "errOther": "{{name}} ha dato un errore: {{detail}}"
   }
 }
