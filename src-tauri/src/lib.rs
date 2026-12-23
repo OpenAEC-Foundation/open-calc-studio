@@ -23,8 +23,10 @@ fn api_export_result(
 }
 
 /// Frontend pushes its current state snapshot here whenever it changes,
-/// so REST GET endpoints can return live data.
-#[tauri::command]
+/// so REST GET endpoints can return live data. What is `None` did not change.
+/// Not on the main thread, because a large estimate would hold up the window. The
+/// frontend waits for the answer before it pushes again, so the order is kept.
+#[tauri::command(async)]
 fn api_push_state(
     snapshot: tauri::State<'_, api::SharedSnapshot>,
     schedule: Option<serde_json::Value>,
