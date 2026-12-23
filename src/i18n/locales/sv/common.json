@@ -950,7 +950,8 @@
       "ifcxNoEstimate": "Det finns ingen kalkyl i filen ännu. Det du gör sparas i den, och allt som redan finns i filen blir kvar.",
       "ifcxNotKept": "Inte sparat: data från annan programvara i den här .ifcx-filen skulle gå förlorade. Använd Spara som och välj .ifcCalc.",
       "ifcxIncomplete": "Den här IFCX-filen är ofullständig: den innehåller delar av en kalkyl, men inte själva kalkylen.",
-      "ifcxChanged": "Inte sparat: ett annat program har ändrat kalkylen i den här filen efter att du öppnade den. Spara din version under ett annat namn."
+      "ifcxClash": "Inte sparat: någon annan ändrade samma sak i filen efter att du öppnade den: {{places}}. Spara din version under ett annat namn.",
+      "ifcxMerged": "Någon annan har också ändrat {{name}}. Både deras och dina ändringar är sparade; öppna filen igen för att se deras."
     },
     "summary": {
       "siteCosts": "Arbetsplatskostnader",

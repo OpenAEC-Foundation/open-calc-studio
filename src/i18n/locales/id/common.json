@@ -950,7 +950,8 @@
       "ifcxNoEstimate": "Belum ada estimasi dalam berkas ini. Yang Anda buat disimpan di dalamnya, dan semua yang sudah ada di berkas tetap ada.",
       "ifcxNotKept": "Tidak disimpan: data perangkat lunak lain dalam berkas .ifcx ini akan hilang. Gunakan Simpan sebagai dan pilih .ifcCalc.",
       "ifcxIncomplete": "Berkas IFCX ini tidak lengkap: berisi bagian-bagian estimasi, tetapi bukan estimasinya sendiri.",
-      "ifcxChanged": "Tidak disimpan: program lain mengubah estimasi di file ini setelah Anda membukanya. Simpan versi Anda dengan nama lain."
+      "ifcxClash": "Tidak disimpan: orang lain mengubah hal yang sama di file ini setelah Anda membukanya: {{places}}. Simpan versi Anda dengan nama lain.",
+      "ifcxMerged": "Orang lain juga mengubah {{name}}. Perubahan mereka dan perubahan Anda sudah disimpan; buka lagi file ini untuk melihat perubahan mereka."
     },
     "summary": {
       "siteCosts": "Biaya lapangan",

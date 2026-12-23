@@ -950,7 +950,8 @@
       "ifcxNoEstimate": "Belum ada anggaran dalam fail ini. Apa yang anda buat disimpan di dalamnya, dan semua yang sudah ada dalam fail kekal.",
       "ifcxNotKept": "Tidak disimpan: data perisian lain dalam fail .ifcx ini akan hilang. Gunakan Simpan sebagai dan pilih .ifcCalc.",
       "ifcxIncomplete": "Fail IFCX ini tidak lengkap: ia mengandungi bahagian anggaran, tetapi bukan anggaran itu sendiri.",
-      "ifcxChanged": "Tidak disimpan: program lain telah mengubah anggaran dalam fail ini selepas anda membukanya. Simpan versi anda dengan nama lain."
+      "ifcxClash": "Tidak disimpan: orang lain mengubah perkara yang sama dalam fail ini selepas anda membukanya: {{places}}. Simpan versi anda dengan nama lain.",
+      "ifcxMerged": "Orang lain juga mengubah {{name}}. Perubahan mereka dan perubahan anda telah disimpan; buka semula fail untuk melihat perubahan mereka."
     },
     "summary": {
       "siteCosts": "Kos tapak",

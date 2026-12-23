@@ -105,11 +105,11 @@ export const fileHandlers: Handlers = {
       if (documents.some(doc => doc.id !== activeDocumentId && doc.filePath && samePath(doc.filePath, path))) fail(`${path} is open in another tab.`);
       await checkPath(path, overwrite);
     }
-    await saveDocumentTo(activeDocumentId, path);
+    const merged = await saveDocumentTo(activeDocumentId, path);
     addRecentFile(path);
     // The person may have closed it meanwhile; the file is there.
     const saved = store().documents.find(doc => doc.id === activeDocumentId);
-    return saved ? describe(saved) : { path };
+    return { ...(saved ? describe(saved) : { path }), ...(merged ? { merged } : {}) };
   },
 
   'file.activate': ({ id }: { id: string }) => {

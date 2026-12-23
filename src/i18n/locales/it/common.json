@@ -950,7 +950,8 @@
       "ifcxNoEstimate": "Questo file non contiene ancora un preventivo. Ciò che crei viene salvato qui e tutto ciò che è già presente rimane.",
       "ifcxNotKept": "Non salvato: andrebbero persi dati di altri software in questo file .ifcx. Usa Salva con nome e scegli .ifcCalc.",
       "ifcxIncomplete": "Questo file IFCX è incompleto: contiene parti di un preventivo, ma non il preventivo stesso.",
-      "ifcxChanged": "Non salvato: un altro programma ha modificato il preventivo in questo file dopo l’apertura. Salvi la sua versione con un altro nome."
+      "ifcxClash": "Non salvato: qualcun altro ha modificato la stessa cosa in questo file dopo l'apertura: {{places}}. Salva la tua versione con un altro nome.",
+      "ifcxMerged": "Anche qualcun altro ha modificato {{name}}. Le sue modifiche e le tue sono salvate; riapri il file per vedere le sue."
     },
     "summary": {
       "siteCosts": "Costi di cantiere",

@@ -37,6 +37,12 @@ Volledige release-informatie: [2026.51.1](v2026.51.1.md) · [2026.51.0](v2026.51
   de begroting erbij krijgen. Een beschadigd bestand geeft een fout in plaats van
   een lege begroting. De knop voor het gedeelde kostenprofiel heet nu
   **Download uittreksel (OpenAEC IFCX)**, want daar staat niet alles in.
+- **Met twee mensen in hetzelfde `.ifcx`-bestand** (#250): sloeg een collega het
+  bestand op terwijl jij het open had, dan blijven bij Opslaan die
+  wijzigingen en die van jou allebei staan. Calc meldt dat; open het bestand opnieuw
+  om die van je collega te zien. Veranderden jullie allebei hetzelfde, dan slaat Calc
+  niets op, noemt het de regels en kun je jouw versie onder een andere naam bewaren.
+  Ook `save_budget` in de MCP-server werkt zo.
 - **Schemaversie zichtbaar** (#222): **Bestand › Over** toont welke versie van het
   IFCX-schema het programma gebruikt, en **Recente bestanden** de versie van elk
   `.ifcx`-bestand. Bij een bestand met een nieuwere versie vraagt het programma

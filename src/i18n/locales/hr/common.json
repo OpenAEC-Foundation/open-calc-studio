@@ -950,7 +950,8 @@
       "ifcxNoEstimate": "U ovoj datoteci još nema troškovnika. Ono što izradite sprema se u nju, a sve što je već u datoteci ostaje.",
       "ifcxNotKept": "Nije spremljeno: podaci drugog softvera u ovoj .ifcx datoteci bili bi izgubljeni. Upotrijebite Spremi kao i odaberite .ifcCalc.",
       "ifcxIncomplete": "Ova IFCX datoteka nije potpuna: sadrži dijelove troškovnika, ali ne i sam troškovnik.",
-      "ifcxChanged": "Nije spremljeno: drugi je program promijenio troškovnik u ovoj datoteci nakon što ste je otvorili. Spremite svoju verziju pod drugim nazivom."
+      "ifcxClash": "Nije spremljeno: netko drugi promijenio je isto u ovoj datoteci nakon što ste je otvorili: {{places}}. Spremite svoju verziju pod drugim imenom.",
+      "ifcxMerged": "Netko drugi također je promijenio {{name}}. Njegove i vaše promjene su spremljene; ponovno otvorite datoteku da vidite njegove."
     },
     "summary": {
       "siteCosts": "Troškovi gradilišta",

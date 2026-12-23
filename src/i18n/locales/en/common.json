@@ -976,7 +976,8 @@
       "ifcxNoEstimate": "There is no estimate in this file yet. What you make is saved in it, and everything already in the file stays.",
       "ifcxNotKept": "Not saved: data of other software in this .ifcx file would be lost. Use Save as and choose .ifcCalc.",
       "ifcxIncomplete": "This IFCX file is incomplete: it holds parts of an estimate, but not the estimate itself.",
-      "ifcxChanged": "Not saved: another program changed the estimate in this file after you opened it. Save your version under another name."
+      "ifcxClash": "Not saved: someone else changed the same thing in this file after you opened it: {{places}}. Save your version under another name.",
+      "ifcxMerged": "Someone else changed {{name}} too. Their changes and yours are both saved; open the file again to see theirs."
     },
     "summary": {
       "siteCosts": "Site costs",

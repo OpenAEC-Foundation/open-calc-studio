@@ -952,7 +952,8 @@
       "ifcxNoEstimate": "V tomto souboru zatím není žádný rozpočet. Co vytvoříte, uloží se do něj a vše, co v něm už je, zůstane.",
       "ifcxNotKept": "Neuloženo: data jiného softwaru v tomto souboru .ifcx by se ztratila. Použijte Uložit jako a zvolte .ifcCalc.",
       "ifcxIncomplete": "Tento soubor IFCX je neúplný: obsahuje části rozpočtu, ale ne samotný rozpočet.",
-      "ifcxChanged": "Neuloženo: jiný program změnil rozpočet v tomto souboru po jeho otevření. Uložte svou verzi pod jiným názvem."
+      "ifcxClash": "Neuloženo: někdo jiný po otevření změnil v tomto souboru totéž: {{places}}. Uložte svou verzi pod jiným názvem.",
+      "ifcxMerged": "Někdo jiný také změnil {{name}}. Jeho i vaše změny jsou uloženy; jeho změny uvidíte po novém otevření souboru."
     },
     "summary": {
       "siteCosts": "Náklady stavby",

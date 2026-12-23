@@ -950,7 +950,8 @@
       "ifcxNoEstimate": "Este ficheiro ainda não contém nenhum orçamento. O que criar será guardado nele e tudo o que já contém mantém-se.",
       "ifcxNotKept": "Não guardado: perder-se-iam dados de outros programas neste ficheiro .ifcx. Use Guardar como e escolha .ifcCalc.",
       "ifcxIncomplete": "Este ficheiro IFCX está incompleto: contém partes de um orçamento, mas não o orçamento em si.",
-      "ifcxChanged": "Não guardado: outro programa alterou o orçamento neste ficheiro depois de o abrir. Guarde a sua versão com outro nome."
+      "ifcxClash": "Não guardado: outra pessoa alterou o mesmo neste ficheiro depois de o ter aberto: {{places}}. Guarde a sua versão com outro nome.",
+      "ifcxMerged": "Outra pessoa também alterou {{name}}. As alterações dessa pessoa e as suas estão guardadas; volte a abrir o ficheiro para ver as dela."
     },
     "summary": {
       "siteCosts": "Custos de estaleiro",
