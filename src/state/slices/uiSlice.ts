@@ -29,11 +29,11 @@ export function savePropertiesPanel(open: boolean): void {
 
 export type ThemeName = 'default' | 'light' | 'dark' | 'blue' | 'amber-navy' | 'warm-ember' | 'highContrast';
 export type DialogType = 'settings' | 'about' | 'company' | 'wizard' | 'costRecipe' | 'priceUpdates' | 'revisions' | null;
-export type ContentTab = 'wizard' | 'grid' | 'review' | 'promptBudget' | 'urenstaart' | 'rapport' | 'ifc' | 'offerte' | 'spreadsheet' | 'viewer3d' | 'pdf' | 'cad';
+export type ContentTab = 'wizard' | 'grid' | 'review' | 'promptBudget' | 'urenstaart' | 'rapport' | 'uitvoering' | 'ifc' | 'offerte' | 'spreadsheet' | 'viewer3d' | 'pdf' | 'cad';
 
 const LAST_VIEW_KEY = 'ocs-last-view';
 /** Views that open fine on their own after a reload; drawings, models and sheets need their file, so those start on the estimate. */
-const RESTORABLE_VIEWS: readonly ContentTab[] = ['grid', 'urenstaart', 'rapport', 'review', 'wizard', 'promptBudget'];
+const RESTORABLE_VIEWS: readonly ContentTab[] = ['grid', 'urenstaart', 'rapport', 'review', 'uitvoering', 'wizard', 'promptBudget'];
 
 /** The view the person left the app in, when that one opens on its own. */
 export function restorableContentTab(): ContentTab | undefined {
@@ -46,7 +46,7 @@ export function initialContentTab(): ContentTab {
   return restorableContentTab() ?? 'grid';
 }
 export type ReportMode = 'client' | 'internal';
-export type ReportView = 'werkbeschrijving' | 'hoofdaanneming' | 'onderaanneming' | 'inschrijfstaat' | 'nacalculatie' | 'bouw1' | 'ibis' | 'directie' | 'offerte' | 'afmetingenstaat'
+export type ReportView = 'werkbeschrijving' | 'hoofdaanneming' | 'onderaanneming' | 'inschrijfstaat' | 'nacalculatie' | 'bouw1' | 'ibis' | 'directie' | 'offerte' | 'afmetingenstaat' | 'standvanhetwerk' | 'termijnstaat'
   // Spaanse projectdocumenten (#161), alleen in het lint bij Spanje en Mexico.
   | ProjectDocumentView;
 export type PageOrientation = 'portrait' | 'landscape';
@@ -68,6 +68,10 @@ export interface UiSlice {
   activeContentTab: ContentTab;
   reportMode: ReportMode;
   reportView: ReportView;
+  /** Term of the report "Stand van het werk"; null follows the latest term. */
+  reportTermId: string | null;
+  /** Amounts of that report at the level of the contract sum instead of in direct costs. */
+  reportProgressAtContract: boolean;
   showSchedulePanel: boolean;
   showPropertiesPanel: boolean;
   showChatPanel: boolean;
@@ -95,6 +99,8 @@ export interface UiSlice {
   setActiveContentTab: (tab: ContentTab) => void;
   setReportMode: (mode: ReportMode) => void;
   setReportView: (view: ReportView) => void;
+  setReportTermId: (termId: string | null) => void;
+  setReportProgressAtContract: (atContract: boolean) => void;
   toggleSchedulePanel: () => void;
   togglePropertiesPanel: () => void;
   toggleChatPanel: () => void;
@@ -146,8 +152,12 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
   activeContentTab: initialContentTab(),
   reportMode: 'client',
   reportView: 'bouw1',
+  reportTermId: null,
+  reportProgressAtContract: false,
   setReportMode: (reportMode) => set({ reportMode }),
   setReportView: (reportView) => set({ reportView }),
+  setReportTermId: (reportTermId) => set({ reportTermId }),
+  setReportProgressAtContract: (reportProgressAtContract) => set({ reportProgressAtContract }),
   // Structuurpaneel standaard dicht — zelden nodig; aan te zetten via Panelen
   showSchedulePanel: false,
   showPropertiesPanel: initialPropertiesPanel(),

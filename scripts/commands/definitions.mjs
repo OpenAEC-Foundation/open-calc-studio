@@ -279,6 +279,7 @@ const SAME = 'the same as ';
 const DEAD = 'nothing reads it any more; it would report success and do nothing';
 const QUOTE = 'comes with the quotation commands';
 const LATER = 'comes with the buttons (step 3), when its shape is known';
+const EXECUTION = 'comes with the commands for billing during construction';
 const FILES = 'comes with the commands for files in the cloud';
 /**
  * Actions of the store that no command uses, and why. A test fails when an action is in neither place, so whoever adds
@@ -300,6 +301,7 @@ export const leftOut = {
   getVisibleItems: SAME + 'row.list', getGridRows: SAME + 'row.list', canUndo: 'edit.undo says when there is nothing', canRedo: 'edit.redo says when there is nothing',
   setSelectedSnapshot: 'no screen uses it', addProjectProperty: LATER, updateProjectProperty: LATER, removeProjectProperty: LATER, openReviewItem: SAME + 'row.show',
   toggleHoeveelheid: LATER, toggleSoort: LATER, setColumnHidden: LATER, toggleColumnHidden: LATER, showAllColumns: LATER, setTheme: 'the theme that is kept is another one (App.tsx); the command comes when these are one', setReportMode: DEAD,
+  setReportTermId: EXECUTION, setReportProgressAtContract: EXECUTION,
   toggleSplitView: LATER, setSplitDocumentId: LATER, showQuantityOrigin: LATER, setReviewIssue: LATER, openResourcePicker: LATER, closeResourcePicker: LATER, setPdfPage: SAME + 'drawing.show',
   toggleIncludeCover: 'has no button', toggleIncludeSummary: 'has no button',
   accountsSignIn: LATER, accountsSignOut: LATER, cloudRefresh: FILES, cloudDownload: FILES, cloudUploadCurrent: FILES, cloudDelete: FILES,

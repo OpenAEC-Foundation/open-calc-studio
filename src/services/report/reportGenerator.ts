@@ -1,7 +1,9 @@
 import type { CostItem, CostSchedule } from '../../types/costModel';
 import { makeReportContext, type ReportContext } from '@/i18n/reportI18n';
 import { getStaartBreakdown } from '@/services/calculation/calculator';
+import { contractDocument } from '@/services/execution/contractChanges';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
+import { contractChangeLines } from '@/services/print/contractChangeLines';
 
 /**
  * Generates an HTML report for a cost schedule.
@@ -14,7 +16,8 @@ import { variantCalculatedItems } from '@/services/grid/variantTotals';
 export function generateReport(schedule: CostSchedule, allItems: CostItem[], ctx: ReportContext = makeReportContext(undefined, schedule.country ?? null)): string {
   const { t } = ctx;
   // Alleen de gekozen variant, met totalen over die variant (zoals grid en statusbalk).
-  const items = variantCalculatedItems(allItems, schedule);
+  // Meerwerk (#46) staat niet tussen de posten: de opdrachten met akkoord volgen onder het totaal.
+  const { items, changes } = contractDocument('html', variantCalculatedItems(allItems, schedule), schedule);
   const nf = new Intl.NumberFormat(ctx.intlLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   // Zelfde gedrag als utils/formatting: 0 en null blijven leeg.
   const formatCurrency = (value: number | null): string => (value === null || value === 0 ? '' : nf.format(value));
@@ -171,6 +174,8 @@ export function generateReport(schedule: CostSchedule, allItems: CostItem[], ctx
     }
     .summary-box .label { font-size: 14px; font-weight: 600; color: #166534; }
     .summary-box .amount { font-size: 20px; font-weight: 700; color: #166534; }
+    .summary-box.summary-line { background: none; border: 0; padding: 0 16px; margin-top: 10px; }
+    .summary-box.summary-line .label, .summary-box.summary-line .amount { font-size: 12px; font-weight: 400; color: #1f2937; }
     .footer {
       margin-top: 24px;
       padding-top: 12px;
@@ -253,6 +258,11 @@ export function generateReport(schedule: CostSchedule, allItems: CostItem[], ctx
     <span class="label">${L('totals.budgetTotalExclVat')}</span>
     <span class="amount">${formatCurrency(totalExclVat)}</span>
   </div>
+${contractChangeLines(changes, t).map(line => `
+  <div class="summary-box${line.strong ? '' : ' summary-line'}">
+    <span class="label">${escapeHtml(line.label)}</span>
+    <span class="amount">${formatCurrency(line.amount)}</span>
+  </div>`).join('')}
 
   <div class="footer">
     <span>${escapeHtml(t('footer.generatedBy', { version: __APP_VERSION__ }))}</span>

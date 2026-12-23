@@ -15,6 +15,7 @@ import { assignBranch } from '@/services/grid/branchAssignment';
 import { formatNumberForEdit } from '@/utils/formatting';
 import { confirmThen } from '@/utils/confirmDialog';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
+import { makeContractWork, orderChoice, orderForItem } from '@/components/execution/orderActions';
 
 interface Props {
   x: number;
@@ -244,6 +245,9 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     ? t('grid:staart.noReducedRate', { country: countryName(noReducedRate.country, i18n.language), name: noReducedRate.name, rate: formatNumberForEdit(noReducedRate.rate) })
     : undefined;
 
+  // Variation orders of the execution (#46): a row that came after the contract as extra work, or back to a line like any other; work of the contract dropped.
+  const choice = hasMultipleSelected ? null : orderChoice(item.id);
+
   const menuItems = [
     { label: t('insertRowAbove'), action: handleInsertAbove, disabled: !canInsert },
     { label: t('insertRowBelow'), action: handleInsertBelow, disabled: !canInsert },
@@ -280,6 +284,12 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
         ? { label: t('grid:measurement.removeLines'), action: handleRemoveMeasurementLines }
         : { label: t('grid:measurement.addLines'), action: handleAddMeasurementLines },
       ...(measurementClip() ? [{ label: t('grid:measurement.pasteLines'), action: handlePasteMeasurementLines }] : []),
+    ] : []),
+    ...(choice ? [
+      { label: '-' },
+      choice === 'new' || choice === 'contract'
+        ? { label: t(choice === 'new' ? 'execution.rowAsExtra' : 'execution.dropRow'), action: () => { orderForItem(item.id, choice === 'contract'); onClose(); } }
+        : { label: t('execution.makeContractWork'), action: () => { onClose(); makeContractWork(item.id); }, disabled: choice.locked, title: choice.locked ? t('execution.makeContractWorkLocked') : undefined },
     ] : []),
     ...(canSetBtw ? [
       { label: '-' },

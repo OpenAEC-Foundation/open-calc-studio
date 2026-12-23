@@ -394,6 +394,39 @@ punten onder "Nog niet uitgebracht" als die onder "2026.51.1".
 - **Handleiding (#152):** Nederlandse en Engelse voorbeelden voor meetregels,
   uittrekstaten en het doorrekenen van een hoeveelheid naar een bedrag.
   Uitgelegd welke controle nodig is bij overdracht vanuit een planning.
+- **Uitvoering (#46):** nieuwe weergave **Uitvoering** in de navigatie links.
+  Per termijn leg je per post vast hoe ver het werk is, als percentage,
+  hoeveelheid of bedrag, of met **meetregels** onder de post (aantal × lengte
+  × breedte × hoogte). Elke termijn is een tabblad boven de tabel; **Alle
+  termijnen** zet ze naast elkaar. De begroting zelf verandert niet. Zonder
+  ingevulde aanneemsom volgt de weergave het totaal excl. btw van de begroting.
+  - **Paneel Termijnstaat**, rechts van de tabel op de plek van Eigenschappen:
+    bovenaan wat de opdrachtgever voor de termijn betaalt, daaronder de
+    mijlpalen, het meer- en minderwerk en de berekening, van de waarde van het
+    werk via vorige termijnen, inhouding en voorschot naar het bedrag incl. btw.
+    Elk deel kun je dichtklappen, het hele paneel ook; je kunt het breder of
+    smaller slepen. Met **Vastzetten** houdt de termijn de posten, hoeveelheden,
+    prijzen en aanneemsom van die dag, ook als de begroting later verandert.
+  - **Mijlpalen:** onder het kopje **Mijlpalen** voeg je vaste delen van de
+    aanneemsom toe; zonder mijlpalen betaalt de opdrachtgever naar de stand van
+    het werk. Een mijlpaal vink je aan in de
+    termijn waarin hij bereikt is; hoort hij bij een hoofdstuk, dan zie je hoe
+    ver dat is.
+  - **Meer- en minderwerk** staat in hetzelfde paneel. Je vinkt het aan zodra
+    de opdrachtgever akkoord is; vanaf de termijn waarin die datum valt telt
+    het mee, en het bedrag ligt dan vast.
+    Meerwerk met een eigen hoofdstuk wordt naar de voortgang gerekend, een los
+    bedrag in één keer. Minderwerk wijst de post of het hoofdstuk aan dat
+    vervalt en gaat er precies één keer af, ook als de post later wijzigt of
+    verdwijnt. Posten die na de eerste vastgezette termijn zonder opdracht
+    afwijken van het contract, worden gemeld.
+  - **Rapporten** in een eigen groep **Uitvoering** op het tabblad Rapportage,
+    naast Export. **Stand werk** toont per post wat begroot en gereed is, met de
+    meetregels van de termijn, in directe kosten of op het niveau van de
+    aanneemsom, als PDF en Excel-bestand. **Termijnstaat** is het paneel op
+    papier; met **Vakken om te tekenen afdrukken** in de kaart **Contract**
+    komen er plaats, datum en twee tekenregels onder.
+  - Zes helppagina's leggen de weergave uit.
 - **Planning uit Open Planner Studio openen (#155):** open het .ifc-bestand
   van een planning met Bestand → Openen of Bestand → Importeren → Uit
   IFC-bestand. Fasen worden hoofdstukken, taken worden posten met dezelfde

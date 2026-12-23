@@ -313,6 +313,11 @@
               },
               {
                 "enum": [
+                  "uitvoering"
+                ]
+              },
+              {
+                "enum": [
                   "ifc"
                 ]
               },
@@ -431,6 +436,16 @@
               },
               {
                 "enum": [
+                  "standvanhetwerk"
+                ]
+              },
+              {
+                "enum": [
+                  "termijnstaat"
+                ]
+              },
+              {
+                "enum": [
                   "mediciones"
                 ]
               },
@@ -477,6 +492,50 @@
               {
                 "enum": [
                   "chapterCosts"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "setReportTermId": {
+      "group": "Ui",
+      "signature": "(termId: string | null) => void",
+      "parameters": [
+        {
+          "name": "termId",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "setReportProgressAtContract": {
+      "group": "Ui",
+      "signature": "(atContract: boolean) => void",
+      "parameters": [
+        {
+          "name": "atContract",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "enum": [
+                  true
                 ]
               }
             ]
@@ -3154,6 +3213,29 @@
                   },
                   "advancePayment": {
                     "type": "number"
+                  },
+                  "signContractor": {
+                    "type": "string"
+                  },
+                  "signClient": {
+                    "type": "string"
+                  },
+                  "signPlace": {
+                    "type": "string"
+                  },
+                  "signBoxes": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          false
+                        ]
+                      },
+                      {
+                        "enum": [
+                          true
+                        ]
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -3162,6 +3244,556 @@
                   "contractSum",
                   "retentionPercent",
                   "advancePayment"
+                ],
+                "additionalProperties": false
+              },
+              "execution": {
+                "type": "object",
+                "properties": {
+                  "terms": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "number": {
+                          "type": "number"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "periodStart": {
+                          "type": "string"
+                        },
+                        "periodEnd": {
+                          "type": "string"
+                        },
+                        "quantities": {
+                          "type": "object",
+                          "properties": {},
+                          "required": [],
+                          "additionalProperties": {
+                            "type": "number"
+                          }
+                        },
+                        "lines": {
+                          "type": "object",
+                          "properties": {},
+                          "required": [],
+                          "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "count": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "type": "number"
+                                    }
+                                  ]
+                                },
+                                "length": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "type": "number"
+                                    }
+                                  ]
+                                },
+                                "width": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "type": "number"
+                                    }
+                                  ]
+                                },
+                                "height": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "type": "number"
+                                    }
+                                  ]
+                                },
+                                "extra": {
+                                  "type": "object",
+                                  "properties": {},
+                                  "required": [],
+                                  "additionalProperties": false
+                                },
+                                "formulas": {
+                                  "type": "object",
+                                  "properties": {},
+                                  "required": [],
+                                  "additionalProperties": false
+                                },
+                                "expression": {
+                                  "type": "string"
+                                },
+                                "subtotal": {
+                                  "anyOf": [
+                                    {
+                                      "enum": [
+                                        "partial"
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        "cumulative"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "surcharge": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "description",
+                                "count",
+                                "length",
+                                "width",
+                                "height"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "milestones": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "orderShares": {
+                          "type": "object",
+                          "properties": {},
+                          "required": [],
+                          "additionalProperties": {
+                            "type": "number"
+                          }
+                        },
+                        "locked": {
+                          "type": "object",
+                          "properties": {
+                            "date": {
+                              "type": "string"
+                            },
+                            "rows": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "post"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "chapter"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "depth": {
+                                    "type": "number"
+                                  },
+                                  "code": {
+                                    "type": "string"
+                                  },
+                                  "description": {
+                                    "type": "string"
+                                  },
+                                  "under": {
+                                    "type": "string"
+                                  },
+                                  "unit": {
+                                    "type": "string"
+                                  },
+                                  "quantity": {
+                                    "type": "number"
+                                  },
+                                  "price": {
+                                    "type": "number"
+                                  },
+                                  "amount": {
+                                    "type": "number"
+                                  },
+                                  "inContract": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          false
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          true
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "id",
+                                  "depth",
+                                  "code",
+                                  "description"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "missing": {
+                              "type": "number"
+                            },
+                            "factor": {
+                              "type": "number"
+                            },
+                            "variations": {
+                              "type": "number"
+                            },
+                            "excluded": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "approved": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "orders": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "orderValues": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "number": {
+                                    "type": "string"
+                                  },
+                                  "description": {
+                                    "type": "string"
+                                  },
+                                  "rowId": {
+                                    "type": "string"
+                                  },
+                                  "amount": {
+                                    "type": "number"
+                                  },
+                                  "toDate": {
+                                    "type": "number"
+                                  },
+                                  "rest": {
+                                    "type": "number"
+                                  },
+                                  "keptQuantity": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "number",
+                                  "description",
+                                  "amount",
+                                  "toDate"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "value": {
+                              "type": "object",
+                              "properties": {
+                                "toDate": {
+                                  "type": "number"
+                                },
+                                "variationWork": {
+                                  "type": "number"
+                                },
+                                "dropped": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "toDate",
+                                "variationWork"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "contractSum": {
+                              "type": "number"
+                            },
+                            "retentionPercent": {
+                              "type": "number"
+                            },
+                            "advancePayment": {
+                              "type": "number"
+                            },
+                            "vatShare": {
+                              "type": "number"
+                            },
+                            "vatPercent": {
+                              "type": "number"
+                            },
+                            "milestones": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "description": {
+                                    "type": "string"
+                                  },
+                                  "percent": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "description",
+                                  "percent"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "estimated": {
+                              "anyOf": [
+                                {
+                                  "enum": [
+                                    false
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    true
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "date",
+                            "rows",
+                            "missing",
+                            "contractSum",
+                            "retentionPercent",
+                            "advancePayment",
+                            "vatShare"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "description",
+                        "quantities"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "milestones": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "percent": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "description",
+                        "percent"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "settleBy": {
+                    "enum": [
+                      "milestones"
+                    ]
+                  },
+                  "baseline": {
+                    "type": "object",
+                    "properties": {
+                      "date": {
+                        "type": "string"
+                      },
+                      "contractSum": {
+                        "type": "number"
+                      },
+                      "directTotal": {
+                        "type": "number"
+                      },
+                      "posts": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "quantity": {
+                              "type": "number"
+                            },
+                            "price": {
+                              "type": "number"
+                            },
+                            "code": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "unit": {
+                              "type": "string"
+                            },
+                            "under": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "quantity",
+                            "price"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "chapters": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "under": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "date",
+                      "contractSum",
+                      "directTotal",
+                      "posts"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "variations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "number": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "chapterId": {
+                          "type": "string"
+                        },
+                        "amount": {
+                          "type": "number"
+                        },
+                        "approvedOn": {
+                          "type": "string"
+                        },
+                        "less": {
+                          "enum": [
+                            true
+                          ]
+                        },
+                        "droppedId": {
+                          "type": "string"
+                        },
+                        "worth": {
+                          "type": "number"
+                        },
+                        "prices": {
+                          "type": "object",
+                          "properties": {},
+                          "required": [],
+                          "additionalProperties": {
+                            "type": "number"
+                          }
+                        },
+                        "direct": {
+                          "type": "number"
+                        },
+                        "droppedQuantity": {
+                          "type": "number"
+                        },
+                        "droppedOf": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "number",
+                        "description"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "terms"
                 ],
                 "additionalProperties": false
               },
@@ -8157,6 +8789,563 @@
                   "type": "string"
                 }
               },
+              "execution": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "terms": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "number"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "periodStart": {
+                              "type": "string"
+                            },
+                            "periodEnd": {
+                              "type": "string"
+                            },
+                            "quantities": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "lines": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "description": {
+                                      "type": "string"
+                                    },
+                                    "count": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "length": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "width": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "height": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "extra": {
+                                      "type": "object",
+                                      "properties": {},
+                                      "required": [],
+                                      "additionalProperties": false
+                                    },
+                                    "formulas": {
+                                      "type": "object",
+                                      "properties": {},
+                                      "required": [],
+                                      "additionalProperties": false
+                                    },
+                                    "expression": {
+                                      "type": "string"
+                                    },
+                                    "subtotal": {
+                                      "anyOf": [
+                                        {
+                                          "enum": [
+                                            "partial"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "cumulative"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "surcharge": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "description",
+                                    "count",
+                                    "length",
+                                    "width",
+                                    "height"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "milestones": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "orderShares": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "locked": {
+                              "type": "object",
+                              "properties": {
+                                "date": {
+                                  "type": "string"
+                                },
+                                "rows": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              "post"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "chapter"
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "depth": {
+                                        "type": "number"
+                                      },
+                                      "code": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "under": {
+                                        "type": "string"
+                                      },
+                                      "unit": {
+                                        "type": "string"
+                                      },
+                                      "quantity": {
+                                        "type": "number"
+                                      },
+                                      "price": {
+                                        "type": "number"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "inContract": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              false
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              true
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "id",
+                                      "depth",
+                                      "code",
+                                      "description"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "missing": {
+                                  "type": "number"
+                                },
+                                "factor": {
+                                  "type": "number"
+                                },
+                                "variations": {
+                                  "type": "number"
+                                },
+                                "excluded": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "approved": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "orders": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "orderValues": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "number": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "rowId": {
+                                        "type": "string"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "toDate": {
+                                        "type": "number"
+                                      },
+                                      "rest": {
+                                        "type": "number"
+                                      },
+                                      "keptQuantity": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "number",
+                                      "description",
+                                      "amount",
+                                      "toDate"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "value": {
+                                  "type": "object",
+                                  "properties": {
+                                    "toDate": {
+                                      "type": "number"
+                                    },
+                                    "variationWork": {
+                                      "type": "number"
+                                    },
+                                    "dropped": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "toDate",
+                                    "variationWork"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "contractSum": {
+                                  "type": "number"
+                                },
+                                "retentionPercent": {
+                                  "type": "number"
+                                },
+                                "advancePayment": {
+                                  "type": "number"
+                                },
+                                "vatShare": {
+                                  "type": "number"
+                                },
+                                "vatPercent": {
+                                  "type": "number"
+                                },
+                                "milestones": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "percent": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "description",
+                                      "percent"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "estimated": {
+                                  "anyOf": [
+                                    {
+                                      "enum": [
+                                        false
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        true
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "date",
+                                "rows",
+                                "missing",
+                                "contractSum",
+                                "retentionPercent",
+                                "advancePayment",
+                                "vatShare"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "quantities"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "milestones": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "percent": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "percent"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "settleBy": {
+                        "enum": [
+                          "milestones"
+                        ]
+                      },
+                      "baseline": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string"
+                          },
+                          "contractSum": {
+                            "type": "number"
+                          },
+                          "directTotal": {
+                            "type": "number"
+                          },
+                          "posts": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "quantity": {
+                                  "type": "number"
+                                },
+                                "price": {
+                                  "type": "number"
+                                },
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "quantity",
+                                "price"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "chapters": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "contractSum",
+                          "directTotal",
+                          "posts"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "variations": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "chapterId": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "number"
+                            },
+                            "approvedOn": {
+                              "type": "string"
+                            },
+                            "less": {
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "droppedId": {
+                              "type": "string"
+                            },
+                            "worth": {
+                              "type": "number"
+                            },
+                            "prices": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "direct": {
+                              "type": "number"
+                            },
+                            "droppedQuantity": {
+                              "type": "number"
+                            },
+                            "droppedOf": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "number",
+                            "description"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "terms"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
               "branches": {
                 "anyOf": [
                   {
@@ -8377,6 +9566,11 @@
                         {
                           "enum": [
                             "rapport"
+                          ]
+                        },
+                        {
+                          "enum": [
+                            "uitvoering"
                           ]
                         },
                         {
@@ -8821,6 +10015,11 @@
                         {
                           "enum": [
                             "rapport"
+                          ]
+                        },
+                        {
+                          "enum": [
+                            "uitvoering"
                           ]
                         },
                         {
@@ -18683,6 +19882,29 @@
                       },
                       "advancePayment": {
                         "type": "number"
+                      },
+                      "signContractor": {
+                        "type": "string"
+                      },
+                      "signClient": {
+                        "type": "string"
+                      },
+                      "signPlace": {
+                        "type": "string"
+                      },
+                      "signBoxes": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       }
                     },
                     "required": [
@@ -18691,6 +19913,556 @@
                       "contractSum",
                       "retentionPercent",
                       "advancePayment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "execution": {
+                    "type": "object",
+                    "properties": {
+                      "terms": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "number"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "periodStart": {
+                              "type": "string"
+                            },
+                            "periodEnd": {
+                              "type": "string"
+                            },
+                            "quantities": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "lines": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "description": {
+                                      "type": "string"
+                                    },
+                                    "count": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "length": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "width": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "height": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "extra": {
+                                      "type": "object",
+                                      "properties": {},
+                                      "required": [],
+                                      "additionalProperties": false
+                                    },
+                                    "formulas": {
+                                      "type": "object",
+                                      "properties": {},
+                                      "required": [],
+                                      "additionalProperties": false
+                                    },
+                                    "expression": {
+                                      "type": "string"
+                                    },
+                                    "subtotal": {
+                                      "anyOf": [
+                                        {
+                                          "enum": [
+                                            "partial"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "cumulative"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "surcharge": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "description",
+                                    "count",
+                                    "length",
+                                    "width",
+                                    "height"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "milestones": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "orderShares": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "locked": {
+                              "type": "object",
+                              "properties": {
+                                "date": {
+                                  "type": "string"
+                                },
+                                "rows": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              "post"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "chapter"
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "depth": {
+                                        "type": "number"
+                                      },
+                                      "code": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "under": {
+                                        "type": "string"
+                                      },
+                                      "unit": {
+                                        "type": "string"
+                                      },
+                                      "quantity": {
+                                        "type": "number"
+                                      },
+                                      "price": {
+                                        "type": "number"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "inContract": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              false
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              true
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "id",
+                                      "depth",
+                                      "code",
+                                      "description"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "missing": {
+                                  "type": "number"
+                                },
+                                "factor": {
+                                  "type": "number"
+                                },
+                                "variations": {
+                                  "type": "number"
+                                },
+                                "excluded": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "approved": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "orders": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "orderValues": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "number": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "rowId": {
+                                        "type": "string"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "toDate": {
+                                        "type": "number"
+                                      },
+                                      "rest": {
+                                        "type": "number"
+                                      },
+                                      "keptQuantity": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "number",
+                                      "description",
+                                      "amount",
+                                      "toDate"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "value": {
+                                  "type": "object",
+                                  "properties": {
+                                    "toDate": {
+                                      "type": "number"
+                                    },
+                                    "variationWork": {
+                                      "type": "number"
+                                    },
+                                    "dropped": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "toDate",
+                                    "variationWork"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "contractSum": {
+                                  "type": "number"
+                                },
+                                "retentionPercent": {
+                                  "type": "number"
+                                },
+                                "advancePayment": {
+                                  "type": "number"
+                                },
+                                "vatShare": {
+                                  "type": "number"
+                                },
+                                "vatPercent": {
+                                  "type": "number"
+                                },
+                                "milestones": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "percent": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "description",
+                                      "percent"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "estimated": {
+                                  "anyOf": [
+                                    {
+                                      "enum": [
+                                        false
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        true
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "date",
+                                "rows",
+                                "missing",
+                                "contractSum",
+                                "retentionPercent",
+                                "advancePayment",
+                                "vatShare"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "quantities"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "milestones": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "percent": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "percent"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "settleBy": {
+                        "enum": [
+                          "milestones"
+                        ]
+                      },
+                      "baseline": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string"
+                          },
+                          "contractSum": {
+                            "type": "number"
+                          },
+                          "directTotal": {
+                            "type": "number"
+                          },
+                          "posts": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "quantity": {
+                                  "type": "number"
+                                },
+                                "price": {
+                                  "type": "number"
+                                },
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "quantity",
+                                "price"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "chapters": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "contractSum",
+                          "directTotal",
+                          "posts"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "variations": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "chapterId": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "number"
+                            },
+                            "approvedOn": {
+                              "type": "string"
+                            },
+                            "less": {
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "droppedId": {
+                              "type": "string"
+                            },
+                            "worth": {
+                              "type": "number"
+                            },
+                            "prices": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "direct": {
+                              "type": "number"
+                            },
+                            "droppedQuantity": {
+                              "type": "number"
+                            },
+                            "droppedOf": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "number",
+                            "description"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "terms"
                     ],
                     "additionalProperties": false
                   },
@@ -22925,6 +24697,29 @@
                       },
                       "advancePayment": {
                         "type": "number"
+                      },
+                      "signContractor": {
+                        "type": "string"
+                      },
+                      "signClient": {
+                        "type": "string"
+                      },
+                      "signPlace": {
+                        "type": "string"
+                      },
+                      "signBoxes": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       }
                     },
                     "required": [
@@ -22933,6 +24728,556 @@
                       "contractSum",
                       "retentionPercent",
                       "advancePayment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "execution": {
+                    "type": "object",
+                    "properties": {
+                      "terms": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "number"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "periodStart": {
+                              "type": "string"
+                            },
+                            "periodEnd": {
+                              "type": "string"
+                            },
+                            "quantities": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "lines": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "description": {
+                                      "type": "string"
+                                    },
+                                    "count": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "length": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "width": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "height": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "extra": {
+                                      "type": "object",
+                                      "properties": {},
+                                      "required": [],
+                                      "additionalProperties": false
+                                    },
+                                    "formulas": {
+                                      "type": "object",
+                                      "properties": {},
+                                      "required": [],
+                                      "additionalProperties": false
+                                    },
+                                    "expression": {
+                                      "type": "string"
+                                    },
+                                    "subtotal": {
+                                      "anyOf": [
+                                        {
+                                          "enum": [
+                                            "partial"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "cumulative"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "surcharge": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "description",
+                                    "count",
+                                    "length",
+                                    "width",
+                                    "height"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "milestones": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "orderShares": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "locked": {
+                              "type": "object",
+                              "properties": {
+                                "date": {
+                                  "type": "string"
+                                },
+                                "rows": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              "post"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "chapter"
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "depth": {
+                                        "type": "number"
+                                      },
+                                      "code": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "under": {
+                                        "type": "string"
+                                      },
+                                      "unit": {
+                                        "type": "string"
+                                      },
+                                      "quantity": {
+                                        "type": "number"
+                                      },
+                                      "price": {
+                                        "type": "number"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "inContract": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              false
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              true
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "id",
+                                      "depth",
+                                      "code",
+                                      "description"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "missing": {
+                                  "type": "number"
+                                },
+                                "factor": {
+                                  "type": "number"
+                                },
+                                "variations": {
+                                  "type": "number"
+                                },
+                                "excluded": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "approved": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "orders": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "orderValues": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "number": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "rowId": {
+                                        "type": "string"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "toDate": {
+                                        "type": "number"
+                                      },
+                                      "rest": {
+                                        "type": "number"
+                                      },
+                                      "keptQuantity": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "number",
+                                      "description",
+                                      "amount",
+                                      "toDate"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "value": {
+                                  "type": "object",
+                                  "properties": {
+                                    "toDate": {
+                                      "type": "number"
+                                    },
+                                    "variationWork": {
+                                      "type": "number"
+                                    },
+                                    "dropped": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "toDate",
+                                    "variationWork"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "contractSum": {
+                                  "type": "number"
+                                },
+                                "retentionPercent": {
+                                  "type": "number"
+                                },
+                                "advancePayment": {
+                                  "type": "number"
+                                },
+                                "vatShare": {
+                                  "type": "number"
+                                },
+                                "vatPercent": {
+                                  "type": "number"
+                                },
+                                "milestones": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "percent": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "description",
+                                      "percent"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "estimated": {
+                                  "anyOf": [
+                                    {
+                                      "enum": [
+                                        false
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        true
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "date",
+                                "rows",
+                                "missing",
+                                "contractSum",
+                                "retentionPercent",
+                                "advancePayment",
+                                "vatShare"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "quantities"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "milestones": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "percent": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "percent"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "settleBy": {
+                        "enum": [
+                          "milestones"
+                        ]
+                      },
+                      "baseline": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string"
+                          },
+                          "contractSum": {
+                            "type": "number"
+                          },
+                          "directTotal": {
+                            "type": "number"
+                          },
+                          "posts": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "quantity": {
+                                  "type": "number"
+                                },
+                                "price": {
+                                  "type": "number"
+                                },
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "quantity",
+                                "price"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "chapters": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "contractSum",
+                          "directTotal",
+                          "posts"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "variations": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "chapterId": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "number"
+                            },
+                            "approvedOn": {
+                              "type": "string"
+                            },
+                            "less": {
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "droppedId": {
+                              "type": "string"
+                            },
+                            "worth": {
+                              "type": "number"
+                            },
+                            "prices": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "direct": {
+                              "type": "number"
+                            },
+                            "droppedQuantity": {
+                              "type": "number"
+                            },
+                            "droppedOf": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "number",
+                            "description"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "terms"
                     ],
                     "additionalProperties": false
                   },
@@ -27879,6 +30224,29 @@
                         },
                         "advancePayment": {
                           "type": "number"
+                        },
+                        "signContractor": {
+                          "type": "string"
+                        },
+                        "signClient": {
+                          "type": "string"
+                        },
+                        "signPlace": {
+                          "type": "string"
+                        },
+                        "signBoxes": {
+                          "anyOf": [
+                            {
+                              "enum": [
+                                false
+                              ]
+                            },
+                            {
+                              "enum": [
+                                true
+                              ]
+                            }
+                          ]
                         }
                       },
                       "required": [
@@ -27887,6 +30255,556 @@
                         "contractSum",
                         "retentionPercent",
                         "advancePayment"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "execution": {
+                      "type": "object",
+                      "properties": {
+                        "terms": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "number": {
+                                "type": "number"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "periodStart": {
+                                "type": "string"
+                              },
+                              "periodEnd": {
+                                "type": "string"
+                              },
+                              "quantities": {
+                                "type": "object",
+                                "properties": {},
+                                "required": [],
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
+                              "lines": {
+                                "type": "object",
+                                "properties": {},
+                                "required": [],
+                                "additionalProperties": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "count": {
+                                        "anyOf": [
+                                          {
+                                            "type": "null"
+                                          },
+                                          {
+                                            "type": "number"
+                                          }
+                                        ]
+                                      },
+                                      "length": {
+                                        "anyOf": [
+                                          {
+                                            "type": "null"
+                                          },
+                                          {
+                                            "type": "number"
+                                          }
+                                        ]
+                                      },
+                                      "width": {
+                                        "anyOf": [
+                                          {
+                                            "type": "null"
+                                          },
+                                          {
+                                            "type": "number"
+                                          }
+                                        ]
+                                      },
+                                      "height": {
+                                        "anyOf": [
+                                          {
+                                            "type": "null"
+                                          },
+                                          {
+                                            "type": "number"
+                                          }
+                                        ]
+                                      },
+                                      "extra": {
+                                        "type": "object",
+                                        "properties": {},
+                                        "required": [],
+                                        "additionalProperties": false
+                                      },
+                                      "formulas": {
+                                        "type": "object",
+                                        "properties": {},
+                                        "required": [],
+                                        "additionalProperties": false
+                                      },
+                                      "expression": {
+                                        "type": "string"
+                                      },
+                                      "subtotal": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              "partial"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "cumulative"
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      "surcharge": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "description",
+                                      "count",
+                                      "length",
+                                      "width",
+                                      "height"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "milestones": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "orderShares": {
+                                "type": "object",
+                                "properties": {},
+                                "required": [],
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
+                              "locked": {
+                                "type": "object",
+                                "properties": {
+                                  "date": {
+                                    "type": "string"
+                                  },
+                                  "rows": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "kind": {
+                                          "anyOf": [
+                                            {
+                                              "enum": [
+                                                "post"
+                                              ]
+                                            },
+                                            {
+                                              "enum": [
+                                                "chapter"
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        "id": {
+                                          "type": "string"
+                                        },
+                                        "depth": {
+                                          "type": "number"
+                                        },
+                                        "code": {
+                                          "type": "string"
+                                        },
+                                        "description": {
+                                          "type": "string"
+                                        },
+                                        "under": {
+                                          "type": "string"
+                                        },
+                                        "unit": {
+                                          "type": "string"
+                                        },
+                                        "quantity": {
+                                          "type": "number"
+                                        },
+                                        "price": {
+                                          "type": "number"
+                                        },
+                                        "amount": {
+                                          "type": "number"
+                                        },
+                                        "inContract": {
+                                          "anyOf": [
+                                            {
+                                              "enum": [
+                                                false
+                                              ]
+                                            },
+                                            {
+                                              "enum": [
+                                                true
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "kind",
+                                        "id",
+                                        "depth",
+                                        "code",
+                                        "description"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "missing": {
+                                    "type": "number"
+                                  },
+                                  "factor": {
+                                    "type": "number"
+                                  },
+                                  "variations": {
+                                    "type": "number"
+                                  },
+                                  "excluded": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "approved": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "orders": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "orderValues": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string"
+                                        },
+                                        "number": {
+                                          "type": "string"
+                                        },
+                                        "description": {
+                                          "type": "string"
+                                        },
+                                        "rowId": {
+                                          "type": "string"
+                                        },
+                                        "amount": {
+                                          "type": "number"
+                                        },
+                                        "toDate": {
+                                          "type": "number"
+                                        },
+                                        "rest": {
+                                          "type": "number"
+                                        },
+                                        "keptQuantity": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "number",
+                                        "description",
+                                        "amount",
+                                        "toDate"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "value": {
+                                    "type": "object",
+                                    "properties": {
+                                      "toDate": {
+                                        "type": "number"
+                                      },
+                                      "variationWork": {
+                                        "type": "number"
+                                      },
+                                      "dropped": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "toDate",
+                                      "variationWork"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "contractSum": {
+                                    "type": "number"
+                                  },
+                                  "retentionPercent": {
+                                    "type": "number"
+                                  },
+                                  "advancePayment": {
+                                    "type": "number"
+                                  },
+                                  "vatShare": {
+                                    "type": "number"
+                                  },
+                                  "vatPercent": {
+                                    "type": "number"
+                                  },
+                                  "milestones": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string"
+                                        },
+                                        "description": {
+                                          "type": "string"
+                                        },
+                                        "percent": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "description",
+                                        "percent"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "estimated": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          false
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
+                                          true
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "date",
+                                  "rows",
+                                  "missing",
+                                  "contractSum",
+                                  "retentionPercent",
+                                  "advancePayment",
+                                  "vatShare"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "description",
+                              "quantities"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "milestones": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "percent": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "description",
+                              "percent"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "settleBy": {
+                          "enum": [
+                            "milestones"
+                          ]
+                        },
+                        "baseline": {
+                          "type": "object",
+                          "properties": {
+                            "date": {
+                              "type": "string"
+                            },
+                            "contractSum": {
+                              "type": "number"
+                            },
+                            "directTotal": {
+                              "type": "number"
+                            },
+                            "posts": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "object",
+                                "properties": {
+                                  "quantity": {
+                                    "type": "number"
+                                  },
+                                  "price": {
+                                    "type": "number"
+                                  },
+                                  "code": {
+                                    "type": "string"
+                                  },
+                                  "description": {
+                                    "type": "string"
+                                  },
+                                  "unit": {
+                                    "type": "string"
+                                  },
+                                  "under": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "quantity",
+                                  "price"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "chapters": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "object",
+                                "properties": {
+                                  "code": {
+                                    "type": "string"
+                                  },
+                                  "description": {
+                                    "type": "string"
+                                  },
+                                  "under": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "date",
+                            "contractSum",
+                            "directTotal",
+                            "posts"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "variations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "number": {
+                                "type": "string"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "chapterId": {
+                                "type": "string"
+                              },
+                              "amount": {
+                                "type": "number"
+                              },
+                              "approvedOn": {
+                                "type": "string"
+                              },
+                              "less": {
+                                "enum": [
+                                  true
+                                ]
+                              },
+                              "droppedId": {
+                                "type": "string"
+                              },
+                              "worth": {
+                                "type": "number"
+                              },
+                              "prices": {
+                                "type": "object",
+                                "properties": {},
+                                "required": [],
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
+                              "direct": {
+                                "type": "number"
+                              },
+                              "droppedQuantity": {
+                                "type": "number"
+                              },
+                              "droppedOf": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "number",
+                              "description"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "terms"
                       ],
                       "additionalProperties": false
                     },
@@ -34581,6 +37499,29 @@
                       },
                       "advancePayment": {
                         "type": "number"
+                      },
+                      "signContractor": {
+                        "type": "string"
+                      },
+                      "signClient": {
+                        "type": "string"
+                      },
+                      "signPlace": {
+                        "type": "string"
+                      },
+                      "signBoxes": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       }
                     },
                     "required": [
@@ -34589,6 +37530,556 @@
                       "contractSum",
                       "retentionPercent",
                       "advancePayment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "execution": {
+                    "type": "object",
+                    "properties": {
+                      "terms": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "number"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "periodStart": {
+                              "type": "string"
+                            },
+                            "periodEnd": {
+                              "type": "string"
+                            },
+                            "quantities": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "lines": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "description": {
+                                      "type": "string"
+                                    },
+                                    "count": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "length": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "width": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "height": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "extra": {
+                                      "type": "object",
+                                      "properties": {},
+                                      "required": [],
+                                      "additionalProperties": false
+                                    },
+                                    "formulas": {
+                                      "type": "object",
+                                      "properties": {},
+                                      "required": [],
+                                      "additionalProperties": false
+                                    },
+                                    "expression": {
+                                      "type": "string"
+                                    },
+                                    "subtotal": {
+                                      "anyOf": [
+                                        {
+                                          "enum": [
+                                            "partial"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "cumulative"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "surcharge": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "description",
+                                    "count",
+                                    "length",
+                                    "width",
+                                    "height"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "milestones": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "orderShares": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "locked": {
+                              "type": "object",
+                              "properties": {
+                                "date": {
+                                  "type": "string"
+                                },
+                                "rows": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              "post"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "chapter"
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "depth": {
+                                        "type": "number"
+                                      },
+                                      "code": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "under": {
+                                        "type": "string"
+                                      },
+                                      "unit": {
+                                        "type": "string"
+                                      },
+                                      "quantity": {
+                                        "type": "number"
+                                      },
+                                      "price": {
+                                        "type": "number"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "inContract": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              false
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              true
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "id",
+                                      "depth",
+                                      "code",
+                                      "description"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "missing": {
+                                  "type": "number"
+                                },
+                                "factor": {
+                                  "type": "number"
+                                },
+                                "variations": {
+                                  "type": "number"
+                                },
+                                "excluded": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "approved": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "orders": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "orderValues": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "number": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "rowId": {
+                                        "type": "string"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "toDate": {
+                                        "type": "number"
+                                      },
+                                      "rest": {
+                                        "type": "number"
+                                      },
+                                      "keptQuantity": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "number",
+                                      "description",
+                                      "amount",
+                                      "toDate"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "value": {
+                                  "type": "object",
+                                  "properties": {
+                                    "toDate": {
+                                      "type": "number"
+                                    },
+                                    "variationWork": {
+                                      "type": "number"
+                                    },
+                                    "dropped": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "toDate",
+                                    "variationWork"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "contractSum": {
+                                  "type": "number"
+                                },
+                                "retentionPercent": {
+                                  "type": "number"
+                                },
+                                "advancePayment": {
+                                  "type": "number"
+                                },
+                                "vatShare": {
+                                  "type": "number"
+                                },
+                                "vatPercent": {
+                                  "type": "number"
+                                },
+                                "milestones": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "percent": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "description",
+                                      "percent"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "estimated": {
+                                  "anyOf": [
+                                    {
+                                      "enum": [
+                                        false
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        true
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "date",
+                                "rows",
+                                "missing",
+                                "contractSum",
+                                "retentionPercent",
+                                "advancePayment",
+                                "vatShare"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "quantities"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "milestones": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "percent": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "percent"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "settleBy": {
+                        "enum": [
+                          "milestones"
+                        ]
+                      },
+                      "baseline": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string"
+                          },
+                          "contractSum": {
+                            "type": "number"
+                          },
+                          "directTotal": {
+                            "type": "number"
+                          },
+                          "posts": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "quantity": {
+                                  "type": "number"
+                                },
+                                "price": {
+                                  "type": "number"
+                                },
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "quantity",
+                                "price"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "chapters": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "contractSum",
+                          "directTotal",
+                          "posts"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "variations": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "chapterId": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "number"
+                            },
+                            "approvedOn": {
+                              "type": "string"
+                            },
+                            "less": {
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "droppedId": {
+                              "type": "string"
+                            },
+                            "worth": {
+                              "type": "number"
+                            },
+                            "prices": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "direct": {
+                              "type": "number"
+                            },
+                            "droppedQuantity": {
+                              "type": "number"
+                            },
+                            "droppedOf": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "number",
+                            "description"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "terms"
                     ],
                     "additionalProperties": false
                   },
@@ -41893,6 +45384,29 @@
                       },
                       "advancePayment": {
                         "type": "number"
+                      },
+                      "signContractor": {
+                        "type": "string"
+                      },
+                      "signClient": {
+                        "type": "string"
+                      },
+                      "signPlace": {
+                        "type": "string"
+                      },
+                      "signBoxes": {
+                        "anyOf": [
+                          {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          {
+                            "enum": [
+                              true
+                            ]
+                          }
+                        ]
                       }
                     },
                     "required": [
@@ -41901,6 +45415,556 @@
                       "contractSum",
                       "retentionPercent",
                       "advancePayment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "execution": {
+                    "type": "object",
+                    "properties": {
+                      "terms": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "number"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "periodStart": {
+                              "type": "string"
+                            },
+                            "periodEnd": {
+                              "type": "string"
+                            },
+                            "quantities": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "lines": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "description": {
+                                      "type": "string"
+                                    },
+                                    "count": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "length": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "width": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "height": {
+                                      "anyOf": [
+                                        {
+                                          "type": "null"
+                                        },
+                                        {
+                                          "type": "number"
+                                        }
+                                      ]
+                                    },
+                                    "extra": {
+                                      "type": "object",
+                                      "properties": {},
+                                      "required": [],
+                                      "additionalProperties": false
+                                    },
+                                    "formulas": {
+                                      "type": "object",
+                                      "properties": {},
+                                      "required": [],
+                                      "additionalProperties": false
+                                    },
+                                    "expression": {
+                                      "type": "string"
+                                    },
+                                    "subtotal": {
+                                      "anyOf": [
+                                        {
+                                          "enum": [
+                                            "partial"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "cumulative"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "surcharge": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "description",
+                                    "count",
+                                    "length",
+                                    "width",
+                                    "height"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "milestones": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "orderShares": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "locked": {
+                              "type": "object",
+                              "properties": {
+                                "date": {
+                                  "type": "string"
+                                },
+                                "rows": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              "post"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              "chapter"
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "depth": {
+                                        "type": "number"
+                                      },
+                                      "code": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "under": {
+                                        "type": "string"
+                                      },
+                                      "unit": {
+                                        "type": "string"
+                                      },
+                                      "quantity": {
+                                        "type": "number"
+                                      },
+                                      "price": {
+                                        "type": "number"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "inContract": {
+                                        "anyOf": [
+                                          {
+                                            "enum": [
+                                              false
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
+                                              true
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "id",
+                                      "depth",
+                                      "code",
+                                      "description"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "missing": {
+                                  "type": "number"
+                                },
+                                "factor": {
+                                  "type": "number"
+                                },
+                                "variations": {
+                                  "type": "number"
+                                },
+                                "excluded": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "approved": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "orders": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "orderValues": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "number": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "rowId": {
+                                        "type": "string"
+                                      },
+                                      "amount": {
+                                        "type": "number"
+                                      },
+                                      "toDate": {
+                                        "type": "number"
+                                      },
+                                      "rest": {
+                                        "type": "number"
+                                      },
+                                      "keptQuantity": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "number",
+                                      "description",
+                                      "amount",
+                                      "toDate"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "value": {
+                                  "type": "object",
+                                  "properties": {
+                                    "toDate": {
+                                      "type": "number"
+                                    },
+                                    "variationWork": {
+                                      "type": "number"
+                                    },
+                                    "dropped": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "toDate",
+                                    "variationWork"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "contractSum": {
+                                  "type": "number"
+                                },
+                                "retentionPercent": {
+                                  "type": "number"
+                                },
+                                "advancePayment": {
+                                  "type": "number"
+                                },
+                                "vatShare": {
+                                  "type": "number"
+                                },
+                                "vatPercent": {
+                                  "type": "number"
+                                },
+                                "milestones": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "type": "string"
+                                      },
+                                      "percent": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "description",
+                                      "percent"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "estimated": {
+                                  "anyOf": [
+                                    {
+                                      "enum": [
+                                        false
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        true
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "date",
+                                "rows",
+                                "missing",
+                                "contractSum",
+                                "retentionPercent",
+                                "advancePayment",
+                                "vatShare"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "quantities"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "milestones": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "percent": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "description",
+                            "percent"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "settleBy": {
+                        "enum": [
+                          "milestones"
+                        ]
+                      },
+                      "baseline": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string"
+                          },
+                          "contractSum": {
+                            "type": "number"
+                          },
+                          "directTotal": {
+                            "type": "number"
+                          },
+                          "posts": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "quantity": {
+                                  "type": "number"
+                                },
+                                "price": {
+                                  "type": "number"
+                                },
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "quantity",
+                                "price"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "chapters": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "under": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "contractSum",
+                          "directTotal",
+                          "posts"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "variations": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "number": {
+                              "type": "string"
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "chapterId": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "number"
+                            },
+                            "approvedOn": {
+                              "type": "string"
+                            },
+                            "less": {
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "droppedId": {
+                              "type": "string"
+                            },
+                            "worth": {
+                              "type": "number"
+                            },
+                            "prices": {
+                              "type": "object",
+                              "properties": {},
+                              "required": [],
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "direct": {
+                              "type": "number"
+                            },
+                            "droppedQuantity": {
+                              "type": "number"
+                            },
+                            "droppedOf": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "number",
+                            "description"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "terms"
                     ],
                     "additionalProperties": false
                   },

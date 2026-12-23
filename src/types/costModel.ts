@@ -375,6 +375,8 @@ export interface CostSchedule {
   projectInfo?: ProjectInfo;               // v2: project metadata for offerte
   /** Contract for settlement during construction (issue #46). Unset: no contract entered. */
   contract?: ContractInfo;
+  /** Work carried out per term during construction (issue #46). Unset: no terms yet. */
+  execution?: ExecutionData;
   branches?: Branch[];                     // Budget variants (git-like tree)
   branchesEnabled?: boolean;               // Toggle to show Branch column in grid
   activeBranchId?: string;                 // Currently selected branch for filtering
@@ -853,6 +855,233 @@ export interface ContractInfo {
   retentionPercent: number;
   /** Advance payment excl. VAT, recovered over the payment certificates; 0 = none. */
   advancePayment: number;
+  /** Who signs the payment certificate for the contractor. */
+  signContractor?: string;
+  /** Who signs the payment certificate for the client. */
+  signClient?: string;
+  /** The town the payment certificate is signed in, printed before the date. */
+  signPlace?: string;
+  /** Print place, date and two boxes to sign on the payment certificate. */
+  signBoxes?: boolean;
+}
+
+/** A step of a milestone payment schedule: a share of the contract sum that falls due once it is reached. */
+export interface PaymentMilestone {
+  id: string;
+  /** E.g. "ruwbouw gereed". */
+  description: string;
+  /** Share of the contract sum, in percent (0–100). */
+  percent: number;
+}
+
+/**
+ * Work carried out during construction (issue #46, execution statement): per
+ * term the quantity executed in that term, per post. The estimate itself stays
+ * untouched; a later payment certificate reads these quantities.
+ */
+export interface ExecutionData {
+  /** In order: the first is term 1. */
+  terms: ExecutionTerm[];
+  /**
+   * Milestone payment schedule (issue #142). When `settleBy` says so, a term is
+   * settled by the ones reached in it; otherwise by the measured stand of the work.
+   */
+  milestones?: PaymentMilestone[];
+  /**
+   * What the payment certificate of an open term counts with: the milestones
+   * reached, or (absent) the measured stand of the work. A choice of its own,
+   * so typing a schedule never switches the certificate over unseen.
+   */
+  settleBy?: 'milestones';
+  /**
+   * The contract as agreed (meer- en minderwerk): laid down with the first
+   * term that is locked. It tells which posts changed since without a
+   * variation order; the factor of an open term still follows the estimate
+   * of today (see `contractLevel`).
+   */
+  baseline?: ContractBaseline;
+  /** Variation orders: work added to or taken off the contract after it was agreed. */
+  variations?: VariationOrder[];
+}
+
+/** The contract at the moment it was laid down. */
+export interface ContractBaseline {
+  /** ISO YYYY-MM-DD. */
+  date: string;
+  /** Contract sum excl. VAT agreed then. */
+  contractSum: number;
+  /** Direct costs of the contract work then: `contractSum / directTotal` turns direct costs into contract level. */
+  directTotal: number;
+  /**
+   * Budgeted quantity and direct costs per unit of each post then: what the
+   * contract holds, also when the estimate changes after it. With its name and
+   * the chapter it was in, for when the post leaves the estimate.
+   */
+  posts: Record<string, { quantity: number; price: number; code?: string; description?: string; unit?: string; under?: string }>;
+  /** The chapters those posts were in, each with the one above it: a chapter that leaves the estimate comes back with its posts. */
+  chapters?: Record<string, { code?: string; description?: string; under?: string }>;
+}
+
+/** One variation order ("meerwerkopdracht"). */
+export interface VariationOrder {
+  id: string;
+  /** As on paper, e.g. "MW-01". */
+  number: string;
+  description: string;
+  /**
+   * The chapter of the estimate that holds the work. Its progress is booked
+   * in the terms like any other work, and the order amount is billed by it.
+   */
+  chapterId?: string;
+  /**
+   * Amount excl. VAT at contract level, as agreed. Without a chapter it is the
+   * whole order (minderwerk is negative), billed in full from the term the
+   * client agreed in. With a chapter it is fixed the day the client agrees
+   * (proposed from the chapter); before that the chapter sets it, unless a
+   * price was typed. The same goes for less work that points at a row.
+   */
+  amount?: number;
+  /** The day the client agreed, ISO; unset = not agreed yet, and then it does not count. */
+  approvedOn?: string;
+  /** Less work: set by the button that adds it, also while there is no amount yet. */
+  less?: true;
+  /** Less work: the row of the estimate that is dropped, a chapter or a post of the contract. Never next to `chapterId`. */
+  droppedId?: string;
+  /** What the work of the order (extra or dropped) was worth the day the client agreed, at contract level: it stays, also when the row changes or goes. */
+  worth?: number;
+  /** Extra work: the direct costs per unit of its posts the day the client agreed. What is done is measured by those, so another price in the estimate bills nothing. */
+  prices?: Record<string, number>;
+  /** Extra work: `worth` in direct costs. What is done is a share of this, so another contract sum bills nothing either. */
+  direct?: number;
+  /**
+   * Less work that points at a post: how much of it is dropped, in its unit.
+   * Unset while the order is open = everything that is not done yet; fixed the
+   * day the client agrees. The amount then only says at what price.
+   */
+  droppedQuantity?: number;
+  /** The quantity the post had the day the client agreed: what the dropped quantity is a part of. */
+  droppedOf?: number;
+}
+
+/** An order as it counted in a term, at contract level: the amount, and the value billed for it so far. */
+export interface OrderValue {
+  id: string;
+  number: string;
+  description: string;
+  /** The row of the estimate that holds its work, extra or dropped; none for a bare amount. */
+  rowId?: string;
+  amount: number;
+  toDate: number;
+  /** Less work that points at a row: what is left to bill of that row, its worth less the order. */
+  rest?: number;
+  /** Less work that points at a post: the quantity of the post that is still to be done or was done, once the order is off it. */
+  keptQuantity?: number;
+}
+
+export interface ExecutionTerm {
+  id: string;
+  /**
+   * The number the term goes by. It stays when another term is deleted, so
+   * "term 3" on paper is term 3 here too. Files from before this field have
+   * none; then the place in the list counts (see `termNumbers`).
+   */
+  number?: number;
+  /** Free text, e.g. "ruwbouw gereed". */
+  description: string;
+  /** First day of the period this term covers, ISO YYYY-MM-DD. */
+  periodStart?: string;
+  /** Last day of the period, which is the day the work was surveyed; ISO YYYY-MM-DD. */
+  periodEnd?: string;
+  /**
+   * Quantity executed in this term only (not cumulative), by item id. A post
+   * without an entry has nothing executed in this term. A negative quantity
+   * corrects an earlier term.
+   */
+  quantities: Record<string, number>;
+  /**
+   * Measurement lines of this term, by item id (issue #142): what was measured
+   * on the post in this term. A post with lines books their sum; its entry in
+   * `quantities` is kept equal to it. Plain lines: a description and the four cells.
+   */
+  lines?: Record<string, MeasurementLine[]>;
+  /** The milestones reached in this term, by id (see `ExecutionData.milestones`); a milestone is in one term at most. */
+  milestones?: string[];
+  /**
+   * How far the extra work of a variation order is up to and including this
+   * term (0–1, cumulative), by order id: for an order that is a bare amount,
+   * with no work in the estimate to measure by. A term without an entry goes
+   * by the latest one before it; an order with none at all is billed whole.
+   */
+  orderShares?: Record<string, number>;
+  /**
+   * Set while the term is locked (issue #142): what the estimate said at that
+   * moment. A locked term keeps its figures when the estimate changes later,
+   * and cannot be changed until it is unlocked.
+   */
+  locked?: ExecutionLock;
+}
+
+/** What a payment certificate counts with besides the statement of the work. */
+export interface PaymentTerms {
+  /** Contract sum excl. VAT: the agreed one, or the total of the estimate. */
+  contractSum: number;
+  /** Retention withheld from each payment certificate, in percent (0–100). */
+  retentionPercent: number;
+  /** Advance payment excl. VAT, recovered over the payment certificates; 0 = none. */
+  advancePayment: number;
+  /** VAT as a share of the amount excl. VAT, as in the estimate (0.21 for 21%); 0 = none. */
+  vatShare: number;
+  /** The VAT rate in percent, when the estimate has one rate; unset with two rates or none. */
+  vatPercent?: number;
+  /** The milestone payment schedule a locked term keeps; an open term reads `ExecutionData.milestones`. */
+  milestones?: PaymentMilestone[];
+  /**
+   * True when no sum was agreed and `contractSum` is the estimate total: that
+   * total holds the chapters of the variation orders too, so the contract
+   * sum is the share of it without them. Never stored with a lock.
+   */
+  estimated?: boolean;
+}
+
+/** The estimate as it stood when a term was locked: what its statement is drawn from. */
+export interface ExecutionLock extends PaymentTerms {
+  /** The day the term was locked, ISO YYYY-MM-DD. */
+  date: string;
+  /** The rows of the statement at that moment, chapters and posts in order. */
+  rows: ExecutionLockRow[];
+  /** Posts with a booked quantity that were no row at that moment (see `ExecutionStatement.missing`). */
+  missing: number;
+  /** With a laid-down contract: what turned direct costs into contract level that day. */
+  factor?: number;
+  /** Variation orders agreed that day, at contract level, together. */
+  variations?: number;
+  /** Chapters of the orders not agreed that day: their work did not count. */
+  excluded?: string[];
+  /** Chapters of the orders agreed that day: their work counts next to a milestone schedule too. */
+  approved?: string[];
+  /** The variation orders that counted that day, by id. */
+  orders?: string[];
+  /** Those orders with their amounts that day. */
+  orderValues?: OrderValue[];
+  /** The value of the work then, at contract level: up to and including the term, and of the agreed orders alone. */
+  value?: { toDate: number; variationWork: number; dropped?: number };
+}
+
+export interface ExecutionLockRow {
+  kind: 'chapter' | 'post';
+  id: string;
+  depth: number;
+  code: string;
+  description: string;
+  /** The nearest chapter row above this one; unset at the top. */
+  under?: string;
+  /** Posts only: unit, budgeted quantity, direct costs per unit and budgeted amount. */
+  unit?: string;
+  quantity?: number;
+  price?: number;
+  amount?: number;
+  /** Posts: whether the post is in the contract; unset in a term from before the contract was laid down. */
+  inContract?: boolean;
 }
 
 export interface ProjectInfo {

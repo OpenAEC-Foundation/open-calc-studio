@@ -107,6 +107,22 @@
             },
             "advancePayment": {
               "dataType": "Real"
+            },
+            "signatoryContractor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "signatoryClient": {
+              "dataType": "String",
+              "optional": true
+            },
+            "signingPlace": {
+              "dataType": "String",
+              "optional": true
+            },
+            "printSigningBoxes": {
+              "dataType": "Boolean",
+              "optional": true
             }
           }
         }
@@ -323,6 +339,593 @@
                   }
                 }
               }
+            }
+          }
+        }
+      }
+    },
+    "openaec::calc::execution": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "terms": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "number": {
+                        "dataType": "Integer",
+                        "optional": true
+                      },
+                      "description": {
+                        "dataType": "String"
+                      },
+                      "periodStart": {
+                        "dataType": "DateTime",
+                        "optional": true
+                      },
+                      "periodEnd": {
+                        "dataType": "DateTime",
+                        "optional": true
+                      },
+                      "executedQuantities": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "item": {
+                                  "dataType": "String"
+                                },
+                                "quantity": {
+                                  "dataType": "Real"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "measurements": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "item": {
+                                  "dataType": "String"
+                                },
+                                "lines": {
+                                  "dataType": "Array",
+                                  "arrayRestrictions": {
+                                    "value": {
+                                      "dataType": "Object",
+                                      "objectRestrictions": {
+                                        "values": {
+                                          "id": {
+                                            "dataType": "String"
+                                          },
+                                          "description": {
+                                            "dataType": "String"
+                                          },
+                                          "count": {
+                                            "dataType": "Real",
+                                            "optional": true
+                                          },
+                                          "length": {
+                                            "dataType": "Real",
+                                            "optional": true
+                                          },
+                                          "width": {
+                                            "dataType": "Real",
+                                            "optional": true
+                                          },
+                                          "height": {
+                                            "dataType": "Real",
+                                            "optional": true
+                                          },
+                                          "extraValues": {
+                                            "dataType": "Array",
+                                            "arrayRestrictions": {
+                                              "value": {
+                                                "dataType": "Object",
+                                                "objectRestrictions": {
+                                                  "values": {
+                                                    "column": {
+                                                      "dataType": "String"
+                                                    },
+                                                    "value": {
+                                                      "dataType": "Real"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "optional": true
+                                          },
+                                          "formulas": {
+                                            "dataType": "Array",
+                                            "arrayRestrictions": {
+                                              "value": {
+                                                "dataType": "Object",
+                                                "objectRestrictions": {
+                                                  "values": {
+                                                    "column": {
+                                                      "dataType": "String"
+                                                    },
+                                                    "formula": {
+                                                      "dataType": "String"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "optional": true
+                                          },
+                                          "expression": {
+                                            "dataType": "String",
+                                            "optional": true
+                                          },
+                                          "subtotal": {
+                                            "dataType": "Enum",
+                                            "enumRestrictions": {
+                                              "options": [
+                                                "partial",
+                                                "cumulative"
+                                              ]
+                                            },
+                                            "optional": true
+                                          },
+                                          "surchargePercentage": {
+                                            "dataType": "Real",
+                                            "optional": true
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
+                      "reachedMilestones": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "String"
+                          }
+                        },
+                        "optional": true
+                      },
+                      "variationOrderShares": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "variationOrder": {
+                                  "dataType": "String"
+                                },
+                                "share": {
+                                  "dataType": "Real"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
+                      "locked": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "date": {
+                              "dataType": "DateTime"
+                            },
+                            "contractSum": {
+                              "dataType": "Real"
+                            },
+                            "retentionPercentage": {
+                              "dataType": "Real"
+                            },
+                            "advancePayment": {
+                              "dataType": "Real"
+                            },
+                            "vatShare": {
+                              "dataType": "Real"
+                            },
+                            "vatPercentage": {
+                              "dataType": "Real",
+                              "optional": true
+                            },
+                            "sumFromEstimate": {
+                              "dataType": "Boolean",
+                              "optional": true
+                            },
+                            "milestones": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Object",
+                                  "objectRestrictions": {
+                                    "values": {
+                                      "id": {
+                                        "dataType": "String"
+                                      },
+                                      "description": {
+                                        "dataType": "String"
+                                      },
+                                      "percentage": {
+                                        "dataType": "Real"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "optional": true
+                            },
+                            "rows": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Object",
+                                  "objectRestrictions": {
+                                    "values": {
+                                      "kind": {
+                                        "dataType": "Enum",
+                                        "enumRestrictions": {
+                                          "options": [
+                                            "chapter",
+                                            "item"
+                                          ]
+                                        }
+                                      },
+                                      "item": {
+                                        "dataType": "Reference"
+                                      },
+                                      "depth": {
+                                        "dataType": "Integer"
+                                      },
+                                      "code": {
+                                        "dataType": "String"
+                                      },
+                                      "description": {
+                                        "dataType": "String"
+                                      },
+                                      "chapter": {
+                                        "dataType": "Reference",
+                                        "optional": true
+                                      },
+                                      "unit": {
+                                        "dataType": "String",
+                                        "optional": true
+                                      },
+                                      "quantity": {
+                                        "dataType": "Real",
+                                        "optional": true
+                                      },
+                                      "directUnitCost": {
+                                        "dataType": "Real",
+                                        "optional": true
+                                      },
+                                      "directCosts": {
+                                        "dataType": "Real",
+                                        "optional": true
+                                      },
+                                      "inContract": {
+                                        "dataType": "Boolean",
+                                        "optional": true
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "missingItems": {
+                              "dataType": "Integer"
+                            },
+                            "contractFactor": {
+                              "dataType": "Real",
+                              "optional": true
+                            },
+                            "variationsTotal": {
+                              "dataType": "Real",
+                              "optional": true
+                            },
+                            "chaptersNotAgreed": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Reference"
+                                }
+                              },
+                              "optional": true
+                            },
+                            "chaptersAgreed": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Reference"
+                                }
+                              },
+                              "optional": true
+                            },
+                            "variationOrders": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "String"
+                                }
+                              },
+                              "optional": true
+                            },
+                            "variationOrderValues": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Object",
+                                  "objectRestrictions": {
+                                    "values": {
+                                      "variationOrder": {
+                                        "dataType": "String"
+                                      },
+                                      "number": {
+                                        "dataType": "String"
+                                      },
+                                      "description": {
+                                        "dataType": "String"
+                                      },
+                                      "item": {
+                                        "dataType": "Reference",
+                                        "optional": true
+                                      },
+                                      "amount": {
+                                        "dataType": "Real"
+                                      },
+                                      "valueToDate": {
+                                        "dataType": "Real"
+                                      },
+                                      "remainingWork": {
+                                        "dataType": "Real",
+                                        "optional": true
+                                      },
+                                      "remainingQuantity": {
+                                        "dataType": "Real",
+                                        "optional": true
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "optional": true
+                            },
+                            "workValue": {
+                              "dataType": "Object",
+                              "objectRestrictions": {
+                                "values": {
+                                  "toDate": {
+                                    "dataType": "Real"
+                                  },
+                                  "variations": {
+                                    "dataType": "Real"
+                                  },
+                                  "omittedWork": {
+                                    "dataType": "Real",
+                                    "optional": true
+                                  }
+                                }
+                              },
+                              "optional": true
+                            }
+                          }
+                        },
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "milestones": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "description": {
+                        "dataType": "String"
+                      },
+                      "percentage": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "settledBy": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "milestones"
+                ]
+              },
+              "optional": true
+            },
+            "contractBaseline": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "date": {
+                    "dataType": "DateTime"
+                  },
+                  "contractSum": {
+                    "dataType": "Real"
+                  },
+                  "directCosts": {
+                    "dataType": "Real"
+                  },
+                  "items": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "item": {
+                              "dataType": "String"
+                            },
+                            "quantity": {
+                              "dataType": "Real"
+                            },
+                            "directUnitCost": {
+                              "dataType": "Real"
+                            },
+                            "code": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "description": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "unit": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "chapter": {
+                              "dataType": "Reference",
+                              "optional": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "chapters": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "item": {
+                              "dataType": "String"
+                            },
+                            "code": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "description": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "chapter": {
+                              "dataType": "Reference",
+                              "optional": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "variationOrders": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "number": {
+                        "dataType": "String"
+                      },
+                      "description": {
+                        "dataType": "String"
+                      },
+                      "chapter": {
+                        "dataType": "Reference",
+                        "optional": true
+                      },
+                      "amount": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "agreedOn": {
+                        "dataType": "DateTime",
+                        "optional": true
+                      },
+                      "omittedWork": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      },
+                      "omittedItem": {
+                        "dataType": "Reference",
+                        "optional": true
+                      },
+                      "omittedItemValue": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "omittedQuantity": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "omittedItemQuantity": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "agreedDirectUnitCosts": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "item": {
+                                  "dataType": "String"
+                                },
+                                "directUnitCost": {
+                                  "dataType": "Real"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
+                      "agreedDirectCosts": {
+                        "dataType": "Real",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
             }
           }
         }

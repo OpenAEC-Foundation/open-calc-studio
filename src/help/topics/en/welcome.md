@@ -25,7 +25,7 @@ The first tab, **File**, opens the file menu: **New**, **Open**, **Save**, **Sav
 
 ### Workspace navigation
 
-The column on the left switches between views of the same estimate. Under **Estimating** you find **Estimate** (the grid), **Hours & markups**, **Reports**, **Review center**, **Guided estimate** and **Prompt & Estimate**. Under **Drawings & data** are **PDF & measurements**, **3D & quantities**, **Spreadsheets** and **IFC data**. **Projects & files** at the top opens the start panel with new, open, the sample estimate and recent files. **Collapse menu** at the bottom shrinks the column to icons.
+The column on the left switches between views of the same estimate. Under **Estimating** you find **Estimate** (the grid), **Hours & markups**, **Reports**, **Review center**, **Execution**, **Guided estimate** and **Prompt & Estimate**. Under **Drawings & data** are **PDF & measurements**, **3D & quantities**, **Spreadsheets** and **IFC data**. **Projects & files** at the top opens the start panel with new, open, the sample estimate and recent files. **Collapse menu** at the bottom shrinks the column to icons.
 
 ### Estimate grid
 

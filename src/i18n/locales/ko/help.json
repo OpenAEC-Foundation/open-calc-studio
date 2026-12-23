@@ -12,6 +12,7 @@
   "sections": {
     "start": "시작하기",
     "estimate": "적산",
+    "execution": "시공",
     "files": "파일 및 교환",
     "reports": "보고서",
     "models": "도면 및 모델",

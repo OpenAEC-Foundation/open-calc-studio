@@ -1,0 +1,14 @@
+/* The day the client agreed (issue #46), after its tick: text that reads as the day of a locked term does,
+   with the date field unseen on top of it. The text keeps its place while you type, so nothing moves. */
+.exec-agreed-date { display: inline-grid; flex-shrink: 0; align-items: center; box-sizing: border-box; min-width: 84px; height: 23px; margin-inline-start: 1px; padding: 0 4px; border: 1px solid transparent; color: var(--oa-text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exec-agreed-date > * { grid-area: 1 / 1; }
+.exec-agreed-date > input { position: relative; box-sizing: border-box; width: 100%; min-width: 0; height: 21px; min-height: 0; margin: 0; padding: 0; border: 0; outline: none; background: none; color: inherit; font: inherit; font-variant-numeric: inherit; opacity: 0; cursor: pointer; }
+.exec-agreed-date.is-typing > input { opacity: 1; }
+.exec-agreed-date.is-typing > span { visibility: hidden; }
+/* The button of the browser has no picture, and covers the field: a click anywhere is one on the calendar. */
+.exec-agreed-date > input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.exec-agreed-date > input::-webkit-datetime-edit { padding: 0; }
+/* The same signs as the other fields of the table: a line on hover, the colour of the focus once you are in it. */
+[data-oa-theme^="high-contrast"] .exec-agreed-date { border-color: var(--oa-border); }
+.exec-agreed-date:hover { border-color: var(--oa-border-strong); color: var(--oa-text); }
+.exec-agreed-date:focus-within { border-color: var(--oa-focus); background: var(--oa-raised); color: var(--oa-text); }

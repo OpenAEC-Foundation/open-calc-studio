@@ -6,12 +6,34 @@ mod bouw1;
 mod ibis;
 mod staart;
 pub mod measurements;
+pub mod progress;
+pub mod certificate;
 pub mod project_document;
 
 use serde::Deserialize;
 use std::collections::HashMap;
 
 pub use numfmt::NumberFormat;
+
+/// Wat er na het contract is afgesproken: elke opdracht met zijn bedrag, en de som erna (excl. btw).
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ContractChanges {
+    /// De aanneemsom, als het totaal boven deze regels een ander bedrag is.
+    #[serde(default)]
+    pub contract_sum: Option<f64>,
+    #[serde(default)]
+    pub contract_number: String,
+    pub orders: Vec<ContractChange>,
+    pub after: f64,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ContractChange {
+    pub label: String,
+    pub amount: f64,
+}
 
 #[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -48,6 +70,18 @@ pub struct ReportRequest {
     /// `report_view == "afmetingenstaat"`. Zie measurements.rs.
     #[serde(default)]
     pub measurement_sheet: Option<Vec<measurements::MeasurementSheetEntry>>,
+    /// Stand van het werk (#142), door de app uitgerekend; alleen bij
+    /// `report_view == "standvanhetwerk"`. Zie progress.rs.
+    #[serde(default)]
+    pub progress_report: Option<progress::ProgressReport>,
+    /// Termijnstaat (#142), door de app uitgerekend; alleen bij
+    /// `report_view == "termijnstaat"`. Zie certificate.rs.
+    #[serde(default)]
+    pub payment_certificate: Option<certificate::PaymentCertificate>,
+    /// Meer- en minderwerk met akkoord (#46), onder het totaal van een rapport over de
+    /// begroting; `None` zonder. Zie src/services/execution/contractChanges.ts.
+    #[serde(default)]
+    pub contract_changes: Option<ContractChanges>,
     /// Spaans projectdocument (#161), door de app opgebouwd; alleen bij de
     /// Spaanse projectdocumenten (PROJECT_DOCUMENT_VIEWS in projectDocumentViews.ts). Zie
     /// project_document.rs.
@@ -64,6 +98,49 @@ impl ReportRequest {
     /// Als [`lbl`](Self::lbl), met `{{naam}}`-placeholders ingevuld.
     pub fn lbl_fmt(&self, key: &str, nl_default: &str, args: &[(&str, &str)]) -> String {
         label_fmt(&self.labels, key, nl_default, args)
+    }
+
+    /// "Meerwerk VO-01 Extra wand": eerst wat het is, dan het nummer en de naam.
+    pub fn order_label(&self, amount: f64, name: &[&str]) -> String {
+        let kind = if amount < 0.0 {
+            self.lbl("certificate.omittedWork", "Minderwerk")
+        } else {
+            self.lbl("certificate.extraWork", "Meerwerk")
+        };
+        std::iter::once(kind)
+            .chain(name.iter().map(|part| part.trim()))
+            .filter(|part| !part.is_empty())
+            .collect::<Vec<_>>()
+            .join(" ")
+    }
+
+    /// De regels onder het totaal: (omschrijving, bedrag, vet). Leeg zonder meer- of minderwerk.
+    pub fn contract_change_lines(&self) -> Vec<(String, f64, bool)> {
+        let Some(changes) = &self.contract_changes else { return Vec::new() };
+        let mut out = Vec::new();
+        if let Some(sum) = changes.contract_sum {
+            // De begroting erboven noemt haar totaal ook "Aanneemsom": deze is van het contract.
+            let contract = self.lbl_fmt("certificate.contractNumber", "Contract {{number}}", &[("number", &changes.contract_number)]);
+            out.push((format!("{} · {}", self.lbl("totals.contractSumExclVat", "Aanneemsom excl. BTW"), contract.trim()), sum, false));
+        }
+        out.extend(changes.orders.iter().map(|order| (self.order_label(order.amount, &[&order.label]), order.amount, false)));
+        out.push((self.lbl("totals.contractSumAfterExclVat", "Aanneemsom na wijzigingen excl. BTW").to_string(), changes.after, true));
+        out
+    }
+
+    /// Als [`contract_change_lines`](Self::contract_change_lines), voor een
+    /// rapport met `total` als bedrag erboven. Is dat niet de aanneemsom (bv.
+    /// directe kosten zonder opslagen), dan staat die er eerst bij, zodat de
+    /// regels optellen.
+    pub fn contract_change_lines_after(&self, total: f64) -> Vec<(String, f64, bool)> {
+        let mut lines = self.contract_change_lines();
+        if let Some(changes) = self.contract_changes.as_ref().filter(|c| c.contract_sum.is_none()) {
+            let sum = changes.after - changes.orders.iter().map(|order| order.amount).sum::<f64>();
+            if (sum - total).abs() >= 0.01 {
+                lines.insert(0, (self.lbl("totals.contractSumExclVat", "Aanneemsom excl. BTW").to_string(), sum, false));
+            }
+        }
+        lines
     }
 
     /// Eenheidscode (st, uur, m², …) in de rapporttaal; onbekend = ongewijzigd.
@@ -93,6 +170,12 @@ impl ReportRequest {
             || item.row_type == "chapter"
             || item.parent_id.is_none()
     }
+}
+
+/// Getypte tekst voor een alinea: die leest `<` als het begin van opmaak en
+/// laat alles tot `>` weg ("Wand <100 mm" verloor zijn bedrag).
+pub fn literal(text: &str) -> String {
+    text.replace('<', "\u{2039}").replace('>', "\u{203a}")
 }
 
 /// Zoek een rapporttekst op; ontbreekt hij (of is hij leeg), dan de
@@ -665,6 +748,32 @@ mod label_tests {
         assert_eq!(label_fmt(&en, "footer.page", "Pagina {{page}} / {{total}}", &[("page", "2"), ("total", "5")]), "Page 2 of 5");
         let empty = HashMap::new();
         assert_eq!(label_fmt(&empty, "footer.page", "Pagina {{page}} / {{total}}", &[("page", "2"), ("total", "5")]), "Pagina 2 / 5");
+    }
+
+    #[test]
+    fn meer_en_minderwerk_telt_op_vanaf_de_aanneemsom() {
+        let req: ReportRequest = serde_json::from_value(serde_json::json!({
+            "schedule": { "name": "Test" }, "items": [], "reportView": "onderaanneming",
+            "contractChanges": { "contractSum": null, "orders": [{ "label": "VO-01 Wand", "amount": 1200.0 }], "after": 9600.0 }
+        }))
+        .unwrap();
+        // Het bedrag erboven is de aanneemsom: die staat er niet nog eens.
+        assert_eq!(req.contract_change_lines_after(8400.0).len(), 2);
+        // Directe kosten erboven, of niets: dan eerst de aanneemsom.
+        for total in [8000.0, f64::INFINITY] {
+            let lines = req.contract_change_lines_after(total);
+            assert_eq!(lines[0], ("Aanneemsom excl. BTW".to_string(), 8400.0, false));
+            assert_eq!(lines[1], ("Meerwerk VO-01 Wand".to_string(), 1200.0, false));
+            assert_eq!(lines[2], ("Aanneemsom na wijzigingen excl. BTW".to_string(), 9600.0, true));
+        }
+        // Een ander bedrag dan de begroting erboven: dan staat erbij dat het van het contract is.
+        let req: ReportRequest = serde_json::from_value(serde_json::json!({
+            "schedule": { "name": "Test" }, "items": [], "reportView": "hoofdaanneming",
+            "contractChanges": { "contractSum": 8500.0, "contractNumber": "OK-14", "orders": [], "after": 8500.0 }
+        }))
+        .unwrap();
+        assert_eq!(req.contract_change_lines()[0].0, "Aanneemsom excl. BTW · Contract OK-14");
+        assert_eq!(literal("Wand <100 mm"), "Wand \u{2039}100 mm");
     }
 
     #[test]

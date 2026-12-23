@@ -15,6 +15,8 @@ import { buildMeasurementSheet, type MeasurementSheetEntry } from '@/services/me
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import { getReportContext } from '@/i18n/reportI18n';
 import { buildProjectDocument, isProjectDocumentView, type ProjectDocument } from '@/services/report/projectDocuments';
+import type { ContractChanges } from '@/services/execution/contractChanges';
+import { projectDocumentWithChanges } from './contractChangeLines';
 
 /**
  * De afmetingenstaat (#45) voor de PDF-request: alleen bij dat rapport, de
@@ -36,9 +38,11 @@ export async function projectDocumentFor(
   reportView: string,
   items: CostItem[],
   schedule: Pick<CostSchedule, 'measurementDecimals' | 'currency' | 'country' | 'projectProperties'> & Partial<Pick<CostSchedule, 'reportSignatures' | 'reportDate' | 'author' | 'client'>>,
+  changes: ContractChanges | null = null,
 ): Promise<ProjectDocument | null> {
   if (!isProjectDocumentView(reportView)) return null;
-  return buildProjectDocument(reportView, items, schedule, await getReportContext(undefined, schedule.country ?? null));
+  const ctx = await getReportContext(undefined, schedule.country ?? null);
+  return projectDocumentWithChanges(buildProjectDocument(reportView, items, schedule, ctx), changes, ctx);
 }
 
 export function reportRequestSchedule(schedule: CostSchedule) {

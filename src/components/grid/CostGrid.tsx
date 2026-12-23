@@ -14,7 +14,7 @@ import { useGridNavigation } from './useGridNavigation';
 import { useGridEditing } from './useGridEditing';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
-import { ROW_HEIGHT, getColumnWidth, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden, isHoursColumn } from './gridConstants';
+import { ROW_HEIGHT, columnFill, columnWidthKey, getColumnWidth, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden, isHoursColumn } from './gridConstants';
 import { GridTotals } from './GridTotals';
 import { gridShortcut, isCopiedBlock, pasteCells } from './gridCellActions';
 import { GridSumBar } from './GridSumBar';
@@ -161,13 +161,27 @@ export const CostGrid: React.FC = () => {
   // and hide any column the user has hidden via the column header menu.
   const hiddenColumns = useAppStore((s) => s.hiddenColumns);
   const country = useAppStore((s) => s.schedule.country);
-  const effectiveColumnWidths = useMemo(() => {
+  const ownColumnWidths = useMemo(() => {
     return columns.map((col) => {
       if (hiddenByQuantityToggle(col.key, gridView, showHoeveelheid, showSoort)) return 0;
       if (isColumnHidden(hiddenColumns, gridView, col.key, country)) return 0;
       return getColumnWidth(columnWidths, gridView, col);
     });
   }, [columns, columnWidths, showHoeveelheid, showSoort, hiddenColumns, gridView, country]);
+  // The columns share the room left in the pane. While a column is being
+  // dragged the others stay as they were, so the edge follows the mouse.
+  const freeFill = useMemo(
+    () => columnFill(columns, ownColumnWidths, columnWidths, gridView, containerWidth),
+    [columns, ownColumnWidths, columnWidths, gridView, containerWidth],
+  );
+  const [heldFill, setHeldFill] = useState<number[] | null>(null);
+  const fill = heldFill ?? freeFill;
+  const effectiveColumnWidths = useMemo(
+    () => ownColumnWidths.map((width, i) => (
+      columnWidths[columnWidthKey(gridView, columns[i].key)] !== undefined ? width : width + (fill[i] ?? 0)
+    )),
+    [ownColumnWidths, columns, columnWidths, gridView, fill],
+  );
 
   // Compute resource totals (only in wpcalc view)
   const resourceTotalsMap = useMemo(() => {
@@ -263,7 +277,8 @@ export const CostGrid: React.FC = () => {
     });
     observer.observe(container);
     return () => observer.disconnect();
-  }, [setViewportHeight, ROW_HEIGHT]);
+    // Observing again after a zoom measures the pane anew: the grid then holds more or fewer pixels.
+  }, [setViewportHeight, ROW_HEIGHT, gridZoom]);
 
   // Ctrl+scroll zoom (non-passive for preventDefault)
   useEffect(() => {
@@ -678,7 +693,7 @@ export const CostGrid: React.FC = () => {
         onContextMenu={handleContextMenu}
         style={{ zoom: gridZoom / 100, display: showGrid ? undefined : 'none' }}
       >
-        <GridHeader />
+        <GridHeader widths={effectiveColumnWidths} onResizing={(active) => setHeldFill(active ? fill : null)} />
         <div role="presentation" style={{ height: totalHeight, position: 'relative', width: effectiveColumnWidths.reduce((s, w) => s + (w ?? 0), 0) }}>
           <div role="presentation" style={{ transform: `translateY(${offsetY}px)` }}>
             {renderedRows.map(({ item, rowIndex, pinned }) => {

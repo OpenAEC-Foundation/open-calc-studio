@@ -618,6 +618,25 @@ select.grid-cell-editor option {
   margin-right: 2px;
 }
 
+/* Dropped by an order the client agreed to: still there to read, and not to do. */
+.grid-cell.is-dropped { color: var(--oa-text-secondary); }
+.grid-cell.is-dropped.col-description { text-decoration: line-through; }
+.grid-extra-work {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 18px;
+  margin-inline-end: 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--oa-accent-text);
+  cursor: pointer;
+}
+.grid-extra-work:hover { color: var(--oa-text); }
+.grid-extra-work:focus-visible { outline: 2px solid var(--oa-focus); outline-offset: -2px; }
+
 .grid-empty-state {
   display: flex;
   align-items: center;
@@ -1338,6 +1357,8 @@ th.split-col-unit { text-align: center; }
 .grid-total-amount { overflow: hidden; text-overflow: ellipsis; min-width: 0; margin-left: auto; }
 .grid-total-details { box-sizing: border-box; position: sticky; left: 0; width: min(440px, calc(100vw - 32px)); max-width: 100%; padding: 8px 12px; font-size: 12px; background: var(--theme-content-bg); border-bottom: 1px solid var(--theme-grid-cell-border); }
 .grid-total-detail { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; }
+.grid-total-gap { height: 8px; }
+.grid-total-detail[data-total="after"] { border-top: 1px solid var(--theme-text); }
 .grid-total-detail > :last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .grid-total-detail button { border: 0; padding: 0; background: none; font: inherit; color: var(--theme-accent); text-decoration: underline; cursor: pointer; }
 

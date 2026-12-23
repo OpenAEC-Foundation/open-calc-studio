@@ -12,6 +12,7 @@
   "sections": {
     "start": "Aloitus",
     "estimate": "Kustannuslaskenta",
+    "execution": "Toteutus",
     "files": "Tiedostot ja tiedonsiirto",
     "reports": "Raportit",
     "models": "Piirustukset ja mallit",

@@ -4,6 +4,7 @@ import type { HelpSectionId } from './types';
 export const HELP_SECTIONS: readonly HelpSectionId[] = [
   'start',
   'estimate',
+  'execution',
   'files',
   'reports',
   'models',
