@@ -948,8 +948,7 @@
       "openFailed": "Dosya açılamıyor: {{error}}",
       "reading": "{{name}} okunuyor…",
       "ifcxNoEstimate": "Bu dosyada henüz bir keşif yok. Hazırladığınız keşif bu dosyaya kaydedilir ve dosyada bulunan her şey kalır.",
-      "ifcxNotKept": "Kaydedilmedi: şu veriler .ifcx dosyasında kaybolurdu: {{fields}}. Hiçbir dosya değiştirilmedi.",
-      "ifcxNameOnly": "Keşif .ifcx dosyası olarak kaydedilir. Sonu .ifcx ile biten bir ad seçin.",
+      "ifcxNotKept": "Kaydedilmedi: bu .ifcx dosyasındaki diğer yazılımlara ait veriler kaybolurdu. Farklı kaydet’i kullanın ve .ifcCalc seçin.",
       "ifcxIncomplete": "Bu IFCX dosyası eksik: bir keşfin bölümlerini içeriyor, ancak keşfin kendisini içermiyor.",
       "ifcxChanged": "Kaydedilmedi: Siz açtıktan sonra başka bir program bu dosyadaki keşfi değiştirdi. Kendi sürümünüzü başka bir adla kaydedin."
     },

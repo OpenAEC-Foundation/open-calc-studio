@@ -4,7 +4,6 @@ import { useAppStore } from '@/state/appStore';
 import { openProjectJson } from '@/services/file/openProject';
 import { showImportWarnings } from '@/components/common/ImportWarningsDialog';
 import { confirmIfcxSchema } from '@/components/common/NewerSchemaDialog';
-import { IFCX_EXTENSION, isOwnFile, toIfcxPath, withoutOwnExtension } from '@/services/file/ownFormat';
 import type { CloudFile } from '@/state/slices/accountsSlice';
 
 /**
@@ -13,6 +12,8 @@ import type { CloudFile } from '@/state/slices/accountsSlice';
  * en het opslagverbruik tonen. Toont alléén bestanden die Open Calc Studio
  * kan openen; overige bestanden (pdf enz.) worden geteld maar verborgen.
  */
+
+const OPENABLE = /\.(ifccalc|ocs|ifcx)$/i;
 
 interface FolderView {
   folders: string[];
@@ -33,7 +34,7 @@ function splitEntries(files: CloudFile[], path: string[]): FolderView {
       folders.add(rest.slice(0, slash));
       continue;
     }
-    if (isOwnFile(rest)) here.push({ ...f, displayName: rest });
+    if (OPENABLE.test(rest)) here.push({ ...f, displayName: rest });
     else hiddenCount++;
   }
   return { folders: [...folders].sort((a, b) => a.localeCompare(b)), files: here, hiddenCount };
@@ -61,7 +62,7 @@ export function CloudPanel({ onClose }: { onClose: () => void }) {
   const scheduleName = useAppStore((s) => (s.schedule?.name || s.schedule?.projectName || 'begroting'));
   const [uploadName, setUploadName] = useState('');
   useEffect(() => {
-    setUploadName(withoutOwnExtension(String(scheduleName)));
+    setUploadName(String(scheduleName).replace(/\.(ifcCalc|ocs|json)$/i, ''));
   }, [scheduleName]);
 
   useEffect(() => {
@@ -91,7 +92,8 @@ export function CloudPanel({ onClose }: { onClose: () => void }) {
   const handleUpload = () =>
     run('upload', async () => {
       await cloudUploadCurrent(path, uploadName);
-      setJustUploaded(toIfcxPath(null, uploadName.trim()));
+      const cleanName = `${uploadName.trim().replace(/\.(ifcCalc|ocs|json)$/i, '')}.ifcCalc`;
+      setJustUploaded(cleanName);
       window.setTimeout(() => setJustUploaded(null), 6000);
       // Na succesvol opslaan sluit het menu — terug naar de begroting.
       onClose();
@@ -103,7 +105,7 @@ export function CloudPanel({ onClose }: { onClose: () => void }) {
       if (!await confirmIfcxSchema(content, name)) return;
       // Zelfde pad als een lokaal bestand: ook offerte, bedrijfsgegevens,
       // spreadsheets, versies en projectinfo komen mee (knownbug 70).
-      openProjectJson(content, withoutOwnExtension(name), null, (result) => showImportWarnings(result, name));
+      openProjectJson(content, name.replace(OPENABLE, ''), null, (result) => showImportWarnings(result, name));
       onClose();
     });
 
@@ -195,7 +197,7 @@ export function CloudPanel({ onClose }: { onClose: () => void }) {
             fontSize: 12, minWidth: 220,
           }}
         />
-        <span style={{ fontSize: 12, color: 'var(--theme-text-secondary)' }}>.{IFCX_EXTENSION}</span>
+        <span style={{ fontSize: 12, color: 'var(--theme-text-secondary)' }}>.ifcCalc</span>
         <button
           style={{
             padding: '7px 14px', borderRadius: 8, border: '1px solid var(--theme-accent)',

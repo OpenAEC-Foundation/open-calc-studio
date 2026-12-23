@@ -219,15 +219,6 @@ export function deserializeProject(json: string): ProjectFile {
   if (!parsed.spreadsheets) {
     parsed.spreadsheets = { sheets: [], activeSheetId: null };
   }
-  // Staan er ook nog spreadsheets op de oude plek, dan horen die erbij (#244).
-  if (Array.isArray(parsed.subSheets)) {
-    const sheets = parsed.spreadsheets.sheets ?? [];
-    const missing = parsed.subSheets.filter((sheet: SubSheet) => !sheets.some((known: SubSheet) => known.id === sheet.id));
-    if (missing.length > 0) {
-      parsed.spreadsheets = { ...parsed.spreadsheets, sheets: [...sheets, ...missing], activeSheetId: parsed.spreadsheets.activeSheetId ?? missing[0].id };
-    }
-    delete parsed.subSheets;
-  }
 
   // Migrate: legacy schedule.staartRows → staart_* CostItems
   // (Required so live staart calculation has items to operate on.)

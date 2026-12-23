@@ -22,7 +22,7 @@ Het lint bovenaan bevat de opdrachten. Bestand opent het bestandsmenu; documentt
 4. Selecteer het hoofdstuk en voeg een Begrotingspost “Wanden schilderen” toe met aantal `10` en eenheid `m²`.
 5. Selecteer de post en voeg een Calculatieregel “Verfmateriaal” toe: aantal `10`, prijs/middel `5`, productienorm en loon leeg. Kies eventueel de middelcategorie materiaal.
 6. Controleer het bedrag: deze directe prijsregel levert `10 × 5 = 50` vóór toeslagen. De post en het hoofdstuk moeten eveneens 50 tonen. Het aantal op de post dient hier voor de afgeleide eenheidsprijs; het vermenigvuldigt niet nogmaals het aantal op de onderliggende regel.
-7. Sla op met Ctrl+Shift+S, kies een map en behoud de extensie `.ifcx`.
+7. Sla op met Ctrl+Shift+S, kies een map en behoud de standaardextensie `.ifcCalc`.
 8. Open Rapport en controleer omschrijving, hoeveelheid en bedragen.
 
 Dit voorbeeld gebruikt een directe prijs. Bij normregels tellen ook norm, capaciteit en eventueel tariefgroep mee; controleer het resultaat bij een andere rekenwijze.
@@ -45,7 +45,7 @@ Een aangepast urentotaal schaalt de onderliggende normen naar rato. Bekijk de ge
 
 ## Opslaan en openen
 
-Bestand → Opslaan bewaart het actieve document; Opslaan als maakt een afzonderlijke kopie. Een begroting wordt opgeslagen als `.ifcx`-bestand met het hele project erin. Een ouder `.ifcCalc`- of `.ocs`-bestand kun je nog openen; de eerste keer opslaan vraagt om een naam en maakt een nieuw `.ifcx`-bestand. Het oude bestand verandert niet. Bewaar het `.ifcx`-bestand als hoofdbestand naast exports voor andere programma's.
+Bestand → Opslaan bewaart het actieve document; Opslaan als maakt een afzonderlijke kopie. `.ifcCalc` is de standaard voor het eigen formaat; native `.ocs` wordt ook herkend. Bewaar een native hoofdbestand naast exports voor andere programma's.
 
 Open Calc Studio slaat niet automatisch op in je projectbestand. Gebruik zelf Opslaan, ook voor andere open tabbladen vóór sluiten. Het aparte hersteljournal is een extra vangnet, geen opgeslagen bestand. In de browser wordt bij opslaan een bestand gedownload.
 
@@ -57,11 +57,11 @@ Open een bestand via Bestand → Openen of recente bestanden. Kies bij sluiten b
 2. Gebruik Bestand → Openen voor ondersteunde begrotingsbestanden, of Bestand → Importeren voor een specifieke importer.
 3. Kies het bronbestand. Koppel bij vrije Excel/CSV-import de kolommen aan de gevraagde velden.
 4. Lees waarschuwingen en vergelijk structuur, hoeveelheden, eenheden, tarieven, staart en eindbedrag met het bronprogramma.
-5. Bewaar het resultaat als nieuw `.ifcx`-bestand.
+5. Bewaar het resultaat als nieuw native bestand.
 
 Ondersteunde routes omvatten onder meer WPCalc/BasCalc, IBIS-TRAD, IFC-kostenstructuren, BC3, ÖNORM, CUF/RAW en GAEB DA XML. Enkele importers, zoals WpCalc, BasCalc, IBIS-TRAD (`.xtb`) en STABU (`.dnc`), zijn ingebouwde extensies: ontbreekt er een onder Bestand → Importeren, kijk dan of hij onder Bestand → Extensies is uitgezet. Gehoste builds hebben geen paneel Extensies. Een gewoon IFC-model bevat niet noodzakelijk een kostenbegroting. Zie [internationale bestandsuitwisseling](Bestandsuitwisseling) voor de precieze grenzen; niet elk formaat bewaart alle functies.
 
-Bij GAEB importeer je eerst een `.x83`-bestek. Een `.x84`-aanbieding bevat hoofdzakelijk prijzen en kan pas daarna via **GAEB-aanbieding (.x84)** op dezelfde positienummers worden toegepast. Bewaar het resultaat onder een nieuwe `.ifcx`-naam. Controleer de importwaarschuwingen en de totalen: bijlagen, alternatieven en bepaalde tekstvelden komen nog niet volledig mee. Je eigen aanbieding exporteer je met **Exporteren → GAEB-aanbieding (.x84)** op het bewaarde X83-bestek.
+Bij GAEB importeer je eerst een `.x83`-bestek. Een `.x84`-aanbieding bevat hoofdzakelijk prijzen en kan pas daarna via **GAEB-aanbieding (.x84)** op dezelfde positienummers worden toegepast. Bewaar het resultaat onder een nieuwe `.ifcCalc`-naam. Controleer de importwaarschuwingen en de totalen: bijlagen, alternatieven en bepaalde tekstvelden komen nog niet volledig mee. Je eigen aanbieding exporteer je met **Exporteren → GAEB-aanbieding (.x84)** op het bewaarde X83-bestek.
 
 Gebruik Bestand → Exporteren voor uitwisseling. Controleer de export ook in het ontvangende programma.
 
@@ -75,7 +75,7 @@ Maak via Spreadsheet of de + onderaan een deelberekening. Het Spreadsheet-lint v
 
 ## PDF-metingen en Open PDF Studio
 
-Open **PDF & metingen**, voeg een PDF toe, kalibreer een bekende afstand per pagina en meet lengtes of oppervlaktes. Koppel de gemeten hoeveelheid aan een begrotingspost via de hoeveelhedenkiezer, tab PDF. Met Ctrl+S bewaar je de tekening, schaal, meetpunten en koppeling in het begrotingsbestand. Een PDF mag maximaal 30 MB groot zijn. Controleer gekoppelde hoeveelheden na het verwijderen of vervangen van metingen.
+Open **PDF & metingen**, voeg een PDF toe, kalibreer een bekende afstand per pagina en meet lengtes of oppervlaktes. Koppel de gemeten hoeveelheid aan een begrotingspost via de hoeveelhedenkiezer, tab PDF. Met Ctrl+S bewaar je de tekening, schaal, meetpunten en koppeling in het native begrotingsbestand. Een PDF mag maximaal 30 MB groot zijn. Controleer gekoppelde hoeveelheden na het verwijderen of vervangen van metingen.
 
 Metingen uit Open PDF Studio kun je via de extensie **Open Calc — metingen** naar JSON exporteren en in dezelfde PDF-bron van Open Calc Studio importeren. Dit is handmatige bestandsuitwisseling; wijzigingen verschijnen pas na een nieuwe export en import. Vergelijk tekening en revisie voordat je hoeveelheden overneemt. De volledige procedure staat in [PDF-metingen en Open PDF Studio](https://github.com/OpenAEC-Foundation/open-calc-studio/blob/main/docs/pdf-studio-integration.md).
 
@@ -106,4 +106,4 @@ Gebruik op macOS Command in plaats van Ctrl. Browser of besturingssysteem kan ee
 
 Klopt een totaal niet, controleer dan rijtype, structuur, aantal, norm, prijs, loon, tariefgroep en staart. Ontbreekt een importer, controleer dan het werkelijke bronformaat en of de importer onder Bestand → Extensies is uitgezet. Ontbreekt een opgeslagen bestand, controleer het actieve tabblad en de bestemming.
 
-Meld een probleem via de [issues](https://github.com/OpenAEC-Foundation/open-calc-studio/issues) met versie, besturingssysteem, stappen, verwacht en werkelijk resultaat. Gebruik een klein geanonimiseerd voorbeeld. Technische documentatie: [API en `.ifcx`-bestandsformaat](https://github.com/OpenAEC-Foundation/open-calc-studio/blob/main/docs/API.md) en [het vroegere `.ifcCalc`-formaat](https://github.com/OpenAEC-Foundation/open-calc-studio/blob/main/docs/ifccalc-formaat.md).
+Meld een probleem via de [issues](https://github.com/OpenAEC-Foundation/open-calc-studio/issues) met versie, besturingssysteem, stappen, verwacht en werkelijk resultaat. Gebruik een klein geanonimiseerd voorbeeld. Technische documentatie: [API](https://github.com/OpenAEC-Foundation/open-calc-studio/blob/main/docs/API.md) en [bestandsformaat](https://github.com/OpenAEC-Foundation/open-calc-studio/blob/main/docs/ifccalc-formaat.md).

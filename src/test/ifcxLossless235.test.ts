@@ -4,7 +4,7 @@ import { useAppStore } from '@/state/appStore';
 import { serializeDocument } from '@/services/file/documentSnapshot';
 import { deserializeProject } from '@/services/file/fileService';
 import { keepIfcxSource, openProjectInStore, openProjectJson } from '@/services/file/openProject';
-import { fileContentFor, fileToWrite, projectDataFor, withIfcxSource } from '@/services/ifcx/ifcxFile';
+import { fileContentFor, fileToWrite, withIfcxSource } from '@/services/ifcx/ifcxFile';
 import { ifcxToProject } from '@/services/ifcx/readProject';
 import { generateOpenaecIfcx } from '@/services/ifc/openaecIfcxGenerator';
 import { fullProject } from './helpers/fullProject';
@@ -20,13 +20,11 @@ const save = (path = 'C:\\werk\\a.ifcx'): string => {
   if (ifcxSource) store().updateDocument(doc.id, { ifcxSource });
   return content;
 };
-/** Zoals een programma waar Calc in zit het project krijgt. */
-const projectData = () => projectDataFor(withIfcxSource(serializeDocument(store(), active()), active().ifcxSource));
 const open = (text: string, path = 'C:\\werk\\a.ifcx') => openProjectJson(text, 'a', path);
 const ownFile = () => fileContentFor('a.ifcx', JSON.stringify(fullProject()));
 /** Een gewone begroting nadat Calc het heeft genummerd en doorgerekend: daarna verandert alleen nog wat de gebruiker doet. */
 const settledFile = (): string => {
-  openProjectInStore(deserializeProject(readFileSync('test/fixtures/legacy/voorbeeld.ifcCalc', 'utf8')), 'a');
+  openProjectInStore(deserializeProject(readFileSync('src/data/samples/voorbeeld.ifcCalc', 'utf8')), 'a');
   store().updateItem(post().id, 'description', 'Beton');
   return fileContentFor('a.ifcx', serializeDocument(store(), active()));
 };
@@ -116,16 +114,16 @@ describe('IFCX: niets gaat verloren (#235)', () => {
     expect(data.flatMap((n) => Object.values(n.children ?? {})).filter((path) => !paths.has(path))).toEqual([]);
   });
 
-  it('via de projectgegevens (een programma waar Calc in zit) en terug naar .ifcx blijft alles staan', () => {
+  it('via .ifcCalc en terug naar .ifcx blijft alles staan', () => {
     const text = mixed();
     open(text);
-    const native = projectData();
+    const native = save('C:\\werk\\a.ifcCalc');
     expect(deserializeProject(native).items).toHaveLength(store().items.length);
-    openProjectJson(native, 'a', null);
+    openProjectJson(native, 'a', 'C:\\werk\\a.ifcCalc');
     expect(save()).toBe(text);
-    // Zonder gegevens van een ander worden die niet twee keer zo groot.
+    // Zonder gegevens van een ander wordt het .ifcCalc-bestand niet twee keer zo groot.
     open(settledFile());
-    expect(projectData()).not.toContain('ifcxSource');
+    expect(save('C:\\werk\\b.ifcCalc')).not.toContain('ifcxSource');
   });
 
   it('een nieuwe opslag onder een andere naam houdt de gegevens van een ander', () => {
