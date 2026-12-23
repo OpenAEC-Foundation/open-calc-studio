@@ -199,7 +199,6 @@ describe('naast het grid', () => {
 
   it('een gesplitst venster met een ander document tekent niet mee', async () => {
     store().addDocument({ id: 'other', fileName: 'other', items: estimate(), isModified: false });
-    store().updateItem('b1', 'quantity', 3);
     let drawn = 0;
     await act(async () => root.render(<Profiler id="split" onRender={() => { drawn++; }}><SplitGridPane documentId="doc" onClose={() => {}} /></Profiler>));
     drawn = 0;
