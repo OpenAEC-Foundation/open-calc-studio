@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formula o valore…",
     "renamePrompt": "Rinomina il foglio:",
     "deleteConfirm": "Eliminare questo foglio?",
+    "deleteLinked": "Queste righe prendono la quantità da questo foglio. Mantengono il numero attuale, ma non cambierà più:",
     "rename": "Rinomina",
     "delete": "Elimina",
     "backToBudget": "Torna al computo"

@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formula atau nilai...",
     "renamePrompt": "Namakan semula helaian:",
     "deleteConfirm": "Padam helaian ini?",
+    "deleteLinked": "Baris ini mengambil kuantitinya daripada helaian ini. Nombor sekarang kekal, tetapi tidak lagi berubah:",
     "rename": "Namakan semula",
     "delete": "Padam",
     "backToBudget": "Kembali ke anggaran"

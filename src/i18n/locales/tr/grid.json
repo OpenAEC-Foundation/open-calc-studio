@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formül veya değer...",
     "renamePrompt": "Sayfayı yeniden adlandır:",
     "deleteConfirm": "Bu sayfa silinsin mi?",
+    "deleteLinked": "Bu satırlar miktarını bu sayfadan alıyor. Şu anki sayı kalır, ancak artık değişmez:",
     "rename": "Yeniden adlandır",
     "delete": "Sil",
     "backToBudget": "Keşfe dön"

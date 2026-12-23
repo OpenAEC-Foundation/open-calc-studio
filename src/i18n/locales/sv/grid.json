@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formel eller värde …",
     "renamePrompt": "Byt namn på bladet:",
     "deleteConfirm": "Ta bort det här bladet?",
+    "deleteLinked": "De här raderna hämtar sin mängd från det här bladet. De behåller nuvarande tal, men det ändras inte längre:",
     "rename": "Byt namn",
     "delete": "Ta bort",
     "backToBudget": "Tillbaka till kalkylen"

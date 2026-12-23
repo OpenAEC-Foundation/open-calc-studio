@@ -220,6 +220,7 @@
     "formulaPlaceholder": "Formula or value...",
     "renamePrompt": "Rename sheet:",
     "deleteConfirm": "Delete this sheet?",
+    "deleteLinked": "These rows take their quantity from this sheet. They keep the number they have now, but it no longer changes along:",
     "rename": "Rename",
     "delete": "Delete"
   },

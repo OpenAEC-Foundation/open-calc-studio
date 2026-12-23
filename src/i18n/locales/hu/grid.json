@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Képlet vagy érték...",
     "renamePrompt": "Munkalap átnevezése:",
     "deleteConfirm": "Törli ezt a munkalapot?",
+    "deleteLinked": "Ezek a sorok ebből a munkalapból veszik a mennyiségüket. A mostani szám megmarad, de már nem változik:",
     "rename": "Átnevezés",
     "delete": "Törlés",
     "backToBudget": "Vissza a költségvetéshez"

@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Vzorec alebo hodnota...",
     "renamePrompt": "Premenovať hárok:",
     "deleteConfirm": "Odstrániť tento hárok?",
+    "deleteLinked": "Tieto riadky berú množstvo z tohto hárka. Súčasné číslo si ponechajú, ale už sa nebude meniť:",
     "rename": "Premenovať",
     "delete": "Odstrániť",
     "backToBudget": "Späť na rozpočet"

@@ -2,6 +2,7 @@ import { eventInsideHost, toHostCoords } from '@/lib/hostRoot';
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
+import { sheetRemovalStep } from '@/state/slices/spreadsheetHistorySlice';
 import { SubSheetRowContextMenu } from './SubSheetRowContextMenu';
 import { SubSheetBorderPicker } from './SubSheetBorderPicker';
 import { colIndexFromLabel, shiftFormulaRefs } from '@/services/spreadsheet/formulaRefs';
@@ -341,14 +342,17 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
       if (mod && !e.shiftKey && (e.key === 'z' || e.key === 'Z')) {
         e.preventDefault();
         e.stopPropagation();
-        useAppStore.getState().undoSpreadsheet(sheetId);
+        const state = useAppStore.getState();
+        // Is er net een ander blad verwijderd, dan komt dat eerst terug (knownbug 56).
+        state.undoSpreadsheet(sheetRemovalStep(state, 'spreadsheetUndo') ?? sheetId);
       } else if (
         (mod && (e.key === 'y' || e.key === 'Y')) ||
         (mod && e.shiftKey && (e.key === 'z' || e.key === 'Z'))
       ) {
         e.preventDefault();
         e.stopPropagation();
-        useAppStore.getState().redoSpreadsheet(sheetId);
+        const state = useAppStore.getState();
+        state.redoSpreadsheet(sheetRemovalStep(state, 'spreadsheetRedo') ?? sheetId);
       }
     };
     window.addEventListener('keydown', onKeyDown, true);

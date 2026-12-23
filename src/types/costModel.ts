@@ -583,8 +583,8 @@ export interface DocumentData {
   undoStack: { items: CostItem[]; description: string }[];
   redoStack: { items: CostItem[]; description: string }[];
   /** Undo/redo of the sub-spreadsheets, kept per tab (knownbugs 121). */
-  spreadsheetUndo?: { sheetId: string; snapshot: SubSheet }[];
-  spreadsheetRedo?: { sheetId: string; snapshot: SubSheet }[];
+  spreadsheetUndo?: SpreadsheetStep[];
+  spreadsheetRedo?: SpreadsheetStep[];
   activeRow: number;
   activeCol: number;
   selectionStart: number | null;
@@ -593,6 +593,17 @@ export interface DocumentData {
 }
 
 // ── Sub-sheets (deelberekeningen) ──
+
+/** One undo or redo step of a spreadsheet. */
+export interface SpreadsheetStep {
+  sheetId: string;
+  /** The sheet as it was; null: the sheet was not there (redo of a removal). */
+  snapshot: SubSheet | null;
+  /** The place of the sheet among the tabs, for a sheet that comes back. */
+  index: number;
+  /** The last undo step of the estimate at that moment (the entry itself), to see whether the estimate changed since. */
+  estimateStep?: unknown;
+}
 
 export interface SubSheet {
   id: string;

@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formuła lub wartość...",
     "renamePrompt": "Zmień nazwę arkusza:",
     "deleteConfirm": "Usunąć ten arkusz?",
+    "deleteLinked": "Te wiersze pobierają ilość z tego arkusza. Zachowają obecną liczbę, ale nie będzie się ona już zmieniać:",
     "rename": "Zmień nazwę",
     "delete": "Usuń",
     "backToBudget": "Powrót do kosztorysu"

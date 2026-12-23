@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Rumus atau nilai...",
     "renamePrompt": "Ganti nama lembar:",
     "deleteConfirm": "Hapus lembar ini?",
+    "deleteLinked": "Baris ini mengambil kuantitasnya dari lembar ini. Angka saat ini tetap, tetapi tidak lagi ikut berubah:",
     "rename": "Ganti nama",
     "delete": "Hapus",
     "backToBudget": "Kembali ke anggaran"

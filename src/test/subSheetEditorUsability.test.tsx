@@ -301,7 +301,8 @@ describe('lint-tabblad Spreadsheet', () => {
     }
   });
 
-  it('vraagt eerst voordat het een blad verwijdert', async () => {
+  it('vraagt eerst voordat het een blad met inhoud verwijdert', async () => {
+    useAppStore.getState().setSubSheetCell(sheetId, 'A1', '5');
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
     await renderWithRibbon();
     await mouse(ribbonButton('sheet.delete'), 'click');

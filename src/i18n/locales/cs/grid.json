@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Vzorec nebo hodnota...",
     "renamePrompt": "Přejmenovat list:",
     "deleteConfirm": "Smazat tento list?",
+    "deleteLinked": "Tyto řádky berou množství z tohoto listu. Současné číslo si ponechají, ale už se nebude měnit:",
     "rename": "Přejmenovat",
     "delete": "Smazat",
     "backToBudget": "Zpět na rozpočet"

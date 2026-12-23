@@ -1,8 +1,10 @@
 import { uiText } from '@/i18n/uiText';
 import { toHostCoords } from '@/lib/hostRoot';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
 import { useAppStore } from '@/state/appStore';
+import { askDeleteSheet } from './deleteSheet';
 import './SubSheetEditor.css';
 
 export function SpreadsheetReturnBar() {
@@ -31,9 +33,10 @@ export function SubSheetTabBar({ sheetsOnly = false }: { sheetsOnly?: boolean })
   const setActiveSubSheet = useAppStore((s) => s.setActiveSubSheet);
   const addSubSheet = useAppStore((s) => s.addSubSheet);
   const renameSubSheet = useAppStore((s) => s.renameSubSheet);
-  const removeSubSheet = useAppStore((s) => s.removeSubSheet);
 
   const [menu, setMenu] = useState<{ id: string; x: number; y: number } | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const onMenuKeyDown = useMenuKeyboard(menuRef, () => setMenu(null), !!menu);
 
   useEffect(() => {
     if (!menu) return;
@@ -73,8 +76,8 @@ export function SubSheetTabBar({ sheetsOnly = false }: { sheetsOnly?: boolean })
   };
 
   const handleDelete = (id: string) => {
-    if (window.confirm(t('grid:subsheet.deleteConfirm'))) removeSubSheet(id);
     setMenu(null);
+    askDeleteSheet(id);
   };
 
   return (
@@ -152,12 +155,17 @@ export function SubSheetTabBar({ sheetsOnly = false }: { sheetsOnly?: boolean })
 
       {menu && (
         <div
-          className="subsheet-context-menu"
+          ref={menuRef}
+          className="subsheet-context-menu subsheet-tab-menu"
+          role="menu"
+          tabIndex={-1}
+          aria-label={subSheets.find((ss) => ss.id === menu.id)?.name}
+          onKeyDown={onMenuKeyDown}
           style={{ left: menu.x, top: menu.y }}
           onClick={(e) => e.stopPropagation()}
         >
-          <button onClick={() => handleRename(menu.id)}>{t('grid:subsheet.rename')}</button>
-          <button onClick={() => handleDelete(menu.id)}>{t('grid:subsheet.delete')}</button>
+          <button role="menuitem" onClick={() => handleRename(menu.id)}>{t('grid:subsheet.rename')}</button>
+          <button role="menuitem" onClick={() => handleDelete(menu.id)}>{t('grid:subsheet.delete')}</button>
         </div>
       )}
     </div>
