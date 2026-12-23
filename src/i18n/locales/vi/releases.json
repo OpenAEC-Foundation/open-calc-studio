@@ -24,7 +24,7 @@
     "v2026.44.3-dev": "Nhập liệu an toàn hơn, hộp thoại dễ tiếp cận và chọn IFC đầy đủ",
     "v2026.44.4-dev": "Kiểm tra nút, chọn an toàn và in nhất quán",
     "v2026.44.5-dev": "Tùy chọn SuperCloud và chuẩn bị container",
-    "v2026.51.1": "Bài tập, công thức chi phí và tệp IFCX đầy đủ"
+    "v2026.52.0": "Bài tập, công thức chi phí và tệp IFCX đầy đủ"
   },
   "highlights": {
     "v0.13.0": [
@@ -167,9 +167,8 @@
       "Container máy tính để bàn gốc và HTTP MCP riêng đã được chuẩn bị; nghiệm thu container thực và phát hành vẫn đang chờ.",
       "Mở rộng thu thập chữ ký cho trình cập nhật; một nguyên mẫu số học DynLex nhỏ đã được kiểm chứng."
     ],
-    "v2026.51.1": [
+    "v2026.52.0": [
       "Năm bài tập trong phần Trợ giúp: bạn tự làm các bước trong một dự toán luyện tập riêng. Không có trong giao diện điện thoại.",
-      "UI-2: Giá hiển thị lương theo giờ ở dòng có lương theo giờ, số giờ trên đơn vị và không có giá riêng.",
       "Công thức chi phí: tính một cấu kiện từ kích thước của nó. Giá đi kèm chỉ để tham khảo.",
       "Bạn có thể lưu toàn bộ dự toán dưới dạng .ifcx; .ifcCalc vẫn là tệp làm việc thông thường.",
       "Khi xóa một phương án, các dòng của nó chuyển sang phương án phía trên. Tổng của phương án đó có thể tăng."

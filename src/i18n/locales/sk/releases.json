@@ -24,7 +24,7 @@
     "v2026.44.3-dev": "Bezpečnejšie zadávanie, prístupné dialógy a úplné výbery IFC",
     "v2026.44.4-dev": "Kontroly tlačidiel, bezpečný výber a konzistentná tlač",
     "v2026.44.5-dev": "Predvoľby SuperCloud a príprava kontajnera",
-    "v2026.51.1": "Cvičenia, nákladové recepty a úplné súbory IFCX"
+    "v2026.52.0": "Cvičenia, nákladové recepty a úplné súbory IFCX"
   },
   "highlights": {
     "v0.13.0": [
@@ -167,9 +167,8 @@
       "Natívny desktopový kontajner a súkromné HTTP MCP sú pripravené; skutočná akceptácia kontajnera a publikovanie ešte čakajú.",
       "Zber podpisov aktualizátora bol rozšírený; malý aritmetický prototyp DynLex bol overený."
     ],
-    "v2026.51.1": [
+    "v2026.52.0": [
       "Päť cvičení v pomocníkovi: kroky robíte sami v samostatnom cvičnom rozpočte. V zobrazení pre telefón nie sú.",
-      "UI-2: Cena ukazuje hodinovú mzdu na riadku s hodinovou mzdou, hodinami na jednotku a bez vlastnej ceny.",
       "Nákladový recept: vypočítajte jeden stavebný prvok z jeho rozmerov. Dodané ceny sú orientačné.",
       "Celý rozpočet môžete uložiť ako .ifcx; .ifcCalc zostáva bežným pracovným súborom.",
       "Po odstránení variantu prejdú jeho riadky do nadradeného variantu. Súčet tohto variantu sa môže zvýšiť."
