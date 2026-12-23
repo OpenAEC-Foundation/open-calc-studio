@@ -126,7 +126,8 @@ function ZoomControl() {
 /** Excel-achtige samenvatting van een celselectie: som, aantal en gemiddelde. */
 function SelectionSummary() {
   const { t } = useTranslation();
-  const items = useAppStore((s) => s.items);
+  // De rijen van de actieve variant: bij een andere variant telt de som opnieuw.
+  const items = useVariantItems();
   const gridView = useAppStore((s) => s.gridView);
   const branchesEnabled = useAppStore((s) => s.schedule.branchesEnabled ?? false);
   const currency = useAppStore((s) => s.schedule.currency);
