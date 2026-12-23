@@ -5,7 +5,6 @@ import { ChatPanel } from '@/components/chat/ChatPanel';
 import { useAppStore } from '@/state/appStore';
 import { createDefaultItems } from '@/data/defaultBudget';
 import { changeLanguage } from '@/i18n/config';
-import { localStore } from '@/utils/browserStorage';
 
 const initial = useAppStore.getState();
 let root: Root, node: HTMLDivElement;
@@ -19,7 +18,7 @@ beforeEach(async () => {
 });
 afterEach(async () => {
   await act(async () => root.unmount()); node.remove();
-  localStore.removeItem('ocs-anthropic-key'); vi.unstubAllGlobals();
+  delete (window as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__;
 });
 
 async function type(text: string) {
@@ -30,19 +29,16 @@ async function type(text: string) {
 }
 
 describe('assistant chat (knownbug 170)', () => {
-  it('asks for enough tokens and reports a cut-off answer instead of showing half an action block', async () => {
-    localStore.setItem('ocs-anthropic-key', 'test-key');
-    const fetchMock = vi.fn(async () => new Response(JSON.stringify({
-      content: [{ type: 'text', text: 'Here you go:\n```ocs-acties\n{"acties":[{"type":"add_regel","onderNr":"21' }],
-      stop_reason: 'max_tokens',
-    }), { status: 200 }));
-    vi.stubGlobal('fetch', fetchMock);
+  it('reports a cut-off answer instead of showing half an action block', async () => {
+    // The number of tokens it asks for is tested in src-tauri/src/ai_model.rs.
+    const invoke = vi.fn(async () => ({ text: 'Here you go:\n```ocs-acties\n{"acties":[{"type":"add_regel","onderNr":"21', truncated: true }));
+    Object.assign(window, { __TAURI_INTERNALS__: { invoke } });
+    useAppStore.setState(state => ({ settings: { ...state.settings, aiModel: { provider: 'anthropic', address: '', model: 'claude-opus-5-5' } } }));
     await act(async () => root.render(<ChatPanel embedded />));
     await type('Add 30 lines');
     await act(async () => node.querySelector<HTMLButtonElement>('.chat-send')!.click());
     await vi.waitFor(() => expect(node.querySelector('.chat-typing')).toBeNull());
-    const body = JSON.parse(String((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body));
-    expect(body.max_tokens).toBeGreaterThanOrEqual(4096);
+    expect(invoke).toHaveBeenCalledOnce();
     const last = useAppStore.getState().chats['chat-doc'].slice(-1)[0];
     expect(last.status).toBe('error');
     expect(last.content).not.toContain('ocs-acties');

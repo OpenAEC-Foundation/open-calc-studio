@@ -2,7 +2,7 @@
 title: Voorkeuren en projectinstellingen
 section: workspace
 order: 20
-keywords: instellingen, opties, bedrijf, bedrijfsgegevens, adres, postcode, taal, nederlands, engels, thema, donkere modus, kleuren, getalnotatie, komma, punt, land, valuta, munteenheid, btw, belasting, decimalen
+keywords: instellingen, opties, bedrijf, bedrijfsgegevens, adres, postcode, taal, nederlands, engels, thema, donkere modus, kleuren, getalnotatie, komma, punt, land, valuta, munteenheid, btw, belasting, decimalen, ai-model, api-sleutel
 ---
 
 Deze pagina is voor als je de taal, de kleuren of de getalnotatie wilt veranderen, of het land, de valuta en de btw van een begroting wilt instellen.
@@ -28,6 +28,10 @@ Open **Voorkeuren** onderaan de navigatie links, via **Bestand › Voorkeuren**,
 
 - Je eigen bedrijf: naam, adres, postcode, plaats, telefoon en e-mail. Elke nieuwe begroting start met deze gegevens. Rapporten en uitwisselbestanden, zoals een GAEB-aanbieding, gebruiken ze.
 - **Wijzigingen in Projectgegevens onthouden voor nieuwe begrotingen** (staat standaard aan): pas je je bedrijf aan in een begroting, dan wordt dat ook het bedrijf hier. Zet het uit als je soms een begroting maakt voor een ander bedrijf.
+
+**AI-model**
+
+- Koppel Claude, OpenAI of een lokaal model aan de assistent, in het bureaubladprogramma (zie [De calculatieassistent](help:assistant)).
 
 **Over** toont het versienummer; handig als je een probleem meldt.
 

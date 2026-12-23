@@ -38,8 +38,8 @@ The same workspace opens catalogue-price updates and source-revision comparisons
 ### Prompt & Estimate
 
 Choose **Prompt & Estimate** to keep the estimating assistant beside the grid.
-Review a financial proposal before applying it; AI service configuration is required
-for assistant requests. The screenshot shows the interface without sending a prompt.
+Review a financial proposal before applying it. Free questions need an AI model of
+your own, set in the desktop app under **Preferences › AI model**. The screenshot shows the interface without sending a prompt.
 
 [![Prompt and Estimate workspace with assistant examples beside the open estimate](docs/screenshots/2026.45.0/prompt-estimate.jpg)](docs/screenshots/2026.45.0/prompt-estimate.jpg)
 
