@@ -375,5 +375,23 @@
       "cone": "Kúp",
       "sphere": "Gömb"
     }
+  },
+  "work": {
+    "title": "Munka összekapcsolása",
+    "label": "Munka",
+    "search": "Keresés név, forrás vagy elem szerint",
+    "onlySelected": "Csak a kijelölt elemek ({{count}})",
+    "empty": "Ebben a projektben még nincsenek munkák.",
+    "noMatch": "Nincs találat.",
+    "newHere": "Új ebben a költségvetésben",
+    "fromModel": "A modellkapcsolatot követi",
+    "elements": "Elemek ({{count}})",
+    "planning": "Ütemterv",
+    "items": "Tételek",
+    "part": "Csak ennek a munkának egy része",
+    "replaces": "Ez felváltja a jelenlegi kapcsolatot: {{names}}",
+    "add": "Új munka",
+    "name": "Név",
+    "unlink": "Munka kapcsolatának bontása"
   }
 }

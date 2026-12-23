@@ -375,5 +375,23 @@
       "cone": "Kartio",
       "sphere": "Pallo"
     }
+  },
+  "work": {
+    "title": "Linkitä työ",
+    "label": "Työ",
+    "search": "Hae nimellä, lähteellä tai rakennusosalla",
+    "onlySelected": "Vain valitut rakennusosat ({{count}})",
+    "empty": "Tässä projektissa ei ole vielä töitä.",
+    "noMatch": "Mitään ei löytynyt.",
+    "newHere": "Uusi tässä kustannusarviossa",
+    "fromModel": "Seuraa mallin linkitystä",
+    "elements": "Rakennusosat ({{count}})",
+    "planning": "Aikataulu",
+    "items": "Nimikkeet",
+    "part": "Vain osa tästä työstä",
+    "replaces": "Tämä korvaa nykyisen linkityksen: {{names}}",
+    "add": "Uusi työ",
+    "name": "Nimi",
+    "unlink": "Poista työn linkitys"
   }
 }

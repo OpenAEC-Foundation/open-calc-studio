@@ -375,5 +375,23 @@
       "cone": "圆锥",
       "sphere": "球"
     }
+  },
+  "work": {
+    "title": "关联作业",
+    "label": "作业",
+    "search": "按名称、来源或构件搜索",
+    "onlySelected": "仅所选构件（{{count}}）",
+    "empty": "此项目还没有作业。",
+    "noMatch": "未找到任何内容。",
+    "newHere": "本预算中新建",
+    "fromModel": "跟随模型关联",
+    "elements": "构件（{{count}}）",
+    "planning": "进度计划",
+    "items": "清单项",
+    "part": "仅此作业的一部分",
+    "replaces": "这将替换当前关联：{{names}}",
+    "add": "新建作业",
+    "name": "名称",
+    "unlink": "取消关联作业"
   }
 }

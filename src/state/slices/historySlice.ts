@@ -1,7 +1,8 @@
 import type { StateCreator } from 'zustand';
-import type { Branch, CostItem } from '@/types/costModel';
+import type { Branch, CostItem, CostSchedule, DocumentTab, SharedWork } from '@/types/costModel';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { activeLibrariesOf, priceCountryOf } from '@/services/pricing/priceLibraries';
+import { isInFile } from '@/services/ifcx/projectWorks';
 
 interface HistoryEntry {
   /**
@@ -40,9 +41,26 @@ interface HistoryEntry {
   branchesEnabled?: boolean;
   /** Gekozen variant vóór deze stap; alleen gezet als de stap varianten wijzigt (#236). `null` = geen keuze, alles samen. */
   activeBranchId?: string | null;
+  /**
+   * De gedeelde werkzaamheden vóór deze stap (#249); alleen gezet als de stap er een toevoegt. `null` = er was niets.
+   * @internal
+   */
+  ifcx?: CostSchedule['ifcx'] | null;
 }
 
-type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'measurementDecimals' | 'branches' | 'branchesEnabled' | 'activeBranchId'>;
+type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'measurementDecimals' | 'branches' | 'branchesEnabled' | 'activeBranchId' | 'ifcx'>;
+
+/**
+ * De werkzaamheden van vóór of na een stap. Wat al in het bestand staat blijft: een planning kan er
+ * intussen naar verwijzen.
+ */
+function worksBack(state: any, wanted: CostSchedule['ifcx'] | null): CostSchedule['ifcx'] {
+  const works = wanted?.works ?? [];
+  const file = (state.documents as DocumentTab[] | undefined)?.find((doc) => doc.id === state.activeDocumentId)?.ifcxSource?.text;
+  const saved = ((state.schedule?.ifcx?.works ?? []) as SharedWork[])
+    .filter((work) => !works.some((other) => other.path === work.path) && isInFile(file, work.path));
+  return saved.length > 0 ? { ...wanted, works: [...works, ...saved] } : wanted ?? undefined;
+}
 
 /**
  * Zet valuta en land van de prijsbibliotheek terug en geeft de huidige terug
@@ -75,6 +93,10 @@ function swapScheduleExtra(state: any, entry: HistoryEntry): ScheduleExtra {
     const next = list.some(branch => branch.id === wanted) ? wanted : null;
     if (next !== current || entry.activeBranchId !== undefined) { back.activeBranchId = current; restore.activeBranchId = next ?? undefined; }
   }
+  if (entry.ifcx !== undefined) {
+    back.ifcx = state.schedule?.ifcx ?? null;
+    restore.ifcx = worksBack(state, entry.ifcx);
+  }
   // '' in de stap = geen land; in het schema staat dan niets.
   const country = entry.country !== undefined ? { country: entry.country || undefined } : {};
   if (entry.country !== undefined) back.country = typeof state.schedule?.country === 'string' ? state.schedule.country : '';
@@ -93,6 +115,7 @@ function definedExtra(extra: ScheduleExtra | undefined): ScheduleExtra {
   if (extra?.branches !== undefined) out.branches = extra.branches ? [...extra.branches] : null;
   if (extra?.branchesEnabled !== undefined) out.branchesEnabled = extra.branchesEnabled;
   if (extra?.activeBranchId !== undefined) out.activeBranchId = extra.activeBranchId;
+  if (extra?.ifcx !== undefined) out.ifcx = extra.ifcx;
   return out;
 }
 

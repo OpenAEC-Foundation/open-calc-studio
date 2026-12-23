@@ -375,5 +375,23 @@
       "cone": "Kužel",
       "sphere": "Koule"
     }
+  },
+  "work": {
+    "title": "Propojit činnost",
+    "label": "Činnost",
+    "search": "Hledat podle názvu, zdroje nebo prvku",
+    "onlySelected": "Pouze vybrané prvky ({{count}})",
+    "empty": "Tento projekt zatím nemá žádné činnosti.",
+    "noMatch": "Nic nebylo nalezeno.",
+    "newHere": "Nová v tomto rozpočtu",
+    "fromModel": "Řídí se vazbou na model",
+    "elements": "Prvky ({{count}})",
+    "planning": "Harmonogram",
+    "items": "Položky",
+    "part": "Pouze část této činnosti",
+    "replaces": "Tím se nahradí současná vazba: {{names}}",
+    "add": "Nová činnost",
+    "name": "Název",
+    "unlink": "Zrušit vazbu na činnost"
   }
 }

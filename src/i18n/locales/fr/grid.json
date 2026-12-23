@@ -375,5 +375,23 @@
       "cone": "Cône",
       "sphere": "Sphère"
     }
+  },
+  "work": {
+    "title": "Lier une activité",
+    "label": "Activité",
+    "search": "Rechercher par nom, source ou élément",
+    "onlySelected": "Éléments sélectionnés uniquement ({{count}})",
+    "empty": "Ce projet ne contient pas encore d'activités.",
+    "noMatch": "Aucun résultat.",
+    "newHere": "Nouveau dans ce devis",
+    "fromModel": "Suit le lien avec la maquette",
+    "elements": "Éléments ({{count}})",
+    "planning": "Planning",
+    "items": "Postes",
+    "part": "Une partie de cette activité seulement",
+    "replaces": "Ceci remplace le lien actuel : {{names}}",
+    "add": "Nouvelle activité",
+    "name": "Nom",
+    "unlink": "Dissocier l'activité"
   }
 }

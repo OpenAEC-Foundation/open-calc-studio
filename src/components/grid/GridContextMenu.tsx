@@ -20,9 +20,10 @@ interface Props {
   onClose: () => void;
   onExcelLink?: (item: import('@/types/costModel').CostItem) => void;
   onQuantityLink?: (item: import('@/types/costModel').CostItem) => void;
+  onLinkWork?: (item: import('@/types/costModel').CostItem) => void;
 }
 
-export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClose, onExcelLink, onQuantityLink }) => {
+export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClose, onExcelLink, onQuantityLink, onLinkWork }) => {
   const { t, i18n } = useTranslation();
   const menuRef = useRef<HTMLDivElement>(null);
   const {
@@ -256,6 +257,10 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
       { label: '-' },
       { label: t('grid:contextMenu.linkQuantity'), action: handleQuantityLink },
       ...(hasQuantityLink ? [{ label: t('grid:contextMenu.removeQuantityLink'), action: handleRemoveQuantityLink }] : []),
+    ] : []),
+    ...(item.rowType === 'begrotingspost' && onLinkWork ? [
+      { label: '-' },
+      { label: `${t('grid:work.title')}...`, action: () => { onLinkWork(item); onClose(); } },
     ] : []),
     ...(measurementsHere ? [
       { label: '-' },

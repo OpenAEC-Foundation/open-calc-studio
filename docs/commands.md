@@ -183,6 +183,15 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `quantity.linkCell` | rowId, sheetId, cell | Let a row take its quantity from a cell of a spreadsheet and stay linked to it. review.list shows when the cell has another value later; linking again takes it over. Not for a row with measurement lines. |
 | `quantity.unlink` | rowId | Cut the link between a row and the source of its quantity. The quantity stays. |
 
+## work
+
+| Command | Parameters | What |
+|---|---|---|
+| `work.list` | search?, limit?, offset? | The works of the project: a job such as driving six piles, that an item prices and one or more tasks of a planning carry out. Each with the building elements it is about, the tasks in the opened IFCX file and the rows that refer to it. source: file (it is in the file), new (added since), model (made by itself for an item that is linked to a model). |
+| `work.add` | name, rowId? | Add a work, when work.list does not have it. With rowId that item is linked to it, in place of the link it had, and the work gets the elements of the model that the item is linked to. Returns the id, which never changes, so that a planning can refer to it. |
+| `work.link` | rowId, workId, elements? | Link an item to a work, in place of the link it had. It is about the whole work, however many tasks that is spread over; elements only for an item that prices a part of it. |
+| `work.unlink` | rowId, workId? | Cut the link between an item and its work, or without workId all of them. The work and its tasks stay. |
+
 ## drawing
 
 | Command | Parameters | What |

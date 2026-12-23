@@ -375,5 +375,23 @@
       "cone": "Cono",
       "sphere": "Sfera"
     }
+  },
+  "work": {
+    "title": "Collega attività",
+    "label": "Attività",
+    "search": "Cerca per nome, origine o elemento",
+    "onlySelected": "Solo elementi selezionati ({{count}})",
+    "empty": "Questo progetto non ha ancora attività.",
+    "noMatch": "Nessun risultato.",
+    "newHere": "Nuova in questo computo",
+    "fromModel": "Segue il collegamento al modello",
+    "elements": "Elementi ({{count}})",
+    "planning": "Programma lavori",
+    "items": "Voci",
+    "part": "Solo una parte di questa attività",
+    "replaces": "Questo sostituisce il collegamento attuale: {{names}}",
+    "add": "Nuova attività",
+    "name": "Nome",
+    "unlink": "Scollega attività"
   }
 }

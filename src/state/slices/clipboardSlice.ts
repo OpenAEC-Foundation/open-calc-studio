@@ -1,6 +1,6 @@
 import type { StateCreator } from 'zustand';
 import i18next from 'i18next';
-import type { CostItem, DocumentTab } from '@/types/costModel';
+import type { CostItem, DocumentTab, SharedWork } from '@/types/costModel';
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
 import { isFooterRow } from '@/services/grid/gridRows';
 import { generateIfcGuid } from '@/services/ifc/ifcHelpers';
@@ -171,6 +171,15 @@ export const createClipboardSlice: StateCreator<ClipboardSlice> = (set, get) => 
     // Meetregels die naar een mee gekopieerde post verwijzen (#45): naar de kopie.
     for (const item of cloned) {
       if (item.measurementLines) item.measurementLines = remapPostReferences(item.measurementLines, idMap);
+    }
+
+    // Een werkzaamheid hoort bij dit project (#249). In een ander project bestaat ze niet: daar vervalt de koppeling.
+    const works = new Set<string>([...(state.schedule?.ifcx?.works ?? []).map((work: SharedWork) => work.path),
+      ...(items as CostItem[]).flatMap(item => (item.workReferences ?? []).map(reference => reference.work))]);
+    for (const item of cloned) {
+      if (!item.workReferences) continue;
+      const known = item.workReferences.filter(reference => works.has(reference.work));
+      if (known.length) item.workReferences = known; else delete item.workReferences;
     }
 
     // Children travel along under their cloned parent; each top row gets the

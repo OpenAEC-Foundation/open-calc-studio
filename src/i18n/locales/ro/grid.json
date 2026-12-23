@@ -375,5 +375,23 @@
       "cone": "Con",
       "sphere": "Sferă"
     }
+  },
+  "work": {
+    "title": "Legare lucrare",
+    "label": "Lucrare",
+    "search": "Căutare după nume, sursă sau element",
+    "onlySelected": "Doar elementele selectate ({{count}})",
+    "empty": "Acest proiect nu are încă lucrări.",
+    "noMatch": "Nu s-a găsit nimic.",
+    "newHere": "Nouă în acest deviz",
+    "fromModel": "Urmează legătura cu modelul",
+    "elements": "Elemente ({{count}})",
+    "planning": "Planificare",
+    "items": "Articole",
+    "part": "Doar o parte din această lucrare",
+    "replaces": "Aceasta înlocuiește legătura actuală: {{names}}",
+    "add": "Lucrare nouă",
+    "name": "Nume",
+    "unlink": "Desfacere legătură cu lucrarea"
   }
 }

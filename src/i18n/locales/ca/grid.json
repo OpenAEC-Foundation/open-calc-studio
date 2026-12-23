@@ -375,5 +375,23 @@
       "cone": "Con",
       "sphere": "Esfera"
     }
+  },
+  "work": {
+    "title": "Enllaça una activitat",
+    "label": "Activitat",
+    "search": "Cerca per nom, origen o element",
+    "onlySelected": "Només els elements seleccionats ({{count}})",
+    "empty": "Aquest projecte encara no té activitats.",
+    "noMatch": "No s'ha trobat res.",
+    "newHere": "Nova en aquest pressupost",
+    "fromModel": "Segueix l'enllaç amb el model",
+    "elements": "Elements ({{count}})",
+    "planning": "Planificació",
+    "items": "Partides",
+    "part": "Només una part d'aquesta activitat",
+    "replaces": "Això substitueix l'enllaç actual: {{names}}",
+    "add": "Activitat nova",
+    "name": "Nom",
+    "unlink": "Desenllaça l'activitat"
   }
 }

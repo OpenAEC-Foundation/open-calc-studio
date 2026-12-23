@@ -375,5 +375,23 @@
       "cone": "Kegle",
       "sphere": "Kugle"
     }
+  },
+  "work": {
+    "title": "Forbind aktivitet",
+    "label": "Aktivitet",
+    "search": "Søg efter navn, kilde eller bygningsdel",
+    "onlySelected": "Kun valgte bygningsdele ({{count}})",
+    "empty": "Dette projekt har endnu ingen aktiviteter.",
+    "noMatch": "Intet fundet.",
+    "newHere": "Ny i denne kalkulation",
+    "fromModel": "Følger modelforbindelsen",
+    "elements": "Bygningsdele ({{count}})",
+    "planning": "Tidsplan",
+    "items": "Poster",
+    "part": "Kun en del af denne aktivitet",
+    "replaces": "Dette erstatter den nuværende forbindelse: {{names}}",
+    "add": "Ny aktivitet",
+    "name": "Navn",
+    "unlink": "Fjern forbindelse til aktivitet"
   }
 }

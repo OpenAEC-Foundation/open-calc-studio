@@ -62,6 +62,8 @@ class Merge {
   /** Alle paden in het bestand, en die van knopen die in hun geheel weggaan. */
   private paths = new Set<unknown>();
   private gone = new Set<unknown>();
+  /** Werken die Calc niet meer schrijft, maar waar een taak nog naar verwijst (#249). */
+  private kept = new Set<unknown>();
   constructor(readonly text: string, readonly mode: MergeOptions['complete']) { this.eol = eolOf(text); }
 
   raw(v: { from: number; to: number }): string { return this.text.slice(v.from, v.to); }
@@ -180,7 +182,7 @@ class Merge {
           if (name === 'children') {
             const target = this.parse(member.value);
             const [wasNamed, isNamed] = typeof target === 'string' ? [before.get(target), now.get(target)] : [];
-            if (isNamed === undefined && (wasNamed !== undefined || this.gone.has(target))) continue;
+            if (isNamed === undefined && !this.kept.has(target) && (wasNamed !== undefined || this.gone.has(target))) continue;
             // De gebruiker gaf de regel een andere code: dan ook een andere naam, als die vrij is.
             if (isNamed !== undefined && wasNamed !== undefined && wasNamed !== isNamed && wasNamed === member.key && !this.taken(content, isNamed)) {
               kept.push({ old, text: `${JSON.stringify(isNamed)}${this.text.slice(this.keyEnd(member), member.value.to)}` });
@@ -248,6 +250,17 @@ class Merge {
     return rebuild(this.text, node, parts);
   }
 
+  /** De werken waar een knoop van andere software naar verwijst, zoals een taak uit de planning. */
+  private worksOfOthers(theirs: RawArray): Set<unknown> {
+    return new Set(theirs.items.flatMap((node): unknown[] => {
+      const attributes = node.kind === 'object' ? this.last(node, 'attributes')?.value : undefined;
+      if (attributes?.kind !== 'object' || attributes.members.some((m) => isCalcKey(m.key))) return [];
+      const references = this.last(attributes, ITEM_WORK.key)?.value;
+      const list = references && this.parse(references);
+      return Array.isArray(list) ? list.map((reference) => own(reference, 'work')) : [];
+    }));
+  }
+
   data(theirs: RawArray, known: IfcxNode[], ours: IfcxNode[]): string {
     const before = new Map(known.map((n) => [n.path, n]));
     const now = new Map(ours.map((n) => [n.path, n]));
@@ -259,6 +272,7 @@ class Merge {
     const groups = new Map<string, number[]>();
     paths.forEach((path, i) => { if (typeof path === 'string' && (before.has(path) || now.has(path))) groups.set(path, [...(groups.get(path) ?? []), i]); });
     this.paths = new Set(paths);
+    const used = this.worksOfOthers(theirs);
     const texts = new Map<number, string | null>();
     // Eerst wat weggaat: een verwijzing naar een knoop die er niet meer is, gaat dan ook weg.
     for (const removed of [true, false]) for (const [path, places] of groups) {
@@ -266,6 +280,7 @@ class Merge {
       if (!is !== removed) continue;
       // Een object uit een model is van iedereen: Calc zet het erbij, maar verandert of wist het niet.
       if ((!was && !isCalcNode(is)) || (!is && !isCalcNode(was) && !(WORK_KEY in was!.attributes))) continue;
+      if (!is && !isCalcNode(was) && used.has(path)) { this.kept.add(path); continue; }
       const written = this.node(places.map((i) => theirs.items[i] as RawObject), was, is);
       places.forEach((i, n) => texts.set(i, written[n]));
       if (written.every((text) => text === null)) this.gone.add(path);
