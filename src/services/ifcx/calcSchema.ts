@@ -66,12 +66,6 @@ const resourceKind = choice<ResourceType>({
   arbeid: 'labour', materiaal: 'material', materieel: 'equipment', onderaannemer: 'subcontractor', overig: 'other',
 });
 
-/** `material` en `materiaal` zijn dezelfde soort; de eerste is de naam in het schema. */
-export const sameResourceKind = (a: unknown, b: unknown): boolean => {
-  const name = (v: unknown) => (typeof v === 'string' ? resourceKind.write(v as ResourceType, undefined as never) : undefined);
-  return name(a) !== undefined && name(a) === name(b);
-};
-
 const item = attribute<CostItem>();
 
 const itemCore = item('openaec::calc::estimateLine', {
@@ -664,9 +658,6 @@ export const COMPANY = nodeValue('openaec::calc::company', object<CompanyInfo>('
   phone: defaulted('phone', text, ''),
   fax: defaulted('fax', text, ''),
   email: defaulted('email', text, ''),
-  kvk: optional('registrationNumber', text),
-  btw: optional('vatNumber', text),
-  iban: optional('iban', text),
   logoLeft: defaulted('logoLeftDataUrl', logo, ''),
   logoRight: defaulted('logoRightDataUrl', logo, ''),
 }));

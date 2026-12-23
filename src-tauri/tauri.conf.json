@@ -53,20 +53,11 @@
     "fileAssociations": [
       {
         "ext": [
-          "ifcx"
-        ],
-        "name": "IFCX",
-        "description": "IFCX-bestand (IFC5)",
-        "role": "Editor",
-        "mimeType": "application/x-ifcx"
-      },
-      {
-        "ext": [
           "ifcCalc"
         ],
         "name": "Open Calc Studio begroting",
-        "description": "Oudere Open Calc Studio-begroting (alleen openen)",
-        "role": "Viewer",
+        "description": "Open Calc Studio begrotingsbestand",
+        "role": "Editor",
         "mimeType": "application/x-ifccalc"
       },
       {

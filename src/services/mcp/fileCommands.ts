@@ -3,14 +3,13 @@ import { openImportResult, openProjectJson, projectFromIfcx } from '@/services/f
 import { importBudget } from '@/lib/importers';
 import { serializeProject } from '@/services/file/fileService';
 import { fileContentFor } from '@/services/ifcx/ifcxFile';
-import { isOwnFile } from '@/services/file/ownFormat';
 import { libraryForFile } from '@/services/pricing/priceLibraries';
 export async function fileCommand(action:string,p:Record<string,unknown>) {
  const s=useAppStore.getState();
  if(action==='import') {
   if(typeof p.fileName!=='string'||typeof p.dataBase64!=='string')throw Error('fileName and dataBase64 are required.');
   const data=Uint8Array.from(atob(p.dataBase64),c=>c.charCodeAt(0));const text=new TextDecoder().decode(data);
-  if(isOwnFile(p.fileName)) {
+  if(/\.(ifccalc|ocs|ifcx|json)$/i.test(p.fileName)) {
    let warnings:string[]|undefined;
    const documentId=openProjectJson(text,p.fileName,null,result=>{warnings=result.warnings;});
    return {documentId,...(warnings?{warnings}:{})};

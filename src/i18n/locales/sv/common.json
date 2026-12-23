@@ -1081,8 +1081,7 @@
       "openFailed": "Filen kan inte öppnas: {{error}}",
       "reading": "Läser in {{name}}…",
       "ifcxNoEstimate": "Det finns ingen kalkyl i filen ännu. Det du gör sparas i den, och allt som redan finns i filen blir kvar.",
-      "ifcxNotKept": "Inte sparat: dessa data skulle gå förlorade i .ifcx-filen: {{fields}}. Ingen fil har ändrats.",
-      "ifcxNameOnly": "En kalkyl sparas som en .ifcx-fil. Välj ett namn som slutar på .ifcx.",
+      "ifcxNotKept": "Inte sparat: data från annan programvara i den här .ifcx-filen skulle gå förlorade. Använd Spara som och välj .ifcCalc.",
       "ifcxIncomplete": "Den här IFCX-filen är ofullständig: den innehåller delar av en kalkyl, men inte själva kalkylen.",
       "ifcxChanged": "Inte sparat: ett annat program har ändrat kalkylen i den här filen efter att du öppnade den. Spara din version under ett annat namn."
     },

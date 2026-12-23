@@ -9,7 +9,7 @@ import { parseTakeoff } from '@/services/ifc/ifcTakeoff';
 import { compareIfcRevisions } from '@/services/revisions/ifcRevisions';
 import type { CostItem, ResourceLibraryItem } from '@/types/costModel';
 
-const sample = deserializeProject(readFileSync('test/fixtures/legacy/voorbeeld.ifcCalc', 'utf8'));
+const sample = deserializeProject(readFileSync('public/data/voorbeeld.ifcCalc', 'utf8'));
 const rowTemplate = sample.items.find(item => item.rowType === 'regel')!, chapterTemplate = sample.items.find(item => item.rowType === 'chapter')!;
 const results: unknown[] = [];
 const mb = (bytes: number) => Math.round(bytes / 1024 / 1024 * 10) / 10;

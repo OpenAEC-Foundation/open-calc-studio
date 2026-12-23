@@ -1081,8 +1081,7 @@
       "openFailed": "无法打开文件：{{error}}",
       "reading": "正在读取 {{name}}…",
       "ifcxNoEstimate": "此文件中还没有预算。您创建的内容将保存在其中，文件中已有的内容全部保留。",
-      "ifcxNotKept": "未保存：以下数据将在 .ifcx 文件中丢失：{{fields}}。未更改任何文件。",
-      "ifcxNameOnly": "预算保存为 .ifcx 文件。请选择以 .ifcx 结尾的名称。",
+      "ifcxNotKept": "未保存：此 .ifcx 文件中其他软件的数据将会丢失。请使用“另存为”并选择 .ifcCalc。",
       "ifcxIncomplete": "此 IFCX 文件不完整：包含预算的部分内容，但没有预算本身。",
       "ifcxChanged": "未保存：在您打开此文件后，其他程序更改了其中的预算。请用其他名称保存您的版本。"
     },

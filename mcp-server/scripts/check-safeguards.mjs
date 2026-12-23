@@ -19,10 +19,10 @@ const call = async (name, args = {}) => {
 const act = (action, params = {}) => call('app_action', { action, params });
 const created = new Set();
 try {
-  const project = JSON.parse(await readFile(join(root, 'test/fixtures/legacy/voorbeeld.ifcCalc'), 'utf8'));
+  const project = JSON.parse(await readFile(join(root, 'public/data/voorbeeld.ifcCalc'), 'utf8'));
   const row = project.items.find(item => item.rowType === 'regel');
   Object.assign(row, { description: 'Safeguard brick', unit: 'st', quantity: 2, normQuantity: 1, normFactor: 1, normDivisor: 1, normUnitPrice: 10, materialPrice: null, laborPrice: null, tariefGroep: null, resourceLibraryId: 'owned:brick', priceOrigin: { itemId: 'owned:brick', catalogueId: 'owned', catalogueVersion: '1', source: 'Synthetic owned catalogue', priceDate: '2026-10-30', currency: project.schedule.currency, unit: 'st', price: 10, appliedAt: new Date().toISOString(), locked: false } });
-  const first = (await act('openProject', { json: JSON.stringify(project), fileName: 'Safeguard A', filePath: '/tmp/do-not-overwrite.ifcx' })).documentId;
+  const first = (await act('openProject', { json: JSON.stringify(project), fileName: 'Safeguard A', filePath: '/tmp/do-not-overwrite.ifcCalc' })).documentId;
   created.add(first);
   const proposal = await act('pricing.preview', { catalogue: { id: 'owned', version: '2', currency: project.schedule.currency, resources: [{ id: 'brick', unit: 'st', defaultUnitPrice: 12, source: 'Synthetic owned catalogue', priceDate: '2026-10-30' }] } });
   assert.equal(proposal.rows.find(r => r.itemId === row.id).status, 'changed');

@@ -212,7 +212,7 @@ async function voerUit(v) {
       // de mapregel `extensies`, code extensie_niet_toegestaan).
       const reden = ongeldigeNaam(naam);
       if (reden) throw fout(`Ongeldige naam: ${reden}`, 'ongeldige_naam');
-      if (!/\.ifcx$/i.test(naam)) throw fout('In de map Begrotingen zijn alleen deze bestandssoorten toegestaan: .ifcx', 'extensie_niet_toegestaan');
+      if (!/\.ifcCalc$/i.test(naam)) throw fout('In de map Begrotingen zijn alleen deze bestandssoorten toegestaan: .ifcCalc', 'extensie_niet_toegestaan');
       const definitief = vrijeNaam(naam);
       const id = nieuwId();
       const bytes = new Uint8Array(v.bytes);

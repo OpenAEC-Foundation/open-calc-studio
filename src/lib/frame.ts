@@ -1,6 +1,5 @@
 // Each document runs this entry in its own JavaScript realm.
 import { mount, useOpenCalcStore, openImportResult, openProjectJson } from './index';
-import { isOwnFile } from '../services/file/ownFormat';
 import type { ImportResult } from './importers';
 import type { MountedOpenCalcStudio } from './index';
 const protocol = 'open-calc-studio/v1';
@@ -38,7 +37,7 @@ window.addEventListener('message', async (event) => {
       const { importBudget } = await import('./importers');
       const { data, fileName } = message.payload;
       let result: ImportResult | undefined;
-      if (isOwnFile(fileName)) {
+      if (/\.(ifcx|ifccalc|ocs|json)$/i.test(fileName)) {
         // A whole project, including what other software put in an .ifcx (#235).
         openProjectJson(new TextDecoder('utf-8', { ignoreBOM: true }).decode(data), fileName, null, (report) => { result = report; });
       } else {
@@ -49,8 +48,6 @@ window.addEventListener('message', async (event) => {
       send('reply', { warnings: result?.warnings ?? [], ...(result?.cellDiagnostics ? { cellDiagnostics: result.cellDiagnostics } : {}) }, message.id);
     } else if (message.type === 'export' && instance) {
       send('reply', instance.getProjectJson(), message.id);
-    } else if (message.type === 'exportIfcx' && instance) {
-      send('reply', instance.getProjectIfcx(), message.id);
     }
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);

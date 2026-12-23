@@ -130,7 +130,7 @@ class Names {
   private used = new Set<string>();
   readonly children: [string, string][] = [];
   add(preferred: string, path: string) {
-    let base = String(preferred).replace(/[^a-zA-Z0-9_\-. ]/g, '').trim() || 'item';
+    let base = preferred.replace(/[^a-zA-Z0-9_\-. ]/g, '').trim() || 'item';
     // Een heel getal als sleutel zet JavaScript vooraan, en `__proto__` verdwijnt: beide niet als naam.
     if (/^(\d+|__.*)$/.test(base)) base = `item ${base}`;
     let name = base;
@@ -202,7 +202,7 @@ class Writer {
       const label = itemLabel(item);
       if (estimates) attributes['bsi::ifc::class'] = ifcClass('IfcCostItem');
       if (label) attributes['openaec::label'] = label;
-      attributes[NAME_KEY] = String(item.code ?? '');
+      attributes[NAME_KEY] = item.code ?? '';
       attributes[DESCRIPTION_KEY] = item.description ?? '';
       // Dezelfde GlobalId als in de IFC-export; een ongeldige zegt een andere tool niets.
       const ifcGuid = toIfcGlobalId(item.ifcGuid);
