@@ -67,8 +67,10 @@ stand van `main` op die datum.
     opdracht `file.export` met formaat `wpcalc` (`fileCommands.ts`) geeft die melding nog niet terug. — S
 
 280. **.calc-import: van twee opslagen van dezelfde soort telt alleen de eerste.** Geldt voor een bestand dat niet
-    uit onze eigen export komt. De import meldt nu elke weggelaten opslag, ook een met "totaal" in het label
-    (`staartLabelWarnings` in `wpcalcImporter.ts`). Wat er met dubbele soorten moet, is een productvraag. — B
+    uit onze eigen export komt. De import meldt nu elke weggelaten opslag, ook een met "totaal" in het label als
+    die een percentage heeft (`staartLabelWarnings` in `wpcalcImporter.ts`). Een vast bedrag met "totaal" in het
+    label is niet van een totaalregel te onderscheiden en geeft geen melding. Wat er met dubbele soorten moet, is
+    een productvraag. — B
 
 ## Documenten, tabbladen, versies en herstel
 
