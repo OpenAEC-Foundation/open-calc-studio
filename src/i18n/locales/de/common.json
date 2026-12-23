@@ -232,7 +232,16 @@
     "clearSelection": "Auswahl aufheben",
     "shown": "{{from}}–{{to}} von {{count}} Ergebnissen · {{total}} Modellelemente",
     "previousPage": "Vorherige Seite",
-    "nextPage": "Nächste Seite"
+    "nextPage": "Nächste Seite",
+    "filterType": "IFC-Typ",
+    "allTypes": "Alle IFC-Typen",
+    "filterLink": "Verknüpfte Position",
+    "allLinks": "Verknüpft oder nicht",
+    "unlinkedCount": "Noch nicht verknüpft ({{n}})",
+    "clearFilters": "Filter zurücksetzen",
+    "goToItem": "Zu {{item}} in der Kalkulation",
+    "itemWithoutNumber": "Position ohne Nummer",
+    "rowHidden": "Diese Position ist in der aktuellen Ansicht der Kalkulation nicht sichtbar."
   },
   "ifcxFolder": {
     "rootFolder": "/ (Stammordner)",

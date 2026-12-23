@@ -232,7 +232,16 @@
     "clearSelection": "Bỏ chọn",
     "shown": "{{from}}–{{to}} trong {{count}} kết quả · {{total}} phần tử mô hình",
     "previousPage": "Trang trước",
-    "nextPage": "Trang sau"
+    "nextPage": "Trang sau",
+    "filterType": "Loại IFC",
+    "allTypes": "Tất cả loại IFC",
+    "filterLink": "Dòng đã liên kết",
+    "allLinks": "Đã liên kết hay chưa",
+    "unlinkedCount": "Chưa liên kết ({{n}})",
+    "clearFilters": "Xóa bộ lọc",
+    "goToItem": "Đến {{item}} trong dự toán",
+    "itemWithoutNumber": "Dòng không có số",
+    "rowHidden": "Dòng này không hiển thị trong chế độ xem dự toán hiện tại."
   },
   "ifcxFolder": {
     "rootFolder": "/ (thư mục gốc)",

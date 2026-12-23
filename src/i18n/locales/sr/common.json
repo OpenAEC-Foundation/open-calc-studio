@@ -232,7 +232,16 @@
     "clearSelection": "Поништи избор",
     "shown": "{{from}}–{{to}} од {{count}} резултата · {{total}} елемената модела",
     "previousPage": "Претходна страна",
-    "nextPage": "Следећа страна"
+    "nextPage": "Следећа страна",
+    "filterType": "IFC тип",
+    "allTypes": "Сви IFC типови",
+    "filterLink": "Повезана ставка",
+    "allLinks": "Повезане или не",
+    "unlinkedCount": "Још неповезане ({{n}})",
+    "clearFilters": "Обриши филтере",
+    "goToItem": "Иди на {{item}} у предрачуну",
+    "itemWithoutNumber": "Ставка без броја",
+    "rowHidden": "Ова ставка није видљива у тренутном приказу предрачуна."
   },
   "ifcxFolder": {
     "rootFolder": "/ (коренска фасцикла)",

@@ -232,7 +232,16 @@
     "clearSelection": "Limpar a seleção",
     "shown": "{{from}}–{{to}} de {{count}} resultados · {{total}} elementos do modelo",
     "previousPage": "Página anterior",
-    "nextPage": "Página seguinte"
+    "nextPage": "Página seguinte",
+    "filterType": "Tipo IFC",
+    "allTypes": "Todos os tipos IFC",
+    "filterLink": "Linha vinculada",
+    "allLinks": "Vinculados ou não",
+    "unlinkedCount": "Ainda não vinculados ({{n}})",
+    "clearFilters": "Limpar filtros",
+    "goToItem": "Ir para {{item}} no orçamento",
+    "itemWithoutNumber": "Linha sem número",
+    "rowHidden": "Esta linha não está visível na vista atual do orçamento."
   },
   "ifcxFolder": {
     "rootFolder": "/ (pasta raiz)",

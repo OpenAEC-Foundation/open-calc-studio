@@ -234,7 +234,16 @@
     "clearSelection": "ניקוי הבחירה",
     "shown": "{{from}}–{{to}} מתוך {{count}} תוצאות · {{total}} רכיבי מודל",
     "previousPage": "העמוד הקודם",
-    "nextPage": "העמוד הבא"
+    "nextPage": "העמוד הבא",
+    "filterType": "סוג IFC",
+    "allTypes": "כל סוגי IFC",
+    "filterLink": "שורה מקושרת",
+    "allLinks": "מקושר או לא",
+    "unlinkedCount": "עדיין לא מקושר ({{n}})",
+    "clearFilters": "ניקוי מסננים",
+    "goToItem": "מעבר אל {{item}} באומדן",
+    "itemWithoutNumber": "שורה ללא מספר",
+    "rowHidden": "שורה זו אינה גלויה בתצוגה הנוכחית של האומדן."
   },
   "ifcxFolder": {
     "rootFolder": "/ (תיקיית השורש)",

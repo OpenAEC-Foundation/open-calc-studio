@@ -232,7 +232,16 @@
     "clearSelection": "انتخاب صاف کریں",
     "shown": "{{count}} نتائج میں سے {{from}}–{{to}} · ماڈل کے {{total}} عناصر",
     "previousPage": "پچھلا صفحہ",
-    "nextPage": "اگلا صفحہ"
+    "nextPage": "اگلا صفحہ",
+    "filterType": "IFC قسم",
+    "allTypes": "تمام IFC اقسام",
+    "filterLink": "منسلک سطر",
+    "allLinks": "منسلک یا نہیں",
+    "unlinkedCount": "ابھی منسلک نہیں ({{n}})",
+    "clearFilters": "فلٹر صاف کریں",
+    "goToItem": "تخمینے میں {{item}} پر جائیں",
+    "itemWithoutNumber": "بغیر نمبر سطر",
+    "rowHidden": "یہ سطر تخمینے کے موجودہ منظر میں نظر نہیں آتی۔"
   },
   "ifcxFolder": {
     "rootFolder": "/ (بنیادی فولڈر)",

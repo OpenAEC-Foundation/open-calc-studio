@@ -232,7 +232,16 @@
     "clearSelection": "Opphev merking",
     "shown": "{{from}}–{{to}} av {{count}} resultater · {{total}} modellelementer",
     "previousPage": "Forrige side",
-    "nextPage": "Neste side"
+    "nextPage": "Neste side",
+    "filterType": "IFC-type",
+    "allTypes": "Alle IFC-typer",
+    "filterLink": "Koblet linje",
+    "allLinks": "Koblet eller ikke",
+    "unlinkedCount": "Ikke koblet ennå ({{n}})",
+    "clearFilters": "Fjern filtre",
+    "goToItem": "Gå til {{item}} i kalkylen",
+    "itemWithoutNumber": "Linje uten nummer",
+    "rowHidden": "Linjen er ikke synlig i gjeldende visning av kalkylen."
   },
   "ifcxFolder": {
     "rootFolder": "/ (rotmappe)",

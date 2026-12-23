@@ -232,7 +232,16 @@
     "clearSelection": "選択を解除",
     "shown": "{{count}} 件中 {{from}}–{{to}} 件 · モデル要素 {{total}} 件",
     "previousPage": "前のページ",
-    "nextPage": "次のページ"
+    "nextPage": "次のページ",
+    "filterType": "IFC タイプ",
+    "allTypes": "すべての IFC タイプ",
+    "filterLink": "リンク済みの行",
+    "allLinks": "リンクの有無を問わない",
+    "unlinkedCount": "未リンク ({{n}})",
+    "clearFilters": "フィルターをクリア",
+    "goToItem": "見積の {{item}} へ移動",
+    "itemWithoutNumber": "番号なしの行",
+    "rowHidden": "この行は現在の見積表示には表示されていません。"
   },
   "ifcxFolder": {
     "rootFolder": "/（ルートフォルダー）",

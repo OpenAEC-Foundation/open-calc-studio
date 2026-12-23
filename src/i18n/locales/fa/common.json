@@ -232,7 +232,16 @@
     "clearSelection": "پاک کردن انتخاب",
     "shown": "{{from}}–{{to}} از {{count}} نتیجه · {{total}} عنصر مدل",
     "previousPage": "صفحه قبلی",
-    "nextPage": "صفحه بعدی"
+    "nextPage": "صفحه بعدی",
+    "filterType": "نوع IFC",
+    "allTypes": "همه انواع IFC",
+    "filterLink": "ردیف پیوندشده",
+    "allLinks": "پیوندشده یا نه",
+    "unlinkedCount": "هنوز پیوند نشده ({{n}})",
+    "clearFilters": "پاک کردن فیلترها",
+    "goToItem": "رفتن به {{item}} در برآورد",
+    "itemWithoutNumber": "ردیف بدون شماره",
+    "rowHidden": "این ردیف در نمای فعلی برآورد دیده نمی‌شود."
   },
   "ifcxFolder": {
     "rootFolder": "/ (پوشه ریشه)",

@@ -232,7 +232,16 @@
     "clearSelection": "Poništi odabir",
     "shown": "{{from}}–{{to}} od {{count}} rezultata · {{total}} elemenata modela",
     "previousPage": "Prethodna stranica",
-    "nextPage": "Sljedeća stranica"
+    "nextPage": "Sljedeća stranica",
+    "filterType": "IFC tip",
+    "allTypes": "Svi IFC tipovi",
+    "filterLink": "Povezana stavka",
+    "allLinks": "Povezane ili ne",
+    "unlinkedCount": "Još nepovezane ({{n}})",
+    "clearFilters": "Očisti filtre",
+    "goToItem": "Idi na {{item}} u troškovniku",
+    "itemWithoutNumber": "Stavka bez broja",
+    "rowHidden": "Ova stavka nije vidljiva u trenutačnom prikazu troškovnika."
   },
   "ifcxFolder": {
     "rootFolder": "/ (korijenska mapa)",

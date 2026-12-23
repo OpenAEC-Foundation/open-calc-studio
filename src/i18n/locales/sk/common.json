@@ -234,7 +234,16 @@
     "clearSelection": "Zrušiť výber",
     "shown": "{{from}}–{{to}} z {{count}} výsledkov · {{total}} prvkov modelu",
     "previousPage": "Predchádzajúca strana",
-    "nextPage": "Ďalšia strana"
+    "nextPage": "Ďalšia strana",
+    "filterType": "Typ IFC",
+    "allTypes": "Všetky typy IFC",
+    "filterLink": "Prepojená položka",
+    "allLinks": "Prepojené aj neprepojené",
+    "unlinkedCount": "Zatiaľ neprepojené ({{n}})",
+    "clearFilters": "Zrušiť filtre",
+    "goToItem": "Prejsť na {{item}} v rozpočte",
+    "itemWithoutNumber": "Položka bez čísla",
+    "rowHidden": "Táto položka nie je v aktuálnom zobrazení rozpočtu viditeľná."
   },
   "ifcxFolder": {
     "rootFolder": "/ (koreňový priečinok)",

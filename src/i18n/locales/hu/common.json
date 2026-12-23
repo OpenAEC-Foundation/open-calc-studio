@@ -232,7 +232,16 @@
     "clearSelection": "Kijelölés törlése",
     "shown": "{{from}}–{{to}} / {{count}} találat · {{total}} modellelem",
     "previousPage": "Előző oldal",
-    "nextPage": "Következő oldal"
+    "nextPage": "Következő oldal",
+    "filterType": "IFC-típus",
+    "allTypes": "Minden IFC-típus",
+    "filterLink": "Kapcsolt tétel",
+    "allLinks": "Kapcsolt vagy nem",
+    "unlinkedCount": "Még nincs kapcsolva ({{n}})",
+    "clearFilters": "Szűrők törlése",
+    "goToItem": "Ugrás ide a költségvetésben: {{item}}",
+    "itemWithoutNumber": "Tétel szám nélkül",
+    "rowHidden": "Ez a tétel nem látható a költségvetés jelenlegi nézetében."
   },
   "ifcxFolder": {
     "rootFolder": "/ (gyökérmappa)",

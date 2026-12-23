@@ -232,7 +232,16 @@
     "clearSelection": "Kosongkan pilihan",
     "shown": "{{from}}–{{to}} dari {{count}} hasil · {{total}} elemen model",
     "previousPage": "Halaman sebelumnya",
-    "nextPage": "Halaman berikutnya"
+    "nextPage": "Halaman berikutnya",
+    "filterType": "Tipe IFC",
+    "allTypes": "Semua tipe IFC",
+    "filterLink": "Baris tertaut",
+    "allLinks": "Tertaut atau tidak",
+    "unlinkedCount": "Belum tertaut ({{n}})",
+    "clearFilters": "Hapus filter",
+    "goToItem": "Buka {{item}} di estimasi",
+    "itemWithoutNumber": "Baris tanpa nomor",
+    "rowHidden": "Baris ini tidak terlihat di tampilan estimasi saat ini."
   },
   "ifcxFolder": {
     "rootFolder": "/ (folder akar)",

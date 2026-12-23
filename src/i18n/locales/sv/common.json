@@ -232,7 +232,16 @@
     "clearSelection": "Rensa markering",
     "shown": "{{from}}–{{to}} av {{count}} resultat · {{total}} modellelement",
     "previousPage": "Föregående sida",
-    "nextPage": "Nästa sida"
+    "nextPage": "Nästa sida",
+    "filterType": "IFC-typ",
+    "allTypes": "Alla IFC-typer",
+    "filterLink": "Kopplad rad",
+    "allLinks": "Kopplad eller inte",
+    "unlinkedCount": "Ännu inte kopplade ({{n}})",
+    "clearFilters": "Rensa filter",
+    "goToItem": "Gå till {{item}} i kalkylen",
+    "itemWithoutNumber": "Rad utan nummer",
+    "rowHidden": "Raden syns inte i den aktuella vyn av kalkylen."
   },
   "ifcxFolder": {
     "rootFolder": "/ (rotmapp)",

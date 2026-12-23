@@ -232,7 +232,16 @@
     "clearSelection": "Seçimi temizle",
     "shown": "{{from}}–{{to}} / {{count}} sonuç · {{total}} model elemanı",
     "previousPage": "Önceki sayfa",
-    "nextPage": "Sonraki sayfa"
+    "nextPage": "Sonraki sayfa",
+    "filterType": "IFC türü",
+    "allTypes": "Tüm IFC türleri",
+    "filterLink": "Bağlı satır",
+    "allLinks": "Bağlı veya değil",
+    "unlinkedCount": "Henüz bağlanmamış ({{n}})",
+    "clearFilters": "Filtreleri temizle",
+    "goToItem": "Keşifte {{item}} satırına git",
+    "itemWithoutNumber": "Numarasız satır",
+    "rowHidden": "Bu satır keşfin mevcut görünümünde görünmüyor."
   },
   "ifcxFolder": {
     "rootFolder": "/ (kök klasör)",

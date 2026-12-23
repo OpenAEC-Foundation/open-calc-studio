@@ -232,7 +232,16 @@
     "clearSelection": "Kosongkan pilihan",
     "shown": "{{from}}–{{to}} daripada {{count}} hasil · {{total}} elemen model",
     "previousPage": "Halaman sebelumnya",
-    "nextPage": "Halaman seterusnya"
+    "nextPage": "Halaman seterusnya",
+    "filterType": "Jenis IFC",
+    "allTypes": "Semua jenis IFC",
+    "filterLink": "Baris dipautkan",
+    "allLinks": "Dipautkan atau tidak",
+    "unlinkedCount": "Belum dipautkan ({{n}})",
+    "clearFilters": "Kosongkan penapis",
+    "goToItem": "Pergi ke {{item}} dalam anggaran",
+    "itemWithoutNumber": "Baris tanpa nombor",
+    "rowHidden": "Baris ini tidak kelihatan dalam paparan anggaran semasa."
   },
   "ifcxFolder": {
     "rootFolder": "/ (folder akar)",

@@ -236,7 +236,16 @@
     "clearSelection": "مسح التحديد",
     "shown": "{{from}}–{{to}} من {{count}} نتيجة · {{total}} عنصر في النموذج",
     "previousPage": "الصفحة السابقة",
-    "nextPage": "الصفحة التالية"
+    "nextPage": "الصفحة التالية",
+    "filterType": "نوع IFC",
+    "allTypes": "كل أنواع IFC",
+    "filterLink": "البند المرتبط",
+    "allLinks": "مرتبط أو غير مرتبط",
+    "unlinkedCount": "غير مرتبط بعد ({{n}})",
+    "clearFilters": "مسح عوامل التصفية",
+    "goToItem": "الانتقال إلى {{item}} في التقدير",
+    "itemWithoutNumber": "بند بلا رقم",
+    "rowHidden": "هذا البند غير ظاهر في العرض الحالي للتقدير."
   },
   "ifcxFolder": {
     "rootFolder": "/ (المجلد الجذر)",

@@ -232,7 +232,16 @@
     "clearSelection": "Зняти виділення",
     "shown": "{{from}}–{{to}} з {{count}} результатів · елементів моделі: {{total}}",
     "previousPage": "Попередня сторінка",
-    "nextPage": "Наступна сторінка"
+    "nextPage": "Наступна сторінка",
+    "filterType": "Тип IFC",
+    "allTypes": "Усі типи IFC",
+    "filterLink": "Пов’язана позиція",
+    "allLinks": "Пов’язані чи ні",
+    "unlinkedCount": "Ще не пов’язані ({{n}})",
+    "clearFilters": "Скинути фільтри",
+    "goToItem": "Перейти до {{item}} у кошторисі",
+    "itemWithoutNumber": "Позиція без номера",
+    "rowHidden": "Ця позиція не видима в поточному поданні кошторису."
   },
   "ifcxFolder": {
     "rootFolder": "/ (коренева тека)",

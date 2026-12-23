@@ -233,7 +233,16 @@
     "clearSelection": "Ștergere selecție",
     "shown": "{{from}}–{{to}} din {{count}} rezultate · {{total}} elemente ale modelului",
     "previousPage": "Pagina anterioară",
-    "nextPage": "Pagina următoare"
+    "nextPage": "Pagina următoare",
+    "filterType": "Tip IFC",
+    "allTypes": "Toate tipurile IFC",
+    "filterLink": "Poziție legată",
+    "allLinks": "Legate sau nu",
+    "unlinkedCount": "Încă nelegate ({{n}})",
+    "clearFilters": "Șterge filtrele",
+    "goToItem": "Mergi la {{item}} în deviz",
+    "itemWithoutNumber": "Poziție fără număr",
+    "rowHidden": "Această poziție nu este vizibilă în vizualizarea curentă a devizului."
   },
   "ifcxFolder": {
     "rootFolder": "/ (folder rădăcină)",
