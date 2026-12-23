@@ -262,6 +262,44 @@ fn shown_total(rows: &[&CostItem]) -> f64 {
     rows.iter().filter(|i| i.parent_id.is_none()).map(|i| i.total).sum()
 }
 
+/// Het dichtstbijzijnde hoofdstuk boven een rij; een post in een post hoort
+/// bij het hoofdstuk van de buitenste post.
+fn nearest_chapter<'a>(
+    item: &'a CostItem,
+    by_id: &std::collections::HashMap<&'a str, &'a CostItem>,
+) -> Option<&'a str> {
+    let mut cur = item.parent_id.as_deref();
+    while let Some(parent) = cur.and_then(|id| by_id.get(id).copied()) {
+        if parent.row_type == "chapter" {
+            return Some(parent.id.as_str());
+        }
+        cur = parent.parent_id.as_deref();
+    }
+    None
+}
+
+/// Subtotalen van de hoofdaanneming: per getoonde rij het subtotaal dat
+/// erboven komt (0 = geen), met achteraan het subtotaal onder de laatste rij.
+/// Een subtotaal volgt zodra het dichtstbijzijnde hoofdstuk wisselt, en telt
+/// de posten die er sinds het vorige subtotaal direct onder zijn afgedrukt.
+fn subtotals_before_rows(rows: &[&CostItem], items: &[CostItem]) -> Vec<f64> {
+    let by_id: std::collections::HashMap<&str, &CostItem> =
+        items.iter().map(|i| (i.id.as_str(), i)).collect();
+    let mut out = Vec::with_capacity(rows.len() + 1);
+    let mut open: Option<&str> = None;
+    let mut sum: f64 = 0.0;
+    for &row in rows {
+        let chapter = if row.row_type == "chapter" { None } else { nearest_chapter(row, &by_id) };
+        out.push(if chapter != open { std::mem::take(&mut sum) } else { 0.0 });
+        open = chapter;
+        if row.row_type == "begrotingspost" && chapter.is_some() && row.parent_id.as_deref() == chapter {
+            sum += row.total;
+        }
+    }
+    out.push(sum);
+    out
+}
+
 /// Inspring in de omschrijving-kolom per hiërarchie-diepte.
 fn indent_for(depth: u32) -> String {
     "  ".repeat(depth as usize)
@@ -843,8 +881,11 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
 
         let mut body_rows: Vec<Vec<String>> = Vec::new();
         let mut overrides: Vec<Option<RowOverride>> = Vec::new();
-        // Paragraaf waarvan nog een subtotaal openstaat: (chapter_id, total)
-        let mut pending_subtotal: Option<(String, f64)> = None;
+        let subtotals = if use_chapter_subtotals {
+            subtotals_before_rows(&filtered, &request.items)
+        } else {
+            vec![0.0; filtered.len() + 1]
+        };
 
         let push_subtotal = |body: &mut Vec<Vec<String>>,
                              ovs: &mut Vec<Option<RowOverride>>,
@@ -869,13 +910,9 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
             ovs.push(None);
         };
 
-        for item in &filtered {
+        for (item, subtotal) in filtered.iter().zip(&subtotals) {
+            push_subtotal(&mut body_rows, &mut overrides, *subtotal);
             if item.row_type == "chapter" {
-                if use_chapter_subtotals {
-                    if let Some((_, sum)) = pending_subtotal.take() {
-                        push_subtotal(&mut body_rows, &mut overrides, sum);
-                    }
-                }
                 let row: Vec<String> = columns
                     .iter()
                     .map(|col| match col.key {
@@ -914,26 +951,10 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
                     .collect();
                 body_rows.push(row);
                 overrides.push(row_font_for(item));
-
-                // Posten bepalen de paragraaf waarvoor een subtotaal volgt.
-                if item.row_type == "begrotingspost" {
-                    if let Some(pid) = &item.parent_id {
-                        let sum = request
-                            .items
-                            .iter()
-                            .find(|i| &i.id == pid)
-                            .map(|p| p.total)
-                            .unwrap_or(0.0);
-                        pending_subtotal = Some((pid.clone(), sum));
-                    }
-                }
             }
         }
-        if use_chapter_subtotals {
-            if let Some((_, sum)) = pending_subtotal.take() {
-                push_subtotal(&mut body_rows, &mut overrides, sum);
-            }
-        }
+        // Subtotaal van de laatste paragraaf
+        push_subtotal(&mut body_rows, &mut overrides, subtotals[filtered.len()]);
 
         let fitted = fit_amount_columns(&columns, &col_widths, &body_rows, &mut measure_cell_mm);
         let table = Table::new(headers.clone(), body_rows)
@@ -1233,6 +1254,50 @@ mod tests {
         assert_eq!(filtered.iter().map(|i| i.id.as_str()).collect::<Vec<_>>(), ["ch1", "los"]);
         assert_eq!(shown_total(&filtered), 1300.0);
         assert_eq!(crate::reports::direct_totaal(&req.items), 1300.0);
+    }
+
+    /// Subtotalen van de hoofdaanneming voor deze regels; het rapport zelf
+    /// moet er ook mee bouwen.
+    fn subtotals(items: serde_json::Value) -> Vec<f64> {
+        let mut req = request("hoofdaanneming", serde_json::json!({}));
+        req.items = serde_json::from_value(items).expect("items parsen");
+        assert_eq!(&generate_bytes(&req).expect("PDF")[0..4], b"%PDF");
+        subtotals_before_rows(&filter_items(&req.items, &req.report_view), &req.items)
+    }
+
+    #[test]
+    fn subtotaal_blijft_staan_voor_een_losse_post() {
+        let got = subtotals(serde_json::json!([
+            { "id": "h", "rowType": "chapter", "parentId": null, "total": 100.0 },
+            { "id": "p", "rowType": "begrotingspost", "depth": 1, "parentId": "h", "total": 100.0 },
+            { "id": "los", "rowType": "begrotingspost", "parentId": null, "total": 50.0 }
+        ]));
+        // Boven de losse post; de losse post zelf krijgt geen subtotaal.
+        assert_eq!(got, [0.0, 0.0, 100.0, 0.0]);
+    }
+
+    #[test]
+    fn subtotaal_telt_alleen_de_posten_erboven() {
+        let got = subtotals(serde_json::json!([
+            { "id": "h", "rowType": "chapter", "parentId": null, "total": 330.0 },
+            { "id": "p", "rowType": "begrotingspost", "depth": 1, "parentId": "h", "total": 100.0 },
+            { "id": "s", "rowType": "chapter", "depth": 1, "parentId": "h", "total": 200.0 },
+            { "id": "q", "rowType": "begrotingspost", "depth": 2, "parentId": "s", "total": 200.0 },
+            { "id": "na", "rowType": "begrotingspost", "depth": 1, "parentId": "h", "total": 30.0 }
+        ]));
+        assert_eq!(got, [0.0, 0.0, 100.0, 0.0, 200.0, 30.0]);
+    }
+
+    #[test]
+    fn post_in_een_post_is_geen_hoofdstuk() {
+        let got = subtotals(serde_json::json!([
+            { "id": "h", "rowType": "chapter", "parentId": null, "total": 150.0 },
+            { "id": "p", "rowType": "begrotingspost", "depth": 1, "parentId": "h", "total": 100.0 },
+            { "id": "sub", "rowType": "begrotingspost", "depth": 2, "parentId": "p", "total": 100.0 },
+            { "id": "q", "rowType": "begrotingspost", "depth": 1, "parentId": "h", "total": 50.0 }
+        ]));
+        // Eén subtotaal onderaan; de post in de post telt niet dubbel.
+        assert_eq!(got, [0.0, 0.0, 0.0, 0.0, 150.0]);
     }
 
     #[test]

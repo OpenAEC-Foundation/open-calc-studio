@@ -5,13 +5,14 @@ import { createDefaultItem, findInsertIndex, patchedItems, withParentBranch } fr
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
 import { hasHourlyRate } from '@/services/calculation/regelParts';
 import { selectedGridItems } from '@/services/grid/selectedItems';
+import { variantItems } from '@/services/grid/variantScope';
 import { variantCalculatedItems, withVariantTotals } from '@/services/grid/variantTotals';
 import { MEASUREMENT_FIELDS, canHaveMeasurementLines, hasMeasurementLines, isSurchargeLine, measurementDecimalsOf, newMeasurementLine } from '@/services/measurement/measurementLines';
 import { capturePriceOrigin } from '@/services/pricing/priceUpdates';
 import { isStagartRowType, type CostItem, type MeasurementField, type MeasurementLine } from '@/types/costModel';
 import { parseNumericInput } from '@/utils/numericInput';
 import { ROW_KIND, measurementsOutput, rowNote, rowOutput, rowPatches, stored, type NewRowKind, type RowValues } from '../rowFields';
-import { fail, filled, matches, pageOf, store, type Handlers } from './common';
+import { fail, filled, keepSelection, matches, pageOf, store, type Handlers } from './common';
 
 interface NewRow { kind: NewRowKind; values?: RowValues; children?: NewRow[] }
 interface AddedRow { id: string; total?: number; children?: AddedRow[] }
@@ -64,16 +65,6 @@ function withValues(items: CostItem[], given: { id: string; values: RowValues }[
     result = patchedItems({ ...store(), gridView: 'st', items: result }, patches) ?? result;
   }
   return result;
-}
-
-/** Row numbers shift when rows come or go. The selection stays on its own row; a range of numbers would mean other rows. */
-function keepSelection() {
-  const { activeItemId, activeRow, activeCol, getGridRows, setActiveCell } = store();
-  if (!activeItemId) return;
-  const shown = getGridRows();
-  const index = shown.findIndex(item => item.id === activeItemId);
-  if (index < 0) setActiveCell(Math.max(0, Math.min(activeRow, shown.length - 1)), activeCol);
-  else useAppStore.setState({ activeRow: index, selectionStart: null, selectionEnd: null, cellSelectionStart: null, cellSelectionEnd: null });
 }
 
 /** The description a new row gets on the screen. */
@@ -225,7 +216,10 @@ function outdent(items: CostItem[]): void {
 function paste({ atId }: { atId?: string }) {
   const { items: before, clipboardItems, clipboardMode, activeItemId } = store();
   if (!clipboardItems.length) fail('there is nothing to paste; edit.copy and edit.cut take rows.');
-  if (atId !== undefined) useAppStore.setState({ activeItemId: find(atId).id });
+  if (atId !== undefined) {
+    if (!variantItems(before, store().schedule).includes(find(atId))) fail(`row ${atId} is in a variant that is not on the screen (variant.activate).`);
+    useAppStore.setState({ activeItemId: atId });
+  }
   // Cut rows keep their id; copies get a new one.
   const moved = new Set(clipboardMode === 'cut' ? clipboardItems.map(item => item.id) : []), there = new Set(before.map(item => item.id));
   store().pasteItems();

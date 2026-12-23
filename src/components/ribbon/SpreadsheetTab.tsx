@@ -16,6 +16,7 @@ import {
 } from "./icons";
 import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { currencySymbol } from '@/utils/formatting';
+import { confirmThen } from '@/utils/confirmDialog';
 import { colIndexFromLabel, colLabelFromIndex } from '@/services/spreadsheet/formulaRefs';
 import type { SubSheetCell } from '@/types/costModel';
 
@@ -85,8 +86,7 @@ export default function SpreadsheetTab() {
   // Een verwijderd blad komt niet terug met Ongedaan maken: eerst vragen, net
   // als het rechtsklikmenu op de bladtab.
   const deleteSheet = () => {
-    if (!activeSubSheetId) return;
-    if (window.confirm(tGrid('subsheet.deleteConfirm'))) removeSubSheet(activeSubSheetId);
+    if (activeSubSheetId) confirmThen(tGrid('subsheet.deleteConfirm'), () => removeSubSheet(activeSubSheetId));
   };
 
   return (

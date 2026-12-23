@@ -375,5 +375,6 @@
       "cone": "Koni",
       "sphere": "Tufe"
     }
-  }
+  },
+  "wageAboveZero": "Weka mshahara wa saa ulio zaidi ya 0."
 }

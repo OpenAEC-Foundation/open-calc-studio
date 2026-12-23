@@ -8,6 +8,7 @@ import { uiText } from '@/i18n/uiText';
 import { applyQuantityLink } from '@/services/quantity/quantitySourceActions';
 import { pdfLinkUnit } from '@/services/quantity/quantityOrigin';
 import { formatDecimals } from '@/utils/formatting';
+import { confirmThen } from '@/utils/confirmDialog';
 import type { CostItem } from '@/types/costModel';
 import type { SavedPdfMeasurement } from '@/types/pdfWorkspace';
 import './PdfLinkPicker.css';
@@ -38,7 +39,12 @@ export function PdfLinkPicker({ measurement, onClose }: Props) {
     const byId = new Map(items.map(item => [item.id, item] as const));
     const chapterOf = (item: CostItem) => {
       let parent = item.parentId ? byId.get(item.parentId) : undefined;
-      while (parent && parent.rowType !== 'chapter') parent = parent.parentId ? byId.get(parent.parentId) : undefined;
+      const seen = new Set<string>(); // cycle guard
+      while (parent && parent.rowType !== 'chapter') {
+        if (seen.has(parent.id)) return '';
+        seen.add(parent.id);
+        parent = parent.parentId ? byId.get(parent.parentId) : undefined;
+      }
       return parent ? [parent.code, parent.description].filter(Boolean).join(' ') : '';
     };
     return items.filter(item => PDF_LINKABLE_ROW_TYPES.includes(item.rowType)).map(item => ({
@@ -69,9 +75,10 @@ export function PdfLinkPicker({ measurement, onClose }: Props) {
 
   function choose(item: CostItem) {
     // De koppeling vervangt de meetregels van de post (#96): eerst vragen.
-    if (item.measurementLines?.length && !window.confirm(t('grid:measurement.linkReplacesConfirm'))) return;
-    applyQuantityLink(item.id, { source: 'pdf', measurementId: measurement.id, kind: measurement.type }, measurement.value, t('grid:undo.quantityLink'));
-    onClose();
+    confirmThen(!!item.measurementLines?.length && t('grid:measurement.linkReplacesConfirm'), () => {
+      applyQuantityLink(item.id, { source: 'pdf', measurementId: measurement.id, kind: measurement.type }, measurement.value, t('grid:undo.quantityLink'));
+      onClose();
+    });
   }
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === 'Enter') {

@@ -3,6 +3,7 @@ import React, { useMemo, useState, useCallback, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { generateIfcCostFile } from '@/services/ifc/ifcCostGenerator';
+import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { deserializeProject } from '@/services/file/fileService';
 import { serializeDocument } from '@/services/file/documentSnapshot';
 import { showError } from '@/services/file/nativeFileService';
@@ -414,7 +415,7 @@ export const IfcPreview: React.FC = () => {
   const jsonPanelRef = useRef<HTMLDivElement>(null);
 
   const ifcContent = useMemo(
-    () => generateIfcCostFile(schedule, items, offerte),
+    () => generateIfcCostFile(schedule, variantCalculatedItems(items, schedule), offerte),
     [schedule, items, offerte],
   );
 

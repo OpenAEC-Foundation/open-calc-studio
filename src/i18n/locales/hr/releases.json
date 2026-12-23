@@ -23,7 +23,8 @@
     "v2026.44.2-dev": "Centar za provjeru cijena, izvora i jedinica",
     "v2026.44.3-dev": "Sigurniji unos, pristupačni dijalozi i potpuni IFC odabiri",
     "v2026.44.4-dev": "Provjere gumba, siguran odabir i dosljedan ispis",
-    "v2026.44.5-dev": "SuperCloud postavke i priprema kontejnera"
+    "v2026.44.5-dev": "SuperCloud postavke i priprema kontejnera",
+    "v2026.52.0": "Vježbe, troškovni recepti i potpune IFCX datoteke"
   },
   "highlights": {
     "v0.13.0": [
@@ -165,6 +166,12 @@
       "Hostirane sesije prate jezik i temu bez dvostruke naslovne trake.",
       "Pripremljeni su izvorni desktop kontejner i privatni HTTP MCP; stvarno prihvaćanje kontejnera i objava još su u tijeku.",
       "Proširen je skup potpisa za ažuriranje; provjeren je mali DynLex aritmetički prototip."
+    ],
+    "v2026.52.0": [
+      "Pet vježbi u pomoći: korake radite sami u zasebnom troškovniku za vježbu. Nema ih u prikazu za telefon.",
+      "Troškovni recept: izračunajte jedan građevni element iz njegovih dimenzija. Uključene cijene su okvirne.",
+      "Cijeli troškovnik možete spremiti kao .ifcx; .ifcCalc ostaje uobičajena radna datoteka.",
+      "Kad uklonite varijantu, njezini retci prelaze u varijantu iznad. Ukupni iznos te varijante može porasti."
     ]
   },
   "status": {

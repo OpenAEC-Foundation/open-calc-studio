@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useCallback } from 'react';
+import React, { useRef, useEffect, useCallback, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RESOURCE_TYPE_OPTIONS, resourceTypeLabel } from './resourceTypeLabel';
 import { COST_UNITS, columnFieldKey, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden } from './gridConstants';
@@ -10,6 +10,10 @@ import { hasNormDivisor, perUnitNorm } from '@/services/grid/perUnit';
 import { priceIsHourlyRate, regelHourlyRate } from '@/services/calculation/regelParts';
 import { isContainerRowType } from '@/types/costModel';
 import type { CostItem } from '@/types/costModel';
+import { invalidEntry } from './invalidEntry';
+
+/** Hoogte van de uitleg onder een cel met een fout getal; het uurloonmenu schuift zoveel op. */
+const PROBLEM_HEIGHT = 20;
 
 interface Props {
   item: CostItem;
@@ -24,6 +28,10 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
   const selectRef = useRef<HTMLSelectElement>(null);
   // Uurloon: een keuze uit het menu is al vastgelegd; de blur daarna niet meer.
   const pickedRef = useRef(false);
+  // Een getal dat niet klopt houdt de cel open, met deze uitleg (#276).
+  const [problem, setProblem] = useState<string | null>(null);
+  const problemRef = useRef<HTMLDivElement>(null);
+  const problemId = useId();
   const { t } = useTranslation('grid');
   const { editValue, selectOnFocus, stopEditing, startEditing, setActiveCell, activeRow, gridView, schedule, showHoeveelheid, showSoort, hiddenColumns } = useAppStoreFields(
     'editValue', 'selectOnFocus', 'stopEditing', 'startEditing', 'setActiveCell', 'activeRow',
@@ -110,6 +118,18 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
     }
     return String(raw);
   })();
+  /** Mag de cel dicht met deze tekst? Zo niet, dan blijft hij open en zegt hij waarom (#276). */
+  const accepts = (value: string): boolean => {
+    const reason = value === storedValue ? null : invalidEntry(item, col, value, gridView);
+    setProblem(reason);
+    return reason === null;
+  };
+
+  // De uitleg in beeld halen als de cel onderaan staat.
+  useEffect(() => {
+    if (problem) problemRef.current?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }, [problem]);
+
   // Begintekst van de editor: de getypte toets als je met typen begon.
   const initialValue = editValue || storedValue;
 
@@ -334,7 +354,7 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
   return (
     <>
     {isTarief && rates && menuTop !== undefined && (
-      <div className="grid-tarief-menu" role="listbox" style={{ top: menuTop, left: style.left, minWidth: Math.max(Number(style.width) || 0, 150) }}>
+      <div className="grid-tarief-menu" role="listbox" style={{ top: problem ? menuTop + PROBLEM_HEIGHT : menuTop, left: style.left, minWidth: Math.max(Number(style.width) || 0, 150) }}>
         {(['A', 'B', 'C', ''] as const).map((g) => (
           <button
             key={g || 'none'}
@@ -352,19 +372,32 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
         ))}
       </div>
     )}
+    {problem && menuTop !== undefined && (
+      <div ref={problemRef} id={problemId} className="grid-cell-problem" role="alert" style={{ top: menuTop, left: style.left, height: PROBLEM_HEIGHT }}>
+        {t(problem)}
+      </div>
+    )}
     <input
       ref={inputRef}
       defaultValue={initialValue}
       style={editorStyle}
       className="grid-cell-editor"
       aria-label={col.label}
+      aria-invalid={problem ? true : undefined}
+      aria-describedby={problem ? problemId : undefined}
+      title={problem ? t(problem) : undefined}
+      // Pas na Enter, Tab of een pijltje rood; daarna verdwijnt het zodra het getal klopt.
+      onChange={(e) => { if (problem) accepts(e.target.value); }}
       onBlur={(e) => {
         if (pickedRef.current) return;
         commitIfChanged(e.target.value);
         stopEditing();
       }}
       onKeyDown={(e) => {
-        if (e.key === 'Enter') {
+        const leaves = e.key === 'Enter' || e.key === 'Tab' || e.key === 'ArrowDown' || e.key === 'ArrowUp';
+        if (leaves && !accepts((e.target as HTMLInputElement).value)) {
+          e.preventDefault();
+        } else if (e.key === 'Enter') {
           e.preventDefault();
           commitIfChanged((e.target as HTMLInputElement).value);
           focusGridAfterEdit();

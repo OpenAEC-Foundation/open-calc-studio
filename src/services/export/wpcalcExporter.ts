@@ -12,19 +12,23 @@
 import type { CostItem, CostSchedule, CompanyInfo, StagartRow, StaartItemBreakdown } from '@/types/costModel';
 import { isTauriEnvironment } from '@/services/file/nativeFileService';
 import { companyPostalLine } from '@/services/company/companyDetails';
+import { currencyNotInFormatWarning } from '@/services/exporters/xmlBuilder';
 import { computeKostprijsBreakdown, computeStaartItemBreakdowns, effectiveTarieven } from '@/services/calculation/calculator';
 import { markupBlocks } from '@/services/calculation/markupBlocks';
+import { regelParts } from '@/services/calculation/regelParts';
+import { wrapRootPosts } from '@/services/exporters/xmlBuilder';
+import { uiText } from '@/i18n/uiText';
 import { writeStaartCode } from '@/services/importers/staartCode';
 
 /**
  * Export the current budget as a WPCalc .calc file.
- * Returns the saved file path, or null if cancelled.
+ * Returns the saved file path with the warnings, or null if cancelled.
  */
 export async function exportWpCalcFile(
   schedule: CostSchedule,
   items: CostItem[],
   companyInfo?: CompanyInfo | null,
-): Promise<string | null> {
+): Promise<{ path: string; warnings: string[] } | null> {
   if (!isTauriEnvironment()) {
     throw new Error('WPCalc export is only available in the desktop app (requires Access OLEDB driver).');
   }
@@ -39,7 +43,7 @@ export async function exportWpCalcFile(
   if (!outputPath) return null;
 
   // Build the export request matching the Rust struct
-  const request = buildExportRequest(schedule, items, companyInfo);
+  const { warnings, ...request } = buildExportRequest(schedule, items, companyInfo);
 
   // Invoke the Tauri command
   const { invoke } = await import('@tauri-apps/api/core');
@@ -48,19 +52,110 @@ export async function exportWpCalcFile(
     outputPath,
   });
 
-  return outputPath;
+  return { path: outputPath, warnings };
+}
+
+const isPost = (item: CostItem): boolean => item.rowType === 'begrotingspost' || item.rowType === 'bewakingspost';
+
+/**
+ * De regel voor een post die zelf in het bestand moet: WpCalc bewaart op de
+ * post alleen een kop. Een post zonder regels krijgt er een met zijn aantal en
+ * prijs; een post met regels alleen als zijn eigen prijs telt omdat de regels
+ * niets opleveren (zie `rollup` in de calculator). Anders null.
+ */
+function ownPriceRow(item: CostItem, children: CostItem[]): CostItem | null {
+  if (!isPost(item)) return null;
+  const price = (item.normUnitPrice ?? 0) + (item.materialPrice ?? 0);
+  const counts = children.length === 0
+    ? !!(item.quantity || price || item.laborPrice)
+    : item.total !== 0 && children.reduce((sum, child) => sum + child.total, 0) === 0;
+  if (!counts) return null;
+  return { ...item, id: `${item.id}-own`, rowType: 'regel', normUnitPrice: price, materialPrice: null, normQuantity: null, normFactor: null };
+}
+
+/**
+ * De rijen in de drie lagen die WpCalc kent: hoofdstuk, post en regel. Een
+ * genest hoofdstuk wordt een eigen hoofdstuk na het bovenliggende, losse
+ * rijen krijgen een hoofdstuk (`wrapRootPosts`), en van een post onder een
+ * post komen de regels bij de bovenste post, met zijn naam erboven. Geen
+ * bedrag valt weg en geen bedrag telt dubbel.
+ */
+function wpcalcRows(items: CostItem[], name: string): { rows: CostItem[]; flattened: boolean } {
+  const grouped = wrapRootPosts(items, (it) => it.rowType !== 'chapter' && it.rowType !== 'witregel' && !it.rowType.startsWith('staart_'), name);
+  let flattened = grouped !== items;
+  const byParent = new Map<string | null, CostItem[]>();
+  for (const item of grouped) {
+    if (item.rowType.startsWith('staart_')) continue;
+    const list = byParent.get(item.parentId ?? null) ?? [];
+    list.push(item);
+    byParent.set(item.parentId ?? null, list);
+  }
+  const childrenOf = (id: string | null): CostItem[] => byParent.get(id) ?? [];
+
+  const rows: CostItem[] = [];
+  const add = (row: CostItem, parentId: string | null, depth: number) => rows.push({ ...row, parentId, depth, sortOrder: rows.length });
+
+  const addLines = (item: CostItem, postId: string): void => {
+    for (const child of childrenOf(item.id)) {
+      if (!isPost(child) && child.rowType !== 'chapter') { add(child, postId, 2); continue; }
+      flattened = true;
+      const heading: CostItem = { ...child, rowType: 'tekstregel', quantity: null, normUnitPrice: null, materialPrice: null, laborPrice: null, normQuantity: null, unitPrice: 0, total: 0 };
+      add(ownPriceRow(child, childrenOf(child.id)) ?? heading, postId, 2);
+      addLines(child, postId);
+    }
+  };
+  const addChapter = (chapter: CostItem): void => {
+    add(chapter, null, 0);
+    const nested: CostItem[] = [];
+    for (const child of childrenOf(chapter.id)) {
+      if (child.rowType === 'chapter') { nested.push(child); continue; }
+      add(child, chapter.id, 1);
+      if (!isPost(child)) continue;
+      const own = ownPriceRow(child, childrenOf(child.id));
+      if (own) add(own, child.id, 2);
+      addLines(child, child.id);
+    }
+    if (nested.length > 0) flattened = true;
+    nested.forEach(addChapter);
+  };
+  childrenOf(null).filter((it) => it.rowType === 'chapter').forEach(addChapter);
+  return { rows, flattened };
+}
+
+/**
+ * Prijs, norm en uurloon van een regel, zo dat de Rust-kant (kosteneh = prijs
+ * + norm × tarief) op het bedrag van de app uitkomt. WpCalc kent geen
+ * verbruiksnorm, opslagregel of productiecapaciteit: die kosten per eenheid
+ * gaan mee als prijs, en de norm is loon ÷ uurloon. Zo blijft ook een direct
+ * ingevuld loon zonder norm bestaan; zonder uurloon is dat één uur van dat loon.
+ */
+function wpcalcPrice(item: CostItem, rates: Record<string, number>, rounded: boolean) {
+  const quantity = item.quantity ?? 0;
+  const { purchaseAmount, labourAmount: labour } = regelParts({ ...item, quantity: 1 });
+  // Met een afrondingsregel (#83) is het bedrag van de regel al afgerond; het verschil komt in de prijs.
+  const materialPrice = rounded && quantity !== 0 ? item.total / quantity - labour : purchaseAmount;
+  const labourRate = item.labourRate ?? null;
+  if (labour === 0) return { materialPrice, normQuantity: 0, labourRate };
+  // Zonder groep rekent de Rust-kant met het tarief van groep A.
+  const rate = labourRate ?? rates[item.tariefGroep ?? 'A'] ?? 0;
+  return rate !== 0 ? { materialPrice, normQuantity: labour / rate, labourRate } : { materialPrice, normQuantity: 1, labourRate: labour };
 }
 
 /**
  * Transform the app's data model into the WpCalcExportRequest format
- * expected by the Rust backend.
+ * expected by the Rust backend, with the warnings for the user.
  */
 export function buildExportRequest(
   schedule: CostSchedule,
   items: CostItem[],
   companyInfo?: CompanyInfo | null,
 ) {
+  // De tarieven waarmee de app rekent: zonder (of met een lege) tabel de
+  // standaardtarieven, anders schrijft de export loon 0 (knownbug 287).
+  const tarieven = effectiveTarieven(schedule);
+  const { rows, flattened } = wpcalcRows(items, schedule.name || schedule.projectName || 'Begroting');
   return {
+    warnings: flattened ? [uiText('export.calcFlattened', 'A .calc file has only chapters, items and lines. Nested chapters became chapters of their own, items without a chapter were put in one, and sub-items became lines of the item above them. The amounts are the same.')] : [],
     schedule: {
       name: schedule.name || '',
       projectName: schedule.projectName || '',
@@ -70,39 +165,33 @@ export function buildExportRequest(
       description: schedule.description || '',
       algemeneKosten: schedule.algemeneKosten || 0,
       winstRisico: schedule.winstRisico || 0,
-      // De tarieven waarmee de app rekent: zonder (of met een lege) tabel de
-      // standaardtarieven, anders schrijft de export loon 0 (knownbug 287).
-      tarieven: effectiveTarieven(schedule),
+      tarieven,
       // De staart zoals hij nu in de app staat, niet de staartRows van een
       // eerdere WpCalc-import (knownbug 272).
       staartRows: buildStaartRows(items),
       valuta: valutaFieldText(schedule.currency),
     },
-    items: items
-      .filter((item) => !item.rowType.startsWith('staart_'))
-      .map((item) => ({
-        id: item.id,
-        code: item.code || '',
-        description: item.description || '',
-        rowType: item.rowType,
-        quantity: item.quantity,
-        unit: item.unit || 'st',
-        unitPrice: item.unitPrice || 0,
-        total: item.total || 0,
-        materialPrice: item.materialPrice,
-        laborPrice: item.laborPrice,
-        depth: item.depth || 0,
-        parentId: item.parentId,
-        sortOrder: item.sortOrder || 0,
-        resourceType: item.resourceType,
-        tariefGroep: item.tariefGroep,
-        labourRate: item.labourRate ?? null,
-        // WpCalc kent geen productiecapaciteit: de norm daar is uren per
-        // eenheid. Stuur daarom norm ÷ capaciteit mee, anders rekent de
-        // export (kosteneh = prijs + norm × tarief) het loon te hoog.
-        normQuantity: item.normQuantity != null ? item.normQuantity / (item.normFactor || 1) : null,
-        normUnitPrice: item.normUnitPrice,
-      })),
+    items: rows.map((item) => ({
+      id: item.id,
+      code: item.code || '',
+      description: item.description || '',
+      rowType: item.rowType,
+      quantity: item.quantity,
+      unit: item.unit || 'st',
+      unitPrice: item.unitPrice || 0,
+      total: item.total || 0,
+      laborPrice: item.laborPrice,
+      depth: item.depth || 0,
+      parentId: item.parentId,
+      sortOrder: item.sortOrder || 0,
+      resourceType: item.resourceType,
+      tariefGroep: item.tariefGroep,
+      normUnitPrice: item.normUnitPrice,
+      // Alleen een regel heeft in het bestand een prijs; een hoofdstuk of post is er een kop.
+      ...(item.rowType === 'regel'
+        ? wpcalcPrice(item, tarieven, !!schedule.priceRounding)
+        : { materialPrice: null, normQuantity: null, labourRate: null }),
+    })),
     companyInfo: companyInfo
       ? {
           name: companyInfo.name || '',
@@ -121,6 +210,11 @@ export function buildExportRequest(
 function valutaFieldText(currency: string | null | undefined): string {
   const code = (currency ?? '').trim().toUpperCase();
   return code === 'EUR' ? '€' : code === 'NLG' ? 'fl' : '';
+}
+
+/** Melding vóór het exporteren als de valuta niet in het bestand past en de ontvanger dus euro's leest (knownbug 273). */
+export function wpcalcCurrencyWarning(currency: string | null | undefined): string | null {
+  return valutaFieldText(currency) ? null : currencyNotInFormatWarning('WPCalc (.calc)', currency);
 }
 
 /** WpCalc-label en itemtype per staartsoort (1 = over de kolommen, 2 = over de kostprijs, 64 = btw, 128 = afronding). */

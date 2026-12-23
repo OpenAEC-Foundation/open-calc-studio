@@ -359,6 +359,7 @@ Klik op een cel die je kunt wijzigen en begin te typen. Of ga er met de pijltjes
 - `Enter` bevestigt en gaat een regel omlaag.
 - `Tab` bevestigt en gaat naar de volgende cel die je kunt wijzigen; `Shift+Tab` gaat terug.
 - `Escape` stopt met bewerken; de cursor blijft op de cel staan.
+- Klopt een getal niet, zoals `12,5x`, dan blijft de cel open, met een rode rand en een korte uitleg. Verbeter het, of druk op `Escape` om de oude waarde te houden.
 - `Delete` maakt de cel leeg, of die kolom in alle geselecteerde regels. Regels verwijder je er niet mee; zie [Regels en opbouw](#regels-en-opbouw).
 
 Berekende cellen, zoals totalen, kun je niet invullen.

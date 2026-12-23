@@ -35,6 +35,7 @@ import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { outputCurrentReport } from "@/services/report/reportOutput";
 import { generateIfcCostFile } from "../../services/ifc/ifcCostGenerator";
 import { generateReport } from "../../services/report/reportGenerator";
+import { variantCalculatedItems } from "@/services/grid/variantTotals";
 import type { ReportView } from "../../state/slices/uiSlice";
 import type { RibbonCommandId } from "./ribbonCommands";
 import { reportShowsSettlementMarks } from "../../services/project/settlementMarks";
@@ -55,8 +56,8 @@ const REPORT_VIEWS: { value: ReportView; helpId: RibbonCommandId; labelKey: stri
 
 export default function RapportageTab() {
   const { t } = useTranslation("ribbon");
-  const { schedule, items, offerte, setActiveContentTab, reportView, setReportView, reportShowQuantities, toggleReportShowQuantities, pageOrientation, setPageOrientation, pageSize, setPageSize, setReportShowChanges, setSchedule: setScheduleState } = useAppStoreFields(
-    'schedule', 'items', 'offerte', 'setActiveContentTab', 'reportView', 'setReportView',
+  const { schedule, items, offerte, companyInfo, setActiveContentTab, reportView, setReportView, reportShowQuantities, toggleReportShowQuantities, pageOrientation, setPageOrientation, pageSize, setPageSize, setReportShowChanges, setSchedule: setScheduleState } = useAppStoreFields(
+    'schedule', 'items', 'offerte', 'companyInfo', 'setActiveContentTab', 'reportView', 'setReportView',
     'reportShowQuantities', 'toggleReportShowQuantities', 'pageOrientation', 'setPageOrientation',
     'pageSize', 'setPageSize', 'setReportShowChanges', 'setSchedule',
   );
@@ -110,15 +111,21 @@ export default function RapportageTab() {
 
   const handleExcelExport = async () => {
     try {
-      const { exportInschrijfstaat } = await import('@/services/export/inschrijfstaatExporter');
-      await exportInschrijfstaat(schedule, items);
+      const { exportInschrijfstaatAsync } = await import('@/services/export/inschrijfstaatExporter');
+      const blob = await exportInschrijfstaatAsync(schedule, variantCalculatedItems(items, schedule), companyInfo);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${schedule.name || "inschrijfstaat"}.xlsx`;
+      a.click();
+      URL.revokeObjectURL(url);
     } catch (err) {
       alert(`${t("rapportage.excelExportFailed")}: ${err}`);
     }
   };
 
   const handleIfcExport = () => {
-    const ifc = generateIfcCostFile(schedule, items, offerte);
+    const ifc = generateIfcCostFile(schedule, variantCalculatedItems(items, schedule), offerte);
     const blob = new Blob([ifc], { type: "application/x-step" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

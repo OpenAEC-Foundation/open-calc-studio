@@ -7,6 +7,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { CostGrid } from '@/components/grid/CostGrid';
 import { getColumnsForView } from '@/components/grid/gridConstants';
 import { useAppStore } from '@/state/appStore';
+import { freshEstimate } from './commandsHelper';
 import { newMeasurementLine } from '@/services/measurement/measurementLines';
 import type { CostItem } from '@/types/costModel';
 import i18next from '@/i18n/config';
@@ -45,6 +46,7 @@ beforeAll(() => {
 beforeEach(async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   await i18next.changeLanguage('en');
+  freshEstimate();
   useAppStore.setState({
     gridView: 'st',
     viewportHeight: 800,

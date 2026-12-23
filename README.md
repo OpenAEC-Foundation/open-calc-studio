@@ -57,7 +57,7 @@ using public sample data. [Screenshot sources](docs/screenshots/2026.45.0/README
 5. Save a native `.ifcCalc` project. In a standalone browser, saving downloads a copy;
    a hosted session saves through its site's storage contract.
 
-Preparing [2026.51.1](docs/release-notes/v2026.51.1.md): cost recipes, fixes from the list of known issues, and reports that fit long amounts. Signed release builds are pending.
+Preparing [2026.52.0](docs/release-notes/v2026.52.0.md): five tutorials in Help, cost recipes and complete IFCX files. It has not been released yet; signed release builds are pending.
 
 ## New in 2026.51.0
 
@@ -241,12 +241,14 @@ Anonymous access to its immutable manifest was verified after publication.
 [Release verification](docs/release-verification/2026.51.0.md). Run:
 
 ```sh
-docker run --rm -p 3000:3000 -v /path/to/files:/openaec -v calc-config:/config \
+docker run --rm -p 127.0.0.1:3000:3000 -v /path/to/files:/openaec -v calc-config:/config \
   -e OPENAEC_LANGUAGE=nl -e OPENAEC_THEME=light \
   ghcr.io/openaec-foundation/open-calc-studio:2026.51.0
 ```
 
-Open `http://localhost:3000`. The app runs as UID 1000, without FUSE,
+Open `http://localhost:3000`. With this command only your own computer can
+reach the app; put a login in front of it before opening it to others.
+The app runs as UID 1000, without FUSE,
 root privileges or a GPU. Mounted folders must be writable by UID 1000.
 `/config` persists settings; `/openaec` contains user files. Optional environment
 variables: `OPENAEC_START_FILE` (a file under `/openaec`), `OPENAEC_RESOLUTION`

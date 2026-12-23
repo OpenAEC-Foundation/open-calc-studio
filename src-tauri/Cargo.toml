@@ -2,7 +2,7 @@
 # Unieke naam: de Cargo-default "app" botst met andere Tauri-projecten op deze
 # machine (zelfde dev-binarynaam app.exe) en werd daardoor extern gekild.
 name = "open-calc-studio"
-version = "2026.51.1"
+version = "2026.52.0"
 description = "A Tauri App"
 authors = ["OpenAEC Foundation"]
 license = "LGPL-3.0-only"
@@ -27,6 +27,10 @@ path = "src/bin/render_view_pdf.rs"
 [lib]
 name = "app_lib"
 crate-type = ["cdylib", "staticlib", "rlib"]
+
+[features]
+# Only for the test that asks the file plugin what the page may reach (issue 218).
+file-access-test = ["tauri/test"]
 
 [build-dependencies]
 tauri-build = { version = "2.5.6", features = [] }

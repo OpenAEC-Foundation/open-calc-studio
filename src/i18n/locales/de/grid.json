@@ -375,5 +375,6 @@
       "cone": "Kegel",
       "sphere": "Kugel"
     }
-  }
+  },
+  "wageAboveZero": "Geben Sie einen Stundenlohn über 0 ein."
 }

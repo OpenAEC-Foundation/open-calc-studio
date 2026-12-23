@@ -21,6 +21,14 @@ impl Kolommen {
     pub fn totaal(&self) -> f64 {
         self.loon + self.materiaal + self.materieel + self.stelpost + self.onderaanneming
     }
+
+    fn add(&mut self, other: Kolommen) {
+        self.loon += other.loon;
+        self.materiaal += other.materiaal;
+        self.materieel += other.materieel;
+        self.stelpost += other.stelpost;
+        self.onderaanneming += other.onderaanneming;
+    }
 }
 
 /// Kostprijskolommen uit de geprijsde regels; zie `computeKostprijsBreakdown`.
@@ -74,6 +82,35 @@ pub(super) fn kostprijs_kolommen(items: &[CostItem]) -> Kolommen {
             "overig" => out.stelpost += mat_amt,
             _ => out.materiaal += mat_amt,
         }
+    }
+    out
+}
+
+/// Som van de directe kinderen van een rij. Is die 0 (geen kinderen, of
+/// alleen een tekstregel), dan telt de rij met haar eigen bedrag.
+pub(super) fn kinderen_totaal(item: &CostItem, items: &[&CostItem]) -> f64 {
+    items
+        .iter()
+        .filter(|i| i.parent_id.as_deref() == Some(item.id.as_str()))
+        .map(|i| i.total)
+        .sum()
+}
+
+/// Kostprijskolommen van één rapportrij met alles eronder, met dezelfde
+/// splitsing als [`kostprijs_kolommen`].
+pub(super) fn rij_kolommen(item: &CostItem, items: &[&CostItem]) -> Kolommen {
+    let mut out = Kolommen::default();
+    let mut stack: Vec<&CostItem> = vec![item];
+    while let Some(row) = stack.pop() {
+        if kinderen_totaal(row, items) == 0.0 {
+            out.add(kostprijs_kolommen(std::slice::from_ref(row)));
+        }
+        stack.extend(
+            items
+                .iter()
+                .copied()
+                .filter(|i| i.parent_id.as_deref() == Some(row.id.as_str())),
+        );
     }
     out
 }

@@ -375,5 +375,6 @@
       "cone": "Kegle",
       "sphere": "Kugle"
     }
-  }
+  },
+  "wageAboveZero": "Indtast en timeløn over 0."
 }

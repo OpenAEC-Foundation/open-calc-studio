@@ -375,5 +375,6 @@
       "cone": "Kartio",
       "sphere": "Pallo"
     }
-  }
+  },
+  "wageAboveZero": "Anna tuntipalkka, joka on yli 0."
 }

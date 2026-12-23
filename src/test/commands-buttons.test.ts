@@ -18,7 +18,7 @@ const STILL_WITHOUT: Record<string, string[]> = {
   'components/grid/CostGrid.tsx': ['addItem', 'insertRegelBelow', 'moveItems', 'pushHistory', 'setGridZoom', 'toggleCollapse', 'updateItem'],
   'components/grid/FindReplaceDialog.tsx': ['pushHistory', 'toggleCollapse', 'updateItem', 'updateItems'],
   'components/grid/GridTotals.tsx': ['updateSettings'],
-  'components/grid/MeasurementLinesBlock.tsx': ['pushHistory', 'redo', 'setItems', 'setMeasurementLines', 'toggleMeasurementLines', 'undo', 'updateItem'],
+  'components/grid/MeasurementLinesBlock.tsx': ['pushHistory', 'setMeasurementLines', 'toggleMeasurementLines', 'updateItem'],
   'components/grid/SubSheetBorderPicker.tsx': ['setSubSheetSelectionBorders'],
   'components/grid/SubSheetEditor.tsx': ['redoSpreadsheet', 'setSubSheetCell', 'setSubSheetCellValues', 'setSubSheetCells', 'setSubSheetColumnWidth', 'setSubSheetZoomLevel', 'undoSpreadsheet'],
   'components/grid/SubSheetRowContextMenu.tsx': ['setSubSheetRowColor'],
@@ -33,10 +33,9 @@ const STILL_WITHOUT: Record<string, string[]> = {
   'components/layout/WorkspaceLayoutBar.tsx': ['applyWorkspaceLayout', 'deleteWorkspaceLayout', 'saveWorkspaceLayout'],
   'components/layout/WorkspaceNavigation.tsx': ['addSubSheet'],
   'components/library/ResourcePicker.tsx': ['addChapter', 'addItem', 'addRegel', 'pushHistory', 'updateItem'],
-  'components/mobile/MobileWorkspace.tsx': ['addChapter', 'addItem', 'addSubSheet', 'deleteItem', 'insertRegelBelow', 'pushHistory', 'redo', 'setItems', 'setSubSheetCell', 'undo', 'updateDocument', 'updateItem'],
+  'components/mobile/MobileWorkspace.tsx': ['addChapter', 'addItem', 'addSubSheet', 'deleteItem', 'insertRegelBelow', 'pushHistory', 'setSubSheetCell', 'updateDocument', 'updateItem'],
   'components/mobile/mobileDraft.ts': ['addDocument', 'setCompanyInfo', 'setSnapshots', 'setSubSheets'],
   'components/offerte/OfferteView.tsx': ['updateDocument'],
-  'components/panels/BranchTreeEditor.tsx': ['addBranch', 'removeBranch', 'renameBranch'],
   'components/panels/PropertiesPanel.tsx': ['pushHistory', 'updateItem'],
   'components/panels/structureTree/useTreeDrag.ts': ['toggleCollapse'],
   'components/recipes/CostRecipeDialog.tsx': ['addBranch', 'pushHistory', 'setItems', 'toggleBranchesEnabled', 'updateDocument'],
@@ -56,7 +55,6 @@ const STILL_WITHOUT: Record<string, string[]> = {
   'components/wizard/CalculationWizard.tsx': ['addChapter', 'addItem', 'pushHistory', 'setSchedule', 'updateDocument', 'updateItem'],
   'components/wizard/WizardModal.tsx': ['pushHistory', 'setItems', 'updateDocument'],
   'hooks/useFileOperations.ts': ['addDocument', 'setCompanyInfo', 'updateDocument', 'updateSettings'],
-  'hooks/useQuantityLinkSync.ts': ['updateItems'],
 };
 
 const read = (path: string) => readFileSync(path, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');

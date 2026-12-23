@@ -23,7 +23,8 @@
     "v2026.44.2-dev": "Ellenőrzőközpont árakhoz, forrásokhoz és mértékegységekhez",
     "v2026.44.3-dev": "Biztonságosabb bevitel, akadálymentes párbeszédablakok és teljes IFC-kijelölések",
     "v2026.44.4-dev": "Gombellenőrzések, biztonságos kijelölés és egységes nyomtatás",
-    "v2026.44.5-dev": "SuperCloud-beállítások és konténer-előkészítés"
+    "v2026.44.5-dev": "SuperCloud-beállítások és konténer-előkészítés",
+    "v2026.52.0": "Gyakorlatok, költségreceptek és teljes IFCX-fájlok"
   },
   "highlights": {
     "v0.13.0": [
@@ -165,6 +166,12 @@
       "A hosztolt munkamenetek dupla címsor nélkül követik a nyelvet és a témát.",
       "Natív asztali konténer és privát HTTP MCP előkészítve; a valódi konténer-átvétel és a közzététel még folyamatban.",
       "A frissítő aláírásgyűjtése bővült; egy kis DynLex aritmetikai prototípus ellenőrzésre került."
+    ],
+    "v2026.52.0": [
+      "Öt gyakorlat a súgóban: a lépéseket Ön végzi el egy külön gyakorló költségvetésben. A telefonos nézetben nem érhetők el.",
+      "Költségrecept: számítson ki egy épületelemet a méreteiből. A mellékelt árak tájékoztató jellegűek.",
+      "A teljes költségvetés .ifcx fájlként is menthető; a szokásos munkafájl továbbra is az .ifcCalc.",
+      "Változat törlésekor a sorai a fölötte lévő változathoz kerülnek. Annak végösszege nőhet."
     ]
   },
   "status": {

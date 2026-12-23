@@ -375,5 +375,6 @@
       "cone": "Koni",
       "sphere": "Küre"
     }
-  }
+  },
+  "wageAboveZero": "0'dan büyük bir saat ücreti girin."
 }

@@ -54,12 +54,6 @@ stand van `main` op die datum.
     (`bascalcImporter.ts:228-236`); bij `cn`-regels is m arbeid en h materieel (`mapResourceType`, r.27-31).
     Nog controleren met een echt bestand. — S
 
-103. **CUF: de staart komt terug met alleen soort, omschrijving en percentage.** `<Staart>` wordt sinds de fix
-     weer ingelezen en `<Regel>` draagt het soort middel (`knownbugsCufStaart103.test.ts`), maar de export
-     (`cufExporter.ts`) schrijft per opslag alleen het percentage. De grondslag (`staartBasis`), de btw-laag-
-     grondslag en een vast bedrag of doelbedrag van de afronding gaan dus verloren bij opnieuw importeren.
-     Gezien in de code. — S
-
 269. **Oude CUF: Middel-regels per eenheid geven na herberekenen een te laag posttotaal.**
     `src/services/importers/cufImporter.ts`, `addRegel`. Sinds de fix voor #96 worden Middel-regels vaste bedragen
     (aantal × prijs) en is het posttotaal hun som; de hoeveelheid van de post telt niet mee. Zijn Middel-
@@ -68,22 +62,15 @@ stand van `main` op die datum.
     eenheid en prijs van zijn Middel niet meer over.) Gevonden in de review van PR #70. — S
 
 273. **De .calc-export schrijft alleen euro en gulden in `calculaties.valuta`.** Het veld is in het sjabloon
-    twee tekens breed, dus een ISO-code past er niet in. De export schrijft `€` of `fl` (wat de import
-    terugleest); bij elke andere valuta blijft het veld leeg en leest de import het bestand als euro, zonder
-    melding. Nagespeeld met het sjabloon. Open: een melding bij het exporteren van een andere valuta. — B
+    twee tekens breed, dus een ISO-code past er niet in. Bij een andere valuta blijft het veld leeg en leest de
+    import het bestand als euro. Het exportmenu meldt dat nu vooraf (`wpcalcCurrencyWarning`). Nog open: de
+    opdracht `file.export` met formaat `wpcalc` (`fileCommands.ts`) geeft die melding nog niet terug. — S
 
-278. **Een deel van de importers leest onleesbare bedragen nog stil als 0.** BC3 (prijs, factor, rendement,
-    meettotaal), DNC (KK/KU), inschrijfstaat en de XML-hulpfunctie `getNumber` (TradXML, RSX, het eigen
-    CUF-schema) melden het nu (`readNumber`/`withUnreadableNumbers` in `core.ts`). Nog stil: het standaard
-    CUF-schema (`attrNum` in `cufImporter.ts`), BMEcat (`parseFloat`), XTB (`Number(...)`), de BC3-meetregels en
-    `~K`, en de DNC-tabellen VT/VD/VU. Gezien in de code. — S
-
-280. **.calc-import: een staartregel met "totaal" in het label of een tweede regel van dezelfde soort valt
-    stil weg.** Een onbekend label geeft nu een melding (`staartLabelWarnings` in `wpcalcImporter.ts`), en
-    "B.T.W.", "Omzetbelasting", "VAT" en "Risicoverzekering" worden herkend. Nog open: een opslag met "totaal"
-    of "total" in het label, of met itemtype 4 of 32, wordt als totaalregel gezien en zonder melding
-    overgeslagen; van twee regels van dezelfde soort telt alleen de eerste, ook zonder melding. Wat er met
-    dubbele soorten moet, is een productvraag. — B
+280. **.calc-import: van twee opslagen van dezelfde soort telt alleen de eerste.** Geldt voor een bestand dat niet
+    uit onze eigen export komt. De import meldt nu elke weggelaten opslag, ook een met "totaal" in het label als
+    die een percentage heeft (`staartLabelWarnings` in `wpcalcImporter.ts`). Een vast bedrag met "totaal" in het
+    label is niet van een totaalregel te onderscheiden en geeft geen melding. Wat er met dubbele soorten moet, is
+    een productvraag. — B
 
 ## Documenten, tabbladen, versies en herstel
 
@@ -267,10 +254,10 @@ stand van `main` op die datum.
 
 ## Teksten, vertalingen en documentatie
 
-233. **"Wat is er nieuw" toont de releases vanaf 2026.45.0 alleen in het Engels.** De gebundelde lijst in
+233. **"Wat is er nieuw" toont de releases 2026.45.0 t/m 2026.51.0 alleen in het Engels.** De gebundelde lijst in
      `ReleaseNotesPanel.tsx` loopt inmiddels tot de huidige versie (bewaakt door
      `src/test/bundledReleaseNotes.test.ts`), maar `src/i18n/locales/*/releases.json` heeft geen `names`/
-     `highlights` voor v2026.45.0 en later, dus elke taal toont daar de Engelse titel en tekst. Bij 44.0 staat
+     `highlights` voor deze versies, dus elke taal toont daar de Engelse titel en tekst. Bij 44.0 staat
      nog "acceptance pending" (niet nagegaan of dat nog klopt); offline- en hosted-gebruikers zien alleen deze
      lijst. — B
 

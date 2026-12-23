@@ -130,7 +130,9 @@ export function restoreRecovery(record: RecoveryRecord): string[] {
   });
   const ids = projects.map((project, index) => {
     const id = openProjectInStore(project, record.documents[index].fileName, null);
-    useAppStore.getState().updateDocument(id, { isModified: true, ifcxSource: record.documents[index].ifcxSource, openedAsIfcx: record.documents[index].openedAsIfcx });
+    const { ifcxSource, openedAsIfcx } = record.documents[index];
+    // Zonder IFCX-bestand ook wat Calc niet toont, zoals ongebruikte prijsartikelen.
+    useAppStore.getState().updateDocument(id, { isModified: true, ifcxSource, openedAsIfcx, ...(ifcxSource ? {} : { hostProject: project }) });
     return id;
   });
   useAppStore.getState().setActiveDocument(ids[record.activeIndex] ?? ids[0]);
