@@ -637,6 +637,19 @@
     "version": "Version {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Nouveau à partir d’un modèle",
+      "saveAs": "Enregistrer comme modèle",
+      "exists": "Un modèle porte déjà ce nom.",
+      "keepQuantities": "Conserver les quantités",
+      "leftOut": "Les données du projet, le client, les versions et les liens vers les plans et les maquettes ne sont pas repris. Les descriptions et les notes restent telles quelles.",
+      "replaceConfirm": "Remplacer le modèle « {{name}} » ?",
+      "removeConfirm": "Supprimer le modèle « {{name}} » de cet ordinateur ? Les devis créés à partir de ce modèle ne changent pas.",
+      "none": "Vous n’avez pas encore de modèles.",
+      "stabu": "Chapitres STABU (néerlandais)",
+      "openFile": "Ouvrir un fichier modèle…",
+      "storage": "Les modèles sur cet ordinateur n’ont pas pu être lus ou enregistrés : {{error}}"
+    },
     "host": {
       "savedAsCopy": "Entre-temps, quelqu'un d'autre a enregistré une version plus récente de ce fichier. Vos modifications ont été enregistrées dans une copie : {{name}}. Les enregistrements suivants iront dans cette copie.",
       "versionConflict": "Non enregistré : entre-temps, quelqu'un d'autre a enregistré une version plus récente de ce fichier. Vos modifications sont toujours là. Utilisez « Enregistrer sous » pour les conserver dans un nouveau fichier."

@@ -637,6 +637,19 @@
     "version": "Toleo {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Mpya kutoka kiolezo",
+      "saveAs": "Hifadhi kama kiolezo",
+      "exists": "Tayari kuna kiolezo chenye jina hili.",
+      "keepQuantities": "Hifadhi idadi",
+      "leftOut": "Taarifa za mradi, mteja, matoleo na viungo vya michoro na modeli havijumuishwi. Maelezo na vidokezo hubaki kama vilivyo.",
+      "replaceConfirm": "Badilisha kiolezo “{{name}}”?",
+      "removeConfirm": "Ondoa kiolezo “{{name}}” kwenye kompyuta hii? Makadirio yaliyotengenezwa nacho hubaki kama yalivyo.",
+      "none": "Bado huna violezo vyako mwenyewe.",
+      "stabu": "Sura za STABU (Kiholanzi)",
+      "openFile": "Fungua faili ya kiolezo…",
+      "storage": "Violezo kwenye kompyuta hii havikuweza kusomwa au kuhifadhiwa: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Wakati huo huo mtu mwingine amehifadhi toleo jipya zaidi la faili hili. Mabadiliko yako yamehifadhiwa kama nakala: {{name}}. Kuanzia sasa kuhifadhi kunaenda kwenye nakala hiyo.",
       "versionConflict": "Haijahifadhiwa: wakati huo huo mtu mwingine amehifadhi toleo jipya zaidi la faili hili. Mabadiliko yako bado yapo hapa. Tumia \"Hifadhi kama\" kuyaweka kwenye faili jipya."

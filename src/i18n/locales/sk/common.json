@@ -639,6 +639,19 @@
     "version": "Verzia {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Nový zo šablóny",
+      "saveAs": "Uložiť ako šablónu",
+      "exists": "Šablóna s týmto názvom už existuje.",
+      "keepQuantities": "Ponechať množstvá",
+      "leftOut": "Údaje o projekte, klient, verzie a prepojenia s výkresmi a modelmi sa neprenášajú. Popisy a poznámky zostávajú bez zmeny.",
+      "replaceConfirm": "Nahradiť šablónu „{{name}}“?",
+      "removeConfirm": "Odstrániť šablónu „{{name}}“ z tohto počítača? Rozpočty vytvorené z nej zostanú bez zmeny.",
+      "none": "Zatiaľ nemáte vlastné šablóny.",
+      "stabu": "Kapitoly STABU (holandsky)",
+      "openFile": "Otvoriť súbor šablóny…",
+      "storage": "Šablóny v tomto počítači sa nepodarilo načítať alebo uložiť: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Medzitým niekto iný uložil novšiu verziu tohto súboru. Vaše zmeny boli uložené ako kópia: {{name}}. Odteraz sa ukladá do tejto kópie.",
       "versionConflict": "Neuložené: medzitým niekto iný uložil novšiu verziu tohto súboru. Vaše zmeny sú stále tu. Použite „Uložiť ako“ a uložte ich do nového súboru."

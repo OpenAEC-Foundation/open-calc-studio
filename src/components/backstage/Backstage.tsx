@@ -32,6 +32,7 @@ import { applyGaebX84 } from '../../services/importers/gaebImporter';
 import ExtensionManagerPanel from "./ExtensionManagerPanel";
 import { CloudPanel } from "./CloudPanel";
 import ColumnMappingDialog from "./ColumnMappingDialog";
+import { openTemplates, saveAsTemplate } from "../templates/TemplatesDialog";
 import { showImportWarnings } from "../common/ImportWarningsDialog";
 import { looksLikePriceList, OWN_LIBRARY_FILE_TYPES, prepareOwnLibrary, prepareOwnLibraryFromTable } from '@/services/pricing/ownLibraryImport';
 import { installOwnLibrary, ownLibraryImportedMessage } from '@/services/pricing/installOwnLibrary';
@@ -134,6 +135,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   const {
     schedule, items, companyInfo, offerte, settings,
   } = useAppStoreFields('schedule', 'items', 'companyInfo', 'offerte', 'settings');
+  const hasEstimate = useAppStore((s) => !!s.activeDocumentId);
   const allExtensionImporters = useAppStore((s) => s.extensionImporters);
   const installedExtensions = useAppStore((s) => s.installedExtensions);
   // Only show importers for enabled extensions
@@ -906,9 +908,11 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         </button>
         <div className="backstage-items">
           <MenuItem icon={ICONS.new} label={t("new")} shortcut="Ctrl+N" onClick={() => actionAndClose(newFile)} />
+          <MenuItem icon={ICONS.new} label={uiText('templates.newFrom', 'New from template')} onClick={() => actionAndClose(() => void openTemplates())} />
           <MenuItem icon={ICONS.open} label={t("open")} shortcut="Ctrl+O" active={activePanel === "open"} onClick={() => setActivePanel("open")} />
           <MenuItem icon={ICONS.save} label={t("save")} shortcut="Ctrl+S" onClick={() => { onClose(); void saveFile(); }} />
           <MenuItem icon={ICONS.save} label={t("saveAs")} shortcut="Ctrl+Shift+S" onClick={() => { onClose(); void saveFileAs(); }} />
+          <MenuItem icon={ICONS.save} label={uiText('templates.saveAs', 'Save as template')} disabled={!hasEstimate} onClick={() => actionAndClose(() => void saveAsTemplate())} />
           <Divider />
           <MenuItem icon={ICONS.print} label={t("printMenu")} shortcut="Ctrl+P" onClick={() => { onClose(); void outputCurrentReport('print').catch(error => alert(String(error))); }} />
           <Divider />

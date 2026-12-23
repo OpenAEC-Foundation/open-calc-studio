@@ -638,6 +638,19 @@
     "version": "Versiunea {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Nou din șablon",
+      "saveAs": "Salvează ca șablon",
+      "exists": "Există deja un șablon cu acest nume.",
+      "keepQuantities": "Păstrează cantitățile",
+      "leftOut": "Datele proiectului, clientul, versiunile și legăturile cu desenele și modelele nu sunt incluse. Descrierile și notele rămân neschimbate.",
+      "replaceConfirm": "Înlocuiți șablonul „{{name}}”?",
+      "removeConfirm": "Eliminați șablonul „{{name}}” de pe acest computer? Devizele create cu el rămân neschimbate.",
+      "none": "Nu aveți încă șabloane proprii.",
+      "stabu": "Capitole STABU (neerlandeză)",
+      "openFile": "Deschide fișier șablon…",
+      "storage": "Șabloanele de pe acest computer nu au putut fi citite sau salvate: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Între timp, altcineva a salvat o versiune mai nouă a acestui fișier. Modificările tale au fost salvate ca o copie: {{name}}. De acum, salvarea se face în acea copie.",
       "versionConflict": "Nesalvat: între timp, altcineva a salvat o versiune mai nouă a acestui fișier. Modificările tale sunt încă aici. Folosește „Salvare ca” pentru a le păstra într-un fișier nou."

@@ -639,6 +639,19 @@
     "version": "Wersja {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Nowy z szablonu",
+      "saveAs": "Zapisz jako szablon",
+      "exists": "Szablon o tej nazwie już istnieje.",
+      "keepQuantities": "Zachowaj ilości",
+      "leftOut": "Dane projektu, klient, wersje oraz powiązania z rysunkami i modelami są pomijane. Opisy i notatki pozostają bez zmian.",
+      "replaceConfirm": "Zastąpić szablon „{{name}}”?",
+      "removeConfirm": "Usunąć szablon „{{name}}” z tego komputera? Utworzone z niego kosztorysy pozostaną bez zmian.",
+      "none": "Nie masz jeszcze własnych szablonów.",
+      "stabu": "Działy STABU (niderlandzki)",
+      "openFile": "Otwórz plik szablonu…",
+      "storage": "Nie można odczytać lub zapisać szablonów na tym komputerze: {{error}}"
+    },
     "host": {
       "savedAsCopy": "W międzyczasie ktoś inny zapisał nowszą wersję tego pliku. Twoje zmiany zapisano jako kopię: {{name}}. Od teraz zapis trafia do tej kopii.",
       "versionConflict": "Nie zapisano: w międzyczasie ktoś inny zapisał nowszą wersję tego pliku. Twoje zmiany nadal tu są. Użyj „Zapisz jako”, aby zachować je w nowym pliku."

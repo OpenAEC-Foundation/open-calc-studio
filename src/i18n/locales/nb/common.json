@@ -637,6 +637,19 @@
     "version": "Versjon {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Ny fra mal",
+      "saveAs": "Lagre som mal",
+      "exists": "Det finnes allerede en mal med dette navnet.",
+      "keepQuantities": "Behold mengdene",
+      "leftOut": "Prosjektdata, kunde, versjoner og koblinger til tegninger og modeller blir ikke med. Beskrivelser og notater forblir som de er.",
+      "replaceConfirm": "Erstatte malen «{{name}}»?",
+      "removeConfirm": "Fjerne malen «{{name}}» fra denne datamaskinen? Kalkyler som er laget med den, endres ikke.",
+      "none": "Du har ingen egne maler ennå.",
+      "stabu": "STABU-kapitler (nederlandsk)",
+      "openFile": "Åpne malfil…",
+      "storage": "Malene på denne datamaskinen kunne ikke leses eller lagres: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Noen andre har i mellomtiden lagret en nyere versjon av denne filen. Endringene dine ble lagret som en kopi: {{name}}. Heretter lagres det i den kopien.",
       "versionConflict": "Ikke lagret: noen andre har i mellomtiden lagret en nyere versjon av denne filen. Endringene dine er fortsatt her. Bruk «Lagre som» for å beholde dem i en ny fil."

@@ -637,6 +637,19 @@
     "version": "Versie {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Nieuw van sjabloon",
+      "saveAs": "Opslaan als sjabloon",
+      "exists": "Er is al een sjabloon met deze naam.",
+      "keepQuantities": "Hoeveelheden bewaren",
+      "leftOut": "Projectgegevens, opdrachtgever, versies en koppelingen met tekeningen en modellen gaan niet mee. Omschrijvingen en notities blijven zoals ze zijn.",
+      "replaceConfirm": "Het sjabloon “{{name}}” vervangen?",
+      "removeConfirm": "Het sjabloon “{{name}}” van deze computer verwijderen? Begrotingen die ermee zijn gemaakt, blijven zoals ze zijn.",
+      "none": "Je hebt nog geen eigen sjablonen.",
+      "stabu": "STABU-hoofdstukken",
+      "openFile": "Sjabloonbestand openen…",
+      "storage": "De sjablonen op deze computer konden niet worden gelezen of bewaard: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Iemand anders heeft intussen een nieuwere versie van dit bestand opgeslagen. Je wijzigingen zijn bewaard als kopie: {{name}}. Opslaan gaat vanaf nu naar die kopie.",
       "versionConflict": "Niet opgeslagen: iemand anders heeft intussen een nieuwere versie van dit bestand opgeslagen. Je wijzigingen staan nog in de app. Kies Opslaan als om ze in een nieuw bestand te bewaren."

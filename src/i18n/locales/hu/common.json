@@ -637,6 +637,19 @@
     "version": "{{version}}. verzió"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Új sablonból",
+      "saveAs": "Mentés sablonként",
+      "exists": "Már van ilyen nevű sablon.",
+      "keepQuantities": "Mennyiségek megtartása",
+      "leftOut": "A projektadatok, a megrendelő, a verziók, valamint a rajzokra és modellekre mutató hivatkozások kimaradnak. A leírások és a megjegyzések változatlanok maradnak.",
+      "replaceConfirm": "Lecseréli a(z) „{{name}}” sablont?",
+      "removeConfirm": "Eltávolítja a(z) „{{name}}” sablont erről a számítógépről? Az abból készült költségvetések változatlanok maradnak.",
+      "none": "Még nincsenek saját sablonjai.",
+      "stabu": "STABU-fejezetek (holland)",
+      "openFile": "Sablonfájl megnyitása…",
+      "storage": "A számítógépen lévő sablonokat nem sikerült beolvasni vagy menteni: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Időközben valaki más mentette a fájl egy újabb verzióját. A módosításai másolatként lettek mentve: {{name}}. Mostantól ebbe a másolatba ment a program.",
       "versionConflict": "Nincs mentve: időközben valaki más mentette a fájl egy újabb verzióját. A módosításai még itt vannak. Használja a „Mentés másként” parancsot, hogy új fájlba mentse őket."

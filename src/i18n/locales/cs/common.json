@@ -639,6 +639,19 @@
     "version": "Verze {{version}}"
   },
   "workspace": {
+    "templates": {
+      "newFrom": "Nový ze šablony",
+      "saveAs": "Uložit jako šablonu",
+      "exists": "Šablona s tímto názvem již existuje.",
+      "keepQuantities": "Ponechat množství",
+      "leftOut": "Údaje o projektu, klient, verze a propojení s výkresy a modely se nepřenášejí. Popisy a poznámky zůstávají beze změny.",
+      "replaceConfirm": "Nahradit šablonu „{{name}}“?",
+      "removeConfirm": "Odebrat šablonu „{{name}}“ z tohoto počítače? Rozpočty z ní vytvořené zůstanou beze změny.",
+      "none": "Zatím nemáte žádné vlastní šablony.",
+      "stabu": "Kapitoly STABU (nizozemsky)",
+      "openFile": "Otevřít soubor šablony…",
+      "storage": "Šablony v tomto počítači nelze načíst nebo uložit: {{error}}"
+    },
     "host": {
       "savedAsCopy": "Mezitím někdo jiný uložil novější verzi tohoto souboru. Vaše změny byly uloženy jako kopie: {{name}}. Od teď se ukládá do této kopie.",
       "versionConflict": "Neuloženo: mezitím někdo jiný uložil novější verzi tohoto souboru. Vaše změny jsou stále zde. Použijte „Uložit jako“ a uložte je do nového souboru."
