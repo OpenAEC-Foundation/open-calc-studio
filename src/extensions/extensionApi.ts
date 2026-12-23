@@ -41,7 +41,8 @@ export function createExtensionApi(
 
   // Een extensie mag de posten uit getItems() ter plekke wijzigen en daarna
   // recalculate() aanroepen. Zij krijgt daarom kopieën: de posten in de store
-  // worden gedeeld met de stappen van Ongedaan maken.
+  // worden gedeeld met de stappen van Ongedaan maken. Diepe kopieën, want ook
+  // geneste gegevens (meetregels) mag zij wijzigen; één keer per items-lijst.
   let lent: { from: CostItem[]; items: CostItem[] } | null = null;
 
   const api: ExtensionApi = {
@@ -63,7 +64,7 @@ export function createExtensionApi(
     data: {
       getItems() {
         const { items } = useAppStore.getState();
-        if (lent?.from !== items) lent = { from: items, items: items.map((item) => ({ ...item })) };
+        if (lent?.from !== items) lent = { from: items, items: structuredClone(items) };
         return lent.items;
       },
       getSchedule() {

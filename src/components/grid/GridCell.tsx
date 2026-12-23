@@ -12,6 +12,7 @@ import { perUnitPostIds } from '@/services/calculation/perUnitQuantity';
 import { formatUnit } from '@/i18n/formatUnit';
 import { resolvePdfQuantity } from '@/services/pdf/pdfWorkspace';
 import { getScopedPostHours } from '@/services/grid/postHours';
+import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { isDirectHourLine, isNormHourLine, regelHours } from '@/services/calculation/labourHours';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { missingHoursPerUnit } from '@/services/calculation/hourLine';
@@ -77,7 +78,8 @@ function valueFromOtherRows(state: AppStore, item: CostItem, key: string, isChap
     switch (valueColumnKey(key)) {
       // UI-2 Uren: alleen arbeidsuren (labourHours), dezelfde som als op de posten.
       case 'hoeveelheid': return key === 'uren' ? getScopedPostHours(items, schedule).get(chapterId) : normHoursById(items).get(chapterId);
-      case 'total': return itemById(items).get(chapterId)?.total;
+      // Alleen de actieve variant, net als de posten erboven.
+      case 'total': return itemById(variantCalculatedItems(items, schedule)).get(chapterId)?.total;
       default: return undefined;
     }
   }
