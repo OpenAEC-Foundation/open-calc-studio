@@ -1593,41 +1593,6 @@
     }
   },
   "review": {
-    "offers": {
-      "title": "Bandingkan tawaran",
-      "intro": "Tambah tawaran subkontraktor atau pembekal (BC3, Excel, CSV atau fail anggaran lain). Baris dipadankan mengikut kod dan setiap tawaran dinilai pada kuantiti anggaran.",
-      "add": "Tambah tawaran…",
-      "reading": "Membaca tawaran…",
-      "mappingIntro": "Pautkan sekurang-kurangnya kod dan harga seunit.",
-      "mappingRequired": "Pautkan lajur kod dahulu",
-      "noLines": "Tiada baris berharga dengan kod dalam {{file}}.",
-      "readFailed": "Tawaran tidak dapat dibaca: {{error}}",
-      "downloadExcel": "Muat turun Excel",
-      "downloadCsv": "Muat turun CSV",
-      "downloadFailed": "Jadual tidak dapat disimpan: {{error}}",
-      "empty": "Belum ada tawaran.",
-      "choose": "Pilih",
-      "chosen": "Dipilih",
-      "remove": "Buang tawaran {{name}}",
-      "total": "Jumlah",
-      "notPriced": "Tanpa harga: {{count}}",
-      "lowest": "Tawaran lengkap terendah",
-      "status": {
-        "missing": "Tanpa harga",
-        "unit": "Unit lain",
-        "ambiguous": "Kod tidak unik"
-      },
-      "columns": {
-        "item": "Item",
-        "chapter": "Bab",
-        "code": "Kod",
-        "unit": "Unit",
-        "quantity": "Kuantiti",
-        "offeredQuantity": "Kuantiti ditawarkan",
-        "unitPrice": "Harga seunit",
-        "amount": "Amaun pada kuantiti anggaran"
-      }
-    },
     "title": "Pusat semakan",
     "badge": "{{count}} isu semakan",
     "summary": "{{count}} isu dalam {{affected}} daripada {{rows}} baris anggaran",

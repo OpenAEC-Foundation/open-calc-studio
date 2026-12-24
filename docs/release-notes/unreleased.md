@@ -59,12 +59,6 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   in de variantenboom zet **Opnemen** naast een optie die optie definitief. Haar
   rijen gaan naar main, de andere opties van dezelfde set verdwijnen met hun rijen.
   Eén stap terug met Ctrl+Z. De boom is ook compacter, zodat de knoppen in het paneel passen.
-- **Offertes vergelijken** (#161, idee en eerste versie van Juan): in het
-  controlecentrum zet **Offertes vergelijken** offertes van onderaannemers of
-  leveranciers (BC3, Excel, CSV of een ander begrotingsbestand) naast de
-  begroting. Regels worden op code gekoppeld en elke offerte wordt geprijsd op de
-  hoeveelheden van de begroting. Je kunt één offerte als gekozen markeren en de
-  tabel downloaden als Excel of CSV. De offertes worden met het project opgeslagen.
 - **Formules typen in het rekenblad zoals in Excel** (#161, idee van Juan):
   sleep tijdens het typen van een formule over cellen en het bereik (`A1:C3`)
   komt in de formule, op de plek van de cursor; de cellen van een bereik

@@ -1595,41 +1595,6 @@
     }
   },
   "review": {
-    "offers": {
-      "title": "Compară ofertele",
-      "intro": "Adăugați oferte de la subcontractori sau furnizori (BC3, Excel, CSV sau alt deviz). Rândurile sunt potrivite după cod, iar fiecare ofertă este evaluată la cantitățile devizului.",
-      "add": "Adaugă ofertă…",
-      "reading": "Se citește oferta…",
-      "mappingIntro": "Legați cel puțin codul și prețul unitar.",
-      "mappingRequired": "Legați mai întâi coloana cu codul",
-      "noLines": "Nu s-au găsit rânduri cu cod și preț în {{file}}.",
-      "readFailed": "Oferta nu a putut fi citită: {{error}}",
-      "downloadExcel": "Descarcă Excel",
-      "downloadCsv": "Descarcă CSV",
-      "downloadFailed": "Tabelul nu a putut fi salvat: {{error}}",
-      "empty": "Încă nu există oferte.",
-      "choose": "Alege",
-      "chosen": "Aleasă",
-      "remove": "Elimină oferta {{name}}",
-      "total": "Total",
-      "notPriced": "Fără preț: {{count}}",
-      "lowest": "Cea mai mică ofertă completă",
-      "status": {
-        "missing": "Fără preț",
-        "unit": "Altă unitate",
-        "ambiguous": "Cod neunic"
-      },
-      "columns": {
-        "item": "Articol",
-        "chapter": "Capitol",
-        "code": "Cod",
-        "unit": "Unitate",
-        "quantity": "Cantitate",
-        "offeredQuantity": "Cantitate ofertată",
-        "unitPrice": "Preț unitar",
-        "amount": "Valoare la cantitatea devizului"
-      }
-    },
     "title": "Centru de verificare",
     "badge": "{{count}} probleme de verificat",
     "summary": "{{count}} probleme în {{affected}} din {{rows}} rânduri de deviz",

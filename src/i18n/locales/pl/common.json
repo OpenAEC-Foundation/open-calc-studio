@@ -1597,41 +1597,6 @@
     }
   },
   "review": {
-    "offers": {
-      "title": "Porównaj oferty",
-      "intro": "Dodaj oferty podwykonawców lub dostawców (BC3, Excel, CSV lub inny kosztorys). Pozycje są łączone według kodu, a każda oferta jest wyceniana na ilościach kosztorysu.",
-      "add": "Dodaj ofertę…",
-      "reading": "Wczytywanie oferty…",
-      "mappingIntro": "Połącz co najmniej kod i cenę jednostkową.",
-      "mappingRequired": "Najpierw połącz kolumnę z kodem",
-      "noLines": "W {{file}} nie znaleziono pozycji z kodem i ceną.",
-      "readFailed": "Nie można odczytać oferty: {{error}}",
-      "downloadExcel": "Pobierz Excel",
-      "downloadCsv": "Pobierz CSV",
-      "downloadFailed": "Nie można zapisać tabeli: {{error}}",
-      "empty": "Brak ofert.",
-      "choose": "Wybierz",
-      "chosen": "Wybrana",
-      "remove": "Usuń ofertę {{name}}",
-      "total": "Razem",
-      "notPriced": "Bez ceny: {{count}}",
-      "lowest": "Najniższa pełna oferta",
-      "status": {
-        "missing": "Bez ceny",
-        "unit": "Inna jednostka",
-        "ambiguous": "Kod nie jest unikalny"
-      },
-      "columns": {
-        "item": "Pozycja",
-        "chapter": "Rozdział",
-        "code": "Kod",
-        "unit": "Jednostka",
-        "quantity": "Ilość",
-        "offeredQuantity": "Oferowana ilość",
-        "unitPrice": "Cena jednostkowa",
-        "amount": "Kwota przy ilości z kosztorysu"
-      }
-    },
     "title": "Centrum przeglądu",
     "badge": "Uwagi z przeglądu: {{count}}",
     "summary": "{{count}} uwag w {{affected}} z {{rows}} wierszy kosztorysu",

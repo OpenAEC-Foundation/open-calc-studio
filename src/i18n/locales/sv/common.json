@@ -1593,41 +1593,6 @@
     }
   },
   "review": {
-    "offers": {
-      "title": "Jämför anbud",
-      "intro": "Lägg till anbud från underentreprenörer eller leverantörer (BC3, Excel, CSV eller en annan kalkyl). Rader matchas på kod och varje anbud prissätts på kalkylens mängder.",
-      "add": "Lägg till anbud…",
-      "reading": "Läser anbudet…",
-      "mappingIntro": "Koppla minst kod och á-pris.",
-      "mappingRequired": "Koppla kodkolumnen först",
-      "noLines": "Inga prissatta rader med kod hittades i {{file}}.",
-      "readFailed": "Anbudet kunde inte läsas: {{error}}",
-      "downloadExcel": "Ladda ned Excel",
-      "downloadCsv": "Ladda ned CSV",
-      "downloadFailed": "Tabellen kunde inte sparas: {{error}}",
-      "empty": "Inga anbud ännu.",
-      "choose": "Välj",
-      "chosen": "Vald",
-      "remove": "Ta bort anbud {{name}}",
-      "total": "Totalt",
-      "notPriced": "Utan pris: {{count}}",
-      "lowest": "Lägsta kompletta anbud",
-      "status": {
-        "missing": "Utan pris",
-        "unit": "Annan enhet",
-        "ambiguous": "Koden är inte unik"
-      },
-      "columns": {
-        "item": "Post",
-        "chapter": "Kapitel",
-        "code": "Kod",
-        "unit": "Enhet",
-        "quantity": "Mängd",
-        "offeredQuantity": "Erbjuden mängd",
-        "unitPrice": "Á-pris",
-        "amount": "Belopp vid kalkylens mängd"
-      }
-    },
     "title": "Granskningscenter",
     "badge": "{{count}} granskningspunkter",
     "summary": "{{count}} punkter i {{affected}} av {{rows}} kalkylrader",

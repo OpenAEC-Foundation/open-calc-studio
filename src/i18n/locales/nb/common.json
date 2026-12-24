@@ -1593,41 +1593,6 @@
     }
   },
   "review": {
-    "offers": {
-      "title": "Sammenlign tilbud",
-      "intro": "Legg til tilbud fra underentreprenører eller leverandører (BC3, Excel, CSV eller en annen kalkyle). Linjer kobles på kode, og hvert tilbud prises på kalkylens mengder.",
-      "add": "Legg til tilbud…",
-      "reading": "Leser tilbudet…",
-      "mappingIntro": "Koble minst kode og enhetspris.",
-      "mappingRequired": "Koble kodekolonnen først",
-      "noLines": "Fant ingen prisede linjer med kode i {{file}}.",
-      "readFailed": "Tilbudet kunne ikke leses: {{error}}",
-      "downloadExcel": "Last ned Excel",
-      "downloadCsv": "Last ned CSV",
-      "downloadFailed": "Tabellen kunne ikke lagres: {{error}}",
-      "empty": "Ingen tilbud ennå.",
-      "choose": "Velg",
-      "chosen": "Valgt",
-      "remove": "Fjern tilbud {{name}}",
-      "total": "Totalt",
-      "notPriced": "Uten pris: {{count}}",
-      "lowest": "Laveste komplette tilbud",
-      "status": {
-        "missing": "Uten pris",
-        "unit": "Annen enhet",
-        "ambiguous": "Koden er ikke unik"
-      },
-      "columns": {
-        "item": "Post",
-        "chapter": "Kapittel",
-        "code": "Kode",
-        "unit": "Enhet",
-        "quantity": "Mengde",
-        "offeredQuantity": "Tilbudt mengde",
-        "unitPrice": "Enhetspris",
-        "amount": "Beløp ved kalkylens mengde"
-      }
-    },
     "title": "Kontrollsenter",
     "badge": "{{count}} kontrollpunkter",
     "summary": "{{count}} kontrollpunkter i {{affected}} av {{rows}} kalkylelinjer",

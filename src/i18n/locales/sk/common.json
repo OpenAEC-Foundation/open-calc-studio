@@ -1597,41 +1597,6 @@
     }
   },
   "review": {
-    "offers": {
-      "title": "Porovnať ponuky",
-      "intro": "Pridajte ponuky subdodávateľov alebo dodávateľov (BC3, Excel, CSV alebo iný rozpočet). Riadky sa párujú podľa kódu a každá ponuka sa ocení na množstvách rozpočtu.",
-      "add": "Pridať ponuku…",
-      "reading": "Načítava sa ponuka…",
-      "mappingIntro": "Prepojte aspoň kód a jednotkovú cenu.",
-      "mappingRequired": "Najprv prepojte stĺpec s kódom",
-      "noLines": "V {{file}} sa nenašli riadky s kódom a cenou.",
-      "readFailed": "Ponuku nemožno načítať: {{error}}",
-      "downloadExcel": "Stiahnuť Excel",
-      "downloadCsv": "Stiahnuť CSV",
-      "downloadFailed": "Tabuľku nemožno uložiť: {{error}}",
-      "empty": "Zatiaľ žiadne ponuky.",
-      "choose": "Vybrať",
-      "chosen": "Vybraná",
-      "remove": "Odstrániť ponuku {{name}}",
-      "total": "Spolu",
-      "notPriced": "Bez ceny: {{count}}",
-      "lowest": "Najnižšia úplná ponuka",
-      "status": {
-        "missing": "Bez ceny",
-        "unit": "Iná jednotka",
-        "ambiguous": "Kód nie je jedinečný"
-      },
-      "columns": {
-        "item": "Položka",
-        "chapter": "Kapitola",
-        "code": "Kód",
-        "unit": "Jednotka",
-        "quantity": "Množstvo",
-        "offeredQuantity": "Ponúkané množstvo",
-        "unitPrice": "Jednotková cena",
-        "amount": "Suma pri množstve rozpočtu"
-      }
-    },
     "title": "Kontrolné centrum",
     "badge": "{{count}} kontrolných zistení",
     "summary": "{{count}} zistení v {{affected}} z {{rows}} riadkov rozpočtu",

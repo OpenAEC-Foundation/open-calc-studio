@@ -1597,41 +1597,6 @@
     }
   },
   "review": {
-    "offers": {
-      "title": "השוואת הצעות",
-      "intro": "הוסיפו הצעות של קבלני משנה או ספקים (BC3, Excel, CSV או קובץ אומדן אחר). השורות מותאמות לפי קוד, וכל הצעה מתומחרת לפי כמויות האומדן.",
-      "add": "הוספת הצעה…",
-      "reading": "קורא את ההצעה…",
-      "mappingIntro": "קשרו לפחות את הקוד ואת מחיר היחידה.",
-      "mappingRequired": "קשרו קודם את עמודת הקוד",
-      "noLines": "לא נמצאו שורות מתומחרות עם קוד ב-{{file}}.",
-      "readFailed": "לא ניתן לקרוא את ההצעה: {{error}}",
-      "downloadExcel": "הורדת Excel",
-      "downloadCsv": "הורדת CSV",
-      "downloadFailed": "לא ניתן לשמור את הטבלה: {{error}}",
-      "empty": "אין עדיין הצעות.",
-      "choose": "בחירה",
-      "chosen": "נבחרה",
-      "remove": "הסרת ההצעה {{name}}",
-      "total": "סה\"כ",
-      "notPriced": "ללא מחיר: {{count}}",
-      "lowest": "ההצעה המלאה הזולה ביותר",
-      "status": {
-        "missing": "ללא מחיר",
-        "unit": "יחידה אחרת",
-        "ambiguous": "הקוד אינו ייחודי"
-      },
-      "columns": {
-        "item": "סעיף",
-        "chapter": "פרק",
-        "code": "קוד",
-        "unit": "יחידה",
-        "quantity": "כמות",
-        "offeredQuantity": "כמות מוצעת",
-        "unitPrice": "מחיר יחידה",
-        "amount": "סכום בכמות האומדן"
-      }
-    },
     "title": "מרכז הבקרה",
     "badge": "{{count}} ממצאי בקרה",
     "summary": "{{count}} ממצאים ב-{{affected}} מתוך {{rows}} שורות אומדן",

@@ -1593,41 +1593,6 @@
     }
   },
   "review": {
-    "offers": {
-      "title": "Ajánlatok összehasonlítása",
-      "intro": "Adjon hozzá alvállalkozói vagy szállítói ajánlatokat (BC3, Excel, CSV vagy más költségvetés). A tételek kód alapján párosulnak, és minden ajánlat a költségvetés mennyiségein van beárazva.",
-      "add": "Ajánlat hozzáadása…",
-      "reading": "Ajánlat beolvasása…",
-      "mappingIntro": "Kapcsolja legalább a kódot és az egységárat.",
-      "mappingRequired": "Először a kód oszlopot kapcsolja",
-      "noLines": "A(z) {{file}} fájlban nincs kóddal és árral rendelkező sor.",
-      "readFailed": "Az ajánlat nem olvasható: {{error}}",
-      "downloadExcel": "Excel letöltése",
-      "downloadCsv": "CSV letöltése",
-      "downloadFailed": "A táblázat nem menthető: {{error}}",
-      "empty": "Még nincs ajánlat.",
-      "choose": "Kiválasztás",
-      "chosen": "Kiválasztva",
-      "remove": "{{name}} ajánlat eltávolítása",
-      "total": "Összesen",
-      "notPriced": "Ár nélkül: {{count}}",
-      "lowest": "Legalacsonyabb teljes ajánlat",
-      "status": {
-        "missing": "Ár nélkül",
-        "unit": "Más mértékegység",
-        "ambiguous": "A kód nem egyedi"
-      },
-      "columns": {
-        "item": "Tétel",
-        "chapter": "Fejezet",
-        "code": "Kód",
-        "unit": "Mértékegység",
-        "quantity": "Mennyiség",
-        "offeredQuantity": "Ajánlott mennyiség",
-        "unitPrice": "Egységár",
-        "amount": "Összeg a költségvetési mennyiségen"
-      }
-    },
     "title": "Ellenőrzőközpont",
     "badge": "{{count}} ellenőrzési probléma",
     "summary": "{{count}} probléma {{affected}} / {{rows}} költségvetési sorban",

@@ -148,7 +148,7 @@ describe('review navigation and MCP', () => {
     node = document.createElement('div'); document.body.append(node); root = createRoot(node);
     await act(async () => root!.render(<ReviewCenter />));
     const labels = [...node.querySelectorAll('.review-actions button')].map(button => button.textContent);
-    expect(labels).toEqual(['Preisaktualisierungen prüfen', 'Quellrevisionen vergleichen', 'Angebote vergleichen']);
+    expect(labels).toEqual(['Preisaktualisierungen prüfen', 'Quellrevisionen vergleichen']);
   });
   it('opens the flagged row editor on mobile and returns to the same review', async () => {
     node = document.createElement('div'); document.body.append(node); root = createRoot(node);
