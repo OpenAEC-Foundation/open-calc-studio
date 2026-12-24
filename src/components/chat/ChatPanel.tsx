@@ -11,6 +11,8 @@ import { ProposalPreview } from './ProposalPreview';
 import { begrotenKennis } from '@/services/assistant/begrotenKennis';
 import { localAnswer, localAddLineExample, type LocalAnswerContext } from '@/services/assistant/localAnswer';
 import { regelHours } from '@/services/calculation/labourHours';
+import { variantItems } from '@/services/grid/variantScope';
+import { withVariantAmounts } from '@/services/grid/variantTotals';
 import { OPENAEC_ENABLED, allowsExternalServices } from '@/services/buildFlags';
 import { formatMoneyKeepZero, formatMoneyWhole } from '@/utils/formatting';
 import './ChatPanel.css';
@@ -210,10 +212,11 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
     const docId = activeDocId;
     const store = useAppStore.getState();
     const contextBlock = buildContextBlock();
-    const chapters = store.items.filter(i => i.rowType === 'chapter' && i.depth === 0)
+    const shown = withVariantAmounts(variantItems(store.items, store.schedule), store.items, store.schedule);
+    const chapters = shown.filter(i => i.rowType === 'chapter' && i.depth === 0)
       .map(c => ({ code: c.code, description: c.description, total: c.total }));
     const bvo = store.schedule?.projectProperties?.find((p: any) => p.name === 'BVO')?.value ?? undefined;
-    const hours = store.items.reduce((sum: number, it) => sum + (it.rowType === 'regel' ? regelHours(it) : 0), 0);
+    const hours = shown.reduce((sum: number, it) => sum + (it.rowType === 'regel' ? regelHours(it) : 0), 0);
     const priorMessages = recentHistory(store.chats[docId] ?? []);
     const historyText = priorMessages
       .map(m => `${m.role === 'user' ? 'Gebruiker' : 'Assistent'}: ${m.content}`)

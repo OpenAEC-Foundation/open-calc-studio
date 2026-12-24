@@ -12,7 +12,7 @@ import { holdsCalcProject } from "@/services/ifcx/ifcxFile";
 import { IFCX_SCHEMA_VERSION } from "@/services/ifcx/schemaVersion";
 import { confirmIfcxSchema } from "@/components/common/NewerSchemaDialog";
 import { useRecentSchemas } from "@/hooks/useRecentSchemas";
-import { openProjectJson } from "@/services/file/openProject";
+import { openImportResult, openProjectJson } from "@/services/file/openProject";
 import { importPlannerIfc, isPlannerIfc } from "../../services/importers/plannerIfcImporter";
 import { importPlannerCsv, isPlannerCsv } from "../../services/importers/plannerCsvImporter";
 import { effectiveTarieven, recalculateItems } from "../../services/calculation/calculator";
@@ -214,8 +214,14 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
             return;
           }
           // Een .ifc met taken en zonder kostenplan is een planning (#155).
-          const imported = isPlannerIfc(content) ? importPlannerIfc(content) : parseIfcCostFile(content);
-          const { schedule: s, items: i } = imported;
+          if (isPlannerIfc(content)) {
+            const planning = importPlannerIfc(content);
+            const id = openImportResult(planning, file.name.replace(/\.ifc$/i, ''));
+            useAppStore.getState().updateDocument(id, { isModified: true });
+            showImportWarnings(planning, file.name);
+            return;
+          }
+          const { schedule: s, items: i } = parseIfcCostFile(content);
           newFile();
           const store = useAppStore.getState();
           store.setSchedule(s);
@@ -224,7 +230,6 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
             fileName: file.name.replace(/\.ifcx?$/i, ''),
             isModified: true,
           });
-          if ('warnings' in imported) showImportWarnings(imported, file.name);
         } catch (err: any) {
           console.error('[Import IFC] failed:', err);
           alert(t('importPanel.importFailed', { error: err?.message || err }));
@@ -435,14 +440,11 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   const openTable = useCallback((data: TabularData) => {
     if (!isPlannerCsv(data.headers)) { setMappingData(data); return; }
     const result = importPlannerCsv(data);
-    newFile();
-    const store = useAppStore.getState();
-    store.setSchedule(result.schedule);
-    store.setItems(recalculateItems(result.items, undefined, result.schedule.priceRounding, result.schedule.measurementDecimals));
-    store.updateDocument(store.activeDocumentId, { fileName: result.schedule.name ?? data.sourceName, isModified: true });
+    const id = openImportResult(result, result.schedule.name ?? data.sourceName);
+    useAppStore.getState().updateDocument(id, { isModified: true });
     showImportWarnings(result, data.sourceName);
     onClose();
-  }, [newFile, onClose]);
+  }, [onClose]);
 
   const handleGenericImport = useCallback(async () => {
     const extensions = ['xlsx', 'xls', 'csv'];

@@ -27182,10 +27182,17 @@
     },
     "addSubSheet": {
       "group": "SubSheet",
-      "signature": "(name?: string) => string",
+      "signature": "(name?: string, id?: string) => string",
       "parameters": [
         {
           "name": "name",
+          "optional": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "id",
           "optional": true,
           "schema": {
             "type": "string"
