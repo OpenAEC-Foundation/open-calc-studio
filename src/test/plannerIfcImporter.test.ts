@@ -111,7 +111,8 @@ const byDescription = (items: CostItem[], description: string) => {
   return item;
 };
 const childrenOf = (items: CostItem[], parent: CostItem) => items.filter((i) => i.parentId === parent.id);
-const grandTotal = (items: CostItem[]) => items.filter((i) => i.parentId === null).reduce((sum, i) => sum + i.total, 0);
+/** Het totaal exclusief btw. */
+const grandTotal = (items: CostItem[]) => items.filter((i) => i.parentId === null && !i.rowType.startsWith('staart_btw')).reduce((sum, i) => sum + i.total, 0);
 const sum = (items: CostItem[], pick: (item: CostItem) => number) => Math.round(items.reduce((s, i) => s + pick(i), 0) * 100) / 100;
 const lines = (items: CostItem[], resourceType: CostItem['resourceType']) =>
   items.filter((i) => i.rowType === 'regel' && i.resourceType === resourceType);
@@ -135,7 +136,7 @@ describe('importPlannerIfc — small planning', () => {
   const items = recalculateItems(result.items);
 
   it('turns the task tree into chapters, items and a milestone, in the planner order', () => {
-    expect(items.filter((i) => i.rowType !== 'regel').map((i) => [i.rowType, i.code, i.description, i.depth])).toEqual([
+    expect(items.filter((i) => i.rowType !== 'regel' && !i.rowType.startsWith('staart_')).map((i) => [i.rowType, i.code, i.description, i.depth])).toEqual([
       ['chapter', '1', 'Ruwbouw', 0],
       ['begrotingspost', '1.1', 'Fundering', 1],
       ['begrotingspost', '1.2', 'Wanden begane grond', 1],
@@ -184,7 +185,8 @@ describe('importPlannerIfc — small planning', () => {
   });
 
   it('takes the project data from the planning', () => {
-    expect(result.schedule).toEqual({ name: 'Testwoning', projectName: 'Testwoning', description: 'Omschrijving van het plan', author: 'Piet Jansen' });
+    expect(result.schedule).toEqual({ name: 'Testwoning', projectName: 'Testwoning', description: 'Omschrijving van het plan', author: 'Piet Jansen',
+      uitvoeringskosten: 0, algemeneKosten: 0, winstRisico: 0 });
     expect(result.format).toBe('planner-ifc');
   });
 
@@ -238,7 +240,7 @@ describe('importPlannerIfc — older and other files', () => {
 #3=IFCRELNESTS('n',$,$,$,#1,(#2));
 ENDSEC;`;
     const result = importPlannerIfc(bare);
-    expect(result.items.map((i) => [i.rowType, i.code, i.description])).toEqual([['chapter', 'A', 'Fase'], ['begrotingspost', 'A.1', 'Werk']]);
+    expect(result.items.filter((i) => !i.rowType.startsWith('staart_')).map((i) => [i.rowType, i.code, i.description])).toEqual([['chapter', 'A', 'Fase'], ['begrotingspost', 'A.1', 'Werk']]);
     expect(result.items[1].notes).toBe('');
     expect(grandTotal(recalculateItems(result.items))).toBe(0);
   });

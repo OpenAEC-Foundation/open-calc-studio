@@ -6,6 +6,9 @@ import { uiText } from '@/i18n/uiText';
 import { createDefaultItems, createDefaultSchedule } from '@/data/defaultBudget';
 import { assertComplete } from '@/services/ifcx/readProject';
 import { baseOf, canAddEstimateTo, canSaveInPlace, withIfcxSource, withoutMark } from '@/services/ifcx/ifcxFile';
+import { withImportCountry } from '@/services/project/importedTail';
+import { newEstimateCountry } from '@/services/project/newEstimateCountry';
+import i18next from 'i18next';
 import { isIfcxExchangeJson } from '@/services/importers/ifcxDetection';
 import { importIfcx } from '@/services/importers/ifcxImporter';
 import { serializeDocument } from './documentSnapshot';
@@ -92,8 +95,10 @@ function openIfcxExchange(json: string, fileName: string, filePath: string | nul
  * Het resultaat van een importer (.bc3, .onlv, .cuf, …) als document openen.
  * `filePath` is het bronbestand: Opslaan stelt dan .ifcCalc in dezelfde map voor.
  */
-export function openImportResult(result: ImportResult, fileName: string, filePath: string | null = null): string {
+export function openImportResult(imported: ImportResult, fileName: string, filePath: string | null = null): string {
   const store = useAppStore.getState();
+  const result = imported.isNewEstimate
+    ? withImportCountry(imported, newEstimateCountry(store.settings?.lastCountry), i18next.language) : imported;
   const id = crypto.randomUUID();
   // Importers leveren een gedeeltelijke schedule; de rest komt uit de standaard.
   const schedule = { ...createDefaultSchedule(), ...result.schedule };

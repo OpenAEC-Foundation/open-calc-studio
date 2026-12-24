@@ -73,4 +73,9 @@ export interface ImportResult {
   /** Alleen bij een planning uit Open Planner Studio: uren en bedragen per middelsoort. */
   plannerSummary?: PlannerImportSummary;
   companyInfo?: Partial<CompanyInfo>;
+  /**
+   * The file holds no estimate (a planning): opening it starts a new estimate, with the
+   * country of the user and its currency, tax and markup rows at 0 % (#330).
+   */
+  isNewEstimate?: boolean;
 }

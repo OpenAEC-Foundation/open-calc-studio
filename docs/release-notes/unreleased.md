@@ -4,6 +4,13 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
+- **Opslagen en btw bij een planning uit Open Planner Studio** (#330): een
+  geïmporteerde planning (.ifc of .csv) krijgt nu de opslagregels van een nieuwe
+  begroting, op 0 % en zelf in te vullen, met de btw en valuta van je land en een
+  regel voor afronding. Het totaal exclusief btw verandert daardoor niet.
+- **Opslag toevoegen kan altijd** (#330): ook in een begroting zonder
+  opslagregels, zoals na sommige imports, staat nu **+ Opslag toevoegen**. De
+  regels voor btw en afronding komen er dan meteen bij.
 - **Afdrukken:** tekens als `<` en `"` in Nr., Verrekenbaar en Tariefgroep komen als
   gewone tekst op papier.
 - **Desktop:** de app start zonder script van de website.
