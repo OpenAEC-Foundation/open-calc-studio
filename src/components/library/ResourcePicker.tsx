@@ -9,6 +9,7 @@ import { capturePriceOrigin } from '@/services/pricing/priceUpdates';
 import { activeLibrariesOf, COUNTRY_LIBRARY, ENGLISH_LIBRARY, hasPriceLibrary, isBuiltInLibraryItem, libraryOfCountry, priceCountryOf } from '@/services/pricing/priceLibraries';
 import { libraryChoiceName, PriceLibraryPanel, useOwnLibraries, type PanelMessage } from './PriceLibraryPanel';
 import { Banner } from './Banner';
+import { useDescriptionWidth } from './useDescriptionWidth';
 import { resourceTarget } from '@/services/pricing/resourceTarget';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
 import { HelpLink } from '@/components/common/HelpLink';
@@ -21,11 +22,6 @@ const RESOURCE_TYPE_COLORS: Record<ResourceType, string> = {
   onderaannemer: '#8b5cf6',
   overig: '#6b7280',
 };
-
-/** Width the user gave the description column, kept while the app runs (#339). */
-let lastDescriptionWidth: number | null = null;
-const MIN_DESCRIPTION_WIDTH = 120;
-const MAX_DESCRIPTION_WIDTH = 1200;
 
 export const ResourcePicker: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -70,37 +66,6 @@ export const ResourcePicker: React.FC = () => {
   const dialogRef = useRef<HTMLDivElement>(null);
   // Tab stays in the dialog, Escape closes it, focus returns to where it came from.
   useDialogFocus(dialogRef, resourcePickerOpen, closeResourcePicker);
-
-  // Drag the edge of the description column to make it wider, double-click for
-  // the longest text, as in the estimate grid (#339). The rows then get wider
-  // than the list, which scrolls sideways.
-  const [descriptionWidth, setDescriptionWidth] = useState(lastDescriptionWidth);
-  const columnDrag = useRef<{ x: number; width: number; rtl: boolean } | null>(null);
-  const setDescription = (width: number) => {
-    lastDescriptionWidth = Math.round(Math.max(MIN_DESCRIPTION_WIDTH, Math.min(MAX_DESCRIPTION_WIDTH, width)));
-    setDescriptionWidth(lastDescriptionWidth);
-  };
-  const startColumn = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.button !== 0) return;
-    const column = e.currentTarget.parentElement!;
-    columnDrag.current = { x: e.clientX, width: column.offsetWidth, rtl: getComputedStyle(column).direction === 'rtl' };
-    e.currentTarget.setPointerCapture?.(e.pointerId);
-    e.preventDefault();
-  };
-  const moveColumn = (e: React.PointerEvent<HTMLElement>) => {
-    const d = columnDrag.current;
-    if (d) setDescription(d.width + (e.clientX - d.x) * (d.rtl ? -1 : 1));
-  };
-  const endColumn = () => { columnDrag.current = null; };
-  const fitColumn = () => {
-    let widest = 0;
-    listRef.current?.querySelectorAll('.resource-picker-row .rp-col-desc').forEach(cell => {
-      // Every part at its full width, plus the gap and borders of the library name.
-      const width = Array.from(cell.children).reduce((sum, part) => sum + part.scrollWidth + 8, 0);
-      widest = Math.max(widest, width);
-    });
-    if (widest > 0) setDescription(widest);
-  };
 
   // Focus search input on open; a notice from where it was opened (an
   // imported price library) shows as the panel message.
@@ -219,6 +184,8 @@ export const ResourcePicker: React.FC = () => {
     }
   }, [filtered, selectedIndex, handleSelect, closeResourcePicker]);
 
+  const { descriptionWidth, resizeHandle } = useDescriptionWidth(listRef);
+
   if (!resourcePickerOpen) return null;
 
   const selected = filtered[selectedIndex];
@@ -271,7 +238,7 @@ export const ResourcePicker: React.FC = () => {
             </div>
           </aside>
 
-          <div className="resource-picker-main">
+          <div className="resource-picker-main" style={descriptionWidth === null ? undefined : { '--rp-desc-width': `${descriptionWidth}px` } as React.CSSProperties}>
             <div className="resource-picker-search">
               <svg className="rp-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5L14 14" /></svg>
               <input
@@ -300,13 +267,12 @@ export const ResourcePicker: React.FC = () => {
               </div>
             )}
 
-            <div className="resource-picker-list" ref={listRef} id="resource-picker-listbox" role="listbox" aria-label={t('chooseResource')}
-              style={descriptionWidth === null ? undefined : { '--rp-desc-width': `${descriptionWidth}px` } as React.CSSProperties}>
+            <div className="resource-picker-list" ref={listRef} id="resource-picker-listbox" role="listbox" aria-label={t('chooseResource')}>
               <div className="resource-picker-list-header" aria-hidden="true">
                 <span className="rp-col-code">{t('code')}</span>
                 <span className="rp-col-desc">
                   {t('description')}
-                  <span className="rp-col-resize" onPointerDown={startColumn} onPointerMove={moveColumn} onPointerUp={endColumn} onPointerCancel={endColumn} onDoubleClick={fitColumn} />
+                  <span className="rp-col-resize" {...resizeHandle} />
                 </span>
                 <span className="rp-col-type">{t('type')}</span>
                 <span className="rp-col-unit">{t('unit')}</span>

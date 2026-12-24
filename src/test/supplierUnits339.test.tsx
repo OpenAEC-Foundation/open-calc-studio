@@ -69,7 +69,7 @@ describe('library dialog', () => {
   });
 
   it('makes the description column wider by dragging its edge, and keeps that width', async () => {
-    const list = () => container.querySelector<HTMLElement>('.resource-picker-list')!;
+    const list = () => container.querySelector<HTMLElement>('.resource-picker-main')!;
     const width = () => list().style.getPropertyValue('--rp-desc-width');
     expect(width()).toBe('');
     const handle = container.querySelector<HTMLElement>('.rp-col-resize')!;
