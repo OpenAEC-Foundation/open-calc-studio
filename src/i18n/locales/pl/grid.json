@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formuła lub wartość...",
     "renamePrompt": "Zmień nazwę arkusza:",
     "deleteConfirm": "Usunąć ten arkusz?",
+    "deleteLinked": "Te wiersze pobierają ilość z tego arkusza. Zachowają obecną liczbę, ale nie będzie się ona już zmieniać:",
     "rename": "Zmień nazwę",
     "delete": "Usuń",
     "backToBudget": "Powrót do kosztorysu"
@@ -287,7 +288,8 @@
     "measurementLines": "Edytuj wiersze obmiaru",
     "markupName": "Nazwa narzutu",
     "markupBase": "Podstawa narzutu",
-    "markupOrder": "Kolejność narzutów"
+    "markupOrder": "Kolejność narzutów",
+    "fillDown": "Wypełnij w dół"
   },
   "pdfLinkMissing": "Brak źródłowego pomiaru PDF; zachowano ostatnią znaną ilość. Powiąż pomiar ponownie.",
   "measurement": {
@@ -374,7 +376,22 @@
       "cylinderMantle": "Powierzchnia boczna walca",
       "cone": "Stożek",
       "sphere": "Kula"
-    }
+    },
+    "copyLines": "Kopiuj wiersze ({{count}})",
+    "pasteLinesBelow": "Wklej skopiowane wiersze poniżej",
+    "pasteLines": "Wklej wiersze obmiaru",
+    "pasteLinesUndo": "Wklej wiersze obmiaru",
+    "pasteFrozenRefs": "Formuła odwoływała się do wiersza, który nie został skopiowany; ta wartość jest teraz stałą liczbą.",
+    "pasteDroppedColumns": "Pominięto wartości z własnych kolumn, które nie mieszczą się już w tej pozycji.",
+    "linkSource": "Połącz {{field}} z rysunkiem, modelem lub arkuszem…",
+    "linkSourceAny": "Połącz z rysunkiem, modelem lub arkuszem…",
+    "openSource": "Przejdź do źródła",
+    "unlinkSource": "Usuń połączenie (zachowaj wartość)",
+    "linkUndo": "Połącz wiersz obmiaru",
+    "unlinkUndo": "Usuń połączenie wiersza obmiaru",
+    "linkedHint": "{{field}} pochodzi z {{source}}. Kliknij, aby otworzyć źródło.",
+    "linkedCellHint": "Ta wartość pochodzi ze źródła ({{badge}}). Aby wpisać wartość, najpierw usuń połączenie (prawy przycisk).",
+    "sourceMissing": "Nie można już znaleźć źródła. Zachowano ostatnią wartość."
   },
   "wageAboveZero": "Wprowadź stawkę godzinową większą niż 0."
 }

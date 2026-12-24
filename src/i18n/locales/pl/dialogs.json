@@ -17,6 +17,7 @@
       "ignore": "— pomiń —",
       "code": "Kod",
       "nr": "Nr",
+      "note": "Notatka",
       "description": "Opis",
       "unit": "Jednostka",
       "quantity": "Ilość",
@@ -128,6 +129,27 @@
     },
     "plannerTitle": "Wczytano z Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Sprawdź plik BC3",
+    "chapters": "Rozdziały",
+    "posts": "Pozycje",
+    "resources": "Wiersze zasobów",
+    "measurementLines": "Wiersze obmiaru",
+    "indirect": "Koszty pośrednie",
+    "fileAmount": "W pliku",
+    "calculatedAmount": "Obliczono",
+    "difference": "Różnica",
+    "basis": "Kwoty w {{currency}}, bez narzutów i podatku. Kreska: plik nie podaje kwoty lub nie można jej porównać.",
+    "indirectNote": "Koszty pośrednie {{percent}}% dodano do każdej pozycji jako wiersz. Kwoty pozycji w pliku ich nie zawierają, więc porównywane są tylko rozdziały.",
+    "warnings": "Uwagi ({{n}})",
+    "onlyDifferences": "Pokaż tylko różnice ({{n}})",
+    "row": "Rozdział lub pozycja",
+    "noDifferences": "Brak różnic.",
+    "previous": "Poprzednia",
+    "next": "Następna",
+    "page": "Strona {{page}} z {{total}}",
+    "import": "Importuj"
+  },
   "costRecipe": {
     "title": "Receptura kosztowa",
     "recipes": "Receptury",
@@ -156,5 +178,20 @@
     "insertVariants": "Wstaw warianty jako warianty kosztorysu",
     "undoInsert": "Receptura kosztowa: {{name}}",
     "undoInsertVariants": "Receptura kosztowa: {{name}}, warianty: {{count}}"
+  },
+  "saveRecipe": {
+    "title": "Zapisz jako recepturę",
+    "now": "Teraz, przy {{quantity}}",
+    "inRecipe": "W recepturze",
+    "follows": "Przelicza się",
+    "fixed": "Stała",
+    "frozen": "Te pozycje procentowe są zapisywane jako kwota, a nie procent: {{names}}.",
+    "noQuantity": "Ta pozycja nie ma ilości. Najpierw ją wpisz; receptura potrzebuje jej do obliczenia ilości na jednostkę.",
+    "unknownUnit": "Receptura nie zna tej jednostki: {{units}}. Najpierw wybierz jednostkę z listy.",
+    "saved": "Zapisano w sekcji Własne receptury. Wstaw ją poleceniem Receptura kosztowa.",
+    "ratio": "{{quantity}} na {{unit}}",
+    "noLines": "Ta pozycja nie ma wierszy ani ceny do zapisania.",
+    "notStored": "Nie zapisano: ta przeglądarka nie może przechować receptury.",
+    "replaces": "Istnieje już własna receptura o tej nazwie. Zapisanie ją zastąpi."
   }
 }

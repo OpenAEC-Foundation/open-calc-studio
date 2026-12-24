@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
-import { currencySymbol, formatCurrency, formatNumberForEdit, parseLocaleNumber, safeCurrency } from '@/utils/formatting';
+import { currencySymbol, formatCurrency, formatNumberForEdit, getNumberLocale, parseLocaleNumber, safeCurrency } from '@/utils/formatting';
+import { readExecution } from '@/services/execution/executionStatement';
 import { estimateTotals } from '@/services/grid/estimateTotals';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
+import { parseLocalIsoDate } from '@/utils/localDate';
 import { hasContractInfo, readContractInfo } from '@/services/contract/contractInfo';
 import type { ContractInfo } from '@/types/costModel';
 import { ProjectDataCard, contractIcon } from './ProjectDataCard';
@@ -56,7 +58,10 @@ const NumberField: React.FC<{
   );
 };
 
-export const ContractSettings: React.FC = () => {
+export const ContractSettings: React.FC<{
+  /** Opened from the payment certificate, to say who signs it. */
+  atSigning?: boolean;
+}> = ({ atSigning = false }) => {
   const { t } = useTranslation();
   const schedule = useAppStore(s => s.schedule);
   const items = useAppStore(s => s.items);
@@ -65,6 +70,9 @@ export const ContractSettings: React.FC = () => {
   const symbol = currencySymbol(currency);
   // The chosen variant only, like the grid and the reports.
   const estimateExcl = estimateTotals(variantCalculatedItems(items, schedule)).excl;
+  // Once the contract is laid down the sum of that day counts, whatever the estimate comes to since (#46).
+  const laid = readExecution(schedule.execution).baseline;
+  const sumWhenEmpty = formatCurrency(laid ? laid.contractSum : estimateExcl, currency);
 
   const update = (patch: Partial<ContractInfo>) => {
     const state = useAppStore.getState();
@@ -83,7 +91,7 @@ export const ContractSettings: React.FC = () => {
 
   return (
     // Collapsed until something is entered: most estimates have no contract (yet).
-    <ProjectDataCard id="contract" className="contract-settings" icon={contractIcon} title={t('contract.title')} summary={filledIn} defaultOpen={hasContractInfo(schedule.contract)}>
+    <ProjectDataCard id="contract" className="contract-settings" icon={contractIcon} title={t('contract.title')} summary={filledIn} defaultOpen={atSigning || hasContractInfo(schedule.contract)} remember={!atSigning}>
       <p className="contract-settings__intro">{t('contract.intro')}</p>
       <div className="contract-settings__grid">
         {field('contract-contractor', t('contract.contractor'),
@@ -95,12 +103,28 @@ export const ContractSettings: React.FC = () => {
         {field('contract-retention', t('contract.retention'),
           <NumberField id="contract-retention" value={contract.retentionPercent} placeholder="0" min={0} max={100} emptyAs={0} onCommit={(v) => update({ retentionPercent: v ?? 0 })} />)}
         {field('contract-sum', t('contract.contractSum', { symbol }),
-          <NumberField id="contract-sum" value={contract.contractSum} placeholder={formatCurrency(estimateExcl, currency)} describedBy="contract-sum-help" min={0} onCommit={(v) => update({ contractSum: v })} />)}
+          <NumberField id="contract-sum" value={contract.contractSum} placeholder={sumWhenEmpty} describedBy="contract-sum-help" min={0} onCommit={(v) => update({ contractSum: v })} />)}
         {field('contract-advance', t('contract.advance', { symbol }),
           <NumberField id="contract-advance" value={contract.advancePayment} placeholder="0" min={0} emptyAs={0} onCommit={(v) => update({ advancePayment: v ?? 0 })} />)}
         <div id="contract-sum-help" className="contract-settings__note">
-          {t('contract.contractSumHelp', { amount: `${symbol} ${formatCurrency(estimateExcl, currency)}` })}
+          {laid
+            ? t('execution.baselineSet', { date: new Intl.DateTimeFormat(getNumberLocale(), { day: 'numeric', month: 'short', year: 'numeric' }).format(parseLocalIsoDate(laid.date)!), amount: `${symbol} ${sumWhenEmpty}` })
+            : t('contract.contractSumHelp', { amount: `${symbol} ${sumWhenEmpty}` })}
         </div>
+      </div>
+      {/* Who signs the payment certificate, and whether it gets boxes to sign. */}
+      <h4 className="contract-settings__sub" ref={(heading) => { if (atSigning) heading?.scrollIntoView?.({ block: 'nearest' }); }}>{t('contract.signing')}</h4>
+      <div className="contract-settings__grid">
+        {field('contract-sign-contractor', t('contract.signContractor'),
+          <input id="contract-sign-contractor" className="prop-input" value={contract.signContractor ?? ''} onChange={(e) => update({ signContractor: e.target.value })} />)}
+        {field('contract-sign-client', t('contract.signClient'),
+          <input id="contract-sign-client" className="prop-input" value={contract.signClient ?? ''} onChange={(e) => update({ signClient: e.target.value })} />)}
+        {field('contract-sign-place', t('contract.signPlace'),
+          <input id="contract-sign-place" className="prop-input" value={contract.signPlace ?? ''} onChange={(e) => update({ signPlace: e.target.value })} />)}
+        <label className="contract-settings__check">
+          <input type="checkbox" checked={!!contract.signBoxes} onChange={(e) => update({ signBoxes: e.target.checked })} />
+          {t('contract.signBoxes')}
+        </label>
       </div>
     </ProjectDataCard>
   );

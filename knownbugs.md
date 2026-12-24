@@ -29,13 +29,6 @@ stand van `main` op die datum.
 
 ## Spreadsheets
 
-56. **Het verwijderen van een deelspreadsheet is niet ongedaan te maken.** `removeSubSheet` legt wel een stap
-    vast, maar daarna is er geen editor van dat blad meer om Ctrl+Z in te drukken (zonder open blad gaat Ctrl+Z
-    naar de begroting), en `undoSpreadsheet` vervangt alleen bladen die nog bestaan. Sinds de geschiedenis per
-    blad (punt 55) verbruikt Ctrl+Z in een ander blad die stap niet meer. Open vraag: waar hoort het terugzetten
-    van een verwijderd blad (Ctrl+Z in de begroting, een knop)? Voorstel: het blad op zijn oude plek opnieuw
-    invoegen als het niet meer bestaat. — B
-
 ## Bestanden, import en export
 
 77. **GAEB-Bedarfspositionen (`Provis WithoutTotal`) en alternatieven (`ALNGroupNo`) tellen mee in het totaal**,
@@ -215,10 +208,6 @@ stand van `main` op die datum.
      teksttoetsenbord zodat er een mintoets is. Wat overblijft is het dubbelzinnige geval: precies drie cijfers
      achter het andere teken leest de app volgens de ingestelde getalnotatie, zonder melding. Het toetsenbord op
      iOS is niet op een toestel getest. Voorstel: bij zo'n invoer het gelezen getal tonen vóór het opslaan. — S
-
-213. **Een ingebouwde werkruimte-indeling wist zonder melding verborgen kolommen, rasterweergave en zoom.**
-     `workspaceSlice.ts:22`, `:38-40`. Nagespeeld; mogelijk bewust. Voorstel: `gridView`, `hiddenColumns` en
-     `gridZoom` buiten de ingebouwde indelingen houden. — B
 
 218. **Er is geen gedeelde z-index-schaal, en drie dialogen staan niet in een portal.** ResourcePicker,
      RevisionDialog en PriceUpdateDialog liggen op de laag van de dialogen (`.resource-picker-overlay`, 10000),

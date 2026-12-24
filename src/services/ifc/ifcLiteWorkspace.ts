@@ -1,3 +1,4 @@
+import { withoutQuantityPerParent } from '@/services/calculation/perUnitQuantity';
 import { filterIfcElements } from './elementFilter';
 import { uiText } from '@/i18n/uiText';
 import { useAppStore } from '@/state/appStore';
@@ -54,12 +55,13 @@ export async function ifcCommand(action:string,p:Record<string,unknown>) {
   // De selectie en de 3D-acties horen bij het open model, niet bij een ander opgeslagen model.
   const session=openSession&&(!requested||openSession.model.id===requested)?openSession:undefined;
   if(!model)throw Error(uiText("ifc.error.load", "Load an IFC model first, or provide a saved modelId."));
-  if(action==='listElements')return filterIfcElements(model.elements, String(p.search ?? ''));
+  if(p.type != null && typeof p.type !== 'string')throw Error('type must be a string');
+  if(action==='listElements')return filterIfcElements(model.elements, String(p.search ?? ''), { type: String(p.type ?? '') });
   if(action==='getSelection')return {modelId:model.id,elementIds:session?.selected??[]};
   if(action==='selectFiltered') {
     if(!session)throw Error(uiText('ifc.error.openModel', 'Open the model in the 3D view first.'));
     if(p.search != null && typeof p.search !== 'string')throw Error('search must be a string');
-    session.selected = filterIfcElements(session.model.elements, String(p.search ?? '')).map(element => element.expressId);
+    session.selected = filterIfcElements(session.model.elements, String(p.search ?? ''), { type: String(p.type ?? '') }).map(element => element.expressId);
     notify();return { modelId: session.model.id, elementIds: session.selected };
   }
   if(action==='select') {
@@ -84,7 +86,7 @@ export async function ifcCommand(action:string,p:Record<string,unknown>) {
     s.setSchedule({ifcTakeoff:{...saved,entries:[...saved.entries.filter(e=>e.fragmentId!==fragmentId),entry]}});
     const link = {source:'ifc' as const,fragmentId,quantity:q.kind};
     // Een koppeling vervangt meetregels (#96), net als via updateItem.
-    useAppStore.setState({items:recalculateItems(s.items.map(i=>i.id===item.id?{...withoutMeasurementLines(i),unit:q.unit as typeof i.unit,quantity:q.value,quantityLink:link,quantityOrigin:captureQuantityOrigin(link,useAppStore.getState())}:i),effectiveTarieven(s.schedule),s.schedule.priceRounding, s.schedule.measurementDecimals)});
+    useAppStore.setState({items:recalculateItems(s.items.map(i=>i.id===item.id?{...withoutQuantityPerParent(withoutMeasurementLines(i)),unit:q.unit as typeof i.unit,quantity:q.value,quantityLink:link,quantityOrigin:captureQuantityOrigin(link,useAppStore.getState())}:i),effectiveTarieven(s.schedule),s.schedule.priceRounding, s.schedule.measurementDecimals)});
     s.updateDocument(s.activeDocumentId,{isModified:true});return {...q,itemId:item.id,fragmentId};
   }
   throw Error(uiText('ifc.error.action', 'Unknown IFC action: {{action}}', { action }));

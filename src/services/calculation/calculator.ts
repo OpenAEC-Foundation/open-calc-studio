@@ -3,6 +3,7 @@ import type { CostItem, PriceRounding } from '../../types/costModel';
 import { isStagartRowType } from '../../types/costModel';
 import { normalizePriceRounding, roundHalfUp } from './priceRounding';
 import { resolveMeasurementReferences } from '../measurement/measurementRefs';
+import { applyQuantityPerParent } from './perUnitQuantity';
 import { normalizeMeasurementDecimals } from '../measurement/measurementLines';
 
 /**
@@ -133,7 +134,8 @@ export function recalculateItems(
 ): CostItem[] {
   const rounding = normalizePriceRounding(priceRounding);
   // Meetregels met verwijzingen (#45) eerst: die kunnen hoeveelheden veranderen.
-  const resolved = resolveMeasurementReferences(items, normalizeMeasurementDecimals(measurementDecimals));
+  // Daarna de regels die met een verhouding hun post volgen (#233).
+  const resolved = applyQuantityPerParent(resolveMeasurementReferences(items, normalizeMeasurementDecimals(measurementDecimals)));
   // Altijd kopieën: de stappen hieronder schrijven in de posten. De volgorde
   // alleen opnieuw opbouwen als die niet al klopt (knownbug 227).
   const copies = resolved.map(item => ({ ...item }));

@@ -24,7 +24,7 @@ Something does not work the way you expect? Look for your problem below. Still s
 
 **Text is too small or too large.** Press `Ctrl+=` or `Ctrl+-`, or use the zoom controls at the right of the status bar. `Ctrl+0` goes back to 100%.
 
-**The Structure or Properties panel is gone.** It is folded away. Click the **Structure** tab at the left edge or the **Properties** tab at the right edge.
+**The Structure or Properties panel is gone.** It is folded away. Click the **Structure** tab at the left edge or the **Properties** tab at the right edge. In **Execution** the **Payment certificate** is there; Properties is in the other views.
 
 ## Editing
 

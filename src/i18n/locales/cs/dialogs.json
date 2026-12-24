@@ -17,6 +17,7 @@
       "ignore": "— ignorovat —",
       "code": "Kód",
       "nr": "Č.",
+      "note": "Poznámka",
       "description": "Popis",
       "unit": "Jednotka",
       "quantity": "Množství",
@@ -128,6 +129,27 @@
     },
     "plannerTitle": "Načteno z Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Zkontrolovat soubor BC3",
+    "chapters": "Kapitoly",
+    "posts": "Položky",
+    "resources": "Řádky zdrojů",
+    "measurementLines": "Řádky výměry",
+    "indirect": "Nepřímé náklady",
+    "fileAmount": "V souboru",
+    "calculatedAmount": "Vypočteno",
+    "difference": "Rozdíl",
+    "basis": "Částky v {{currency}}, bez přirážek a daně. Pomlčka: soubor částku neuvádí nebo ji nelze porovnat.",
+    "indirectNote": "Nepřímé náklady {{percent}} % byly přidány ke každé položce jako řádek. Částky položek v souboru je neobsahují, proto se porovnávají jen kapitoly.",
+    "warnings": "Upozornění ({{n}})",
+    "onlyDifferences": "Zobrazit jen rozdíly ({{n}})",
+    "row": "Kapitola nebo položka",
+    "noDifferences": "Žádné rozdíly.",
+    "previous": "Předchozí",
+    "next": "Další",
+    "page": "Strana {{page}} z {{total}}",
+    "import": "Importovat"
+  },
   "costRecipe": {
     "title": "Nákladový recept",
     "recipes": "Recepty",
@@ -156,5 +178,20 @@
     "insertVariants": "Vložit varianty jako varianty rozpočtu",
     "undoInsert": "Nákladový recept: {{name}}",
     "undoInsertVariants": "Nákladový recept: {{name}}, varianty: {{count}}"
+  },
+  "saveRecipe": {
+    "title": "Uložit jako recept",
+    "now": "Nyní, při {{quantity}}",
+    "inRecipe": "V receptu",
+    "follows": "Přepočítává se",
+    "fixed": "Pevné",
+    "frozen": "Tyto procentní řádky se uloží jako částka, ne jako procento: {{names}}.",
+    "noQuantity": "Tato položka nemá množství. Nejprve je zadejte; recept je potřebuje k výpočtu množství na jednotku.",
+    "unknownUnit": "Recept nezná tuto jednotku: {{units}}. Nejprve vyberte jednotku ze seznamu.",
+    "saved": "Uloženo do Vlastní recepty. Vložte jej příkazem Nákladový recept.",
+    "ratio": "{{quantity}} na {{unit}}",
+    "noLines": "Tato položka nemá žádné řádky ani cenu k uložení.",
+    "notStored": "Neuloženo: tento prohlížeč nemůže recept uchovat.",
+    "replaces": "Vlastní recept s tímto názvem už existuje. Uložením se nahradí."
   }
 }

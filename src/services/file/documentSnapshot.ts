@@ -38,6 +38,11 @@ export function serializeDocument(state: AppStore, doc: DocumentTab): string {
     resourceLibrary: mergeResourceLibraries(doc.hostProject.resourceLibrary, project.resourceLibrary),
   });
 }
+/** The open estimate as Save writes it. Without a tab it is the live state. */
+export function serializeActiveDocument(state: AppStore): string {
+  const doc = state.documents.find((d) => d.id === state.activeDocumentId);
+  return serializeDocument(state, doc ?? { id: state.activeDocumentId } as DocumentTab);
+}
 export function projectContentKey(json: string): string {
   const project = JSON.parse(json); delete project.createdAt; delete project.modifiedAt;
   // Het actieve spreadsheet wordt mee opgeslagen (knownbug 111), maar een

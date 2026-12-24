@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formel eller værdi …",
     "renamePrompt": "Omdøb ark:",
     "deleteConfirm": "Slet dette ark?",
+    "deleteLinked": "Disse rækker får deres mængde fra dette ark. De beholder det nuværende tal, men det ændrer sig ikke længere:",
     "rename": "Omdøb",
     "delete": "Slet",
     "backToBudget": "Tilbage til budgettet"
@@ -287,7 +288,8 @@
     "measurementLines": "Rediger opmålingslinjer",
     "markupName": "Navn tillæg",
     "markupBase": "Grundlag tillæg",
-    "markupOrder": "Rækkefølge tillæg"
+    "markupOrder": "Rækkefølge tillæg",
+    "fillDown": "Fyld nedad"
   },
   "pdfLinkMissing": "PDF-kildemålingen mangler; den sidst kendte mængde er bevaret. Forbind målingen igen.",
   "measurement": {
@@ -374,7 +376,22 @@
       "cylinderMantle": "Cylinderflade",
       "cone": "Kegle",
       "sphere": "Kugle"
-    }
+    },
+    "copyLines": "Kopiér linjer ({{count}})",
+    "pasteLinesBelow": "Indsæt kopierede linjer nedenfor",
+    "pasteLines": "Indsæt opmålingslinjer",
+    "pasteLinesUndo": "Indsæt opmålingslinjer",
+    "pasteFrozenRefs": "En formel henviste til en linje, der ikke blev kopieret; værdien er nu et fast tal.",
+    "pasteDroppedColumns": "Værdier i egne kolonner, der ikke længere passer til denne post, er udeladt.",
+    "linkSource": "Knyt {{field}} til en tegning, model eller et ark…",
+    "linkSourceAny": "Knyt til en tegning, model eller et ark…",
+    "openSource": "Gå til kilden",
+    "unlinkSource": "Fjern kobling (behold værdien)",
+    "linkUndo": "Knyt opmålingslinje",
+    "unlinkUndo": "Fjern kobling fra opmålingslinje",
+    "linkedHint": "{{field}} kommer fra {{source}}. Klik for at åbne kilden.",
+    "linkedCellHint": "Denne værdi kommer fra kilden ({{badge}}). Fjern først koblingen (højreklik) for at skrive en værdi.",
+    "sourceMissing": "Kilden kan ikke længere findes. Den sidste værdi bevares."
   },
   "wageAboveZero": "Indtast en timeløn over 0."
 }

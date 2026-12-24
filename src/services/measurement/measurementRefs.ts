@@ -28,6 +28,7 @@
  * `{r:<regel-id>:result}`, en een reeks daarvan `=SUM([R1]:[R4])`. Zo telt
  * een regel "Zaagverlies 10%" met aantal 0,1 de regels erboven op.
  */
+import { perUnitPostIds } from '../calculation/perUnitQuantity';
 import type { CostItem, MeasurementCell, MeasurementColumn, MeasurementLine } from '@/types/costModel';
 import { parseFormulaNumber } from '@/utils/numericInput';
 import { appendHistory } from '@/services/history/itemHistory';
@@ -726,6 +727,7 @@ export function resolveMeasurementReferences(items: CostItem[], decimals: number
   }
   if (changed.size === 0) return items;
 
+  const perUnit = perUnitPostIds(items);
   return items.map((item) => {
     const own = changed.get(item.id);
     if (own) {
@@ -735,7 +737,7 @@ export function resolveMeasurementReferences(items: CostItem[], decimals: number
     }
     // Middelen die het aantal van de post volgden, volgen het nieuwe.
     const parent = item.parentId ? changed.get(item.parentId) : undefined;
-    if (parent && item.rowType === 'regel' && parent.oldQty != null && parent.oldQty !== 0
+    if (parent && !perUnit.has(item.parentId!) && item.rowType === 'regel' && parent.oldQty != null && parent.oldQty !== 0
       && !sameQuantity(parent.oldQty, parent.newQty) && sameQuantity(item.quantity, parent.oldQty)) {
       return { ...item, quantity: parent.newQty };
     }

@@ -15,6 +15,7 @@
       "ignore": "— ignorar —",
       "code": "Código",
       "nr": "Nº",
+      "note": "Nota",
       "description": "Descripción",
       "unit": "Unidad",
       "quantity": "Medición",
@@ -114,6 +115,27 @@
     },
     "plannerTitle": "Importado de Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Revisar archivo BC3",
+    "chapters": "Capítulos",
+    "posts": "Partidas",
+    "resources": "Líneas de descompuesto",
+    "measurementLines": "Líneas de medición",
+    "indirect": "Costes indirectos",
+    "fileAmount": "En el archivo",
+    "calculatedAmount": "Calculado",
+    "difference": "Diferencia",
+    "basis": "Importes en {{currency}}, sin gastos generales, beneficio ni impuestos. Un guion indica que el archivo no da importe o que no es comparable.",
+    "indirectNote": "El {{percent}} % de costes indirectos se ha añadido como línea en cada partida. Los importes de partida del archivo no los incluyen, por eso solo se comparan los capítulos.",
+    "warnings": "Avisos ({{n}})",
+    "onlyDifferences": "Mostrar solo diferencias ({{n}})",
+    "row": "Capítulo o partida",
+    "noDifferences": "Sin diferencias.",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "page": "Página {{page}} de {{total}}",
+    "import": "Importar"
+  },
   "costRecipe": {
     "title": "Receta de costes",
     "recipes": "Recetas",
@@ -142,5 +164,20 @@
     "insertVariants": "Poner las variantes como variantes del presupuesto",
     "undoInsert": "Receta de costes: {{name}}",
     "undoInsertVariants": "Receta de costes: {{name}}, {{count}} variantes"
+  },
+  "saveRecipe": {
+    "title": "Guardar como receta",
+    "now": "Ahora, con {{quantity}}",
+    "inRecipe": "En la receta",
+    "follows": "Se ajusta",
+    "fixed": "Fijo",
+    "frozen": "Estas líneas de porcentaje se guardan como importe, no como porcentaje: {{names}}.",
+    "noQuantity": "Esta partida no tiene medición. Introdúcela primero; la receta la necesita para calcular la cantidad por unidad.",
+    "unknownUnit": "Una receta no conoce esta unidad: {{units}}. Elige primero una unidad de la lista.",
+    "saved": "Guardada en Recetas propias. Insértala con Receta de costes.",
+    "ratio": "{{quantity}} por {{unit}}",
+    "noLines": "Esta partida no tiene líneas ni precio que guardar.",
+    "notStored": "No se ha guardado: este navegador no puede almacenar la receta.",
+    "replaces": "Ya tienes una receta propia con este nombre. Al guardar, se sustituye."
   }
 }

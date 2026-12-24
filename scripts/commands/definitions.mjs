@@ -17,6 +17,8 @@ const about = (schema, description) => ({ ...schema, description });
 const text = { type: 'string' }, name = { type: 'string', minLength: 1 }, number = { type: 'number' }, yes = { type: 'boolean' };
 const emptyNumber = { type: ['number', 'null'] };
 const whole = { type: 'integer', minimum: 0 }, page = { type: 'integer', minimum: 1 };
+const DAY = '^\\d{4}-\\d{2}-\\d{2}$';
+const day = about({ type: 'string', pattern: DAY }, 'YYYY-MM-DD.'), emptyDay = about({ type: ['string', 'null'], pattern: DAY }, 'YYYY-MM-DD, or null for none.');
 const between = (minimum, maximum) => ({ type: 'number', minimum, maximum });
 const list = (items, more = {}) => ({ type: 'array', items, ...more });
 const some = items => list(items, { minItems: 1 });
@@ -34,7 +36,8 @@ const UNITS = oneOf('st', 'm', 'm²', 'm³', 'kg', 'ton', 'uur', 'dgn', 'km', 'k
 const ROW_KINDS = ['chapter', 'item', 'controlItem', 'resource', 'text', 'blankLine'];
 const RATE_GROUPS = ['A', 'B', 'C'];
 const REPORTS = oneOf('bouw1', 'ibis', 'clientBudget', 'workDescription', 'mainContract', 'subcontract', 'tenderSchedule', 'postCalculation', 'measurementSheet',
-  'mediciones', 'presupuestoMediciones', 'presupuesto', 'resumen', 'cuadroPrecios1', 'cuadroPrecios2', 'justificacionPrecios', 'listadoRecursos');
+  'mediciones', 'presupuestoMediciones', 'presupuesto', 'resumen', 'cuadroPrecios1', 'cuadroPrecios2', 'justificacionPrecios', 'listadoRecursos',
+  'largestItems', 'chapterCosts');
 const PAPER = oneOf('A4', 'A3', 'Letter', 'Tabloid'), ORIENTATION = oneOf('portrait', 'landscape');
 const REVIEWS = oneOf('all', 'price', 'source', 'unit');
 /** One page of a long answer. */
@@ -76,15 +79,21 @@ export const commands = [
   // Documents and files
   ['document.inspect', 'Start here: what the estimate in front is. Its file and whether there are unsaved changes, the totals, how many rows, spreadsheets, drawings, models, variants and versions it has, and what is on the screen. project.summary, row.list and the other list commands read the rest.', {}],
   ['file.list', 'The open estimates: id, name, path and whether there are unsaved changes.', {}],
-  ['file.new', 'Open a new estimate in its own tab, with this name. It starts with the usual markups, VAT and rounding already filled in (markup.list has them), and has no file until file.save.', { name: optional(name) }, changes],
+  ['file.new', 'Open a new estimate in its own tab, with this name. It starts with the usual markups, VAT and rounding already filled in (markup.list has them), and has no file until file.save. With templateId it starts with the rows, prices, markups and rates of that template.',
+    { name: optional(name), templateId: optional(about(text, 'From template.list.')) }, changes],
   ['file.open', 'Open a file from this computer in its own tab: an estimate (.ifcCalc, .ifcx, .ocs) or one of another program (.xlsx, .bc3, .x83, .rsx and more). One that is open already comes to the front. Not for a drawing (drawing.add), a building model (model.add) or a price list (library.import).', { path }, { changes: true, desktopOnly: true }],
-  ['file.save', 'Save the estimate in its own file. With path in another file, which is its file from then on: .ifcCalc, or .ifcx to share it with other programs. file.export writes a copy, and other formats.', { path: optional(path), overwrite }, { changes: true, desktopOnly: true }],
+  ['file.save', 'Save the estimate in its own file. With path in another file, which is its file from then on: .ifcCalc, or .ifcx to share it with other programs. merged in the answer: someone else changed the estimate in that .ifcx file too; both are saved, but theirs only show after file.close and file.open. file.export writes a copy, and other formats.', { path: optional(path), overwrite }, { changes: true, desktopOnly: true }],
   ['file.activate', 'Bring an open estimate to the front. All other commands work on the one in front.', id, screen],
   ['file.close', 'Close an estimate. With unsaved changes it is refused, unless discard is true; file.save saves it first.', { id: text, discard: optional(about(yes, 'Throw unsaved changes away.')) }, screen],
   ['file.import', 'Open an estimate from the bytes of a file, in a new tab; file.open takes a path. format is only needed when the extension does not say it, such as CUF in an .xml. For a price list use library.import.',
     { fileName: about(name, 'With the extension.'), dataBase64: base64, format: optional(oneOf('cuf', 'tradxml', 'rsx', 's01', 'sufx', 'rsu')) }, changes],
   ['file.export', 'Write a copy of the estimate to a file: native (its own format, or IFCX when the path ends in .ifcx), ifc (cost structure) or for another program. wpcalc needs the Windows Access driver.',
     { path, format: oneOf('native', 'ifc', 'bc3', 'onlv', 'cuf', 'tradxml', 'rsx', 'tenderSchedule', 'wpcalc'), overwrite }, { changes: true, desktopOnly: true }],
+  ['template.list', 'The templates to start an estimate from: those saved on this computer, and those of the app (builtIn). file.new with templateId starts from one.', {}],
+  ['template.save', 'Keep the estimate in front as a template on this computer: its rows, texts, prices, norms, markups, rates and variants. Project data, client, company, contract, quotation, spreadsheets, versions, history and links to drawings, models and files stay out. The estimate does not change.',
+    { name, keepQuantities: optional(about(yes, 'Without it true.')), overwrite: optional(about(yes, 'Needed when there is a template with this name.')) }, changes],
+  ['template.rename', 'Give a template on this computer another name.', { id: text, name }, changes],
+  ['template.remove', 'Remove a template from this computer. Estimates that were made from it stay as they are. There is no undo.', id, changes],
   ['edit.undo', 'Take the last change of the rows back. Labour rates, currency and variants go with it. Project text, drawings and spreadsheets do not (sheet.undo).', {}, changes],
   ['edit.redo', 'Do the change again that edit.undo took back.', {}, changes],
   ['edit.copy', 'Copy rows, with everything below them, for edit.paste. They go to the clipboard of the app, in place of what the person had there, not to the one of the computer.', { ids: some(text) }, screen],
@@ -140,6 +149,17 @@ export const commands = [
   ['project.setContract', 'Fill in the contract, for settlement during construction. Amounts are without VAT.',
     { values: fields({ contractor: text, contractNumber: text, contractDate: about({ type: ['string', 'null'], pattern: '^\\d{4}-\\d{2}-\\d{2}$' }, 'YYYY-MM-DD.'), contractSum: about({ type: ['number', 'null'], minimum: 0 }, 'null: the total of the estimate.'),
       retentionPercentage: between(0, 100), advancePayment: { type: 'number', minimum: 0 } }) }, changes],
+
+  // Billing during construction
+  ['term.list', 'The terms the client is billed in during construction, in order: id, number, period, whether it is locked, the value of the work and what is to pay. project.setContract has the contract sum, retention and advance.', {}],
+  ['term.get', 'Read one term: its payment certificate and, per item, the quantity in the contract, in earlier terms, in this term and to date. Amounts are without VAT unless the name says otherwise.', { id: text, ...paged }],
+  ['term.add', 'Add a term after the others. Without a period it starts the day after the last one and ends today. The first term lays the contract down: items count with their quantity and price of that moment from then on.',
+    { description: optional(text), periodStart: optional(day), periodEnd: optional(day) }, changes],
+  ['term.set', 'Change the name or the period of a term. A locked term cannot change.',
+    { id: text, values: fields({ description: text, periodStart: emptyDay, periodEnd: emptyDay }) }, changes],
+  ['term.fill', 'Fill in how much of items was carried out in this term, not to date. All of them or, when one is wrong, none. Refused for a locked term, and for an item that is measured in lines there.',
+    { id: text, quantities: some(object({ itemId: text, quantity: about(number, 'In the unit of the item; 0 takes it out.') })) }, changes],
+  ['term.remove', 'Remove a term with everything filled in for it. A locked term stays.', id, changes],
   ['project.setCountry', 'Choose the country, with its currency, tax and price library; new estimates start with it too. Prices are not converted. Tax rates and captions that a person changed stay, unless asked otherwise.',
     { country: about(text, 'ISO code of two letters, or empty for none.'), replaceOwnValues: optional(yes), replaceOwnCaptions: optional(yes) }, changes],
   ['project.setLabourRates', 'Set the hourly rates of rate groups. Groups you leave out keep their rate.', { labourRates: fields(Object.fromEntries(RATE_GROUPS.map(group => [group, { type: 'number', minimum: 0 }]))) }, changes],
@@ -159,6 +179,7 @@ export const commands = [
   ['variant.addOptionSet', 'Add a choice in one step: a variant with this name, and on top of it a variant for every option. Turns variants on when they are off. Returns the ids.', { name, options: some(name) }, changes],
   ['variant.rename', 'Rename a variant.', { id: text, name }, changes],
   ['variant.remove', 'Remove a variant and the variants on top of it. Their rows go to the variant below.', id, changes],
+  ['variant.incorporate', 'Make an option final: its rows, and those of the choice it is in, go to the main variant, and the other options of that choice are removed with their rows. Not for a variant with options on top of it: add one of those. A variant directly on main leaves the other variants alone.', id, changes],
   ['variant.activate', 'Show and count one variant with what is below it; without id all rows of all variants together.', { id: optional(text) }, changes],
   ['variant.assignRows', 'Put rows, with everything below them, in a variant. "main" puts them in all variants.', { variantId: text, rowIds: some(text) }, changes],
   ['changes.setTracking', 'Mark changed cells from now on; off stops and clears the marks.', on, changes],
@@ -175,7 +196,7 @@ export const commands = [
   ['sheet.get', 'Read a spreadsheet with its cells: what was typed, with a decimal point, and for a number or formula the result (null: it cannot be calculated).', id],
   ['sheet.add', 'Add a spreadsheet of 10 columns and 50 rows. Returns the id.', { name: optional(name) }, changes],
   ['sheet.rename', 'Rename a spreadsheet.', { id: text, name }, changes],
-  ['sheet.remove', 'Remove a spreadsheet. This cannot be taken back.', id, changes],
+  ['sheet.remove', 'Remove a spreadsheet. Rows that take their quantity from it keep the number they have; review.list shows them. sheet.undo with the same id brings it back.', id, changes],
   ['sheet.show', 'Show a spreadsheet; view.showTab goes back to the grid.', id, screen],
   ['sheet.setCells', 'Type in cells, such as {"A1": "Wall", "B1": "2.5", "B2": "=B1*3", "B3": "=SUM(B1:B2)"}. A number has a decimal point. An empty text clears a cell. Returns the cells as sheet.get does.',
     { id: text, cells: { type: 'object', additionalProperties: { type: ['string', 'number'] }, minProperties: 1 } }, changes],
@@ -185,7 +206,7 @@ export const commands = [
   ['sheet.setRowColor', 'Colour a row; without color none.', { id: text, row: about(page, 'As in the cell names: the first is 1.'), color: optional(about({ type: 'string', pattern: '^#[0-9a-fA-F]{6}$' }, 'Such as #ffeeaa.')) }, changes],
   ['sheet.setColumnWidth', 'Set the width of a column in pixels.', { id: text, column: about(text, 'Such as A.'), width: between(40, 2000) }, changes],
   ['sheet.setZoom', 'Zoom a spreadsheet, in percent.', { id: text, zoom: between(50, 200) }, screen],
-  ['sheet.undo', 'Take the last change in a spreadsheet back.', id, changes],
+  ['sheet.undo', 'Take the last change in a spreadsheet back, or its removal.', id, changes],
   ['sheet.redo', 'Do the change in a spreadsheet again.', id, changes],
 
   // Codes, prices and libraries
@@ -271,6 +292,7 @@ const SAME = 'the same as ';
 const DEAD = 'nothing reads it any more; it would report success and do nothing';
 const QUOTE = 'comes with the quotation commands';
 const LATER = 'comes with the buttons (step 3), when its shape is known';
+const EXECUTION = 'comes with the commands for billing during construction';
 const FILES = 'comes with the commands for files in the cloud';
 /**
  * Actions of the store that no command uses, and why. A test fails when an action is in neither place, so whoever adds
@@ -292,6 +314,7 @@ export const leftOut = {
   getVisibleItems: SAME + 'row.list', getGridRows: SAME + 'row.list', canUndo: 'edit.undo says when there is nothing', canRedo: 'edit.redo says when there is nothing',
   setSelectedSnapshot: 'no screen uses it', addProjectProperty: LATER, updateProjectProperty: LATER, removeProjectProperty: LATER, openReviewItem: SAME + 'row.show',
   toggleHoeveelheid: LATER, toggleSoort: LATER, setColumnHidden: LATER, toggleColumnHidden: LATER, showAllColumns: LATER, setTheme: 'the theme that is kept is another one (App.tsx); the command comes when these are one', setReportMode: DEAD,
+  setReportTermId: EXECUTION, setReportProgressAtContract: EXECUTION,
   toggleSplitView: LATER, setSplitDocumentId: LATER, showQuantityOrigin: LATER, setReviewIssue: LATER, openResourcePicker: LATER, closeResourcePicker: LATER, setPdfPage: SAME + 'drawing.show',
   toggleIncludeCover: 'has no button', toggleIncludeSummary: 'has no button',
   accountsSignIn: LATER, accountsSignOut: LATER, cloudRefresh: FILES, cloudDownload: FILES, cloudUploadCurrent: FILES, cloudDelete: FILES,

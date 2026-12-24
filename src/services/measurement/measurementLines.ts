@@ -1,3 +1,4 @@
+import { hasQuantityPerParent, perUnitPostIds } from '../calculation/perUnitQuantity';
 import type { CostItem, CostSchedule, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementField, MeasurementLine } from '@/types/costModel';
 import { isValidDecimals, roundHalfUp } from '@/services/calculation/priceRounding';
 import { parseNumericInput } from '@/utils/numericInput';
@@ -682,12 +683,13 @@ export function applyMeasurementDecimals(items: CostItem[], from: number, to: nu
     if (!sameQuantity(item.quantity, newQty)) changed.set(item.id, { oldQty: item.quantity, newQty });
   }
   if (changed.size === 0) return items;
+  const perUnit = perUnitPostIds(items);
   return items.map((item) => {
     const own = changed.get(item.id);
     if (own) return { ...item, quantity: own.newQty };
     // Middelen die het aantal van de post volgden; niet vanaf leeg of 0 (zie setMeasurementLines).
     const parent = item.parentId ? changed.get(item.parentId) : undefined;
-    if (parent && item.rowType === 'regel' && parent.oldQty != null && parent.oldQty !== 0 && sameQuantity(item.quantity, parent.oldQty)) {
+    if (parent && !perUnit.has(item.parentId!) && item.rowType === 'regel' && parent.oldQty != null && parent.oldQty !== 0 && sameQuantity(item.quantity, parent.oldQty)) {
       return { ...item, quantity: parent.newQty };
     }
     return item;
@@ -700,12 +702,17 @@ export function applyMeasurementDecimals(items: CostItem[], from: number, to: nu
  * meetregels gaat mee als die meetregels veranderen (setMeasurementLines,
  * applyMeasurementDecimals, verwijzingen). Dit maakt die afspraak zichtbaar;
  * het is dezelfde voorwaarde, dus wat het teken toont, gaat ook echt mee.
+ *
+ * Een regel met een vaste verhouding (#233) volgt altijd. Heeft de post zulke
+ * regels (`perUnitPost`), dan staat elke andere regel vast.
  */
 export function followsPostQuantity(
-  item: Pick<CostItem, 'rowType' | 'quantity' | 'quantityLink' | 'excelLink'>,
+  item: Pick<CostItem, 'rowType' | 'quantity' | 'quantityLink' | 'excelLink' | 'quantityPerParent'>,
   parent: Pick<CostItem, 'rowType' | 'id' | 'quantity' | 'measurementLines'> | undefined,
+  perUnitPost = false,
 ): boolean {
-  if (item.rowType !== 'regel' || !parent || !canHaveMeasurementLines(parent) || !parent.measurementLines?.length) return false;
+  if (parent && hasQuantityPerParent(item)) return true;
+  if (perUnitPost || item.rowType !== 'regel' || !parent || !canHaveMeasurementLines(parent) || !parent.measurementLines?.length) return false;
   if (item.quantityLink || item.excelLink) return false;
   if (parent.quantity == null || parent.quantity === 0) return false;
   return sameQuantity(item.quantity, parent.quantity);

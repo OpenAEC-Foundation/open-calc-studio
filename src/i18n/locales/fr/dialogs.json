@@ -15,6 +15,7 @@
       "ignore": "— ignorer —",
       "code": "Code",
       "nr": "N°",
+      "note": "Note",
       "description": "Description",
       "unit": "Unité",
       "quantity": "Quantité",
@@ -114,6 +115,27 @@
     },
     "plannerTitle": "Importé depuis Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Vérifier le fichier BC3",
+    "chapters": "Chapitres",
+    "posts": "Postes",
+    "resources": "Lignes de ressources",
+    "measurementLines": "Lignes de métré",
+    "indirect": "Coûts indirects",
+    "fileAmount": "Dans le fichier",
+    "calculatedAmount": "Calculé",
+    "difference": "Écart",
+    "basis": "Montants en {{currency}}, hors majorations et taxes. Un tiret : le fichier ne donne pas de montant, ou il n’est pas comparable.",
+    "indirectNote": "Les {{percent}} % de coûts indirects ont été ajoutés à chaque poste comme ligne. Les montants des postes du fichier ne les incluent pas ; seuls les chapitres sont donc comparés.",
+    "warnings": "Remarques ({{n}})",
+    "onlyDifferences": "Afficher seulement les écarts ({{n}})",
+    "row": "Chapitre ou poste",
+    "noDifferences": "Aucun écart.",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {{page}} sur {{total}}",
+    "import": "Importer"
+  },
   "costRecipe": {
     "title": "Recette de coût",
     "recipes": "Recettes",
@@ -142,5 +164,20 @@
     "insertVariants": "Placer les variantes comme variantes du devis",
     "undoInsert": "Recette de coût : {{name}}",
     "undoInsertVariants": "Recette de coût : {{name}}, {{count}} variantes"
+  },
+  "saveRecipe": {
+    "title": "Enregistrer comme recette",
+    "now": "Actuellement, pour {{quantity}}",
+    "inRecipe": "Dans la recette",
+    "follows": "Suit",
+    "fixed": "Fixe",
+    "frozen": "Ces lignes en pourcentage sont enregistrées comme montant, pas comme pourcentage : {{names}}.",
+    "noQuantity": "Ce poste n'a pas de quantité. Saisissez-la d'abord ; la recette en a besoin pour calculer la quantité par unité.",
+    "unknownUnit": "Une recette ne connaît pas cette unité : {{units}}. Choisissez d'abord une unité dans la liste.",
+    "saved": "Enregistrée dans Recettes personnelles. Insérez-la avec Recette de coût.",
+    "ratio": "{{quantity}} par {{unit}}",
+    "noLines": "Ce poste n'a ni ligne ni prix à enregistrer.",
+    "notStored": "Non enregistrée : ce navigateur ne peut pas stocker la recette.",
+    "replaces": "Une recette personnelle porte déjà ce nom. L'enregistrement la remplace."
   }
 }

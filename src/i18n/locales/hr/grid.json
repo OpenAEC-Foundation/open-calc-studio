@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formula ili vrijednost...",
     "renamePrompt": "Preimenuj list:",
     "deleteConfirm": "Izbrisati ovaj list?",
+    "deleteLinked": "Ovi retci uzimaju količinu iz ovog lista. Zadržavaju sadašnji broj, ali se on više neće mijenjati:",
     "rename": "Preimenuj",
     "delete": "Izbriši",
     "backToBudget": "Natrag na troškovnik"
@@ -287,7 +288,8 @@
     "measurementLines": "Uredi retke izmjere",
     "markupName": "Naziv dodatka",
     "markupBase": "Osnovica dodatka",
-    "markupOrder": "Redoslijed dodataka"
+    "markupOrder": "Redoslijed dodataka",
+    "fillDown": "Ispuni prema dolje"
   },
   "pdfLinkMissing": "Nedostaje izvorno PDF mjerenje; zadržana je zadnja poznata količina. Ponovno povežite mjerenje.",
   "measurement": {
@@ -374,7 +376,22 @@
       "cylinderMantle": "Plašt valjka",
       "cone": "Stožac",
       "sphere": "Kugla"
-    }
+    },
+    "copyLines": "Kopiraj retke ({{count}})",
+    "pasteLinesBelow": "Zalijepi kopirane retke ispod",
+    "pasteLines": "Zalijepi retke izmjere",
+    "pasteLinesUndo": "Zalijepi retke izmjere",
+    "pasteFrozenRefs": "Formula je upućivala na redak koji nije kopiran; ta vrijednost je sada fiksni broj.",
+    "pasteDroppedColumns": "Vrijednosti u vlastitim stupcima koje više ne stanu u ovu stavku su izostavljene.",
+    "linkSource": "Poveži {{field}} s nacrtom, modelom ili listom…",
+    "linkSourceAny": "Poveži s nacrtom, modelom ili listom…",
+    "openSource": "Idi na izvor",
+    "unlinkSource": "Ukloni vezu (vrijednost ostaje)",
+    "linkUndo": "Poveži redak izmjere",
+    "unlinkUndo": "Ukloni vezu retka izmjere",
+    "linkedHint": "{{field}} dolazi iz {{source}}. Kliknite za otvaranje izvora.",
+    "linkedCellHint": "Ova vrijednost dolazi iz izvora ({{badge}}). Za unos vrijednosti najprije uklonite vezu (desni klik).",
+    "sourceMissing": "Izvor se više ne može pronaći. Zadržana je posljednja vrijednost."
   },
   "wageAboveZero": "Unesite satnicu veću od 0."
 }

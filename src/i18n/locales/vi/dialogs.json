@@ -15,6 +15,7 @@
       "ignore": "— bỏ qua —",
       "code": "Mã",
       "nr": "STT",
+      "note": "Ghi chú",
       "description": "Mô tả",
       "unit": "Đơn vị",
       "quantity": "Khối lượng",
@@ -114,6 +115,27 @@
     },
     "plannerTitle": "Đã đọc từ Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Kiểm tra tệp BC3",
+    "chapters": "Chương",
+    "posts": "Hạng mục",
+    "resources": "Dòng tài nguyên",
+    "measurementLines": "Dòng đo bóc",
+    "indirect": "Chi phí gián tiếp",
+    "fileAmount": "Trong tệp",
+    "calculatedAmount": "Đã tính",
+    "difference": "Chênh lệch",
+    "basis": "Số tiền bằng {{currency}}, chưa gồm phụ phí và thuế. Dấu gạch: tệp không có số tiền hoặc không thể so sánh.",
+    "indirectNote": "Chi phí gián tiếp {{percent}}% đã được thêm vào mỗi hạng mục dưới dạng một dòng. Số tiền hạng mục trong tệp không gồm khoản này, nên chỉ so sánh các chương.",
+    "warnings": "Ghi chú ({{n}})",
+    "onlyDifferences": "Chỉ hiện chênh lệch ({{n}})",
+    "row": "Chương hoặc hạng mục",
+    "noDifferences": "Không có chênh lệch.",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "page": "Trang {{page}} / {{total}}",
+    "import": "Nhập"
+  },
   "costRecipe": {
     "title": "Công thức chi phí",
     "recipes": "Công thức",
@@ -142,5 +164,20 @@
     "insertVariants": "Đưa các phương án vào làm phương án dự toán",
     "undoInsert": "Công thức chi phí: {{name}}",
     "undoInsertVariants": "Công thức chi phí: {{name}}, {{count}} phương án"
+  },
+  "saveRecipe": {
+    "title": "Lưu thành công thức",
+    "now": "Hiện tại, với {{quantity}}",
+    "inRecipe": "Trong công thức",
+    "follows": "Thay đổi theo",
+    "fixed": "Cố định",
+    "frozen": "Các dòng phần trăm này được lưu dưới dạng số tiền, không phải phần trăm: {{names}}.",
+    "noQuantity": "Hạng mục này chưa có khối lượng. Hãy nhập trước; công thức cần nó để tính lượng cho mỗi đơn vị.",
+    "unknownUnit": "Công thức không nhận ra đơn vị này: {{units}}. Hãy chọn một đơn vị trong danh sách trước.",
+    "saved": "Đã lưu trong Công thức riêng. Chèn bằng Công thức chi phí.",
+    "ratio": "{{quantity}} mỗi {{unit}}",
+    "noLines": "Hạng mục này không có dòng hoặc đơn giá nào để lưu.",
+    "notStored": "Chưa lưu: trình duyệt này không thể lưu công thức.",
+    "replaces": "Đã có công thức riêng với tên này. Lưu sẽ thay thế công thức đó."
   }
 }

@@ -251,14 +251,14 @@ class Writer {
     // Net als in de IFC-export hoort de GlobalId bij het project, niet bij de begroting.
     const ifcGuid = toIfcGlobalId(schedule.ifcGuid);
     if (ifcGuid) attributes[IFC_GUID_KEY] = ifcGuid;
-    for (const attribute of PROJECT_ATTRIBUTES) attribute.write(schedule, attributes, scope);
 
-    // De regels eerst: hun paden zijn nodig voor de verwijzingen in de offerte.
+    // De regels eerst: hun paden zijn nodig voor de verwijzingen in de offerte en in de termijnen (#46).
     const scheduleNames = new Names();
     const scheduleNode: IfcxNode = { path: schedulePath, attributes: {} };
     const at = this.data.push(scheduleNode) - 1;
     const estimates = live ? new Map(sharedEstimates(schedule, items).map((e) => [e.item.id, e])) : undefined;
     this.items(items, prefix, part, scheduleNames, scope, measurementDecimalsOf(schedule), estimates);
+    for (const attribute of PROJECT_ATTRIBUTES) attribute.write(schedule, attributes, scope);
 
     const own: Record<string, unknown> = {};
     if (live) own['bsi::ifc::class'] = ifcClass('IfcCostSchedule');

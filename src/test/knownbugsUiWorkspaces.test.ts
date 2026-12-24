@@ -10,6 +10,8 @@ beforeEach(async () => {
   useAppStore.setState({ ...initial, settings: { ...defaultSettings, workspaceLayouts: [] } }, true);
   useAppStore.getState().addDocument({ id: 'ws-doc' });
 });
+/** An own workspace as it is stored; the built-in ones carry no table settings (#279). */
+const stored = { ...builtinWorkspaceLayouts()[0], gridView: 'wpcalc' as const, gridZoom: 100, hiddenColumns: {} };
 const names = () => (useAppStore.getState().settings.workspaceLayouts ?? []).map(l => l.name);
 
 describe('knownbug 211: een opgeslagen werkruimte bijwerken', () => {
@@ -49,9 +51,9 @@ describe('knownbug 212: dubbele namen', () => {
     // UI in het Engels; plus een dubbele naam van vóór deze controle.
     const s = useAppStore.getState();
     s.updateSettings({ workspaceLayouts: [
-      { ...builtinWorkspaceLayouts()[0], id: 'mine', name: 'Review' },
-      { ...builtinWorkspaceLayouts()[0], id: 'dup1', name: 'Site' },
-      { ...builtinWorkspaceLayouts()[0], id: 'dup2', name: 'site' },
+      { ...stored, id: 'mine', name: 'Review' },
+      { ...stored, id: 'dup1', name: 'Site' },
+      { ...stored, id: 'dup2', name: 'site' },
     ] });
     expect(() => s.saveWorkspaceLayout('Review', 'mine')).not.toThrow();
     expect(() => s.saveWorkspaceLayout('site', 'dup2')).not.toThrow();

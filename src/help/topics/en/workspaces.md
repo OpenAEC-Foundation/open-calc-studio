@@ -12,7 +12,7 @@ Use this page when you cannot find a screen, want the program arranged the way y
 The column on the left takes you to every main view of the open estimate.
 
 - **Projects & files** at the top opens your recent files and lets you start or open an estimate.
-- Under **Estimating**, in the order of the work: **Estimate** (the estimate itself), **Hours & markups**, **Reports** and **Review center**, then **Guided estimate** and **Prompt & Estimate**, two ways to set up an estimate.
+- Under **Estimating**, in the order of the work: **Estimate** (the estimate itself), **Hours & markups**, **Reports**, **Review center** and **Execution**, then **Guided estimate** and **Prompt & Estimate**, two ways to set up an estimate.
 - Under **Drawings & data**: **PDF & measurements**, **3D & quantities**, **Spreadsheets** and **IFC data**.
 - At the bottom: **Preferences**, and **Collapse menu** to shrink the column to icons when you need room. In a narrow window it shows icons only.
 
@@ -27,6 +27,10 @@ A workspace is a saved arrangement: which view is open, the width of the side pa
 | **Measure** | **PDF & measurements** |
 | **Estimate** | The estimate with the **Properties** panel |
 | **Review** | The estimate with the **Structure** panel on the left and **Properties** on the right |
+
+These three leave the estimate table as you set it: its layout, zoom and hidden columns stay. A workspace of your own does set them.
+
+The program also remembers these by itself, together with the report you chose last. It opens the way you left it, whichever estimate you open. This is kept with your own settings, not in the estimate.
 
 To keep your own arrangement:
 

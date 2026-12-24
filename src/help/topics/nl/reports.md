@@ -2,14 +2,14 @@
 title: Rapporten, afdrukken en PDF
 section: reports
 order: 10
-keywords: afdrukken, printen, pdf, rapport, rapportage, papier, a4, a3, liggend, staand, logo, koptekst, aanneemsom, inschrijfstaat, werkomschrijving, taal, afmetingenstaat, projectdocumenten, presupuesto, cuadro de precios, prijzenlijst, resumen, justificación de precios, listado de recursos, mediciones, prijsverantwoording, middelenlijst, spanje, mexico
+keywords: afdrukken, printen, pdf, rapport, rapportage, papier, a4, a3, liggend, staand, logo, koptekst, aanneemsom, inschrijfstaat, werkomschrijving, taal, afmetingenstaat, projectdocumenten, presupuesto, cuadro de precios, prijzenlijst, resumen, justificación de precios, listado de recursos, mediciones, prijsverantwoording, middelenlijst, grootste posten, kosten per hoofdstuk, kosten per m2, spanje, mexico
 ---
 
 Met rapporten maak je van je begroting documenten voor anderen: een aanneemsom voor de opdrachtgever, een werkomschrijving zonder bedragen, een inschrijfstaat of een afmetingenstaat. Je kiest het soort rapport, bekijkt het op het scherm en drukt het af of slaat het op als PDF.
 
 ## Een rapport kiezen
 
-Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport dat je nodig hebt. Het rapport verschijnt op het scherm; met **Rapporten** in het menu links kom je er later weer bij.
+Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport dat je nodig hebt. **Stand werk** en **Termijnstaat** staan in de groep **Uitvoering**, naast **Export**. Het rapport verschijnt op het scherm; met **Rapporten** in het menu links kom je er later weer bij.
 
 | Rapport | Wat het toont |
 | --- | --- |
@@ -21,12 +21,30 @@ Klik op het tabblad **Rapportage**, in de groep **Rapportage**, op het rapport d
 | **Bouw 1** en **Bouw 2** | Twee vaste uitvoerlay-outs |
 | **Directiebegr.** | Een overzicht voor de directie |
 | **Afmetingenstaat** | De meetregels per post, als bijlage bij de begroting |
+| **Stand werk** | De stand van het werk voor één termijn: per post wat begroot is, de hoeveelheid die gereed is en wat in vorige termijnen, in deze termijn en in totaal is uitgevoerd, met de meetregels van de termijn |
+| **Termijnstaat** | Wat de opdrachtgever voor één termijn betaalt: waarde van het werk, vorige termijnen, inhouding, voorschot en btw |
 
 Heeft de begroting varianten, dan toont het rapport alleen de gekozen variant. Zie [Varianten](help:variants).
 
-### Projectdocumenten voor Spanje en Mexico
+**Stand werk** en **Termijnstaat** gaan over één termijn uit [Termijnen: hoe ver is het werk](help:execution). In de balk boven het rapport kies je de termijn. Bij **Stand werk** vink je **Op niveau aanneemsom** aan om de bedragen met de opslagen te tonen in plaats van in directe kosten; staat dat rapport open, dan slaat **Excel Export** het op als Excel-bestand met dezelfde regels en bedragen. De regels van de termijnstaat staan in [Rapporten voor de opdrachtgever in Uitvoering](help:execution-certificate).
 
-Is het land van de begroting Spanje of Mexico, dan staat in de groep **Project** de knop **Projectdocumenten**. Die opent een lijst:
+### Projectdocumenten
+
+In de groep **Project** opent de knop **Projectdocumenten** een lijst met overzichten:
+
+| Overzicht | Wat het toont |
+| --- | --- |
+| **Middelenlijst** | Alle middelen van de begroting bij elkaar, per soort (arbeid, materieel, materiaal, overig); gelijke middelen tellen op |
+| **Grootste posten** | De posten van groot naar klein, met bedrag, aandeel en opgeteld aandeel |
+| **Kosten per hoofdstuk** | Per hoofdstuk het bedrag en het aandeel, en het bedrag per m² |
+
+Elk overzicht telt op tot de directe kosten: het totaal van de begroting zonder opslagen en btw. Een prijs op de post zelf en opslagregels in een post (een percentage over de regels erboven) zijn geen middel; de middelenlijst zet die samen op één regel onderaan. Een verschil door afronding staat op de regel **Afronding**.
+
+Het bedrag per m² verschijnt als bij **Projectgegevens** het kengetal **BVO** (bruto vloeroppervlak) is ingevuld.
+
+### Documenten voor Spanje en Mexico
+
+Is het land van de begroting Spanje of Mexico, dan staan in dezelfde lijst ook deze documenten:
 
 | Document | Wat het toont |
 | --- | --- |
@@ -37,9 +55,8 @@ Is het land van de begroting Spanje of Mexico, dan staat in de groep **Project**
 | **Prijzenlijst nr. 1** (*Cuadro de precios nº 1*) | De eenheidsprijs van elke post in cijfers en in letters, in het Spaans |
 | **Prijzenlijst nr. 2** (*Cuadro de precios nº 2*) | De eenheidsprijs van elke post verdeeld over loon, materieel, materiaal en de rest |
 | **Prijsverantwoording** (*Justificación de precios*) | Per post de regels waaruit de prijs bestaat, per eenheid: hoeveelheid × prijs = bedrag, opgeteld tot de eenheidsprijs |
-| **Middelenlijst** (*Listado de recursos*) | Alle middelen van de begroting bij elkaar, per soort (arbeid, materieel, materiaal, overig); gelijke middelen tellen op |
 
-Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal. Opslagregels in een post (zoals *medios auxiliares*) staan wel in de prijsverantwoording, maar niet in de middelenlijst.
+Prijzenlijst nr. 2 verdeelt de prijs over de hoeveelheid van de post. Een post zonder hoeveelheid toont alleen zijn totaal. De middelenlijst heet in het Spaans *Listado de recursos*.
 
 ## Instellingen
 

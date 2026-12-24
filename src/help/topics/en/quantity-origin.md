@@ -9,7 +9,7 @@ Use this page when you want to know where a number in the estimate comes from: t
 
 ## Opening the quantity origin
 
-A row whose quantity is linked to a source shows a small link symbol in its quantity cell. A row whose quantity is the sum of its measurement lines shows a **Σ**. A calculation line with exactly the quantity of its item shows an **↑**: it follows the item when the measurement lines change. Type another number there and the symbol goes away; the line no longer follows the item.
+A row whose quantity is linked to a source shows a small link symbol in its quantity cell. A row whose quantity is the sum of its measurement lines shows a **Σ**. A calculation line with exactly the quantity of its item shows an **↑**: it follows the item when the measurement lines change. Type another number there and the symbol goes away; the line no longer follows the item. Lines from your own cost recipe show an **↑** too: they follow the item at a fixed ratio, such as 0.6 m² per m, also without measurement lines.
 
 1. Click the symbol in the quantity cell.
 2. The window **Quantity origin** opens.

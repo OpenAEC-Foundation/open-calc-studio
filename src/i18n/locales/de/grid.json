@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formel oder Wert …",
     "renamePrompt": "Blatt umbenennen:",
     "deleteConfirm": "Dieses Blatt löschen?",
+    "deleteLinked": "Diese Zeilen beziehen ihre Menge aus diesem Blatt. Sie behalten die jetzige Zahl, die sich aber nicht mehr mitändert:",
     "rename": "Umbenennen",
     "delete": "Löschen",
     "backToBudget": "Zurück zur Kalkulation"
@@ -287,7 +288,8 @@
     "measurementLines": "Aufmaßzeilen bearbeiten",
     "markupName": "Name Zuschlag",
     "markupBase": "Basis Zuschlag",
-    "markupOrder": "Reihenfolge Zuschläge"
+    "markupOrder": "Reihenfolge Zuschläge",
+    "fillDown": "Nach unten ausfüllen"
   },
   "pdfLinkMissing": "Die PDF-Quellmessung fehlt; die letzte bekannte Menge bleibt erhalten. Verknüpfen Sie die Messung erneut.",
   "measurement": {
@@ -374,7 +376,22 @@
       "cylinderMantle": "Zylindermantel",
       "cone": "Kegel",
       "sphere": "Kugel"
-    }
+    },
+    "copyLines": "Zeilen kopieren ({{count}})",
+    "pasteLinesBelow": "Kopierte Zeilen darunter einfügen",
+    "pasteLines": "Aufmaßzeilen einfügen",
+    "pasteLinesUndo": "Aufmaßzeilen einfügen",
+    "pasteFrozenRefs": "Eine Formel verwies auf eine nicht kopierte Zeile; dort steht jetzt der Zahlenwert.",
+    "pasteDroppedColumns": "Werte in eigenen Spalten, die nicht mehr zu dieser Position passen, wurden weggelassen.",
+    "linkSource": "{{field}} mit Zeichnung, Modell oder Tabelle verknüpfen…",
+    "linkSourceAny": "Mit Zeichnung, Modell oder Tabelle verknüpfen…",
+    "openSource": "Zur Quelle",
+    "unlinkSource": "Verknüpfung entfernen (Wert bleibt)",
+    "linkUndo": "Aufmaßzeile verknüpfen",
+    "unlinkUndo": "Verknüpfung der Aufmaßzeile entfernen",
+    "linkedHint": "{{field}} stammt aus {{source}}. Klicken, um die Quelle zu öffnen.",
+    "linkedCellHint": "Dieser Wert stammt aus der Quelle ({{badge}}). Um selbst einen Wert einzugeben, zuerst die Verknüpfung entfernen (Rechtsklick).",
+    "sourceMissing": "Die Quelle ist nicht mehr zu finden. Der letzte Wert bleibt erhalten."
   },
   "wageAboveZero": "Geben Sie einen Stundenlohn über 0 ein."
 }

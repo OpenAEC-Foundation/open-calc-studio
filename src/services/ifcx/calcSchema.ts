@@ -16,11 +16,13 @@
  * productiecapaciteit waar het verbruik door gedeeld wordt.
  */
 import type {
-  BetalingsTermijn, Branch, CellBorder, CellBorders, CompanyInfo, ContractInfo, CostItem, CostSchedule, ExcelLink,
-  FieldChange, Garantie, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementLine,
+  BetalingsTermijn, Branch, CellBorder, CellBorders, CompanyInfo, ContractBaseline, ContractInfo, CostItem,
+  CostSchedule, EstimateOffer, ExcelLink, ExecutionData, ExecutionLock, ExecutionLockRow, ExecutionTerm, FieldChange,
+  Garantie, MeasurementCell, MeasurementColumn, MeasurementColumnKey, MeasurementField, MeasurementLine, OfferLine,
   OfferteDocument, OfferteGeadresseerde, OfferteImage, OfferteMaterialLayer, OfferteProperty, OfferteSection,
-  OfferteSectionItem, Ondertekenaar, PriceOrigin, PriceRounding, ProjectFile, ProjectInfo, ProjectProperty,
-  ProjectSnapshot, ResourceLibraryItem, ResourceType, RowType, StaartItemBreakdown, StagartRow, SubSheet, SubSheetCell, WorkReference,
+  OfferteSectionItem, Ondertekenaar, OrderValue, PaymentMilestone, PriceOrigin, PriceRounding, ProjectFile, ProjectInfo,
+  ProjectProperty, ProjectSnapshot, ReportSignatures, ResourceLibraryItem, ResourceType, RowType, StaartItemBreakdown,
+  StagartRow, SubSheet, SubSheetCell, VariationOrder, WorkReference,
 } from '@/types/costModel';
 import type { PdfPoint, PdfSource, PdfWorkspace, SavedPdfMeasurement } from '@/types/pdfWorkspace';
 import type { BudgetExchangeSource } from '@/services/exchange/types';
@@ -75,6 +77,7 @@ const itemCore = item('openaec::calc::estimateLine', {
   nr: defaulted('number', text, ''),
   unit: required('unit', textAs<CostItem['unit']>(), 'st'),
   quantity: nullable('quantity', real),
+  quantityPerParent: optional('quantityPerItemUnit', real),
   btwTarief: optional('vatRate', choice({ hoog: 'high', laag: 'low' })),
   verrekenbaar: nullable('settlement', choice({ V: 'adjustable', A: 'offer', N: 'notAdjustable', F: 'fictitious' })),
   branchId: optional('variant', text),
@@ -178,16 +181,19 @@ const quantityOrigin = object<QuantityOrigin>('quantityOrigin', {
   verified: optional('verified', flag),
 });
 
+/** De velden van een koppeling: van een hoeveelheid, en van een vak van een meetregel (#161). */
+const quantityLinkFields = {
+  source: required('source', choiceOf('spreadsheet', 'pdf', 'ifc'), 'spreadsheet'),
+  sheetId: optional('sheet', reference('sheet')),
+  cellRef: optional('cell', text),
+  measurementId: optional('measurement', text),
+  kind: optional('measure', choice({ length: 'length', area: 'area', 'sum-length': 'sumOfLengths', 'sum-area': 'sumOfAreas' })),
+  fragmentId: optional('takeoffEntry', text),
+  quantity: optional('modelQuantity', choiceOf('volume', 'area', 'length', 'count')),
+};
+
 const itemQuantitySource = item('openaec::calc::quantitySource', {
-  quantityLink: optional('link', object<AnyQuantityLink>('quantityLink', {
-    source: required('source', choiceOf('spreadsheet', 'pdf', 'ifc'), 'spreadsheet'),
-    sheetId: optional('sheet', reference('sheet')),
-    cellRef: optional('cell', text),
-    measurementId: optional('measurement', text),
-    kind: optional('measure', choice({ length: 'length', area: 'area', 'sum-length': 'sumOfLengths', 'sum-area': 'sumOfAreas' })),
-    fragmentId: optional('takeoffEntry', text),
-    quantity: optional('modelQuantity', choiceOf('volume', 'area', 'length', 'count')),
-  }) as unknown as Codec<NonNullable<CostItem['quantityLink']>>),
+  quantityLink: optional('link', object<AnyQuantityLink>('quantityLink', quantityLinkFields) as unknown as Codec<NonNullable<CostItem['quantityLink']>>),
   quantityOrigin: optional('origin', quantityOrigin),
   excelLink: optional('excel', object<ExcelLink>('excelLink', {
     filePath: required('file', text, ''),
@@ -209,6 +215,11 @@ const measurementLine = object<MeasurementLine>('measurementLine', {
   expression: optional('expression', text),
   subtotal: optional('subtotal', choiceOf('partial', 'cumulative')),
   surcharge: optional('surchargePercentage', real),
+  // Bron van één vak van de regel (#161); het getal staat ook gewoon in dat vak.
+  link: optional('source', object<AnyQuantityLink & { field: MeasurementField }>('measurementLine.source', {
+    ...quantityLinkFields,
+    field: required('dimension', choiceOf<MeasurementField>('count', 'length', 'width', 'height'), 'length'),
+  }) as unknown as Codec<NonNullable<MeasurementLine['link']>>),
 });
 
 export const MEASUREMENTS_KEY = 'openaec::calc::measurements';
@@ -378,6 +389,15 @@ const scheduleReport = schedule('openaec::calc::reportSettings', {
   reportAmountsSubtotalsOnly: optional('amountsOnSubtotalsOnly', flag),
   reportHeaderHeightMm: optional('headerHeightMm', real),
   reportHeaderLineColor: optional('headerLineColor', text),
+  reportSignatures: optional('signatures', object<ReportSignatures>('reportSignatures', {
+    placeDate: required('showPlaceAndDate', flag, false),
+    place: required('place', text, ''),
+    prepared: required('showPreparedBy', flag, false),
+    preparedBy: required('preparedBy', text, ''),
+    approved: required('showApprovedBy', flag, false),
+    approvedBy: required('approvedBy', text, ''),
+    client: required('showClient', flag, false),
+  })),
 });
 
 /** Staart zoals een ouder of vreemd bestand hem aanleverde; Calc rekent met de opslagregels zelf.
@@ -426,9 +446,23 @@ const schedulePdf = whole<CostSchedule>()('openaec::calc::pdfWorkspace', 'pdfWor
   activeSourceId: nullable('active', reference('pdf')),
 }, ['sources']) as unknown as Codec<PdfWorkspace>);
 
+/** Offers from subcontractors or suppliers, compared with the estimate (#161). */
+const scheduleOffers = whole<CostSchedule>()('openaec::calc::offers', 'offers', list(object<EstimateOffer>('offer', {
+  id: required('id', text, ''),
+  name: required('name', text, ''),
+  chosen: optional('chosen', flag),
+  lines: defaulted('lines', list(object<OfferLine>('offerLine', {
+    code: required('code', text, ''),
+    path: defaulted('chapterPath', text, ''),
+    unit: defaulted('unit', text, ''),
+    quantity: nullable('quantity', real),
+    price: nullable('unitPrice', real),
+  })), []),
+})));
+
 export const SCHEDULE_ATTRIBUTES = [
   scheduleCore, scheduleRates, scheduleLegacyMarkups, scheduleDecimals, scheduleVariants, scheduleChanges, scheduleReport,
-  scheduleImportedMarkups, scheduleGaeb, scheduleTakeoff, schedulePdf,
+  scheduleImportedMarkups, scheduleGaeb, scheduleTakeoff, schedulePdf, scheduleOffers,
 ] as const;
 export const SCHEDULE_KEY = scheduleCore.key;
 
@@ -475,10 +509,119 @@ const projectContract = whole<CostSchedule>()('openaec::calc::contract', 'contra
   contractSum: nullable('sum', real),
   retentionPercent: required('retentionPercentage', real, 0),
   advancePayment: required('advancePayment', real, 0),
+  signContractor: optional('signatoryContractor', text),
+  signClient: optional('signatoryClient', text),
+  signPlace: optional('signingPlace', text),
+  signBoxes: optional('printSigningBoxes', flag),
+}));
+
+// ── Uitvoering: termijnen, mijlpalen, meer- en minderwerk (#46) ──
+
+const milestones = list(object<PaymentMilestone>('milestone', {
+  id: required('id', text, ''),
+  description: required('description', text, ''),
+  percent: required('percentage', real, 0),
+}));
+
+/** Wat een vastgezette termijn van de begroting van die dag bewaart. */
+const termLock = object<ExecutionLock>('termLock', {
+  date: required('date', dateTime, ''),
+  contractSum: required('contractSum', real, 0),
+  retentionPercent: required('retentionPercentage', real, 0),
+  advancePayment: required('advancePayment', real, 0),
+  vatShare: required('vatShare', real, 0),
+  vatPercent: optional('vatPercentage', real),
+  estimated: optional('sumFromEstimate', flag),
+  milestones: optional('milestones', milestones),
+  rows: required('rows', list(object<ExecutionLockRow>('termLockRow', {
+    kind: required('kind', choice<ExecutionLockRow['kind']>({ chapter: 'chapter', post: 'item' }), 'post'),
+    id: required('item', reference('item'), ''),
+    depth: required('depth', integer, 0),
+    code: required('code', text, ''),
+    description: required('description', text, ''),
+    under: optional('chapter', reference('item')),
+    unit: optional('unit', text),
+    quantity: optional('quantity', real),
+    price: optional('directUnitCost', real),
+    amount: optional('directCosts', real),
+    inContract: optional('inContract', flag),
+  })), []),
+  missing: required('missingItems', integer, 0),
+  factor: optional('contractFactor', real),
+  variations: optional('variationsTotal', real),
+  excluded: optional('chaptersNotAgreed', list(reference('item'))),
+  approved: optional('chaptersAgreed', list(reference('item'))),
+  orders: optional('variationOrders', list(text)),
+  orderValues: optional('variationOrderValues', list(object<OrderValue>('variationOrderValue', {
+    id: required('variationOrder', text, ''),
+    number: required('number', text, ''),
+    description: required('description', text, ''),
+    rowId: optional('item', reference('item')),
+    amount: required('amount', real, 0),
+    toDate: required('valueToDate', real, 0),
+    rest: optional('remainingWork', real),
+    keptQuantity: optional('remainingQuantity', real),
+  }))),
+  value: optional('workValue', object<NonNullable<ExecutionLock['value']>>('termLockValue', {
+    toDate: required('toDate', real, 0),
+    variationWork: required('variations', real, 0),
+    dropped: optional('omittedWork', real),
+  })),
+});
+
+const projectExecution = whole<CostSchedule>()('openaec::calc::execution', 'execution', object<ExecutionData>('execution', {
+  terms: required('terms', list(object<ExecutionTerm>('executionTerm', {
+    id: required('id', text, ''),
+    number: optional('number', integer),
+    description: required('description', text, ''),
+    periodStart: optional('periodStart', dateTime),
+    periodEnd: optional('periodEnd', dateTime),
+    // Alleen wat er in deze termijn is uitgevoerd, niet het totaal tot dan toe.
+    quantities: required('executedQuantities', dictionary('item', 'quantity', real), {}),
+    lines: optional('measurements', dictionary('item', 'lines', list(measurementLine))),
+    milestones: optional('reachedMilestones', list(text)),
+    orderShares: optional('variationOrderShares', dictionary('variationOrder', 'share', real)),
+    locked: optional('locked', termLock),
+  })), []),
+  milestones: optional('milestones', milestones),
+  settleBy: optional('settledBy', choiceOf('milestones')),
+  baseline: optional('contractBaseline', object<ContractBaseline>('contractBaseline', {
+    date: required('date', dateTime, ''),
+    contractSum: required('contractSum', real, 0),
+    directTotal: required('directCosts', real, 0),
+    posts: required('items', objectDictionary<ContractBaseline['posts'][string]>('item', 'contractBaselineItem', {
+      quantity: required('quantity', real, 0),
+      price: required('directUnitCost', real, 0),
+      code: optional('code', text),
+      description: optional('description', text),
+      unit: optional('unit', text),
+      under: optional('chapter', reference('item')),
+    }), {}),
+    chapters: optional('chapters', objectDictionary<NonNullable<ContractBaseline['chapters']>[string]>('item', 'contractBaselineChapter', {
+      code: optional('code', text),
+      description: optional('description', text),
+      under: optional('chapter', reference('item')),
+    })),
+  })),
+  variations: optional('variationOrders', list(object<VariationOrder>('variationOrder', {
+    id: required('id', text, ''),
+    number: required('number', text, ''),
+    description: required('description', text, ''),
+    chapterId: optional('chapter', reference('item')),
+    amount: optional('amount', real),
+    approvedOn: optional('agreedOn', dateTime),
+    less: optional('omittedWork', flag as Codec<true>),
+    droppedId: optional('omittedItem', reference('item')),
+    worth: optional('omittedItemValue', real),
+    droppedQuantity: optional('omittedQuantity', real),
+    droppedOf: optional('omittedItemQuantity', real),
+    prices: optional('agreedDirectUnitCosts', dictionary('item', 'directUnitCost', real)),
+    direct: optional('agreedDirectCosts', real),
+  }))),
 }));
 
 /** Velden van `CostSchedule` die bij het project horen en niet bij de begroting. */
-export const PROJECT_ATTRIBUTES = [projectCore, projectContract] as const;
+export const PROJECT_ATTRIBUTES = [projectCore, projectContract, projectExecution] as const;
 
 type ScheduleElsewhere = 'name' | 'description' | 'ifcGuid' | 'budgetExchange' | 'ifcx';
 

@@ -3,6 +3,7 @@
  * schema (src/services/ifcx/calcSchema.ts). Here is also which fields go with which kind of row, and what a value does to
  * the fields next to it.
  */
+import { hasQuantityPerParent, perUnitPostIds } from '@/services/calculation/perUnitQuantity';
 import type { CostItem, ResourceType, RowType } from '@/types/costModel';
 import type { ItemPatch } from '@/state/slices/costItemsSlice';
 import { hasHourlyRate, regelParts } from '@/services/calculation/regelParts';
@@ -127,22 +128,23 @@ function unitPrice(item: CostItem): number | null {
   return item.rowType === 'begrotingspost' || Math.abs(item.quantity * item.unitPrice - item.total) < 0.01 ? item.unitPrice : null;
 }
 
-/** Where a quantity comes from. A resource goes along with its item when that has measurement lines. */
+/** Where a quantity comes from. A resource goes along with its item when that has measurement lines, or when it keeps an amount per unit of the item. */
 export function quantitySourceOf(item: CostItem): 'manual' | 'measurementLines' | 'item' | 'sheet' | 'drawing' | 'model' | 'excel' {
   if (item.quantityLink) return ({ spreadsheet: 'sheet', pdf: 'drawing', ifc: 'model' } as const)[item.quantityLink.source];
   if (item.excelLink) return 'excel';
   if (hasMeasurementLines(item)) return 'measurementLines';
-  return item.rowType === 'regel' && followsPostQuantity(item, store().items.find(row => row.id === item.parentId)) ? 'item' : 'manual';
+  const { items } = store();
+  return item.rowType === 'regel' && followsPostQuantity(item, items.find(row => row.id === item.parentId), perUnitPostIds(items).has(item.parentId ?? '')) ? 'item' : 'manual';
 }
 
 /** What goes unnoticed easily after filling in these fields of a row; `items` are the rows that count. */
 export function rowNote(item: CostItem, items: readonly CostItem[], fields: readonly string[]): string | undefined {
   if (item.rowType !== 'begrotingspost' && item.rowType !== 'bewakingspost') return undefined;
   const below = items.filter(row => row.parentId === item.id);
-  const others = below.filter(row => row.rowType === 'regel' && !row.percentageBase && !sameQuantity(row.quantity, item.quantity)).length;
+  const others = below.filter(row => row.rowType === 'regel' && !row.percentageBase && !hasQuantityPerParent(row) && !sameQuantity(row.quantity, item.quantity)).length;
   const notes = [
     fields.includes('price') && ownPrice(item) && below.some(row => row.total) ? 'The price does not count, because the rows below it have an amount.' : '',
-    fields.includes('quantity') && others ? `${others} of the resources below it ${others === 1 ? 'has' : 'have'} another quantity; resources do not follow the item.` : '',
+    fields.includes('quantity') && others ? `${others} of the resources below it ${others === 1 ? 'has' : 'have'} another quantity and ${others === 1 ? 'does' : 'do'} not follow the item.` : '',
   ];
   return notes.filter(Boolean).join(' ') || undefined;
 }

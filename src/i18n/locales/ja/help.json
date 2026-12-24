@@ -12,6 +12,7 @@
   "sections": {
     "start": "はじめに",
     "estimate": "積算",
+    "execution": "施工",
     "files": "ファイルとデータ交換",
     "reports": "帳票",
     "models": "図面とモデル",

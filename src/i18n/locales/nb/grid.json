@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formel eller verdi …",
     "renamePrompt": "Gi arket nytt navn:",
     "deleteConfirm": "Slette dette arket?",
+    "deleteLinked": "Disse radene får mengden sin fra dette arket. De beholder tallet de har nå, men det endrer seg ikke lenger:",
     "rename": "Gi nytt navn",
     "delete": "Slett",
     "backToBudget": "Tilbake til kalkylen"
@@ -287,7 +288,8 @@
     "measurementLines": "Rediger målelinjer",
     "markupName": "Navn påslag",
     "markupBase": "Grunnlag påslag",
-    "markupOrder": "Rekkefølge påslag"
+    "markupOrder": "Rekkefølge påslag",
+    "fillDown": "Fyll nedover"
   },
   "pdfLinkMissing": "PDF-kildemålingen mangler; den siste kjente mengden beholdes. Koble målingen på nytt.",
   "measurement": {
@@ -374,7 +376,22 @@
       "cylinderMantle": "Sylinderflate",
       "cone": "Kjegle",
       "sphere": "Kule"
-    }
+    },
+    "copyLines": "Kopier linjer ({{count}})",
+    "pasteLinesBelow": "Lim inn kopierte linjer nedenfor",
+    "pasteLines": "Lim inn målelinjer",
+    "pasteLinesUndo": "Lim inn målelinjer",
+    "pasteFrozenRefs": "En formel viste til en linje som ikke ble kopiert; verdien er nå et fast tall.",
+    "pasteDroppedColumns": "Verdier i egne kolonner som ikke lenger passer i denne posten, ble utelatt.",
+    "linkSource": "Koble {{field}} til en tegning, modell eller et ark…",
+    "linkSourceAny": "Koble til en tegning, modell eller et ark…",
+    "openSource": "Gå til kilden",
+    "unlinkSource": "Fjern kobling (behold verdien)",
+    "linkUndo": "Koble målelinje",
+    "unlinkUndo": "Fjern kobling fra målelinje",
+    "linkedHint": "{{field}} kommer fra {{source}}. Klikk for å åpne kilden.",
+    "linkedCellHint": "Verdien kommer fra kilden ({{badge}}). Fjern først koblingen (høyreklikk) for å skrive en verdi.",
+    "sourceMissing": "Kilden finnes ikke lenger. Den siste verdien beholdes."
   },
   "wageAboveZero": "Skriv inn en timelønn over 0."
 }

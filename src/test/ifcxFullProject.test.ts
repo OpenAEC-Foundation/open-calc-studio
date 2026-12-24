@@ -92,8 +92,14 @@ describe('compleet project in IFCX', () => {
     const expected = fullProject();
     for (const { schedule, items } of [expected, ...expected.snapshots!]) {
       schedule.ifcx = { schemaInHeader: true };
-      for (const item of items) delete item.workReferences;
-      for (const item of schedule.budgetExchange!.snapshot) delete item.workReferences;
+      for (const item of items) { delete item.workReferences; delete item.quantityPerParent; }
+      for (const item of schedule.budgetExchange!.snapshot) { delete item.workReferences; delete item.quantityPerParent; }
+      delete schedule.offers;
+      delete schedule.reportSignatures;
+      // De bron per meetregel (#161) kwam er na 2026.52.0 bij.
+      for (const item of [...items, ...schedule.budgetExchange!.snapshot]) for (const line of item.measurementLines ?? []) delete line.link;
+      delete schedule.execution;
+      for (const key of ['signContractor', 'signClient', 'signPlace', 'signBoxes'] as const) delete schedule.contract![key];
     }
     expect(withoutEmpty(back)).toEqual(withoutEmpty(expected));
     expect(canSaveInPlace('a.ifcx', text)).toBe(true);

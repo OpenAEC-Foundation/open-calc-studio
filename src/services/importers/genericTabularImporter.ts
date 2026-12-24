@@ -1,10 +1,10 @@
 import { readWorkbookForValues, WORKBOOK_LIMITS } from '@/services/importers/safeWorkbook';
 import { uiText } from '../../i18n/uiText';
 import * as XLSX from 'xlsx';
-import { BudgetBuilder, parseAmount, normalizeUnit } from './core';
+import { BudgetBuilder, parseAmount, matchUnit, normalizeUnit, unknownUnitsWarning } from './core';
 import { decodeWindows1252 } from './windows1252';
 import type { ImportCellDiagnostics, ImportResult } from './types';
-import type { CostItem } from '@/types/costModel';
+import type { CostItem, CostUnit } from '@/types/costModel';
 
 /**
  * Generieke Excel/CSV-importer met kolom-mapping.
@@ -22,6 +22,7 @@ export type TargetField =
   | 'code'
   | 'nr'
   | 'description'
+  | 'note'
   | 'unit'
   | 'quantity'
   | 'materialPrice'
@@ -39,6 +40,7 @@ export const TARGET_FIELDS: { field: TargetField; label: string }[] = [
   { field: 'code', label: 'Code' },
   { field: 'nr', label: 'Nr' },
   { field: 'description', label: 'Omschrijving' },
+  { field: 'note', label: 'Notitie' },
   { field: 'unit', label: 'Eenheid' },
   { field: 'quantity', label: 'Hoeveelheid' },
   { field: 'materialPrice', label: 'Materiaal (prijs/eh)' },
@@ -294,12 +296,33 @@ const HEADER_SYNONYMS: { field: TargetField; pattern: RegExp }[] = [
   { field: 'total', pattern: /^(totaal|bedrag|total|amount|subtotaal|regeltotaal|importe)$/ },
 ];
 
-/** Raad per bronkolom een doelveld op basis van de kop. Elk veld max. één keer. */
+const headerKey = (header: string): string => header.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
+  .replace(/\([^)]*\)/g, '').replace(/[€$£]/g, '').replace(/[\s._/]+/g, '');
+
+/**
+ * De kolommen van een meetbestand uit een pdf-meetprogramma, zoals Planispan
+ * (#239). Zo'n bestand heeft twee eenheden: `unit` voor lengtes en
+ * `area_unit` voor oppervlaktes. De oppervlakte is de hoeveelheid, dus hoort
+ * `area_unit` erbij; met `unit` werd 12 m² als 12 m ingelezen. Pagina,
+ * meet-ID en bestandsnaam gaan naar de notitie, zodat de herkomst vindbaar blijft.
+ */
+const MEASUREMENT_FIELDS: Record<string, TargetField> = {
+  name: 'description', area: 'quantity', areaunit: 'unit',
+  pdfname: 'note', page: 'note', pagelabel: 'note', measurementid: 'note', note: 'note',
+};
+
+/** Een meetbestand: elke rij is een meting met een eigen ID, een oppervlakte en de eenheid daarvan. */
+function isMeasurementTable(headers: string[]): boolean {
+  const keys = headers.map(headerKey);
+  return ['measurementid', 'area', 'areaunit'].every((key) => keys.includes(key));
+}
+
+/** Raad per bronkolom een doelveld op basis van de kop. Elk veld max. één keer, behalve de notitie. */
 export function autoDetectMapping(headers: string[]): ColumnMapping {
+  if (isMeasurementTable(headers)) return headers.map((h) => MEASUREMENT_FIELDS[headerKey(h)] ?? 'ignore');
   const used = new Set<TargetField>();
   return headers.map((h) => {
-    const norm = h.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
-      .replace(/\([^)]*\)/g, '').replace(/[€$£]/g, '').replace(/[\s._/]+/g, '');
+    const norm = headerKey(h);
     for (const syn of HEADER_SYNONYMS) {
       if (used.has(syn.field)) continue;
       if (syn.pattern.test(norm)) { used.add(syn.field); return syn.field; }
@@ -424,6 +447,26 @@ export function buildFromMapping(data: TabularData, mapping: ColumnMapping, opti
 
   const cell = (row: string[], idx: number): string => (idx >= 0 ? (row[idx] ?? '').trim() : '');
 
+  // Alle kolommen die aan Notitie hangen, elk op een regel met de kop ervoor ("page: 2").
+  const noteCols = mapping.flatMap((field, col) => (field === 'note' ? [col] : []));
+  const noteOf = (row: string[]): string => noteCols
+    .filter((col) => cell(row, col) !== '')
+    .map((col) => (data.headers[col] ? `${data.headers[col]}: ${cell(row, col)}` : cell(row, col)))
+    .join('\n');
+
+  // Meetbestand (#239): elke rij is een meting, nooit een hoofdstuk, en een
+  // eenheid die we niet kennen (ft², ac) blijft staan in plaats van "st".
+  const measurements = isMeasurementTable(data.headers);
+  const cMeasurementId = measurements ? data.headers.map(headerKey).indexOf('measurementid') : -1;
+  let withoutQuantity = 0;
+  const unknownUnits = new Set<string>();
+  const unitOf = (row: string[]): CostUnit => {
+    const raw = cell(row, cUnit);
+    if (!measurements || !raw || matchUnit(raw)) return normalizeUnit(raw);
+    unknownUnits.add(raw);
+    return raw as CostUnit;
+  };
+
   // Getallen en bedragen: valutatekens ("€ 1.234,56") tellen niet mee. Tekst
   // die geen getal is, komt als 0 binnen — met een melding, niet stil (#82).
   // Een eenduidige valuta bij de bedragen wordt de valuta van de begroting.
@@ -470,7 +513,9 @@ export function buildFromMapping(data: TabularData, mapping: ColumnMapping, opti
   for (const [rowIndex, row] of data.rows.entries()) {
     if (row.every((c) => !c || !c.trim())) continue;
 
-    const description = cell(row, cDesc);
+    // Een meting zonder naam blijft herkenbaar aan haar ID.
+    const description = cell(row, cDesc) || cell(row, cMeasurementId);
+    const notes = noteOf(row);
     // Zonder Code-kolom is de eigen nummering van het bestand (kop "Nr", "Nº",
     // "Pos" …) de code. In `nr` zou ze verloren gaan: dat veld wordt bij elke
     // herberekening opnieuw uitgerekend (1, 1.01 …). Zo blijven "12.01" en
@@ -492,10 +537,11 @@ export function buildFromMapping(data: TabularData, mapping: ColumnMapping, opti
 
     // Een regel met een kapotte getalcel blijft een post (met lege waarde),
     // anders zou hij stil een hoofdstuk worden (#88).
-    if (!hasQty && !hasMoney && rowIssues.length === 0) {
+    if (measurements && !hasQty) withoutQuantity += 1;
+    else if (!hasQty && !hasMoney && rowIssues.length === 0) {
       const ch = builder.add({
         ...under(code ? chapterForCode(code) : null), rowType: 'chapter',
-        code, description: description || code, unit: 'st',
+        code, description: description || code, unit: 'st', notes,
       });
       if (code) chaptersByCode.set(code, ch);
       currentChapter = ch;
@@ -521,7 +567,8 @@ export function buildFromMapping(data: TabularData, mapping: ColumnMapping, opti
         code,
         nr: cell(row, cNr),
         description,
-        unit: normalizeUnit(cell(row, cUnit)),
+        notes,
+        unit: unitOf(row),
         quantity,
       });
       const qty = quantity ?? 1;
@@ -582,7 +629,8 @@ export function buildFromMapping(data: TabularData, mapping: ColumnMapping, opti
       code,
       nr: cell(row, cNr),
       description,
-      unit: normalizeUnit(cell(row, cUnit)),
+      notes,
+      unit: unitOf(row),
       quantity,
       materialPrice,
       laborPrice,
@@ -592,6 +640,11 @@ export function buildFromMapping(data: TabularData, mapping: ColumnMapping, opti
   }
 
   if (builder.length === 0) warnings.push(uiText("diagnostics.genericTabularImporter.noUsableRowsFoundWithThisColumn", "No usable rows found with this column mapping."));
+  if (withoutQuantity > 0) {
+    warnings.push(uiText('diagnostics.genericTabularImporter.measurementsWithoutQuantity', 'Measurements without a value in the quantity column were imported without a quantity: {{p0}}. For lengths or counts, import the file again and link that column to Quantity.', { p0: withoutQuantity }));
+  }
+  const unitWarning = unknownUnitsWarning(unknownUnits);
+  if (unitWarning) warnings.push(unitWarning);
   if (invalidCount > 0) {
     warnings.push(uiText('diagnostics.unreadableNumbers', '{{count}} values could not be read as a number and were imported as 0 (for example "{{example}}").', { count: invalidCount, example: invalidExample }));
   }

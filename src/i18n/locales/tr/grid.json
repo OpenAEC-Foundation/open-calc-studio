@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formül veya değer...",
     "renamePrompt": "Sayfayı yeniden adlandır:",
     "deleteConfirm": "Bu sayfa silinsin mi?",
+    "deleteLinked": "Bu satırlar miktarını bu sayfadan alıyor. Şu anki sayı kalır, ancak artık değişmez:",
     "rename": "Yeniden adlandır",
     "delete": "Sil",
     "backToBudget": "Keşfe dön"
@@ -287,7 +288,8 @@
     "measurementLines": "Metraj satırlarını düzenle",
     "markupName": "Ek maliyet adı",
     "markupBase": "Ek maliyet matrahı",
-    "markupOrder": "Ek maliyet sırası"
+    "markupOrder": "Ek maliyet sırası",
+    "fillDown": "Aşağı doldur"
   },
   "pdfLinkMissing": "PDF kaynak ölçümü eksik; son bilinen miktar korunur. Ölçümü yeniden bağlayın.",
   "measurement": {
@@ -374,7 +376,22 @@
       "cylinderMantle": "Silindir yüzeyi",
       "cone": "Koni",
       "sphere": "Küre"
-    }
+    },
+    "copyLines": "Satırları kopyala ({{count}})",
+    "pasteLinesBelow": "Kopyalanan satırları alta yapıştır",
+    "pasteLines": "Metraj satırlarını yapıştır",
+    "pasteLinesUndo": "Metraj satırlarını yapıştır",
+    "pasteFrozenRefs": "Bir formül kopyalanmayan bir satıra başvuruyordu; bu değer artık sabit bir sayı.",
+    "pasteDroppedColumns": "Bu kaleme artık sığmayan kendi sütunlarındaki değerler çıkarıldı.",
+    "linkSource": "{{field}} alanını bir çizime, modele veya sayfaya bağla…",
+    "linkSourceAny": "Bir çizime, modele veya sayfaya bağla…",
+    "openSource": "Kaynağa git",
+    "unlinkSource": "Bağlantıyı kaldır (değer kalır)",
+    "linkUndo": "Metraj satırını bağla",
+    "unlinkUndo": "Metraj satırının bağlantısını kaldır",
+    "linkedHint": "{{field}} şuradan gelir: {{source}}. Kaynağı açmak için tıklayın.",
+    "linkedCellHint": "Bu değer kaynaktan gelir ({{badge}}). Değer yazmak için önce bağlantıyı kaldırın (sağ tık).",
+    "sourceMissing": "Kaynak artık bulunamıyor. Son değer korunur."
   },
   "wageAboveZero": "0'dan büyük bir saat ücreti girin."
 }

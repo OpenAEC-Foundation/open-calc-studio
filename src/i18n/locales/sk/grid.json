@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Vzorec alebo hodnota...",
     "renamePrompt": "Premenovať hárok:",
     "deleteConfirm": "Odstrániť tento hárok?",
+    "deleteLinked": "Tieto riadky berú množstvo z tohto hárka. Súčasné číslo si ponechajú, ale už sa nebude meniť:",
     "rename": "Premenovať",
     "delete": "Odstrániť",
     "backToBudget": "Späť na rozpočet"
@@ -287,7 +288,8 @@
     "measurementLines": "Upraviť riadky výmer",
     "markupName": "Názov prirážky",
     "markupBase": "Základ prirážky",
-    "markupOrder": "Poradie prirážok"
+    "markupOrder": "Poradie prirážok",
+    "fillDown": "Vyplniť nadol"
   },
   "pdfLinkMissing": "Zdrojové meranie PDF chýba; posledné známe množstvo zostáva zachované. Prepojte meranie znova.",
   "measurement": {
@@ -374,7 +376,22 @@
       "cylinderMantle": "Plášť valca",
       "cone": "Kužeľ",
       "sphere": "Guľa"
-    }
+    },
+    "copyLines": "Kopírovať riadky ({{count}})",
+    "pasteLinesBelow": "Vložiť skopírované riadky pod",
+    "pasteLines": "Vložiť riadky výmery",
+    "pasteLinesUndo": "Vložiť riadky výmery",
+    "pasteFrozenRefs": "Vzorec odkazoval na riadok, ktorý sa neskopíroval; hodnota je teraz pevné číslo.",
+    "pasteDroppedColumns": "Hodnoty vo vlastných stĺpcoch, ktoré sa do tejto položky už nezmestia, boli vynechané.",
+    "linkSource": "Prepojiť {{field}} s výkresom, modelom alebo hárkom…",
+    "linkSourceAny": "Prepojiť s výkresom, modelom alebo hárkom…",
+    "openSource": "Prejsť na zdroj",
+    "unlinkSource": "Odstrániť prepojenie (hodnota ostane)",
+    "linkUndo": "Prepojiť riadok výmery",
+    "unlinkUndo": "Odstrániť prepojenie riadku výmery",
+    "linkedHint": "{{field}} pochádza z {{source}}. Kliknutím otvoríte zdroj.",
+    "linkedCellHint": "Táto hodnota pochádza zo zdroja ({{badge}}). Ak chcete zadať hodnotu, najprv odstráňte prepojenie (pravé tlačidlo).",
+    "sourceMissing": "Zdroj sa už nedá nájsť. Zostáva posledná hodnota."
   },
   "wageAboveZero": "Zadajte hodinovú mzdu vyššiu ako 0."
 }

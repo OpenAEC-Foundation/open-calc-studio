@@ -4,6 +4,7 @@ import { runCommand } from '@/commands/buttons';
 import { useAppStore } from '@/state/appStore';
 import { confirmThen } from '@/utils/confirmDialog';
 import type { Branch } from '@/types/costModel';
+import { planIncorporation } from '@/services/grid/branchIncorporation';
 
 /** Tree editor for budget variant branches (git-like) */
 export const BranchTreeEditor: React.FC = () => {
@@ -35,6 +36,27 @@ export const BranchTreeEditor: React.FC = () => {
     if (name) void runCommand('variant.rename', { id, name }, t('grid:subsheet.rename'));
   };
 
+  /**
+   * In de begroting opnemen (#161, idee van Juan): de optie wordt definitief.
+   * Eerst zeggen wat er gebeurt, want de andere opties gaan weg met hun rijen.
+   */
+  const incorporate = (branch: Branch) => {
+    const { items, schedule: current } = useAppStore.getState();
+    const list = current.branches ?? [];
+    const plan = planIncorporation(items, list, branch.id);
+    if (!plan) return;
+    // Alleen de bovenste afgevallen opties noemen, niet wat erop staat.
+    const names = plan.discarded
+      .filter(id => !plan.discarded.includes(list.find(b => b.id === id)?.parentId ?? ''))
+      .map(id => `'${list.find(b => b.id === id)?.name ?? id}'`).join(', ');
+    const message = [
+      t('branches.incorporateConfirm', { name: branch.name, moved: plan.movedIds.length }),
+      names ? t('branches.incorporateDiscard', { names, deleted: plan.deletedIds.length }) : '',
+      t('branches.incorporateUndo'),
+    ].filter(Boolean).join('\n\n');
+    confirmThen(message, () => void runCommand('variant.incorporate', { id: branch.id }, t('branches.incorporateUndoLabel')));
+  };
+
   const enabled = schedule.branchesEnabled ?? false;
   const branches = schedule.branches ?? [];
 
@@ -50,16 +72,17 @@ export const BranchTreeEditor: React.FC = () => {
     return (
       <div key={branch.id}>
         <div style={{
-          display: 'flex', alignItems: 'center', gap: 6,
-          padding: '4px 0', paddingLeft: depth * 16,
+          // Compact, zodat de knoppen passen in de standaardbreedte van het paneel.
+          display: 'flex', alignItems: 'center', gap: 4,
+          padding: '2px 0', paddingLeft: depth * 12,
           fontSize: 12,
         }}>
-          <span style={{ color: 'var(--theme-text-muted)' }}>├─</span>
+          <span style={{ color: 'var(--theme-text-muted)', flexShrink: 0 }}>├─</span>
           {isEditing ? (
             <>
               <input
                 className="prop-input"
-                style={{ flex: 1, fontSize: 12, height: 22 }}
+                style={{ flex: 1, minWidth: 0, fontSize: 12, height: 22 }}
                 value={editName}
                 autoFocus
                 onChange={e => setEditName(e.target.value)}
@@ -81,11 +104,13 @@ export const BranchTreeEditor: React.FC = () => {
             <>
               <span
                 style={{
-                  flex: 1,
+                  flex: 1, minWidth: 0,
+                  overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                   fontWeight: isMain ? 600 : 400,
                   color: 'var(--theme-text)',
                   cursor: isMain ? 'default' : 'pointer',
                 }}
+                title={branch.name}
                 onDoubleClick={() => {
                   if (!isMain) { setEditingId(branch.id); setEditName(branch.name); }
                 }}
@@ -94,13 +119,21 @@ export const BranchTreeEditor: React.FC = () => {
               </span>
               <button
                 title={t('branches.addSub')}
-                style={{ fontSize: 11, padding: '2px 6px', border: '1px solid var(--theme-border)', background: 'var(--theme-surface)', borderRadius: 3, cursor: 'pointer', color: 'var(--theme-text)' }}
+                style={{ fontSize: 11, padding: '1px 5px', flexShrink: 0, border: '1px solid var(--theme-border)', background: 'var(--theme-surface)', borderRadius: 3, cursor: 'pointer', color: 'var(--theme-text)' }}
                 onClick={() => startAdding(branch.id)}
               >+</button>
+              {/* Niet voor een optieset: daarvan neem je één optie op. */}
+              {!isMain && children.length === 0 && (
+                <button
+                  title={t('branches.incorporateTitle')}
+                  style={{ fontSize: 11, padding: '1px 5px', flexShrink: 0, border: '1px solid var(--theme-border)', background: 'var(--theme-surface)', borderRadius: 3, cursor: 'pointer', color: 'var(--theme-text)' }}
+                  onClick={() => incorporate(branch)}
+                >{t('branches.incorporate')}</button>
+              )}
               {!isMain && (
                 <button
                   title={t('branches.delete')}
-                  style={{ fontSize: 11, padding: '2px 6px', border: 'none', background: 'none', cursor: 'pointer', color: 'var(--theme-danger-color)' }}
+                  style={{ fontSize: 11, padding: '1px 4px', flexShrink: 0, border: 'none', background: 'none', cursor: 'pointer', color: 'var(--theme-danger-color)' }}
                   onClick={() => {
                     confirmThen(t('branches.confirmDelete', { name: branch.name }), () => void runCommand('variant.remove', { id: branch.id }, t('branches.delete')));
                   }}
@@ -111,11 +144,11 @@ export const BranchTreeEditor: React.FC = () => {
         </div>
         {children.map(c => renderBranch(c, depth + 1))}
         {addingUnderId === branch.id && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 0', paddingLeft: (depth + 1) * 16, fontSize: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '2px 0', paddingLeft: (depth + 1) * 12, fontSize: 12 }}>
             <span style={{ color: 'var(--theme-text-muted)' }}>└─</span>
             <input
               className="prop-input"
-              style={{ flex: 1, fontSize: 12, height: 22 }}
+              style={{ flex: 1, minWidth: 0, fontSize: 12, height: 22 }}
               autoFocus
               value={newBranchName}
               placeholder={t('branches.namePlaceholder')}
@@ -133,7 +166,7 @@ export const BranchTreeEditor: React.FC = () => {
   };
 
   return (
-    <div style={{ padding: 12 }} data-help-topic="variants">
+    <div style={{ padding: 8 }} data-help-topic="variants">
       {!enabled && (
         <div style={{ fontSize: 11, color: 'var(--theme-text-muted)' }}>
           {t('branches.enableHint')} <b>{t('branches.enableHintPath')}</b>.
@@ -145,7 +178,7 @@ export const BranchTreeEditor: React.FC = () => {
           <div style={{ fontSize: 11, color: 'var(--theme-text-muted)', marginBottom: 8 }}>
             {t('branches.explain')}
           </div>
-          <div style={{ border: '1px solid var(--theme-border)', borderRadius: 4, padding: 8, background: 'var(--theme-surface)' }}>
+          <div style={{ border: '1px solid var(--theme-border)', borderRadius: 4, padding: 6, background: 'var(--theme-surface)' }}>
             {roots.length === 0 ? (
               <div style={{ fontSize: 11, color: 'var(--theme-text-muted)', padding: '8px 0' }}>
                 {t('branches.empty')}

@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Fórmula ou valor…",
     "renamePrompt": "Mudar o nome da folha:",
     "deleteConfirm": "Eliminar esta folha?",
+    "deleteLinked": "Estas linhas obtêm a quantidade desta folha. Mantêm o número atual, mas este deixa de se alterar:",
     "rename": "Mudar o nome",
     "delete": "Eliminar",
     "backToBudget": "Voltar ao orçamento"
@@ -287,7 +288,8 @@
     "measurementLines": "Editar linhas de medição",
     "markupName": "Nome do acréscimo",
     "markupBase": "Base do acréscimo",
-    "markupOrder": "Ordem dos acréscimos"
+    "markupOrder": "Ordem dos acréscimos",
+    "fillDown": "Preencher para baixo"
   },
   "pdfLinkMissing": "A medição de origem no PDF está em falta; a última quantidade conhecida é mantida. Volte a ligar a medição.",
   "measurement": {
@@ -374,7 +376,22 @@
       "cylinderMantle": "Superfície de cilindro",
       "cone": "Cone",
       "sphere": "Esfera"
-    }
+    },
+    "copyLines": "Copiar linhas ({{count}})",
+    "pasteLinesBelow": "Colar as linhas copiadas abaixo",
+    "pasteLines": "Colar linhas de medição",
+    "pasteLinesUndo": "Colar linhas de medição",
+    "pasteFrozenRefs": "Uma fórmula referia-se a uma linha não copiada; esse valor é agora um número fixo.",
+    "pasteDroppedColumns": "Os valores em colunas próprias que já não cabem neste artigo foram omitidos.",
+    "linkSource": "Ligar {{field}} a um desenho, modelo ou folha…",
+    "linkSourceAny": "Ligar a um desenho, modelo ou folha…",
+    "openSource": "Ir para a origem",
+    "unlinkSource": "Remover ligação (manter o valor)",
+    "linkUndo": "Ligar linha de medição",
+    "unlinkUndo": "Remover ligação da linha de medição",
+    "linkedHint": "{{field}} vem de {{source}}. Clique para abrir a origem.",
+    "linkedCellHint": "Este valor vem da origem ({{badge}}). Para escrever um valor, remova primeiro a ligação (clique direito).",
+    "sourceMissing": "A origem já não foi encontrada. O último valor é mantido."
   },
   "wageAboveZero": "Introduza um salário por hora superior a 0."
 }

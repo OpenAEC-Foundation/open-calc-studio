@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Công thức hoặc giá trị...",
     "renamePrompt": "Đổi tên trang tính:",
     "deleteConfirm": "Xóa trang tính này?",
+    "deleteLinked": "Các dòng này lấy khối lượng từ trang tính này. Con số hiện tại được giữ lại nhưng sẽ không còn thay đổi theo:",
     "rename": "Đổi tên",
     "delete": "Xóa",
     "backToBudget": "Quay lại dự toán"
@@ -287,7 +288,8 @@
     "measurementLines": "Sửa dòng đo bóc",
     "markupName": "Tên phụ phí",
     "markupBase": "Cơ sở phụ phí",
-    "markupOrder": "Thứ tự phụ phí"
+    "markupOrder": "Thứ tự phụ phí",
+    "fillDown": "Điền xuống dưới"
   },
   "pdfLinkMissing": "Thiếu phép đo nguồn PDF; khối lượng cuối cùng đã biết được giữ lại. Hãy liên kết lại phép đo.",
   "measurement": {
@@ -374,7 +376,22 @@
       "cylinderMantle": "Mặt xung quanh hình trụ",
       "cone": "Hình nón",
       "sphere": "Hình cầu"
-    }
+    },
+    "copyLines": "Sao chép dòng ({{count}})",
+    "pasteLinesBelow": "Dán các dòng đã sao chép bên dưới",
+    "pasteLines": "Dán dòng đo bóc",
+    "pasteLinesUndo": "Dán dòng đo bóc",
+    "pasteFrozenRefs": "Một công thức tham chiếu đến dòng không được sao chép; giá trị đó giờ là số cố định.",
+    "pasteDroppedColumns": "Các giá trị trong cột riêng không còn vừa với hạng mục này đã bị bỏ qua.",
+    "linkSource": "Liên kết {{field}} với bản vẽ, mô hình hoặc trang tính…",
+    "linkSourceAny": "Liên kết với bản vẽ, mô hình hoặc trang tính…",
+    "openSource": "Đi đến nguồn",
+    "unlinkSource": "Xóa liên kết (giữ giá trị)",
+    "linkUndo": "Liên kết dòng đo bóc",
+    "unlinkUndo": "Xóa liên kết của dòng đo bóc",
+    "linkedHint": "{{field}} lấy từ {{source}}. Nhấp để mở nguồn.",
+    "linkedCellHint": "Giá trị này lấy từ nguồn ({{badge}}). Để nhập giá trị, hãy xóa liên kết trước (nhấp chuột phải).",
+    "sourceMissing": "Không còn tìm thấy nguồn. Giá trị cuối cùng được giữ lại."
   },
   "wageAboveZero": "Hãy nhập lương giờ lớn hơn 0."
 }

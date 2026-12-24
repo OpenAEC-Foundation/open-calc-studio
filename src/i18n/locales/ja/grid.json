@@ -219,6 +219,7 @@
     "formulaPlaceholder": "数式または値…",
     "renamePrompt": "シート名の変更：",
     "deleteConfirm": "このシートを削除しますか？",
+    "deleteLinked": "次の行はこのシートから数量を取得しています。現在の数値は残りますが、今後は連動して変わりません：",
     "rename": "名前を変更",
     "delete": "削除",
     "backToBudget": "積算に戻る"
@@ -287,7 +288,8 @@
     "measurementLines": "数量明細行を編集",
     "markupName": "加算の名前",
     "markupBase": "加算の基準",
-    "markupOrder": "加算の順序"
+    "markupOrder": "加算の順序",
+    "fillDown": "下方向へコピー"
   },
   "pdfLinkMissing": "PDF ソースの計測が見つかりません。最後に取得した数量を保持しています。計測を再リンクしてください。",
   "measurement": {
@@ -374,7 +376,22 @@
       "cylinderMantle": "円柱の側面",
       "cone": "円錐",
       "sphere": "球"
-    }
+    },
+    "copyLines": "行をコピー ({{count}})",
+    "pasteLinesBelow": "コピーした行を下に貼り付け",
+    "pasteLines": "数量明細行を貼り付け",
+    "pasteLinesUndo": "数量明細行を貼り付け",
+    "pasteFrozenRefs": "数式がコピーされなかった行を参照していたため、その値は固定の数値になりました。",
+    "pasteDroppedColumns": "この項目に収まらなくなった独自列の値は省略されました。",
+    "linkSource": "{{field}} を図面・モデル・シートにリンク…",
+    "linkSourceAny": "図面・モデル・シートにリンク…",
+    "openSource": "ソースへ移動",
+    "unlinkSource": "リンクを解除 (値は残す)",
+    "linkUndo": "数量明細行をリンク",
+    "unlinkUndo": "数量明細行のリンクを解除",
+    "linkedHint": "{{field}} は {{source}} から取得しています。クリックしてソースを開きます。",
+    "linkedCellHint": "この値はソース ({{badge}}) から取得しています。値を入力するには、先にリンクを解除してください (右クリック)。",
+    "sourceMissing": "ソースが見つかりません。最後の値を保持しています。"
   },
   "wageAboveZero": "0 より大きい時給を入力してください。"
 }

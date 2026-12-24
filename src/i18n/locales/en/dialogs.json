@@ -15,6 +15,7 @@
       "ignore": "— ignore —",
       "code": "Code",
       "nr": "No.",
+      "note": "Note",
       "description": "Description",
       "unit": "Unit",
       "quantity": "Quantity",
@@ -114,6 +115,27 @@
     },
     "plannerTitle": "Read from Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Check BC3 file",
+    "chapters": "Chapters",
+    "posts": "Items",
+    "resources": "Resource lines",
+    "measurementLines": "Measurement lines",
+    "indirect": "Indirect costs",
+    "fileAmount": "In the file",
+    "calculatedAmount": "Calculated",
+    "difference": "Difference",
+    "basis": "Amounts in {{currency}}, before markups and tax. A dash means the file gives no amount, or it cannot be compared.",
+    "indirectNote": "The {{percent}}% indirect costs were added to each item as a line. The item amounts in the file are without them, so only chapters are compared.",
+    "warnings": "Findings ({{n}})",
+    "onlyDifferences": "Show only differences ({{n}})",
+    "row": "Chapter or item",
+    "noDifferences": "No differences.",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}} of {{total}}",
+    "import": "Import"
+  },
   "costRecipe": {
     "title": "Cost recipe",
     "recipes": "Recipes",
@@ -142,5 +164,20 @@
     "insertVariants": "Place variants as estimate variants",
     "undoInsert": "Cost recipe: {{name}}",
     "undoInsertVariants": "Cost recipe: {{name}}, {{count}} variants"
+  },
+  "saveRecipe": {
+    "title": "Save as recipe",
+    "now": "Now, at {{quantity}}",
+    "inRecipe": "In the recipe",
+    "follows": "Follows",
+    "fixed": "Fixed",
+    "frozen": "These percentage lines are stored as an amount, not as a percentage: {{names}}.",
+    "noQuantity": "This item has no quantity. Enter one first; the recipe needs it to work out the amount per unit.",
+    "unknownUnit": "A recipe does not know this unit: {{units}}. Choose a unit from the list first.",
+    "saved": "Saved under Own recipes. Place it with Cost recipe on the Budget tab.",
+    "ratio": "{{quantity}} per {{unit}}",
+    "noLines": "This item has no lines or price to save.",
+    "notStored": "Not saved: this browser cannot store the recipe.",
+    "replaces": "You already have a recipe with this name. Saving replaces it."
   }
 }

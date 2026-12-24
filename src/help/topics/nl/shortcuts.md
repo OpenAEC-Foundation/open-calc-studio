@@ -31,7 +31,9 @@ Alle sneltoetsen in één overzicht. Op macOS gebruik je Command in plaats van C
 | `Ctrl+Y` of `Ctrl+Shift+Z` | Opnieuw |
 | `Ctrl+C` | Geselecteerde regels kopiëren, of een gesleept blok cellen als tekst voor Excel |
 | `Ctrl+X` | Geselecteerde regels knippen |
-| `Ctrl+V` | Gekopieerde of geknipte regels plakken |
+| `Ctrl+V` | Gekopieerde of geknipte regels plakken, of het gekopieerde blok cellen |
+| `Ctrl+D` | Doorvoeren: de bovenste geselecteerde cel gaat naar de geselecteerde cellen eronder; bij één geselecteerde regel komt de waarde uit de regel erboven |
+| `Alt+Pijl omhoog` / `Alt+Pijl omlaag` | Geselecteerde regels omhoog / omlaag verplaatsen binnen hun hoofdstuk of post |
 | `Ctrl+Enter` | Nieuwe rekenregel onder de huidige regel |
 | `Ctrl+F` | Zoeken en vervangen (in de weergave Begroting) |
 | `Ctrl`+muiswiel | Grid in- of uitzoomen |
@@ -45,6 +47,7 @@ Alle sneltoetsen in één overzicht. Op macOS gebruik je Command in plaats van C
 | `Tab` / `Shift+Tab` | Volgende / vorige cel die je kunt wijzigen, en bewerken |
 | `Enter` of `F2` | De cel bewerken |
 | Een letter of cijfer | Meteen in de cel typen |
+| `Backspace` | De cel leegmaken en bewerken; `Escape` zet de waarde terug |
 | `Delete` | De cel leegmaken, of deze kolom in alle geselecteerde regels |
 | `Home` / `End` | Eerste / laatste kolom van de regel |
 | `Ctrl+Home` / `Ctrl+End` | Eerste / laatste regel |

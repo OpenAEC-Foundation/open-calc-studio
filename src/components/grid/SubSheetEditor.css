@@ -375,6 +375,12 @@
   color: var(--theme-text);
 }
 
+/* De bladtabs staan onderaan het venster: het menu gaat naar boven open. Naar
+   beneden viel "Verwijderen" buiten beeld (#271). */
+.subsheet-tab-menu {
+  transform: translateY(-100%);
+}
+
 .subsheet-ctx-sep {
   height: 1px;
   background: var(--theme-border);

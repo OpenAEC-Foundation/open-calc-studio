@@ -219,6 +219,7 @@
     "formulaPlaceholder": "Formula o valore…",
     "renamePrompt": "Rinomina il foglio:",
     "deleteConfirm": "Eliminare questo foglio?",
+    "deleteLinked": "Queste righe prendono la quantità da questo foglio. Mantengono il numero attuale, ma non cambierà più:",
     "rename": "Rinomina",
     "delete": "Elimina",
     "backToBudget": "Torna al computo"
@@ -287,7 +288,8 @@
     "measurementLines": "Modifica righe di misura",
     "markupName": "Nome maggiorazione",
     "markupBase": "Base maggiorazione",
-    "markupOrder": "Ordine maggiorazioni"
+    "markupOrder": "Ordine maggiorazioni",
+    "fillDown": "Ricopia in basso"
   },
   "pdfLinkMissing": "La misurazione di origine PDF è mancante; l'ultima quantità nota viene conservata. Ricollega la misurazione.",
   "measurement": {
@@ -374,7 +376,22 @@
       "cylinderMantle": "Superficie del cilindro",
       "cone": "Cono",
       "sphere": "Sfera"
-    }
+    },
+    "copyLines": "Copia righe ({{count}})",
+    "pasteLinesBelow": "Incolla sotto le righe copiate",
+    "pasteLines": "Incolla righe di misura",
+    "pasteLinesUndo": "Incolla righe di misura",
+    "pasteFrozenRefs": "Una formula faceva riferimento a una riga non copiata; ora quel valore è un numero fisso.",
+    "pasteDroppedColumns": "I valori nelle colonne proprie che non rientrano più in questa voce sono stati omessi.",
+    "linkSource": "Collega {{field}} a un disegno, modello o foglio…",
+    "linkSourceAny": "Collega a un disegno, modello o foglio…",
+    "openSource": "Vai alla fonte",
+    "unlinkSource": "Rimuovi collegamento (mantieni il valore)",
+    "linkUndo": "Collega riga di misura",
+    "unlinkUndo": "Rimuovi collegamento della riga di misura",
+    "linkedHint": "{{field}} proviene da {{source}}. Clicca per aprire la fonte.",
+    "linkedCellHint": "Questo valore proviene dalla fonte ({{badge}}). Per digitare un valore, rimuovi prima il collegamento (clic destro).",
+    "sourceMissing": "La fonte non è più disponibile. Viene mantenuto l’ultimo valore."
   },
   "wageAboveZero": "Inserisci una paga oraria maggiore di 0."
 }

@@ -141,7 +141,11 @@ export const sheetHandlers: Handlers = {
   },
 
   'sheet.undo': ({ id }: { id: string }) => {
-    if (!store().spreadsheetUndo.some(step => step.sheetId === sheet(id).id)) fail('there is nothing to take back in this spreadsheet.');
+    // A spreadsheet that was removed is not there, but its removal can be taken back.
+    if (!store().spreadsheetUndo.some(step => step.sheetId === id)) {
+      sheet(id);
+      fail('there is nothing to take back in this spreadsheet.');
+    }
     store().undoSpreadsheet(id);
   },
 

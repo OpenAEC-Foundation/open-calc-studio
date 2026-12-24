@@ -9,11 +9,12 @@ import { safeCurrency } from '@/utils/formatting';
 import { byId, checkFullPath, checkPath, desktop, fail, filled, keepSelection, store, type Handlers } from './common';
 import { countedRows } from './markups';
 import { REPORT, TAB } from './screen';
+import { startFromTemplate } from './templates';
 
 const estimate = (id: string) => byId(store().documents, id, 'open estimate', 'file.list');
 
 /** The name, or the name with a number when an open estimate has it already. */
-function freeName(base: string): string {
+export function freeName(base: string): string {
   const taken = new Set(store().documents.map(doc => doc.fileName));
   let name = base;
   for (let number = 2; taken.has(name); number++) name = `${base} ${number}`;
@@ -77,9 +78,10 @@ export const fileHandlers: Handlers = {
     estimates: store().documents.map(describe),
   }),
 
-  'file.new': ({ name }: { name?: string }) => {
+  'file.new': ({ name, templateId }: { name?: string; templateId?: string }) => {
     const id = crypto.randomUUID();
     const fileName = freeName(name?.trim() || uiText('newBudget', 'New budget'));
+    if (templateId) return startFromTemplate(templateId, fileName).then(id => ({ id, name: fileName }));
     store().addDocument({ id, filePath: null, fileName, isModified: false, items: createDefaultItems() });
     store().setSchedule({ name: fileName });
     return { id, name: fileName };
@@ -114,11 +116,11 @@ export const fileHandlers: Handlers = {
       if (documents.some(doc => doc.id !== activeDocumentId && doc.filePath && samePath(doc.filePath, path))) fail(`${path} is open in another tab.`);
       await checkPath(path, overwrite);
     }
-    await saveDocumentTo(activeDocumentId, path);
+    const merged = await saveDocumentTo(activeDocumentId, path);
     addRecentFile(path);
     // The person may have closed it meanwhile; the file is there.
     const saved = store().documents.find(doc => doc.id === activeDocumentId);
-    return saved ? describe(saved) : { path };
+    return { ...(saved ? describe(saved) : { path }), ...(merged ? { merged } : {}) };
   },
 
   'file.activate': ({ id }: { id: string }) => {

@@ -84,6 +84,7 @@ export function validateRecipe(input: unknown): string[] {
       if (c.price != null && !isFormula(c.price)) errors.push(`Component ${id}: "price" must be a number or a formula.`);
       if (c.priceRef != null && typeof c.priceRef !== 'string') errors.push(`Component ${id}: "priceRef" must be text.`);
       if (c.condition != null && typeof c.condition !== 'string') errors.push(`Component ${id}: "condition" must be a formula.`);
+      if (c.followsOutput != null && typeof c.followsOutput !== 'boolean') errors.push(`Component ${id}: "followsOutput" must be true or false.`);
       if (c.labour != null) {
         if (!isObject(c.labour) || !isFormula(c.labour.hoursPerUnit)) errors.push(`Component ${id}: labour needs "hoursPerUnit".`);
         else {
