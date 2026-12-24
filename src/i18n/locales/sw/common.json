@@ -474,6 +474,7 @@
     "currencyShowAll": "Onyesha sarafu zote",
     "currencyExchangeWarning": "Makadirio haya yaliingizwa kutoka {{format}} kwa {{currency}}. Kwa sarafu nyingine hayawezi tena kuhamishwa kurudi kwenye faili hilo.",
     "country": "Nchi",
+    "countryMarkupsHelp": "Nyongeza ambazo hujazibadilisha pia hufuata nchi.",
     "countryHelp": "Huweka maktaba ya bei, sarafu na {{taxName, tax:VAT}} ya makadirio haya. Bado unaweza kubadilisha kila kimoja baadaye.",
     "countryNone": "Haijawekwa",
     "countrySearch": "Andika nchi",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Gharama za jumla juu ya ukandarasi mdogo:",
+      "siteCosts": "Gharama za eneo la ujenzi:",
       "generalOverhead": "Gharama za jumla za kampuni:",
       "guarantees": "Dhamana:",
       "preparation": "Maandalizi ya kazi na usimamizi wa mradi",

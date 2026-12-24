@@ -158,6 +158,13 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
     zo'n land in een bestaande begroting, dan gaat de btw ook naar 0 %, met de vraag
     het percentage zelf in te vullen. Een zelf ingevuld percentage wijzigt niet zonder
     te vragen.
+- **Opslagen per land:** een nieuwe begroting begint met opslagen die bij het land
+  passen. Duitsland, Oostenrijk, Frankrijk, het Verenigd Koninkrijk en Ierland hebben
+  hun eigen namen, op 0 %. Italië begint met 15 % spese generali en 10 % utile. Andere
+  landen krijgen bouwplaatskosten, algemene kosten, risico en winst op 0 %, in plaats
+  van de Nederlandse percentages. Nederland, Spanje en Mexico blijven zoals ze waren.
+  Kies je in een bestaande begroting een ander land, dan gaan de opslagen mee zolang
+  je er niets aan hebt gewijzigd; Ctrl+Z zet alles in één keer terug.
 - **Afdrukken:** tekens als `<` en `"` in Nr., Verrekenbaar en Tariefgroep komen als
   gewone tekst op papier.
 - **Desktop:** de app start zonder script van de website.

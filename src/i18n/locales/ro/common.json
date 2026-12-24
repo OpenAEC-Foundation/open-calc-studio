@@ -475,6 +475,7 @@
     "currencyShowAll": "Afișează toate monedele",
     "currencyExchangeWarning": "Acest deviz a fost importat din {{format}} în {{currency}}. Cu altă monedă nu mai poate fi exportat înapoi în acel fișier.",
     "country": "Țară",
+    "countryMarkupsHelp": "Adaosurile pe care nu le-ați modificat urmează și ele țara.",
     "countryHelp": "Stabilește biblioteca de prețuri, moneda și {{taxName, tax:TVA}}-ul acestui deviz. Fiecare dintre ele poate fi modificată separat și ulterior.",
     "countryNone": "Nesetată",
     "countrySearch": "Tastați o țară",
@@ -1195,6 +1196,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Cheltuieli generale pe subantrepriză:",
+      "siteCosts": "Cheltuieli de șantier:",
       "generalOverhead": "Cheltuieli generale ale firmei:",
       "guarantees": "Garanții:",
       "preparation": "Pregătirea lucrărilor și managementul proiectului",

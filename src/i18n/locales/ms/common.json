@@ -474,6 +474,7 @@
     "currencyShowAll": "Tunjukkan semua mata wang",
     "currencyExchangeWarning": "Anggaran ini diimport daripada {{format}} dalam {{currency}}. Dengan mata wang lain, ia tidak lagi boleh dieksport semula ke fail itu.",
     "country": "Negara",
+    "countryMarkupsHelp": "Tokokan yang belum anda ubah juga mengikut negara.",
     "countryHelp": "Menetapkan pustaka harga, mata wang dan {{taxName, tax:SST}} anggaran ini. Anda masih boleh menukar setiap satunya kemudian.",
     "countryNone": "Tidak ditetapkan",
     "countrySearch": "Taip nama negara",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Overhed atas subkontrak:",
+      "siteCosts": "Kos tapak:",
       "generalOverhead": "Overhed am:",
       "guarantees": "Jaminan:",
       "preparation": "Penyediaan kerja & pengurusan projek",

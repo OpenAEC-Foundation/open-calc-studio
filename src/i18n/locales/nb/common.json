@@ -474,6 +474,7 @@
     "currencyShowAll": "Vis alle valutaer",
     "currencyExchangeWarning": "Dette overslaget er importert fra {{format}} i {{currency}}. Med en annen valuta kan det ikke lenger eksporteres tilbake til den filen.",
     "country": "Land",
+    "countryMarkupsHelp": "Påslag du ikke har endret, følger også landet.",
     "countryHelp": "Bestemmer prisbiblioteket, valutaen og {{taxName, tax:mva.}} for dette overslaget. Du kan fortsatt endre hver av dem etterpå.",
     "countryNone": "Ikke angitt",
     "countrySearch": "Skriv inn et land",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Administrasjon på underentreprise:",
+      "siteCosts": "Rigg- og driftskostnader:",
       "generalOverhead": "Generelle administrasjonskostnader:",
       "guarantees": "Garantier:",
       "preparation": "Arbeidsforberedelse og prosjektledelse",

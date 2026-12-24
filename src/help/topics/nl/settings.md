@@ -39,7 +39,7 @@ Alles groter of kleiner maken doe je met de zoom in de statusbalk; zie [Je weg v
 2. Klik op **Projectgegevens**.
 3. Kies het **Land** onder **Project**.
 
-Het land bepaalt de prijsbibliotheek, de valuta en de btw van deze begroting. Elk daarvan kun je daarna nog los aanpassen. Is er voor het land geen landelijk btw-tarief bekend, zoals in de Verenigde Staten, dan staan de btw-regels op 0% en vul je het percentage zelf in.
+Het land bepaalt de prijsbibliotheek, de valuta, de btw en de opslagregels van deze begroting. Elk daarvan kun je daarna nog los aanpassen. Heb je zelf iets aan de opslagen gewijzigd, dan blijven ze staan als je een ander land kiest. Met `Ctrl+Z` maak je de keuze in één keer ongedaan. Is er voor het land geen landelijk btw-tarief bekend, zoals in de Verenigde Staten, dan staan de btw-regels op 0% en vul je het percentage zelf in.
 
 **Valuta** verandert alleen hoe bedragen worden getoond: bedragen worden niet omgerekend.
 

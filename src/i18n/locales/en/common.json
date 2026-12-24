@@ -539,6 +539,7 @@
     "currencyShowAll": "Show all currencies",
     "currencyExchangeWarning": "This estimate was imported from {{format}} in {{currency}}. With a different currency it can no longer be exported back to that file.",
     "country": "Country",
+    "countryMarkupsHelp": "Markups you have not changed follow the country too.",
     "countryHelp": "Sets the price library, currency and {{taxName, tax:VAT}} of this estimate. You can still change each of them afterwards.",
     "countryNone": "Not set",
     "countrySearch": "Type a country",
@@ -1221,6 +1222,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Overheads on subcontracting:",
+      "siteCosts": "Site costs:",
       "generalOverhead": "General overheads:",
       "guarantees": "Guarantees:",
       "preparation": "Work preparation & project management",

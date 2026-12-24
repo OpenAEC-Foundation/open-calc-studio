@@ -474,6 +474,7 @@
     "currencyShowAll": "Visa alla valutor",
     "currencyExchangeWarning": "Den här kalkylen importerades från {{format}} i {{currency}}. Med en annan valuta kan den inte längre exporteras tillbaka till den filen.",
     "country": "Land",
+    "countryMarkupsHelp": "Påslag som du inte har ändrat följer också landet.",
     "countryHelp": "Bestämmer prisbiblioteket, valutan och {{taxName, tax:moms}}en för den här kalkylen. Du kan fortfarande ändra var och en av dem efteråt.",
     "countryNone": "Inte angivet",
     "countrySearch": "Skriv ett land",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Omkostnader på underentreprenad:",
+      "siteCosts": "Arbetsplatsomkostnader:",
       "generalOverhead": "Allmänna omkostnader:",
       "guarantees": "Garantier:",
       "preparation": "Arbetsberedning och projektledning",

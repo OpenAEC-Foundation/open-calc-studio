@@ -508,6 +508,7 @@
     "currencyShowAll": "Alle valuta's tonen",
     "currencyExchangeWarning": "Deze begroting is geïmporteerd uit {{format}} in {{currency}}. Met een andere valuta kan hij niet meer terug-geëxporteerd worden naar dat bestand.",
     "country": "Land",
+    "countryMarkupsHelp": "Opslagen die je niet hebt gewijzigd, gaan ook mee met het land.",
     "countryHelp": "Bepaalt de prijsbibliotheek, valuta en {{taxName, tax:btw}} van deze begroting. Elk daarvan kun je daarna nog zelf aanpassen.",
     "countryNone": "Niet ingesteld",
     "countrySearch": "Typ een land",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Algemene kosten over onderaanneming:",
+      "siteCosts": "Bouwplaatskosten:",
       "generalOverhead": "Algemene bedrijfskosten:",
       "guarantees": "Garanties:",
       "preparation": "Werkvoorbereiding & projectmanagement",

@@ -474,6 +474,7 @@
     "currencyShowAll": "Mostra tutte le valute",
     "currencyExchangeWarning": "Questo preventivo è stato importato da {{format}} in {{currency}}. Con un'altra valuta non può più essere riesportato in quel file.",
     "country": "Paese",
+    "countryMarkupsHelp": "Anche le maggiorazioni non modificate seguono il paese.",
     "countryHelp": "Imposta la libreria prezzi, la valuta e l'{{taxName, tax:IVA}} di questo preventivo. Puoi comunque modificare ciascuno di essi in seguito.",
     "countryNone": "Non impostato",
     "countrySearch": "Digita un paese",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Spese generali sul subappalto:",
+      "siteCosts": "Spese di cantiere:",
       "generalOverhead": "Spese generali:",
       "guarantees": "Garanzie:",
       "preparation": "Preparazione dei lavori e gestione del progetto",

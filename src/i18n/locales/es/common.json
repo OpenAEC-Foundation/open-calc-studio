@@ -474,6 +474,7 @@
     "currencyShowAll": "Mostrar todas las monedas",
     "currencyExchangeWarning": "Este presupuesto se importó de {{format}} en {{currency}}. Con otra moneda ya no se puede volver a exportar a ese archivo.",
     "country": "País",
+    "countryMarkupsHelp": "Los recargos que no haya modificado también siguen al país.",
     "countryHelp": "Define la biblioteca de precios, la moneda y el {{taxName, tax:IVA}} de este presupuesto. Después aún puede cambiar cada uno por separado.",
     "countryNone": "Sin definir",
     "countrySearch": "Escriba un país",
@@ -1295,6 +1296,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Gastos generales sobre subcontratación:",
+      "siteCosts": "Gastos de obra:",
       "generalOverhead": "Gastos generales:",
       "guarantees": "Garantías:",
       "preparation": "Preparación de los trabajos y gestión del proyecto",

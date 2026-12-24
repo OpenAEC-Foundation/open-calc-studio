@@ -474,6 +474,7 @@
     "currencyShowAll": "Prikaži sve valute",
     "currencyExchangeWarning": "Ovaj troškovnik uvezen je iz {{format}} u valuti {{currency}}. S drugom valutom više se ne može izvesti natrag u tu datoteku.",
     "country": "Država",
+    "countryMarkupsHelp": "Dodaci koje niste mijenjali također slijede državu.",
     "countryHelp": "Određuje knjižnicu cijena, valutu i {{taxName, tax:PDV}} ovog troškovnika. Svaku od tih postavki i dalje možete naknadno zasebno promijeniti.",
     "countryNone": "Nije postavljeno",
     "countrySearch": "Upišite državu",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Opći troškovi na podizvođenje:",
+      "siteCosts": "Troškovi gradilišta:",
       "generalOverhead": "Opći troškovi poslovanja:",
       "guarantees": "Jamstva:",
       "preparation": "Priprema rada i vođenje projekta",

@@ -443,6 +443,10 @@ De onderste tabel, **Staartkosten**, bouwt vanuit de directe kosten de prijs op.
 
 Typ een percentage in de kolom **%** en druk op `Enter`; alle totalen rekenen direct mee. Elke wijziging maak je ongedaan met `Ctrl+Z`.
 
+#### Opslagen per land
+
+Een nieuwe begroting krijgt de opslagen van het gekozen land. De stappen hierboven zijn die van Nederland. Duitsland, Oostenrijk, Frankrijk, het Verenigd Koninkrijk, Ierland, Italië, Spanje en Mexico hebben eigen regels met de namen die daar gebruikelijk zijn. Andere landen krijgen bouwplaatskosten, algemene kosten, risico en winst. Staan ze op 0%, vul dan zelf je percentages in.
+
 #### Eigen opslagen: naam, volgorde en grondslag
 
 - **Naam:** klik op de naam van een opslag en typ een nieuwe. `Enter` bewaart, `Esc` zet de oude terug.
@@ -1612,7 +1616,7 @@ Alles groter of kleiner maken doe je met de zoom in de statusbalk; zie [Je weg v
 2. Klik op **Projectgegevens**.
 3. Kies het **Land** onder **Project**.
 
-Het land bepaalt de prijsbibliotheek, de valuta en de btw van deze begroting. Elk daarvan kun je daarna nog los aanpassen. Is er voor het land geen landelijk btw-tarief bekend, zoals in de Verenigde Staten, dan staan de btw-regels op 0% en vul je het percentage zelf in.
+Het land bepaalt de prijsbibliotheek, de valuta, de btw en de opslagregels van deze begroting. Elk daarvan kun je daarna nog los aanpassen. Heb je zelf iets aan de opslagen gewijzigd, dan blijven ze staan als je een ander land kiest. Met `Ctrl+Z` maak je de keuze in één keer ongedaan. Is er voor het land geen landelijk btw-tarief bekend, zoals in de Verenigde Staten, dan staan de btw-regels op 0% en vul je het percentage zelf in.
 
 **Valuta** verandert alleen hoe bedragen worden getoond: bedragen worden niet omgerekend.
 

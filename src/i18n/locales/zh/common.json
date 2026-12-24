@@ -474,6 +474,7 @@
     "currencyShowAll": "显示所有货币",
     "currencyExchangeWarning": "此估算从 {{format}} 以 {{currency}} 导入。改用其他货币后，将无法再导出回该文件。",
     "country": "国家/地区",
+    "countryMarkupsHelp": "未修改过的加价项也会随国家/地区变化。",
     "countryHelp": "设置此估算的价格库、货币和{{taxName, tax:增值税}}。之后仍可分别单独更改。",
     "countryNone": "未设置",
     "countrySearch": "输入国家/地区",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "分包管理费：",
+      "siteCosts": "现场管理费：",
       "generalOverhead": "企业管理费：",
       "guarantees": "质量保证：",
       "preparation": "施工准备与项目管理",

@@ -476,6 +476,7 @@
     "currencyShowAll": "Zobraziť všetky meny",
     "currencyExchangeWarning": "Tento rozpočet bol importovaný z {{format}} v mene {{currency}}. S inou menou ho už nemožno exportovať späť do tohto súboru.",
     "country": "Krajina",
+    "countryMarkupsHelp": "Prirážky, ktoré ste nezmenili, sa tiež riadia krajinou.",
     "countryHelp": "Určuje cenovú knižnicu, menu a {{taxName, tax:DPH}} tohto rozpočtu. Každú z nich možno neskôr ešte zmeniť samostatne.",
     "countryNone": "Nenastavené",
     "countrySearch": "Napíšte krajinu",
@@ -1196,6 +1197,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Réžia na subdodávky:",
+      "siteCosts": "Réžia stavby:",
       "generalOverhead": "Všeobecná réžia:",
       "guarantees": "Záruky:",
       "preparation": "Príprava výroby a riadenie projektu",

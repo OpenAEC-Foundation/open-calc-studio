@@ -474,6 +474,7 @@
     "currencyShowAll": "Alle Währungen anzeigen",
     "currencyExchangeWarning": "Diese Kalkulation wurde aus {{format}} in {{currency}} importiert. Mit einer anderen Währung kann sie nicht mehr in diese Datei zurückexportiert werden.",
     "country": "Land",
+    "countryMarkupsHelp": "Zuschläge, die Sie nicht geändert haben, richten sich ebenfalls nach dem Land.",
     "countryHelp": "Legt Preisbibliothek, Währung und {{taxName, tax:MwSt.}} dieser Kalkulation fest. Sie können jedes davon nachträglich noch einzeln ändern.",
     "countryNone": "Nicht festgelegt",
     "countrySearch": "Land eingeben",
@@ -1338,6 +1339,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Gemeinkosten auf Nachunternehmerleistungen:",
+      "siteCosts": "Baustellengemeinkosten:",
       "generalOverhead": "Allgemeine Geschäftskosten:",
       "guarantees": "Gewährleistungen:",
       "preparation": "Arbeitsvorbereitung & Projektleitung",

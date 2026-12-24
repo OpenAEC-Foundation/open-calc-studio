@@ -8,7 +8,7 @@ import { parseNumericInput } from '@/utils/numericInput';
 import { computeBtwLaagDirect, computeKostprijsBreakdown, computeStaartItemBreakdowns, effectiveTarieven, getStaartBreakdown } from '@/services/calculation/calculator';
 import { isMarkupRow, markupBlocks } from '@/services/calculation/markupBlocks';
 import { applyIndirectCosts, indirectCostsInfo } from '@/services/calculation/indirectCosts';
-import { hasCountryMarkups } from '@/services/project/countryMarkups';
+import { showsIndirectCosts } from '@/services/project/countryMarkups';
 import { useVariantItems } from '@/hooks/useVariantItems';
 import { projectCountryOf, reducedRateUnavailable } from '@/services/project/projectCountry';
 import { taxDefaultsOf } from '@/data/country-defaults';
@@ -1105,7 +1105,7 @@ function StaartFullScreen() {
 function useShowIndirectCosts(scopedItems: CostItem[]): boolean {
   const country = useAppStore((s) => s.schedule.country);
   return useMemo(
-    () => hasCountryMarkups(country) || indirectCostsInfo(scopedItems).withLine > 0,
+    () => showsIndirectCosts(country) || indirectCostsInfo(scopedItems).withLine > 0,
     [country, scopedItems],
   );
 }

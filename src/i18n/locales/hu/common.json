@@ -474,6 +474,7 @@
     "currencyShowAll": "Összes pénznem megjelenítése",
     "currencyExchangeWarning": "Ezt a költségvetést {{format}} formátumból importálták {{currency}} pénznemben. Más pénznemmel már nem exportálható vissza abba a fájlba.",
     "country": "Ország",
+    "countryMarkupsHelp": "A nem módosított felárak is az országhoz igazodnak.",
     "countryHelp": "Meghatározza a költségvetés árkönyvtárát, pénznemét és áfáját. Ezek mindegyike később külön is módosítható.{{taxName, tax:__optional__}}",
     "countryNone": "Nincs beállítva",
     "countrySearch": "Írjon be egy országot",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Általános költségek az alvállalkozásra:",
+      "siteCosts": "Építéshelyi költségek:",
       "generalOverhead": "Általános költségek:",
       "guarantees": "Garanciák:",
       "preparation": "Munkaelőkészítés és projektmenedzsment",

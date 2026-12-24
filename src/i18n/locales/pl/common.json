@@ -476,6 +476,7 @@
     "currencyShowAll": "Pokaż wszystkie waluty",
     "currencyExchangeWarning": "Ten kosztorys zaimportowano z {{format}} w walucie {{currency}}. Przy innej walucie nie można go już wyeksportować z powrotem do tego pliku.",
     "country": "Kraj",
+    "countryMarkupsHelp": "Narzuty, których nie zmieniono, również dostosowują się do kraju.",
     "countryHelp": "Określa bibliotekę cen, walutę i {{taxName, tax:VAT}} tego kosztorysu. Każde z nich możesz później jeszcze zmienić osobno.",
     "countryNone": "Nie ustawiono",
     "countrySearch": "Wpisz kraj",
@@ -1196,6 +1197,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Koszty ogólne od podwykonawstwa:",
+      "siteCosts": "Koszty ogólne budowy:",
       "generalOverhead": "Koszty ogólne:",
       "guarantees": "Gwarancje:",
       "preparation": "Przygotowanie robót i kierowanie projektem",

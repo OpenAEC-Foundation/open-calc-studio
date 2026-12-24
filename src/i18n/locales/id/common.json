@@ -474,6 +474,7 @@
     "currencyShowAll": "Tampilkan semua mata uang",
     "currencyExchangeWarning": "Estimasi ini diimpor dari {{format}} dalam {{currency}}. Dengan mata uang lain, estimasi ini tidak dapat diekspor kembali ke file tersebut.",
     "country": "Negara",
+    "countryMarkupsHelp": "Markup yang belum Anda ubah juga mengikuti negara.",
     "countryHelp": "Menentukan pustaka harga, mata uang, dan {{taxName, tax:PPN}} estimasi ini. Masing-masing masih bisa diubah sendiri setelahnya.",
     "countryNone": "Belum diatur",
     "countrySearch": "Ketik nama negara",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Overhead atas subkontrak:",
+      "siteCosts": "Biaya lapangan:",
       "generalOverhead": "Overhead umum:",
       "guarantees": "Garansi:",
       "preparation": "Persiapan kerja & manajemen proyek",

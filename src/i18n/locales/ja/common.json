@@ -474,6 +474,7 @@
     "currencyShowAll": "すべての通貨を表示",
     "currencyExchangeWarning": "この見積は {{format}} から {{currency}} でインポートされました。別の通貨にすると、そのファイルへ書き戻せなくなります。",
     "country": "国",
+    "countryMarkupsHelp": "変更していない諸経費の行も国に合わせて変わります。",
     "countryHelp": "この見積の価格ライブラリ、通貨、{{taxName, tax:消費税}}を設定します。それぞれ後から個別に変更することもできます。",
     "countryNone": "未設定",
     "countrySearch": "国名を入力",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "下請に対する一般管理費：",
+      "siteCosts": "現場経費：",
       "generalOverhead": "一般管理費：",
       "guarantees": "保証：",
       "preparation": "施工準備・プロジェクト管理",

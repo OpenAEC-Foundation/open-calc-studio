@@ -474,6 +474,7 @@
     "currencyShowAll": "Näytä kaikki valuutat",
     "currencyExchangeWarning": "Tämä arvio tuotiin muodosta {{format}} valuutassa {{currency}}. Eri valuutalla sitä ei voi enää viedä takaisin kyseiseen tiedostoon.",
     "country": "Maa",
+    "countryMarkupsHelp": "Myös lisät, joita et ole muuttanut, vaihtuvat maan mukaan.",
     "countryHelp": "Määrittää tämän arvion hintakirjaston, valuutan ja {{taxName, tax:alv}}in. Voit vielä muuttaa kutakin niistä erikseen jälkikäteen.",
     "countryNone": "Ei asetettu",
     "countrySearch": "Kirjoita maa",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Yleiskustannukset aliurakoinnista:",
+      "siteCosts": "Työmaan yhteiskustannukset:",
       "generalOverhead": "Yleiskulut:",
       "guarantees": "Takuut:",
       "preparation": "Työn valmistelu ja projektinjohto",

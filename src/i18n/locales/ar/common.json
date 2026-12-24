@@ -478,6 +478,7 @@
     "currencyShowAll": "عرض كل العملات",
     "currencyExchangeWarning": "تم استيراد هذا التقدير من {{format}} بعملة {{currency}}. بعملة أخرى لا يمكن تصديره مرة أخرى إلى ذلك الملف.",
     "country": "البلد",
+    "countryMarkupsHelp": "الإضافات التي لم تغيّرها تتبع البلد أيضًا.",
     "countryHelp": "يحدد مكتبة الأسعار والعملة و{{taxName, tax:ضريبة القيمة المضافة}} لهذا التقدير. يمكنك تغيير كل منها لاحقاً.",
     "countryNone": "غير محدد",
     "countrySearch": "اكتب اسم دولة",
@@ -1198,6 +1199,7 @@
     },
     "defaults": {
       "subcontractOverhead": "المصاريف العمومية على مقاولي الباطن:",
+      "siteCosts": "مصاريف الموقع:",
       "generalOverhead": "المصاريف العمومية:",
       "guarantees": "الضمانات:",
       "preparation": "تحضير الأعمال وإدارة المشروع",

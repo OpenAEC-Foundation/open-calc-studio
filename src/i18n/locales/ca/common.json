@@ -474,6 +474,7 @@
     "currencyShowAll": "Mostra totes les monedes",
     "currencyExchangeWarning": "Aquest pressupost es va importar de {{format}} en {{currency}}. Amb una altra moneda ja no es pot tornar a exportar a aquell fitxer.",
     "country": "País",
+    "countryMarkupsHelp": "Els recàrrecs que no hàgiu modificat també segueixen el país.",
     "countryHelp": "Defineix la biblioteca de preus, la moneda i l'{{taxName, tax:IVA}} d'aquest pressupost. Després encara es pot canviar cadascun per separat.",
     "countryNone": "Sense definir",
     "countrySearch": "Escriviu un país",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Despeses generals sobre subcontractació:",
+      "siteCosts": "Despeses d'obra:",
       "generalOverhead": "Despeses generals d'empresa:",
       "guarantees": "Garanties:",
       "preparation": "Preparació dels treballs i gestió del projecte",

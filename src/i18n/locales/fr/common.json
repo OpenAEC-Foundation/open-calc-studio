@@ -474,6 +474,7 @@
     "currencyShowAll": "Afficher toutes les devises",
     "currencyExchangeWarning": "Ce devis a été importé depuis {{format}} en {{currency}}. Avec une autre devise, il ne peut plus être réexporté vers ce fichier.",
     "country": "Pays",
+    "countryMarkupsHelp": "Les majorations que vous n’avez pas modifiées suivent aussi le pays.",
     "countryHelp": "Définit la bibliothèque de prix, la devise et la {{taxName, tax:TVA}} de ce devis. Vous pouvez encore modifier chacun d'eux par la suite.",
     "countryNone": "Non défini",
     "countrySearch": "Saisissez un pays",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Frais généraux sur la sous-traitance :",
+      "siteCosts": "Frais de chantier :",
       "generalOverhead": "Frais généraux d'entreprise :",
       "guarantees": "Garanties :",
       "preparation": "Préparation des travaux & gestion de projet",

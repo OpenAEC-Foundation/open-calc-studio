@@ -476,6 +476,7 @@
     "currencyShowAll": "הצג את כל המטבעות",
     "currencyExchangeWarning": "אומדן זה יובא מ-{{format}} במטבע {{currency}}. עם מטבע אחר לא ניתן עוד לייצא אותו בחזרה לקובץ זה.",
     "country": "מדינה",
+    "countryMarkupsHelp": "תוספות שלא שיניתם מותאמות גם הן למדינה.",
     "countryHelp": "קובע את ספריית המחירים, המטבע וה{{taxName, tax:מע\"מ}} של אומדן זה. עדיין אפשר לשנות כל אחד מהם בנפרד לאחר מכן.",
     "countryNone": "לא נקבע",
     "countrySearch": "הקלידו מדינה",
@@ -1196,6 +1197,7 @@
     },
     "defaults": {
       "subcontractOverhead": "הוצאות כלליות על קבלנות משנה:",
+      "siteCosts": "הוצאות אתר:",
       "generalOverhead": "הוצאות כלליות:",
       "guarantees": "אחריות:",
       "preparation": "הכנת עבודה וניהול פרויקט",

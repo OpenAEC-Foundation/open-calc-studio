@@ -31,6 +31,10 @@ The lower table, **Markups**, builds the price from the direct costs. A new esti
 
 Type a percentage in the **%** column and press `Enter`; all totals follow at once. Every change can be undone with `Ctrl+Z`.
 
+### Markups per country
+
+A new estimate gets the markups of the country you chose. The steps above are those of the Netherlands. Germany, Austria, France, the United Kingdom, Ireland, Italy, Spain and Mexico have rows of their own, with the names that are usual there. Other countries get site costs, general overheads, risk and profit. If they are at 0%, enter your own percentages.
+
 ### Your own markups: name, order and base
 
 - **Name:** click the name of a markup and type a new one. Press `Enter` to keep it or `Esc` to cancel.

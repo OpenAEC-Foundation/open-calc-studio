@@ -474,6 +474,7 @@
     "currencyShowAll": "Vis alle valutaer",
     "currencyExchangeWarning": "Dette overslag er importeret fra {{format}} i {{currency}}. Med en anden valuta kan det ikke længere eksporteres tilbage til den fil.",
     "country": "Land",
+    "countryMarkupsHelp": "Tillæg, du ikke har ændret, følger også landet.",
     "countryHelp": "Bestemmer prisbiblioteket, valutaen og {{taxName, tax:moms}}en for dette overslag. Du kan stadig ændre hver af dem bagefter.",
     "countryNone": "Ikke angivet",
     "countrySearch": "Skriv et land",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Administrationsomkostninger af underentreprise:",
+      "siteCosts": "Byggepladsomkostninger:",
       "generalOverhead": "Generelle administrationsomkostninger:",
       "guarantees": "Garantier:",
       "preparation": "Arbejdsforberedelse & projektledelse",

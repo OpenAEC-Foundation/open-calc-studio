@@ -474,6 +474,7 @@
     "currencyShowAll": "Hiển thị tất cả loại tiền tệ",
     "currencyExchangeWarning": "Dự toán này được nhập từ {{format}} bằng {{currency}}. Với tiền tệ khác, không thể xuất ngược lại vào tệp đó nữa.",
     "country": "Quốc gia",
+    "countryMarkupsHelp": "Các khoản phụ phí bạn chưa thay đổi cũng theo quốc gia.",
     "countryHelp": "Xác định thư viện giá, tiền tệ và {{taxName, tax:thuế GTGT}} của dự toán này. Sau đó bạn vẫn có thể thay đổi riêng từng mục.",
     "countryNone": "Chưa đặt",
     "countrySearch": "Nhập tên quốc gia",
@@ -1194,6 +1195,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Chi phí chung trên thầu phụ:",
+      "siteCosts": "Chi phí công trường:",
       "generalOverhead": "Chi phí chung:",
       "guarantees": "Bảo hành:",
       "preparation": "Chuẩn bị thi công & quản lý dự án",
