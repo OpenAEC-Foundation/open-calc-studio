@@ -563,7 +563,8 @@ export function buildOnlv(schedule: CostSchedule, items: CostItem[], opts: OnlvB
     // Het standaardtarief van een ander land hoort niet in een Oostenrijks bestand.
     const pct = items.find((i) => i.rowType === 'staart_btw')?.staartPercentage;
     const country = schedule.country?.toUpperCase();
-    const foreign = !!country && country !== 'AT' && pct === taxDefaultsOf(country)?.standard;
+    // Zonder land is 21 % het tarief waarmee een begroting begint, niet een keuze.
+    const foreign = country !== 'AT' && pct === (country ? taxDefaultsOf(country)?.standard : 21);
     const ustsatz = pct != null && pct > 0 && pct < 100 && !foreign ? pct : 20;
     const ustbetrag = round2(lvSum.gesamt * ustsatz / 100);
     body.push(el('summenormalausfuehrung', [

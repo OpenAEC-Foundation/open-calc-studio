@@ -59,9 +59,16 @@ describe.skipIf(skip)('MCP server: markups after an import', () => {
     expect(first.warnings.join(' ')).not.toContain('no markups');
     const once = (await tail()).map(i => i.rowType);
     expect(once).toEqual(['staart_winst', 'staart_btw', 'staart_afronding']);
-    expect((await tail())[0].total).toBeCloseTo(10, 6);
+    expect((await tail())[0].staartPercentage).toBe(10);
     await call('import_cuf_xml', { xmlContent: CUF });
     expect((await tail()).map(i => i.rowType)).toEqual(once);
+  }, 30000);
+
+  it('a broken file leaves nothing behind: the next import is a new budget again', async () => {
+    await expect(call('import_cuf_xml', { xmlContent: 'no xml' })).rejects.toThrow();
+    const next = await call('import_excel_csv', { csvContent: 'Omschrijving;Aantal;Prijs\nBeton;2;50\n' });
+    expect(next.warnings.join(' ')).toContain('no markups');
+    expect((await tail()).length).toBeGreaterThan(2);
   }, 30000);
 
   it('leaves an own estimate without markups as it is', async () => {

@@ -244,10 +244,9 @@ export function useFileOperations() {
       i => i.fileExtensions.some(fe => fe.replace(/^\./, '') === ext),
     );
     if (imp) {
-      const imported = await imp.handler(file);
+      const importResult = prepareImport({ warnings: [], ...await imp.handler(file) });
       // A FIEBDC-3 file is checked first (#161); the findings are in that window.
-      if (!await confirmBc3Import(imported, file.name)) return;
-      const importResult = prepareImport({ warnings: [], ...imported });
+      if (!await confirmBc3Import(importResult, file.name)) return;
       openImportResult(importResult, file.name.replace(/\.[^.]+$/, ''));
       if (!importResult.bc3Review) showImportWarnings(importResult, file.name);
       return;

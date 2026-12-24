@@ -171,5 +171,7 @@ export function importIfcx(jsonText: string): ImportResult {
 
   if (items.length === 0) warnings.push(uiText("diagnostics.ifcxImporter.theIfcxFileContainsNoCostItems", "The ifcx file contains no cost items."));
 
-  return { schedule, items, warnings, format: 'ifcx', ownEstimate: true };
+  // Only a file Calc itself wrote opens without the rows someone removed.
+  const ownEstimate = raw.some((n) => Object.keys(n.attributes ?? {}).some((key) => /^ifcx::(ocs|cost)::/.test(key)));
+  return { schedule, items, warnings, format: 'ifcx', ownEstimate };
 }

@@ -200,5 +200,6 @@ describe('back to the source file', () => {
     expect(ust('NL')).toBe(20);
     expect(ust('AT')).toBe(20);
     expect(ust('NL', 10)).toBe(10); // set by hand
+    expect(Number(/<ustsatz>([\d.]+)</.exec(buildOnlv(createDefaultSchedule(), [...items, ...createDefaultItems()]).xml)?.[1])).toBe(20); // no country
   });
 });

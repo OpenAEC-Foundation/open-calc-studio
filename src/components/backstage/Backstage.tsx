@@ -244,12 +244,13 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
     // Helper: after handler returns data, load it into the app
     const loadImportResult = async (
-      result: Omit<ImportResult, 'warnings'> & { warnings?: string[] },
+      imported: Omit<ImportResult, 'warnings'> & { warnings?: string[] },
       fileName: string,
     ) => {
+      const result = prepareImport({ ...imported, warnings: imported.warnings ?? [] });
       // A FIEBDC-3 file is checked first (#161); the findings are in that window.
       if (!await confirmBc3Import(result, fileName)) return;
-      openImported({ ...result, warnings: result.warnings ?? [] }, fileName);
+      openImported(result, fileName);
     };
 
     try {
@@ -635,7 +636,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     onClose();
     const loadBc3 = async (buffer: ArrayBuffer, fileName: string) => {
       const { importBc3File } = await import('@/services/importers/bc3Importer');
-      const result = importBc3File(buffer);
+      const result = prepareImport(importBc3File(buffer));
       // First show what the file holds; the findings are in that window (#161).
       if (!await confirmBc3Import(result, fileName || 'FIEBDC-3')) return;
       openImported(result, fileName, fileName || 'FIEBDC-3');

@@ -142,9 +142,9 @@ async function readDesktopFile(filePath: string, fullName: string, text?: string
   const imported = report && /^xlsx?$/.test(ext) ? await readWorkbookUnasked(data, fullName) : imp
     ? { warnings: [], ...await imp.handler(new File([data], fullName)) }
     : await (await import('@/lib/importers')).importBudget(data, fullName);
-  // A FIEBDC-3 file is checked first (#161); the findings are in that window. Commands (report) skip it.
-  if (!report && !await confirmBc3Import(imported, fullName)) throw openCancelled();
   const importResult = prepareImport(imported);
+  // A FIEBDC-3 file is checked first (#161); the findings are in that window. Commands (report) skip it.
+  if (!report && !await confirmBc3Import(importResult, fullName)) throw openCancelled();
   const id = openImportResult(importResult, baseName, filePath);
   if (report || !importResult.bc3Review) show(importResult);
   return id;

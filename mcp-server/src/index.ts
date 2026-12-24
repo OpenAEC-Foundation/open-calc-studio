@@ -2609,12 +2609,29 @@ function addImport(read: ImportResult, replace: boolean | undefined, fresh: bool
     ...result.items.filter(i => !isStagart(i.rowType)),
     ...(own.length > 0 ? own : result.items.filter(i => isStagart(i.rowType))),
   ];
-  return { ...result, importedCount: read.items.length };
+  return { ...result, importedCount: read.items.filter(i => own.length === 0 || !isStagart(i.rowType)).length };
 }
 
-/** Its own tab for a budget made for this import: without one the import replaced the estimate that was open in the app. */
-const sendImport = (fresh: boolean) =>
-  fresh ? openInApp({ fileName: 'MCP Budget', schedule: req().schedule, items: req().items }) : sendRows();
+/**
+ * Add an import to the open budget, or to a new one when there is none, and send it to the app.
+ * A new budget gets its own tab: without one the import replaced the estimate that was open there.
+ * When that fails there is no half-made budget left, so the next import starts clean.
+ */
+async function importRows(read: ImportResult, replace: boolean | undefined): Promise<ImportResult & { importedCount: number }> {
+  const fresh = ensureBudgetForImport();
+  try {
+    const b = req();
+    const result = addImport(read, replace, fresh);
+    // A table has no name of its own, only that of the file.
+    if (read.schedule.name && (read.format !== 'tabular' || !b.schedule.name)) b.schedule.name = read.schedule.name;
+    doRecalc();
+    await (fresh ? openInApp({ fileName: 'MCP Budget', schedule: b.schedule, items: b.items }) : sendRows());
+    return result;
+  } catch (e) {
+    if (fresh) currentBudget = null;
+    throw e;
+  }
+}
 
 /** True when there was no budget yet and one was made. */
 function ensureBudgetForImport(): boolean {
@@ -2638,12 +2655,7 @@ server.tool("import_cuf_xml", "Import a CUF-XML (Calculatie Uitwisselings Formaa
   replace: z.boolean().optional().describe("Replace existing items (default: false, append)"),
 }, async ({ xmlContent, replace }) => {
   try {
-    const fresh = ensureBudgetForImport();
-    const b = req();
-    const res = addImport({ ...importCufXml(xmlContent), format: 'cuf' }, replace, fresh);
-    if (res.schedule.name) b.schedule.name = res.schedule.name;
-    doRecalc();
-    await sendImport(fresh);
+    const res = await importRows({ ...importCufXml(xmlContent), format: 'cuf' }, replace);
     return ok({
       success: true, format: 'cuf', importedCount: res.importedCount,
       warnings: res.warnings,
@@ -2656,12 +2668,7 @@ server.tool("import_tradxml", "Import an IBIS-TRAD XML string (Hoofdstuk → Ele
   replace: z.boolean().optional().describe("Replace existing items (default: false)"),
 }, async ({ xmlContent, replace }) => {
   try {
-    const fresh = ensureBudgetForImport();
-    const b = req();
-    const res = addImport({ ...importTradxmlXml(xmlContent), format: 'tradxml' }, replace, fresh);
-    if (res.schedule.name) b.schedule.name = res.schedule.name;
-    doRecalc();
-    await sendImport(fresh);
+    const res = await importRows({ ...importTradxmlXml(xmlContent), format: 'tradxml' }, replace);
     return ok({
       success: true, format: 'tradxml', importedCount: res.importedCount,
       warnings: res.warnings,
@@ -2674,12 +2681,7 @@ server.tool("import_rsx", "Import a RAW RSX (CROW) XML string into the current b
   replace: z.boolean().optional().describe("Replace existing items (default: false)"),
 }, async ({ xmlContent, replace }) => {
   try {
-    const fresh = ensureBudgetForImport();
-    const b = req();
-    const res = addImport({ ...importRsxXml(xmlContent), format: 'rsx' }, replace, fresh);
-    if (res.schedule.name) b.schedule.name = res.schedule.name;
-    doRecalc();
-    await sendImport(fresh);
+    const res = await importRows({ ...importRsxXml(xmlContent), format: 'rsx' }, replace);
     return ok({
       success: true, format: 'rsx', importedCount: res.importedCount,
       warnings: res.warnings,
@@ -2728,12 +2730,7 @@ server.tool("import_excel_csv", "Import a generic Excel (.xlsx/.xls) or CSV begr
       return err('Geen kolom aan "description" gekoppeld. Roep aan met dryRun:true om de koppen te zien en geef een expliciete mapping mee.');
     }
 
-    const fresh = ensureBudgetForImport();
-    const b = req();
-    const res = addImport(buildFromMapping({ ...parsed, sourceName }, usedMapping), replace, fresh);
-    if (res.schedule.name && !b.schedule.name) b.schedule.name = res.schedule.name;
-    doRecalc();
-    await sendImport(fresh);
+    const res = await importRows(buildFromMapping({ ...parsed, sourceName }, usedMapping), replace);
 
     const bd = getStaartBreakdown(variantRows());
     return ok({
