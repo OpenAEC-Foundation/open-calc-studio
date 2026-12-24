@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useTranslation } from 'react-i18next';
 import Modal from './Modal';
@@ -68,76 +68,83 @@ export function Bc3ReviewDialog({ result, fileName, onAnswer }: { result: Review
 
   const answer = (accepted: boolean) => { setOpen(false); onAnswer(accepted); };
 
+  /** A difference says which way it goes: + is more in Calc than in the file. */
+  const signed = (value: number | null) => value !== null && value > 0 ? `+${money(value)}` : money(value);
+  const label = (key: string) => t(`dialogs:bc3Review.${key}`);
+  const contents: [string, string | number][] = [
+    [label('chapters'), counts.chapters],
+    [label('posts'), counts.posts],
+    [label('resources'), counts.resources],
+    [label('measurementLines'), counts.measurements],
+    ...(review.indirectPercent > 0 ? [[label('indirect'), `${review.indirectPercent} %`] as [string, string]] : []),
+    ...markups.map((item): [string, string] => [item.description.replace(/:\s*$/, ''), `${item.staartPercentage} %`]),
+  ];
+
   return (
-    <Modal open={open} onClose={() => answer(false)} title={t('dialogs:bc3Review.title')} className="bc3-review-dialog" helpTopic="import">
+    <Modal open={open} onClose={() => answer(false)} title={label('title')} className="bc3-review-dialog" helpTopic="import">
       <div className="bc3-review-body">
         <p className="bc3-review-file">{fileName}</p>
-        <dl className="bc3-review-summary">
-          <dt>{t('dialogs:bc3Review.chapters')}</dt><dd>{counts.chapters}</dd>
-          <dt>{t('dialogs:bc3Review.posts')}</dt><dd>{counts.posts}</dd>
-          <dt>{t('dialogs:bc3Review.resources')}</dt><dd>{counts.resources}</dd>
-          <dt>{t('dialogs:bc3Review.measurementLines')}</dt><dd>{counts.measurements}</dd>
-          {review.indirectPercent > 0 && <><dt>{t('dialogs:bc3Review.indirect')}</dt><dd>{review.indirectPercent} %</dd></>}
-          {markups.map((item) => <Fragment key={item.id}><dt>{item.description.replace(/:\s*$/, '')}</dt><dd>{item.staartPercentage} %</dd></Fragment>)}
+
+        {/* The one thing to decide on comes first: does the total agree? */}
+        <dl className="bc3-review-totals">
+          <div><dt>{label('fileAmount')}</dt><dd>{money(review.sourceTotal)}</dd></div>
+          <div><dt>{label('calculatedAmount')}</dt><dd>{money(total)}</dd></div>
+          <div className={totalDelta ? 'bc3-review-off' : undefined}><dt>{label('difference')}</dt><dd>{signed(totalDelta)}</dd></div>
         </dl>
 
-        <table className="bc3-review-totals">
-          <tbody>
-            <tr><th scope="row">{t('dialogs:bc3Review.fileAmount')}</th><td>{money(review.sourceTotal)}</td></tr>
-            <tr><th scope="row">{t('dialogs:bc3Review.calculatedAmount')}</th><td>{money(total)}</td></tr>
-            <tr><th scope="row">{t('dialogs:bc3Review.difference')}</th><td>{money(totalDelta)}</td></tr>
-          </tbody>
-        </table>
-        <p className="bc3-review-note">{t('dialogs:bc3Review.basis', { currency })}</p>
-        {review.embeddedIndirect && <p className="bc3-review-note">{t('dialogs:bc3Review.indirectNote', { percent: review.indirectPercent })}</p>}
+        <dl className="bc3-review-summary">
+          {contents.map(([name, value], index) => <div key={index}><dt>{name}</dt><dd>{value}</dd></div>)}
+        </dl>
 
         {warnings.length > 0 && (
-          <details className="bc3-review-warnings" open>
+          // A long list would push the table out of the window: it opens on request.
+          <details className="bc3-review-warnings" open={warnings.length <= 2}>
             <summary>{t('dialogs:bc3Review.warnings', { n: warnings.length })}</summary>
             <ul>{warnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul>
           </details>
         )}
 
         {rows.length > 0 && <>
-          <label className="bc3-review-filter">
-            <input type="checkbox" checked={onlyDifferences} onChange={(event) => { setOnlyDifferences(event.target.checked); setPage(0); }} />
-            {' '}{t('dialogs:bc3Review.onlyDifferences', { n: differing.length })}
-          </label>
-          <div className="bc3-review-table">
+          <div className="bc3-review-bar">
+            <label className="bc3-review-filter">
+              <input type="checkbox" checked={onlyDifferences} onChange={(event) => { setOnlyDifferences(event.target.checked); setPage(0); }} />
+              {t('dialogs:bc3Review.onlyDifferences', { n: differing.length })}
+            </label>
+            {pageCount > 1 && (
+              <div className="bc3-review-pages">
+                <button type="button" className="oa-button oa-button--quiet oa-button--compact" disabled={page === 0} onClick={() => setPage(page - 1)}>{label('previous')}</button>
+                <span>{t('dialogs:bc3Review.page', { page: page + 1, total: pageCount })}</span>
+                <button type="button" className="oa-button oa-button--quiet oa-button--compact" disabled={page + 1 >= pageCount} onClick={() => setPage(page + 1)}>{label('next')}</button>
+              </div>
+            )}
+          </div>
+          <div className="bc3-review-table" key={`${onlyDifferences}-${page}`}>
             <table>
               <thead>
-                <tr>
-                  <th scope="col">{t('dialogs:bc3Review.row')}</th>
-                  <th scope="col">{t('dialogs:bc3Review.fileAmount')}</th>
-                  <th scope="col">{t('dialogs:bc3Review.calculatedAmount')}</th>
-                  <th scope="col">{t('dialogs:bc3Review.difference')}</th>
-                </tr>
+                <tr>{['row', 'fileAmount', 'calculatedAmount', 'difference'].map((key) => <th key={key} scope="col">{label(key)}</th>)}</tr>
               </thead>
               <tbody>
                 {visible.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE).map(({ item, source, delta }) => (
                   <tr key={item.id} className={item.rowType === 'chapter' ? 'bc3-review-chapter' : undefined}>
-                    <th scope="row" style={{ paddingInlineStart: 6 + item.depth * 12 }}>{item.code} {item.description}</th>
+                    <th scope="row" style={{ paddingInlineStart: 8 + item.depth * 14 }}><span className="bc3-review-code">{item.code}</span> {item.description}</th>
                     <td>{money(source)}</td>
                     <td>{money(item.total)}</td>
-                    <td>{money(delta)}</td>
+                    <td className={delta ? 'bc3-review-off' : undefined}>{signed(delta)}</td>
                   </tr>
                 ))}
-                {visible.length === 0 && <tr><td colSpan={4} className="bc3-review-empty">{t('dialogs:bc3Review.noDifferences')}</td></tr>}
+                {visible.length === 0 && <tr><td colSpan={4} className="bc3-review-empty">{label('noDifferences')}</td></tr>}
               </tbody>
             </table>
           </div>
-          {pageCount > 1 && (
-            <div className="bc3-review-pages">
-              <button type="button" disabled={page === 0} onClick={() => setPage(page - 1)}>{t('dialogs:bc3Review.previous')}</button>
-              <span>{t('dialogs:bc3Review.page', { page: page + 1, total: pageCount })}</span>
-              <button type="button" disabled={page + 1 >= pageCount} onClick={() => setPage(page + 1)}>{t('dialogs:bc3Review.next')}</button>
-            </div>
-          )}
         </>}
+        <p className="bc3-review-note">
+          {t('dialogs:bc3Review.basis', { currency })}
+          {review.embeddedIndirect && ` ${t('dialogs:bc3Review.indirectNote', { percent: review.indirectPercent })}`}
+        </p>
       </div>
       <div className="bc3-review-footer">
-        <button type="button" onClick={() => answer(false)}>{t('common:cancel')}</button>
-        <button type="button" className="primary" autoFocus onClick={() => answer(true)}>{t('dialogs:bc3Review.import')}</button>
+        <button type="button" className="oa-button" onClick={() => answer(false)}>{t('common:cancel')}</button>
+        <button type="button" className="oa-button oa-button--primary" autoFocus onClick={() => answer(true)}>{label('import')}</button>
       </div>
     </Modal>
   );
