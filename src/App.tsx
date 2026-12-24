@@ -48,7 +48,6 @@ const HelpTour = lazy(() => import("./components/help/HelpTour"));
 const WelcomeDialog = lazy(() => import("./components/help/WelcomeDialog"));
 const HelpTutorial = lazy(loadHelpTutorial);
 const PdfViewer = lazy(() => import("./components/viewers/PdfViewer").then(m => ({ default: m.PdfViewer })));
-const DxfViewer = lazy(() => import("./components/viewers/DxfViewer").then(m => ({ default: m.DxfViewer })));
 import { StartSidebar } from "./components/welcome/StartSidebar";
 import "./components/welcome/StartSidebar.css";
 import { UrenStaartView } from "./components/grid/WpCalcBottomPanel";
@@ -706,7 +705,6 @@ function App() {
               {activeContentTab === 'offerte' && <OfferteView />}
               {activeContentTab === 'viewer3d' && <LoadFailureBoundary onClose={showGrid}><Suspense fallback={<div role="status">…</div>}><ThreeDViewer /></Suspense></LoadFailureBoundary>}
               {activeContentTab === 'pdf' && <LoadFailureBoundary onClose={showGrid}><Suspense fallback={<div role="status">…</div>}><PdfViewer /></Suspense></LoadFailureBoundary>}
-              {activeContentTab === 'cad' && <LoadFailureBoundary onClose={showGrid}><Suspense fallback={<div role="status">…</div>}><DxfViewer /></Suspense></LoadFailureBoundary>}
             </>
           )}
           {/* Bottom tab bar: Begroting + Blad N + "+" — shown on grid & spreadsheet views */}

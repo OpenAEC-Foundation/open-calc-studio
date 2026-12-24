@@ -59,12 +59,6 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   in de variantenboom zet **Opnemen** naast een optie die optie definitief. Haar
   rijen gaan naar main, de andere opties van dezelfde set verdwijnen met hun rijen.
   Eén stap terug met Ctrl+Z. De boom is ook compacter, zodat de knoppen in het paneel passen.
-- **Offertes vergelijken** (#161, idee en eerste versie van Juan): in het
-  controlecentrum zet **Offertes vergelijken** offertes van onderaannemers of
-  leveranciers (BC3, Excel, CSV of een ander begrotingsbestand) naast de
-  begroting. Regels worden op code gekoppeld en elke offerte wordt geprijsd op de
-  hoeveelheden van de begroting. Je kunt één offerte als gekozen markeren en de
-  tabel downloaden als Excel of CSV. De offertes worden met het project opgeslagen.
 - **Formules typen in het rekenblad zoals in Excel** (#161, idee van Juan):
   sleep tijdens het typen van een formule over cellen en het bereik (`A1:C3`)
   komt in de formule, op de plek van de cursor; de cellen van een bereik
@@ -85,12 +79,6 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   IFC-hoeveelheid of een cel van een werkblad: de regel toont de bron, klikken
   opent hem, en het getal volgt als de bron verandert. "Koppeling weghalen" laat
   het getal staan.
-- **Meten op een DXF-tekening** (#161, idee en eerste versie van Juan): de nieuwe
-  weergave **DXF-tekeningen** opent een DXF en toont per laag de totale lengte,
-  het oppervlak van gesloten vormen en het aantal blokken. Klik een laag of blok,
-  klik vormen aan of meet met de hand een lengte, oppervlak of aantal, en zet de
-  uitkomst in een post als meetregel of als hoeveelheid. DWG eerst als DXF opslaan
-  in het CAD-programma; de tekening zelf blijft alleen open tot je de app sluit.
 - **BC3-bestand eerst controleren** (#161): bij het importeren van een
   FIEBDC-3-bestand (.bc3) toont de app eerst wat erin staat: aantal hoofdstukken,
   posten, regels en meetregels, de opslagen, de meldingen, en het totaal van het
