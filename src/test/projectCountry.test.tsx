@@ -71,8 +71,12 @@ describe('planCountryChange', () => {
     const back = planCountryChange(us, taxRows(0, 0), 'NL', 'en');
     expect(back.replacesOwnValues).toBe(false);
     expect([row(back.items!, 'staart_btw').staartPercentage, row(back.items!, 'staart_btw_laag').staartPercentage]).toEqual([21, 9]);
-    // An earlier version left the rates of the country before: no question either.
-    expect(planCountryChange(us, taxRows(19, 19), 'NL', 'en').replacesOwnValues).toBe(false);
+    // The app's own 21/9, from an earlier version: no question either.
+    expect(planCountryChange(us, taxRows(21, 9), 'DE', 'en').replacesOwnValues).toBe(false);
+    // A rate of the user's own may be that of another country (18 % is also Malta's).
+    const india = { country: 'IN', priceCountry: 'IN', currency: 'INR' };
+    expect(planCountryChange(india, taxRows(18, 18), 'DE', 'en').replacesOwnValues).toBe(true);
+    expect(planCountryChange(us, [makeStaartItem('staart_btw', 'Tax', 10, 1)], 'DE', 'en').replacesOwnValues).toBe(true);
   });
 
   it('no country: only the country is cleared', () => {
@@ -93,8 +97,10 @@ describe('planCountryChange', () => {
   });
 
   it('passing through a country without tax data is no reason to ask (review #146)', () => {
-    // BE sets 21/6; BF (no tax data) left them in earlier versions; BG must not see them as changed by hand.
-    const viaBF = planCountryChange({ country: 'BF', priceCountry: 'BF', currency: 'XOF' }, taxRows(21, 6), 'BG', 'en');
+    // BE sets 21/6; BF (no tax data) sets 0/0; BG must not see that as changed by hand.
+    const inBF = planCountryChange({ country: 'BE', priceCountry: 'BE', currency: 'EUR' }, taxRows(21, 6), 'BF', 'en');
+    expect([inBF.replacesOwnValues, row(inBF.items!, 'staart_btw').description]).toEqual([false, 'High VAT:']);
+    const viaBF = planCountryChange({ country: 'BF', priceCountry: 'BF', currency: 'XOF' }, inBF.items!, 'BG', 'en');
     expect(viaBF.replacesOwnValues).toBe(false);
     expect(viaBF.patch.currency).toBe('EUR');
     expect(row(viaBF.items!, 'staart_btw_laag').staartPercentage).toBe(20);

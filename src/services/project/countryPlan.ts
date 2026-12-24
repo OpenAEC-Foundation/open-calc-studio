@@ -1,7 +1,7 @@
 // The country of an estimate (issue #115): what choosing a country changes,
 // as pure functions (no store), so new documents can use them too.
 import { uiText } from '@/i18n/uiText';
-import { COUNTRY_DEFAULT_CODES, defaultCurrencyOf, taxDefaultsOf, taxNameOf, type TaxDefaults } from '@/data/country-defaults';
+import { defaultCurrencyOf, taxDefaultsOf, taxNameOf, type TaxDefaults } from '@/data/country-defaults';
 import { DEFAULT_PRICE_COUNTRY, newEstimatePriceCountry, priceCountryOf } from '@/services/pricing/priceLibraries';
 import { safeCurrency } from '@/utils/formatting';
 import type { CostItem, CostSchedule } from '@/types/costModel';
@@ -24,16 +24,6 @@ const lowRow = (items: CostItem[]) => items.find(i => i.rowType === 'staart_btw_
 
 /** The rates of the two tax rows; 0 % where no rate is known, never that of another country. */
 const ratesOf = (tax: TaxDefaults | null) => ({ high: tax?.standard ?? 0, low: tax ? tax.reduced ?? tax.standard : 0 });
-
-/**
- * Rates left behind by an earlier version: a country without a known rate kept those of the
- * country before it (21 % and 9 % after the Netherlands). They are not the person's own.
- */
-function isLeftover(high: number, low: number | undefined): boolean {
-  if (low === 0) return false; // a rate typed on the high row alone, over the 0 % of now
-  const same = (rates: { high: number; low: number }) => rates.high === high && (low === undefined || rates.low === low);
-  return same(APP_DEFAULTS) || COUNTRY_DEFAULT_CODES.some(code => !!taxDefaultsOf(code) && same(ratesOf(taxDefaultsOf(code))));
-}
 
 /**
  * The currency and rates an estimate has when it follows a country, or the app
@@ -86,12 +76,14 @@ export function withTaxDefaults(items: CostItem[], tax: TaxDefaults, language: s
   });
 }
 
-/** The tax rows of a country whose rate is not known: 0 %, for the user to fill in, under its own tax name when it has one. */
-function withUnknownTax(items: CostItem[], name: string | null, replaceOwnCaptions: boolean): CostItem[] {
+/** The tax rows of a country whose rate is not known: 0 %, for the user to fill in, and no longer named after the tax of the country before it. */
+function withUnknownTax(items: CostItem[]): CostItem[] {
   return items.map((item) => {
     if (item.rowType !== 'staart_btw' && item.rowType !== 'staart_btw_laag') return item;
-    const caption = name ? uiText(item.rowType === 'staart_btw' ? 'defaults.taxHigh' : 'defaults.taxLow', '{{name}}:', { name }) : item.description;
-    return { ...item, description: captionOf(item, caption, replaceOwnCaptions), staartPercentage: 0, quantity: 0 };
+    const caption = item.rowType === 'staart_btw'
+      ? uiText('defaults.vatHigh', 'High VAT:', { taxName: '__none__' })
+      : uiText('defaults.vatLow', 'Low VAT:', { taxName: '__none__' });
+    return { ...item, description: captionOf(item, caption, false), staartPercentage: 0, quantity: 0 };
   });
 }
 
@@ -132,8 +124,10 @@ export function planCountryChange(schedule: CountrySchedule, items: CostItem[], 
   const high = highRow(items);
   const low = lowRow(items);
   const ownCurrency = base.currency !== null && currency !== base.currency;
+  // A new estimate in a country without a known rate had the app's own 21 % and 9 % in earlier versions.
+  const appRates = pctOf(high) === APP_DEFAULTS.high && pctOf(low) === APP_DEFAULTS.low;
   const ownRates = ((!!high && pctOf(high) !== base.high) || (!!low && pctOf(low) !== base.low))
-    && !(old !== null && !taxDefaultsOf(old) && isLeftover(pctOf(high), low && pctOf(low)));
+    && !(appRates && !taxDefaultsOf(old));
 
   const newCurrency = defaultCurrencyOf(next);
   const tax = taxDefaultsOf(next);
@@ -144,12 +138,11 @@ export function planCountryChange(schedule: CountrySchedule, items: CostItem[], 
   if (keepOwnValues && replacesOwnValues) return { patch, items: null, replacesOwnValues, ownCaptions: [] };
 
   if (currencyChanges) patch.currency = newCurrency!;
-  const taxName = taxNameOf(next, language);
   const newItems = !(high || low) ? null
     : tax ? withTaxDefaults(items, tax, language, next, replaceOwnCaptions)
-      : withUnknownTax(items, taxName, replaceOwnCaptions);
+      : withUnknownTax(items);
   // Own captions that stay while the country renames the rows: worth a question.
-  const ownCaptions = newItems && (tax || taxName) && !replaceOwnCaptions
+  const ownCaptions = newItems && tax && !replaceOwnCaptions
     ? [high, low].filter((row): row is CostItem => !!row && !isAutomaticTaxCaption(row.description)).map(row => row.description)
     : [];
   return { patch, items: newItems, replacesOwnValues, ownCaptions };
