@@ -362,11 +362,11 @@ function buildDataRow(dr: Bouw1Row, fx: Bouw1Fmt): string {
 
   // Regular data row
   const indent = item.depth > 2 ? '&nbsp;'.repeat((item.depth - 2) * 3) : '';
-  const tariefLabel = item.tariefGroep ?? 'A';
+  const tariefLabel = esc(String(item.tariefGroep ?? 'A'));
   const unit = fx.ctx.unit(item.unit);
   const v = dataRowNumbers(dr, fx);
 
-  return `<tr class="data-row ${item.rowType}-row">
+  return `<tr class="data-row ${esc(item.rowType)}-row">
     <td class="col-hst">${esc(dr.hst)}</td>
     <td class="col-par">${esc(dr.par)}</td>
     <td class="col-nr">${esc(dr.nr)}</td>

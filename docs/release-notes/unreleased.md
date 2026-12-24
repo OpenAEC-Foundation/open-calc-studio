@@ -129,6 +129,15 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
     papier; met **Vakken om te tekenen afdrukken** in de kaart **Contract**
     komen er plaats, datum en twee tekenregels onder.
   - Zes helppagina's leggen de weergave uit.
+- **Een bestand openen met dubbelklikken** (knownbug 187): het bestand opent
+  zodra de app klaar is, ook bij een trage start, en zonder de
+  voorbeeldbegroting ernaast. Op macOS opent het nu ook. De desktop-app wacht bij
+  het opstarten niet meer op het klaarzetten van de MCP-server.
+- **De app start sneller:** het deel dat Excel-bestanden leest en schrijft, zit
+  niet meer in het opstartscript en wordt opgehaald als de app even stil is. Het
+  pictogram is een klein bestand geworden. Staat er een nieuwe versie online
+  terwijl de pagina open was, dan zegt Excel, 3D of de pdf-weergave dat je moet
+  opslaan en herladen, en blijft de begroting staan.
 - **Opslagen en btw bij een planning uit Open Planner Studio** (#330): een
   geïmporteerde planning (.ifc of .csv) krijgt nu de opslagregels van een nieuwe
   begroting, op 0 % en zelf in te vullen, met de btw en valuta van je land en een
@@ -146,6 +155,9 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   - Een WpCalc-bestand zonder opslagen krijgt 0 % in plaats van Nederlandse percentages.
   - Een nieuwe begroting in een land zonder bekend btw-tarief (VS, Canada, India en
     landen die niet in de tabel staan) begint met 0 % btw in plaats van 21 %.
+- **Afdrukken:** tekens als `<` en `"` in Nr., Verrekenbaar en Tariefgroep komen als
+  gewone tekst op papier.
+- **Desktop:** de app start zonder script van de website.
 
 ## 2026.52.0
 

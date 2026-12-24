@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useAppStore } from '@/state/appStore';
 import { formatCurrency } from '@/utils/formatting';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
@@ -38,24 +39,53 @@ function getVisibleFromItems(items: CostItem[]): CostItem[] {
   return visible;
 }
 
+/** Tekent alleen opnieuw als de rij, de valuta of (via `t`) de taal of getalnotatie verandert. */
+const SplitRow = React.memo(({ item, currency, t }: { item: CostItem; currency: string | undefined; t: TFunction }) => {
+  const isChapter = item.rowType === 'chapter';
+  const isBgr = item.rowType === 'begrotingspost' || item.rowType === 'bewakingspost';
+  const isRegel = item.rowType === 'regel';
+  const isTekst = item.rowType === 'tekstregel' || item.rowType === 'witregel';
+  const rowClass = isChapter ? 'split-row-chapter' : isBgr ? 'split-row-bgr' : isTekst ? 'split-row-tekst' : '';
+
+  return (
+    <tr className={rowClass}>
+      <td className="split-col-nr">{item.nr || ''}</td>
+      <td className="split-col-desc" style={{ paddingLeft: (item.depth || 0) * 16 + 4 }}>
+        {item.description}
+      </td>
+      <td className="split-col-qty">
+        {isRegel && item.quantity != null ? item.quantity : ''}
+      </td>
+      <td className="split-col-unit">
+        {(isRegel || isBgr) ? formatUnit(item.unit, t) : ''}
+      </td>
+      <td className="split-col-price">
+        {isRegel && item.unitPrice ? formatCurrency(item.unitPrice, currency) : ''}
+      </td>
+      <td className="split-col-total">
+        {!isTekst && item.total ? formatCurrency(item.total, currency) : ''}
+      </td>
+    </tr>
+  );
+});
+SplitRow.displayName = 'SplitRow';
+
 export const SplitGridPane: React.FC<SplitGridPaneProps> = ({ documentId, onClose }) => {
   const { t } = useTranslation();
-  const documents = useAppStore((s) => s.documents);
-  const activeDocumentId = useAppStore((s) => s.activeDocumentId);
+  const doc = useAppStore((s) => s.documents.find((d) => d.id === documentId));
 
-  // Get items: if the split doc is the active doc, use live items from store;
-  // otherwise use the snapshot stored in the document tab.
-  const liveItems = useAppStore((s) => s.items);
-  const doc = documents.find((d) => d.id === documentId);
+  // Is dit het actieve document, dan de stand uit de store; anders de stand die
+  // bij het tabblad is bewaard. Zo tekent een ander document niet mee als er in
+  // de actieve begroting gewerkt wordt.
+  const sourceItems = useAppStore((s) => (s.activeDocumentId === documentId ? s.items : undefined)) ?? doc?.items;
+  const schedule = useAppStore((s) => (s.activeDocumentId === documentId ? s.schedule : undefined)) ?? doc?.schedule;
   // Decimalen van de valuta van dít document (JPY 0, EUR 2).
-  const liveSchedule = useAppStore((s) => s.schedule);
-  const liveCurrency = liveSchedule.currency;
-  const currency = documentId === activeDocumentId ? liveCurrency : doc?.schedule?.currency;
+  const currency = schedule?.currency;
 
-  const items = useMemo(() => {
-    if (!doc) return [];
-    return variantCalculatedItems(documentId === activeDocumentId ? liveItems : doc.items, documentId === activeDocumentId ? liveSchedule : doc.schedule);
-  }, [doc, documentId, activeDocumentId, liveItems, liveSchedule]);
+  const items = useMemo(
+    () => (sourceItems && schedule ? variantCalculatedItems(sourceItems, schedule) : []),
+    [sourceItems, schedule],
+  );
 
   const visibleItems = useMemo(() => getVisibleFromItems(items), [items]);
 
@@ -93,34 +123,7 @@ export const SplitGridPane: React.FC<SplitGridPaneProps> = ({ documentId, onClos
             </tr>
           </thead>
           <tbody>
-            {visibleItems.map((item) => {
-              const isChapter = item.rowType === 'chapter';
-              const isBgr = item.rowType === 'begrotingspost' || item.rowType === 'bewakingspost';
-              const isRegel = item.rowType === 'regel';
-              const isTekst = item.rowType === 'tekstregel' || item.rowType === 'witregel';
-              const rowClass = isChapter ? 'split-row-chapter' : isBgr ? 'split-row-bgr' : isTekst ? 'split-row-tekst' : '';
-
-              return (
-                <tr key={item.id} className={rowClass}>
-                  <td className="split-col-nr">{item.nr || ''}</td>
-                  <td className="split-col-desc" style={{ paddingLeft: (item.depth || 0) * 16 + 4 }}>
-                    {item.description}
-                  </td>
-                  <td className="split-col-qty">
-                    {isRegel && item.quantity != null ? item.quantity : ''}
-                  </td>
-                  <td className="split-col-unit">
-                    {(isRegel || isBgr) ? formatUnit(item.unit, t) : ''}
-                  </td>
-                  <td className="split-col-price">
-                    {isRegel && item.unitPrice ? formatCurrency(item.unitPrice, currency) : ''}
-                  </td>
-                  <td className="split-col-total">
-                    {!isTekst && item.total ? formatCurrency(item.total, currency) : ''}
-                  </td>
-                </tr>
-              );
-            })}
+            {visibleItems.map((item) => <SplitRow key={item.id} item={item} currency={currency} t={t} />)}
           </tbody>
           <tfoot>
             <tr className="split-row-total">

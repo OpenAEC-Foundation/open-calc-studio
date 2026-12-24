@@ -229,6 +229,7 @@ export {
   computeKostprijsBreakdown,
 } from '../services/calculation/calculator';
 export * from '../services/importers';
+export { parseXlsxTabular } from '../services/importers/workbookReader';
 export { importBc3File, decodeBc3 } from '../services/importers/bc3Importer';
 export { importOnlvFile, decodeA2063 } from '../services/importers/onlvImporter';
 export { buildBc3, buildBc3Bytes } from '../services/export/bc3Exporter';

@@ -57,6 +57,8 @@ jobs:
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib api::tests --features tauri/custom-protocol
       - name: Test that the WebSocket bridge asks for the key (issue 236)
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib ws_bridge::tests --features tauri/custom-protocol
+      - name: Test that every double-clicked file is handed to the page once
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib opened_files::tests --features tauri/custom-protocol
       - name: Test account configuration
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib accounts::config_tests --features tauri/custom-protocol
       - name: Test quotation VAT regressions

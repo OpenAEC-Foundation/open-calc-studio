@@ -64,6 +64,7 @@ import { onTourRequest } from "./help/tour";
 import { onTutorialRequest } from "./help/tutorial";
 import { isAutomatedBrowser, welcomeDue } from "./help/welcome";
 import { loadHelpTutorial, preloadHelpWhenIdle } from "./help/preload";
+import { preloadWorkbookReaderWhenIdle } from "./services/importers/loadWorkbookReader";
 import { LoadFailureBoundary } from "./components/common/LoadFailureBoundary";
 import { installBrowserPrintFallback } from "./services/print/browserPrintFallback";
 import { useFileOperations } from "./hooks/useFileOperations";
@@ -110,6 +111,9 @@ const MOBILE_QUERY = '(max-width: 760px), (pointer: coarse) and (max-width: 1024
 // statusbalk met de zoomknop waarmee je terug kon.
 const isDesktopApp = isTauriEnvironment();
 const matchesMobile = () => !isDesktopApp && window.matchMedia(MOBILE_QUERY).matches;
+
+/** Where a view that could not be loaded leaves the user: back at the estimate. */
+const showGrid = () => useAppStore.getState().setActiveContentTab('grid');
 
 function App() {
   const { t } = useTranslation();
@@ -253,6 +257,10 @@ function App() {
     if (!settingsReady || isMobile) return;
     return preloadHelpWhenIdle();
   }, [settingsReady, isMobile]);
+  useEffect(() => {
+    if (!settingsReady || isMobile) return;
+    return preloadWorkbookReaderWhenIdle();
+  }, [settingsReady, isMobile]);
   // Print from the browser's own menu gives the chosen report, not the screen (#207).
   useEffect(() => {
     if (!settingsReady) return;
@@ -287,7 +295,7 @@ function App() {
     if (defaultLoaded.current) return;
     defaultLoaded.current = true;
     // Load persisted settings from Tauri store
-    Promise.all([loadSettings(), loadRememberedView()]).then(([loaded, view]) => {
+    const settingsLoaded = Promise.all([loadSettings(), loadRememberedView()]).then(([loaded, view]) => {
       // Ingebouwd in een andere site winnen het thema en de taal van de
       // gastpagina van de opgeslagen voorkeur.
       const embed = isEmbedded() ? getEmbedOptions() : {};
@@ -312,13 +320,29 @@ function App() {
 
     // Register built-in extensions and load user-installed extensions
     registerBuiltinExtensions();
-    loadAllExtensions().catch((err) =>
+    const extensionsLoaded = loadAllExtensions().catch((err) =>
       console.error('[Extensions] Failed to load extensions:', err)
     );
 
     // Start the MCP bridge (listens for WebSocket mutations via Tauri events)
     let cleanupBridge: (() => void) | undefined;
     initMcpBridge().then((cleanup) => { cleanupBridge = cleanup; });
+
+    // Double-clicked files wait in Rust until this window asks for them, so none is lost however long the start
+    // takes. One turn at a time, so two files never open through each other.
+    let openedFiles: Promise<unknown> = Promise.resolve();
+    const openWaitingFiles = () => {
+      openedFiles = openedFiles.then(async () => {
+        const { invoke } = await import('@tauri-apps/api/core');
+        const paths = await invoke<string[] | null>('take_opened_files');
+        if (!paths?.length) return;
+        // Settings and extensions first: a file may need an importer from an extension. One that hangs does not hold it up.
+        await Promise.all([settingsLoaded, Promise.race([extensionsLoaded, new Promise((r) => setTimeout(r, 3000))])]);
+        // Zelfde pad als Openen: inhoud-sniff voor .calc, CSV/Excel via de import (knownbugs 61, 62).
+        await openDesktopFiles(paths);
+      }).catch((e) => console.warn('[FileAssoc] Could not open the double-clicked file:', e));
+      return openedFiles;
+    };
 
     // Auto-open file from query parameter (used by "Open in nieuw venster")
     // Ingebouwd in een andere site is de query-string van de gastpagina;
@@ -352,6 +376,9 @@ function App() {
           // Ingebouwd opent de component (src/lib/index.tsx) het voorbeeld zelf als de
           // gastpagina `sample` zet; hier ook openen gaf twee tabbladen (knownbug 183).
           if (isEmbedded()) return;
+          // Started by double-clicking a file: that one, without the sample next to it.
+          if (isDesktopApp) await openWaitingFiles();
+          if (useAppStore.getState().documents.length > 0) return;
           await openSampleBudget();
           setSampleOpenedAtStart(true);
         } catch (err) {
@@ -360,16 +387,17 @@ function App() {
       })();
     }
 
-    // ── File association: Tauri Rust emits this when launched with a file argument ──
+    // ── File association: Rust says that a file was double-clicked while the app runs (macOS) ──
     let unlistenAssoc: (() => void) | undefined;
     (async () => {
       if (!isDesktopApp) return; // Browser and hosted builds have no Tauri events; skip instead of a console warning.
       try {
         const { listen } = await import("@tauri-apps/api/event");
-        // Zelfde pad als Openen: inhoud-sniff voor .calc, CSV/Excel via de import (knownbugs 61, 62).
-        unlistenAssoc = await listen<string>('file-association-open', async (e) => {
-          await openDesktopFiles([e.payload]);
-        });
+        const { getCurrentWindow } = await import("@tauri-apps/api/window");
+        if (getCurrentWindow().label !== 'main') return; // Tauri tells every window; only one may open it.
+        unlistenAssoc = await listen('file-association-open', openWaitingFiles);
+        // A file from before this window listened.
+        await openWaitingFiles();
       } catch (e) {
         console.warn('[FileAssoc] Tauri events unavailable:', e);
       }
@@ -676,9 +704,9 @@ function App() {
               {activeContentTab === 'uitvoering' && <SidePanelContext.Provider value={sidePanelSlot}><ExecutionView /></SidePanelContext.Provider>}
               {activeContentTab === 'ifc' && <IfcPreview />}
               {activeContentTab === 'offerte' && <OfferteView />}
-              {activeContentTab === 'viewer3d' && <Suspense fallback={<div role="status">…</div>}><ThreeDViewer /></Suspense>}
-              {activeContentTab === 'pdf' && <Suspense fallback={<div role="status">…</div>}><PdfViewer /></Suspense>}
-              {activeContentTab === 'cad' && <Suspense fallback={<div role="status">…</div>}><DxfViewer /></Suspense>}
+              {activeContentTab === 'viewer3d' && <LoadFailureBoundary onClose={showGrid}><Suspense fallback={<div role="status">…</div>}><ThreeDViewer /></Suspense></LoadFailureBoundary>}
+              {activeContentTab === 'pdf' && <LoadFailureBoundary onClose={showGrid}><Suspense fallback={<div role="status">…</div>}><PdfViewer /></Suspense></LoadFailureBoundary>}
+              {activeContentTab === 'cad' && <LoadFailureBoundary onClose={showGrid}><Suspense fallback={<div role="status">…</div>}><DxfViewer /></Suspense></LoadFailureBoundary>}
             </>
           )}
           {/* Bottom tab bar: Begroting + Blad N + "+" — shown on grid & spreadsheet views */}

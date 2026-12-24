@@ -1,11 +1,11 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useDeferredValue, useMemo, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { localStore } from '@/utils/browserStorage';
 import type { ContentTab } from '@/state/slices/uiSlice';
 import { uiText } from '@/i18n/uiText';
-import appIcon from '@/assets/app-icon.svg';
-import { useBudgetReview } from '@/components/review/useBudgetReview';
+import appIcon from '@/assets/app-icon-192.png';
+import { reviewBudget } from '@/services/review/budgetReview';
 
 /** The views of the column; also the views the help search can point at (`nav.<key>`, issue #148). */
 export const WORKSPACE_VIEWS: readonly { tab: ContentTab; key: string; label: string; path: string; group: 'estimate' | 'sources' }[] = [
@@ -46,6 +46,17 @@ const subscribeNarrow = (notify: () => void) => {
 };
 const isNarrow = () => !!narrowMedia?.matches;
 
+/**
+ * Aantal meldingen van de controle. De controle leest de hele begroting; daarom
+ * komt eerst de bewerking zelf in beeld en meteen daarna dit getal. React rekent
+ * altijd na tot de laatste stand, dus het eindigt op het juiste aantal.
+ */
+function ReviewCount() {
+  const input = useDeferredValue(useAppStoreFields('items', 'schedule', 'subSheets', 'ifcQuantities'));
+  const count = useMemo(() => reviewBudget(input).counts.all, [input]);
+  return <small className="workspace-review-count" aria-label={uiText('review.badge', '{{count}} review issues', { count })}>{count}</small>;
+}
+
 export function WorkspaceNavigation({ onStart, onSettings }: { onStart: () => void; onSettings: () => void }) {
   const { t } = useTranslation();
   // Open of ingeklapt tot alleen icoontjes (meer breedte voor de begroting); de keuze blijft bewaard.
@@ -56,7 +67,6 @@ export function WorkspaceNavigation({ onStart, onSettings }: { onStart: () => vo
   const toggleLabel = collapsed ? uiText('shell.expandNav', 'Expand menu') : uiText('shell.collapseNav', 'Collapse menu');
   const active = useAppStore(s => s.activeContentTab);
   const hasDocument = useAppStore(s => s.documents.length > 0);
-  const report = useBudgetReview();
   // Alleen met icoontjes heeft een tooltip zin; open herhaalt hij de zichtbare tekst.
   const iconsOnly = collapsed || narrow;
   const tip = (label: string) => iconsOnly ? label : undefined;
@@ -81,7 +91,7 @@ export function WorkspaceNavigation({ onStart, onSettings }: { onStart: () => vo
           const label = uiText(`shell.${view.key}`, view.label);
           return <button key={view.tab} data-help-id={`nav.${view.key}`} className="workspace-nav-item" disabled={!hasDocument} aria-label={label} title={tip(label)} aria-current={active === view.tab && hasDocument ? 'page' : undefined} onClick={() => navigate(view.tab)}>
             <WorkspaceIcon path={view.path} /><span>{label}</span>
-            {view.tab === 'review' && hasDocument && <small className="workspace-review-count" aria-label={uiText('review.badge', '{{count}} review issues', { count: report.counts.all })}>{report.counts.all}</small>}
+            {view.tab === 'review' && hasDocument && <ReviewCount />}
           </button>;
         })}
       </section>)}
