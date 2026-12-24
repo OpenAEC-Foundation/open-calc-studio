@@ -1,5 +1,5 @@
 import { eventInsideHost, toHostCoords } from '@/lib/hostRoot';
-import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
+import { useState, useRef, useCallback, useEffect, useLayoutEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { SubSheetRowContextMenu } from './SubSheetRowContextMenu';
@@ -8,6 +8,7 @@ import { colIndexFromLabel, shiftFormulaRefs } from '@/services/spreadsheet/form
 import type { CellAlign, CellBorder, CellFormat, SubSheetCell } from '@/types/costModel';
 import { cellDecimals, cellDisplayText } from '@/services/spreadsheet/cellDisplay';
 import { decimalSeparator } from '@/utils/formatting';
+import { placeMenu } from '@/utils/placeMenu';
 
 const COL_WIDTH = 90;
 const MIN_COL_WIDTH = 40;
@@ -92,6 +93,10 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
 
   const [isDragging, setIsDragging] = useState(false);
   const [ctxMenu, setCtxMenu] = useState<{ x: number; y: number } | null>(null);
+  const ctxMenuRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (ctxMenu) placeMenu(ctxMenuRef.current, ctxMenu.x, ctxMenu.y);
+  }, [ctxMenu]);
   const [rowMenu, setRowMenu] = useState<{ row: number; x: number; y: number } | null>(null);
   const [borderPicker, setBorderPicker] = useState<{ x: number; y: number; refs: string[] } | null>(null);
 
@@ -782,6 +787,7 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
       </div>
       {ctxMenu && (
         <div
+          ref={ctxMenuRef}
           className="subsheet-context-menu"
           style={{ left: ctxMenu.x, top: ctxMenu.y }}
         >

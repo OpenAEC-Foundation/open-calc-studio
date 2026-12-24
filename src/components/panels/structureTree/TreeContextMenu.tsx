@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CostItem } from '@/types/costModel';
+import { placeMenu } from '@/utils/placeMenu';
 import { allChapters, label, type TreeNumber } from './treeModel';
 import type { TreeRules } from './treeRules';
 import type { TreeActions } from './treeActions';
@@ -106,15 +107,15 @@ export const TreeContextMenu: React.FC<Props> = ({ state, menuItem, treeRef, num
     };
   }, [menu]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!menu || !menuRef.current) return;
     const rect = menuRef.current.getBoundingClientRect();
+    placeMenu(menuRef.current, menu.x, menu.y);
     // Rechts-naar-links: het menu opent links van de muis (zoals de submenu's),
     // tenzij het daar niet past.
     const rtl = getComputedStyle(menuRef.current).direction === 'rtl';
     if (rtl && menu.x - rect.width >= 0) menuRef.current.style.left = `${menu.x - rect.width}px`;
-    else if (rect.right > window.innerWidth) menuRef.current.style.left = `${menu.x - rect.width}px`;
-    if (rect.bottom > window.innerHeight) menuRef.current.style.top = `${menu.y - rect.height}px`;
+
   }, [menu]);
 
   // ── Toetsenbord (WAI-ARIA menu) ──────────────────────────────────────

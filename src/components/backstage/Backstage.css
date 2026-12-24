@@ -63,6 +63,12 @@
   flex: 1;
 }
 
+/* Laag venster: alle keuzes van het menu zonder schuiven in beeld. */
+@media (max-height: 680px) {
+  .backstage-sidebar .backstage-back { padding-block: 10px; }
+  .backstage-items .backstage-item { padding-block: 5px; }
+}
+
 .backstage-item {
   display: flex;
   align-items: center;

@@ -87,6 +87,14 @@
   background: var(--oa-panel);
   border-bottom: 1px solid var(--oa-border);
 }
+/* De kop meet zijn eigen breedte: met beide zijpanelen open in een smal venster schikken eerst de
+   bijschriften in, dan de projectnaam. Het bedrag en Opslaan blijven staan. */
+.workspace-header { container-type: inline-size; }
+@container (max-width: 420px) {
+  .workspace-header .oa-mono-label, .workspace-breadcrumb, .workspace-document-status { display: none; }
+  .workspace-total > strong { font-size: 16px; }
+}
+@container (max-width: 260px) { .workspace-heading { display: none; } .workspace-save { padding-inline: 8px; } }
 .workspace-heading { flex: 1; min-width: 0; }
 .workspace-breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font: 10px / 1.4 var(--oa-font-mono); color: var(--oa-text-secondary); }
 .workspace-breadcrumb > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -158,7 +166,7 @@
 /* Lage schermen (bv. een laptop met 150% schaal): de kop wordt één regel, zodat
    er meer rijen van de begroting in beeld passen. Het pad staat al in de
    zijbalk; de opslagstatus komt naast de naam te staan. */
-@media (max-height: 760px) {
+@media (max-height: 800px) {
   .workspace-header { min-height: 0; padding: 6px 16px; gap: 16px; }
   .workspace-breadcrumb { display: none; }
   /* Wordt het midden smal (zijpanelen open), dan schuift eerst de statustekst in
@@ -172,13 +180,12 @@
   .workspace-total > strong { font-size: 16px; }
   /* Volgorde van inschikken bij weinig breedte: eerst het label bij het bedrag,
      dan de statustekst (het bolletje blijft), de projectnaam als laatste. */
-  .workspace-header { container-type: inline-size; }
   @container (max-width: 720px) { .workspace-total .oa-mono-label { display: none; } }
   @container (max-width: 600px) { .workspace-document-status > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 }
-/* Zijbalk compacter op laptops tot en met 1366×768, zodat alle werkplekken en de
+/* Zijbalk compacter op laptops tot en met 1536×864, zodat alle werkplekken en de
    voet zonder scrollen in beeld zijn (nooit een kopje zonder items eronder). */
-@media (max-height: 800px) {
+@media (max-height: 900px) {
   .workspace-nav { padding: 12px 8px 8px; }
   .workspace-brand { padding: 0 8px 10px; }
   .workspace-brand small, .workspace-version { display: none; }
@@ -187,6 +194,17 @@
   .workspace-nav h2 { margin-bottom: 4px; }
   .workspace-nav-item { min-height: 30px; margin: 0; padding: 5px 12px; }
   .workspace-nav.is-collapsed .workspace-nav-item { padding: 6px 10px; }
+}
+/* Heel laag (1366×768 met Windows op 125%): het merk staat ook in de titelbalk en doet hetzelfde
+   als Projecten & bestanden, dus dat maakt plaats voor de werkplekken. */
+@media (max-height: 680px) {
+  .workspace-nav { padding: 8px 8px 4px; }
+  .workspace-brand { display: none; }
+  .workspace-open { margin-bottom: 6px; }
+  .workspace-nav section + section { margin-top: 6px; }
+  .workspace-nav h2 { margin-bottom: 2px; }
+  .workspace-nav-item, .workspace-nav.is-collapsed .workspace-nav-item { min-height: 24px; padding-block: 2px; }
+  .workspace-nav-footer { margin-top: 4px; padding-top: 4px; }
 }
 @media (forced-colors: active) {
   .workspace-nav-item[aria-current="page"] { color: HighlightText; background: Highlight; border-left: 3px solid Highlight; box-shadow: none; }

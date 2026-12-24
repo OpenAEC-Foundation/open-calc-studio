@@ -42,7 +42,7 @@ function resolveColumn(def: ColumnDef): GridColumn {
 const GRID_COLUMN_DEFS: ColumnDef[] = [
   { key: 'sortIndex', labelKey: 'columns.id', width: 32, minWidth: 28, editable: false, type: 'computed', align: 'center' },
   { key: 'rowType', labelKey: 'columns.type', width: 62, minWidth: 50, editable: false, type: 'computed', align: 'center' },
-  { key: 'rowNumber', labelKey: 'columns.nr', width: 50, minWidth: 40, editable: false, type: 'computed', align: 'center' },
+  { key: 'rowNumber', labelKey: 'columns.nr', width: 60, minWidth: 40, editable: false, type: 'computed', align: 'center' },
   // Breed genoeg voor hiërarchische codes uit een import ("17.01.01", #95):
   // de eigen code van de begroting moet zichtbaar zijn naast het berekende Nr.
   { key: 'code', labelKey: 'columns.code', abbrKey: 'abbr.code', width: 80, minWidth: 32, editable: true, type: 'text', align: 'left' },
@@ -67,7 +67,7 @@ const WPCALC_COLUMN_DEFS: ColumnDef[] = [
   { key: 'rowType', labelKey: 'columns.type', width: 62, minWidth: 50, editable: false, type: 'computed', align: 'center' },
   { key: 'chapterCode', labelKey: 'columns.chapterCode', abbrKey: 'abbr.chapterCode', width: 40, minWidth: 30, editable: true, type: 'text', align: 'center', tooltipKey: 'tooltips.chapterCode' },
   { key: 'paragraphCode', labelKey: 'columns.paragraph', abbrKey: 'abbr.paragraph', width: 65, minWidth: 40, editable: false, type: 'computed', align: 'center', tooltipKey: 'tooltips.paragraph' },
-  { key: 'rowNumber', labelKey: 'columns.nr', width: 50, minWidth: 40, editable: true, type: 'text', align: 'center' },
+  { key: 'rowNumber', labelKey: 'columns.nr', width: 60, minWidth: 40, editable: true, type: 'text', align: 'center' },
   { key: 'description', labelKey: 'columns.description', abbrKey: 'abbr.description', width: 240, minWidth: 120, editable: true, type: 'text', align: 'left' },
   // Soort van een rekenregel (arbeid, materiaal, ...): bepaalt in welke
   // kolom zijn geld staat en of hij uren heeft. Aan/uit met de lintknop Soort.
@@ -92,7 +92,7 @@ const WPCALC_COLUMN_DEFS: ColumnDef[] = [
 /** Inschrijfstaat RAW: Code, Omschrijving, Hoeveelheid, Eenheid, Verr., Eenheidsprijs, Bedrag */
 const INSCHRIJFSTAAT_COLUMN_DEFS: ColumnDef[] = [
   { key: 'rowType', labelKey: 'columns.type', width: 62, minWidth: 50, editable: false, type: 'computed', align: 'center' },
-  { key: 'rowNumber', labelKey: 'columns.nr', width: 50, minWidth: 40, editable: false, type: 'computed', align: 'center' },
+  { key: 'rowNumber', labelKey: 'columns.nr', width: 60, minWidth: 40, editable: false, type: 'computed', align: 'center' },
   { key: 'code', labelKey: 'columns.code', abbrKey: 'abbr.code', width: 80, minWidth: 40, editable: true, type: 'text', align: 'left' },
   { key: 'description', labelKey: 'columns.description', abbrKey: 'abbr.description', width: 420, minWidth: 150, editable: true, type: 'text', align: 'left' },
   { key: 'hoeveelheid', labelKey: 'columns.hoeveelheid', abbrKey: 'abbr.hoeveelheid', width: 100, minWidth: 60, editable: true, type: 'number', align: 'center' },
@@ -105,7 +105,7 @@ const INSCHRIJFSTAAT_COLUMN_DEFS: ColumnDef[] = [
 /** UI-3: Simple — alleen de essentiële kolommen */
 const SIMPLE_COLUMN_DEFS: ColumnDef[] = [
   { key: 'sortIndex', labelKey: 'columns.id', width: 32, minWidth: 28, editable: false, type: 'computed', align: 'center' },
-  { key: 'rowNumber', labelKey: 'columns.nr', width: 50, minWidth: 40, editable: false, type: 'computed', align: 'center' },
+  { key: 'rowNumber', labelKey: 'columns.nr', width: 60, minWidth: 40, editable: false, type: 'computed', align: 'center' },
   // Eigen code van de begroting (bijv. uit Presto: "12.01") naast het berekende Nr (#95).
   { key: 'code', labelKey: 'columns.code', abbrKey: 'abbr.code', width: 80, minWidth: 32, editable: true, type: 'text', align: 'left' },
   { key: 'description', labelKey: 'columns.description', abbrKey: 'abbr.description', width: 420, minWidth: 150, editable: true, type: 'text', align: 'left' },
