@@ -1,10 +1,11 @@
 /** Which option set an option belongs to, and no option set with a name that exists already (#325). */
-import { act } from 'react';
+import { act, type ComponentProps } from 'react';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { GridCell } from '@/components/grid/GridCell';
+import { useCellView } from '@/components/grid/useCellView';
 import { GridContextMenu } from '@/components/grid/GridContextMenu';
 import { getColumnsForView } from '@/components/grid/gridConstants';
 import StatusBar from '@/components/layout/StatusBar';
@@ -27,6 +28,9 @@ const tree: Branch[] = [
 ];
 const labels = ['main', 'With extension', 'Option set 1', 'Option set 1 › Option A', 'Option set 1 › Option A › Slate', LONG, `${LONG} › Option A`];
 const named = (...names: string[]): Branch[] => [tree[0], ...names.map((name, i) => ({ id: `v${i}`, name, parentId: 'main' }))];
+
+/** A cell gets what all cells share from the grid; here straight from the store. */
+function Cell(props: Omit<ComponentProps<typeof GridCell>, 'cellView'>) { return <GridCell {...props} cellView={useCellView()} />; }
 
 describe('variantPath', () => {
   it('puts the variants above it in front, without main', () => {
@@ -97,7 +101,7 @@ describe('on the screen', () => {
 
   it('keeps the short name in the grid column, with the option set on hover', async () => {
     const column = getColumnsForView('st', true).find(c => c.key === 'branch')!;
-    await render(<GridCell item={state().items[0]} column={column} colWidth={100} rowIndex={0} isActive={false} hideTotal={false} />);
+    await render(<Cell item={state().items[0]} column={column} colWidth={100} rowIndex={0} isActive={false} hideTotal={false} />);
     const cell = node.querySelector<HTMLElement>('.grid-cell')!;
     expect(cell.textContent).toBe('Option A');
     expect(cell.title).toBe(`${LONG} › Option A`);
