@@ -20,7 +20,7 @@ import {
 import { showImportWarnings } from '@/components/common/ImportWarningsDialog';
 import { confirmBc3Import } from '@/components/common/Bc3ReviewDialog';
 import type { DocumentTab } from '@/types/costModel';
-import { fileToWrite, withIfcxSource } from '@/services/ifcx/ifcxFile';
+import { fileToWrite, isIfcxPath, withIfcxSource } from '@/services/ifcx/ifcxFile';
 import { withReadingFile } from '@/components/common/BusyIndicator';
 import { confirmIfcxSchema } from '@/components/common/NewerSchemaDialog';
 
@@ -38,6 +38,9 @@ function focusNewEstimate(): void {
     document.querySelector<HTMLElement>('.cost-grid')?.focus({ preventScroll: true });
   });
 }
+
+/** The file that the save window of the browser gives back. */
+interface BrowserFile { name: string; createWritable: () => Promise<{ write: (text: string) => Promise<void>; close: () => Promise<void> }> }
 
 export function useFileOperations() {
   const { t } = useTranslation();
@@ -156,7 +159,7 @@ export function useFileOperations() {
       } catch (err) {
         await showError(`Failed to save: ${err}`);
       }
-    } else {
+    } else if (!await browserSaveAs(json, doc)) {
       await browserDownload(json, doc);
     }
   }, [updateDocument]);
@@ -207,6 +210,41 @@ export function useFileOperations() {
   }, [settings.recentFiles, updateSettings]);
 
   // ─── Browser fallbacks ───
+  /**
+   * Save as in a browser that can show the save window of the computer (Chrome, Edge): folder, name and
+   * file type, .ifcCalc or .ifcx. False when there is no such window here; the file is then downloaded.
+   */
+  async function browserSaveAs(json: string, doc: DocumentTab): Promise<boolean> {
+    const { showSaveFilePicker } = window as unknown as { showSaveFilePicker?: (options: object) => Promise<BrowserFile> };
+    if (!showSaveFilePicker) return false;
+    const native = { description: 'Open Calc Studio', accept: { 'application/json': ['.ifcCalc'] } };
+    const ifcx = { description: 'IFCX (IFC5)', accept: { 'application/json': ['.ifcx'] } };
+    const suggested = toIfcCalcPath(null, doc.fileName);
+    let chosen: BrowserFile;
+    try {
+      chosen = await showSaveFilePicker.call(window, {
+        suggestedName: doc.openedAsIfcx ? suggested.replace(/\.ifcCalc$/, '.ifcx') : suggested,
+        types: doc.openedAsIfcx ? [ifcx, native] : [native, ifcx],
+      });
+    } catch (err) {
+      // Cancelled: nothing is saved. Any other reason, such as a page inside another site: download it.
+      return (err as { name?: string } | null)?.name === 'AbortError';
+    }
+    try {
+      const file = fileToWrite(chosen.name, withIfcxSource(json, doc.ifcxSource));
+      const stream = await chosen.createWritable();
+      await stream.write(file.content);
+      await stream.close();
+      updateDocument(doc.id, {
+        fileName: fileNameFromPath(chosen.name), ifcxSource: file.ifcxSource, openedAsIfcx: isIfcxPath(chosen.name) || undefined,
+        isModified: documentChangedSince(useAppStore.getState(), doc.id, json),
+      });
+    } catch (err) {
+      await showError(`Failed to save: ${err instanceof Error ? err.message : err}`);
+    }
+    return true;
+  }
+
   /** Opslaan in de browser: het bestand downloaden. */
   async function browserDownload(json: string, doc: DocumentTab) {
     // Een begroting uit een .ifcx gaat weer als .ifcx terug, met alles wat andere software erin zette (#235).
