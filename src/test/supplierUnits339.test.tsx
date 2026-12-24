@@ -6,7 +6,7 @@ import { ResourcePicker } from '@/components/library/ResourcePicker';
 import { useAppStore } from '@/state/appStore';
 import { createDefaultSchedule } from '@/data/defaultBudget';
 import { deserializeProject, serializeProject } from '@/services/file/fileService';
-import { activateOwnLibrary } from '@/services/pricing/choosePriceCountry';
+import { setActiveLibraries } from '@/services/pricing/choosePriceCountry';
 import { parseLibraryJson } from '@/services/pricing/libraryJson';
 import { loadOwnLibraries, memoryBackend, setOwnLibraryBackend } from '@/services/pricing/ownLibraries';
 import { prepareOwnLibrary } from '@/services/pricing/ownLibraryImport';
@@ -46,7 +46,7 @@ describe('library dialog', () => {
       documents: [{ id: 'doc', fileName: 'a.ifcCalc', filePath: null, isModified: false, items: [], schedule } as never], activeDocumentId: 'doc',
       resourcePickerOpen: true, resourcePickerParentId: null,
     });
-    activateOwnLibrary('leverancier');
+    setActiveLibraries(['own:leverancier']);
     container = document.createElement('div'); document.body.append(container); root = createRoot(container);
     await act(async () => { root.render(<ResourcePicker />); });
   });
