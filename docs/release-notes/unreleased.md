@@ -4,7 +4,9 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
 
 ## Nog niet uitgebracht
 
-Nog niets.
+- **Afdrukken:** tekens als `<` en `"` in Nr., Verrekenbaar en Tariefgroep komen als
+  gewone tekst op papier.
+- **Desktop:** de app start zonder script van de website.
 
 ## 2026.52.0
 
