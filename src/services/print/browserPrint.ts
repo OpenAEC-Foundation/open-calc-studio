@@ -14,6 +14,14 @@ export function printFontCss(): string {
   ).join('\n');
 }
 
+/** A report on paper is text, tables and pictures: nothing in it has to run. */
+function keepPrintableHtml(parsed: Document): void {
+  parsed.querySelectorAll('script, iframe, object, embed, link, meta, base, .print-actions').forEach(el => el.remove());
+  parsed.body.querySelectorAll('*').forEach(el => {
+    for (const { name } of [...el.attributes]) if (/^on/i.test(name)) el.removeAttribute(name);
+  });
+}
+
 /**
  * Put a report in the page so that only the report reaches the paper. It stays
  * hidden on screen and goes away again after printing.
@@ -23,7 +31,7 @@ function mountPrintHtml(html: string): { root: HTMLElement; cleanup: () => void 
   const root = document.createElement('div');
   root.className = 'ocs-print-root';
   root.hidden = true;
-  parsed.querySelectorAll('script, .print-actions').forEach(el => el.remove());
+  keepPrintableHtml(parsed);
   root.innerHTML = parsed.body.innerHTML;
   const style = document.createElement('style');
   style.media = 'print';
