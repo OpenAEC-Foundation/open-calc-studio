@@ -57,7 +57,16 @@ using public sample data. [Screenshot sources](docs/screenshots/2026.45.0/README
 5. Save a native `.ifcCalc` project. In a standalone browser, saving downloads a copy;
    a hosted session saves through its site's storage contract.
 
-Preparing [2026.52.0](docs/release-notes/v2026.52.0.md): five tutorials in Help, cost recipes and complete IFCX files. It has not been released yet; signed release builds are pending.
+## New in 2026.52.0
+
+Five tutorials in Help show how to make an estimate, measure, use the price
+library, set hours and markups, and print a quotation. Markups can be renamed,
+reordered, added and removed. Cost recipes work out one building element from
+its dimensions, with indicative prices. **Save as** can write a complete
+estimate as `.ifcx`; `.ifcCalc` stays the normal working file. Spain and Mexico
+have eight project documents. This release also fixes saving, undo, amounts and
+exports. Removing a variant now moves its rows to the variant above it.
+[Release notes and remaining limitations](docs/release-notes/v2026.52.0.md).
 
 ## New in 2026.51.0
 
@@ -79,7 +88,7 @@ prices. Existing price-library and import features remain available.
 Actual web UI, 24 November 2026. The articles are synthetic test data.
 [Capture details](docs/screenshots/2026.48.0/README.md).
 
-Project-country captions in the current release (public example set to Australia):
+Project-country captions, taken with 2026.51.0 (public example set to Australia):
 
 [![Hours and markups with GST captions for an Australian project](docs/screenshots/2026.51.0/hours-gst.jpg)](docs/screenshots/2026.51.0/hours-gst.jpg)
 
@@ -92,22 +101,22 @@ Actual browser UI, 15 December 2026.
 rate-group lines. Existing estimates with capacity other than 1 may show lower
 labour totals. [Calculation changes](docs/release-notes/v2026.46.0.md).
 
-The signed **2026.51.0** release is available for all three desktop platforms:
+The signed **2026.52.0** release is available for all three desktop platforms:
 
 | Platform | Packages | Verification |
 | --- | --- | --- |
-| Windows x64 | [EXE](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.51.0/Open.Calc.Studio_2026.51.0_x64-setup.exe), [MSI](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.51.0/Open.Calc.Studio_2026.51.0_x64_en-US.msi) | Authenticode; installed app, uninstaller and native DLL checked in CI |
-| macOS Intel + Apple Silicon | [Universal DMG](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.51.0/Open.Calc.Studio_2026.51.0_universal.dmg) | Developer ID, Apple notarization, Gatekeeper and stapled ticket |
-| Linux x64 | [AppImage](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.51.0/Open.Calc.Studio_2026.51.0_amd64.AppImage), [DEB](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.51.0/Open.Calc.Studio_2026.51.0_amd64.deb), [RPM](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.51.0/Open.Calc.Studio-2026.51.0-1.x86_64.rpm) | Detached OpenPGP signatures and the public key accompany the packages |
+| Windows x64 | [EXE](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.0/Open.Calc.Studio_2026.52.0_x64-setup.exe), [MSI](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.0/Open.Calc.Studio_2026.52.0_x64_en-US.msi) | Authenticode; installed app, uninstaller and native DLL checked in CI |
+| macOS Intel + Apple Silicon | [Universal DMG](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.0/Open.Calc.Studio_2026.52.0_universal.dmg) | Developer ID, Apple notarization, Gatekeeper and stapled ticket |
+| Linux x64 | [AppImage](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.0/Open.Calc.Studio_2026.52.0_amd64.AppImage), [DEB](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.0/Open.Calc.Studio_2026.52.0_amd64.deb), [RPM](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.0/Open.Calc.Studio-2026.52.0-1.x86_64.rpm) | Detached OpenPGP signatures and the public key accompany the packages |
 
-The [release page](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/tag/v2026.51.0)
+The [release page](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/tag/v2026.52.0)
 also includes checksums, updater signatures/manifest, the signed Windows DLL
 archive, and SDK, hosted-web and headless-API packages. Snap and updater
-metadata carry separate checksum files. The **Snap Store still has 2026.46.1**:
-its publication credentials are invalid ([#109](https://github.com/OpenAEC-Foundation/open-calc-studio/issues/109)); the 2026.51.0 Snap archive is available on GitHub.
+metadata carry separate checksum files. The **Snap Store still has 2026.51.0**:
+this release has not been published there yet ([#109](https://github.com/OpenAEC-Foundation/open-calc-studio/issues/109)); the 2026.52.0 Snap archive is available on GitHub.
 The project remains in public testing.
 
-[Signature verification](docs/desktop-builds.md) · [macOS startup help](docs/macos-startup.md) · [Release notes](docs/release-notes/v2026.51.0.md)
+[Signature verification](docs/desktop-builds.md) · [macOS startup help](docs/macos-startup.md) · [Release notes](docs/release-notes/v2026.52.0.md)
 
 ## Run from source
 
@@ -153,29 +162,29 @@ For the mobile browser, serve a web build over HTTPS. Android and iPhone use the
 The application includes **File → Help** and contextual **F1** help,
 with topic search and a button finder. English and Dutch guides are generated
 from the same bundled help topics, including a measurement-to-cost example and
-an explanation of transferring planning data. See [release notes](docs/release-notes/v2026.51.0.md).
+an explanation of transferring planning data. See [release notes](docs/release-notes/v2026.52.0.md).
 
 [NL gebruikershandleiding](docs/gebruikershandleiding.md) · [English user guide](docs/user-guide.md) · [Wiki sources](wiki/Home.md) · [Wizard](docs/calculation-wizard.md) · [Prompt & Begroot](docs/prompt-begroot.md) · [IFC-Lite](docs/ifc-lite-splitview.md) · [PDF integration](docs/pdf-studio-integration.md).
 
 ## Versions and delivery status
 
-The published release is **2026.51.0**, using `year.ISOweek.patch`.
+The published release is **2026.52.0**, using `year.ISOweek.patch`.
 [Published releases and installers](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/latest)
 are listed separately from source changes. Product packages, Cargo and MCP
-share the version; MSI uses `26.51.0` to fit the Windows major-version limit.
+share the version; MSI uses `26.52.0` to fit the Windows major-version limit.
 The `.ifcCalc` **file format is 2.4.0**, with its own compatibility policy.
 
 Release CI runs the frontend and platform tests, builds the SDK and hosted/API
 archives, and verifies signed installers for Windows, macOS and Linux before
 creating a draft release. Publication follows review of those results.
-The release passed 3,159 frontend tests, six platform-isolation tests and native
-checks on all three OSes. [Verified artifacts and remaining blockers](docs/release-verification/2026.51.0.md).
+The release passed 4,026 frontend tests, six platform-isolation tests and native
+checks on all three OSes. [Verified artifacts and remaining blockers](docs/release-verification/2026.52.0.md).
 An SDK release archive does not assert publication to the npm registry.
 
 Real Android/iPhone acceptance, clean-machine installation and AWS deployment
 remain open. Standalone production account sign-in requires a registered account
 configuration. The DynLex work is a small research prototype, not a rewrite.
-[Release notes](docs/release-notes/v2026.51.0.md) · [Issue acceptance matrix](docs/issue-readiness.md).
+[Release notes](docs/release-notes/v2026.52.0.md) · [Issue acceptance matrix](docs/issue-readiness.md).
 
 | Distribution | Interface and boundary | Documentation |
 | --- | --- | --- |
@@ -228,7 +237,7 @@ npm run test:server
 
 Use `npm run pack:lib` for the npm archive. Use `npm run build:server` for a standalone Node.js service; it refuses to start without configured key digests. Web, SDK, API and native distributions include notices and build metadata. [Library integration](docs/library-integration.md) explains independent instances and compatibility. [File format](docs/ifccalc-formaat.md) and [model/API reference](docs/API.md) describe the data boundary.
 
-Prepare a calendar version with `node scripts/version.mjs next` or `node scripts/version.mjs set 2026.51.0`. The **Prepare calendar release** GitHub workflow creates a version PR. Release CI checks `v<version>` against all packages, runs mandatory type/tests, builds platform/API/embed artifacts and requires verified desktop signing. It publishes a draft release on successful tagged builds. It does not deploy AWS.
+Prepare a calendar version with `node scripts/version.mjs next` or `node scripts/version.mjs set 2026.52.0`. The **Prepare calendar release** GitHub workflow creates a version PR. Release CI checks `v<version>` against all packages, runs mandatory type/tests, builds platform/API/embed artifacts and requires verified desktop signing. It publishes a draft release on successful tagged builds. It does not deploy AWS.
 
 ## Docker
 
@@ -236,14 +245,14 @@ The graphical Linux app has a container build alongside the separate headless
 API image. The desktop image is prepared from the release's exact `.deb`, tested
 before release creation, and configured for publication after a stable release.
 
-The **2026.51.0** image is published and signed, with provenance and an SBOM.
+The **2026.52.0** image is published and signed, with provenance and an SBOM.
 Anonymous access to its immutable manifest was verified after publication.
-[Release verification](docs/release-verification/2026.51.0.md). Run:
+[Release verification](docs/release-verification/2026.52.0.md). Run:
 
 ```sh
 docker run --rm -p 127.0.0.1:3000:3000 -v /path/to/files:/openaec -v calc-config:/config \
   -e OPENAEC_LANGUAGE=nl -e OPENAEC_THEME=light \
-  ghcr.io/openaec-foundation/open-calc-studio:2026.51.0
+  ghcr.io/openaec-foundation/open-calc-studio:2026.52.0
 ```
 
 Open `http://localhost:3000`. With this command only your own computer can

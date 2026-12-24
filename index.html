@@ -11,7 +11,7 @@
          app renders correctly offline, with no Google Fonts CDN dependency. -->
     <title>Open Calc Studio</title>
     <script id="openaec-analytics-loader">
-      if (!window.__OCS_CONTAINER__) {
+      if (!window.__OCS_CONTAINER__ && !('__TAURI_INTERNALS__' in window)) {
         const analytics = document.createElement('script');
         analytics.src = 'https://open-aec.com/shared/analytics.js?v=20261026';
         analytics.defer = true;

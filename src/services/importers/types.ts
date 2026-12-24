@@ -75,6 +75,11 @@ export interface ImportResult {
   companyInfo?: Partial<CompanyInfo>;
   /** Alleen bij FIEBDC-3: bedragen uit het bestand, voor het controlevenster vóór de import (#161). */
   bc3Review?: Bc3ReviewData;
+  /**
+   * The file holds no estimate (a planning): opening it starts a new estimate, with the
+   * country of the user and its currency, tax and markup rows at 0 % (#330).
+   */
+  isNewEstimate?: boolean;
 }
 
 export interface Bc3ReviewData {
