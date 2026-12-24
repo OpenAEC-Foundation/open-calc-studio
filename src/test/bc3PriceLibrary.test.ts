@@ -80,7 +80,7 @@ describe('BC3 price database as own library (#127)', () => {
     const { items } = prepareOwnLibrary('b.bc3', text);
     const byCode = Object.fromEntries(items.map(i => [i.code, i]));
     expect(byCode.LAD).toMatchObject({ unit: 'st', defaultUnitPrice: 0.34 });
-    expect(byCode.RES).toMatchObject({ originalUnit: 'l', unitSupported: false, defaultUnitPrice: 12.5 });
+    expect(byCode.RES).toMatchObject({ originalUnit: 'l', unit: 'l', defaultUnitPrice: 12.5 });
     expect(byCode.P1).toMatchObject({ defaultUnitPrice: 392.01, category: 'Capítulo' });
     expect(Object.keys(byCode).sort()).toEqual(['LAD', 'P1', 'RES']);
   });
@@ -131,8 +131,8 @@ describe('BC3 price database as own library (#127)', () => {
     });
     // mu (millar) is a price per thousand: per piece divided by 1000.
     expect(items.find(i => i.code === 'FB01100')).toMatchObject({ unit: 'st', defaultUnitPrice: 0.34 });
-    // A unit the app does not know stays as it is and is marked, not silently 'st'.
-    expect(items.find(i => i.code === 'AGM01800')).toMatchObject({ originalUnit: 'l', unitSupported: false });
+    // A unit the app does not know stays as it is, not silently 'st'.
+    expect(items.find(i => i.code === 'AGM01800')).toMatchObject({ originalUnit: 'l', unit: 'l' });
     // A priced partida without unit is an article in a price database, not a chapter.
     expect(items.find(i => i.code === '18BTA00010')?.defaultUnitPrice).toBe(392.01);
     // Chapters such as -BAS# and A (no unit, a decomposition) are no articles.

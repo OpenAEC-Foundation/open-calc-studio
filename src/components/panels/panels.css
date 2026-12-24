@@ -922,6 +922,21 @@
 .rp-col-price { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rp-col-code { flex: 0 0 112px; }
 .rp-col-desc { flex: 1 1 auto; min-width: 0; }
+/* A description column the user dragged wider (#339): the rows grow with it and
+   the list scrolls sideways. The other columns, gaps and padding are 438px. */
+.resource-picker-list-header, .resource-picker-row { min-width: calc(var(--rp-desc-width, -438px) + 438px); }
+.resource-picker-list-header .rp-col-desc { position: relative; }
+.rp-col-resize {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  border-inline-end: 1px solid var(--theme-border);
+  cursor: col-resize;
+  touch-action: none;
+}
+.rp-col-resize:hover, .rp-col-resize:active { border-inline-end: 3px solid var(--theme-accent); }
 .rp-col-type { flex: 0 0 110px; text-align: center; }
 .rp-col-unit { flex: 0 0 60px; text-align: center; }
 .rp-col-price { flex: 0 0 100px; text-align: end; font-variant-numeric: tabular-nums; }
