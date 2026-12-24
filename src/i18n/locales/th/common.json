@@ -478,7 +478,7 @@
     "countryNone": "ไม่ได้ตั้งค่า",
     "countrySearch": "พิมพ์ชื่อประเทศ",
     "countryNoMatch": "ไม่พบประเทศ",
-    "countryNoTax": "ไม่ทราบอัตรา{{taxName, tax:ภาษีมูลค่าเพิ่ม}}ระดับประเทศของ {{country}}: แถว{{taxName, tax:ภาษีมูลค่าเพิ่ม}}จะคงเดิม แต่ไลบรารีราคาและสกุลเงินจะเปลี่ยนตามประเทศ",
+    "countryNoTax": "ไม่ทราบอัตรา{{taxName, tax:ภาษีมูลค่าเพิ่ม}}ระดับประเทศของ {{country}} โปรดกรอกเปอร์เซ็นต์เอง",
     "yourCompany": "บริษัทของคุณ",
     "companyStreet": "ที่อยู่",
     "companyPostalCode": "รหัสไปรษณีย์",

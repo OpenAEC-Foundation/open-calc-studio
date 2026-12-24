@@ -478,7 +478,7 @@
     "countryNone": "Sin definir",
     "countrySearch": "Escriba un país",
     "countryNoMatch": "No se encontró ningún país",
-    "countryNoTax": "No se conoce ningún tipo de {{taxName, tax:IVA}} nacional para {{country}}: las filas de {{taxName, tax:IVA}} se quedan como están. La biblioteca de precios y la moneda sí siguen al país.",
+    "countryNoTax": "No se conoce ningún tipo de {{taxName, tax:IVA}} nacional para {{country}}. Introduzca usted el porcentaje.",
     "yourCompany": "Su empresa",
     "companyStreet": "Dirección",
     "companyPostalCode": "Código postal",

@@ -480,7 +480,7 @@
     "countryNone": "לא נקבע",
     "countrySearch": "הקלידו מדינה",
     "countryNoMatch": "לא נמצאה מדינה",
-    "countryNoTax": "לא ידוע שיעור {{taxName, tax:מע\"מ}} ארצי עבור {{country}}: שורות ה{{taxName, tax:מע\"מ}} נשארות כפי שהן. ספריית המחירים והמטבע כן עוקבים אחר המדינה.",
+    "countryNoTax": "לא ידוע שיעור {{taxName, tax:מע\"מ}} ארצי עבור {{country}}. הזינו את האחוז בעצמכם.",
     "yourCompany": "החברה שלך",
     "companyStreet": "כתובת",
     "companyPostalCode": "מיקוד",

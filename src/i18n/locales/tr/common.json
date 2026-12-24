@@ -478,7 +478,7 @@
     "countryNone": "Ayarlanmadı",
     "countrySearch": "Bir ülke yazın",
     "countryNoMatch": "Ülke bulunamadı",
-    "countryNoTax": "{{country}} için bilinen bir ulusal {{taxName, tax:KDV}} oranı yok: {{taxName, tax:KDV}} satırları olduğu gibi kalır. Fiyat kitaplığı ve para birimi ise ülkeyi izler.",
+    "countryNoTax": "{{country}} için bilinen bir ulusal {{taxName, tax:KDV}} oranı yok. Yüzdeyi kendiniz girin.",
     "yourCompany": "Firmanız",
     "companyStreet": "Adres",
     "companyPostalCode": "Posta kodu",

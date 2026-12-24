@@ -512,7 +512,7 @@
     "countryNone": "Niet ingesteld",
     "countrySearch": "Typ een land",
     "countryNoMatch": "Geen land gevonden",
-    "countryNoTax": "Voor {{country}} is geen landelijk {{taxName, tax:btw}}-tarief bekend: de {{taxName, tax:btw}}-regels blijven zoals ze zijn. Prijsbibliotheek en valuta volgen het land wel.",
+    "countryNoTax": "Voor {{country}} is geen landelijk {{taxName, tax:btw}}-tarief bekend. Vul het percentage zelf in.",
     "yourCompany": "Jouw bedrijf",
     "companyStreet": "Adres",
     "companyPostalCode": "Postcode",

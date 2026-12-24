@@ -478,7 +478,7 @@
     "countryNone": "Non impostato",
     "countrySearch": "Digita un paese",
     "countryNoMatch": "Nessun paese trovato",
-    "countryNoTax": "Nessuna aliquota {{taxName, tax:IVA}} nazionale nota per {{country}}: le righe {{taxName, tax:IVA}} restano invariate. La libreria prezzi e la valuta seguono invece il paese.",
+    "countryNoTax": "Nessuna aliquota {{taxName, tax:IVA}} nazionale nota per {{country}}. Inserire la percentuale manualmente.",
     "yourCompany": "La tua azienda",
     "companyStreet": "Indirizzo",
     "companyPostalCode": "CAP",

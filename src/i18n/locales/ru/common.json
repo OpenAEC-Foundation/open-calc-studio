@@ -478,7 +478,7 @@
     "countryNone": "Не задана",
     "countrySearch": "Введите страну",
     "countryNoMatch": "Страна не найдена",
-    "countryNoTax": "Национальная ставка {{taxName, tax:НДС}} для страны {{country}} неизвестна: строки {{taxName, tax:НДС}} остаются без изменений. Библиотека цен и валюта при этом следуют стране.",
+    "countryNoTax": "Национальная ставка {{taxName, tax:НДС}} для страны {{country}} неизвестна. Укажите процент самостоятельно.",
     "yourCompany": "Ваша организация",
     "companyStreet": "Адрес",
     "companyPostalCode": "Индекс",

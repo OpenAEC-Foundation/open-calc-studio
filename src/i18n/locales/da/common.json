@@ -478,7 +478,7 @@
     "countryNone": "Ikke angivet",
     "countrySearch": "Skriv et land",
     "countryNoMatch": "Intet land fundet",
-    "countryNoTax": "Ingen kendt national {{taxName, tax:moms}}sats for {{country}}: {{taxName, tax:moms}}rækkerne forbliver uændrede. Prisbiblioteket og valutaen følger dog landet.",
+    "countryNoTax": "Ingen kendt national {{taxName, tax:moms}}sats for {{country}}. Angiv selv procentsatsen.",
     "yourCompany": "Din virksomhed",
     "companyStreet": "Adresse",
     "companyPostalCode": "Postnummer",

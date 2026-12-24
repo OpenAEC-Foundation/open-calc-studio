@@ -543,7 +543,7 @@
     "countryNone": "Not set",
     "countrySearch": "Type a country",
     "countryNoMatch": "No country found",
-    "countryNoTax": "No national {{taxName, tax:VAT}} rate known for {{country}}: the {{taxName, tax:VAT}} rows stay as they are. The price library and currency do follow the country.",
+    "countryNoTax": "No national {{taxName, tax:VAT}} rate known for {{country}}. Enter the percentage yourself.",
     "yourCompany": "Your company",
     "companyStreet": "Address",
     "companyPostalCode": "Postal code",

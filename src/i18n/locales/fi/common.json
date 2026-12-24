@@ -478,7 +478,7 @@
     "countryNone": "Ei asetettu",
     "countrySearch": "Kirjoita maa",
     "countryNoMatch": "Maata ei löytynyt",
-    "countryNoTax": "Maalle {{country}} ei tunneta kansallista {{taxName, tax:alv}}-kantaa: {{taxName, tax:alv}}-rivit pysyvät ennallaan. Hintakirjasto ja valuutta kuitenkin seuraa{{taxName, tax:vat}} maata.",
+    "countryNoTax": "Maalle {{country}} ei tunneta kansallista {{taxName, tax:alv}}-kantaa. Syötä prosentti itse.",
     "yourCompany": "Yrityksesi",
     "companyStreet": "Osoite",
     "companyPostalCode": "Postinumero",

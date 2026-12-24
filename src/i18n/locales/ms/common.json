@@ -478,7 +478,7 @@
     "countryNone": "Tidak ditetapkan",
     "countrySearch": "Taip nama negara",
     "countryNoMatch": "Tiada negara ditemui",
-    "countryNoTax": "Tiada kadar {{taxName, tax:SST}} kebangsaan yang diketahui untuk {{country}}: baris {{taxName, tax:SST}} kekal seperti sedia ada. Pustaka harga dan mata wang tetap mengikut negara.",
+    "countryNoTax": "Tiada kadar {{taxName, tax:SST}} kebangsaan yang diketahui untuk {{country}}. Masukkan sendiri peratusannya.",
     "yourCompany": "Syarikat anda",
     "companyStreet": "Alamat",
     "companyPostalCode": "Poskod",

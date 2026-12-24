@@ -10,7 +10,7 @@ import type { ImportResult } from '@/services/importers/types';
 import { isStagartRowType, type CostItem, type CostSchedule } from '@/types/costModel';
 import { formatDecimals } from '@/utils/formatting';
 import { withCountryMarkups } from './countryMarkups';
-import { planCountryChange, projectCountryOf, withoutUnknownTax } from './countryPlan';
+import { planCountryChange, projectCountryOf } from './countryPlan';
 
 /** The mirror fields of the markups on the schedule, for a tail at 0 %. */
 export const NO_MARKUPS = { uitvoeringskosten: 0, algemeneKosten: 0, winstRisico: 0 } as const;
@@ -28,7 +28,7 @@ const FORMAT_COUNTRY: Record<string, string> = {
 export function importedTail(country: string | null, language?: string): CostItem[] {
   const standard = createDefaultItems();
   const taxed = (country && planCountryChange(undefined, standard, country, language).items) || standard;
-  return withCountryMarkups(withoutUnknownTax(taxed, country), country)
+  return withCountryMarkups(taxed, country)
     .map(item => (isMarkupRow(item) ? { ...item, staartPercentage: 0, quantity: 0 } : item));
 }
 

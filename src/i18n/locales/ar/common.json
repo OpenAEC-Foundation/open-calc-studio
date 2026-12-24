@@ -482,7 +482,7 @@
     "countryNone": "غير محدد",
     "countrySearch": "اكتب اسم دولة",
     "countryNoMatch": "لم يتم العثور على دولة",
-    "countryNoTax": "لا يوجد معدل وطني معروف ل{{taxName, tax:ضريبة القيمة المضافة}} في {{country}}: تبقى صفوف {{taxName, tax:الضريبة}} كما هي. أما مكتبة الأسعار والعملة فتتبعان البلد.",
+    "countryNoTax": "لا يوجد معدل وطني معروف ل{{taxName, tax:ضريبة القيمة المضافة}} في {{country}}. أدخل النسبة بنفسك.",
     "yourCompany": "شركتك",
     "companyStreet": "العنوان",
     "companyPostalCode": "الرمز البريدي",

@@ -478,7 +478,7 @@
     "countryNone": "Није подешено",
     "countrySearch": "Унесите државу",
     "countryNoMatch": "Није пронађена ниједна држава",
-    "countryNoTax": "За {{country}} није позната национална стопа {{taxName, tax:ПДВ}}-а: редови {{taxName, tax:ПДВ}}-а остају непромењени. Библиотека цена и валута ипак прате земљу.",
+    "countryNoTax": "За {{country}} није позната национална стопа {{taxName, tax:ПДВ}}-а. Сами унесите проценат.",
     "yourCompany": "Ваше предузеће",
     "companyStreet": "Адреса",
     "companyPostalCode": "Поштански број",

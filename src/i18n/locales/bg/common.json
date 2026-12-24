@@ -478,7 +478,7 @@
     "countryNone": "Не е зададена",
     "countrySearch": "Въведете държава",
     "countryNoMatch": "Няма намерена държава",
-    "countryNoTax": "Няма известна национална ставка на {{taxName, tax:ДДС}} за {{country}}: редовете за {{taxName, tax:ДДС}} остават непроменени. Библиотеката с цени и валутата обаче следват държавата.",
+    "countryNoTax": "Няма известна национална ставка на {{taxName, tax:ДДС}} за {{country}}. Въведете процента сами.",
     "yourCompany": "Вашата фирма",
     "companyStreet": "Адрес",
     "companyPostalCode": "Пощенски код",

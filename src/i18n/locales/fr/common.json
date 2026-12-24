@@ -478,7 +478,7 @@
     "countryNone": "Non défini",
     "countrySearch": "Saisissez un pays",
     "countryNoMatch": "Aucun pays trouvé",
-    "countryNoTax": "Aucun taux de {{taxName, tax:TVA}} national connu pour {{country}} : les lignes de {{taxName, tax:TVA}} restent inchangées. La bibliothèque de prix et la devise suivent en revanche le pays.",
+    "countryNoTax": "Aucun taux de {{taxName, tax:TVA}} national connu pour {{country}}. Saisissez vous-même le pourcentage.",
     "yourCompany": "Votre entreprise",
     "companyStreet": "Adresse",
     "companyPostalCode": "Code postal",

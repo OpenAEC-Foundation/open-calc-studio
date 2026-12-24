@@ -478,7 +478,7 @@
     "countryNone": "Nicht festgelegt",
     "countrySearch": "Land eingeben",
     "countryNoMatch": "Kein Land gefunden",
-    "countryNoTax": "Für {{country}} ist kein nationaler {{taxName, tax:MwSt.}}-Satz bekannt: Die {{taxName, tax:MwSt.}}-Zeilen bleiben unverändert. Preisbibliothek und Währung folgen jedoch dem Land.",
+    "countryNoTax": "Für {{country}} ist kein nationaler {{taxName, tax:MwSt.}}-Satz bekannt. Tragen Sie den Prozentsatz selbst ein.",
     "yourCompany": "Ihr Unternehmen",
     "companyStreet": "Anschrift",
     "companyPostalCode": "PLZ",

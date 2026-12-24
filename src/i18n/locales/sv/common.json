@@ -478,7 +478,7 @@
     "countryNone": "Inte angivet",
     "countrySearch": "Skriv ett land",
     "countryNoMatch": "Inget land hittades",
-    "countryNoTax": "Ingen känd nationell {{taxName, tax:moms}}sats för {{country}}: {{taxName, tax:moms}}raderna förblir oförändrade. Prisbiblioteket och valutan följer däremot landet.",
+    "countryNoTax": "Ingen känd nationell {{taxName, tax:moms}}sats för {{country}}. Fyll i procentsatsen själv.",
     "yourCompany": "Ditt företag",
     "companyStreet": "Adress",
     "companyPostalCode": "Postnummer",

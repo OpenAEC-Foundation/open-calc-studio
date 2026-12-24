@@ -478,7 +478,7 @@
     "countryNone": "Não definido",
     "countrySearch": "Digite um país",
     "countryNoMatch": "Nenhum país encontrado",
-    "countryNoTax": "Não é conhecida nenhuma taxa de {{taxName, tax:IVA}} nacional para {{country}}: as linhas de {{taxName, tax:IVA}} ficam como estão. A biblioteca de preços e a moeda seguem, no entanto, o país.",
+    "countryNoTax": "Não é conhecida nenhuma taxa de {{taxName, tax:IVA}} nacional para {{country}}. Introduza a percentagem manualmente.",
     "yourCompany": "A sua empresa",
     "companyStreet": "Morada",
     "companyPostalCode": "Código postal",

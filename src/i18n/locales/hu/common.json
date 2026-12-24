@@ -478,7 +478,7 @@
     "countryNone": "Nincs beállítva",
     "countrySearch": "Írjon be egy országot",
     "countryNoMatch": "Nem található ország",
-    "countryNoTax": "{{country}} esetében nem ismert országos {{taxName, tax:áfa}}kulcs: az {{taxName, tax:áfa}}sorok változatlanok maradnak. Az árkönyvtár és a pénznem viszont követi az országot.",
+    "countryNoTax": "{{country}} esetében nem ismert országos {{taxName, tax:áfa}}kulcs. Adja meg saját maga a százalékot.",
     "yourCompany": "Az Ön cége",
     "companyStreet": "Cím",
     "companyPostalCode": "Irányítószám",

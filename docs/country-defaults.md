@@ -43,7 +43,7 @@ Some low rates have a narrow scope (Slovakia, Romania: social housing only; Hung
 
 ## Countries without tax defaults
 
-The US, Canada and India have no single national rate a construction estimate could start with: `tax` is `null` and `taxNote` says why. Choosing them, or a country not in the table, sets the currency and library but leaves the tax rows as they are; Project details says so. A new estimate or an import in such a country has both tax rows at 0%, never the Dutch rates.
+The US, Canada and India have no single national rate a construction estimate could start with: `tax` is `null` and `taxNote` says why. Choosing them, or a country not in the table, sets both tax rows to 0%, in an existing estimate as well as in a new one or an import: never the rate of another country. Project details and Hours & markups say that you fill in the rate yourself. A rate changed by hand is asked about first, like any other.
 
 ## Tax names
 

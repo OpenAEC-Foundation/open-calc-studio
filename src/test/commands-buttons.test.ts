@@ -13,7 +13,7 @@ import { freshEstimate, run, store } from './commandsHelper';
  * (runCommand in src/commands/buttons.ts), and a file that is done goes off the list.
  */
 const STILL_WITHOUT: Record<string, string[]> = {
-  'components/backstage/Backstage.tsx': ['setCompanyInfo', 'setItems', 'setSchedule', 'updateDocument'],
+  'components/backstage/Backstage.tsx': ['setCompanyInfo', 'setItems', 'updateDocument'],
   'components/grid/CodePickerModal.tsx': ['addCustomCode', 'removeCustomCode'],
   'components/execution/ExecutionView.tsx': ['addChapter', 'addItem', 'pushHistory', 'setReportView', 'setSchedule', 'updateDocument', 'updateItems'],
   'components/execution/entryKeys.ts': ['redo', 'setItems', 'undo'],
@@ -60,7 +60,7 @@ const STILL_WITHOUT: Record<string, string[]> = {
   'components/viewers/PdfViewer.tsx': ['setPdfPage', 'setSchedule', 'updateDocument'],
   'components/wizard/CalculationWizard.tsx': ['addChapter', 'addItem', 'pushHistory', 'setSchedule', 'updateDocument', 'updateItem'],
   'components/wizard/WizardModal.tsx': ['pushHistory', 'setItems', 'updateDocument'],
-  'hooks/useFileOperations.ts': ['addDocument', 'setCompanyInfo', 'updateDocument', 'updateSettings'],
+  'hooks/useFileOperations.ts': ['addDocument', 'updateDocument', 'updateSettings'],
 };
 
 const read = (path: string) => readFileSync(path, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');

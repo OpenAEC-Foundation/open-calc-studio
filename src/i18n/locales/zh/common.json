@@ -478,7 +478,7 @@
     "countryNone": "未设置",
     "countrySearch": "输入国家/地区",
     "countryNoMatch": "未找到国家/地区",
-    "countryNoTax": "{{country}} 没有已知的全国{{taxName, tax:增值税}}率：{{taxName, tax:增值税}}行保持不变。价格库和货币仍会随国家/地区变化。",
+    "countryNoTax": "{{country}} 没有已知的全国{{taxName, tax:增值税}}率。请自行填写百分比。",
     "yourCompany": "贵公司",
     "companyStreet": "地址",
     "companyPostalCode": "邮政编码",

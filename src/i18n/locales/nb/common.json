@@ -478,7 +478,7 @@
     "countryNone": "Ikke angitt",
     "countrySearch": "Skriv inn et land",
     "countryNoMatch": "Fant ikke noe land",
-    "countryNoTax": "Ingen kjent nasjonal {{taxName, tax:mva.}}-sats for {{country}}: {{taxName, tax:mva.}}-radene forblir uendret. Prisbiblioteket og valutaen følger likevel landet.",
+    "countryNoTax": "Ingen kjent nasjonal {{taxName, tax:mva.}}-sats for {{country}}. Fyll inn prosentsatsen selv.",
     "yourCompany": "Firmaet ditt",
     "companyStreet": "Adresse",
     "companyPostalCode": "Postnummer",

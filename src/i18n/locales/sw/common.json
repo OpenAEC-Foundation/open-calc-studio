@@ -478,7 +478,7 @@
     "countryNone": "Haijawekwa",
     "countrySearch": "Andika nchi",
     "countryNoMatch": "Hakuna nchi iliyopatikana",
-    "countryNoTax": "Hakuna kiwango cha kitaifa cha {{taxName, tax:VAT}} kinachojulikana kwa {{country}}: safu za {{taxName, tax:VAT}} zinabaki kama zilivyo. Maktaba ya bei na sarafu hufuata nchi.",
+    "countryNoTax": "Hakuna kiwango cha kitaifa cha {{taxName, tax:VAT}} kinachojulikana kwa {{country}}. Weka asilimia mwenyewe.",
     "yourCompany": "Kampuni yako",
     "companyStreet": "Anwani",
     "companyPostalCode": "Msimbo wa posta",

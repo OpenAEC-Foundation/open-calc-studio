@@ -49,10 +49,30 @@ describe('planCountryChange', () => {
     expect(row(fr, 'staart_btw_laag')).toMatchObject({ description: 'Btw low:', staartPercentage: 6 });
   });
 
-  it('a country without tax data sets the currency only', () => {
-    const { patch, items } = planCountryChange({ currency: 'EUR' }, taxRows(), 'US', 'en');
+  it('a country without tax data sets the currency, and both rates to 0 %', () => {
+    const { patch, items, replacesOwnValues } = planCountryChange({ currency: 'EUR' }, taxRows(), 'US', 'en');
     expect(patch).toEqual({ country: 'US', priceCountry: 'US', currency: 'USD' });
-    expect(items).toBeNull();
+    expect(replacesOwnValues).toBe(false);
+    expect(row(items!, 'staart_btw')).toMatchObject({ staartPercentage: 0, quantity: 0 });
+    expect(row(items!, 'staart_btw_laag')).toMatchObject({ staartPercentage: 0, quantity: 0 });
+    expect(items!.find(i => i.rowType === 'staart_winst')!.staartPercentage).toBe(5);
+    // Without tax rows there is nothing to set.
+    expect(planCountryChange({ currency: 'EUR' }, [], 'US', 'en').items).toBeNull();
+  });
+
+  it('a rate typed by hand is asked about, on the way in and on the way out of such a country', () => {
+    const into = planCountryChange({ country: 'DE', priceCountry: 'DE', currency: 'EUR' }, taxRows(16, 16), 'US', 'en');
+    expect(into.replacesOwnValues).toBe(true);
+    expect(planCountryChange({ country: 'DE', priceCountry: 'DE', currency: 'EUR' }, taxRows(16, 16), 'US', 'en', true).items).toBeNull();
+
+    const us = { country: 'US', priceCountry: 'US', currency: 'USD' };
+    expect(planCountryChange(us, taxRows(8.25, 0), 'DE', 'en').replacesOwnValues).toBe(true);
+    // 0 % is what the country set, not a rate of the user's own.
+    const back = planCountryChange(us, taxRows(0, 0), 'NL', 'en');
+    expect(back.replacesOwnValues).toBe(false);
+    expect([row(back.items!, 'staart_btw').staartPercentage, row(back.items!, 'staart_btw_laag').staartPercentage]).toEqual([21, 9]);
+    // An earlier version left the rates of the country before: no question either.
+    expect(planCountryChange(us, taxRows(19, 19), 'NL', 'en').replacesOwnValues).toBe(false);
   });
 
   it('no country: only the country is cleared', () => {
@@ -73,7 +93,7 @@ describe('planCountryChange', () => {
   });
 
   it('passing through a country without tax data is no reason to ask (review #146)', () => {
-    // BE sets 21/6; BF (no tax data) leaves them; BG must not see them as changed by hand.
+    // BE sets 21/6; BF (no tax data) left them in earlier versions; BG must not see them as changed by hand.
     const viaBF = planCountryChange({ country: 'BF', priceCountry: 'BF', currency: 'XOF' }, taxRows(21, 6), 'BG', 'en');
     expect(viaBF.replacesOwnValues).toBe(false);
     expect(viaBF.patch.currency).toBe('EUR');
@@ -131,6 +151,25 @@ describe('chooseProjectCountry', () => {
     expect(row(store().items, 'staart_btw_laag').staartPercentage).toBe(6);
   });
 
+  it('to a country without a known rate and back: 0 %, then the rates of the country, each undone in one step', () => {
+    chooseProjectCountry('US', () => { throw Error('no question expected'); });
+    const rates = () => [row(store().items, 'staart_btw').staartPercentage, row(store().items, 'staart_btw_laag').staartPercentage];
+    expect(rates()).toEqual([0, 0]);
+    // A change in between: the next choice is a step of its own.
+    store().setItems([...store().items]);
+    chooseProjectCountry('BE', () => { throw Error('no question expected'); });
+    expect(rates()).toEqual([21, 6]);
+    store().setItems(store().undo()!);
+    expect([projectCountryOf(store().schedule), store().schedule.currency, ...rates()]).toEqual(['US', 'USD', 0, 0]);
+    store().setItems(store().undo()!);
+    expect([projectCountryOf(store().schedule), store().schedule.currency, ...rates()]).toEqual([null, 'EUR', 21, 9]);
+
+    // An own rate stays when the user says no.
+    load({ country: 'DE', priceCountry: 'DE' }, taxRows(16, 16));
+    chooseProjectCountry('US', () => false);
+    expect([projectCountryOf(store().schedule), ...rates()]).toEqual(['US', 16, 16]);
+  });
+
   it('choices one after another (arrow keys in the list) are one undo step', () => {
     const before = store().undoStack.length;
     chooseProjectCountry('AT');
@@ -183,6 +222,14 @@ describe('low tax row without a reduced rate', () => {
       await act(async () => root!.render(<UrenStaartView />));
       expect(node.querySelector('tr[aria-disabled="true"]')).toBeNull();
       expect(node.textContent).toContain('Btw low');
+    });
+
+    it('says that no rate is known until one is filled in', async () => {
+      chooseProjectCountry('US');
+      await act(async () => root!.render(<UrenStaartView />));
+      expect(node.textContent).toContain('Enter the percentage yourself.');
+      await act(async () => { store().updateItem(row(store().items, 'staart_btw').id, 'staartPercentage', 8); });
+      expect(node.textContent).not.toContain('Enter the percentage yourself.');
     });
 
     it('stays, greyed out with the reason, while rows are still marked low', async () => {

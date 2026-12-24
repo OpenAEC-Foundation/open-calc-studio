@@ -478,7 +478,7 @@
     "countryNone": "Sense definir",
     "countrySearch": "Escriviu un país",
     "countryNoMatch": "No s'ha trobat cap país",
-    "countryNoTax": "No es coneix cap tipus d'{{taxName, tax:IVA}} nacional per a {{country}}: les files d'{{taxName, tax:IVA}} es mantenen com estan. La biblioteca de preus i la moneda sí que segueixen el país.",
+    "countryNoTax": "No es coneix cap tipus d'{{taxName, tax:IVA}} nacional per a {{country}}. Introduïu vós mateix el percentatge.",
     "yourCompany": "La vostra empresa",
     "companyStreet": "Adreça",
     "companyPostalCode": "Codi postal",

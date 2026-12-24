@@ -478,7 +478,7 @@
     "countryNone": "Belum diatur",
     "countrySearch": "Ketik nama negara",
     "countryNoMatch": "Negara tidak ditemukan",
-    "countryNoTax": "Tidak ada tarif {{taxName, tax:PPN}} nasional yang diketahui untuk {{country}}: baris {{taxName, tax:PPN}} tetap seperti apa adanya. Pustaka harga dan mata uang tetap mengikuti negara.",
+    "countryNoTax": "Tidak ada tarif {{taxName, tax:PPN}} nasional yang diketahui untuk {{country}}. Isi sendiri persentasenya.",
     "yourCompany": "Perusahaan Anda",
     "companyStreet": "Alamat",
     "companyPostalCode": "Kode pos",

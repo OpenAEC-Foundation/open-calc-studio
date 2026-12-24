@@ -479,7 +479,7 @@
     "countryNone": "ບໍ່ໄດ້ກຳນົດ",
     "countrySearch": "ພິມຊື່ປະເທດ",
     "countryNoMatch": "ບໍ່ພົບປະເທດ",
-    "countryNoTax": "ບໍ່ຮູ້ອັດຕາ {{taxName, tax:ອມພ.}} ແຫ່ງຊາດຂອງ {{country}}: ແຖວ {{taxName, tax:ອມພ.}} ຍັງຄືເດີມ. ແຕ່ຫໍສະໝຸດລາຄາ ແລະ ສະກຸນເງິນຈະປ່ຽນຕາມປະເທດ.",
+    "countryNoTax": "ບໍ່ຮູ້ອັດຕາ {{taxName, tax:ອມພ.}} ແຫ່ງຊາດຂອງ {{country}}. ກະລຸນາປ້ອນເປີເຊັນເອງ.",
     "yourCompany": "ບໍລິສັດຂອງທ່ານ",
     "companyStreet": "ທີ່ຢູ່",
     "companyPostalCode": "ລະຫັດໄປສະນີ",

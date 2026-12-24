@@ -154,7 +154,10 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   - Een DNC-bestand rekent nu met de percentages die erin staan.
   - Een WpCalc-bestand zonder opslagen krijgt 0 % in plaats van Nederlandse percentages.
   - Een nieuwe begroting in een land zonder bekend btw-tarief (VS, Canada, India en
-    landen die niet in de tabel staan) begint met 0 % btw in plaats van 21 %.
+    landen die niet in de tabel staan) begint met 0 % btw in plaats van 21 %. Kies je
+    zo'n land in een bestaande begroting, dan gaat de btw ook naar 0 %, met de vraag
+    het percentage zelf in te vullen. Een zelf ingevuld percentage wijzigt niet zonder
+    te vragen.
 - **Afdrukken:** tekens als `<` en `"` in Nr., Verrekenbaar en Tariefgroep komen als
   gewone tekst op papier.
 - **Desktop:** de app start zonder script van de website.

@@ -478,7 +478,7 @@
     "countryNone": "مقرر نہیں",
     "countrySearch": "ملک کا نام لکھیں",
     "countryNoMatch": "کوئی ملک نہیں ملا",
-    "countryNoTax": "{{country}} کے لیے کوئی قومی ویلیو ایڈڈ {{taxName, tax:ٹیکس}} شرح معلوم نہیں: {{taxName, tax:ٹیکس}} کی قطاریں جیسی ہیں ویسی ہی رہتی ہیں۔ البتہ قیمت لائبریری اور کرنسی ملک کے مطابق ہوتی ہیں۔",
+    "countryNoTax": "{{country}} کے لیے کوئی قومی ویلیو ایڈڈ {{taxName, tax:ٹیکس}} شرح معلوم نہیں۔ فیصد خود درج کریں۔",
     "yourCompany": "آپ کا ادارہ",
     "companyStreet": "پتہ",
     "companyPostalCode": "پوسٹل کوڈ",
