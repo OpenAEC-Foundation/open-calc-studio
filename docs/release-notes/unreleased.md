@@ -18,6 +18,11 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   Alt+pijl omhoog of omlaag verplaatst regels.
 - **Meteen typen in een nieuwe begroting:** na de knop **+** gaat wat je typt naar de
   tabel. Voorheen bleef de knop actief en maakte Enter nog een begroting.
+- **Melding tijdens importeren:** bij een BC3-, Excel-, CSV-, XML- of BMEcat-bestand
+  zie je ook via Importeren dat Calc het bestand leest, net als bij Openen.
+- **BC3-bestand controleren** is overzichtelijker: het totaal in het bestand, het
+  berekende totaal en het verschil staan groot naast elkaar, met daaronder de
+  hoofdstukken en posten.
 - **Eigen recept van een post** (#233): klik met rechts op een post met regels en
   kies **Bewaren als recept…**. Per regel kies je of hij het aantal van de post
   volgt of vast blijft. Zet je het recept in een begroting, dan rekenen de regels

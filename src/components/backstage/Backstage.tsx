@@ -456,7 +456,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         if (!res) return;
         const fileName = res.path.split(/[\\/]/).pop() || 'import';
         const bytes = res.data instanceof Uint8Array ? res.data : new Uint8Array(res.data);
-        const data = await runImportWorker<TabularData>('tabular', Uint8Array.from(bytes).buffer, fileName);
+        const data = await withReadingFile(fileName, () => runImportWorker<TabularData>('tabular', Uint8Array.from(bytes).buffer, fileName));
         if (data.headers.length === 0) { alert(t('importPanel.noColumnsFound')); return; }
         openTable(data);
       } else {
@@ -469,7 +469,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           if (file.size > 64 * 1024 * 1024) { alert(t('importPanel.importFailed', { error: 'Spreadsheet exceeds 64 MiB.' })); return; }
           // Een kapotte xlsx of een volle importrij geeft een melding (knownbug 68).
           try {
-            const data = await runImportWorker<TabularData>('tabular', await file.arrayBuffer(), file.name);
+            const data = await withReadingFile(file.name, async () => runImportWorker<TabularData>('tabular', await file.arrayBuffer(), file.name));
             if (data.headers.length === 0) { alert(t('importPanel.noColumnsFound')); return; }
             openTable(data);
           } catch (err: any) {
@@ -550,7 +550,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     onClose();
     const applyResult = async (xml: string, fileName: string) => {
       try {
-        const result = importBmecat(xml);
+        const result = await withReadingFile(fileName, () => importBmecat(xml));
         if (result.resources.length === 0) {
           if (!await importOtherXmlPriceList(xml, fileName)) alert(t('importPanel.bmecatNoResources', { fileName }));
           return;
@@ -610,8 +610,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           const res = await openXmlFileNative(formatLabel, extensions);
           if (!res) return;
           const baseName = (res.path.split(/[\\/]/).pop() || 'import').replace(/\.[^.]+$/, '');
-          const result = run(res.content);
-          loadResult(result, baseName);
+          await withReadingFile(baseName, () => loadResult(run(res.content), baseName));
         } else {
           const input = document.createElement('input');
           input.type = 'file';
@@ -620,9 +619,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
             const file = (e.target as HTMLInputElement).files?.[0];
             if (!file) return;
             try {
-              const xml = decodeCsvText(await file.arrayBuffer());
-              const result = run(xml);
-              loadResult(result, file.name.replace(/\.[^.]+$/, ''));
+              await withReadingFile(file.name, async () => loadResult(run(decodeCsvText(await file.arrayBuffer())), file.name.replace(/\.[^.]+$/, '')));
             } catch (err: any) {
               console.error(`[Import ${formatLabel}] failed:`, err);
               alert(t('importPanel.importFailed', { error: err?.message || err }));
@@ -674,8 +671,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   const handleBc3Import = useCallback(async () => {
     onClose();
     const loadBc3 = async (buffer: ArrayBuffer, fileName: string) => {
-      const { importBc3File } = await import('@/services/importers/bc3Importer');
-      const result = importBc3File(buffer);
+      const result = await withReadingFile(fileName, async () => (await import('@/services/importers/bc3Importer')).importBc3File(buffer));
       // First show what the file holds; the findings are in that window (#161).
       if (!await confirmBc3Import(result, fileName || 'FIEBDC-3')) return;
       newFile();
