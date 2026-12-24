@@ -3,7 +3,7 @@
 // network: only the time zone and language settings of the system are read.
 import { TIME_ZONE_COUNTRY } from '@/data/country-defaults/timeZoneCountry';
 import { COUNTRY_CODES } from '@/utils/countries';
-import { planCountryChange } from './countryPlan';
+import { planCountryChange, withoutUnknownTax } from './countryPlan';
 import { countryMarkupPct, hasCountryMarkups, withCountryMarkups } from './countryMarkups';
 import type { CostItem, CostSchedule } from '@/types/costModel';
 
@@ -72,7 +72,7 @@ export function withCountryDefaults<S extends CostSchedule>(schedule: S, items: 
   if (!country) return { schedule, items };
   const change = planCountryChange(schedule, items, country, language);
   const next = { ...schedule, ...change.patch };
-  const taxed = change.items ?? items;
+  const taxed = withoutUnknownTax(change.items ?? items, country);
   if (!hasCountryMarkups(country)) return { schedule: next, items: taxed };
   // Markups of the country (#161); the schedule's mirror fields follow the rows.
   // The preset has no separate overhead on subcontracting: that is in its

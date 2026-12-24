@@ -450,7 +450,7 @@ Type a percentage in the **%** column and press `Enter`; all totals follow at on
 - **Name:** click the name of a markup and type a new one. Press `Enter` to keep it or `Esc` to cancel.
 - **Order:** drag a markup by the handle (⋮⋮) in front of its name, or select the handle and use the arrow keys. Markups are calculated from top to bottom, so the order can change the amounts. A markup stays in its own block: above or below **Cost price**. Rounding and VAT stay at the bottom.
 - **Base:** the grey amount in the **Basis** column is what the markup is calculated on. Click it to choose: the costs alone, or the costs plus the markups above. The list shows the amount for each. In Spain, for example, overheads and profit are both on the direct costs. The overheads on subcontracting are on the subcontracted part alone, unless you choose **With markups above**: then the amounts of the markups above are added to it.
-- **Add:** click **+ Markup on direct costs** (it becomes part of the cost price) or **+ Markup on cost price**, and type its name and percentage. If an estimate has no markups at all yet, as after some imports, click **+ Add markup**: rows for VAT and rounding come with it.
+- **Add:** click **+ Markup on direct costs** (it becomes part of the cost price) or **+ Markup on cost price**, and type its name and percentage. If an estimate has no markups at all, click **+ Add markup**: rows for VAT and rounding come with it.
 - **Remove:** point at a markup and click the **×** behind its name.
 
 #### Rounding and a fixed final amount
@@ -1063,6 +1063,16 @@ With **Excel / CSV** the **Link columns** window shows the first rows of the fil
 The window also says how many numbers are results of Excel formulas (taken as last saved in Excel, not recalculated) and how many cells have no usable value (they arrive empty).
 
 If the table looks like a price list, with codes and prices but no quantities, the window offers **Import as price library instead**.
+
+### Markups and tax after an import
+
+Many files hold costs only, without markups or tax. Calc then adds those rows, and says so in **Import notices**:
+
+- **Markups** at 0%, so the total without tax stays that of the file. Fill in your percentages in [Hours and markups](#hours-and-markups).
+- **Tax** of the country the file is from, for example Germany for GAEB and Austria for ÖNORM; otherwise of your country. If the prices already include tax, set the percentage to 0. For a country without a known standard rate, such as the United States, tax is at 0%.
+- **Rounding**, which does nothing until you choose a step.
+
+Markups or tax that are in the file stay as they are. The currency of the file stays too. An estimate of your own from which you removed the markups opens without them.
 
 ### Import notices
 

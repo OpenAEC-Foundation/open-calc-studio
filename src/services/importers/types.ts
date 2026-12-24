@@ -80,6 +80,10 @@ export interface ImportResult {
    * country of the user and its currency, tax and markup rows at 0 % (#330).
    */
   isNewEstimate?: boolean;
+  /** An estimate of Calc itself: opens as it was saved, also without markup rows someone removed. */
+  ownEstimate?: boolean;
+  /** The importer added the markup and tax rows itself; the file has none (GAEB). */
+  tailAdded?: boolean;
 }
 
 export interface Bc3ReviewData {

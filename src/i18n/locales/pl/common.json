@@ -1087,6 +1087,9 @@
       "vatBasis": "Podstawa {{taxName, tax:VAT}}"
     },
     "import": {
+      "tailMarkups": "Ten plik nie zawiera narzutów. Dodano je ze stawką 0 %.",
+      "tailTax": "{{taxName, tax:VAT}}: dodano {{rate}} %. Ustaw 0, jeśli ceny już go zawierają.",
+      "tailTaxUnknown": "{{taxName, tax:VAT}}: 0 %. Dla tego kraju nie jest znana stawka podstawowa.",
       "gaebBase": "Najpierw otwórz pasujący przedmiar GAEB X83.",
       "gaebHelp": "Importuj niemiecki przedmiar robót; ceny X84 wymagają pasującego pliku X83.",
       "xmlHelp": "Kosztorysy włoskie i czeskie, z zachowaniem pliku źródłowego do eksportu.",

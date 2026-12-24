@@ -1085,6 +1085,9 @@
       "vatBasis": "{{taxName, tax:增值税}}基础"
     },
     "import": {
+      "tailMarkups": "此文件中没有加价项，已按 0 % 添加。",
+      "tailTax": "{{taxName, tax:增值税}}：已添加 {{rate}} %。如果价格已含税，请设为 0。",
+      "tailTaxUnknown": "{{taxName, tax:增值税}}：0 %。没有该国家/地区的标准税率。",
       "gaebBase": "请先打开对应的 GAEB X83 工程量清单。",
       "gaebHelp": "导入德国工程量清单；X84 价格需要对应的 X83 文件。",
       "xmlHelp": "意大利和捷克预算，保留源文件以供导出。",

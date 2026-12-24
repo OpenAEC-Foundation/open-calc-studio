@@ -1085,6 +1085,9 @@
       "vatBasis": "Base de {{taxName, tax:TVA}}"
     },
     "import": {
+      "tailMarkups": "Ce fichier ne contient pas de majorations. Elles sont ajoutées à 0 %.",
+      "tailTax": "{{taxName, tax:TVA}} : {{rate}} % ajoutés. Mettez 0 si les prix la comprennent déjà.",
+      "tailTaxUnknown": "{{taxName, tax:TVA}} : 0 %. Aucun taux normal n’est connu pour ce pays.",
       "gaebBase": "Ouvrez d'abord le bordereau de prestations GAEB X83 correspondant.",
       "gaebHelp": "Importez un bordereau de prestations allemand ; les prix X84 nécessitent le fichier X83 correspondant.",
       "xmlHelp": "Devis italiens et tchèques, avec conservation du fichier source pour l'export.",

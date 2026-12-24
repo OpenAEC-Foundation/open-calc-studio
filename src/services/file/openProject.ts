@@ -6,7 +6,7 @@ import { uiText } from '@/i18n/uiText';
 import { createDefaultItems, createDefaultSchedule } from '@/data/defaultBudget';
 import { assertComplete } from '@/services/ifcx/readProject';
 import { baseOf, canAddEstimateTo, canSaveInPlace, withIfcxSource, withoutMark } from '@/services/ifcx/ifcxFile';
-import { withImportCountry } from '@/services/project/importedTail';
+import { completeTail } from '@/services/project/importedTail';
 import { newEstimateCountry } from '@/services/project/newEstimateCountry';
 import i18next from 'i18next';
 import { isIfcxExchangeJson } from '@/services/importers/ifcxDetection';
@@ -85,10 +85,19 @@ function openIfcxExchange(json: string, fileName: string, filePath: string | nul
     report?.(result);
     return id;
   }
-  const id = openImportResult(result, fileName, old ? null : filePath);
+  const complete = prepareImport(result);
+  const id = openImportResult(complete, fileName, old ? null : filePath);
   if (!old) keepForeignFile(id, json);
-  report?.(result);
+  report?.(complete);
   return id;
+}
+
+/**
+ * An import with the markups, tax and rounding it lacks, and one notice about them in its
+ * warnings (see completeTail). `openImportResult` does this too; do it before that to show the notice.
+ */
+export function prepareImport(imported: ImportResult): ImportResult {
+  return completeTail(imported, newEstimateCountry(useAppStore.getState().settings?.lastCountry), i18next.language);
 }
 
 /**
@@ -97,8 +106,7 @@ function openIfcxExchange(json: string, fileName: string, filePath: string | nul
  */
 export function openImportResult(imported: ImportResult, fileName: string, filePath: string | null = null): string {
   const store = useAppStore.getState();
-  const result = imported.isNewEstimate
-    ? withImportCountry(imported, newEstimateCountry(store.settings?.lastCountry), i18next.language) : imported;
+  const result = prepareImport(imported);
   const id = crypto.randomUUID();
   // Importers leveren een gedeeltelijke schedule; de rest komt uit de standaard.
   const schedule = { ...createDefaultSchedule(), ...result.schedule };

@@ -910,6 +910,9 @@
       }
     },
     "import": {
+      "tailMarkups": "Diese Datei enthält keine Zuschläge. Sie wurden mit 0 % ergänzt.",
+      "tailTax": "{{taxName, tax:MwSt.}}: {{rate}} % ergänzt. Auf 0 setzen, wenn sie in den Preisen schon enthalten ist.",
+      "tailTaxUnknown": "{{taxName, tax:MwSt.}}: 0 %. Für dieses Land ist kein Regelsatz bekannt.",
       "offerApplied": "{{count}} GAEB-Angebotspreise übernommen.",
       "offerFileType": "GAEB-X84-Angebot",
       "gaebBase": "Öffnen Sie zuerst das passende GAEB-X83-Leistungsverzeichnis.",

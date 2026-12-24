@@ -89,7 +89,8 @@ describe('an estimate without markup rows (#330)', () => {
 
   const line: CostItem = { ...makeStaartItem('begrotingspost', 'Concrete', null, 0), unit: 'st', quantity: 1, materialPrice: 1000, unitPrice: 1000, total: 1000 };
   const render = async (schedule: Partial<CostSchedule> = {}) => {
-    openImportResult({ schedule, items: [line], warnings: [] }, 'import');
+    // An estimate of Calc itself whose rows were removed: those do not come back by themselves.
+    openImportResult({ schedule, items: [line], warnings: [], ownEstimate: true }, 'import');
     node = document.createElement('div');
     document.body.appendChild(node);
     root = createRoot(node);

@@ -7,7 +7,7 @@ import { useCallback } from 'react';
 import { documentChangedSince, serializeDocument } from '@/services/file/documentSnapshot';
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
-import { openImportResult, openProjectJson } from '@/services/file/openProject';
+import { openImportResult, openProjectJson, prepareImport } from '@/services/file/openProject';
 import { fileNameFromPath, isImportCancelled, isNativeSavePath, openDesktopFile, saveDocumentTo, toIfcCalcPath } from '@/services/file/desktopFiles';
 import { addRecentFile } from '@/services/file/recentFiles';
 import {
@@ -28,10 +28,9 @@ export function useFileOperations() {
   const { t } = useTranslation();
   const {
     updateDocument,
-    setCompanyInfo,
     addDocument,
     settings, updateSettings,
-  } = useAppStoreFields('updateDocument', 'setCompanyInfo', 'addDocument', 'settings', 'updateSettings');
+  } = useAppStoreFields('updateDocument', 'addDocument', 'settings', 'updateSettings');
 
   // ─── NEW FILE ───
   const newFile = useCallback(() => {
@@ -245,18 +244,17 @@ export function useFileOperations() {
       i => i.fileExtensions.some(fe => fe.replace(/^\./, '') === ext),
     );
     if (imp) {
-      const importResult = await imp.handler(file);
+      const imported = await imp.handler(file);
       // A FIEBDC-3 file is checked first (#161); the findings are in that window.
-      if (!await confirmBc3Import(importResult, file.name)) return;
-      const id = crypto.randomUUID();
-      addDocument({ id, filePath: null, fileName: file.name.replace(/\.[^.]+$/, ''), isModified: false, items: importResult.items, schedule: importResult.schedule });
-      if (importResult.companyInfo) setCompanyInfo(importResult.companyInfo);
+      if (!await confirmBc3Import(imported, file.name)) return;
+      const importResult = prepareImport({ warnings: [], ...imported });
+      openImportResult(importResult, file.name.replace(/\.[^.]+$/, ''));
       if (!importResult.bc3Review) showImportWarnings(importResult, file.name);
       return;
     }
     // Een planning of kostenplan in IFC is tekst, maar geen native project (#155).
     if (ext === 'ifc') {
-      const importResult = await (await import('@/lib/importers')).importBudget(await file.arrayBuffer(), file.name);
+      const importResult = prepareImport(await (await import('@/lib/importers')).importBudget(await file.arrayBuffer(), file.name));
       openImportResult(importResult, file.name.replace(/\.[^.]+$/, ''));
       showImportWarnings(importResult, file.name);
       return;

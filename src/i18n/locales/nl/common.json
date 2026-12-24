@@ -1085,6 +1085,9 @@
       "vatBasis": "{{taxName, tax:Btw}}-basis"
     },
     "import": {
+      "tailMarkups": "In dit bestand staan geen opslagen. Ze zijn toegevoegd op 0 %.",
+      "tailTax": "{{taxName, tax:Btw}}: {{rate}} % toegevoegd. Zet dit op 0 als het al in de prijzen zit.",
+      "tailTaxUnknown": "{{taxName, tax:Btw}}: 0 %. Voor dit land is geen standaardtarief bekend.",
       "gaebBase": "Open eerst het bijbehorende GAEB X83-bestek.",
       "gaebHelp": "Duits bestek importeren; X84-prijzen vereisen het bijbehorende X83-bestek.",
       "xmlHelp": "Italiaanse en Tsjechische begrotingen met bronbestand voor terugexport.",

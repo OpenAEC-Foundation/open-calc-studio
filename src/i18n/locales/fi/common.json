@@ -1085,6 +1085,9 @@
       "vatBasis": "{{taxName, tax:ALV}}-peruste"
     },
     "import": {
+      "tailMarkups": "Tiedostossa ei ole lisiä. Ne on lisätty arvolla 0 %.",
+      "tailTax": "{{taxName, tax:alv}}: {{rate}} % lisätty. Aseta arvoksi 0, jos se sisältyy jo hintoihin.",
+      "tailTaxUnknown": "{{taxName, tax:alv}}: 0 %. Tälle maalle ei tunneta yleistä verokantaa.",
       "gaebBase": "Avaa ensin vastaava GAEB X83 -määräluettelo.",
       "gaebHelp": "Tuo saksalainen määräluettelo; X84-hinnat vaativat vastaavan X83-tiedoston.",
       "xmlHelp": "Italialaiset ja tšekkiläiset kustannusarviot; lähdetiedosto säilytetään vientiä varten.",

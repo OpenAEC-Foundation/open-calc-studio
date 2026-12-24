@@ -1087,6 +1087,9 @@
       "vatBasis": "Základ {{taxName, tax:DPH}}"
     },
     "import": {
+      "tailMarkups": "Tento súbor neobsahuje prirážky. Boli pridané s 0 %.",
+      "tailTax": "{{taxName, tax:DPH}}: pridané {{rate}} %. Nastavte 0, ak ju ceny už obsahujú.",
+      "tailTaxUnknown": "{{taxName, tax:DPH}}: 0 %. Pre túto krajinu nie je známa základná sadzba.",
       "gaebBase": "Najprv otvorte zodpovedajúci výkaz výmer GAEB X83.",
       "gaebHelp": "Import nemeckého výkazu výmer; ceny X84 vyžadujú zodpovedajúci súbor X83.",
       "xmlHelp": "Talianske a české rozpočty so zachovaním zdrojového súboru na export.",

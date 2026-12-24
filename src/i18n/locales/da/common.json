@@ -1085,6 +1085,9 @@
       "vatBasis": "{{taxName, tax:Moms}}grundlag"
     },
     "import": {
+      "tailMarkups": "Filen har ingen tillæg. De er tilføjet med 0 %.",
+      "tailTax": "{{taxName, tax:moms}}: {{rate}} % tilføjet. Sæt den til 0, hvis den allerede er med i priserne.",
+      "tailTaxUnknown": "{{taxName, tax:moms}}: 0 %. Der kendes ingen standardsats for dette land.",
       "gaebBase": "Åbn først den tilhørende GAEB X83-tilbudsliste.",
       "gaebHelp": "Importér en tysk tilbudsliste; X84-priser kræver den tilhørende X83-fil.",
       "xmlHelp": "Italienske og tjekkiske budgetter; kildefilen bevares til eksport.",

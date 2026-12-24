@@ -75,6 +75,12 @@ export function withTaxDefaults(items: CostItem[], tax: TaxDefaults, language: s
   });
 }
 
+/** The tax rows at 0 % in a country whose rate is not known: never the Dutch rate of a new estimate. */
+export function withoutUnknownTax(items: CostItem[], country: string | null): CostItem[] {
+  if (!country || taxDefaultsOf(country)) return items;
+  return items.map(item => (item.rowType === 'staart_btw' || item.rowType === 'staart_btw_laag' ? { ...item, staartPercentage: 0, quantity: 0 } : item));
+}
+
 export interface CountryChange {
   /** The schedule fields to set. */
   patch: Partial<CostSchedule>;

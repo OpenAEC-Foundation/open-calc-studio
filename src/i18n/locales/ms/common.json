@@ -1085,6 +1085,9 @@
       "vatBasis": "Asas {{taxName, tax:SST}}"
     },
     "import": {
+      "tailMarkups": "Fail ini tiada tokokan. Ia ditambah pada 0 %.",
+      "tailTax": "{{taxName, tax:SST}}: {{rate}} % ditambah. Tetapkan kepada 0 jika harga sudah merangkuminya.",
+      "tailTaxUnknown": "{{taxName, tax:SST}}: 0 %. Tiada kadar standard diketahui untuk negara ini.",
       "gaebBase": "Buka senarai kuantiti GAEB X83 yang sepadan terlebih dahulu.",
       "gaebHelp": "Import senarai kuantiti Jerman; harga X84 memerlukan fail X83 yang sepadan.",
       "xmlHelp": "Anggaran Itali dan Czech, dengan fail sumber dikekalkan untuk eksport.",

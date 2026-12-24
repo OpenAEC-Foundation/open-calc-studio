@@ -1085,6 +1085,9 @@
       "vatBasis": "Base {{taxName, tax:IVA}}"
     },
     "import": {
+      "tailMarkups": "Questo file non contiene maggiorazioni. Sono state aggiunte allo 0 %.",
+      "tailTax": "{{taxName, tax:IVA}}: aggiunto il {{rate}} %. Impostare 0 se i prezzi la comprendono già.",
+      "tailTaxUnknown": "{{taxName, tax:IVA}}: 0 %. Per questo paese non è nota un’aliquota ordinaria.",
       "gaebBase": "Apri prima l'elenco prestazioni GAEB X83 corrispondente.",
       "gaebHelp": "Importa un elenco prestazioni tedesco; i prezzi X84 richiedono il file X83 corrispondente.",
       "xmlHelp": "Computi italiani e cechi, conservando il file di origine per l'esportazione.",

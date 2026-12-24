@@ -1085,6 +1085,9 @@
       "vatBasis": "Osnovica {{taxName, tax:PDV}}-a"
     },
     "import": {
+      "tailMarkups": "Ova datoteka nema dodataka na troškove. Dodani su s 0 %.",
+      "tailTax": "{{taxName, tax:PDV}}: dodano {{rate}} %. Postavite na 0 ako ga cijene već sadrže.",
+      "tailTaxUnknown": "{{taxName, tax:PDV}}: 0 %. Za ovu zemlju nije poznata opća stopa.",
       "gaebBase": "Najprije otvorite odgovarajući GAEB X83 popis radova.",
       "gaebHelp": "Uvezite njemački popis radova; X84 cijene zahtijevaju odgovarajuću X83 datoteku.",
       "xmlHelp": "Talijanski i češki troškovnici, uz zadržavanje izvorne datoteke za izvoz.",

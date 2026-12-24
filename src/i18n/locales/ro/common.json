@@ -1086,6 +1086,9 @@
       "vatBasis": "Bază {{taxName, tax:TVA}}"
     },
     "import": {
+      "tailMarkups": "Acest fișier nu conține adaosuri. Au fost adăugate cu 0 %.",
+      "tailTax": "{{taxName, tax:TVA}}: s-a adăugat {{rate}} %. Puneți 0 dacă prețurile o includ deja.",
+      "tailTaxUnknown": "{{taxName, tax:TVA}}: 0 %. Nu se cunoaște o cotă standard pentru această țară.",
       "gaebBase": "Deschideți mai întâi lista de cantități GAEB X83 corespunzătoare.",
       "gaebHelp": "Importați o listă de cantități germană; prețurile X84 necesită fișierul X83 corespunzător.",
       "xmlHelp": "Devize italiene și cehe, cu păstrarea fișierului sursă pentru export.",
