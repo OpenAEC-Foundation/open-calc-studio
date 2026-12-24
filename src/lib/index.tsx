@@ -138,9 +138,19 @@ export function OpenCalcStudio({
     };
   }, [sample, lang, project]);
 
+  // De callback staat in een ref: een inline `onChange` is bij elke render van
+  // de host nieuw, en mag een wijziging die nog wacht niet laten vervallen.
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+  const reportsChanges = !!onChange;
   useEffect(() => {
-    if (!onChange) return;
+    if (!reportsChanges) return;
     let timer: ReturnType<typeof setTimeout> | null = null;
+    const report = () => {
+      timer = null;
+      const json = getProjectJson();
+      onChangeRef.current?.(JSON.parse(json) as ProjectFile, json);
+    };
     const unsubscribe = useAppStore.subscribe((s, prev) => {
       if (
         s.items === prev.items &&
@@ -152,17 +162,16 @@ export function OpenCalcStudio({
         s.offerte === prev.offerte
       ) return;
       if (timer) clearTimeout(timer);
-      timer = setTimeout(() => {
-        timer = null;
-        const json = getProjectJson();
-        onChange(JSON.parse(json) as ProjectFile, json);
-      }, onChangeDelay);
+      timer = setTimeout(report, onChangeDelay);
     });
     return () => {
       unsubscribe();
-      if (timer) clearTimeout(timer);
+      if (!timer) return;
+      // Een wijziging die nog wacht gaat bij het sluiten meteen naar de host.
+      clearTimeout(timer);
+      report();
     };
-  }, [onChange, onChangeDelay]);
+  }, [reportsChanges, onChangeDelay]);
 
   return (
     <div
