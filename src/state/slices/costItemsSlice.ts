@@ -7,6 +7,9 @@ import type { CostItem, CostSchedule, CostUnit, RowType, ExcelLink, QuantityLink
 import { isStagartRowType } from '@/types/costModel';
 import { makeStaartItem } from '@/services/calculation/staartDefaults';
 import { isMarkupRow, markupBlocks, ownMarkupType } from '@/services/calculation/markupBlocks';
+import { projectCountryOf } from '@/services/project/countryPlan';
+import { newEstimateCountry } from '@/services/project/newEstimateCountry';
+import { importedTail } from '@/services/project/importedTail';
 import i18next from 'i18next';
 import { recalculateItems, effectiveTarieven } from '@/services/calculation/calculator';
 import { followItemQuantity } from '@/services/calculation/indirectCosts';
@@ -85,6 +88,8 @@ export interface CostItemsSlice {
    * markups, above rounding and tax, calculated on everything above it. With
    * `inCostPrice` it goes below the markups that make the cost price and is
    * calculated on the direct costs. The person can change the base afterwards.
+   * An estimate without any tail row (an import) also gets the tax rows of its
+   * country and the rounding (#330).
    */
   addMarkup: (description: string, inCostPrice?: boolean) => string;
   indentItem: (id: string) => void;
@@ -900,6 +905,11 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
   addMarkup: (description, inCostPrice = false) => {
     const items: CostItem[] = get().items;
     const tail = items.filter((i) => isStagartRowType(i.rowType));
+    if (tail.length === 0) {
+      const { schedule, settings } = get() as any;
+      const country = projectCountryOf(schedule) ?? newEstimateCountry(settings?.lastCountry);
+      tail.push(...importedTail(country, i18next.language).filter((i) => !isMarkupRow(i)));
+    }
     const blocks = markupBlocks(tail);
     // Below the last markup of its block; rounding and tax rows keep their place after it.
     const above = inCostPrice ? blocks.markups[blocks.costPriceRows - 1] : blocks.markups[blocks.markups.length - 1];
