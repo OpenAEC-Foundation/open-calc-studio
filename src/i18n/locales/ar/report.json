@@ -11,6 +11,8 @@
     "directieTitle": "تقدير تكاليف العميل (أعمال البناء)",
     "offerte": "عرض السعر",
     "afmetingenstaat": "جدول القياسات",
+    "standvanhetwerk": "بيان تقدّم العمل",
+    "termijnstaat": "شهادة الدفع",
     "report": "التقرير",
     "budget": "تقدير التكاليف",
     "budgetReport": "تقرير تقدير التكاليف"
@@ -57,6 +59,45 @@
     "post": "البند",
     "component": "العنصر",
     "image": "صورة"
+  },
+  "progress": {
+    "budgeted": "المقدَّر",
+    "previous": "المستخلصات السابقة",
+    "thisTerm": "هذا المستخلص",
+    "toDate": "إجمالي المنجز",
+    "share": "نسبة الإنجاز %",
+    "term": "المستخلص {{number}}",
+    "upTo": "حتى {{date}}",
+    "from": "من {{date}}",
+    "totalDirect": "الإجمالي · التكاليف المباشرة",
+    "basisDirect": "المبالغ هي قيمة العمل المنفَّذ بأسعار التقدير، بدون الإضافات.",
+    "basisContract": "المبالغ هي قيمة العمل المنفَّذ على مستوى قيمة العقد، بدون {{taxName, tax:ضريبة القيمة المضافة}}: الإضافات موزَّعة على البنود بالتناسب.",
+    "missing": "بنود ذات كميات مسجلة لم تعد موجودة في هذا التقدير: {{number}}. لا تدخل في المبالغ.",
+    "none": "لا يوجد مستخلص بعد. أنشئ مستخلصًا في التنفيذ.",
+    "noPosts": "لا يحتوي هذا التقدير على بنود بعد.",
+    "quantityDone": "الكمية المنجزة",
+    "omitted": "محذوف"
+  },
+  "certificate": {
+    "valueToDate": "قيمة الأعمال المنفذة حتى هذا المستخلص",
+    "lessPrevious": "يخصم: المستخلصات السابقة",
+    "lessRetention": "يخصم: المحتجز {{percent}}%",
+    "lessAdvance": "يخصم: استرداد الدفعة المقدمة",
+    "payableExcl": "المستحق بدون {{taxName, tax:ضريبة القيمة المضافة}}",
+    "vat": "{{taxName, tax:ضريبة القيمة المضافة}}",
+    "payableIncl": "المستحق شامل {{taxName, tax:ضريبة القيمة المضافة}}",
+    "provisional": "مؤقت، وقد تتغير المبالغ.",
+    "milestonesToDate": "المعالم الرئيسية المتحققة حتى هذا المستخلص",
+    "contractNumber": "العقد {{number}}",
+    "signContractor": "المقاول",
+    "signClient": "العميل",
+    "variations": "الأعمال الإضافية والمحذوفة، المعتمدة",
+    "contractSumAfter": "قيمة العقد بعد التغييرات",
+    "variationsToDate": "الأعمال الإضافية والمحذوفة حتى هذا المستخلص",
+    "milestones": "المعالم الرئيسية",
+    "milestoneOpen": "لم يتحقق بعد",
+    "extraWork": "أعمال إضافية",
+    "omittedWork": "أعمال محذوفة"
   },
   "measurements": {
     "count": "العدد",
@@ -114,6 +155,7 @@
     "subtotal2": "مجموع جزئي 2",
     "directCosts": "مجموع التكاليف المباشرة (سعر التكلفة)",
     "contractSumExclVat": "قيمة العقد بدون {{taxName, tax:ضريبة القيمة المضافة}}",
+    "contractSumAfterExclVat": "قيمة العقد بعد التغييرات بدون {{taxName, tax:ضريبة القيمة المضافة}}",
     "totalExclVat": "الإجمالي بدون {{taxName, tax:ضريبة القيمة المضافة}}",
     "totalInclVat": "الإجمالي شامل {{taxName, tax:ضريبة القيمة المضافة}}",
     "vatLowPct": "{{taxName, tax:ضريبة}} مخفّضة {{pct}}%",
@@ -203,6 +245,10 @@
     "listadoRecursos": "قائمة الموارد",
     "amountInWords": "يبلغ التقدير {{words}}",
     "otherResources": "موارد أخرى",
-    "resourcesTotal": "إجمالي الموارد"
+    "resourcesTotal": "إجمالي الموارد",
+    "placeDate": "{{place}}، {{date}}",
+    "signPrepared": "أعدّه",
+    "signApproved": "اعتمده",
+    "signClient": "صاحب العمل"
   }
 }

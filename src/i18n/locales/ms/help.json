@@ -12,6 +12,7 @@
   "sections": {
     "start": "Bermula",
     "estimate": "Penyediaan anggaran",
+    "execution": "Pelaksanaan",
     "files": "Fail dan pertukaran data",
     "reports": "Laporan",
     "models": "Lukisan dan model",

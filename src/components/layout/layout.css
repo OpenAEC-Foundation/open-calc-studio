@@ -233,6 +233,9 @@
   opacity: 0.3;
 }
 
+/* The place of a panel that belongs to the view: it takes part in the row as if it stood there itself. */
+.right-panel-slot { display: contents; }
+
 /* Main view */
 .main-view {
   flex: 1;

@@ -72,7 +72,7 @@
   "dependencies": {
     "@ifc-lite/geometry": "^7.6.0",
     "@ifc-lite/parser": "^9.1.0",
-    "@tauri-apps/api": "2.10.1",
+    "@tauri-apps/api": "2.11.1",
     "@tauri-apps/plugin-dialog": "^2.6.0",
     "@tauri-apps/plugin-fs": "^2.4.5",
     "@tauri-apps/plugin-opener": "^2.5.3",
@@ -80,6 +80,7 @@
     "@tauri-apps/plugin-store": "^2.4.2",
     "7z-wasm": "^1.2.0",
     "buffer": "^6.0.3",
+    "dxf-parser": "^1.1.2",
     "i18next": "^25.8.18",
     "i18next-browser-languagedetector": "^8.2.1",
     "pdfjs-dist": "6.4.299",

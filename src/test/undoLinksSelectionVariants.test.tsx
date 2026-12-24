@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { freshEstimate, run, store } from './commandsHelper';
 import { changeLanguage } from '@/i18n/config';
 import { undoHere } from '@/commands/buttons';
+import { askDeleteSheet } from '@/components/grid/deleteSheet';
 import { BranchTreeEditor } from '@/components/panels/BranchTreeEditor';
 import { useQuantityLinkSync } from '@/hooks/useQuantityLinkSync';
 
@@ -46,6 +47,35 @@ it('undo of another edit leaves a linked quantity at the value of its cell', asy
   expect(item(e).description).toBe('E');
   expect(store().subSheets.find((s) => s.id === sheet)!.cells.A1.value).toBe('20');
   expect(item(d).quantity).toBe(20);
+});
+
+it('undo of another edit leaves a linked measurement line at the value of its cell', async () => {
+  const sheet = store().addSubSheet('Maten');
+  store().setSubSheetCell(sheet, 'A1', '10');
+  const link = { source: 'spreadsheet' as const, sheetId: sheet, cellRef: 'A1', field: 'length' as const };
+  store().setMeasurementLines(d, [{ id: 'l1', description: '', count: null, length: 10, width: null, height: null, link }]);
+  store().setActiveContentTab('grid');
+  await act(async () => root.render(<Sync />));
+  expect(item(d).quantity).toBe(10);
+
+  await act(async () => { await run('row.set', { id: e, values: { description: 'E2' } }); });
+  await act(async () => { store().setSubSheetCell(sheet, 'A1', '20'); });
+  expect(item(d).quantity).toBe(20);
+
+  await act(async () => { undoHere(); });
+  expect(item(e).description).toBe('E');
+  expect(item(d).measurementLines![0].length).toBe(20);
+  expect(item(d).quantity).toBe(20);
+});
+
+it('deleting a sheet names a row of which only a measurement line is linked to it', () => {
+  const sheet = store().addSubSheet('Maten');
+  const link = { source: 'spreadsheet' as const, sheetId: sheet, cellRef: 'A1', field: 'length' as const };
+  store().setMeasurementLines(d, [{ id: 'l1', description: '', count: null, length: 10, width: null, height: null, link }]);
+  const ask = vi.spyOn(window, 'confirm').mockReturnValue(false);
+  askDeleteSheet(sheet);
+  expect(ask).toHaveBeenCalledWith(expect.stringMatching(/ D$/));
+  expect(store().subSheets.some((s) => s.id === sheet)).toBe(true);
 });
 
 it('after undo of a deleted row, the marked row is the one that commands work on', async () => {

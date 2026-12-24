@@ -4,6 +4,7 @@ import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { formatCurrency, formatNumber } from "../../utils/formatting";
 import { useMoney } from "@/hooks/useMoney";
 import { estimateTotals } from '@/services/grid/estimateTotals';
+import { contractSummary } from '@/services/execution/contractChanges';
 import { getColumnsForView } from "../grid/gridConstants";
 import { summarizeCellSelection, needsResourceTotals } from "../../services/grid/cellValue";
 import { computeHideTotalSet } from "../../services/grid/hideTotal";
@@ -214,7 +215,8 @@ export default function StatusBar() {
   const { activeRow, activeCol, schedule, setActiveBranch } = useAppStoreFields('activeRow', 'activeCol', 'schedule', 'setActiveBranch');
   const scopedItems = useVariantItems();
   const totals = useMemo(() => estimateTotals(scopedItems), [scopedItems]);
-  const grandTotal = totals.incl;
+  // With agreed extra or omitted work the same sum as in the footer of the estimate (#46).
+  const agreed = useMemo(() => contractSummary(scopedItems, schedule), [scopedItems, schedule]);
   const branchesEnabled = schedule.branchesEnabled ?? false;
   const branches = schedule.branches ?? [];
   const activeBranchId = schedule.activeBranchId;
@@ -259,8 +261,8 @@ export default function StatusBar() {
       <div className="status-bar-right">
         <SelectionSummary />
         <div className="status-item">
-          <span className="status-item-label">{totals.hasVat ? t("totalInclVat") : t("totalExclVat")}:</span>
-          <span className="status-item-value" style={{ fontWeight: 600 }}>{money(grandTotal)}</span>
+          <span className="status-item-label">{agreed ? t('execution.contractSumAfterExclVat') : totals.hasVat ? t("totalInclVat") : t("totalExclVat")}:</span>
+          <span className="status-item-value" style={{ fontWeight: 600 }}>{money(agreed ? agreed.after : totals.incl)}</span>
         </div>
         <div className="status-separator" />
         <UiZoomControl />

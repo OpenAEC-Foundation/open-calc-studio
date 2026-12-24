@@ -148,6 +148,10 @@
     "viewDirectieTitle": "تقدير تكاليف العميل — نظرة عامة لإدارة العميل",
     "viewAfmetingenstaat": "القياسات",
     "viewAfmetingenstaatTitle": "جدول القياسات — أسطر القياس لكل بند، كملحق لتقدير التكاليف",
+    "viewStandVanHetWerk": "تقدّم العمل",
+    "viewStandVanHetWerkTitle": "بيان تقدّم العمل — لكل بند ما تم تقديره وما تم تنفيذه حتى المستخلص المختار",
+    "viewTermijnstaat": "شهادة الدفع",
+    "viewTermijnstaatTitle": "شهادة الدفع — ما يدفعه العميل عن المستخلص المختار: قيمة الأعمال، المحتجز، الدفعة المقدمة وضريبة القيمة المضافة",
     "properties": "الخصائص",
     "propertiesTitle": "خصائص التقرير: إظهار/إخفاء الكميات، إبراز التغييرات",
     "logos": "الشعارات",
@@ -183,7 +187,15 @@
     "docPresupuesto": "التقدير",
     "docResumen": "ملخص التقدير",
     "docJustificacionPrecios": "تبرير الأسعار",
-    "docListadoRecursos": "قائمة الموارد"
+    "docListadoRecursos": "قائمة الموارد",
+    "propSignatures": "التوقيعات أسفل Resumen",
+    "propSignaturesHelp": "المكان والتاريخ والتوقيعات في نهاية مستند Resumen الإسباني (الملخص).",
+    "propPlaceDate": "المكان والتاريخ",
+    "propPlace": "المكان",
+    "propPrepared": "أعدّه",
+    "propApproved": "اعتمده",
+    "propClient": "صاحب العمل",
+    "propName": "الاسم"
   },
   "view": {
     "zoom": "التكبير",

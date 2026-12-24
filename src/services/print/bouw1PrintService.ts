@@ -1,3 +1,5 @@
+import type { ContractChanges } from '@/services/execution/contractChanges';
+import { contractChangeLines } from './contractChangeLines';
 import { cssPageSize, paperMm } from './paperSizes';
 import type { PageSize } from '@/state/slices/uiSlice';
 import { printFontCss } from './browserPrint';
@@ -182,6 +184,7 @@ export function buildBouw1Html(
   logoDataUrl?: string,
   ctx: ReportContext = makeReportContext(undefined, schedule.country ?? null),
   paperSize: PageSize = 'A4',
+  changes: ContractChanges | null = null,
 ): string {
   const fx = makeBouw1Fmt(ctx);
   const { t } = ctx;
@@ -243,7 +246,7 @@ export function buildBouw1Html(
   }
 
   // Summary section
-  let summaryHtml = buildSummarySection(breakdown, hasStaart, fx, items);
+  let summaryHtml = buildSummarySection(breakdown, hasStaart, fx, items, changes);
 
   const actionsHtml = includeActions
     ? `<div class="print-actions">
@@ -517,6 +520,7 @@ function buildSummarySection(
   hasStaart: boolean,
   fx: Bouw1Fmt,
   items: CostItem[] = [],
+  changes: ContractChanges | null = null,
 ): string {
   const { t } = fx;
   const fmtNLForce = fx.force;
@@ -643,7 +647,13 @@ function buildSummarySection(
         <td>${lbl('summary.totalInclVat')}</td>
         <td></td>
         <td colspan="8" class="num total-amount">${fmtNLForce(exclEind + btwHoog + btwLaag)}</td>
-      </tr>`;
+      </tr>
+      ${contractChangeLines(changes, t).map(line => `
+      <tr${line.strong ? ' class="summary-total"' : ''}>
+        <td>${esc(line.label)}</td>
+        <td></td>
+        <td colspan="8" class="num${line.strong ? ' total-amount' : ''}">${fmtNLForce(line.amount)}</td>
+      </tr>`).join('')}`;
       })()}
     </table>
   </div>`;

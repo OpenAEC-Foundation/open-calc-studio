@@ -34,6 +34,105 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   directe kosten. De Spaanse documenten blijven alleen bij Spanje en Mexico.
 - **Eigen sjablonen** (#234): bewaar een begroting als sjabloon en begin er een
   nieuwe begroting mee. Projectgegevens en koppelingen gaan niet mee.
+- **Met twee mensen in hetzelfde `.ifcx`-bestand** (#250): sloeg een collega het
+  bestand op terwijl jij het open had, dan blijven bij Opslaan die
+  wijzigingen en die van jou allebei staan. Calc meldt dat; open het bestand opnieuw
+  om die van je collega te zien. Veranderden jullie allebei hetzelfde, dan slaat Calc
+  niets op, noemt het de regels en kun je jouw versie onder een andere naam bewaren.
+  Ook `save_budget` in de MCP-server werkt zo.
+- **Meten op PDF-tekeningen** (#161, idee en eerste versie van Juan): punten van een
+  getekende lengte of oppervlakte later nog verslepen, toevoegen of weghalen
+  (**Punten bewerken** in de lijst met metingen); klikken springen naar een bestaand
+  meetpunt in de buurt; een oppervlakte als **Rechthoek** met twee hoeken; een
+  pagina een kwartslag draaien; en een hele tekening verwijderen, met vooraf hoeveel
+  begrotingsregels eraan gekoppeld zijn.
+- **IFC-elementen filteren op type en koppeling** (#161, idee van Juan): in 3D &
+  Begroting kies je een IFC-type of "Nog niet gekoppeld"; het model toont dan alleen
+  die elementen. Achter elk element staat het nummer van de regel die zijn hoeveelheid
+  gebruikt; klik erop om naar die regel te gaan. Zoeken vindt ook `#id` en GlobalId.
+- **Eigen bibliotheek als landbibliotheek** (#161): heeft een land geen eigen
+  prijsbibliotheek, zoals Spanje, dan kies je in **Kies middel** bij een eigen
+  bibliotheek *Gebruiken als landbibliotheek voor …*. Begrotingen van dat land
+  tonen dan die bibliotheek in plaats van de Engelse zonder prijzen. Het venster
+  **Kies middel** kun je nu ook verslepen, groter of kleiner maken, en de linker
+  kolom breder of smaller slepen. Idee en eerste versie van Juan.
+- **Notities groter maken** (#161): het notitieveld in het Eigenschappen-paneel
+  kun je nu aan de onderrand groter slepen, handig voor een lange omschrijving
+  van een post. Idee van Juan.
+- **Een optie in de begroting opnemen** (#161, idee en eerste versie van Juan):
+  in de variantenboom zet **Opnemen** naast een optie die optie definitief. Haar
+  rijen gaan naar main, de andere opties van dezelfde set verdwijnen met hun rijen.
+  Eén stap terug met Ctrl+Z. De boom is ook compacter, zodat de knoppen in het paneel passen.
+- **Offertes vergelijken** (#161, idee en eerste versie van Juan): in het
+  controlecentrum zet **Offertes vergelijken** offertes van onderaannemers of
+  leveranciers (BC3, Excel, CSV of een ander begrotingsbestand) naast de
+  begroting. Regels worden op code gekoppeld en elke offerte wordt geprijsd op de
+  hoeveelheden van de begroting. Je kunt één offerte als gekozen markeren en de
+  tabel downloaden als Excel of CSV. De offertes worden met het project opgeslagen.
+- **Formules typen in het rekenblad zoals in Excel** (#161, idee van Juan):
+  sleep tijdens het typen van een formule over cellen en het bereik (`A1:C3`)
+  komt in de formule, op de plek van de cursor; de cellen van een bereik
+  worden gemarkeerd. Vergeten sluithaakjes worden bij Enter aangevuld
+  (`=SUM(A1:A3` wordt `=SUM(A1:A3)`). Een nieuw blad heet in de taal van het
+  programma, bijvoorbeeld "Sheet 2" of "Hoja 2".
+- **Ondertekening onder het Resumen** (#161, idee van Juan): het Spaanse
+  Resumen eindigt nu met plaats en datum ("En Madrid, a 22 de diciembre de
+  2026") en een vak om te tekenen voor wie de begroting opstelde. In
+  **Rapportage → Eigenschappen** kies je de plaats, de namen en of er ook een
+  vak komt voor wie goedkeurt en voor de opdrachtgever. Werkt in de PDF en in
+  de afdruk vanuit de browser.
+- **Meetregels kopiëren en per regel koppelen** (#161, idee van Juan): kies regels
+  met Ctrl+klik of Shift+klik en kopieer ze met Ctrl+C of via rechtsklik; plak ze
+  bij een andere post met Ctrl+V in een meetregel, via rechtsklik op een regel of
+  via het menu van de post. Formules, vormen en eigen kolommen gaan mee. Via
+  rechtsklik koppel je ook één vak van een regel aan een PDF-meting, een
+  IFC-hoeveelheid of een cel van een werkblad: de regel toont de bron, klikken
+  opent hem, en het getal volgt als de bron verandert. "Koppeling weghalen" laat
+  het getal staan.
+- **Meten op een DXF-tekening** (#161, idee en eerste versie van Juan): de nieuwe
+  weergave **DXF-tekeningen** opent een DXF en toont per laag de totale lengte,
+  het oppervlak van gesloten vormen en het aantal blokken. Klik een laag of blok,
+  klik vormen aan of meet met de hand een lengte, oppervlak of aantal, en zet de
+  uitkomst in een post als meetregel of als hoeveelheid. DWG eerst als DXF opslaan
+  in het CAD-programma; de tekening zelf blijft alleen open tot je de app sluit.
+- **BC3-bestand eerst controleren** (#161): bij het importeren van een
+  FIEBDC-3-bestand (.bc3) toont de app eerst wat erin staat: aantal hoofdstukken,
+  posten, regels en meetregels, de opslagen, de meldingen, en het totaal van het
+  bestand naast het hier berekende totaal, met per hoofdstuk en post het verschil.
+  Pas na **Importeren** wordt het een begroting. Idee en eerste versie: Juan.
+- **Uitvoering (#46):** nieuwe weergave **Uitvoering** in de navigatie links.
+  Per termijn leg je per post vast hoe ver het werk is, als percentage,
+  hoeveelheid of bedrag, of met **meetregels** onder de post (aantal × lengte
+  × breedte × hoogte). Elke termijn is een tabblad boven de tabel; **Alle
+  termijnen** zet ze naast elkaar. De begroting zelf verandert niet. Zonder
+  ingevulde aanneemsom volgt de weergave het totaal excl. btw van de begroting.
+  - **Paneel Termijnstaat**, rechts van de tabel op de plek van Eigenschappen:
+    bovenaan wat de opdrachtgever voor de termijn betaalt, daaronder de
+    mijlpalen, het meer- en minderwerk en de berekening, van de waarde van het
+    werk via vorige termijnen, inhouding en voorschot naar het bedrag incl. btw.
+    Elk deel kun je dichtklappen, het hele paneel ook; je kunt het breder of
+    smaller slepen. Met **Vastzetten** houdt de termijn de posten, hoeveelheden,
+    prijzen en aanneemsom van die dag, ook als de begroting later verandert.
+  - **Mijlpalen:** onder het kopje **Mijlpalen** voeg je vaste delen van de
+    aanneemsom toe; zonder mijlpalen betaalt de opdrachtgever naar de stand van
+    het werk. Een mijlpaal vink je aan in de
+    termijn waarin hij bereikt is; hoort hij bij een hoofdstuk, dan zie je hoe
+    ver dat is.
+  - **Meer- en minderwerk** staat in hetzelfde paneel. Je vinkt het aan zodra
+    de opdrachtgever akkoord is; vanaf de termijn waarin die datum valt telt
+    het mee, en het bedrag ligt dan vast.
+    Meerwerk met een eigen hoofdstuk wordt naar de voortgang gerekend, een los
+    bedrag in één keer. Minderwerk wijst de post of het hoofdstuk aan dat
+    vervalt en gaat er precies één keer af, ook als de post later wijzigt of
+    verdwijnt. Posten die na de eerste vastgezette termijn zonder opdracht
+    afwijken van het contract, worden gemeld.
+  - **Rapporten** in een eigen groep **Uitvoering** op het tabblad Rapportage,
+    naast Export. **Stand werk** toont per post wat begroot en gereed is, met de
+    meetregels van de termijn, in directe kosten of op het niveau van de
+    aanneemsom, als PDF en Excel-bestand. **Termijnstaat** is het paneel op
+    papier; met **Vakken om te tekenen afdrukken** in de kaart **Contract**
+    komen er plaats, datum en twee tekenregels onder.
+  - Zes helppagina's leggen de weergave uit.
 - **Opslagen en btw bij een planning uit Open Planner Studio** (#330): een
   geïmporteerde planning (.ifc of .csv) krijgt nu de opslagregels van een nieuwe
   begroting, op 0 % en zelf in te vullen, met de btw en valuta van je land en een

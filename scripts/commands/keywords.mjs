@@ -147,4 +147,11 @@ export const keywords = {
   'workspace.openSecondScreen': ['monitor', 'companion', 'pdf', 'detach'],
   'settings.get': ['preferences', 'options', 'configuration', 'language', 'theme'],
   'settings.set': ['preferences', 'options', 'configuration', 'language', 'theme', 'dark mode', 'number format', 'autosave'],
+  'variant.incorporate': ['adopt', 'accept', 'merge', 'alternative', 'scenario', 'choose'],
+  'term.list': ['progress', 'billing', 'invoice', 'instalment', 'execution', 'payment'],
+  'term.get': ['progress', 'billing', 'invoice', 'instalment', 'execution', 'statement'],
+  'term.add': ['progress', 'billing', 'invoice', 'instalment', 'execution', 'create'],
+  'term.set': ['progress', 'billing', 'instalment', 'execution', 'rename', 'edit', 'dates'],
+  'term.fill': ['progress', 'billing', 'instalment', 'execution', 'percentage', 'done', 'complete'],
+  'term.remove': ['progress', 'billing', 'invoice', 'instalment', 'execution', 'delete'],
 };

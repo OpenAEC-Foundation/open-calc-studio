@@ -115,6 +115,27 @@
     },
     "plannerTitle": "Importado do Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Verificar ficheiro BC3",
+    "chapters": "Capítulos",
+    "posts": "Itens",
+    "resources": "Linhas de recursos",
+    "measurementLines": "Linhas de medição",
+    "indirect": "Custos indiretos",
+    "fileAmount": "No ficheiro",
+    "calculatedAmount": "Calculado",
+    "difference": "Diferença",
+    "basis": "Valores em {{currency}}, sem acréscimos nem impostos. Um traço: o ficheiro não indica valor ou não é comparável.",
+    "indirectNote": "Os {{percent}}% de custos indiretos foram adicionados a cada item como linha. Os valores dos itens no ficheiro não os incluem; por isso só os capítulos são comparados.",
+    "warnings": "Avisos ({{n}})",
+    "onlyDifferences": "Mostrar só diferenças ({{n}})",
+    "row": "Capítulo ou item",
+    "noDifferences": "Sem diferenças.",
+    "previous": "Anterior",
+    "next": "Seguinte",
+    "page": "Página {{page}} de {{total}}",
+    "import": "Importar"
+  },
   "costRecipe": {
     "title": "Receita de custo",
     "recipes": "Receitas",

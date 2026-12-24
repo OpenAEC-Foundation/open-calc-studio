@@ -11,6 +11,8 @@
     "directieTitle": "Troškovnik za naručitelja (građevinski radovi)",
     "offerte": "Ponuda",
     "afmetingenstaat": "Izmjera",
+    "standvanhetwerk": "Stanje radova",
+    "termijnstaat": "Privremena situacija",
     "report": "Izvještaj",
     "budget": "Troškovnik",
     "budgetReport": "Izvještaj troškovnika"
@@ -57,6 +59,45 @@
     "post": "Stavka",
     "component": "Građevni element",
     "image": "Slika"
+  },
+  "progress": {
+    "budgeted": "Po troškovniku",
+    "previous": "Prethodne situacije",
+    "thisTerm": "Ova situacija",
+    "toDate": "Ukupno izvedeno",
+    "share": "% gotovo",
+    "term": "Situacija {{number}}",
+    "upTo": "do {{date}}",
+    "from": "od {{date}}",
+    "totalDirect": "Ukupno · Izravni troškovi",
+    "basisDirect": "Iznosi su vrijednost izvedenih radova po cijenama iz troškovnika, bez dodataka.",
+    "basisContract": "Iznosi su vrijednost izvedenih radova na razini ugovorene cijene, bez {{taxName, tax:PDV}}-a: dodaci su razmjerno raspoređeni po stavkama.",
+    "missing": "Stavke s upisanim količinama kojih više nema u ovom troškovniku: {{number}}. Ne ulaze u iznose.",
+    "none": "Još nema nijedne situacije. Izradite je u dijelu Izvođenje.",
+    "noPosts": "Ovaj troškovnik još nema stavke.",
+    "quantityDone": "Izvedena kol.",
+    "omitted": "otpalo"
+  },
+  "certificate": {
+    "valueToDate": "Vrijednost radova zaključno s ovom situacijom",
+    "lessPrevious": "Odbitak: prethodne situacije",
+    "lessRetention": "Odbitak: zadržano {{percent}} %",
+    "lessAdvance": "Odbitak: obračun predujma",
+    "payableExcl": "Za plaćanje bez {{taxName, tax:PDV}}-a",
+    "vat": "{{taxName, tax:PDV}}",
+    "payableIncl": "Za plaćanje s {{taxName, tax:PDV}}-om",
+    "provisional": "Nacrt, iznosi se još mogu promijeniti.",
+    "milestonesToDate": "Postignute prekretnice zaključno s ovom situacijom",
+    "contractNumber": "Ugovor {{number}}",
+    "signContractor": "Izvođač",
+    "signClient": "Naručitelj",
+    "variations": "Višak i manjak radova, dogovoreno",
+    "contractSumAfter": "Ugovorena cijena nakon izmjena",
+    "variationsToDate": "Višak i manjak radova zaključno s ovom situacijom",
+    "milestones": "Prekretnice",
+    "milestoneOpen": "još nije dosegnuto",
+    "extraWork": "Višak radova",
+    "omittedWork": "Manjak radova"
   },
   "measurements": {
     "count": "Kom.",
@@ -114,6 +155,7 @@
     "subtotal2": "Međuzbroj 2",
     "directCosts": "Međuzbroj izravnih troškova (cijena koštanja)",
     "contractSumExclVat": "Ugovorena cijena bez {{taxName, tax:PDV}}-a",
+    "contractSumAfterExclVat": "Ugovorena cijena nakon izmjena bez {{taxName, tax:PDV}}-a",
     "totalExclVat": "Ukupno bez {{taxName, tax:PDV}}-a",
     "totalInclVat": "Ukupno s {{taxName, tax:PDV}}-om",
     "vatLowPct": "{{taxName, tax:PDV}} snižen {{pct}} %",
@@ -203,6 +245,10 @@
     "listadoRecursos": "Popis resursa",
     "amountInWords": "Troškovnik iznosi {{words}}",
     "otherResources": "Ostali resursi",
-    "resourcesTotal": "Ukupno resursi"
+    "resourcesTotal": "Ukupno resursi",
+    "placeDate": "U {{place}}, {{date}}",
+    "signPrepared": "Izradio",
+    "signApproved": "Odobrio",
+    "signClient": "Naručitelj"
   }
 }

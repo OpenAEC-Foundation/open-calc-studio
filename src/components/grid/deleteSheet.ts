@@ -16,7 +16,8 @@ export function askDeleteSheet(id: string): void {
   const sheet = subSheets.find((ss) => ss.id === id);
   if (!sheet) return;
   const linked = items
-    .filter(({ quantityLink: link }) => link?.source === 'spreadsheet' && link.sheetId === id)
+    .filter(({ quantityLink, measurementLines }) => [quantityLink, ...(measurementLines ?? []).map((line) => line.link)]
+      .some((link) => link?.source === 'spreadsheet' && link.sheetId === id))
     .map((item) => [item.nr || item.code, item.description.split('\n')[0].slice(0, 60)].filter(Boolean).join(' '));
   const filled = Object.values(sheet.cells).some((cell) => String(cell.value ?? '') !== '');
   const more = linked.length > NAMED ? [`… (+${linked.length - NAMED})`] : [];

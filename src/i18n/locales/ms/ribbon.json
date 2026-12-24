@@ -144,6 +144,10 @@
     "viewDirectieTitle": "Anggaran klien — gambaran keseluruhan untuk pengurusan klien",
     "viewAfmetingenstaat": "Ukuran",
     "viewAfmetingenstaatTitle": "Buku ukuran — baris pengukuran setiap item, sebagai lampiran anggaran",
+    "viewStandVanHetWerk": "Kemajuan",
+    "viewStandVanHetWerkTitle": "Penyata kemajuan kerja — bagi setiap item, apa yang dianggarkan dan apa yang telah dilaksanakan sehingga bayaran yang dipilih",
+    "viewTermijnstaat": "Sijil bayaran",
+    "viewTermijnstaatTitle": "Sijil bayaran — apa yang dibayar oleh klien bagi bayaran yang dipilih: nilai kerja, wang tahanan, bayaran pendahuluan dan SST",
     "properties": "Sifat",
     "propertiesTitle": "Sifat laporan: kuantiti hidup/mati, serlahan perubahan",
     "logos": "Logo",
@@ -179,7 +183,15 @@
     "docPresupuesto": "Anggaran",
     "docResumen": "Ringkasan anggaran",
     "docJustificacionPrecios": "Justifikasi harga",
-    "docListadoRecursos": "Senarai sumber"
+    "docListadoRecursos": "Senarai sumber",
+    "propSignatures": "Tandatangan di bawah Resumen",
+    "propSignaturesHelp": "Tempat, tarikh dan tandatangan di hujung dokumen Sepanyol Resumen (ringkasan).",
+    "propPlaceDate": "Tempat dan tarikh",
+    "propPlace": "Tempat",
+    "propPrepared": "Disediakan oleh",
+    "propApproved": "Diluluskan oleh",
+    "propClient": "Klien",
+    "propName": "Nama"
   },
   "view": {
     "zoom": "Zum",

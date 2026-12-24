@@ -182,12 +182,22 @@ describe('elke weg naar een bestand (#235)', () => {
     expect(ifcxToProject(after)!.schedule.projectInfo!.architect).toBe('Nieuwe naam');
   });
 
-  it('Opslaan weigert als een ander programma de begroting zelf veranderde', async () => {
+  it('Opslaan houdt wat iemand anders intussen in de begroting veranderde (#250)', async () => {
     openProjectJson(ownFile(), 'a', PATH);
     store().setProjectInfo({ ...store().projectInfo, architect: 'Nieuwe naam' });
-    const other = edit(ownFile(), (p) => { p.companyInfo.phone = '020'; });
+    m.files.set(PATH, edit(ownFile(), (p) => { p.companyInfo.phone = '020'; }));
+    await saveToDisk();
+    const after = ifcxToProject(m.files.get(PATH)!)!;
+    expect(after.companyInfo!.phone).toBe('020');
+    expect(after.schedule.projectInfo!.architect).toBe('Nieuwe naam');
+  });
+
+  it('Opslaan weigert als iemand anders hetzelfde veld veranderde (#250)', async () => {
+    openProjectJson(ownFile(), 'a', PATH);
+    store().setProjectInfo({ ...store().projectInfo, architect: 'Nieuwe naam' });
+    const other = edit(ownFile(), (p) => { p.schedule.projectInfo!.architect = 'Andere naam'; });
     m.files.set(PATH, other);
-    await expect(saveToDisk()).rejects.toThrow(/another program|ander programma/);
+    await expect(saveToDisk()).rejects.toThrow(/someone else|iemand anders/);
     expect(m.files.get(PATH)).toBe(other);
   });
 

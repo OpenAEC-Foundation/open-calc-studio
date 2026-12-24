@@ -9,7 +9,7 @@ Reports turn your estimate into documents for others: a contract sum for the cli
 
 ## Choose a report
 
-On the **Reports** tab, in the **Reporting** group, click the report you need. The report opens on screen, and **Reports** in the menu on the left takes you back to it.
+On the **Reports** tab, in the **Reporting** group, click the report you need. **Progress** and **Certificate** are in the **Execution** group, next to **Export**. The report opens on screen, and **Reports** in the menu on the left takes you back to it.
 
 | Report | What it shows |
 | --- | --- |
@@ -21,8 +21,12 @@ On the **Reports** tab, in the **Reporting** group, click the report you need. T
 | **Bouw 1** and **Bouw 2** | Two fixed output layouts |
 | **Client budget** | An overview for the client's management |
 | **Measurements** | The measurement lines of each item, as an appendix to the estimate |
+| **Progress** | The state of the work for one term: per item what was estimated, the quantity done and what is done in previous terms, in this term and in total, with the measurement lines of the term |
+| **Certificate** | What the client pays for one term: value of the work, previous terms, retention, advance and VAT |
 
 When the estimate has variants, the report shows only the chosen variant. See [Variants](help:variants).
+
+**Progress** and **Certificate** are about one term from [Terms: how far the work is](help:execution). In the bar above the report you choose the term. For **Progress**, tick **At contract sum level** to show the amounts with the markups instead of in direct costs; with that report open, **Excel Export** saves it as an Excel file with the same lines and amounts. The lines of the certificate are explained in [Reports for the client in Execution](help:execution-certificate).
 
 ### Project documents
 

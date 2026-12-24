@@ -44,6 +44,7 @@ export const VIEW_TOPICS: Record<ContentTab, string | undefined> = {
   wizard: 'calculation-wizard',
   urenstaart: 'hours-and-markups',
   rapport: 'reports',
+  uitvoering: 'execution',
   // The IFC view shows the IFC file the estimate exports to.
   ifc: 'export',
   // The quotation view is hidden and has no help topic yet.
@@ -51,6 +52,8 @@ export const VIEW_TOPICS: Record<ContentTab, string | undefined> = {
   spreadsheet: 'spreadsheet',
   viewer3d: 'ifc',
   pdf: 'pdf',
+  // DXF drawings are measured like PDF drawings; no own help topic yet.
+  cad: 'pdf',
 };
 
 const DIALOG = '[role="dialog"], [role="alertdialog"], .modal-dialog';

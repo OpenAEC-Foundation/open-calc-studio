@@ -315,16 +315,27 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
     clearSelection();
   }, [doCopy, clearSelection]);
 
-  // Extract cell refs from current formula being edited
-  const formulaRefs: string[] = (() => {
+  // Verwijzingen in de formule die je typt: losse cellen (A1, $B$2) en
+  // bereiken (A1:C3). Tekst tussen aanhalingstekens telt niet mee.
+  const formulaRefs = useMemo(() => {
     if (!editing || !editValue.startsWith('=')) return [];
-    const matches = editValue.slice(1).match(/\b([A-Z]+\d+)\b/gi);
-    return matches ? matches.map(m => m.toUpperCase()) : [];
-  })();
+    const matches = editValue.slice(1).replace(/"(?:[^"]|"")*"?/g, '')
+      .match(/(?<![A-Z0-9_$])\$?[A-Z]+\$?\d+(?::\$?[A-Z]+\$?\d+)?(?![A-Z0-9_(])/gi) ?? [];
+    return matches.map((m) => {
+      const [a, b = a] = m.replace(/\$/g, '').toUpperCase().split(':');
+      const start = parseRef(a);
+      const end = parseRef(b);
+      return {
+        minCol: Math.min(start.colIdx, end.colIdx), maxCol: Math.max(start.colIdx, end.colIdx),
+        minRow: Math.min(start.row, end.row), maxRow: Math.max(start.row, end.row),
+      };
+    });
+  }, [editing, editValue]);
 
-  // Get the highlight color for a cell if it's referenced in the formula
+  // Kleur van een cel die in de formule staat, ook als hij binnen een bereik valt.
   const getRefColor = (cellRef: string): string | null => {
-    const idx = formulaRefs.indexOf(cellRef.toUpperCase());
+    const { colIdx, row } = parseRef(cellRef);
+    const idx = formulaRefs.findIndex((r) => colIdx >= r.minCol && colIdx <= r.maxCol && row >= r.minRow && row <= r.maxRow);
     return idx >= 0 ? REF_COLORS[idx % REF_COLORS.length] : null;
   };
 
@@ -383,12 +394,39 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
     return () => document.removeEventListener('spreadsheet-action', handler);
   }, [currency, toggleFlag, formatSelection]);
 
-  // Klik op een cel terwijl je een formule typt: de verwijzing komt in de formule.
-  const insertRefIntoFormula = useCallback((cellRef: string) => {
-    const lastChar = editValue.slice(-1);
-    // Na een operator, haakje of dubbele punt (SUM(A1:) direct erachter; anders optellen.
-    changeEdit('=+-*/(:'.includes(lastChar) ? editValue + cellRef : `${editValue}+${cellRef}`);
-  }, [editValue, changeEdit]);
+  // Klik of sleep over cellen terwijl je een formule typt: de verwijzing
+  // (A1) of het bereik (A1:C3) komt op de plek van de cursor in de formule,
+  // zoals in Excel en LibreOffice (#161).
+  const refPickRef = useRef<{ anchor: string; prefix: string; suffix: string } | null>(null);
+
+  const placeFormulaRef = useCallback((cellRef: string) => {
+    const pick = refPickRef.current;
+    if (!pick) return;
+    const a = parseRef(pick.anchor);
+    const b = parseRef(cellRef);
+    const first = `${colLabel(Math.min(a.colIdx, b.colIdx))}${Math.min(a.row, b.row)}`;
+    const last = `${colLabel(Math.max(a.colIdx, b.colIdx))}${Math.max(a.row, b.row)}`;
+    const ref = first === last ? first : `${first}:${last}`;
+    changeEdit(pick.prefix + ref + pick.suffix);
+    const input = editSource === 'bar' ? barRef.current : inputRef.current;
+    const caret = pick.prefix.length + ref.length;
+    requestAnimationFrame(() => input?.setSelectionRange(caret, caret));
+  }, [changeEdit, editSource]);
+
+  const startFormulaRefPick = useCallback((cellRef: string) => {
+    const input = editSource === 'bar' ? barRef.current : inputRef.current;
+    const value = editRef.current?.value ?? editValue;
+    // Zonder bekende cursor: achteraan. Nooit vóór het '='-teken.
+    const start = Math.max(1, Math.min(input?.selectionStart ?? value.length, value.length));
+    const end = Math.max(start, Math.min(input?.selectionEnd ?? start, value.length));
+    const before = value.slice(0, start);
+    const suffix = value.slice(end);
+    // Staat er al een getal, verwijzing of ')' vóór de cursor, dan optellen;
+    // na een operator, '(' of ':' komt de verwijzing er direct achter.
+    const prefix = /[\w$)]$/.test(before.trimEnd()) ? `${before}+` : before;
+    refPickRef.current = { anchor: cellRef, prefix, suffix };
+    placeFormulaRef(cellRef);
+  }, [editSource, editValue, placeFormulaRef]);
 
   const moveTo = useCallback((colIdx: number, row: number) => {
     setActiveCell(`${colLabel(clampCol(colIdx))}${clampRow(row)}`);
@@ -727,6 +765,8 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
                           if (pickingRef) {
                             // Formule: de cursor blijft in het invoerveld, de klik voegt de verwijzing in.
                             e.preventDefault();
+                            setIsDragging(false);
+                            startFormulaRefPick(cellRef);
                             return;
                           }
                           if (editing) {
@@ -743,16 +783,16 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
                           }
                           focusGrid();
                         }}
-                        onMouseEnter={() => {
-                          if (isDragging) {
+                        onMouseEnter={(e) => {
+                          // Een formule-verwijzing kiezen gaat voor het slepen van een selectie.
+                          if (pickingRef && refPickRef.current && (e.buttons & 1)) {
+                            placeFormulaRef(cellRef);
+                          } else if (isDragging) {
                             setSelectionEnd(cellRef);
                           }
                         }}
                         onMouseUp={() => {
                           setIsDragging(false);
-                        }}
-                        onClick={() => {
-                          if (pickingRef) insertRefIntoFormula(cellRef);
                         }}
                         onDoubleClick={() => {
                           if (editing) return;

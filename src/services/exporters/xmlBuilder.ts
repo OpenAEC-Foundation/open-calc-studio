@@ -58,10 +58,6 @@ function escapeAttr(s: string): string {
   return escapeXml(s).replace(/\n/g, '&#10;').replace(/\r/g, '&#13;').replace(/\t/g, '&#9;');
 }
 
-export function formatDutch(n: number, decimals = 2): string {
-  return n.toFixed(decimals).replace('.', ',');
-}
-
 /**
  * Getal met Nederlandse komma, minstens `minDecimals` en hoogstens
  * `maxDecimals` decimalen; nullen achteraan vallen weg. Zo blijft 15,50 er

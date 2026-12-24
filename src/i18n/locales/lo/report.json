@@ -11,6 +11,8 @@
     "directieTitle": "ການປະເມີນງົບປະມານເຈົ້າຂອງໂຄງການ (ວຽກກໍ່ສ້າງ)",
     "offerte": "ໃບສະເໜີລາຄາ",
     "afmetingenstaat": "ບັນຊີການວັດແທກ",
+    "standvanhetwerk": "ລາຍງານຄວາມຄືບໜ້າຂອງວຽກ",
+    "termijnstaat": "ໃບເບີກງວດງານ",
     "report": "ບົດລາຍງານ",
     "budget": "ງົບປະມານ",
     "budgetReport": "ບົດລາຍງານງົບປະມານ"
@@ -57,6 +59,45 @@
     "post": "ລາຍການ",
     "component": "ອົງປະກອບ",
     "image": "ຮູບພາບ"
+  },
+  "progress": {
+    "budgeted": "ຄາດຄະເນ",
+    "previous": "ງວດກ່ອນໜ້າ",
+    "thisTerm": "ງວດນີ້",
+    "toDate": "ສຳເລັດທັງໝົດ",
+    "share": "% ຄວາມຄືບໜ້າ",
+    "term": "ງວດທີ {{number}}",
+    "upTo": "ຮອດ {{date}}",
+    "from": "ຕັ້ງແຕ່ {{date}}",
+    "totalDirect": "ລວມ · ຕົ້ນທຶນກົງ",
+    "basisDirect": "ຈຳນວນເງິນແມ່ນມູນຄ່າຂອງວຽກທີ່ເຮັດແລ້ວຕາມລາຄາຄາດຄະເນ, ບໍ່ລວມຄ່າໃຊ້ຈ່າຍສ່ວນເພີ່ມເຕີມ.",
+    "basisContract": "ຈຳນວນເງິນແມ່ນມູນຄ່າຂອງວຽກທີ່ເຮັດແລ້ວໃນລະດັບມູນຄ່າສັນຍາ, ບໍ່ລວມ {{taxName, tax:ອມພ.}}: ຄ່າໃຊ້ຈ່າຍສ່ວນເພີ່ມເຕີມຖືກແບ່ງໃຫ້ແຕ່ລະລາຍການຕາມອັດຕາສ່ວນ.",
+    "missing": "{{number}} ລາຍການທີ່ມີປະລິມານບັນທຶກໄວ້ ບໍ່ມີໃນການຄາດຄະເນນີ້ແລ້ວ ແລະ ບໍ່ຖືກນັບໃນຈຳນວນເງິນ.",
+    "none": "ຍັງບໍ່ມີງວດ. ສ້າງງວດໃນໜ້າ ການດຳເນີນງານ.",
+    "noPosts": "ການຄາດຄະເນນີ້ຍັງບໍ່ມີລາຍການ.",
+    "quantityDone": "ຈຳນວນສຳເລັດ",
+    "omitted": "ຕັດອອກແລ້ວ"
+  },
+  "certificate": {
+    "valueToDate": "ມູນຄ່າວຽກສະສົມຮອດງວດນີ້",
+    "lessPrevious": "ຫັກ: ງວດກ່ອນໜ້າ",
+    "lessRetention": "ຫັກ: ເງິນຄ້ຳປະກັນ {{percent}}%",
+    "lessAdvance": "ຫັກ: ຄືນເງິນລ່ວງໜ້າ",
+    "payableExcl": "ຍອດທີ່ຕ້ອງຈ່າຍບໍ່ລວມ{{taxName, tax:ອາກອນ}}",
+    "vat": "{{taxName, tax:ອາກອນ}}",
+    "payableIncl": "ຍອດທີ່ຕ້ອງຈ່າຍລວມ{{taxName, tax:ອາກອນ}}",
+    "provisional": "ຊົ່ວຄາວ, ຈຳນວນເງິນຍັງອາດປ່ຽນແປງໄດ້.",
+    "milestonesToDate": "ຫຼັກໝາຍທີ່ບັນລຸຮອດງວດນີ້",
+    "contractNumber": "ສັນຍາ {{number}}",
+    "signContractor": "ຜູ້ຮັບເໝົາ",
+    "signClient": "ລູກຄ້າ",
+    "variations": "ວຽກເພີ່ມ ແລະ ວຽກຫຼຸດ, ຕົກລົງແລ້ວ",
+    "contractSumAfter": "ມູນຄ່າສັນຍາຫຼັງການປ່ຽນແປງ",
+    "variationsToDate": "ວຽກເພີ່ມ ແລະ ວຽກຫຼຸດສະສົມຮອດງວດນີ້",
+    "milestones": "ຫຼັກໝາຍ",
+    "milestoneOpen": "ຍັງບໍ່ທັນບັນລຸ",
+    "extraWork": "ວຽກເພີ່ມ",
+    "omittedWork": "ວຽກຫຼຸດ"
   },
   "measurements": {
     "count": "ຈຳນວນ",
@@ -114,6 +155,7 @@
     "subtotal2": "ລວມຍ່ອຍ 2",
     "directCosts": "ລວມຍ່ອຍຕົ້ນທຶນໂດຍກົງ (ລາຄາຕົ້ນທຶນ)",
     "contractSumExclVat": "ມູນຄ່າສັນຍາບໍ່ລວມ{{taxName, tax:ອາກອນ}}",
+    "contractSumAfterExclVat": "ມູນຄ່າສັນຍາຫຼັງການປ່ຽນແປງບໍ່ລວມ{{taxName, tax:ອາກອນ}}",
     "totalExclVat": "ຍອດລວມບໍ່ລວມ{{taxName, tax:ອາກອນ}}",
     "totalInclVat": "ຍອດລວມລວມ{{taxName, tax:ອາກອນ}}",
     "vatLowPct": "{{taxName, tax:ອາກອນ}}ອັດຕາຕ່ຳ {{pct}}%",
@@ -203,6 +245,10 @@
     "listadoRecursos": "ລາຍການຊັບພະຍາກອນ",
     "amountInWords": "ການປະເມີນລາຄາເປັນຈຳນວນ {{words}}",
     "otherResources": "ຊັບພະຍາກອນອື່ນໆ",
-    "resourcesTotal": "ຊັບພະຍາກອນທັງໝົດ"
+    "resourcesTotal": "ຊັບພະຍາກອນທັງໝົດ",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "ຜູ້ກະກຽມ",
+    "signApproved": "ຜູ້ອະນຸມັດ",
+    "signClient": "ລູກຄ້າ"
   }
 }

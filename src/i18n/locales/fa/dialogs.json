@@ -115,6 +115,27 @@
     },
     "plannerTitle": "وارد شده از Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "بررسی فایل BC3",
+    "chapters": "فصل‌ها",
+    "posts": "آیتم‌ها",
+    "resources": "ردیف‌های منابع",
+    "measurementLines": "ردیف‌های متره",
+    "indirect": "هزینه‌های غیرمستقیم",
+    "fileAmount": "در فایل",
+    "calculatedAmount": "محاسبه‌شده",
+    "difference": "اختلاف",
+    "basis": "مبالغ به {{currency}}، بدون اضافات و مالیات. خط تیره: فایل مبلغی نمی‌دهد یا قابل مقایسه نیست.",
+    "indirectNote": "هزینه‌های غیرمستقیم {{percent}}٪ به‌صورت یک ردیف به هر آیتم افزوده شد. مبالغ آیتم‌ها در فایل آن را ندارند، پس فقط فصل‌ها مقایسه می‌شوند.",
+    "warnings": "یادداشت‌ها ({{n}})",
+    "onlyDifferences": "فقط اختلاف‌ها ({{n}})",
+    "row": "فصل یا آیتم",
+    "noDifferences": "اختلافی نیست.",
+    "previous": "قبلی",
+    "next": "بعدی",
+    "page": "صفحه {{page}} از {{total}}",
+    "import": "وارد کردن"
+  },
   "costRecipe": {
     "title": "دستور هزینه",
     "recipes": "دستورها",

@@ -1,5 +1,7 @@
 import type { IfcxSource } from '@/types/costModel';
-import { fileToWrite, isIfcxPath } from '@/services/ifcx/ifcxFile';
+import { uiText } from '@/i18n/uiText';
+import { isIfcxPath } from '@/services/ifcx/ifcxFile';
+import { fileToSave } from '@/services/ifcx/sharedSave';
 /**
  * Native file operations via Tauri plugins.
  * All imports are dynamic so the module loads safely in browser mode.
@@ -142,8 +144,9 @@ async function textOnDisk(path: string): Promise<string | undefined> {
  * Show native save dialog and write content. Returns saved path or null if cancelled.
  * `defaultPath` is a full path or a bare file name, with its extension (see
  * `toIfcCalcPath`): nothing is added to it here. `onSaved` gets the IFCX file to keep with the document.
+ * `openedPath` is the file the document is from: what someone else saved in that one counts (#250).
  */
-export async function saveFileAsNative(content: string, defaultPath: string, onSaved?: (source: IfcxSource | undefined) => void): Promise<string | null> {
+export async function saveFileAsNative(content: string, defaultPath: string, onSaved?: (source: IfcxSource | undefined) => void, openedPath?: string | null): Promise<string | null> {
   await loadTauriApis();
   if (!_dialog || !_fs) return null;
   const filePath = await _dialog.save({
@@ -153,23 +156,34 @@ export async function saveFileAsNative(content: string, defaultPath: string, onS
   if (!filePath) return null;
   const { invoke } = await import('@tauri-apps/api/core');
   // Een ander bestand dat de gebruiker wil vervangen, telt niet mee; hetzelfde bestand wel.
-  const file = fileToWrite(filePath, content, filePath === defaultPath ? await textOnDisk(filePath) : undefined);
+  const file = await fileToSave(filePath, content, filePath === openedPath ? await textOnDisk(filePath) : undefined);
   await invoke('save_project_atomic', { path: filePath, content: file.content });
   onSaved?.(file.ifcxSource);
+  if (file.merged) await showMerged(filePath);
   return filePath;
 }
 
 /**
  * Write the project JSON directly to a known path (no dialog); a `.ifcx` path gets IFCX. `replaces`: another file
- * than the one the project is from, so what it holds now does not count.
+ * than the one the project is from, so what it holds now does not count. The answer is true when someone else
+ * changed the estimate in the file too: both are in it now, but the screen does not show theirs yet (#250).
  */
-export async function saveFileToPath(path: string, content: string, onSaved?: (source: IfcxSource | undefined) => void, replaces = false): Promise<void> {
+export async function saveFileToPath(path: string, content: string, onSaved?: (source: IfcxSource | undefined) => void, replaces = false): Promise<boolean> {
   await loadTauriApis();
   if (!_fs) throw new Error('File system not available in browser mode');
   const { invoke } = await import('@tauri-apps/api/core');
-  const file = fileToWrite(path, content, replaces ? undefined : await textOnDisk(path));
+  const file = await fileToSave(path, content, replaces ? undefined : await textOnDisk(path));
   await invoke('save_project_atomic', { path, content: file.content });
   onSaved?.(file.ifcxSource);
+  return !!file.merged;
+}
+
+/** Tell that the file also holds changes of someone else, which are not on the screen. */
+export async function showMerged(path: string): Promise<void> {
+  const message = uiText('files.ifcxMerged', 'Someone else changed {{name}} too. Their changes and yours are both saved; open the file again to see theirs.', { name: path.split(/[\\/]/).pop() ?? path });
+  await loadTauriApis();
+  if (_dialog) await _dialog.message(message, { title: 'Open Calc Studio', kind: 'info' });
+  else window.alert(message);
 }
 
 /** Show an error message dialog. */

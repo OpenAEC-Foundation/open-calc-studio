@@ -7,7 +7,7 @@ import { getSiteHost, observeSiteHost, hostRecentPath, type SiteHost } from './s
 import { openHostedFile } from './services/file/hostFileActions';
 import { PLATFORM_BUILD } from './services/buildFlags';
 import { localStore } from '@/utils/browserStorage';
-import { lazy, Suspense, useState, useEffect, useRef, useCallback } from "react";
+import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import TitleBar from "./components/layout/TitleBar";
 import { WorkspaceNavigation } from './components/layout/WorkspaceNavigation';
@@ -32,6 +32,7 @@ import { IfcPreview } from "./components/report/IfcPreview";
 import { OfferteView } from "./components/offerte/OfferteView";
 import { SchedulePanel } from "./components/panels/SchedulePanel";
 import { PropertiesPanel } from "./components/panels/PropertiesPanel";
+import { SidePanelContext } from "./components/layout/sidePanelSlot";
 import { ResourcePicker } from "./components/library/ResourcePicker";
 import { SpreadsheetReturnBar, SubSheetTabBar } from "./components/grid/SubSheetTabBar";
 import WizardModal from "./components/wizard/WizardModal";
@@ -47,9 +48,11 @@ const HelpTour = lazy(() => import("./components/help/HelpTour"));
 const WelcomeDialog = lazy(() => import("./components/help/WelcomeDialog"));
 const HelpTutorial = lazy(loadHelpTutorial);
 const PdfViewer = lazy(() => import("./components/viewers/PdfViewer").then(m => ({ default: m.PdfViewer })));
+const DxfViewer = lazy(() => import("./components/viewers/DxfViewer").then(m => ({ default: m.DxfViewer })));
 import { StartSidebar } from "./components/welcome/StartSidebar";
 import "./components/welcome/StartSidebar.css";
 import { UrenStaartView } from "./components/grid/WpCalcBottomPanel";
+import { ExecutionView } from "./components/execution/ExecutionView";
 import { useQuantityLinkSync } from "./hooks/useQuantityLinkSync";
 import { useAppStore, useAppStoreFields } from "./state/appStore";
 import { deserializeProject } from "./services/file/fileService";
@@ -475,6 +478,12 @@ function App() {
   const setRightPanelWidth = useAppStore(s => s.setRightPanelWidth);
   const rightPanelOpen = showPropertiesPanel;
   const setRightPanelOpen = (open: boolean) => useAppStore.setState({ showPropertiesPanel: open });
+  // In Uitvoering staat de termijnstaat op de plek van Eigenschappen (issue #46): dat paneel gaat over een regel van de begroting.
+  const ownSidePanel = activeContentTab === 'uitvoering';
+  const [sidePanelElement, setSidePanelElement] = useState<HTMLElement | null>(null);
+  const [sidePanelWidth, setSidePanelWidth] = useState(0);
+  const sidePanelSlot = useMemo(() => ({ element: sidePanelElement, onWidth: setSidePanelWidth }), [sidePanelElement]);
+  const rightInset = ownSidePanel ? sidePanelWidth : rightPanelOpen ? rightPanelWidth : 0;
   const isRightResizing = useRef(false);
 
   useEffect(() => {
@@ -664,10 +673,12 @@ function App() {
               {activeContentTab === 'wizard' && <CalculationWizard />}
               {activeContentTab === 'urenstaart' && <UrenStaartView />}
               {activeContentTab === 'rapport' && <ReportPreview />}
+              {activeContentTab === 'uitvoering' && <SidePanelContext.Provider value={sidePanelSlot}><ExecutionView /></SidePanelContext.Provider>}
               {activeContentTab === 'ifc' && <IfcPreview />}
               {activeContentTab === 'offerte' && <OfferteView />}
               {activeContentTab === 'viewer3d' && <Suspense fallback={<div role="status">…</div>}><ThreeDViewer /></Suspense>}
               {activeContentTab === 'pdf' && <Suspense fallback={<div role="status">…</div>}><PdfViewer /></Suspense>}
+              {activeContentTab === 'cad' && <Suspense fallback={<div role="status">…</div>}><DxfViewer /></Suspense>}
             </>
           )}
           {/* Bottom tab bar: Begroting + Blad N + "+" — shown on grid & spreadsheet views */}
@@ -675,8 +686,9 @@ function App() {
           </div>
         </main>
 
-        {/* Right panel — Properties */}
-        {!rightPanelOpen && (
+        {/* Right panel — Properties, or the panel of the view itself */}
+        {ownSidePanel && <div className="right-panel-slot" ref={setSidePanelElement} />}
+        {!ownSidePanel && !rightPanelOpen && (
           <button
             className="right-panel-collapsed-tab"
             onClick={() => setRightPanelOpen(true)}
@@ -685,7 +697,7 @@ function App() {
             <span>{t("properties")}</span>
           </button>
         )}
-        {rightPanelOpen && (
+        {!ownSidePanel && rightPanelOpen && (
           <aside className="right-panel" style={{ width: rightPanelWidth }}>
             <div className="right-panel-resize" onMouseDown={handleRightResizeMouseDown} />
             <div className="right-panel-toolbar">
@@ -716,7 +728,7 @@ function App() {
           data-help-topic="assistant"
           onClick={() => useAppStore.getState().toggleChatPanel()}
           title={t('app.chatAssistant')}
-          style={{ right: rightPanelOpen ? rightPanelWidth + 20 : 20 }}
+          style={{ right: rightInset + 20 }}
         >
           💬
         </button>

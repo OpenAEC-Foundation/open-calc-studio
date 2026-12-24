@@ -12,6 +12,7 @@
   "sections": {
     "start": "Başlarken",
     "estimate": "Keşif hazırlama",
+    "execution": "Uygulama",
     "files": "Dosyalar ve değişim",
     "reports": "Raporlar",
     "models": "Çizimler ve modeller",

@@ -376,7 +376,22 @@
       "cylinderMantle": "Cylinder surface",
       "cone": "Cone",
       "sphere": "Sphere"
-    }
+    },
+    "copyLines": "Copy lines ({{count}})",
+    "pasteLinesBelow": "Paste copied lines below",
+    "pasteLines": "Paste measurement lines",
+    "pasteLinesUndo": "Paste measurement lines",
+    "pasteFrozenRefs": "A formula referred to a line that was not copied; that value is now a plain number.",
+    "pasteDroppedColumns": "Values in own columns that no longer fit this item were left out.",
+    "linkSource": "Link {{field}} to a drawing, model or sheet…",
+    "linkSourceAny": "Link to a drawing, model or sheet…",
+    "openSource": "Go to source",
+    "unlinkSource": "Remove link (keep the value)",
+    "linkUndo": "Link measurement line",
+    "unlinkUndo": "Remove link of measurement line",
+    "linkedHint": "{{field}} comes from {{source}}. Click to open the source.",
+    "linkedCellHint": "This value comes from the source ({{badge}}). To type a value, first remove the link (right-click).",
+    "sourceMissing": "The source can no longer be found. The last value is kept."
   },
   "wageAboveZero": "Enter an hourly wage above 0."
 }

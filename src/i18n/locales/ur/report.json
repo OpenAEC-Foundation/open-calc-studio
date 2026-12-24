@@ -11,6 +11,8 @@
     "directieTitle": "کلائنٹ کا تخمینہ (تعمیراتی کام)",
     "offerte": "قیمت کی پیشکش",
     "afmetingenstaat": "پیمائش بک",
+    "standvanhetwerk": "کام کی پیش رفت کا گوشوارہ",
+    "termijnstaat": "ادائیگی کا سرٹیفکیٹ",
     "report": "رپورٹ",
     "budget": "تخمینہ",
     "budgetReport": "تخمینے کی رپورٹ"
@@ -57,6 +59,45 @@
     "post": "مد",
     "component": "جزو",
     "image": "تصویر"
+  },
+  "progress": {
+    "budgeted": "تخمینہ",
+    "previous": "پچھلی اقساط",
+    "thisTerm": "یہ قسط",
+    "toDate": "کل مکمل",
+    "share": "% تکمیل",
+    "term": "قسط {{number}}",
+    "upTo": "{{date}} تک",
+    "from": "{{date}} سے",
+    "totalDirect": "کل · براہِ راست اخراجات",
+    "basisDirect": "رقوم تخمینے کے نرخوں پر مکمل شدہ کام کی مالیت ہیں، اضافوں کے بغیر۔",
+    "basisContract": "رقوم ٹھیکہ رقم کی سطح پر مکمل شدہ کام کی مالیت ہیں، بغیر ویلیو ایڈڈ {{taxName, tax:ٹیکس}}: اضافے آئٹمز پر تناسب سے تقسیم کیے گئے ہیں۔",
+    "missing": "درج شدہ مقداروں والے {{number}} آئٹم اب اس تخمینے میں نہیں ہیں اور رقوم میں شامل نہیں۔",
+    "none": "ابھی کوئی قسط نہیں ہے۔ عمل درآمد میں ایک قسط بنائیں۔",
+    "noPosts": "اس تخمینے میں ابھی کوئی آئٹم نہیں۔",
+    "quantityDone": "مکمل مقدار",
+    "omitted": "خارج شدہ"
+  },
+  "certificate": {
+    "valueToDate": "اس قسط تک کام کی مالیت",
+    "lessPrevious": "منہا: پچھلی اقساط",
+    "lessRetention": "منہا: روکی گئی رقم {{percent}}%",
+    "lessAdvance": "منہا: پیشگی ادائیگی کی ایڈجسٹمنٹ",
+    "payableExcl": "قابلِ ادائیگی بغیر ویلیو ایڈڈ {{taxName, tax:ٹیکس}}",
+    "vat": "ویلیو ایڈڈ {{taxName, tax:ٹیکس}}",
+    "payableIncl": "قابلِ ادائیگی بشمول ویلیو ایڈڈ {{taxName, tax:ٹیکس}}",
+    "provisional": "عارضی، رقوم ابھی بدل سکتی ہیں۔",
+    "milestonesToDate": "اس قسط تک حاصل شدہ سنگِ میل",
+    "contractNumber": "معاہدہ {{number}}",
+    "signContractor": "ٹھیکیدار",
+    "signClient": "کلائنٹ",
+    "variations": "اضافی اور کم کیے گئے کام، منظور شدہ",
+    "contractSumAfter": "تبدیلیوں کے بعد ٹھیکہ رقم",
+    "variationsToDate": "اس قسط تک اضافی اور کم کیے گئے کام",
+    "milestones": "سنگِ میل",
+    "milestoneOpen": "ابھی مکمل نہیں",
+    "extraWork": "اضافی کام",
+    "omittedWork": "کم کیا گیا کام"
   },
   "measurements": {
     "count": "تعداد",
@@ -114,6 +155,7 @@
     "subtotal2": "ذیلی میزان 2",
     "directCosts": "براہِ راست اخراجات کا ذیلی میزان (لاگت قیمت)",
     "contractSumExclVat": "ٹھیکہ رقم بغیر ویلیو ایڈڈ {{taxName, tax:ٹیکس}}",
+    "contractSumAfterExclVat": "تبدیلیوں کے بعد ٹھیکہ رقم بغیر ویلیو ایڈڈ {{taxName, tax:ٹیکس}}",
     "totalExclVat": "کل بغیر ویلیو ایڈڈ {{taxName, tax:ٹیکس}}",
     "totalInclVat": "کل بشمول ویلیو ایڈڈ {{taxName, tax:ٹیکس}}",
     "vatLowPct": "کم {{taxName, tax:ٹیکس}} {{pct}}%",
@@ -203,6 +245,10 @@
     "listadoRecursos": "وسائل کی فہرست",
     "amountInWords": "تخمینہ {{words}} بنتا ہے",
     "otherResources": "دیگر وسائل",
-    "resourcesTotal": "کل وسائل"
+    "resourcesTotal": "کل وسائل",
+    "placeDate": "{{place}}، {{date}}",
+    "signPrepared": "تیار کنندہ",
+    "signApproved": "منظور کنندہ",
+    "signClient": "مالک"
   }
 }

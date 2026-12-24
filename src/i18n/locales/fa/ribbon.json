@@ -144,6 +144,10 @@
     "viewDirectieTitle": "برآورد کارفرما — نمای کلی برای مدیریت کارفرما",
     "viewAfmetingenstaat": "متره",
     "viewAfmetingenstaatTitle": "دفترچه متره — ردیف‌های متره هر آیتم، به‌عنوان پیوست برآورد",
+    "viewStandVanHetWerk": "پیشرفت کار",
+    "viewStandVanHetWerkTitle": "وضعیت پیشرفت کار — برای هر ردیف آنچه برآورد شده و آنچه تا پایان صورت‌وضعیت انتخاب‌شده اجرا شده است",
+    "viewTermijnstaat": "گواهی پرداخت",
+    "viewTermijnstaatTitle": "گواهی پرداخت — آنچه کارفرما برای صورت‌وضعیت انتخاب‌شده می‌پردازد: ارزش کار، حسن انجام کار، پیش‌پرداخت و مالیات بر ارزش افزوده",
     "properties": "ویژگی‌ها",
     "propertiesTitle": "ویژگی‌های گزارش: نمایش مقادیر، برجسته‌سازی تغییرات",
     "logos": "نشان‌ها",
@@ -179,7 +183,15 @@
     "docPresupuesto": "برآورد",
     "docResumen": "خلاصه برآورد",
     "docJustificacionPrecios": "توجیه قیمت",
-    "docListadoRecursos": "فهرست منابع"
+    "docListadoRecursos": "فهرست منابع",
+    "propSignatures": "امضاها زیر Resumen",
+    "propSignaturesHelp": "مکان، تاریخ و امضاها در پایان سند اسپانیایی Resumen (خلاصه).",
+    "propPlaceDate": "مکان و تاریخ",
+    "propPlace": "مکان",
+    "propPrepared": "تهیه‌کننده",
+    "propApproved": "تأییدکننده",
+    "propClient": "کارفرما",
+    "propName": "نام"
   },
   "view": {
     "zoom": "بزرگ‌نمایی",

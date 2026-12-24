@@ -376,7 +376,22 @@
       "cylinderMantle": "Cylindermantel",
       "cone": "Kon",
       "sphere": "Klot"
-    }
+    },
+    "copyLines": "Kopiera rader ({{count}})",
+    "pasteLinesBelow": "Klistra in kopierade rader nedanför",
+    "pasteLines": "Klistra in mätrader",
+    "pasteLinesUndo": "Klistra in mätrader",
+    "pasteFrozenRefs": "En formel hänvisade till en rad som inte kopierades; värdet är nu ett fast tal.",
+    "pasteDroppedColumns": "Värden i egna kolumner som inte längre passar denna post utelämnades.",
+    "linkSource": "Länka {{field}} till en ritning, modell eller ett blad…",
+    "linkSourceAny": "Länka till en ritning, modell eller ett blad…",
+    "openSource": "Gå till källan",
+    "unlinkSource": "Ta bort länk (behåll värdet)",
+    "linkUndo": "Länka mätrad",
+    "unlinkUndo": "Ta bort länk från mätrad",
+    "linkedHint": "{{field}} kommer från {{source}}. Klicka för att öppna källan.",
+    "linkedCellHint": "Värdet kommer från källan ({{badge}}). Ta först bort länken (högerklick) för att skriva ett värde.",
+    "sourceMissing": "Källan hittas inte längre. Det senaste värdet behålls."
   },
   "wageAboveZero": "Ange en timlön över 0."
 }
