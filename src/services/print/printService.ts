@@ -21,7 +21,8 @@ import { reportShowsSettlementMarks } from '@/services/project/settlementMarks';
 import { buildProjectDocument, isProjectDocumentView, PROJECT_DOCUMENT_CSS, projectDocumentRowsHtml, projectDocumentSignaturesHtml } from '@/services/report/projectDocuments';
 
 function escapeHtml(text: string): string {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // A value from an opened file can be a number
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 /** Getalnotatie in de rapporttaal (twee decimalen). */
@@ -208,13 +209,13 @@ function filterItems(items: CostItem[], view: ReportView): CostItem[] {
 function getCellValue(item: CostItem, key: string, ctx: ReportContext, fmt: ReportFormatters): string {
   const fmtCurrency = fmt.currency;
   switch (key) {
-    case 'nr': return item.nr ?? '';
+    case 'nr': return escapeHtml(item.nr ?? '');
     case 'code': return escapeHtml(item.code);
     case 'description': return escapeHtml(item.description);
     case 'quantity': return fmt.number(item.quantity);
     case 'unit': return escapeHtml(ctx.unit(item.unit));
     // V/N/… per regel — ook op posten (S-kolom in de besteksopmaak)
-    case 'verrekenbaar': return item.verrekenbaar ?? '';
+    case 'verrekenbaar': return escapeHtml(item.verrekenbaar ?? '');
     case 'normUnitPrice': return item.normUnitPrice != null ? fmtCurrency(item.normUnitPrice) : '';
     case 'unitPrice': return item.unitPrice ? fmtCurrency(item.unitPrice) : '';
     case 'total': return item.total === 0 ? '' : fmtCurrency(item.total);
@@ -388,8 +389,8 @@ function buildHtml(
         if (c.key === 'total') return `<td class="amount">${useSubtotalRows && !chapterTotalsOnly ? '' : (item.total === 0 ? '' : fmtCurrency(item.total))}</td>`;
         if (c.key === 'code') return `<td class="code">${escapeHtml(item.code)}</td>`;
         // Clean views: S/V leeg op hoofdstukregels (de posten dragen de V)
-        if (c.key === 'verrekenbaar') return `<td class="center">${cleanView ? '' : (item.verrekenbaar ?? '')}</td>`;
-        if (c.key === 'nr') return `<td class="nr">${item.nr ?? ''}</td>`;
+        if (c.key === 'verrekenbaar') return `<td class="center">${cleanView ? '' : escapeHtml(item.verrekenbaar ?? '')}</td>`;
+        if (c.key === 'nr') return `<td class="nr">${escapeHtml(item.nr ?? '')}</td>`;
         return '<td></td>';
       }).join('');
       tableRows += `<tr class="chapter-row depth-${item.depth}">${cells}</tr>`;
@@ -402,7 +403,7 @@ function buildHtml(
     } else {
       const cells = columns.map(c => {
         if (c.key === 'description') return `<td class="desc"${indentStyle}>${escapeHtml(item.description)}</td>`;
-        if (c.key === 'verrekenbaar') return `<td class="${c.cssClass}">${item.rowType === 'witregel' ? '' : verrOf(item)}</td>`;
+        if (c.key === 'verrekenbaar') return `<td class="${c.cssClass}">${item.rowType === 'witregel' ? '' : escapeHtml(verrOf(item))}</td>`;
         if ((c.key === 'total' || c.key === 'unitPrice') && hideLineAmounts) return `<td class="${c.cssClass}"></td>`;
         return `<td class="${c.cssClass}">${getCellValue(item, c.key, ctx, fmt)}</td>`;
       }).join('');
@@ -612,7 +613,7 @@ ${!includeActions ? `
 </head>
 <body>
 ${actionsHtml}
-${companyInfo?.logoRight ? `<img class="report-logo-right" src="${companyInfo.logoRight}" alt="">` : ''}
+${companyInfo?.logoRight ? `<img class="report-logo-right" src="${escapeHtml(companyInfo.logoRight)}" alt="">` : ''}
 <div class="header"${companyInfo?.logoRight ? ' style="margin-top:12mm"' : ''}>
   <div class="header-left">
     <h1>${escapeHtml(schedule.projectName || schedule.name || t('views.budget'))}</h1>
