@@ -85,12 +85,6 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   IFC-hoeveelheid of een cel van een werkblad: de regel toont de bron, klikken
   opent hem, en het getal volgt als de bron verandert. "Koppeling weghalen" laat
   het getal staan.
-- **Meten op een DXF-tekening** (#161, idee en eerste versie van Juan): de nieuwe
-  weergave **DXF-tekeningen** opent een DXF en toont per laag de totale lengte,
-  het oppervlak van gesloten vormen en het aantal blokken. Klik een laag of blok,
-  klik vormen aan of meet met de hand een lengte, oppervlak of aantal, en zet de
-  uitkomst in een post als meetregel of als hoeveelheid. DWG eerst als DXF opslaan
-  in het CAD-programma; de tekening zelf blijft alleen open tot je de app sluit.
 - **BC3-bestand eerst controleren** (#161): bij het importeren van een
   FIEBDC-3-bestand (.bc3) toont de app eerst wat erin staat: aantal hoofdstukken,
   posten, regels en meetregels, de opslagen, de meldingen, en het totaal van het
