@@ -24,6 +24,21 @@ import { fileToWrite, withIfcxSource } from '@/services/ifcx/ifcxFile';
 import { withReadingFile } from '@/components/common/BusyIndicator';
 import { confirmIfcxSchema } from '@/components/common/NewerSchemaDialog';
 
+/**
+ * The button that made the estimate keeps the focus: typing then goes nowhere and
+ * Enter presses it again, for one more estimate. The table takes over instead.
+ */
+function focusNewEstimate(): void {
+  const pressed = document.activeElement;
+  if (pressed instanceof HTMLButtonElement) pressed.blur();
+  requestAnimationFrame(() => {
+    // A field or a dialog that took the focus since keeps it; the button a closing menu gives it back to does not.
+    const now = document.activeElement;
+    if (now && now !== document.body && (!(now instanceof HTMLButtonElement) || now.closest('[role="dialog"]'))) return;
+    document.querySelector<HTMLElement>('.cost-grid')?.focus({ preventScroll: true });
+  });
+}
+
 export function useFileOperations() {
   const { t } = useTranslation();
   const {
@@ -47,6 +62,7 @@ export function useFileOperations() {
       counter++;
     }
     addDocument({ id, filePath: null, fileName, isModified: false, items: createDefaultItems() });
+    focusNewEstimate();
   }, [addDocument, t]);
 
   // ─── SAVE (to existing path, or delegate to Save As) ───

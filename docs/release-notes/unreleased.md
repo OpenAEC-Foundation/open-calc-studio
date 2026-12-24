@@ -16,6 +16,8 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   Backspace opent de cel leeg, en een afgekapte tekst lees je helemaal als je
   hem aanwijst. Nieuwe toetsen: Ctrl+D voert een waarde door naar beneden,
   Alt+pijl omhoog of omlaag verplaatst regels.
+- **Meteen typen in een nieuwe begroting:** na de knop **+** gaat wat je typt naar de
+  tabel. Voorheen bleef de knop actief en maakte Enter nog een begroting.
 - **Eigen recept van een post** (#233): klik met rechts op een post met regels en
   kies **Bewaren als recept…**. Per regel kies je of hij het aantal van de post
   volgt of vast blijft. Zet je het recept in een begroting, dan rekenen de regels
