@@ -152,6 +152,10 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
   border-bottom: 0;
   font-weight: var(--oa-weight-semibold);
 }
+/* Each sticky row stands on its own. With a scaled screen the browser rounds their places, and the posts would
+   show through a slit between two of them: the background goes on for a bit, under the row below. */
+.oa-table.exec-table thead .exec-groups > *,
+.oa-table.exec-table tfoot tr:not(:last-child) td { box-shadow: 0 3px 0 var(--oa-panel); }
 /* Two total rows: direct costs, and under it the same line at the level of the contract sum. */
 .oa-table.exec-table tfoot tr:first-child td { bottom: 24px; }
 .oa-table.exec-table tfoot .exec-total--contract td { border-top: 1px solid var(--oa-border); font-weight: var(--oa-weight-regular); }
