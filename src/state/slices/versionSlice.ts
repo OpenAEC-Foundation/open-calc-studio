@@ -13,7 +13,7 @@ function fmtDate(d: Date): string {
 }
 
 /** Compare two item arrays and produce diffs */
-function computeDiffs(oldItems: CostItem[], newItems: CostItem[]): SnapshotDiff[] {
+export function computeDiffs(oldItems: CostItem[], newItems: CostItem[]): SnapshotDiff[] {
   const diffs: SnapshotDiff[] = [];
   const oldMap = new Map(oldItems.map(i => [i.id, i]));
   const newMap = new Map(newItems.map(i => [i.id, i]));

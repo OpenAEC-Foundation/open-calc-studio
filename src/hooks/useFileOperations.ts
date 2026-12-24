@@ -92,7 +92,8 @@ export function useFileOperations() {
 
     if (doc.filePath && isNativeSavePath(doc.filePath) && isTauriEnvironment()) {
       try {
-        if (await saveDocumentTo(activeId, doc.filePath)) await showMerged(doc.filePath);
+        const { merged, changes } = await saveDocumentTo(activeId, doc.filePath);
+        if (merged || changes) await showMerged(doc.filePath, changes);
       } catch (err) {
         await showError(`Failed to save: ${err}`);
       }

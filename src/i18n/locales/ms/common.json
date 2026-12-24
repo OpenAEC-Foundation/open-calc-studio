@@ -1141,7 +1141,8 @@
       "ifcxNotKept": "Tidak disimpan: data perisian lain dalam fail .ifcx ini akan hilang. Gunakan Simpan sebagai dan pilih .ifcCalc.",
       "ifcxIncomplete": "Fail IFCX ini tidak lengkap: ia mengandungi bahagian anggaran, tetapi bukan anggaran itu sendiri.",
       "ifcxClash": "Tidak disimpan: orang lain mengubah perkara yang sama dalam fail ini selepas anda membukanya: {{places}}. Simpan versi anda dengan nama lain.",
-      "ifcxMerged": "Orang lain juga mengubah {{name}}. Perubahan mereka dan perubahan anda telah disimpan; buka semula fail untuk melihat perubahan mereka."
+      "ifcxMerged": "Orang lain juga mengubah {{name}}. Perubahan mereka dan perubahan anda telah disimpan; buka semula fail untuk melihat perubahan mereka.",
+      "ifcxMergedShown": "Orang lain juga mengubah {{name}}. Perubahan mereka dan perubahan anda telah disimpan, dan perubahan mereka kini dipaparkan pada skrin."
     },
     "summary": {
       "siteCosts": "Kos tapak",

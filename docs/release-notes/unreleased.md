@@ -39,8 +39,8 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   nieuwe begroting mee. Projectgegevens en koppelingen gaan niet mee.
 - **Met twee mensen in hetzelfde `.ifcx`-bestand** (#250): sloeg een collega het
   bestand op terwijl jij het open had, dan blijven bij Opslaan die
-  wijzigingen en die van jou allebei staan. Calc meldt dat; open het bestand opnieuw
-  om die van je collega te zien. Veranderden jullie allebei hetzelfde, dan slaat Calc
+  wijzigingen en die van jou allebei staan. Die van je collega zie je meteen op je
+  scherm, met een melding welke regels anders zijn. Ongedaan maken begint dan opnieuw. Veranderden jullie allebei hetzelfde, dan slaat Calc
   niets op, noemt het de regels en kun je jouw versie onder een andere naam bewaren.
   Ook `save_budget` in de MCP-server werkt zo.
 - **Meten op PDF-tekeningen** (#161, idee en eerste versie van Juan): punten van een

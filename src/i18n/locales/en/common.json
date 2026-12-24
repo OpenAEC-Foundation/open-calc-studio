@@ -1168,7 +1168,8 @@
       "ifcxNotKept": "Not saved: data of other software in this .ifcx file would be lost. Use Save as and choose .ifcCalc.",
       "ifcxIncomplete": "This IFCX file is incomplete: it holds parts of an estimate, but not the estimate itself.",
       "ifcxClash": "Not saved: someone else changed the same thing in this file after you opened it: {{places}}. Save your version under another name.",
-      "ifcxMerged": "Someone else changed {{name}} too. Their changes and yours are both saved; open the file again to see theirs."
+      "ifcxMerged": "Someone else changed {{name}} too. Their changes and yours are both saved; open the file again to see theirs.",
+      "ifcxMergedShown": "Someone else changed {{name}} too. Their changes and yours are both saved, and you now see theirs on the screen."
     },
     "summary": {
       "siteCosts": "Site costs",

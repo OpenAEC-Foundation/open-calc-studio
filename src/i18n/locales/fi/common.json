@@ -1141,7 +1141,8 @@
       "ifcxNotKept": "Ei tallennettu: tämän .ifcx-tiedoston muiden ohjelmien tiedot katoaisivat. Valitse Tallenna nimellä ja .ifcCalc.",
       "ifcxIncomplete": "Tämä IFCX-tiedosto on puutteellinen: siinä on osia kustannusarviosta, mutta ei itse arviota.",
       "ifcxClash": "Ei tallennettu: joku muu muutti samaa kohtaa tässä tiedostossa sen avaamisen jälkeen: {{places}}. Tallenna oma versiosi toisella nimellä.",
-      "ifcxMerged": "Joku muu muutti myös tiedostoa {{name}}. Sekä hänen että sinun muutoksesi on tallennettu; avaa tiedosto uudelleen nähdäksesi hänen muutoksensa."
+      "ifcxMerged": "Joku muu muutti myös tiedostoa {{name}}. Sekä hänen että sinun muutoksesi on tallennettu; avaa tiedosto uudelleen nähdäksesi hänen muutoksensa.",
+      "ifcxMergedShown": "Joku muu muutti myös tiedostoa {{name}}. Sekä hänen että sinun muutoksesi on tallennettu, ja näet nyt hänen muutoksensa näytöllä."
     },
     "summary": {
       "siteCosts": "Työmaakustannukset",

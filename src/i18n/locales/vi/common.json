@@ -1141,7 +1141,8 @@
       "ifcxNotKept": "Chưa lưu: dữ liệu của phần mềm khác trong tệp .ifcx này sẽ bị mất. Hãy dùng Lưu thành và chọn .ifcCalc.",
       "ifcxIncomplete": "Tệp IFCX này không đầy đủ: có các phần của một dự toán nhưng không có chính dự toán.",
       "ifcxClash": "Chưa lưu: người khác đã thay đổi cùng một chỗ trong tệp này sau khi bạn mở: {{places}}. Hãy lưu phiên bản của bạn với tên khác.",
-      "ifcxMerged": "Người khác cũng đã thay đổi {{name}}. Thay đổi của họ và của bạn đều đã được lưu; mở lại tệp để xem thay đổi của họ."
+      "ifcxMerged": "Người khác cũng đã thay đổi {{name}}. Thay đổi của họ và của bạn đều đã được lưu; mở lại tệp để xem thay đổi của họ.",
+      "ifcxMergedShown": "Người khác cũng đã thay đổi {{name}}. Thay đổi của họ và của bạn đều đã được lưu, và bạn hiện thấy thay đổi của họ trên màn hình."
     },
     "summary": {
       "siteCosts": "Chi phí công trường",

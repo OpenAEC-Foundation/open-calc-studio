@@ -1141,7 +1141,8 @@
       "ifcxNotKept": "Inte sparat: data från annan programvara i den här .ifcx-filen skulle gå förlorade. Använd Spara som och välj .ifcCalc.",
       "ifcxIncomplete": "Den här IFCX-filen är ofullständig: den innehåller delar av en kalkyl, men inte själva kalkylen.",
       "ifcxClash": "Inte sparat: någon annan ändrade samma sak i filen efter att du öppnade den: {{places}}. Spara din version under ett annat namn.",
-      "ifcxMerged": "Någon annan har också ändrat {{name}}. Både deras och dina ändringar är sparade; öppna filen igen för att se deras."
+      "ifcxMerged": "Någon annan har också ändrat {{name}}. Både deras och dina ändringar är sparade; öppna filen igen för att se deras.",
+      "ifcxMergedShown": "Någon annan har också ändrat {{name}}. Både deras och dina ändringar är sparade, och du ser nu deras på skärmen."
     },
     "summary": {
       "siteCosts": "Arbetsplatskostnader",
