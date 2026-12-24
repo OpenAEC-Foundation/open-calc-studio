@@ -1,3 +1,4 @@
+import { memo } from "react";
 import type { RibbonCommandId } from "./ribbonCommands";
 
 interface RibbonButtonProps {
@@ -13,6 +14,11 @@ interface RibbonButtonProps {
   disabled?: boolean;
   onClick?: () => void;
 }
+
+/** Without memo React writes the SVG again on every render of the button, also when the icon stayed the same. */
+const RibbonIcon = memo(function RibbonIcon({ icon }: { icon: string }) {
+  return <div className="ribbon-btn-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon }} />;
+});
 
 export default function RibbonButton({
   helpId,
@@ -37,11 +43,7 @@ export default function RibbonButton({
       disabled={disabled}
       onClick={onClick}
     >
-      <div
-        className="ribbon-btn-icon"
-        aria-hidden="true"
-        dangerouslySetInnerHTML={{ __html: icon }}
-      />
+      <RibbonIcon icon={icon} />
       <span className="ribbon-btn-label">{label}</span>
     </button>
   );

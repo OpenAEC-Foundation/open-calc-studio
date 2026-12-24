@@ -41,9 +41,10 @@ import type { PreparedOwnLibrary } from '@/services/pricing/ownLibraryImport';
 import { askLibraryColumnMapping } from '@/components/library/askLibraryColumnMapping';
 import { importOwnLibraryFile } from '@/components/library/importOwnLibraryFile';
 import { withReadingFile } from '@/components/common/BusyIndicator';
+import { isLoadFailure, loadFailureText } from '@/utils/loadFailure';
 import { rememberLibraryMapping } from '@/services/pricing/libraryColumnMappings';
 import { OPENAEC_ENABLED, USER_EXTENSIONS_ENABLED, allowsExternalServices } from "../../services/buildFlags";
-import appIcon from '@/assets/app-icon.svg';
+import appIcon from '@/assets/app-icon-192.png';
 import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { topmostOpenDialog } from "@/help/contextTopic";
 import { loadHelpPanel } from "@/help/preload";
@@ -741,8 +742,9 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       a.download = `${schedule.name || 'inschrijfstaat'}.xlsx`;
       a.click();
       URL.revokeObjectURL(url);
-    } catch (err) {
+    } catch (err: any) {
       console.error('[Export] Inschrijfstaat failed:', err);
+      alert(t('exportPanel.exportFailed', { error: isLoadFailure(err) ? loadFailureText(err) : err?.message || err }));
     }
     onClose();
   };

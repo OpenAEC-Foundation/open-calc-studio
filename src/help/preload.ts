@@ -6,6 +6,8 @@
  * side by side, and the app asks for them when it has a quiet moment after
  * starting, so the first open finds them ready.
  */
+import { whenIdle } from '@/utils/whenIdle';
+
 type HelpContent = typeof import('./content');
 type HelpPanelModule = typeof import('@/components/backstage/HelpPanel');
 type HelpTutorialModule = typeof import('@/components/help/HelpTutorial');
@@ -47,22 +49,13 @@ export function loadHelpTutorial(): Promise<HelpTutorialModule> {
   return tutorial;
 }
 
-/** How long after the start the help is fetched when the browser cannot tell that it is idle (ms). */
-const QUIET_AFTER_MS = 3000;
-
 /**
  * Fetch the help in a quiet moment. Returns a function that calls it off (the
  * app closed before the moment came).
  */
 export function preloadHelpWhenIdle(): () => void {
-  const fetchAll = () => {
+  return whenIdle(() => {
     void loadHelpPanel().catch(() => { /* fetched again on the first open */ });
     void loadHelpTutorial().catch(() => { /* fetched again when a tutorial starts */ });
-  };
-  if (typeof requestIdleCallback === 'function') {
-    const handle = requestIdleCallback(fetchAll, { timeout: 2 * QUIET_AFTER_MS });
-    return () => cancelIdleCallback(handle);
-  }
-  const timer = setTimeout(fetchAll, QUIET_AFTER_MS);
-  return () => clearTimeout(timer);
+  });
 }

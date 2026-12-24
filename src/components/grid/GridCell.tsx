@@ -1,7 +1,7 @@
 import { droppedRows } from '@/services/execution/droppedRows';
 import { isDirectModel, priceAddsToRate, priceIsHourlyRate, regelHourlyRate, regelParts } from '@/services/calculation/regelParts';
 import React from 'react';
-import { useTranslation } from 'react-i18next';
+import type { CellView } from './useCellView';
 import type { CostItem } from '@/types/costModel';
 import type { GridColumn } from '@/types/costModel';
 import { isContainerRowType } from '@/types/costModel';
@@ -111,18 +111,16 @@ interface Props {
   hasChildren?: boolean;
   isChapterFooter?: boolean;
   resourceTotals?: Record<string, number>;
+  /** Taal, weergave, valuta en uurlonen, gedeeld door alle cellen (`useCellView`). */
+  cellView: CellView;
   /** Cel-niveau wijzigingsmarkering: deze cel is gewijzigd sinds bijhouden aan staat. */
   isChangedCell?: boolean;
   onToggleCollapse?: () => void;
 }
 
-export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, rowIndex, isActive, isCellSelected, hideTotal, hasChildren, isChapterFooter, resourceTotals, isChangedCell, onToggleCollapse }) => {
-  const { t } = useTranslation('grid');
-  const gridView = useAppStore((s) => s.gridView);
+export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, rowIndex, isActive, isCellSelected, hideTotal, hasChildren, isChapterFooter, resourceTotals, cellView, isChangedCell, onToggleCollapse }) => {
+  const { t, gridView, currency, tarieven: eigenTarieven } = cellView;
   const fromOtherRows = useAppStore((s) => valueFromOtherRows(s, item, column.key, isChapterFooter));
-  // Bedragen met het aantal decimalen van de begrotingsvaluta (JPY 0, EUR 2).
-  const currency = useAppStore((s) => s.schedule.currency);
-  const eigenTarieven = useAppStore((s) => s.schedule.tarieven);
   const pdfWorkspace = useAppStore((s) =>
     (isHoursColumn(column.key) || column.key === 'quantity') && item.quantityLink?.source === 'pdf'
       ? s.schedule.pdfWorkspace : undefined);
