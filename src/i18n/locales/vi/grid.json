@@ -162,6 +162,7 @@
     "cannotHide": "Cột này mang thông tin cấu trúc nên không thể ẩn",
     "showHide": "Hiện / ẩn cột",
     "showAll": "Hiện tất cả các cột",
+    "resetWidths": "Khôi phục độ rộng cột mặc định",
     "explain": "Giải thích cột {{name}}"
   },
   "findReplace": {

@@ -162,6 +162,7 @@
     "cannotHide": "Esta columna contiene información estructural y no se puede ocultar",
     "showHide": "Mostrar / ocultar columnas",
     "showAll": "Mostrar todas las columnas",
+    "resetWidths": "Restablecer anchos de columna",
     "explain": "Explicación de la columna {{name}}"
   },
   "findReplace": {

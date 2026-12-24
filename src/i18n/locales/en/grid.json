@@ -162,6 +162,7 @@
     "cannotHide": "This column carries structural information and cannot be hidden",
     "showHide": "Show / hide columns",
     "showAll": "Show all columns",
+    "resetWidths": "Restore default widths",
     "explain": "About the {{name}} column"
   },
   "findReplace": {

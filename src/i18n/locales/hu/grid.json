@@ -162,6 +162,7 @@
     "cannotHide": "Ez az oszlop szerkezeti információt hordoz, és nem rejthető el",
     "showHide": "Oszlopok megjelenítése / elrejtése",
     "showAll": "Minden oszlop megjelenítése",
+    "resetWidths": "Alapértelmezett szélességek visszaállítása",
     "explain": "Magyarázat: {{name}} oszlop"
   },
   "findReplace": {

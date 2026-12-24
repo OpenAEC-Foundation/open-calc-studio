@@ -16,6 +16,8 @@ export interface ViewSlice {
   setViewportHeight: (v: number) => void;
   /** Breedte van een kolom in de actieve weergave, nooit smaller dan minWidth. */
   setColumnWidth: (column: Pick<GridColumn, 'key' | 'minWidth'>, width: number) => void;
+  /** The columns of this view get their own width again. */
+  resetColumnWidths: (gridView: string) => void;
 }
 
 export const createViewSlice: StateCreator<ViewSlice> = (set, get) => ({
@@ -34,4 +36,7 @@ export const createViewSlice: StateCreator<ViewSlice> = (set, get) => ({
         },
       };
     }),
+  resetColumnWidths: (gridView) => set((state) => ({
+    columnWidths: Object.fromEntries(Object.entries(state.columnWidths).filter(([key]) => !key.startsWith(columnWidthKey(gridView, '')))),
+  })),
 });

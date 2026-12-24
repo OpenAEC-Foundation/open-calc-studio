@@ -388,9 +388,9 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
   const handleNsxImport = useCallback(async () => {
     onClose();
-    const applyResult = (xml: string, fileName: string) => {
+    const applyResult = async (xml: string, fileName: string) => {
       try {
-        const result = importNsx(xml);
+        const result = await withReadingFile(fileName, () => importNsx(xml));
         if (result.norms.length === 0) {
           alert(t('importPanel.nsxNoNorms', { fileName }));
           return;
@@ -414,7 +414,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         const res = await openXmlFileNative(t('importPanel.nsxFilterName'), ['nsx', 'xml']);
         if (!res) return;
         const baseName = (res.path.split(/[\\/]/).pop() || 'import');
-        applyResult(res.content, baseName);
+        await applyResult(res.content, baseName);
       } else {
         const input = document.createElement('input');
         input.type = 'file';
@@ -423,7 +423,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           const file = (e.target as HTMLInputElement).files?.[0];
           if (!file) return;
           const xml = decodeCsvText(await file.arrayBuffer());
-          applyResult(xml, file.name);
+          await applyResult(xml, file.name);
         };
         input.click();
       }
@@ -636,10 +636,10 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   );
 
   const handleGaebOffer = useCallback(async () => {
-    const apply = (xml: string) => {
+    const apply = async (xml: string, fileName: string) => {
       const store = useAppStore.getState();
       if (!store.activeDocumentId) throw new Error(uiText("import.gaebBase", "Open the matching GAEB X83 bill of quantities first."));
-      const result = applyGaebX84(xml, store.items);
+      const result = await withReadingFile(fileName, () => applyGaebX84(xml, store.items));
       store.setItems(recalculateItems(result.items, effectiveTarieven(store.schedule), store.schedule.priceRounding, store.schedule.measurementDecimals));
       store.updateDocument(store.activeDocumentId, { isModified: true });
       onClose();
@@ -650,7 +650,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       if (isTauriEnvironment()) {
         const { openTextFileNative } = await import('../../services/file/nativeFileService');
         const selected = await openTextFileNative(uiText("import.offerFileType", "GAEB X84 bid"), ['x84']);
-        if (selected) apply(selected.content);
+        if (selected) await apply(selected.content, selected.path.split(/[\\/]/).pop() || 'x84');
       } else {
         const input = document.createElement('input');
         input.type = 'file';
@@ -658,7 +658,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         input.onchange = async () => {
           const file = input.files?.[0];
           if (!file) return;
-          try { apply(await file.text()); }
+          try { await apply(await file.text(), file.name); }
           catch (error) { alert((error as Error).message); }
         };
         input.click();

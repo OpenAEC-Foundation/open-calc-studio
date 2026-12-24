@@ -162,6 +162,7 @@
     "cannotHide": "Tämä sarake sisältää rakenteellista tietoa eikä sitä voi piilottaa",
     "showHide": "Näytä / piilota sarakkeet",
     "showAll": "Näytä kaikki sarakkeet",
+    "resetWidths": "Palauta oletusleveydet",
     "explain": "Selitys sarakkeesta {{name}}"
   },
   "findReplace": {

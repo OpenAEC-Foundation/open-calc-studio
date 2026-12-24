@@ -162,6 +162,7 @@
     "cannotHide": "Bu sütun yapısal bilgi taşır ve gizlenemez",
     "showHide": "Sütunları göster / gizle",
     "showAll": "Tüm sütunları göster",
+    "resetWidths": "Varsayılan genişlikleri geri yükle",
     "explain": "{{name}} sütununun açıklaması"
   },
   "findReplace": {

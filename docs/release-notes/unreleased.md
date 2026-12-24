@@ -21,8 +21,9 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
 - **Opslaan als op de website:** in Chrome en Edge kies je nu zelf de map, de naam en het
   bestandstype, `.ifcCalc` of `.ifcx`. Andere browsers downloaden zoals voorheen een
   `.ifcCalc`.
-- **Melding tijdens importeren:** bij een BC3-, Excel-, CSV-, XML- of BMEcat-bestand
-  zie je ook via Importeren dat Calc het bestand leest, net als bij Openen.
+- **Kolombreedtes blijven staan:** Calc onthoudt hoe breed je de kolommen maakte. Klik met
+  rechts op een kolomkop en kies **Standaardbreedtes herstellen** om ze terug te zetten.
+- **Melding tijdens importeren:** bij elk bestand zie je nu ook via Importeren dat Calc het bestand leest, net als bij Openen.
 - **BC3-bestand controleren** is overzichtelijker: het totaal in het bestand, het
   berekende totaal en het verschil staan groot naast elkaar, met daaronder de
   hoofdstukken en posten.
