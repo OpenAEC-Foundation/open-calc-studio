@@ -3,6 +3,7 @@ import { useAppStore } from '@/state/appStore';
 import { changeLanguage } from '@/i18n/config';
 import { createDefaultItems, createDefaultSchedule } from '@/data/defaultBudget';
 import { setCountryDetector, withCountryDefaults } from '@/services/project/newEstimateCountry';
+import { makeCostItem } from '@/services/importers/xmlHelpers';
 import { completeTail } from '@/services/project/importedTail';
 import { openImportResult } from '@/services/file/openProject';
 import { chooseProjectCountry } from '@/services/project/projectCountry';
@@ -142,6 +143,7 @@ describe('changing the country of an estimate that exists', () => {
   };
   /** Something else happens: the next choice is an undo step of its own. */
   const between = () => store().setItems([...store().items]);
+  const priced = () => makeCostItem({ rowType: 'begrotingspost', description: 'Beton', quantity: 1, materialPrice: 1000, unitPrice: 1000, total: 1000 });
   const GERMAN = ['Baustellengemeinkosten:', 'Allgemeine Geschäftskosten:', 'Wagnis und Gewinn:'];
 
   it('replaces markups nobody changed, without a question, and undoes all of it in one step', () => {
@@ -203,7 +205,7 @@ describe('changing the country of an estimate that exists', () => {
   });
 
   it('markups at 0 % of an import stay at 0 % once there are amounts; without amounts the usual percentages come', () => {
-    const imported = completeTail({ schedule: { currency: 'EUR', country: 'DE' }, items: [{ ...line('materiaal', 1000), materialPrice: 1000 }], warnings: [] } as never, null, 'en');
+    const imported = completeTail({ schedule: { currency: 'EUR', country: 'DE' }, items: [priced()], warnings: [] } as never, null, 'en');
     openImportResult(imported, 'ausschreibung');
     expect(names()).toEqual(GERMAN);
     chooseProjectCountry('IT', never);
@@ -216,7 +218,7 @@ describe('changing the country of an estimate that exists', () => {
   });
 
   it('arrowing past a country with 0 % does not lose the percentages', () => {
-    open([{ ...line('materiaal', 1000), materialPrice: 1000 }]);
+    open([priced()]);
     const before = markups(store().items);
     const steps = store().undoStack.length;
     chooseProjectCountry('DE', never);
@@ -229,6 +231,21 @@ describe('changing the country of an estimate that exists', () => {
     store().setItems(store().undo()!);
     expect(markups(store().items)).toEqual(before);
     expect(mirror()).toEqual([6, 9, 5]);
+  });
+
+  it('the same country twice changes nothing', () => {
+    open();
+    chooseProjectCountry('ES', never);
+    chooseProjectCountry('ES', never);
+    expect(names()).toEqual(['Gastos generales:', 'Beneficio industrial:']);
+    expect(mirror()).toEqual([13, 0, 6]);
+  });
+
+  it('a base chosen on the overheads on subcontracting counts as a change', () => {
+    open();
+    store().setItems(store().items.map(i => (i.rowType === 'staart_ak_oa' ? { ...i, staartBasis: 'cumulatief' as const } : i)));
+    chooseProjectCountry('DE', never);
+    expect(names()[0]).toBe('Overheads on subcontracting:');
   });
 
   it('no to the question about own rates keeps the markups too', () => {

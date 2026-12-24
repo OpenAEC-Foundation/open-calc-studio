@@ -160,7 +160,7 @@ export const commands = [
   ['term.fill', 'Fill in how much of items was carried out in this term, not to date. All of them or, when one is wrong, none. Refused for a locked term, and for an item that is measured in lines there.',
     { id: text, quantities: some(object({ itemId: text, quantity: about(number, 'In the unit of the item; 0 takes it out.') })) }, changes],
   ['term.remove', 'Remove a term with everything filled in for it. A locked term stays.', id, changes],
-  ['project.setCountry', 'Choose the country, with its currency, tax and price library; new estimates start with it too. Prices are not converted. Tax rates and captions that a person changed stay, unless asked otherwise.',
+  ['project.setCountry', 'Choose the country, with its currency, tax, markups and price library; new estimates start with it too. Prices are not converted. Tax rates and captions that a person changed stay, unless asked otherwise; markups that a person changed always stay.',
     { country: about(text, 'ISO code of two letters, or empty for none.'), replaceOwnValues: optional(yes), replaceOwnCaptions: optional(yes) }, changes],
   ['project.setLabourRates', 'Set the hourly rates of rate groups. Groups you leave out keep their rate.', { labourRates: fields(Object.fromEntries(RATE_GROUPS.map(group => [group, { type: 'number', minimum: 0 }]))) }, changes],
   ['project.scalePrices', 'Multiply all prices and hourly rates, such as by 1.1 for 10 % more. Markup percentages stay.', { factor: { type: 'number', exclusiveMinimum: 0 } }, changes],

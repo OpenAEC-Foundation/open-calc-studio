@@ -1064,7 +1064,8 @@ server.tool("update_schedule", "Update schedule/project metadata", {
     if (changes.uitvoeringskosten !== undefined) s.uitvoeringskosten = changes.uitvoeringskosten;
     // Sync staart items
     if (changes.uitvoeringskosten !== undefined) { const u = b.items.find(i => i.rowType === 'staart_ukk'); if (u) u.staartPercentage = changes.uitvoeringskosten; }
-    if (changes.algemeneKosten !== undefined) { const a = b.items.find(i => i.rowType === 'staart_ak'); if (a) a.staartPercentage = changes.algemeneKosten; }
+    // With two staart_ak rows (a set of a country) the first are the site costs, the last the general overheads.
+    if (changes.algemeneKosten !== undefined) { const a = b.items.filter(i => i.rowType === 'staart_ak').pop(); if (a) a.staartPercentage = changes.algemeneKosten; }
     if (changes.winstRisico !== undefined) { const w = b.items.find(i => i.rowType === 'staart_wr'); if (w) w.staartPercentage = changes.winstRisico; }
     doRecalc();
 

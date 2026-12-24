@@ -60,7 +60,7 @@ function applyCountryChange(change: CountryChange, changeMarkups: boolean): void
   const markups = changeMarkups && countryChanges && patch.country ? planCountryMarkups(source, patch.country) : null;
   const mirrorBefore: MarkupMirror = { uitvoeringskosten: before.uitvoeringskosten, algemeneKosten: before.algemeneKosten, winstRisico: before.winstRisico };
   // Back at the markups the step started with.
-  const restored = !markups && merge && top.markups && changeMarkups && patch.country ? top.markups : null;
+  const restored = !markups && countryChanges && merge && top.markups && changeMarkups && patch.country ? top.markups : null;
   const items = markups?.items ?? (restored ? source : change.items);
   const mirror = markups?.mirror ?? restored ?? {};
   if (merge) {

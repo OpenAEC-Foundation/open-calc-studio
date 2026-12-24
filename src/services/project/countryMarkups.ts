@@ -61,7 +61,7 @@ const COUNTRY_MARKUPS: Record<string, MarkupRow[]> = {
   ],
   AT: [
     { rowType: 'staart_ak', description: 'Geschäftsgemeinkosten:', pct: 0 },
-    { rowType: 'staart_ak', description: 'Finanzierungskosten:', pct: 0 },
+    { rowType: 'staart_risico', description: 'Finanzierungskosten:', pct: 0 },
     { rowType: 'staart_wr', description: 'Wagnis und Gewinn:', pct: 0 },
   ],
   FR: [
@@ -86,7 +86,7 @@ const NEUTRAL = [
 ] as const;
 
 /** The names of the standard set (defaultBudget.ts), to recognise them in any language. */
-const STANDARD_KEYS: Partial<Record<RowType, [key: string, english: string]>> = {
+const STANDARD_KEYS: Partial<Record<RowType, readonly [key: string, english: string]>> = {
   staart_ak_oa: ['defaults.subcontractOverhead', 'Overheads on subcontracting:'],
   staart_abk: ['defaults.generalOverhead', 'General overheads:'],
   staart_garanties: ['defaults.guarantees', 'Guarantees:'],
@@ -162,6 +162,9 @@ const rowsOf = (set: MarkupRow[]) => (template: CostItem): CostItem[] => set.map
 const pctOf = (item: CostItem) => item.staartPercentage ?? 0;
 const isZero = (rows: CostItem[]) => rows.every(row => pctOf(row) === 0);
 
+/** The base as the sets write it. 'cumulatief' is the default, except on staart_ak_oa, where it is a choice of the user. */
+const baseOf = (item: CostItem) => (item.staartBasis === 'cumulatief' && item.rowType !== 'staart_ak_oa' ? undefined : item.staartBasis ?? undefined);
+
 /** True when `rows` are exactly the set of `country` as the app writes it: with its percentages, or all at 0 % (an import). */
 function isSetOf(rows: CostItem[], country: string | null): boolean {
   const own = country ? COUNTRY_MARKUPS[country] : undefined;
@@ -169,10 +172,10 @@ function isSetOf(rows: CostItem[], country: string | null): boolean {
   const zero = isZero(rows);
   return rows.length === set.length && rows.every((item, i) => {
     const row = set[i];
-    const name = own ? undefined : usesStandardSet(country) ? STANDARD_KEYS[row.rowType] : [NEUTRAL[i].key, NEUTRAL[i].english] as const;
+    const name: readonly [string, string] | undefined = own ? undefined : usesStandardSet(country) ? STANDARD_KEYS[row.rowType] : [NEUTRAL[i].key, NEUTRAL[i].english];
     return item.rowType === row.rowType
       && (zero || pctOf(item) === row.pct)
-      && (item.staartBasis === 'kostprijs' ? 'kostprijs' : undefined) === row.basis
+      && baseOf(item) === row.basis
       && !item.code && !item.notes
       && (name ? isAppText(item.description, ...name) : foldCaption(item.description) === foldCaption(row.description));
   });

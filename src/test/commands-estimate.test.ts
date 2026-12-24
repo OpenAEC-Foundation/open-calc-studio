@@ -259,8 +259,8 @@ describe('variants and changes', () => {
 
   it('refuses markups in a variant', async () => {
     await run('variant.setEnabled', { on: true });
-    const profit = await find('markupProfit');
-    expect(await refused('variant.assignRows', { variantId: 'main', rowIds: [profit.id] })).toContain('markup');
+    const [first] = (await run('markup.list')).markups; // whichever the country has
+    expect(await refused('variant.assignRows', { variantId: 'main', rowIds: [first.id] })).toContain('markup');
   });
 
   it('marks changes', async () => {
