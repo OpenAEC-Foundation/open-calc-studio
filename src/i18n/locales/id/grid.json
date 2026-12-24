@@ -376,7 +376,22 @@
       "cylinderMantle": "Selimut silinder",
       "cone": "Kerucut",
       "sphere": "Bola"
-    }
+    },
+    "copyLines": "Salin baris ({{count}})",
+    "pasteLinesBelow": "Tempel baris yang disalin di bawah",
+    "pasteLines": "Tempel baris pengukuran",
+    "pasteLinesUndo": "Tempel baris pengukuran",
+    "pasteFrozenRefs": "Sebuah rumus merujuk ke baris yang tidak disalin; nilai itu sekarang angka tetap.",
+    "pasteDroppedColumns": "Nilai di kolom sendiri yang tidak lagi muat di item ini dihilangkan.",
+    "linkSource": "Tautkan {{field}} ke gambar, model, atau lembar…",
+    "linkSourceAny": "Tautkan ke gambar, model, atau lembar…",
+    "openSource": "Ke sumber",
+    "unlinkSource": "Hapus tautan (nilai tetap)",
+    "linkUndo": "Tautkan baris pengukuran",
+    "unlinkUndo": "Hapus tautan baris pengukuran",
+    "linkedHint": "{{field}} berasal dari {{source}}. Klik untuk membuka sumber.",
+    "linkedCellHint": "Nilai ini berasal dari sumber ({{badge}}). Untuk mengetik nilai, hapus dulu tautannya (klik kanan).",
+    "sourceMissing": "Sumber tidak ditemukan lagi. Nilai terakhir dipertahankan."
   },
   "wageAboveZero": "Masukkan upah per jam di atas 0."
 }

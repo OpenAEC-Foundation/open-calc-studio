@@ -376,7 +376,22 @@
       "cylinderMantle": "Lieriön vaippa",
       "cone": "Kartio",
       "sphere": "Pallo"
-    }
+    },
+    "copyLines": "Kopioi rivit ({{count}})",
+    "pasteLinesBelow": "Liitä kopioidut rivit alle",
+    "pasteLines": "Liitä mittausrivit",
+    "pasteLinesUndo": "Liitä mittausrivit",
+    "pasteFrozenRefs": "Kaava viittasi riviin, jota ei kopioitu; arvo on nyt kiinteä luku.",
+    "pasteDroppedColumns": "Omien sarakkeiden arvot, jotka eivät enää mahdu tähän nimikkeeseen, jätettiin pois.",
+    "linkSource": "Linkitä {{field}} piirustukseen, malliin tai taulukkoon…",
+    "linkSourceAny": "Linkitä piirustukseen, malliin tai taulukkoon…",
+    "openSource": "Siirry lähteeseen",
+    "unlinkSource": "Poista linkki (arvo säilyy)",
+    "linkUndo": "Linkitä mittausrivi",
+    "unlinkUndo": "Poista mittausrivin linkki",
+    "linkedHint": "{{field}} tulee lähteestä {{source}}. Avaa lähde napsauttamalla.",
+    "linkedCellHint": "Arvo tulee lähteestä ({{badge}}). Jos haluat kirjoittaa arvon, poista ensin linkki (hiiren oikea painike).",
+    "sourceMissing": "Lähdettä ei enää löydy. Viimeisin arvo säilyy."
   },
   "wageAboveZero": "Anna tuntipalkka, joka on yli 0."
 }

@@ -1,5 +1,5 @@
 import type {
-  CostItem, CostSchedule, OfferteDocument, OfferteImage, ProjectFile, ProjectInfo, RowType, SubSheet,
+  CostItem, CostSchedule, ExecutionData, ExecutionLock, OfferteDocument, OfferteImage, PaymentMilestone, ProjectFile, ProjectInfo, RowType, SubSheet, VariationOrder,
 } from '@/types/costModel';
 import { COST_ROW_TYPES } from '@/types/costModel';
 import { FILE_FORMAT_VERSION } from '@/services/file/fileService';
@@ -30,7 +30,7 @@ const everyField: Required<CostItem> = {
   quantityLink: { source: 'spreadsheet', sheetId: 'blad/1', cellRef: 'B2' },
   quantityOrigin: { source: 'pdf', label: 'Vloer', sources: [{ id: 'pdf-1', name: 'plattegrond.pdf', page: 2, measurementId: 'm-1', elementIds: [1, 2], quantityKey: 'Qto/Area' }], formula: '2 × 6,25', value: 12.5, unit: 'm²', capturedAt: '2026-12-02T09:00:00.000Z', verified: false },
   measurementLines: [
-    { id: 'r1', description: 'As A', count: 2, length: 5, width: null, height: 1.25, extra: { e: 1.05, h: 0 }, formulas: { count: '=1+1', e: '{r:r1:length}/5' } },
+    { id: 'r1', description: 'As A', count: 2, length: 5, width: null, height: 1.25, extra: { e: 1.05, h: 0 }, formulas: { count: '=1+1', e: '{r:r1:length}/5' }, link: { source: 'pdf', measurementId: 'm-1', kind: 'length', field: 'length' } },
     { id: 'r2', description: '', count: null, length: null, width: null, height: null, expression: 'a*b/2', formulas: {}, extra: {} },
     { id: 'r3', description: 'Tussen', count: null, length: null, width: null, height: null, subtotal: 'cumulative' },
     { id: 'r4', description: 'Zaagverlies', count: 0.1, length: 12.5, width: null, height: null, surcharge: 10 },
@@ -66,6 +66,30 @@ const projectInfo: Required<ProjectInfo> = {
   renderImages: [image], projectFotos: [{ id: 'img-2', path: '', thumbnail: '' }], aanhefType: 'fam', aanhefNaam: 'De Vries',
 };
 
+/** Every field of the execution data filled, with a post that is no longer in the estimate. */
+const milestone: Required<PaymentMilestone> = { id: 'ms-1', description: 'Ruwbouw gereed', percent: 40 };
+const order: Omit<Required<VariationOrder>, 'chapterId' | 'prices' | 'direct'> = { id: 'mw-2', number: 'MW-02', description: 'Wand vervalt', amount: -430.5, approvedOn: '2026-11-12', less: true, droppedId: 'verwijderde-post', worth: 500, droppedQuantity: 6, droppedOf: 10 };
+const lock: Required<ExecutionLock> = {
+  date: '2026-12-01', contractSum: 8400, retentionPercent: 5, advancePayment: 1000, vatShare: 0.21, vatPercent: 21, estimated: false, milestones: [milestone],
+  rows: [
+    { kind: 'chapter', id: 'hoofdstuk-1', depth: 0, code: '21', description: 'Beton' },
+    { kind: 'post', id: 'post-1', depth: 1, code: '21.10', description: 'Wand', under: 'hoofdstuk-1', unit: 'm²', quantity: 10, price: 50.5, amount: 505, inContract: true },
+  ],
+  missing: 1, factor: 1.2, variations: 769.5, excluded: ['hoofdstuk-1'], approved: ['verwijderd-hoofdstuk'], orders: ['mw-1', 'mw-2'],
+  orderValues: [{ id: 'mw-2', number: 'MW-02', description: 'Wand vervalt', rowId: 'verwijderde-post', amount: -430.5, toDate: -430.5, rest: 69.5, keptQuantity: 4 }],
+  value: { toDate: 3000, variationWork: 769.5, dropped: -430.5 },
+};
+const execution: Required<ExecutionData> = {
+  terms: [
+    { id: 't-1', number: 1, description: 'ruwbouw', periodStart: '2026-11-01', periodEnd: '2026-11-30', quantities: { 'post-1': 4.5, 'verwijderde-post': -1 },
+      lines: { 'post-1': [{ id: 'l-1', description: 'As 1–4', count: 1, length: 4.5, width: null, height: null }] }, milestones: ['ms-1'], orderShares: { 'mw-1': 0.25 }, locked: lock },
+    { id: 't-3', description: '', quantities: {} },
+  ],
+  milestones: [milestone, { id: 'ms-2', description: '', percent: 60 }], settleBy: 'milestones',
+  baseline: { date: '2026-10-01', contractSum: 8400, directTotal: 7000, posts: { 'post-1': { quantity: 10, price: 50.5, code: '21.10', description: 'Wand', unit: 'm²', under: 'hoofdstuk-1' } }, chapters: { 'hoofdstuk-1': { code: '21', description: 'BETONWERK', under: 'hoofdstuk-0' } } },
+  variations: [{ id: 'mw-1', number: 'MW-01', description: 'Extra raam', chapterId: 'hoofdstuk-1', amount: 1200, approvedOn: '2026-11-10', worth: 1150, prices: { 'post-9': 95.25 }, direct: 958.33 }, order],
+};
+
 export function fullSchedule(id: string): Required<CostSchedule> {
   return {
     id, name: 'Begroting / versie 2', description: 'Omschrijving', status: 'REVISED', predefinedType: 'TENDER', currency: 'MXN',
@@ -75,12 +99,19 @@ export function fullSchedule(id: string): Required<CostSchedule> {
     staartRows: [{ label: 'AK', percentage: 6, loon: 1, materiaal: null, materieel: 2, stelpost: null, onderaanneming: 0, bedrag: 100, subtotaal: 6, totaal: 106, itemtype: 3 }],
     projectProperties: [{ id: 'p1', name: 'BVO', value: null, unit: 'm²', isDefault: true }, { id: 'p2', name: 'Verdiepingen', value: 3, unit: 'st' }],
     projectInfo,
-    contract: { contractor: 'Aannemer', contractNumber: 'C-1', contractDate: '2026-11-01', contractSum: null, retentionPercent: 5, advancePayment: 1000 },
+    contract: { contractor: 'Aannemer', contractNumber: 'C-1', contractDate: '2026-11-01', contractSum: null, retentionPercent: 5, advancePayment: 1000, signContractor: 'J. de Wit', signClient: 'M. Jansen', signPlace: 'Deventer', signBoxes: true },
+    execution,
     branches: [{ id: 'main', name: 'main', parentId: null }, { id: 'variant-b', name: 'Variant B', parentId: 'main', color: '#ff0000' }],
     branchesEnabled: true, activeBranchId: 'variant-b',
     reportLogoPreset: 'custom', changeTrackingSince: '2026-12-01T00:00:00.000Z', changeDisplayMode: 'cell', reportShowChanges: true,
     reportChapterTotalsOnly: false, reportShowVerrekenbaar: false, reportAmountsSubtotalsOnly: true, reportHeaderHeightMm: 9.5, reportHeaderLineColor: '#D97706',
+    reportSignatures: { placeDate: true, place: 'Madrid', prepared: true, preparedBy: '', approved: true, approvedBy: 'Ana Ruiz', client: false },
     priceRounding: { line: 3, unitPrice: 2, total: 0 }, measurementDecimals: 0,
+    offers: [
+      { id: 'offer-1', name: 'Subcontractor A.xlsx', chosen: true, lines: [
+        { code: '01.01', path: '01', unit: 'm²', quantity: 12.5, price: 31.4 }, { code: 'B2', path: '', unit: '', quantity: null, price: null }] },
+      { id: 'offer-2', name: 'Supplier B.bc3', lines: [] },
+    ],
     pdfWorkspace: { version: 1, activeSourceId: 'pdf-1', sources: [
       { id: 'pdf-1', fileName: 'plattegrond.pdf', dataBase64: 'JVBERi0=', pageScales: { 1: 35.28, 2: 17.6 },
         measurements: [{ id: 'm-1', label: 'Vloer', type: 'area', page: 2, value: 12.5, points: [{ x: 0, y: 1.5 }, { x: 10, y: 0 }], mmPerPoint: null, origin: 'open-pdf-studio', annotationId: 'a-1', originalAnnotation: { type: 'polygon', nested: [1, null, { x: 'y' }] }, sourceVerified: true }],

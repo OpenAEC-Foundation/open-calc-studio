@@ -115,6 +115,27 @@
     },
     "plannerTitle": "Importado de Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Revisar archivo BC3",
+    "chapters": "Capítulos",
+    "posts": "Partidas",
+    "resources": "Líneas de descompuesto",
+    "measurementLines": "Líneas de medición",
+    "indirect": "Costes indirectos",
+    "fileAmount": "En el archivo",
+    "calculatedAmount": "Calculado",
+    "difference": "Diferencia",
+    "basis": "Importes en {{currency}}, sin gastos generales, beneficio ni impuestos. Un guion indica que el archivo no da importe o que no es comparable.",
+    "indirectNote": "El {{percent}} % de costes indirectos se ha añadido como línea en cada partida. Los importes de partida del archivo no los incluyen, por eso solo se comparan los capítulos.",
+    "warnings": "Avisos ({{n}})",
+    "onlyDifferences": "Mostrar solo diferencias ({{n}})",
+    "row": "Capítulo o partida",
+    "noDifferences": "Sin diferencias.",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "page": "Página {{page}} de {{total}}",
+    "import": "Importar"
+  },
   "costRecipe": {
     "title": "Receta de costes",
     "recipes": "Recetas",

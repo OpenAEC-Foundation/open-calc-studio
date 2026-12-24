@@ -19,12 +19,12 @@ export interface FileToWrite { content: string; ifcxSource?: IfcxSource }
  * De inhoud voor een bestand met deze naam. `json` is het project zoals `serializeProject` het
  * geeft, eventueel met `ifcxSource`: het IFCX-bestand waar het uit komt. Een `.ifcx` houdt alles
  * wat daarin stond; een `.ifcCalc` neemt dat bestand mee als er gegevens van andere software in staan.
- * `onDisk` is wat er nu op die plek staat: een ander programma kan het intussen hebben opgeslagen.
+ * Staat er al een `.ifcx` op die plek, gebruik dan `fileToSave`: iemand anders kan het intussen hebben opgeslagen.
  */
-export function fileToWrite(path: string, json: string, onDisk?: string): FileToWrite {
+export function fileToWrite(path: string, json: string): FileToWrite {
   if (isIfcxPath(path)) {
     const { ifcxSource, ...project } = deserializeProject(json);
-    return ifcxSource ? saveInto(latest(ifcxSource, onDisk), project) : writeAnew(project);
+    return ifcxSource ? saveInto(ifcxSource, project) : writeAnew(project);
   }
   if (!json.includes('"ifcxSource"')) return { content: json };
   const { ifcxSource, ...project } = JSON.parse(json) as ProjectFile;
@@ -62,24 +62,8 @@ export function baseOf(json: string, opened: string): string {
   return untimed(projectToIfcx(project, { opened: openedPaths(JSON.parse(withoutMark(opened))) }));
 }
 
-/** Bewaarde een ander programma het bestand na het openen, dan komt de begroting in dat nieuwere bestand. */
-function latest(source: IfcxSource, onDisk: string | undefined): IfcxSource {
-  if (onDisk === undefined || onDisk === source.text) return source;
-  let now: IfcxDocument;
-  try { now = JSON.parse(withoutMark(onDisk)); } catch { return source; }
-  if (!Array.isArray(now?.data)) return source;
-  // De begroting zelf mag dan niet veranderd zijn: Calc kan niet kiezen tussen twee versies.
-  const estimate = (doc: IfcxDocument) => {
-    const project = calcIfcxToProject(doc);
-    return project && untimed(projectToIfcx(project));
-  };
-  if (estimate(now) !== estimate(JSON.parse(withoutMark(source.text)))) {
-    throw new Error(uiText('files.ifcxChanged', 'Not saved: another program changed the estimate in this file after you opened it. Save your version under another name.'));
-  }
-  return { ...source, text: onDisk };
-}
-
-function saveInto(source: IfcxSource, project: ProjectFile): FileToWrite {
+/** Het project in dit bestand. `complete: 'upgrade'` schrijft ook wat er in het bestand anders staat dan Calc het nu berekent. */
+export function saveInto(source: IfcxSource, project: ProjectFile, complete?: 'upgrade'): FileToWrite {
   const opened = JSON.parse(withoutMark(source.text)) as IfcxDocument;
   const plain = (doc: IfcxDocument) => JSON.parse(JSON.stringify(doc)) as IfcxDocument;
   const ours = plain(projectToIfcx(project, { opened: openedPaths(opened) }));
@@ -92,7 +76,7 @@ function saveInto(source: IfcxSource, project: ProjectFile): FileToWrite {
   const known = source.base ? JSON.parse(source.base) as IfcxDocument : calc ? read(opened) : ours;
   const version = documentOf(opened)?.formatVersion;
   const upgrade = !!version && isNewerSchema(documentOf(ours)!.formatVersion!, version);
-  const content = mergeIfcx(source.text, known, ours, { complete: !calc ? 'new' : upgrade ? 'upgrade' : undefined });
+  const content = mergeIfcx(source.text, known, ours, { complete: !calc ? 'new' : upgrade ? 'upgrade' : complete });
 
   // Liever een fout dan verlies: het nieuwe bestand moet geven wat de tool toont.
   const result = read(JSON.parse(withoutMark(content)) as IfcxDocument);

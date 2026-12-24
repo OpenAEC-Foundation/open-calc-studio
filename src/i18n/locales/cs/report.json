@@ -11,6 +11,8 @@
     "directieTitle": "Rozpočet pro investora (stavební práce)",
     "offerte": "Nabídka",
     "afmetingenstaat": "Výkaz výměr",
+    "standvanhetwerk": "Stav provedených prací",
+    "termijnstaat": "Zjišťovací protokol",
     "report": "Sestava",
     "budget": "Rozpočet",
     "budgetReport": "Sestava rozpočtu"
@@ -57,6 +59,45 @@
     "post": "Položka",
     "component": "Konstrukce",
     "image": "Obrázek"
+  },
+  "progress": {
+    "budgeted": "Rozpočet",
+    "previous": "Předchozí fakturace",
+    "thisTerm": "Tato fakturace",
+    "toDate": "Celkem hotovo",
+    "share": "% hotovo",
+    "term": "Fakturace {{number}}",
+    "upTo": "do {{date}}",
+    "from": "od {{date}}",
+    "totalDirect": "Celkem · Přímé náklady",
+    "basisDirect": "Částky jsou hodnota provedených prací v cenách rozpočtu, bez přirážek.",
+    "basisContract": "Částky jsou hodnota provedených prací na úrovni ceny díla, bez {{taxName, tax:DPH}}: přirážky jsou poměrně rozděleny na položky.",
+    "missing": "Položky se zadaným množstvím, které už v tomto rozpočtu nejsou: {{number}}. Do částek se nezapočítávají.",
+    "none": "Zatím není žádná fakturace. Vytvořte ji v části Realizace.",
+    "noPosts": "Tento rozpočet zatím nemá žádné položky.",
+    "quantityDone": "Množ. hotovo",
+    "omitted": "odpadlo"
+  },
+  "certificate": {
+    "valueToDate": "Hodnota provedených prací do této fakturace včetně",
+    "lessPrevious": "Odpočet: předchozí fakturace",
+    "lessRetention": "Odpočet: zádržné {{percent}} %",
+    "lessAdvance": "Odpočet: zúčtování zálohy",
+    "payableExcl": "K úhradě bez {{taxName, tax:DPH}}",
+    "vat": "{{taxName, tax:DPH}}",
+    "payableIncl": "K úhradě včetně {{taxName, tax:DPH}}",
+    "provisional": "Předběžné, částky se ještě mohou změnit.",
+    "milestonesToDate": "Milníky dosažené do této fakturace včetně",
+    "contractNumber": "Smlouva {{number}}",
+    "signContractor": "Zhotovitel",
+    "signClient": "Objednatel",
+    "variations": "Vícepráce a méněpráce, odsouhlasené",
+    "contractSumAfter": "Cena díla po změnách",
+    "variationsToDate": "Vícepráce a méněpráce do této fakturace včetně",
+    "milestones": "Milníky",
+    "milestoneOpen": "zatím nedosaženo",
+    "extraWork": "Vícepráce",
+    "omittedWork": "Méněpráce"
   },
   "measurements": {
     "count": "Poč.",
@@ -114,6 +155,7 @@
     "subtotal2": "Mezisoučet 2",
     "directCosts": "Mezisoučet přímých nákladů (vlastní náklady)",
     "contractSumExclVat": "Cena díla bez {{taxName, tax:DPH}}",
+    "contractSumAfterExclVat": "Cena díla po změnách bez {{taxName, tax:DPH}}",
     "totalExclVat": "Celkem bez {{taxName, tax:DPH}}",
     "totalInclVat": "Celkem včetně {{taxName, tax:DPH}}",
     "vatLowPct": "Snížená {{taxName, tax:DPH}} {{pct}} %",
@@ -203,6 +245,10 @@
     "listadoRecursos": "Seznam zdrojů",
     "amountInWords": "Rozpočet činí {{words}}",
     "otherResources": "Ostatní zdroje",
-    "resourcesTotal": "Celkem zdroje"
+    "resourcesTotal": "Celkem zdroje",
+    "placeDate": "V {{place}} dne {{date}}",
+    "signPrepared": "Vypracoval",
+    "signApproved": "Schválil",
+    "signClient": "Objednatel"
   }
 }

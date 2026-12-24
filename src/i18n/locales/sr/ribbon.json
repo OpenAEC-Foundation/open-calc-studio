@@ -145,6 +145,10 @@
     "viewDirectieTitle": "Предрачун за наручиоца — преглед за руководство наручиоца",
     "viewAfmetingenstaat": "Предмер",
     "viewAfmetingenstaatTitle": "Предмер — редови предмера за сваку позицију, као прилог предрачуну",
+    "viewStandVanHetWerk": "Стање радова",
+    "viewStandVanHetWerkTitle": "Стање радова — по позицији шта је предвиђено предмером и шта је изведено закључно са изабраном ситуацијом",
+    "viewTermijnstaat": "Ситуација",
+    "viewTermijnstaatTitle": "Привремена ситуација — шта наручилац плаћа за изабрану ситуацију: вредност радова, задржани износ, аванс и ПДВ",
     "properties": "Својства",
     "propertiesTitle": "Својства извештаја: количине укљ./искљ., истицање измена",
     "logos": "Логотипи",
@@ -180,7 +184,15 @@
     "docPresupuesto": "Predračun",
     "docResumen": "Rekapitulacija predračuna",
     "docJustificacionPrecios": "Obrazloženje cena",
-    "docListadoRecursos": "Spisak resursa"
+    "docListadoRecursos": "Spisak resursa",
+    "propSignatures": "Потписи испод Resumen",
+    "propSignaturesHelp": "Место, датум и потписи на крају шпанског документа Resumen (сажетак).",
+    "propPlaceDate": "Место и датум",
+    "propPlace": "Место",
+    "propPrepared": "Израдио",
+    "propApproved": "Одобрио",
+    "propClient": "Наручилац",
+    "propName": "Име"
   },
   "view": {
     "zoom": "Увеличање",

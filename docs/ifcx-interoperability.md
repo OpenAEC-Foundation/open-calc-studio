@@ -13,6 +13,19 @@ same byte for byte. An `.ifcx` of another tool without an estimate opens with a
 message, and the estimate is saved next to what is already there. Files in Calc's own format from before the
 shared schema (`ifcx::cost::…` / `ifcx::ocs::…`, up to 2026.51) stay readable.
 
+## Two people in one file
+
+If someone else saved the file while it was open in Calc, both sets of changes are
+kept (#250). The shared library [ifcx-save](https://github.com/OpenAEC-Foundation/ifcx)
+puts them together, the same way in every OpenAEC tool; `src/services/ifcx/sharedSave.ts`
+adds what only Calc knows: totals, numbers and the order of the rows are worked out
+again and never count as a change. Did both change the same thing (one attribute of a
+row, or the unit here and the price there), then nothing is written and the message
+names the rows. The screen shows the changes of the other after opening the file again.
+
+`src/vendor/ifcx-save` holds the built library. The workflow *ifcx-save* builds it from
+a fixed commit; `scripts/update-ifcx-save.mjs` puts the result in place.
+
 ## Shared work
 
 An estimate item and a planning task point at the same `openaec::work` with

@@ -12,7 +12,7 @@ Deze pagina is voor als je een scherm niet kunt vinden, het programma wilt inric
 Met de kolom links ga je naar elke hoofdweergave van de geopende begroting.
 
 - **Projecten & bestanden** bovenaan toont je recente bestanden; hier begin of open je een begroting.
-- Onder **Begroten**, in de volgorde van het werk: **Begroting** (de begroting zelf), **Uren & opslagen**, **Rapporten** en **Controlecentrum**, en daarna **Begeleid begroten** en **Prompt & Begroot**, twee manieren om een begroting op te zetten.
+- Onder **Begroten**, in de volgorde van het werk: **Begroting** (de begroting zelf), **Uren & opslagen**, **Rapporten**, **Controlecentrum** en **Uitvoering**, en daarna **Begeleid begroten** en **Prompt & Begroot**, twee manieren om een begroting op te zetten.
 - Onder **Tekeningen & gegevens**: **PDF & metingen**, **3D & hoeveelheden**, **Rekenbladen** en **IFC-gegevens**.
 - Onderaan: **Voorkeuren**, en **Menu inklappen** om de kolom tot icoontjes te verkleinen als je ruimte nodig hebt. In een smal venster staan er alleen icoontjes.
 

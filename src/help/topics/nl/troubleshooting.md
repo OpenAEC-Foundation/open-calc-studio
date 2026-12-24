@@ -24,7 +24,7 @@ Werkt iets niet zoals je verwacht? Zoek je probleem hieronder op. Kom je er niet
 
 **De tekst is te klein of te groot.** Druk op `Ctrl+=` of `Ctrl+-`, of gebruik de zoomknoppen rechts in de statusbalk. Met `Ctrl+0` ga je terug naar 100%.
 
-**Het paneel Structuur of Eigenschappen is weg.** Het is weggeklapt. Klik op het tabje **Structuur** aan de linkerrand of **Eigenschappen** aan de rechterrand.
+**Het paneel Structuur of Eigenschappen is weg.** Het is weggeklapt. Klik op het tabje **Structuur** aan de linkerrand of **Eigenschappen** aan de rechterrand. In **Uitvoering** staat daar de **Termijnstaat**; Eigenschappen vind je in de andere weergaven.
 
 ## Bewerken
 

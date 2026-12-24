@@ -115,6 +115,27 @@
     },
     "plannerTitle": "Open Planner Studio से आयात किया गया"
   },
+  "bc3Review": {
+    "title": "BC3 फ़ाइल जाँचें",
+    "chapters": "अध्याय",
+    "posts": "मदें",
+    "resources": "संसाधन पंक्तियाँ",
+    "measurementLines": "माप पंक्तियाँ",
+    "indirect": "अप्रत्यक्ष लागत",
+    "fileAmount": "फ़ाइल में",
+    "calculatedAmount": "गणना की गई",
+    "difference": "अंतर",
+    "basis": "राशियाँ {{currency}} में, अतिरिक्त शुल्क और कर के बिना। डैश: फ़ाइल राशि नहीं देती या तुलना संभव नहीं।",
+    "indirectNote": "{{percent}}% अप्रत्यक्ष लागत हर मद में एक पंक्ति के रूप में जोड़ी गई। फ़ाइल की मद राशियों में यह शामिल नहीं है, इसलिए केवल अध्यायों की तुलना होती है।",
+    "warnings": "टिप्पणियाँ ({{n}})",
+    "onlyDifferences": "केवल अंतर दिखाएँ ({{n}})",
+    "row": "अध्याय या मद",
+    "noDifferences": "कोई अंतर नहीं।",
+    "previous": "पिछला",
+    "next": "अगला",
+    "page": "पृष्ठ {{page}} / {{total}}",
+    "import": "आयात करें"
+  },
   "costRecipe": {
     "title": "लागत नुस्खा",
     "recipes": "नुस्खे",

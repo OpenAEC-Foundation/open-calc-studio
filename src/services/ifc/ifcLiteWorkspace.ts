@@ -55,12 +55,13 @@ export async function ifcCommand(action:string,p:Record<string,unknown>) {
   // De selectie en de 3D-acties horen bij het open model, niet bij een ander opgeslagen model.
   const session=openSession&&(!requested||openSession.model.id===requested)?openSession:undefined;
   if(!model)throw Error(uiText("ifc.error.load", "Load an IFC model first, or provide a saved modelId."));
-  if(action==='listElements')return filterIfcElements(model.elements, String(p.search ?? ''));
+  if(p.type != null && typeof p.type !== 'string')throw Error('type must be a string');
+  if(action==='listElements')return filterIfcElements(model.elements, String(p.search ?? ''), { type: String(p.type ?? '') });
   if(action==='getSelection')return {modelId:model.id,elementIds:session?.selected??[]};
   if(action==='selectFiltered') {
     if(!session)throw Error(uiText('ifc.error.openModel', 'Open the model in the 3D view first.'));
     if(p.search != null && typeof p.search !== 'string')throw Error('search must be a string');
-    session.selected = filterIfcElements(session.model.elements, String(p.search ?? '')).map(element => element.expressId);
+    session.selected = filterIfcElements(session.model.elements, String(p.search ?? ''), { type: String(p.type ?? '') }).map(element => element.expressId);
     notify();return { modelId: session.model.id, elementIds: session.selected };
   }
   if(action==='select') {

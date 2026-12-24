@@ -146,6 +146,10 @@
     "viewDirectieTitle": "Rozpočet pro investora — přehled pro vedení objednatele",
     "viewAfmetingenstaat": "Výkaz výměr",
     "viewAfmetingenstaatTitle": "Výkaz výměr — řádky výměry u každé položky, jako příloha rozpočtu",
+    "viewStandVanHetWerk": "Stav prací",
+    "viewStandVanHetWerkTitle": "Stav provedených prací — u každé položky, co je v rozpočtu a co bylo provedeno do zvolené fakturace včetně",
+    "viewTermijnstaat": "Zjišť. protokol",
+    "viewTermijnstaatTitle": "Zjišťovací protokol — co objednatel zaplatí za zvolenou fakturaci: hodnota provedených prací, zádržné, záloha a DPH",
     "properties": "Vlastnosti",
     "propertiesTitle": "Vlastnosti sestavy: množství zap./vyp., zvýraznění změn",
     "logos": "Loga",
@@ -181,7 +185,15 @@
     "docPresupuesto": "Rozpočet",
     "docResumen": "Rekapitulace rozpočtu",
     "docJustificacionPrecios": "Zdůvodnění cen",
-    "docListadoRecursos": "Seznam zdrojů"
+    "docListadoRecursos": "Seznam zdrojů",
+    "propSignatures": "Podpisy pod Resumen",
+    "propSignaturesHelp": "Místo, datum a podpisy na konci španělského dokumentu Resumen (souhrn).",
+    "propPlaceDate": "Místo a datum",
+    "propPlace": "Místo",
+    "propPrepared": "Vypracoval",
+    "propApproved": "Schválil",
+    "propClient": "Objednatel",
+    "propName": "Jméno"
   },
   "view": {
     "zoom": "Přiblížení",

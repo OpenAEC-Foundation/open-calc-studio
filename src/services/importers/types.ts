@@ -73,9 +73,22 @@ export interface ImportResult {
   /** Alleen bij een planning uit Open Planner Studio: uren en bedragen per middelsoort. */
   plannerSummary?: PlannerImportSummary;
   companyInfo?: Partial<CompanyInfo>;
+  /** Alleen bij FIEBDC-3: bedragen uit het bestand, voor het controlevenster vóór de import (#161). */
+  bc3Review?: Bc3ReviewData;
   /**
    * The file holds no estimate (a planning): opening it starts a new estimate, with the
    * country of the user and its currency, tax and markup rows at 0 % (#330).
    */
   isNewEstimate?: boolean;
+}
+
+export interface Bc3ReviewData {
+  /** Totaal op het wortelconcept (##), of null als het bestand er geen noemt. */
+  sourceTotal: number | null;
+  /** Bedrag per hoofdstuk en post (op item-id) zoals het bestand het noemt; null = geen bedrag. */
+  sourceAmounts: Record<string, number | null>;
+  /** Indirecte kosten (CI) uit ~K, in procenten. */
+  indirectPercent: number;
+  /** De import zette CI-regels in de posten; postbedragen uit het bestand zijn dan zonder CI en niet te vergelijken. */
+  embeddedIndirect: boolean;
 }

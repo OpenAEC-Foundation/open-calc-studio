@@ -144,6 +144,10 @@
     "viewDirectieTitle": "Сметка за възложителя — преглед за ръководството на възложителя",
     "viewAfmetingenstaat": "Измервания",
     "viewAfmetingenstaatTitle": "Количествена сметка — редовете с измервания за всяка позиция, като приложение към сметката",
+    "viewStandVanHetWerk": "Състояние",
+    "viewStandVanHetWerkTitle": "Състояние на работата — по позиции какво е предвидено по сметка и какво е изпълнено до избраното плащане включително",
+    "viewTermijnstaat": "Сертификат",
+    "viewTermijnstaatTitle": "Сертификат за плащане — какво плаща възложителят за избраното плащане: стойност на работата, задържане, аванс и ДДС",
     "properties": "Свойства",
     "propertiesTitle": "Свойства на отчета: количества вкл./изкл., маркиране на промени",
     "logos": "Лога",
@@ -179,7 +183,15 @@
     "docPresupuesto": "Количествено-стойностна сметка",
     "docResumen": "Обобщение на сметката",
     "docJustificacionPrecios": "Обосновка на цените",
-    "docListadoRecursos": "Списък на ресурсите"
+    "docListadoRecursos": "Списък на ресурсите",
+    "propSignatures": "Подписи под Resumen",
+    "propSignaturesHelp": "Място, дата и подписи в края на испанския документ Resumen (обобщение).",
+    "propPlaceDate": "Място и дата",
+    "propPlace": "Място",
+    "propPrepared": "Изготвил",
+    "propApproved": "Одобрил",
+    "propClient": "Възложител",
+    "propName": "Име"
   },
   "view": {
     "zoom": "Мащаб",

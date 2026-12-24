@@ -26,6 +26,13 @@ To install the app, pick the installer for your computer under [Downloads](../RE
   - [Measurement lines](#measurement-lines)
   - [Example: measure and price a wall](#example-measure-and-price-a-wall)
   - [Variants](#variants)
+- Execution
+  - [Terms: how far the work is](#terms-how-far-the-work-is)
+  - [Milestones: the client pays in fixed parts](#milestones-the-client-pays-in-fixed-parts)
+  - [Extra and omitted work](#extra-and-omitted-work)
+  - [Reports for the client in Execution](#reports-for-the-client-in-execution)
+  - [Lock a term](#lock-a-term)
+  - [Reading the figures in Execution](#reading-the-figures-in-execution)
 - Files and exchange
   - [Save, open and recover](#save-open-and-recover)
   - [Company templates](#company-templates)
@@ -73,7 +80,7 @@ The first tab, **File**, opens the file menu: **New**, **Open**, **Save**, **Sav
 
 #### Workspace navigation
 
-The column on the left switches between views of the same estimate. Under **Estimating** you find **Estimate** (the grid), **Hours & markups**, **Reports**, **Review center**, **Guided estimate** and **Prompt & Estimate**. Under **Drawings & data** are **PDF & measurements**, **3D & quantities**, **Spreadsheets** and **IFC data**. **Projects & files** at the top opens the start panel with new, open, the sample estimate and recent files. **Collapse menu** at the bottom shrinks the column to icons.
+The column on the left switches between views of the same estimate. Under **Estimating** you find **Estimate** (the grid), **Hours & markups**, **Reports**, **Review center**, **Execution**, **Guided estimate** and **Prompt & Estimate**. Under **Drawings & data** are **PDF & measurements**, **3D & quantities**, **Spreadsheets** and **IFC data**. **Projects & files** at the top opens the start panel with new, open, the sample estimate and recent files. **Collapse menu** at the bottom shrinks the column to icons.
 
 #### Estimate grid
 
@@ -644,6 +651,7 @@ Click **Variants** again to turn them off.
 - In the **Properties** panel, click **+** next to a variant to add a sub-variant, type its name and press `Enter`.
 - Double-click a name to rename it. Click **✕** to delete a variant together with its sub-variants.
 - **Option set** on the **Budget** tab makes a group with two options in one click, ready to rename.
+- **Adopt** next to an option makes that option final: its rows go to **main**, and the other options of the same set are removed with their rows. An option set itself has no Adopt button; adopt one of its options. Undo with `Ctrl+Z`.
 
 ### Choose a variant
 
@@ -667,6 +675,268 @@ Choose the active variant in the status bar and inspect its items and totals.
 `main` is shared; a variant also includes its ancestors. A destination that
 would hide an unchanged parent is disabled: select the parent too. Assigning
 moves existing rows; it does not duplicate them into other alternatives.
+
+## Terms: how far the work is
+
+Use this page once the work has started and you want to record, per period, how far each item is. You fill in a percentage, a quantity or an amount per item, and the app shows what the work done is worth. The estimate itself does not change.
+
+### Every term in short
+
+1. Click **New term** and check the period.
+2. Fill in how far the work is, per item.
+3. Check **Payable incl. VAT** in the panel on the right.
+4. Click **Lock**.
+5. Click **Open payment certificate**, make the PDF and send it to the client.
+
+### Open the view and start a term
+
+A term is a period, usually a month, over which you record the state of the work.
+
+1. Click **Execution** in the navigation on the left.
+2. Click **New term**. A small panel opens under its tab.
+3. Type a name in **Term name** if you want one.
+4. Check **Period from** and **Period to**.
+5. Click **Close**.
+
+The app proposes the period: up to today, starting the day after the previous term ended. In the first term **Period from** is empty. If the previous term ran up to today or later, **Period to** is empty.
+
+Each term is a tab above the table. Click the tab of the term you are in to change its name or period again. **Delete term** in the same panel removes the term and its quantities, after a confirmation; `Ctrl+Z` brings it back.
+
+To the right of the table is the **Payment certificate** panel: what the client pays for the term; see [Reports for the client in Execution](#reports-for-the-client-in-execution). At the bottom of the table you add [extra and omitted work](#extra-and-omitted-work) and [milestones](#milestones-the-client-pays-in-fixed-parts).
+
+The first term also keeps the estimate as the contract. What you change in the estimate later does not change what was agreed.
+
+### Fill in the work done
+
+Every item has four fields. Fill in the one you know; the others follow.
+
+| Field | What you type |
+| --- | --- |
+| **%** under **Total complete** | How far the item is in total, up to and including this term |
+| **Qty** under **Total complete** | The quantity done in total, up to and including this term |
+| **Qty** under **This term** | The quantity this term alone adds, for example 20 of the 869 m² |
+| **Amount** under **This term** | What this term alone adds, in money |
+
+Does the table not fit on your screen? Scroll it to the right, or fold the panel **Payment certificate**.
+
+- `Enter` or the down arrow stores the value and moves to the item below; the up arrow stores it and moves up. Clicking elsewhere stores it too. `Esc` puts back what was there, as long as you are still in the field.
+- Make a field empty to record nothing for this term; the item stays where the earlier terms left it. A `0` in **%** or **Qty** is different: this term then takes off what earlier terms recorded.
+- Text the app cannot read stays in the field, marked, and nothing is stored.
+- The **%** field is switched off for an item with nothing estimated, and **Amount** for an item without a price. On work that is dropped entirely you fill in nothing more; see [Extra and omitted work](#extra-and-omitted-work).
+- `Ctrl+Z` undoes the last change.
+
+#### A whole chapter at once
+
+Type a percentage in the **%** field of a chapter to set all items below it to that percentage. An item that was already further in an earlier term stays as it is. So does an item with measurement lines in this term: it follows its lines.
+
+#### Measuring with measurement lines
+
+If you measured the work of this term, you can record the measurement itself instead of only its outcome.
+
+1. Click the arrow in front of the description of the item. Room for the measurement lines opens below the item.
+2. Click **Add row**.
+3. Type a description and fill in **Count**, **Length**, **Width** and **Height**. Leave empty what does not take part; a negative number subtracts, for an opening for example.
+4. Repeat this for every measurement.
+
+The outcome of every line is in the column **Qty** under **This term**, right below the quantity of the item. At the bottom is **Sum, the quantity of this term**: that is what the term adds to the item.
+
+With measurement lines you no longer type in the item itself: it shows calculated figures. After its name it says how many lines there are, for example **Measurement lines: 2**, also when they are folded in. Click the quantity of the item under **This term** to fold out the lines and go to the first one.
+
+- If you had already typed a quantity for this term, the first line takes it over in **Count**.
+- **×** behind a line removes it. When all lines are gone, the item starts at nothing again in this term and you type in the item itself again.
+- Measurement lines belong to one term: the next term starts without any. They are separate from the measurement lines in the estimate.
+- On the report **Progress** the measurement lines of the term stand small under their item.
+
+### Show only some items
+
+The list in the top left corner of the table chooses which items you see: **All items**, **Not started**, **In progress**, **Complete**, **Over the estimate** or **With work this term**. The number behind each choice counts its items. The arrow next to **Description** folds all chapters in or out.
+
+### Change an earlier term
+
+Click the tab of an earlier term to correct it. A line above the table reminds you that a change there shifts the totals of later terms. **Go to latest term** takes you back. A locked term cannot be changed: see [Lock a term](#lock-a-term).
+
+What the columns and totals mean is explained in [Reading the figures in Execution](#reading-the-figures-in-execution).
+
+## Milestones: the client pays in fixed parts
+
+Use milestones when you agreed fixed payments with the client, for example 30% once the roof is on. The client then pays per milestone reached, not by how far the work is.
+
+### Enter the milestones
+
+1. Open **Execution** and click a term.
+2. Click **Add milestone** at the bottom of the table. The heading **Milestones** appears with a first row.
+3. Type a name and the percentage of the contract sum, or type the amount. The other one follows.
+4. Click **Add milestone** for the next one.
+
+Below the rows you see what is **Left to divide**. Together the milestones have to come to 100%.
+
+The milestones apply to the whole project. If other terms are still open, the app asks first, because their amounts change too.
+
+### A milestone is reached
+
+Open the term in which it was reached and tick **Reached**. The amount counts in that term at once. You always tick it yourself: the app does not do it for you, also when all the work is complete.
+
+In the other terms the row shows in which term it was reached. A milestone counts in one term only.
+
+### Change, remove or stop
+
+- The **×** behind the name removes a milestone.
+- The **×** behind the heading **Milestones** goes back to paying by the state of the work. Your list is kept: **Use milestones** brings it back.
+- Once a term is locked, you can no longer switch between the two ways of paying. A milestone that was settled in a locked term stays as it is.
+
+### Together with extra and omitted work
+
+Extra work comes on top of the milestones, by how far it is. Omitted work goes off. If more goes off than the term brings in, the rest comes off the next term. See [Extra and omitted work](#extra-and-omitted-work).
+
+You can keep filling in how far the items are. It does not change what the client pays, but you see it in the table and in the report **Progress**.
+
+## Extra and omitted work
+
+During construction work is added or dropped. Record it here, so the client pays for what was agreed: no more and no less.
+
+With the first term the app keeps the estimate as the contract. What changes in the estimate after that does not touch the contract sum by itself. It counts once it is extra or omitted work **and** the client has agreed.
+
+### Add extra work
+
+1. Open **Execution** and click a term.
+2. Click **Extra work** at the bottom of the table.
+3. Type a description and the amount.
+4. Tick **Agreed** once the client has agreed. The day appears next to it; click it if the client agreed earlier.
+5. In the column **%** under **Total complete**, fill in how far the extra work is. It starts at 0%.
+
+#### Work out the amount in the estimate
+
+Click the icon in the amount field: **Work out in the estimate**. The app makes a chapter for it, where you calculate the work like any other. The amount follows until the client agrees; from then on the agreed amount stands. The same icon takes you back to it later.
+
+Is the work already in the estimate? Right-click the new row, in the estimate or in **Execution**, and choose **This is extra work**. When only the quantity of an item went up, choose **Extra quantity is extra work** in **Execution**.
+
+### Record omitted work
+
+1. Right-click the item or the chapter in the table and choose **Drop as omitted work**. A row appears with the name and the amount.
+2. For an item, fill in how much of it is dropped, for example 5 of the 10 m². If you fill in nothing, everything that is not done yet is dropped.
+3. Tick **Agreed** once the client has agreed.
+
+A whole chapter is dropped at once. When only part of a chapter is dropped, make a row for each item: then the client sees exactly what goes. For a discount without an item, click **Omitted work**, leave **Dropped** on **discount, no item** and type the amount.
+
+### From which term it counts
+
+Agreed work counts from the term in which the client agreed. When the day falls after the term you have open, the row says so, for example **For term 2**.
+
+Work without a tick counts nowhere, and is not on any report for the client.
+
+### Messages above and below the table
+
+- **More done than agreed**: you filled in more than the contract holds. The surplus is only paid when you make extra work of it.
+- **Items that differ from the contract without an order**: the estimate changed, but nothing was agreed about it. Right-click the item to make extra or omitted work of it.
+- Did you start the first term too early? As long as no term is locked, right-click a row and choose **Set the contract again**.
+
+### Locked terms
+
+A locked term keeps the extra and omitted work of that day. If you withdraw an agreement that was already billed, the difference goes into the next term; the app asks first. See [Lock a term](#lock-a-term).
+
+## Reports for the client in Execution
+
+For every term there are two reports: the **Certificate** says what the client pays, and **Progress** shows how far each item is.
+
+### Make a report
+
+1. Fill in the term. See [Terms: how far the work is](#terms-how-far-the-work-is).
+2. Click **Open payment certificate** in the panel on the right, and then the **Reports** tab at the top. Both reports are there, in the group **Execution**.
+3. Choose the term in the bar above the report.
+4. Click **PDF Export** or **Print**.
+
+As long as the term is open, the certificate says that the amounts may still change. [Lock the term](#lock-a-term) before you send it: then that line is gone. You send it yourself, for example with the PDF in an e-mail.
+
+### The payment certificate
+
+| Line | What it is |
+| --- | --- |
+| **Contract sum excl. VAT** | What was agreed at the start |
+| **Extra work** and **Omitted work** | Every agreed order with its number, name and amount |
+| **Contract sum after variations** | What the client pays for the whole project |
+| **Value of the work up to and including this term** | What is done so far. With milestones: **Milestones reached up to this term** |
+| **Less: previous terms** | What was billed in earlier terms |
+| **This term** | What this term adds |
+| **Less: retention** and **Less: advance payment settled** | What the client keeps back, and the part of the advance that is settled |
+| **Payable excl. VAT**, **VAT** and **Payable incl. VAT** | What the client pays for this term |
+
+A line that does not apply is left out. The panel next to the table has the same lines and follows while you type.
+
+### Contract sum, retention, advance and signing
+
+You fill these in once for the project: **Budget › Project details**, card **Contract**. The button **Signing the payment certificate** in the panel opens the same card. There you enter who signs and where. Tick **Print boxes to sign** for two lines to sign under the certificate.
+
+The **retention** is the part the client keeps back until the work is finished. The **advance** is money the client paid beforehand: every term takes off a part of it, until it is used up. When 40% of the contract work is done, 40% of the advance is settled. Extra work does not count for that. Paying back the retention at the end is not in the app yet.
+
+### Progress
+
+**Progress** has every item with its estimated amount and what is done, extra work by name, and dropped work marked as **dropped**. Tick **At contract sum level** above the report for amounts with the markups. **Excel Export** saves the same lines as an Excel file.
+
+### Extra work in the other reports
+
+The reports of the estimate, such as the quotation, show the work of the contract. Extra and omitted work the client agreed to stands under the total, line by line, with the contract sum after it. Extra work without an agreement is not on them.
+
+An exchange file for another program, such as IFC or BC3, holds the whole estimate, so with all extra work in it.
+
+## Lock a term
+
+Lock a term when its figures are right, just before you send the payment certificate to the client. From then on nothing in it changes any more.
+
+### Lock
+
+1. Open **Execution** and click the tab of the term.
+2. Click **Lock** at the bottom of the panel on the right. If the panel is folded, click the bar **Payment certificate** first.
+
+Earlier terms that are still open are locked too; the app asks first. The tab gets a padlock, and a line above the table says since when the term is locked.
+
+### What a locked term does
+
+- You can no longer change its figures, name and period, and you cannot delete it.
+- The table and the reports stay as they were that day, also when the estimate, the contract sum or the extra work changes later.
+- A next term takes off exactly what this one billed.
+
+### Unlock
+
+Click the tab of the term, then **Unlock** in the panel, and confirm. You can then change the term again. It keeps counting with the prices of the contract.
+
+Only the latest locked term can be opened: unlock later terms first. `Ctrl+Z` undoes locking and unlocking.
+
+## Reading the figures in Execution
+
+This page explains what the columns and totals in **Execution** mean, and how the amounts relate to the contract sum. Filling in a term is explained in [Terms: how far the work is](#terms-how-far-the-work-is).
+
+### The columns
+
+| Group | What it shows |
+| --- | --- |
+| **Estimated** | Quantity, unit, unit price and amount of the contract: the estimate as it was with the first term |
+| **Previous terms** | How far the item was before this term, as a percentage |
+| **This term** | The amount this term alone adds |
+| **Total complete** | The state up to and including this term: percentage, quantity and amount |
+| **Still to do** | The estimated amount minus what is complete |
+
+The first term has no terms before it, so **Previous terms** is left out there. A chapter shows no quantities, because quantities of different items do not add up.
+
+When more is done than was estimated, **Still to do** drops below zero and is shown in a warning colour. The choice **Over the estimate** in the list above the table shows only those items.
+
+### What the amounts are
+
+The amount of an item is the value of the work done at the prices of the contract, without markups. It is not what was spent: the app does not know your invoices or hours.
+
+### The two total rows
+
+- **Total · Direct costs** adds up the items: the value of the work at estimate prices.
+- **Contract sum excl. VAT** shows the same progress at the level the client pays at, so with the markups. With agreed extra or omitted work this row is called **Contract sum after variations**, also in the report **Progress**. The app converts the direct costs in proportion to the contract sum.
+
+If you have not entered a contract sum, the total of the estimate counts, excluding VAT, with markups and rounding, as it was with the first term. To enter the agreed sum, go to **Budget › Project details**, open the **Contract** card and fill in **Contract sum excl. VAT (€)**; the sign is that of your currency.
+
+### All terms next to each other
+
+Click **All terms**, the first tab, to see every term in one table: the estimated amount, the amount of each term, **Total complete**, the percentage and **Still to do**. This table is for reading only. Click a term in the heading to open it.
+
+### Items that left the estimate
+
+An item of the contract that you delete from the estimate stays in this table: the client still pays for it until you record it as [omitted work](#extra-and-omitted-work). An item that came later and is gone again is no longer in the table; when quantities were recorded on it, a line above the table says so.
 
 ## Save, open and recover
 
@@ -936,7 +1206,7 @@ Reports turn your estimate into documents for others: a contract sum for the cli
 
 ### Choose a report
 
-On the **Reports** tab, in the **Reporting** group, click the report you need. The report opens on screen, and **Reports** in the menu on the left takes you back to it.
+On the **Reports** tab, in the **Reporting** group, click the report you need. **Progress** and **Certificate** are in the **Execution** group, next to **Export**. The report opens on screen, and **Reports** in the menu on the left takes you back to it.
 
 | Report | What it shows |
 | --- | --- |
@@ -948,8 +1218,12 @@ On the **Reports** tab, in the **Reporting** group, click the report you need. T
 | **Bouw 1** and **Bouw 2** | Two fixed output layouts |
 | **Client budget** | An overview for the client's management |
 | **Measurements** | The measurement lines of each item, as an appendix to the estimate |
+| **Progress** | The state of the work for one term: per item what was estimated, the quantity done and what is done in previous terms, in this term and in total, with the measurement lines of the term |
+| **Certificate** | What the client pays for one term: value of the work, previous terms, retention, advance and VAT |
 
 When the estimate has variants, the report shows only the chosen variant. See [Variants](#variants).
+
+**Progress** and **Certificate** are about one term from [Terms: how far the work is](#terms-how-far-the-work-is). In the bar above the report you choose the term. For **Progress**, tick **At contract sum level** to show the amounts with the markups instead of in direct costs; with that report open, **Excel Export** saves it as an Excel file with the same lines and amounts. The lines of the certificate are explained in [Reports for the client in Execution](#reports-for-the-client-in-execution).
 
 #### Project documents
 
@@ -1250,7 +1524,7 @@ Use this page when you cannot find a screen, want the program arranged the way y
 The column on the left takes you to every main view of the open estimate.
 
 - **Projects & files** at the top opens your recent files and lets you start or open an estimate.
-- Under **Estimating**, in the order of the work: **Estimate** (the estimate itself), **Hours & markups**, **Reports** and **Review center**, then **Guided estimate** and **Prompt & Estimate**, two ways to set up an estimate.
+- Under **Estimating**, in the order of the work: **Estimate** (the estimate itself), **Hours & markups**, **Reports**, **Review center** and **Execution**, then **Guided estimate** and **Prompt & Estimate**, two ways to set up an estimate.
 - Under **Drawings & data**: **PDF & measurements**, **3D & quantities**, **Spreadsheets** and **IFC data**.
 - At the bottom: **Preferences**, and **Collapse menu** to shrink the column to icons when you need room. In a narrow window it shows icons only.
 
@@ -1463,7 +1737,7 @@ Something does not work the way you expect? Look for your problem below. Still s
 
 **Text is too small or too large.** Press `Ctrl+=` or `Ctrl+-`, or use the zoom controls at the right of the status bar. `Ctrl+0` goes back to 100%.
 
-**The Structure or Properties panel is gone.** It is folded away. Click the **Structure** tab at the left edge or the **Properties** tab at the right edge.
+**The Structure or Properties panel is gone.** It is folded away. Click the **Structure** tab at the left edge or the **Properties** tab at the right edge. In **Execution** the **Payment certificate** is there; Properties is in the other views.
 
 ### Editing
 

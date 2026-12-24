@@ -1,8 +1,9 @@
 import type { StateCreator } from 'zustand';
+import i18next from 'i18next';
 import type { SubSheet, SubSheetCell, CellBorder, CellBorders } from '@/types/costModel';
 import { parseLocaleNumber, parseNlNumber } from '@/utils/formatting';
 import { normalizeDecimalsInExpression } from '@/utils/numericInput';
-import { colIndexFromLabel, colLabelFromIndex } from '@/services/spreadsheet/formulaRefs';
+import { closeFormulaParentheses, colIndexFromLabel, colLabelFromIndex } from '@/services/spreadsheet/formulaRefs';
 
 export type BorderPreset = 'none' | 'all' | 'outer' | 'thick-outer' | 'inner' | 'top' | 'bottom';
 
@@ -64,7 +65,7 @@ export const createSubSheetSlice: StateCreator<SubSheetSlice> = (set, get) => {
   addSubSheet: (name, fixedId) => {
     if (fixedId && get().subSheets.some((ss) => ss.id === fixedId)) throw Error(`A sheet with id ${fixedId} already exists.`);
     const id = fixedId ?? crypto.randomUUID();
-    const sheetName = name || `Blad ${get().subSheets.length + 1}`;
+    const sheetName = name || defaultSheetName(get().subSheets.map((ss) => ss.name));
     const sheet: SubSheet = {
       id,
       name: sheetName,
@@ -264,10 +265,30 @@ export const createSubSheetSlice: StateCreator<SubSheetSlice> = (set, get) => {
 };
 
 /**
+ * Naam voor een nieuw blad in de taal van de app ("Blad 2", "Sheet 2",
+ * "Hoja 2"), met het eerste nummer dat nog vrij is (#161).
+ */
+export function defaultSheetName(existing: string[]): string {
+  const taken = new Set(existing.map((name) => String(name ?? '').trim().toLowerCase()));
+  // Zonder geladen vertalingen (MCP-server, losse tests) geeft i18next niets terug.
+  const nameFor = (n: number) => {
+    const name = i18next.isInitialized ? i18next.t('newSheetName', { n, defaultValue: 'Sheet {{n}}' }) : '';
+    return typeof name === 'string' && name.trim() ? name : `Sheet ${n}`;
+  };
+  const first = existing.length + 1;
+  for (let n = first; n < first + 1000; n++) {
+    const name = nameFor(n);
+    if (!taken.has(name.trim().toLowerCase())) return name;
+  }
+  return nameFor(first);
+}
+
+/**
  * Een cel met een nieuw ingetypte waarde. Opmaak (vet, notatie, decimalen,
  * randen …) blijft staan, ook bij leegmaken (knownbug 49), zoals in Excel.
  */
-function withTypedValue(prev: SubSheetCell | undefined, value: string): SubSheetCell {
+function withTypedValue(prev: SubSheetCell | undefined, typed: string): SubSheetCell {
+  const value = closeFormulaParentheses(typed);
   const cell: SubSheetCell = { ...prev, value };
   delete cell.computed;
   if (!value.startsWith('=')) {

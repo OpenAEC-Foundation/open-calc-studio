@@ -12,6 +12,7 @@
   "sections": {
     "start": "Első lépések",
     "estimate": "Költségvetés-készítés",
+    "execution": "Kivitelezés",
     "files": "Fájlok és adatcsere",
     "reports": "Jelentések",
     "models": "Tervek és modellek",

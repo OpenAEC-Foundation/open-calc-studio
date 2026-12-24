@@ -11,6 +11,8 @@
     "directieTitle": "Предрачун за наручиоца (грађевински радови)",
     "offerte": "Понуда",
     "afmetingenstaat": "Предмер",
+    "standvanhetwerk": "Стање радова",
+    "termijnstaat": "Привремена ситуација",
     "report": "Извештај",
     "budget": "Предрачун",
     "budgetReport": "Извештај предрачуна"
@@ -57,6 +59,45 @@
     "post": "Позиција",
     "component": "Склоп",
     "image": "Слика"
+  },
+  "progress": {
+    "budgeted": "По предмеру",
+    "previous": "Претходне ситуације",
+    "thisTerm": "Ова ситуација",
+    "toDate": "Укупно изведено",
+    "share": "% готово",
+    "term": "Ситуација {{number}}",
+    "upTo": "до {{date}}",
+    "from": "од {{date}}",
+    "totalDirect": "Укупно · Директни трошкови",
+    "basisDirect": "Износи су вредност изведених радова по ценама из предмера, без накнада.",
+    "basisContract": "Износи су вредност изведених радова на нивоу уговорене цене, без {{taxName, tax:ПДВ}}-а: накнаде су сразмерно распоређене по позицијама.",
+    "missing": "Позиције са уписаним количинама којих више нема у овом предмеру: {{number}}. Не улазе у износе.",
+    "none": "Још нема ниједне ситуације. Направите је у делу Извођење.",
+    "noPosts": "Овај предмер још нема позиције.",
+    "quantityDone": "Изведена кол.",
+    "omitted": "отпало"
+  },
+  "certificate": {
+    "valueToDate": "Вредност радова закључно са овом ситуацијом",
+    "lessPrevious": "Одбитак: претходне ситуације",
+    "lessRetention": "Одбитак: задржано {{percent}}%",
+    "lessAdvance": "Одбитак: обрачун аванса",
+    "payableExcl": "За плаћање без {{taxName, tax:ПДВ}}-а",
+    "vat": "{{taxName, tax:ПДВ}}",
+    "payableIncl": "За плаћање са {{taxName, tax:ПДВ}}-ом",
+    "provisional": "Нацрт, износи се још могу променити.",
+    "milestonesToDate": "Постигнуте прекретнице закључно са овом ситуацијом",
+    "contractNumber": "Уговор {{number}}",
+    "signContractor": "Извођач",
+    "signClient": "Наручилац",
+    "variations": "Вишак и мањак радова, договорено",
+    "contractSumAfter": "Уговорена цена након измена",
+    "variationsToDate": "Вишак и мањак радова закључно са овом ситуацијом",
+    "milestones": "Прекретнице",
+    "milestoneOpen": "још није достигнуто",
+    "extraWork": "Вишак радова",
+    "omittedWork": "Мањак радова"
   },
   "measurements": {
     "count": "Ком.",
@@ -114,6 +155,7 @@
     "subtotal2": "Међузбир 2",
     "directCosts": "Међузбир директних трошкова (цена коштања)",
     "contractSumExclVat": "Уговорена цена без {{taxName, tax:ПДВ}}-а",
+    "contractSumAfterExclVat": "Уговорена цена након измена без {{taxName, tax:ПДВ}}-а",
     "totalExclVat": "Укупно без {{taxName, tax:ПДВ}}-а",
     "totalInclVat": "Укупно са {{taxName, tax:ПДВ}}-ом",
     "vatLowPct": "Снижени {{taxName, tax:ПДВ}} {{pct}}%",
@@ -203,6 +245,10 @@
     "listadoRecursos": "Spisak resursa",
     "amountInWords": "Predračun iznosi {{words}}",
     "otherResources": "Ostali resursi",
-    "resourcesTotal": "Ukupno resursi"
+    "resourcesTotal": "Ukupno resursi",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Израдио",
+    "signApproved": "Одобрио",
+    "signClient": "Наручилац"
   }
 }

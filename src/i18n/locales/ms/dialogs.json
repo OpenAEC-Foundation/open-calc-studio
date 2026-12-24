@@ -115,6 +115,27 @@
     },
     "plannerTitle": "Dibaca daripada Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Semak fail BC3",
+    "chapters": "Bab",
+    "posts": "Item",
+    "resources": "Baris sumber",
+    "measurementLines": "Baris ukuran",
+    "indirect": "Kos tidak langsung",
+    "fileAmount": "Dalam fail",
+    "calculatedAmount": "Dikira",
+    "difference": "Perbezaan",
+    "basis": "Amaun dalam {{currency}}, tanpa tambahan dan cukai. Sengkang: fail tidak memberi amaun atau tidak boleh dibandingkan.",
+    "indirectNote": "Kos tidak langsung {{percent}}% ditambah ke setiap item sebagai baris. Amaun item dalam fail tidak termasuk kos itu, jadi hanya bab dibandingkan.",
+    "warnings": "Catatan ({{n}})",
+    "onlyDifferences": "Tunjuk perbezaan sahaja ({{n}})",
+    "row": "Bab atau item",
+    "noDifferences": "Tiada perbezaan.",
+    "previous": "Sebelumnya",
+    "next": "Seterusnya",
+    "page": "Halaman {{page}} daripada {{total}}",
+    "import": "Import"
+  },
   "costRecipe": {
     "title": "Resipi kos",
     "recipes": "Resipi",

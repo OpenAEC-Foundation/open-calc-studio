@@ -11,6 +11,8 @@
     "directieTitle": "Кошторис замовника (будівельні роботи)",
     "offerte": "Комерційна пропозиція",
     "afmetingenstaat": "Відомість обмірів",
+    "standvanhetwerk": "Відомість виконання робіт",
+    "termijnstaat": "Довідка про вартість виконаних робіт",
     "report": "Звіт",
     "budget": "Кошторис",
     "budgetReport": "Кошторисний звіт"
@@ -57,6 +59,45 @@
     "post": "Позиція",
     "component": "Конструкція",
     "image": "Зображення"
+  },
+  "progress": {
+    "budgeted": "За кошторисом",
+    "previous": "Попередні акти",
+    "thisTerm": "Цей акт",
+    "toDate": "Усього виконано",
+    "share": "% готовності",
+    "term": "Акт {{number}}",
+    "upTo": "по {{date}}",
+    "from": "з {{date}}",
+    "totalDirect": "Разом · Прямі витрати",
+    "basisDirect": "Суми — це вартість виконаних робіт у кошторисних цінах, без нарахувань.",
+    "basisContract": "Суми — це вартість виконаних робіт на рівні договірної ціни, без {{taxName, tax:ПДВ}}: нарахування розподілено за позиціями пропорційно.",
+    "missing": "Позицій із внесеними обсягами, яких більше немає в цьому кошторисі: {{number}}. Вони не враховуються в сумах.",
+    "none": "Актів ще немає. Створіть акт у розділі «Виконання».",
+    "noPosts": "У цьому кошторисі ще немає позицій.",
+    "quantityDone": "Викон. обсяг",
+    "omitted": "виключено"
+  },
+  "certificate": {
+    "valueToDate": "Вартість виконаних робіт по цей акт включно",
+    "lessPrevious": "Мінус: попередні акти",
+    "lessRetention": "Мінус: утримання {{percent}}%",
+    "lessAdvance": "Мінус: залік авансу",
+    "payableExcl": "До сплати без {{taxName, tax:ПДВ}}",
+    "vat": "{{taxName, tax:ПДВ}}",
+    "payableIncl": "До сплати з {{taxName, tax:ПДВ}}",
+    "provisional": "Попередньо, суми ще можуть змінитися.",
+    "milestonesToDate": "Досягнуті віхи по цей акт включно",
+    "contractNumber": "Договір {{number}}",
+    "signContractor": "Підрядник",
+    "signClient": "Замовник",
+    "variations": "Додаткові та виключені роботи, узгоджено",
+    "contractSumAfter": "Договірна ціна після змін",
+    "variationsToDate": "Додаткові та виключені роботи по цей акт включно",
+    "milestones": "Віхи",
+    "milestoneOpen": "ще не досягнуто",
+    "extraWork": "Додаткові роботи",
+    "omittedWork": "Виключені роботи"
   },
   "measurements": {
     "count": "К-сть",
@@ -114,6 +155,7 @@
     "subtotal2": "Проміжний підсумок 2",
     "directCosts": "Підсумок прямих витрат (собівартість)",
     "contractSumExclVat": "Договірна ціна без {{taxName, tax:ПДВ}}",
+    "contractSumAfterExclVat": "Договірна ціна після змін без {{taxName, tax:ПДВ}}",
     "totalExclVat": "Разом без {{taxName, tax:ПДВ}}",
     "totalInclVat": "Разом з {{taxName, tax:ПДВ}}",
     "vatLowPct": "{{taxName, tax:ПДВ}} знижений {{pct}}%",
@@ -203,6 +245,10 @@
     "listadoRecursos": "Перелік ресурсів",
     "amountInWords": "Кошторис становить {{words}}",
     "otherResources": "Інші ресурси",
-    "resourcesTotal": "Разом ресурсів"
+    "resourcesTotal": "Разом ресурсів",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Склав",
+    "signApproved": "Затвердив",
+    "signClient": "Замовник"
   }
 }

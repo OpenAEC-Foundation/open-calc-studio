@@ -376,7 +376,22 @@
       "cylinderMantle": "원기둥 옆면",
       "cone": "원뿔",
       "sphere": "구"
-    }
+    },
+    "copyLines": "행 복사 ({{count}})",
+    "pasteLinesBelow": "복사한 행을 아래에 붙여넣기",
+    "pasteLines": "수량 산출 행 붙여넣기",
+    "pasteLinesUndo": "수량 산출 행 붙여넣기",
+    "pasteFrozenRefs": "수식이 복사되지 않은 행을 참조했으므로 그 값은 이제 고정된 숫자입니다.",
+    "pasteDroppedColumns": "이 항목에 더 이상 맞지 않는 사용자 열의 값은 생략했습니다.",
+    "linkSource": "{{field}}을(를) 도면, 모델 또는 시트에 연결…",
+    "linkSourceAny": "도면, 모델 또는 시트에 연결…",
+    "openSource": "원본으로 이동",
+    "unlinkSource": "연결 해제 (값 유지)",
+    "linkUndo": "수량 산출 행 연결",
+    "unlinkUndo": "수량 산출 행 연결 해제",
+    "linkedHint": "{{field}}은(는) {{source}}에서 가져옵니다. 클릭하면 원본이 열립니다.",
+    "linkedCellHint": "이 값은 원본({{badge}})에서 가져옵니다. 값을 입력하려면 먼저 연결을 해제하세요 (오른쪽 클릭).",
+    "sourceMissing": "원본을 더 이상 찾을 수 없습니다. 마지막 값을 유지합니다."
   },
   "wageAboveZero": "0보다 큰 시급을 입력하세요."
 }

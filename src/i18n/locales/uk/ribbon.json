@@ -146,6 +146,10 @@
     "viewDirectieTitle": "Кошторис замовника — огляд для керівництва замовника",
     "viewAfmetingenstaat": "Обміри",
     "viewAfmetingenstaatTitle": "Відомість обмірів — рядки обмірів за кожною позицією, як додаток до кошторису",
+    "viewStandVanHetWerk": "Відомість",
+    "viewStandVanHetWerkTitle": "Відомість виконання робіт — за кожною позицією: що передбачено кошторисом і що виконано по вибраний акт включно",
+    "viewTermijnstaat": "Довідка",
+    "viewTermijnstaatTitle": "Довідка про вартість виконаних робіт — що замовник платить за вибраним актом: вартість робіт, утримання, аванс і ПДВ",
     "properties": "Властивості",
     "propertiesTitle": "Властивості звіту: обсяги увімк./вимк., підсвічування змін",
     "logos": "Логотипи",
@@ -181,7 +185,15 @@
     "docPresupuesto": "Кошторис",
     "docResumen": "Зведення кошторису",
     "docJustificacionPrecios": "Обґрунтування цін",
-    "docListadoRecursos": "Перелік ресурсів"
+    "docListadoRecursos": "Перелік ресурсів",
+    "propSignatures": "Підписи під Resumen",
+    "propSignaturesHelp": "Місце, дата та підписи в кінці іспанського документа Resumen (зведення).",
+    "propPlaceDate": "Місце і дата",
+    "propPlace": "Місце",
+    "propPrepared": "Склав",
+    "propApproved": "Затвердив",
+    "propClient": "Замовник",
+    "propName": "Ім'я"
   },
   "view": {
     "zoom": "Масштаб",

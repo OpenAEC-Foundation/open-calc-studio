@@ -115,6 +115,27 @@
     },
     "plannerTitle": "Open Planner Studio থেকে আমদানি করা হয়েছে"
   },
+  "bc3Review": {
+    "title": "BC3 ফাইল যাচাই",
+    "chapters": "অধ্যায়",
+    "posts": "আইটেম",
+    "resources": "রিসোর্স সারি",
+    "measurementLines": "পরিমাপ সারি",
+    "indirect": "পরোক্ষ খরচ",
+    "fileAmount": "ফাইলে",
+    "calculatedAmount": "গণনাকৃত",
+    "difference": "পার্থক্য",
+    "basis": "পরিমাণ {{currency}}-এ, অতিরিক্ত চার্জ ও কর ছাড়া। ড্যাশ: ফাইলে পরিমাণ নেই বা তুলনা করা যায় না।",
+    "indirectNote": "{{percent}}% পরোক্ষ খরচ প্রতিটি আইটেমে একটি সারি হিসেবে যোগ করা হয়েছে। ফাইলের আইটেম পরিমাণে এটি নেই, তাই শুধু অধ্যায় তুলনা করা হয়।",
+    "warnings": "মন্তব্য ({{n}})",
+    "onlyDifferences": "শুধু পার্থক্য দেখান ({{n}})",
+    "row": "অধ্যায় বা আইটেম",
+    "noDifferences": "কোনো পার্থক্য নেই।",
+    "previous": "আগের",
+    "next": "পরের",
+    "page": "পৃষ্ঠা {{page}} / {{total}}",
+    "import": "আমদানি"
+  },
   "costRecipe": {
     "title": "খরচের রেসিপি",
     "recipes": "রেসিপি",

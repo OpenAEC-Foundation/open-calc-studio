@@ -9,7 +9,14 @@ import { getGridCellDisplayValue } from '@/services/clipboard/excelClipboard';
 import { getScopedPostHours } from '@/services/grid/postHours';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 
-export const GridHeader: React.FC = () => {
+interface GridHeaderProps {
+  /** The widths the rows are drawn with; without them the header works out its own. */
+  widths?: number[];
+  /** A column edge is picked up (true) or let go (false). */
+  onResizing?: (active: boolean) => void;
+}
+
+export const GridHeader: React.FC<GridHeaderProps> = ({ widths, onResizing }) => {
   // useTranslation zorgt óók voor een herrender bij taalwissel, zodat
   // getColumnsForView de labels in de nieuwe taal oplost.
   useTranslation('grid');
@@ -37,13 +44,16 @@ export const GridHeader: React.FC = () => {
     [showHoeveelheid, showSoort, hiddenColumns, gridView, country]
   );
 
+  const widthOf = (col: GridColumn, index: number) => (isHidden(col) ? 0 : widths?.[index] ?? getColumnWidth(columnWidths, gridView, col));
+
   const handleMouseDown = useCallback(
     (e: React.MouseEvent, index: number) => {
       e.preventDefault();
       const startX = e.clientX;
       const column = columns[index];
-      const startWidth = getColumnWidth(columnWidths, gridView, column);
+      const startWidth = widths?.[index] ?? getColumnWidth(columnWidths, gridView, column);
       resizing.current = { column, startX, startWidth };
+      onResizing?.(true);
       const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === 'rtl';
 
       const handleMouseMove = (me: MouseEvent) => {
@@ -55,6 +65,7 @@ export const GridHeader: React.FC = () => {
 
       const handleMouseUp = () => {
         resizing.current = null;
+        onResizing?.(false);
         document.removeEventListener('mousemove', handleMouseMove);
         document.removeEventListener('mouseup', handleMouseUp);
         getHostRoot().classList.remove('cursor-col-resizing');
@@ -64,7 +75,7 @@ export const GridHeader: React.FC = () => {
       document.addEventListener('mouseup', handleMouseUp);
       getHostRoot().classList.add('cursor-col-resizing');
     },
-    [columnWidths, setColumnWidth, columns, gridView]
+    [columnWidths, setColumnWidth, columns, gridView, widths, onResizing]
   );
 
   /** Dubbelklik op het sleepbalkje: de kolom zo breed als de breedste tekst erin, zoals in Excel. */
@@ -117,10 +128,7 @@ export const GridHeader: React.FC = () => {
   );
 
   const headerHeight = ROW_HEIGHT * 2;
-  const headerWidth = columns.reduce((s, col) => {
-    if (isHidden(col)) return s;
-    return s + getColumnWidth(columnWidths, gridView, col);
-  }, 0);
+  const headerWidth = columns.reduce((s, col, i) => s + widthOf(col, i), 0);
   return (
     <div className="grid-header" role="row" aria-rowindex={1} style={{ height: headerHeight, width: headerWidth, minWidth: headerWidth }}>
       {columns.map((col, i) => {
@@ -132,7 +140,7 @@ export const GridHeader: React.FC = () => {
             role="columnheader"
             aria-colindex={i + 1}
             aria-hidden={hidden || undefined}
-            style={{ width: hidden ? 0 : getColumnWidth(columnWidths, gridView, col), padding: hidden ? 0 : undefined, borderRightWidth: hidden ? 0 : undefined, height: headerHeight, overflow: 'hidden', position: 'relative' }}
+            style={{ width: widthOf(col, i), padding: hidden ? 0 : undefined, borderRightWidth: hidden ? 0 : undefined, height: headerHeight, overflow: 'hidden', position: 'relative' }}
             title={col.tooltip}
             onClick={(e) => handleHeaderClick(e, col)}
             onContextMenu={(e) => handleContextMenu(e, col)}

@@ -144,6 +144,10 @@
     "viewDirectieTitle": "Anggaran pemberi tugas — ikhtisar untuk manajemen pemberi tugas",
     "viewAfmetingenstaat": "Pengukuran",
     "viewAfmetingenstaatTitle": "Daftar pengukuran — baris pengukuran setiap item, sebagai lampiran anggaran",
+    "viewStandVanHetWerk": "Progres",
+    "viewStandVanHetWerkTitle": "Laporan progres pekerjaan — per item apa yang diestimasi dan apa yang terlaksana sampai dengan termin yang dipilih",
+    "viewTermijnstaat": "Sertifikat",
+    "viewTermijnstaatTitle": "Sertifikat pembayaran — apa yang dibayar pemberi tugas untuk termin yang dipilih: nilai pekerjaan, retensi, uang muka, dan PPN",
     "properties": "Properti",
     "propertiesTitle": "Properti laporan: volume aktif/nonaktif, sorotan perubahan",
     "logos": "Logo",
@@ -179,7 +183,15 @@
     "docPresupuesto": "Estimasi",
     "docResumen": "Ringkasan estimasi",
     "docJustificacionPrecios": "Justifikasi harga",
-    "docListadoRecursos": "Daftar sumber daya"
+    "docListadoRecursos": "Daftar sumber daya",
+    "propSignatures": "Tanda tangan di bawah Resumen",
+    "propSignaturesHelp": "Tempat, tanggal, dan tanda tangan di akhir dokumen Spanyol Resumen (ringkasan).",
+    "propPlaceDate": "Tempat dan tanggal",
+    "propPlace": "Tempat",
+    "propPrepared": "Disusun oleh",
+    "propApproved": "Disetujui oleh",
+    "propClient": "Pemberi kerja",
+    "propName": "Nama"
   },
   "view": {
     "zoom": "Zoom",
