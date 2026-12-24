@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Fichier",
     "home": "Devis",
-    "budget": "Devis",
-    "view": "Affichage",
     "rapportage": "Rapports",
     "offerte": "Offre",
     "spreadsheet": "Feuille de calcul",
@@ -29,8 +27,6 @@
     "blankLine": "Ligne vide",
     "display": "Affichage",
     "quantity": "Quantité",
-    "theme": "Thème",
-    "companyDetails": "Paramètres du devis",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Simple",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Calcule le coût d'un élément de construction à partir de ses dimensions et le place dans le devis"
   },
   "budget": {
-    "rows": "Lignes",
-    "addRow": "Ligne",
-    "addChapter": "Lot",
     "deleteRow": "Supprimer",
-    "organize": "Organiser",
     "moveUp": "Monter",
-    "moveDown": "Descendre",
-    "indent": "Abaisser le niveau",
-    "outdent": "Remonter le niveau"
+    "moveDown": "Descendre"
   },
   "rapportage": {
     "printing": "Impression",
     "print": "Imprimer",
-    "preview": "Aperçu",
     "export": "Exporter",
     "pdfExport": "Export PDF",
     "excelExport": "Export Excel",
     "ifcExport": "Export IFC",
     "htmlExport": "Export HTML",
-    "reports": "Rapports",
-    "clientBudget": "Estimation maître d'ouvrage",
-    "internalBudget": "Interne",
-    "postCalc": "Bilan",
-    "excelNotYet": "L'export Excel n'est pas encore disponible.",
-    "postCalcNotYet": "Le bilan a posteriori n'est pas encore disponible.",
     "reporting": "Établissement des rapports",
     "display": "Affichage",
-    "quantities": "Quantités",
     "portrait": "Portrait",
     "landscape": "Paysage",
     "pdfExportFailed": "Échec de l'export PDF",
@@ -194,15 +176,8 @@
     "propName": "Nom"
   },
   "view": {
-    "zoom": "Zoom",
     "zoomIn": "Zoom avant",
-    "zoomOut": "Zoom arrière",
-    "structure": "Structure",
-    "propertiesPanel": "Propriétés",
-    "preferences": "Préférences",
-    "settings": "Paramètres",
-    "theme": "Thème",
-    "highContrast": "Contraste élevé"
+    "zoomOut": "Zoom arrière"
   },
   "spreadsheet": {
     "sheets": "Feuilles",

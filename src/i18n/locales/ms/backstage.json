@@ -44,14 +44,10 @@
     "description": "Simpanan dalam format IFC (IfcCostSchedule/IfcCostItem). Dibina dengan Tauri, React dan TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Alat sumber terbuka untuk industri pembinaan.",
-    "website": "Laman web",
-    "github": "GitHub",
     "copyright": "Lesen MIT"
   },
   "importPanel": {
     "title": "Import",
-    "fromFile": "Daripada fail (.ifcx)",
-    "fromFileDesc": "Buka anggaran yang disimpan sebelum ini.",
     "fromTemplate": "Daripada fail IFC",
     "fromTemplateDesc": "Import anggaran daripada fail IFC dengan IfcCostSchedule, atau jadual kerja daripada Open Planner Studio.",
     "cufDesc": "Fail pengiraan CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Diubah suai"
   },
   "recentFiles": "Fail terkini",
-  "noRecentFiles": "Tiada fail terkini",
-  "openRecent": "Dibuka baru-baru ini",
   "exportPanel": {
     "title": "Eksport",
-    "asPdf": "Sebagai PDF",
-    "asPdfDesc": "Eksport anggaran sebagai dokumen PDF.",
-    "asImage": "Sebagai CSV",
     "asImageDesc": "Eksport anggaran sebagai senarai tender Excel.",
     "asHtml": "Sebagai IFC",
     "asHtmlDesc": "Eksport ke format IFC (IfcCostSchedule).",

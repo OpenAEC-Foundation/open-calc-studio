@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Datei",
     "home": "Kalkulation",
-    "budget": "Kalkulation",
-    "view": "Ansicht",
     "rapportage": "Berichte",
     "offerte": "Angebot",
     "spreadsheet": "Tabelle",
@@ -31,8 +29,6 @@
     "quantity": "Menge",
     "quantityTitle": "Spalte Menge ein- oder ausblenden",
     "quantityUi2Title": "In UI-2 nicht anwendbar: die Spalte Stunden bleibt immer sichtbar",
-    "theme": "Design",
-    "companyDetails": "Kalkulationseinstellungen",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Einfach",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Kosten eines Bauteils aus seinen Maßen berechnen und in die Kalkulation einfügen"
   },
   "budget": {
-    "rows": "Zeilen",
-    "addRow": "Zeile",
-    "addChapter": "Titel",
     "deleteRow": "Löschen",
-    "organize": "Ordnen",
     "moveUp": "Nach oben",
-    "moveDown": "Nach unten",
-    "indent": "Einrücken",
-    "outdent": "Ausrücken"
+    "moveDown": "Nach unten"
   },
   "rapportage": {
     "printing": "Drucken",
     "print": "Drucken",
-    "preview": "Vorschau",
     "export": "Export",
     "pdfExport": "PDF-Export",
     "excelExport": "Excel-Export",
     "ifcExport": "IFC-Export",
     "htmlExport": "HTML-Export",
-    "reports": "Berichte",
-    "clientBudget": "Bauherrenkalkulation",
-    "internalBudget": "Intern",
-    "postCalc": "Nachkalk.",
-    "excelNotYet": "Der Excel-Export ist noch nicht verfügbar.",
-    "postCalcNotYet": "Die Nachkalkulation ist noch nicht verfügbar.",
     "reporting": "Berichtswesen",
     "display": "Anzeige",
-    "quantities": "Mengen",
     "portrait": "Hochformat",
     "landscape": "Querformat",
     "pdfExportFailed": "PDF-Export fehlgeschlagen",
@@ -194,15 +176,8 @@
     "propName": "Name"
   },
   "view": {
-    "zoom": "Zoom",
     "zoomIn": "Vergrößern",
-    "zoomOut": "Verkleinern",
-    "structure": "Struktur",
-    "propertiesPanel": "Eigenschaften",
-    "preferences": "Einstellungen",
-    "settings": "Einstellungen",
-    "theme": "Design",
-    "highContrast": "Hoher Kontrast"
+    "zoomOut": "Verkleinern"
   },
   "spreadsheet": {
     "sheets": "Blätter",

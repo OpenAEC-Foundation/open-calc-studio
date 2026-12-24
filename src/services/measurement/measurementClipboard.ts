@@ -26,10 +26,6 @@ export function measurementClip(): MeasurementClip | null {
   return clip;
 }
 
-export function clearMeasurementClip(): void {
-  clip = null;
-}
-
 /** Of `text` (van het systeemklembord) de regels zijn die de app net kopieerde. */
 export function isMeasurementClipText(text: string): boolean {
   return !!clip && normalize(text) === normalize(clip.text);

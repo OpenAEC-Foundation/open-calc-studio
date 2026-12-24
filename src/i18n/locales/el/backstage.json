@@ -44,14 +44,10 @@
     "description": "Αποθήκευση σε μορφή IFC (IfcCostSchedule/IfcCostItem). Αναπτύχθηκε με Tauri, React και TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Εργαλεία ανοιχτού κώδικα για τον κατασκευαστικό κλάδο.",
-    "website": "Ιστότοπος",
-    "github": "GitHub",
     "copyright": "Άδεια MIT"
   },
   "importPanel": {
     "title": "Εισαγωγή",
-    "fromFile": "Από αρχείο (.ifcx)",
-    "fromFileDesc": "Ανοίξτε έναν προϋπολογισμό που έχει αποθηκευτεί προηγουμένως.",
     "fromTemplate": "Από αρχείο IFC",
     "fromTemplateDesc": "Εισαγωγή προϋπολογισμού από αρχείο IFC με IfcCostSchedule, ή χρονοδιαγράμματος από το Open Planner Studio.",
     "cufDesc": "Αρχείο υπολογισμού CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Τροποποιήθηκε"
   },
   "recentFiles": "Πρόσφατα αρχεία",
-  "noRecentFiles": "Δεν υπάρχουν πρόσφατα αρχεία",
-  "openRecent": "Ανοίχτηκαν πρόσφατα",
   "exportPanel": {
     "title": "Εξαγωγή",
-    "asPdf": "Ως PDF",
-    "asPdfDesc": "Εξαγωγή του προϋπολογισμού ως έγγραφο PDF.",
-    "asImage": "Ως CSV",
     "asImageDesc": "Εξαγωγή του προϋπολογισμού ως έντυπο προσφοράς σε Excel.",
     "asHtml": "Ως IFC",
     "asHtmlDesc": "Εξαγωγή σε μορφή IFC (IfcCostSchedule).",

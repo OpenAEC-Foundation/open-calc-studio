@@ -2,7 +2,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HelpTour, { pageBox, pageScale, placeCard } from '@/components/help/HelpTour';
-import { TOUR_STEPS, fillTourText, onTourRequest, requestTour, tourLabels, tourSteps } from '@/help/tour';
+import { fillTourText, onTourRequest, requestTour, tourLabels, tourSteps } from '@/help/tour';
 import { TOUR_LANGUAGES, tourTexts } from '@/help/tourTexts';
 import { useAppStore } from '@/state/appStore';
 import i18next from '@/i18n/config';
@@ -52,7 +52,7 @@ describe('tour texts', () => {
       await i18next.changeLanguage(language);
       const texts = tourTexts(language);
       expect(texts.sample.text, language).not.toBe('');
-      for (const step of TOUR_STEPS) {
+      for (const step of tourSteps(true)) {
         const words = texts[step.id];
         expect(words?.title, `${language}/${step.id}`).toBeTruthy();
         expect(words?.text, `${language}/${step.id}`).toBeTruthy();
@@ -69,7 +69,7 @@ describe('tour texts', () => {
   it('is short, and only the desktop app opens the Reports view', () => {
     const ids = (desktop: boolean) => tourSteps(desktop).map((step) => step.id);
     expect(ids(true)).toEqual(['tabs', 'rows', 'grid', 'total', 'nav', 'hours', 'reports', 'help']);
-    expect(TOUR_STEPS.map((step) => step.id)).toEqual(ids(true));
+    expect(tourSteps(true).map((step) => step.id)).toEqual(ids(true));
     // The browser version cannot draw a report: same steps, but the Reports view stays closed.
     expect(ids(false)).toEqual(ids(true));
     const reports = (desktop: boolean) => tourSteps(desktop).find((step) => step.id === 'reports')!;
@@ -81,7 +81,7 @@ describe('tour texts', () => {
   it('is a tour, not a lesson: every card is one or two short sentences', () => {
     for (const language of TOUR_LANGUAGES) {
       const texts = tourTexts(language);
-      for (const step of TOUR_STEPS) {
+      for (const step of tourSteps(true)) {
         const text = texts[step.id].text;
         expect(text.length, `${language}/${step.id}`).toBeLessThanOrEqual(190);
         expect(text.split(/[.?!](?:\s|$)/).filter(Boolean).length, `${language}/${step.id}`).toBeLessThanOrEqual(3);

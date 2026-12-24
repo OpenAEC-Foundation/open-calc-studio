@@ -44,14 +44,10 @@
     "description": "จัดเก็บในรูปแบบ IFC (IfcCostSchedule/IfcCostItem) พัฒนาด้วย Tauri, React และ TypeScript",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "เครื่องมือโอเพนซอร์สสำหรับอุตสาหกรรมก่อสร้าง",
-    "website": "เว็บไซต์",
-    "github": "GitHub",
     "copyright": "สัญญาอนุญาต MIT"
   },
   "importPanel": {
     "title": "นำเข้า",
-    "fromFile": "จากไฟล์ (.ifcx)",
-    "fromFileDesc": "เปิดการประมาณราคาที่บันทึกไว้ก่อนหน้า",
     "fromTemplate": "จากไฟล์ IFC",
     "fromTemplateDesc": "นำเข้าการประมาณราคาจากไฟล์ IFC ที่มี IfcCostSchedule หรือแผนงานจาก Open Planner Studio",
     "cufDesc": "ไฟล์การคำนวณ CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "แก้ไขเมื่อ"
   },
   "recentFiles": "ไฟล์ล่าสุด",
-  "noRecentFiles": "ไม่มีไฟล์ล่าสุด",
-  "openRecent": "เปิดล่าสุด",
   "exportPanel": {
     "title": "ส่งออก",
-    "asPdf": "เป็น PDF",
-    "asPdfDesc": "ส่งออกการประมาณราคาเป็นเอกสาร PDF",
-    "asImage": "เป็น CSV",
     "asImageDesc": "ส่งออกการประมาณราคาเป็นบัญชีปริมาณและราคาในรูปแบบ Excel",
     "asHtml": "เป็น IFC",
     "asHtmlDesc": "ส่งออกเป็นรูปแบบ IFC (IfcCostSchedule)",

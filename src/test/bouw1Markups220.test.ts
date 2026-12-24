@@ -17,7 +17,7 @@ const estimate = (markups: CostItem[]) => recalculateItems([
 ]);
 
 function summary(items: CostItem[], lang = 'nl'): string[][] {
-  const html = buildBouw1Html(schedule, items, false, undefined, undefined, makeReportContext(lang, null));
+  const html = buildBouw1Html(schedule, items, undefined, undefined, makeReportContext(lang, null));
   const doc = new DOMParser().parseFromString(html, 'text/html');
   return [...doc.querySelectorAll('.summary-table tr')].slice(1).map((tr) => [...tr.children].map((td) => td.textContent!.trim()));
 }

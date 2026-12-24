@@ -67,7 +67,6 @@ struct Bouw1Row {
     kosten_eh: String,
     subtotaal: String,
     totaal: String,
-    memo: String,
     is_chapter: bool,
     is_subtotal: bool,
 }
@@ -179,7 +178,6 @@ fn build_bouw1_row(request: &ReportRequest, item: &CostItem, is_chapter: bool, a
         subtotaal: total_s,
         // Totaal column: only show for top-level chapters (begrotingshoofdstukken)
         totaal: if is_chapter && item.depth == 0 { nf.currency(item.total) } else { String::new() },
-        memo: String::new(),
         is_chapter,
         is_subtotal: false,
     }
@@ -193,7 +191,7 @@ fn empty_subtotal_row(subtotal: &str) -> Bouw1Row {
         loon: String::new(), prijs: String::new(),
         materiaal: String::new(), materieel: String::new(),
         stelpost: String::new(), ond_aann: String::new(), kosten_eh: String::new(),
-        subtotaal: subtotal.to_string(), totaal: subtotal.to_string(), memo: String::new(),
+        subtotaal: subtotal.to_string(), totaal: subtotal.to_string(),
         is_chapter: false, is_subtotal: true,
     }
 }

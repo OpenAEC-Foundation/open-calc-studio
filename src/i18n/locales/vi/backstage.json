@@ -44,14 +44,10 @@
     "description": "Lưu ở định dạng IFC (IfcCostSchedule/IfcCostItem). Xây dựng bằng Tauri, React và TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Công cụ mã nguồn mở cho ngành xây dựng.",
-    "website": "Trang web",
-    "github": "GitHub",
     "copyright": "Giấy phép MIT"
   },
   "importPanel": {
     "title": "Nhập",
-    "fromFile": "Từ tệp (.ifcx)",
-    "fromFileDesc": "Mở một dự toán đã lưu trước đó.",
     "fromTemplate": "Từ tệp IFC",
     "fromTemplateDesc": "Nhập một dự toán từ tệp IFC có IfcCostSchedule, hoặc một tiến độ từ Open Planner Studio.",
     "cufDesc": "Tệp tính toán CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Sửa lần cuối"
   },
   "recentFiles": "Tệp gần đây",
-  "noRecentFiles": "Không có tệp gần đây",
-  "openRecent": "Đã mở gần đây",
   "exportPanel": {
     "title": "Xuất",
-    "asPdf": "Sang PDF",
-    "asPdfDesc": "Xuất dự toán thành tài liệu PDF.",
-    "asImage": "Sang CSV",
     "asImageDesc": "Xuất dự toán thành bảng khối lượng dự thầu Excel.",
     "asHtml": "Sang IFC",
     "asHtmlDesc": "Xuất sang định dạng IFC (IfcCostSchedule).",

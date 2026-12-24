@@ -710,7 +710,7 @@ function App() {
             </>
           )}
           {/* Bottom tab bar: Begroting + Blad N + "+" — shown on grid & spreadsheet views */}
-          <SubSheetTabBar sheetsOnly />
+          <SubSheetTabBar />
           </div>
         </main>
 

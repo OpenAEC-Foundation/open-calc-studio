@@ -6,7 +6,7 @@ import type { SubSheetCell } from '@/types/costModel';
 import { cellDecimals, cellDisplayText, formatCellNumber } from '@/services/spreadsheet/cellDisplay';
 import { currencyDigits, formatCurrency, setNumberFormatPreference } from '@/utils/formatting';
 import { buildBudgetContext, parseLocalBudgetCommand } from '@/services/assistant/assistantActions';
-import { begrotenKennis, BEGROTEN_KENNIS } from '@/services/assistant/begrotenKennis';
+import { begrotenKennis } from '@/services/assistant/begrotenKennis';
 
 // Review-restpunten van #74 (issue #65): subbladen volgen de instelling
 // "Getalnotatie", valuta zonder centen tonen geen decimalen en de assistent
@@ -111,7 +111,7 @@ describe('assistent gebruikt de begrotingsvaluta', () => {
     expect(kennis).toContain('USD/m² BVO');
     expect(kennis).not.toContain('€');
     expect(kennis).toContain('Rekenregel'); // Nederlandse vakkennis blijft staan
-    expect(BEGROTEN_KENNIS).toContain('EUR/m² BVO');
+    expect(begrotenKennis('EUR')).toContain('EUR/m² BVO');
     const ctx = buildBudgetContext({ ...s().schedule, currency: 'JPY' }, []);
     expect(ctx).toContain('Valuta: JPY');
   });

@@ -2,8 +2,6 @@
   "tabs": {
     "file": "파일",
     "home": "내역서",
-    "budget": "내역서",
-    "view": "보기",
     "rapportage": "보고서",
     "offerte": "견적서",
     "spreadsheet": "스프레드시트",
@@ -29,8 +27,6 @@
     "blankLine": "빈 행",
     "display": "표시",
     "quantity": "수량",
-    "theme": "테마",
-    "companyDetails": "적산 설정",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "간단히",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "한 건축 부위의 비용을 치수로 계산하여 내역서에 넣습니다"
   },
   "budget": {
-    "rows": "행",
-    "addRow": "행",
-    "addChapter": "장",
     "deleteRow": "삭제",
-    "organize": "정렬",
     "moveUp": "위로 이동",
-    "moveDown": "아래로 이동",
-    "indent": "수준 내리기",
-    "outdent": "수준 올리기"
+    "moveDown": "아래로 이동"
   },
   "rapportage": {
     "printing": "인쇄",
     "print": "인쇄",
-    "preview": "미리보기",
     "export": "내보내기",
     "pdfExport": "PDF 내보내기",
     "excelExport": "Excel 내보내기",
     "ifcExport": "IFC 내보내기",
     "htmlExport": "HTML 내보내기",
-    "reports": "보고서",
-    "clientBudget": "발주처용 내역서",
-    "internalBudget": "내부용",
-    "postCalc": "사후 정산",
-    "excelNotYet": "Excel 내보내기는 아직 지원되지 않습니다.",
-    "postCalcNotYet": "사후 정산은 아직 지원되지 않습니다.",
     "reporting": "보고",
     "display": "표시",
-    "quantities": "수량",
     "portrait": "세로",
     "landscape": "가로",
     "pdfExportFailed": "PDF 내보내기 실패",
@@ -194,15 +176,8 @@
     "propName": "이름"
   },
   "view": {
-    "zoom": "확대/축소",
     "zoomIn": "확대",
-    "zoomOut": "축소",
-    "structure": "구조",
-    "propertiesPanel": "속성",
-    "preferences": "환경 설정",
-    "settings": "설정",
-    "theme": "테마",
-    "highContrast": "고대비"
+    "zoomOut": "축소"
   },
   "spreadsheet": {
     "sheets": "시트",

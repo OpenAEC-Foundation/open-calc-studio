@@ -50,7 +50,7 @@ describe('rapporten en afdrukken (knownbugs 122, 125, 126, 128, 129)', () => {
   });
 
   it('125: percentages in de Bouw 1-samenvatting volgen de rapporttaal (0,5 % in het Nederlands)', () => {
-    const html = buildBouw1Html(mkSchedule(), recalculateItems(createDefaultItems()), false, undefined, undefined, nl());
+    const html = buildBouw1Html(mkSchedule(), recalculateItems(createDefaultItems()), undefined, undefined, nl());
     expect(html).toContain('0,5 %');
     expect(html).not.toContain('0.5 %');
   });
@@ -60,7 +60,7 @@ describe('rapporten en afdrukken (knownbugs 122, 125, 126, 128, 129)', () => {
     const items = recalculateItems(chapterWithPost());
     const html = await generatePrintHtml(schedule, items, 'hoofdaanneming');
     expect(html).toContain('04-03-2026');
-    const bouw1 = buildBouw1Html(schedule, items, false, undefined, undefined, nl());
+    const bouw1 = buildBouw1Html(schedule, items, undefined, undefined, nl());
     expect(bouw1).toContain('04-03-2026');
   });
 
@@ -78,7 +78,7 @@ describe('rapporten en afdrukken (knownbugs 122, 125, 126, 128, 129)', () => {
     expect(bd.ukkAmount).toBeGreaterThan(0);
     expect(bd.akAmount).toBeGreaterThan(0);
     expect(bd.wrAmount).toBeGreaterThan(0);
-    const html = buildBouw1Html(mkSchedule(), items, false, undefined, undefined, nl());
+    const html = buildBouw1Html(mkSchedule(), items, undefined, undefined, nl());
     expect(html).toContain('Uitvoeringskosten XYZ');
     expect(html).toContain('Algemene kosten XYZ');
     expect(html).toContain('Winst en risico XYZ');

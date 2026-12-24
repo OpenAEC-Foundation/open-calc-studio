@@ -7,7 +7,7 @@ import { useAppStore } from '@/state/appStore';
 import i18next from '@/i18n/config';
 const mocks=vi.hoisted(()=>({fetch:vi.fn(async()=>({ok:true,status:200})),set:vi.fn(async()=>{}),del:vi.fn(async()=>{})}));
 vi.mock('@/utils/store',()=>({storeGet:async()=>null,storeSet:mocks.set,storeDelete:mocks.del}));
-vi.mock('@/utils/platform',()=>({getAppVersion:async()=>'synthetic',buildUserAgent:async()=>'Synthetic-test-adapter'}));
+vi.mock('@/utils/platform',()=>({getAppVersion:async()=>'synthetic'}));
 const initial=useAppStore.getState();let node:HTMLDivElement,root:Root;
 async function mount(component:React.ReactNode){await act(async()=>root.render(component));}
 async function click(element:HTMLElement){expect(element).toBeTruthy();await act(async()=>element.click());}

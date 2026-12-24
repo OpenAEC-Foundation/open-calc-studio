@@ -1,14 +1,8 @@
 {
   "title": "تنظیمات",
-  "resetToDefaults": "بازنشانی به پیش‌فرض",
-  "resetConfirm": "از بازنشانی همه تنظیمات مطمئن هستید؟",
   "tabs": {
     "general": "عمومی",
     "appearance": "ظاهر",
-    "grid": "جدول",
-    "files": "فایل‌ها",
-    "shortcuts": "میان‌برها",
-    "plugins": "افزایه‌ها",
     "about": "درباره",
     "company": "شرکت"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "همانند رابط",
     "reportLanguageHelp": "زبان چاپ‌ها و گزارش‌های PDF. زمانی مفید است که زبان رابط با زبان کارفرمای شما متفاوت باشد.",
     "numberFormat": "قالب اعداد",
-    "numberFormatAuto": "مطابق زبان برنامه",
-    "startup": "راه‌اندازی",
-    "restoreSession": "بازیابی نشست هنگام راه‌اندازی",
-    "checkUpdates": "بررسی به‌روزرسانی‌ها",
-    "author": "پدیدآورنده",
-    "authorName": "نام"
+    "numberFormatAuto": "مطابق زبان برنامه"
   },
   "appearance": {
     "theme": "پوسته",
     "system": "سیستم",
-    "default": "پیش‌فرض",
     "dark": "تیره",
     "light": "روشن",
-    "blue": "آبی",
-    "amberNavy": "کهربایی سرمه‌ای",
-    "warmEmber": "اخگر گرم",
-    "highContrast": "کنتراست بالا",
-    "font": "قلم",
-    "uiFontSize": "اندازه قلم رابط کاربری",
     "assistant": "دستیار گفتگو",
     "chatBubble": "نمایش دکمه گفتگو در پایین سمت راست",
     "chatBubbleHelp": "در صورت خاموش بودن، دستیار همچنان در فضای کاری «Prompt & Estimate» در دسترس است.",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "کنتراست بالای تیره",
     "highContrastLight": "کنتراست بالای روشن"
-  },
-  "grid": {
-    "general": "جدول",
-    "showRowNumbers": "نمایش شماره سطرها",
-    "alternateRowColors": "رنگ‌های یک‌درمیان سطرها"
-  },
-  "files": {
-    "autoSave": "ذخیره خودکار",
-    "autoSaveOption": "ذخیره خودکار",
-    "off": "خاموش",
-    "afterDelay": "پس از تأخیر",
-    "onFocusChange": "هنگام تغییر تمرکز",
-    "onWindowChange": "هنگام تغییر پنجره",
-    "encoding": "کدگذاری",
-    "defaultEncoding": "کدگذاری پیش‌فرض",
-    "backup": "پشتیبان",
-    "autoBackup": "پشتیبان‌گیری خودکار"
-  },
-  "shortcuts": {
-    "placeholder": "میان‌برها اینجا پیکربندی خواهند شد"
-  },
-  "plugins": {
-    "placeholder": "افزایه‌ها اینجا مدیریت خواهند شد"
   },
   "about": {
     "appName": "Open Calc Studio",

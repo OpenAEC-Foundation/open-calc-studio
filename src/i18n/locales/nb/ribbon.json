@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Fil",
     "home": "Kalkyle",
-    "budget": "Kalkyle",
-    "view": "Vis",
     "rapportage": "Rapporter",
     "offerte": "Tilbud",
     "spreadsheet": "Regneark",
@@ -29,8 +27,6 @@
     "blankLine": "Tom linje",
     "display": "Visning",
     "quantity": "Mengde",
-    "theme": "Tema",
-    "companyDetails": "Kalkyleinnstillinger",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Enkel",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Beregn kostnaden for én bygningsdel ut fra målene og sett den inn i kalkylen"
   },
   "budget": {
-    "rows": "Linjer",
-    "addRow": "Linje",
-    "addChapter": "Kapittel",
     "deleteRow": "Slett",
-    "organize": "Organiser",
     "moveUp": "Flytt opp",
-    "moveDown": "Flytt ned",
-    "indent": "Øk innrykk",
-    "outdent": "Reduser innrykk"
+    "moveDown": "Flytt ned"
   },
   "rapportage": {
     "printing": "Utskrift",
     "print": "Skriv ut",
-    "preview": "Forhåndsvis",
     "export": "Eksport",
     "pdfExport": "PDF-eksport",
     "excelExport": "Excel-eksport",
     "ifcExport": "IFC-eksport",
     "htmlExport": "HTML-eksport",
-    "reports": "Rapporter",
-    "clientBudget": "Byggherrekalkyle",
-    "internalBudget": "Internt",
-    "postCalc": "Etterkalk.",
-    "excelNotYet": "Excel-eksport er ikke tilgjengelig ennå.",
-    "postCalcNotYet": "Etterkalkyle er ikke tilgjengelig ennå.",
     "reporting": "Rapportering",
     "display": "Visning",
-    "quantities": "Mengder",
     "portrait": "Stående",
     "landscape": "Liggende",
     "pdfExportFailed": "PDF-eksporten mislyktes",
@@ -194,15 +176,8 @@
     "propName": "Navn"
   },
   "view": {
-    "zoom": "Zoom",
     "zoomIn": "Zoom inn",
-    "zoomOut": "Zoom ut",
-    "structure": "Struktur",
-    "propertiesPanel": "Egenskaper",
-    "preferences": "Innstillinger",
-    "settings": "Innstillinger",
-    "theme": "Tema",
-    "highContrast": "Høy kontrast"
+    "zoomOut": "Zoom ut"
   },
   "spreadsheet": {
     "sheets": "Ark",

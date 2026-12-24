@@ -1,6 +1,6 @@
 # Gehoste Open Calc Studio en SuperCloud
 
-## Release 2026.46.0 — overdracht voor issue #73
+## Controle op de werkplek
 
 Gebruik het platformarchief van deze versie, inclusief `build-info.json` en
 `mcp-tools.json`; vervang een oudere tijdelijke `werkplekCalc`-ingang door het
@@ -18,10 +18,6 @@ De laatste acceptatie blijft op de echte werkplek nodig:
 | IFC openen en afdrukken | Geen netwerk buiten de eigen app/brug; afdrukken zonder popup |
 | `initialFileId`, locale/thema en assistent | Juiste bestand en stijl; geen eigen zwevende assistent; elf `calc_*`-tools |
 | IFCX-uitwisseling openen en opslaan | Nieuwe `.ifcCalc` naast het bronbestand, nooit native JSON over de IFCX-bron |
-
-#73 blijft open tot deze omgevingstests én de openbare containerpublicatie
-(#35) bewezen zijn. De releasenotities onderscheiden die controles van de
-regressietests van de app.
 
 Bouw de afgeslankte webvariant met:
 

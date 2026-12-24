@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Fitxer",
     "home": "Pressupost",
-    "budget": "Pressupost",
-    "view": "Visualització",
     "rapportage": "Informes",
     "offerte": "Oferta",
     "spreadsheet": "Full de càlcul",
@@ -29,8 +27,6 @@
     "blankLine": "Línia en blanc",
     "display": "Visualització",
     "quantity": "Amidament",
-    "theme": "Tema",
-    "companyDetails": "Configuració del pressupost",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Senzilla",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Calcula el cost d'un element constructiu a partir de les dimensions i posa'l al pressupost"
   },
   "budget": {
-    "rows": "Línies",
-    "addRow": "Línia",
-    "addChapter": "Capítol",
     "deleteRow": "Suprimeix",
-    "organize": "Organitza",
     "moveUp": "Mou amunt",
-    "moveDown": "Mou avall",
-    "indent": "Augmenta el sagnat",
-    "outdent": "Redueix el sagnat"
+    "moveDown": "Mou avall"
   },
   "rapportage": {
     "printing": "Imprimeix",
     "print": "Imprimeix",
-    "preview": "Previsualitza",
     "export": "Exporta",
     "pdfExport": "Exporta a PDF",
     "excelExport": "Exporta a Excel",
     "ifcExport": "Exporta a IFC",
     "htmlExport": "Exporta a HTML",
-    "reports": "Informes",
-    "clientBudget": "Pressupost per al client",
-    "internalBudget": "Intern",
-    "postCalc": "Liquidació",
-    "excelNotYet": "L'exportació a Excel encara no està disponible.",
-    "postCalcNotYet": "La liquidació encara no està disponible.",
     "reporting": "Informes",
     "display": "Visualització",
-    "quantities": "Amidaments",
     "portrait": "Vertical",
     "landscape": "Horitzontal",
     "pdfExportFailed": "Ha fallat l'exportació a PDF",
@@ -194,15 +176,8 @@
     "propName": "Nom"
   },
   "view": {
-    "zoom": "Zoom",
     "zoomIn": "Amplia",
-    "zoomOut": "Redueix",
-    "structure": "Estructura",
-    "propertiesPanel": "Propietats",
-    "preferences": "Preferències",
-    "settings": "Configuració",
-    "theme": "Tema",
-    "highContrast": "Contrast alt"
+    "zoomOut": "Redueix"
   },
   "spreadsheet": {
     "sheets": "Fulls",

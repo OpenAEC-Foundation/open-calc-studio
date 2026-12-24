@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Archivo",
     "home": "Presupuesto",
-    "budget": "Presupuesto",
-    "view": "Ver",
     "rapportage": "Informes",
     "offerte": "Oferta",
     "spreadsheet": "Hoja de cálculo",
@@ -29,8 +27,6 @@
     "blankLine": "Línea en blanco",
     "display": "Vista",
     "quantity": "Medición",
-    "theme": "Tema",
-    "companyDetails": "Ajustes del presupuesto",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Sencilla",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Calcula el coste de un elemento constructivo a partir de sus dimensiones y lo pone en el presupuesto"
   },
   "budget": {
-    "rows": "Líneas",
-    "addRow": "Línea",
-    "addChapter": "Capítulo",
     "deleteRow": "Eliminar",
-    "organize": "Organizar",
     "moveUp": "Subir",
-    "moveDown": "Bajar",
-    "indent": "Aumentar sangría",
-    "outdent": "Reducir sangría"
+    "moveDown": "Bajar"
   },
   "rapportage": {
     "printing": "Imprimir",
     "print": "Imprimir",
-    "preview": "Vista previa",
     "export": "Exportar",
     "pdfExport": "Exportar a PDF",
     "excelExport": "Exportar a Excel",
     "ifcExport": "Exportar a IFC",
     "htmlExport": "Exportar a HTML",
-    "reports": "Informes",
-    "clientBudget": "Presupuesto para el cliente",
-    "internalBudget": "Interno",
-    "postCalc": "Liquidación",
-    "excelNotYet": "La exportación a Excel aún no está disponible.",
-    "postCalcNotYet": "La liquidación aún no está disponible.",
     "reporting": "Informes",
     "display": "Vista",
-    "quantities": "Mediciones",
     "portrait": "Vertical",
     "landscape": "Horizontal",
     "pdfExportFailed": "Error al exportar a PDF",
@@ -194,15 +176,8 @@
     "propName": "Nombre"
   },
   "view": {
-    "zoom": "Zoom",
     "zoomIn": "Acercar",
-    "zoomOut": "Alejar",
-    "structure": "Estructura",
-    "propertiesPanel": "Propiedades",
-    "preferences": "Preferencias",
-    "settings": "Configuración",
-    "theme": "Tema",
-    "highContrast": "Alto contraste"
+    "zoomOut": "Alejar"
   },
   "spreadsheet": {
     "sheets": "Hojas",

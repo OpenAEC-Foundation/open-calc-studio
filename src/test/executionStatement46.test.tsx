@@ -12,9 +12,9 @@ import { serializeProject, deserializeProject } from '@/services/file/fileServic
 import { sanitizeWorkspaceLayouts } from '@/utils/settings';
 import { parseLocaleNumber } from '@/utils/formatting';
 import {
-  addTerm, buildExecutionStatement, buildTermsOverview, contractFactor, dayAfter, filterCounts, nextPeriod, parsePercent, periodOverlapsEarlier, periodReversed,
+  addTerm, buildExecutionStatement, buildTermsOverview, dayAfter, filterCounts, nextPeriod, parsePercent, periodOverlapsEarlier, periodReversed,
   postStatus, postsUnder, previousShareOf, progressOf, readExecution, removeTerm, setTermQuantities, setTermQuantity, shareEntries, termNumbers, updateTerm,
-  valueOfTerm, valueOfWork, visibleRows,
+  visibleRows,
   type ExecutionPostRow,
 } from '@/services/execution/executionStatement';
 import type { CostItem, ExecutionData } from '@/types/costModel';
@@ -223,17 +223,6 @@ describe('execution statement (issue #46)', () => {
     expect(postsUnder(rows, 's').map(row => row.id)).toEqual(['p1']);
     expect(postsUnder(rows, 'k').map(row => row.id)).toEqual(['p3']);
     expect(postsUnder(rows, 'p1')).toEqual([]);
-  });
-
-  it('values the work at contract level by the share executed', () => {
-    const totals = { budgetAmount: 7000, previousAmount: 0, termAmount: 0, toDateAmount: 3500 };
-    expect(valueOfTerm({ ...totals, termAmount: 700 }, 10000)).toBe(1000);
-    expect(valueOfTerm({ ...totals, budgetAmount: 0, termAmount: 700 }, 10000)).toBe(0);
-    expect(valueOfWork(totals, 10000)).toBe(5000);
-    expect(valueOfWork({ ...totals, budgetAmount: 0 }, 10000)).toBe(0);
-    // One factor takes any amount of the statement to contract level.
-    expect(contractFactor(totals, 10500)).toBe(1.5);
-    expect(contractFactor({ ...totals, budgetAmount: 0 }, 10500)).toBe(0);
   });
 
   it('reads a typed percentage, with or without the sign', () => {

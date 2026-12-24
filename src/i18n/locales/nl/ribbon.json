@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Bestand",
     "home": "Begroting",
-    "budget": "Begroting",
-    "view": "Beeld",
     "rapportage": "Rapportage",
     "offerte": "Offerte",
     "spreadsheet": "Spreadsheet",
@@ -31,8 +29,6 @@
     "quantity": "Hoeveelheid",
     "quantityTitle": "Kolom Hoeveelheid tonen of verbergen",
     "quantityUi2Title": "Niet van toepassing in UI-2: de kolom Uren blijft altijd staan",
-    "theme": "Thema",
-    "companyDetails": "Instellingen Begroting",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Simple",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Reken de kosten van één bouwdeel uit zijn maten en zet het in de begroting"
   },
   "budget": {
-    "rows": "Regels",
-    "addRow": "Regel",
-    "addChapter": "Hoofdstuk",
     "deleteRow": "Verwijder",
-    "organize": "Organiseren",
     "moveUp": "Omhoog",
-    "moveDown": "Omlaag",
-    "indent": "Inspringen",
-    "outdent": "Uitspringen"
+    "moveDown": "Omlaag"
   },
   "rapportage": {
     "printing": "Afdrukken",
     "print": "Afdrukken",
-    "preview": "Voorbeeld",
     "export": "Export",
     "pdfExport": "PDF Export",
     "excelExport": "Excel Export",
     "ifcExport": "IFC Export",
     "htmlExport": "HTML Export",
-    "reports": "Rapportages",
-    "clientBudget": "Opdrachtgever",
-    "internalBudget": "Intern",
-    "postCalc": "Nacalculatie",
-    "excelNotYet": "Excel export is nog niet beschikbaar.",
-    "postCalcNotYet": "Nacalculatie is nog niet beschikbaar.",
     "reporting": "Rapportage",
     "display": "Weergave",
-    "quantities": "Hoeveelheden",
     "portrait": "Staand",
     "landscape": "Liggend",
     "pdfExportFailed": "PDF export mislukt",
@@ -194,15 +176,8 @@
     "propName": "Naam"
   },
   "view": {
-    "zoom": "Zoom",
     "zoomIn": "Inzoomen",
-    "zoomOut": "Uitzoomen",
-    "structure": "Structuur",
-    "propertiesPanel": "Eigenschappen",
-    "preferences": "Voorkeuren",
-    "settings": "Instellingen",
-    "theme": "Thema",
-    "highContrast": "Hoog contrast"
+    "zoomOut": "Uitzoomen"
   },
   "spreadsheet": {
     "sheets": "Werkbladen",

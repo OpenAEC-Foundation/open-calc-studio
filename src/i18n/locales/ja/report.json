@@ -197,17 +197,12 @@
   "footer": {
     "page": "{{page}} / {{total}} ページ",
     "pageOf": "ページ：{{page}} / {{total}}",
-    "pageBreak": "改ページ",
     "terms": "当社のすべての見積には当社の一般取引条件が適用されます。この条件は本書に添付しております。",
     "sampleBrand": "Bouw 1 - Open Calc Studio サンプルデザイン",
     "generatedBy": "Open Calc Studio v{{version}} で作成",
     "phone": "TEL",
     "email": "メール",
     "fax": "FAX"
-  },
-  "actions": {
-    "print": "印刷",
-    "close": "閉じる"
   },
   "offerte": {
     "title": "見積書 {{number}}",

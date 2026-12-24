@@ -89,8 +89,6 @@ export interface UiSlice {
   gridZoom: number;
   /** App-brede interface-zoom in procenten (schaalt ook alle tekst). */
   uiZoom: number;
-  includeCover: boolean;
-  includeSummary: boolean;
   splitView: boolean;
   splitDocumentId: string | null;
   setTheme: (theme: ThemeName) => void;
@@ -119,8 +117,6 @@ export interface UiSlice {
   setUiZoom: (zoom: number) => void;
   /** Eén stap in- (1) of uitzoomen (-1). */
   stepUiZoom: (richting: 1 | -1) => void;
-  toggleIncludeCover: () => void;
-  toggleIncludeSummary: () => void;
   toggleSplitView: () => void;
   setSplitDocumentId: (id: string | null) => void;
 }
@@ -205,12 +201,8 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
   contextMenuPos: null,
   gridZoom: 100,
   uiZoom: loadUiZoom(),
-  includeCover: false,
-  includeSummary: false,
   splitView: false,
   splitDocumentId: null,
-  toggleIncludeCover: () => set((s) => ({ includeCover: !s.includeCover })),
-  toggleIncludeSummary: () => set((s) => ({ includeSummary: !s.includeSummary })),
   toggleSplitView: () => set((s) => ({ splitView: !s.splitView, splitDocumentId: s.splitView ? null : s.splitDocumentId })),
   setSplitDocumentId: (id) => set({ splitDocumentId: id, splitView: id !== null }),
   setGridZoom: (zoom) => set({ gridZoom: Math.max(50, Math.min(200, zoom)) }),

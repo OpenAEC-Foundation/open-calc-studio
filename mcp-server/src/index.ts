@@ -66,7 +66,6 @@ import WebSocket from "ws";
 import MDBReader from "mdb-reader";
 import initSqlJs from "sql.js";
 import { DOMParser } from "@xmldom/xmldom";
-import * as XLSX from "xlsx";
 
 const nodeRequire = createRequire(import.meta.url);
 

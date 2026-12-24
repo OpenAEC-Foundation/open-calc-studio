@@ -44,14 +44,10 @@
     "description": "Salvataggio in formato IFC (IfcCostSchedule/IfcCostItem). Sviluppato con Tauri, React e TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Strumenti open source per il settore delle costruzioni.",
-    "website": "Sito web",
-    "github": "GitHub",
     "copyright": "Licenza MIT"
   },
   "importPanel": {
     "title": "Importa",
-    "fromFile": "Da file (.ifcx)",
-    "fromFileDesc": "Apri un computo salvato in precedenza.",
     "fromTemplate": "Da file IFC",
     "fromTemplateDesc": "Importa un computo da un file IFC con IfcCostSchedule, o un cronoprogramma da Open Planner Studio.",
     "cufDesc": "File di calcolo CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Modificato"
   },
   "recentFiles": "File recenti",
-  "noRecentFiles": "Nessun file recente",
-  "openRecent": "Aperti di recente",
   "exportPanel": {
     "title": "Esporta",
-    "asPdf": "Come PDF",
-    "asPdfDesc": "Esporta il computo come documento PDF.",
-    "asImage": "Come CSV",
     "asImageDesc": "Esporta il computo come lista delle categorie in formato Excel.",
     "asHtml": "Come IFC",
     "asHtmlDesc": "Esporta in formato IFC (IfcCostSchedule).",

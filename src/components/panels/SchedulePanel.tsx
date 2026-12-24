@@ -18,8 +18,6 @@ import { TreeViewOptions } from './structureTree/TreeViewOptions';
 import { TreeRow, type TreeRowEvents } from './structureTree/TreeRow';
 import './panels.css';
 
-export type { TreeDepth, TreeNumber, TreeView } from './structureTree/treeModel';
-
 /**
  * Structuurboom: een smalle inhoudsopgave van de begroting.
  *

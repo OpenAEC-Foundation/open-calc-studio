@@ -4,7 +4,7 @@ MCP (Model Context Protocol) server for interacting with Open Calc Studio budget
 
 The same MCP server now exposes the live desktop through `app_list_actions`,
 `app_action`, `app_get_state`, `app_open_budget`, `app_save_budget`,
-`app_open_pdf` and `app_open_ifc`. This includes 202 JSON-callable store actions,
+`app_open_pdf` and `app_open_ifc`. This includes the JSON-callable store actions,
 plus file operations, PDF measurement editing and IFC-Lite selection/takeoff.
 Use [the desktop MCP guide](../docs/mcp-desktop.md) for exact workflows.
 The existing unprefixed tools operate on a separate in-memory file project;

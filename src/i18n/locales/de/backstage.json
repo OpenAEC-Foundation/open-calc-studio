@@ -44,14 +44,10 @@
     "description": "Speicherung im IFC-Format (IfcCostSchedule/IfcCostItem). Erstellt mit Tauri, React und TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Open-Source-Werkzeuge für die Bauwirtschaft.",
-    "website": "Website",
-    "github": "GitHub",
     "copyright": "MIT-Lizenz"
   },
   "importPanel": {
     "title": "Import",
-    "fromFile": "Aus Datei (.ifcx)",
-    "fromFileDesc": "Eine zuvor gespeicherte Kalkulation öffnen.",
     "fromTemplate": "Aus IFC-Datei",
     "fromTemplateDesc": "Eine Kalkulation aus einer IFC-Datei mit IfcCostSchedule importieren, oder einen Terminplan aus Open Planner Studio.",
     "cufDesc": "CUF-Kalkulationsdatei 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Geändert"
   },
   "recentFiles": "Zuletzt verwendet",
-  "noRecentFiles": "Keine zuletzt verwendeten Dateien",
-  "openRecent": "Zuletzt geöffnet",
   "exportPanel": {
     "title": "Export",
-    "asPdf": "Als PDF",
-    "asPdfDesc": "Die Kalkulation als PDF-Dokument exportieren.",
-    "asImage": "Als CSV",
     "asImageDesc": "Die Kalkulation als Angebotsverzeichnis im Excel-Format exportieren.",
     "asHtml": "Als IFC",
     "asHtmlDesc": "Export in das IFC-Format (IfcCostSchedule).",

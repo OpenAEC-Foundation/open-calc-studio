@@ -305,27 +305,6 @@
   color: var(--theme-text);
 }
 
-.subsheet-tab-close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 14px;
-  border: none;
-  background: transparent;
-  color: var(--theme-text-secondary);
-  font-size: 12px;
-  cursor: default;
-  border-radius: 2px;
-  padding: 0;
-  line-height: 1;
-}
-
-.subsheet-tab-close:hover {
-  background: var(--theme-hover);
-  color: var(--theme-text);
-}
-
 .subsheet-tab-add {
   display: flex;
   align-items: center;

@@ -148,9 +148,6 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
 .grid-view-wpcalc .grid-row.chapter {
   font-weight: 700;
 }
-.grid-view-wpcalc .grid-row.begrotingspost {
-  background: transparent;
-}
 .grid-view-wpcalc .grid-cell.editable-value.col-description {
   color: var(--theme-text);
   font-weight: inherit;
@@ -413,14 +410,6 @@ select.oa-field.hm-select { width: 100%; max-width: 180px; padding-left: 6px; pa
   position: sticky;
   bottom: 0;
   z-index: 15;
-}
-.grid-subtotal-row {
-  font-weight: 500;
-  border-top: 1px solid var(--theme-border);
-  opacity: 0.85;
-}
-.grid-subtotal-row .grid-total-cell {
-  font-size: 11px;
 }
 .grid-total-cell {
   display: inline-flex;

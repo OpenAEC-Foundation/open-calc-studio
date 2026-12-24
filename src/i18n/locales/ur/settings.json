@@ -1,14 +1,8 @@
 {
   "title": "ترتیبات",
-  "resetToDefaults": "ڈیفالٹ پر بحال کریں",
-  "resetConfirm": "کیا آپ واقعی تمام ترتیبات ری سیٹ کرنا چاہتے ہیں؟",
   "tabs": {
     "general": "عمومی",
     "appearance": "ظاہری شکل",
-    "grid": "گرڈ",
-    "files": "فائلیں",
-    "shortcuts": "شارٹ کٹ",
-    "plugins": "پلگ اِن",
     "about": "تعارف",
     "company": "ادارہ"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "انٹرفیس جیسی",
     "reportLanguageHelp": "پرنٹ اور PDF رپورٹوں کی زبان۔ اس وقت مفید جب انٹرفیس کی زبان آپ کے کلائنٹ کی زبان سے مختلف ہو۔",
     "numberFormat": "اعداد کی شکل",
-    "numberFormatAuto": "ایپ کی زبان کے مطابق",
-    "startup": "آغاز",
-    "restoreSession": "آغاز پر سیشن بحال کریں",
-    "checkUpdates": "اپ ڈیٹس دیکھیں",
-    "author": "مصنف",
-    "authorName": "نام"
+    "numberFormatAuto": "ایپ کی زبان کے مطابق"
   },
   "appearance": {
     "theme": "تھیم",
     "system": "سسٹم",
-    "default": "ڈیفالٹ",
     "dark": "گہرا",
     "light": "ہلکا",
-    "blue": "نیلا",
-    "amberNavy": "کہربائی-نیوی",
-    "warmEmber": "گرم انگارہ",
-    "highContrast": "اعلیٰ تضاد",
-    "font": "فونٹ",
-    "uiFontSize": "انٹرفیس فونٹ سائز",
     "assistant": "چیٹ اسسٹنٹ",
     "chatBubble": "نیچے دائیں جانب چیٹ بٹن دکھائیں",
     "chatBubbleHelp": "بند ہونے پر اسسٹنٹ “Prompt & Estimate” ورک اسپیس میں دستیاب رہتا ہے۔",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "اعلیٰ تضاد گہرا",
     "highContrastLight": "اعلیٰ تضاد ہلکا"
-  },
-  "grid": {
-    "general": "گرڈ",
-    "showRowNumbers": "سطر نمبر دکھائیں",
-    "alternateRowColors": "یکے بعد دیگرے سطر رنگ"
-  },
-  "files": {
-    "autoSave": "خودکار محفوظ",
-    "autoSaveOption": "خودکار محفوظ کریں",
-    "off": "بند",
-    "afterDelay": "وقفے کے بعد",
-    "onFocusChange": "فوکس بدلنے پر",
-    "onWindowChange": "ونڈو بدلنے پر",
-    "encoding": "انکوڈنگ",
-    "defaultEncoding": "ڈیفالٹ انکوڈنگ",
-    "backup": "بیک اپ",
-    "autoBackup": "خودکار بیک اپ"
-  },
-  "shortcuts": {
-    "placeholder": "شارٹ کٹ یہاں ترتیب دیے جائیں گے"
-  },
-  "plugins": {
-    "placeholder": "پلگ اِن یہاں منظم کیے جائیں گے"
   },
   "about": {
     "appName": "Open Calc Studio",

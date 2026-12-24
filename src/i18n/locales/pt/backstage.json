@@ -44,14 +44,10 @@
     "description": "Gravação em formato IFC (IfcCostSchedule/IfcCostItem). Desenvolvido com Tauri, React e TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Ferramentas open source para o setor da construção.",
-    "website": "Sítio Web",
-    "github": "GitHub",
     "copyright": "Licença MIT"
   },
   "importPanel": {
     "title": "Importar",
-    "fromFile": "De ficheiro (.ifcx)",
-    "fromFileDesc": "Abrir um orçamento guardado anteriormente.",
     "fromTemplate": "De ficheiro IFC",
     "fromTemplateDesc": "Importar um orçamento a partir de um ficheiro IFC com IfcCostSchedule, ou um planeamento do Open Planner Studio.",
     "cufDesc": "Ficheiro de cálculo CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Modificado"
   },
   "recentFiles": "Ficheiros recentes",
-  "noRecentFiles": "Nenhum ficheiro recente",
-  "openRecent": "Abertos recentemente",
   "exportPanel": {
     "title": "Exportar",
-    "asPdf": "Como PDF",
-    "asPdfDesc": "Exportar o orçamento como documento PDF.",
-    "asImage": "Como CSV",
     "asImageDesc": "Exportar o orçamento como mapa de quantidades em Excel.",
     "asHtml": "Como IFC",
     "asHtmlDesc": "Exportar em formato IFC (IfcCostSchedule).",

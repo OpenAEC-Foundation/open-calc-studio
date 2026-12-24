@@ -1,5 +1,5 @@
 /** Storage can be unavailable in private browsing and opaque-origin host frames. */
-function storage(area: 'localStorage' | 'sessionStorage'): Storage {
+function storage(area: 'localStorage'): Storage {
   const fallback = new Map<string, string>();
   function native(): Storage | undefined {
     try { return typeof window === 'undefined' ? undefined : window[area]; } catch { return undefined; }
@@ -18,4 +18,3 @@ function storage(area: 'localStorage' | 'sessionStorage'): Storage {
   };
 }
 export const localStore = storage('localStorage');
-export const sessionStore = storage('sessionStorage');

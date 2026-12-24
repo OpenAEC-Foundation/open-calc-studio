@@ -241,5 +241,3 @@ export function ImportWarningsPanel({ source, payload, onClose }: PanelProps) {
     </div>
   );
 }
-
-export default ImportWarningsPanel;

@@ -197,17 +197,12 @@
   "footer": {
     "page": "Sida {{page}} / {{total}}",
     "pageOf": "Sida: {{page}} av {{total}}",
-    "pageBreak": "sidbrytning",
     "terms": "Våra allmänna villkor gäller för alla våra offerter. Villkoren bifogas detta dokument.",
     "sampleBrand": "Bouw 1 - Open Calc Studio exempel på grafisk profil",
     "generatedBy": "Skapad med Open Calc Studio v{{version}}",
     "phone": "tel.",
     "email": "e-post",
     "fax": "fax"
-  },
-  "actions": {
-    "print": "Skriv ut",
-    "close": "Stäng"
   },
   "offerte": {
     "title": "Offert {{number}}",

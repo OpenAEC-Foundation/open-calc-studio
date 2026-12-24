@@ -44,14 +44,10 @@
     "description": "IFC 形式で保存します（IfcCostSchedule／IfcCostItem）。Tauri、React、TypeScript で構築。",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "建設業界向けのオープンソースツール。",
-    "website": "ウェブサイト",
-    "github": "GitHub",
     "copyright": "MIT ライセンス"
   },
   "importPanel": {
     "title": "インポート",
-    "fromFile": "ファイルから（.ifcx）",
-    "fromFileDesc": "以前保存した積算を開きます。",
     "fromTemplate": "IFC ファイルから",
     "fromTemplateDesc": "IfcCostSchedule を含む IFC ファイルから積算を、または Open Planner Studio から工程表を取り込みます。",
     "cufDesc": "CUF 計算ファイル 4.003（.cuf/.xml）",
@@ -93,13 +89,8 @@
     "modified": "更新日時"
   },
   "recentFiles": "最近使ったファイル",
-  "noRecentFiles": "最近使ったファイルはありません",
-  "openRecent": "最近開いた項目",
   "exportPanel": {
     "title": "エクスポート",
-    "asPdf": "PDF として",
-    "asPdfDesc": "積算を PDF 文書として書き出します。",
-    "asImage": "CSV として",
     "asImageDesc": "積算を Excel 形式の入札内訳書として書き出します。",
     "asHtml": "IFC として",
     "asHtmlDesc": "IFC 形式（IfcCostSchedule）で書き出します。",

@@ -44,14 +44,10 @@
     "description": "Salvare în format IFC (IfcCostSchedule/IfcCostItem). Realizat cu Tauri, React și TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Instrumente open source pentru industria construcțiilor.",
-    "website": "Site web",
-    "github": "GitHub",
     "copyright": "Licență MIT"
   },
   "importPanel": {
     "title": "Import",
-    "fromFile": "Din fișier (.ifcx)",
-    "fromFileDesc": "Deschideți un deviz salvat anterior.",
     "fromTemplate": "Din fișier IFC",
     "fromTemplateDesc": "Importați un deviz dintr-un fișier IFC cu IfcCostSchedule sau o planificare din Open Planner Studio.",
     "cufDesc": "Fișier de calcul CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Modificat"
   },
   "recentFiles": "Fișiere recente",
-  "noRecentFiles": "Niciun fișier recent",
-  "openRecent": "Deschise recent",
   "exportPanel": {
     "title": "Export",
-    "asPdf": "Ca PDF",
-    "asPdfDesc": "Exportați devizul ca document PDF.",
-    "asImage": "Ca CSV",
     "asImageDesc": "Exportați devizul ca listă de ofertare Excel.",
     "asHtml": "Ca IFC",
     "asHtmlDesc": "Export în format IFC (IfcCostSchedule).",

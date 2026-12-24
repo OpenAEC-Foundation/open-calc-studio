@@ -44,14 +44,10 @@
     "description": "Penyimpanan dalam format IFC (IfcCostSchedule/IfcCostItem). Dibangun dengan Tauri, React, dan TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Perkakas sumber terbuka untuk industri konstruksi.",
-    "website": "Situs web",
-    "github": "GitHub",
     "copyright": "Lisensi MIT"
   },
   "importPanel": {
     "title": "Impor",
-    "fromFile": "Dari berkas (.ifcx)",
-    "fromFileDesc": "Buka anggaran yang sebelumnya disimpan.",
     "fromTemplate": "Dari berkas IFC",
     "fromTemplateDesc": "Impor anggaran dari berkas IFC dengan IfcCostSchedule, atau jadwal dari Open Planner Studio.",
     "cufDesc": "Berkas kalkulasi CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Diubah"
   },
   "recentFiles": "Berkas terbaru",
-  "noRecentFiles": "Tidak ada berkas terbaru",
-  "openRecent": "Baru saja dibuka",
   "exportPanel": {
     "title": "Ekspor",
-    "asPdf": "Sebagai PDF",
-    "asPdfDesc": "Ekspor anggaran sebagai dokumen PDF.",
-    "asImage": "Sebagai CSV",
     "asImageDesc": "Ekspor anggaran sebagai daftar penawaran Excel.",
     "asHtml": "Sebagai IFC",
     "asHtmlDesc": "Ekspor ke format IFC (IfcCostSchedule).",

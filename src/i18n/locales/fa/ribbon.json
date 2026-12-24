@@ -2,8 +2,6 @@
   "tabs": {
     "file": "فایل",
     "home": "برآورد",
-    "budget": "برآورد",
-    "view": "نما",
     "rapportage": "گزارش‌ها",
     "offerte": "پیشنهاد قیمت",
     "spreadsheet": "صفحه‌گسترده",
@@ -29,8 +27,6 @@
     "blankLine": "سطر خالی",
     "display": "نمایش",
     "quantity": "مقدار",
-    "theme": "پوسته",
-    "companyDetails": "تنظیمات برآورد",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "ساده",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "هزینه یک جزء ساختمانی را از روی ابعادش محاسبه می‌کند و در برآورد قرار می‌دهد"
   },
   "budget": {
-    "rows": "سطرها",
-    "addRow": "سطر",
-    "addChapter": "فصل",
     "deleteRow": "حذف",
-    "organize": "چیدمان",
     "moveUp": "انتقال به بالا",
-    "moveDown": "انتقال به پایین",
-    "indent": "افزایش تورفتگی",
-    "outdent": "کاهش تورفتگی"
+    "moveDown": "انتقال به پایین"
   },
   "rapportage": {
     "printing": "چاپ",
     "print": "چاپ",
-    "preview": "پیش‌نمایش",
     "export": "خروجی",
     "pdfExport": "خروجی PDF",
     "excelExport": "خروجی Excel",
     "ifcExport": "خروجی IFC",
     "htmlExport": "خروجی HTML",
-    "reports": "گزارش‌ها",
-    "clientBudget": "برآورد کارفرما",
-    "internalBudget": "داخلی",
-    "postCalc": "هزینه واقعی",
-    "excelNotYet": "خروجی Excel‎ هنوز در دسترس نیست.",
-    "postCalcNotYet": "محاسبه هزینه واقعی هنوز در دسترس نیست.",
     "reporting": "گزارش‌گیری",
     "display": "نمایش",
-    "quantities": "مقادیر",
     "portrait": "عمودی",
     "landscape": "افقی",
     "pdfExportFailed": "خروجی PDF ناموفق بود",
@@ -194,15 +176,8 @@
     "propName": "نام"
   },
   "view": {
-    "zoom": "بزرگ‌نمایی",
     "zoomIn": "بزرگ‌نمایی",
-    "zoomOut": "کوچک‌نمایی",
-    "structure": "ساختار",
-    "propertiesPanel": "ویژگی‌ها",
-    "preferences": "ترجیحات",
-    "settings": "تنظیمات",
-    "theme": "پوسته",
-    "highContrast": "کنتراست بالا"
+    "zoomOut": "کوچک‌نمایی"
   },
   "spreadsheet": {
     "sheets": "برگه‌ها",

@@ -10,7 +10,7 @@ import { choosePriceCountry } from '@/services/pricing/choosePriceCountry';
 import { executeDesktopCommand } from '@/services/mcp/desktopCommand';
 import {
   builtInLibraryItems, ENGLISH_CATALOGUE_ID, ENGLISH_LIBRARY, hasPriceLibrary, isBuiltInLibraryItem, libraryOfCountry, newEstimatePriceCountry,
-  priceCountryOf, PRICE_LIBRARY_COUNTRIES, withBuiltInLibrary,
+  priceCountryOf, PRICE_LIBRARY_COUNTRIES,
 } from '@/services/pricing/priceLibraries';
 import { COUNTRY_CODES, countryOptions } from '@/utils/countries';
 import type { ResourceLibraryItem } from '@/types/costModel';
@@ -94,16 +94,6 @@ describe('price library registry', () => {
     await changeLanguage('en');
     useAppStore.getState().addDocument({ fileName: 'old.ifcCalc', schedule: createDefaultSchedule() });
     expect(priceCountryOf(useAppStore.getState().schedule)).toBe('NL');
-  });
-
-  it('swaps only the built-in articles and keeps imported and added resources', () => {
-    const current = useAppStore.getState().resourceLibrary;
-    const india = withBuiltInLibrary(current, 'IN');
-    expect(india).toEqual([...ENGLISH(), imported, fromCatalogue]);
-    const back = withBuiltInLibrary(india, 'NL');
-    expect(back).toHaveLength(100);
-    expect(back.some(isEnglish)).toBe(false);
-    expect(back.slice(-2)).toEqual([imported, fromCatalogue]);
   });
 
   it('hands out copies, so editing a library row in the store never changes the registry', () => {

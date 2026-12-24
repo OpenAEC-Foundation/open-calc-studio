@@ -44,14 +44,10 @@
     "description": "IFC biçiminde kaydeder (IfcCostSchedule/IfcCostItem). Tauri, React ve TypeScript ile geliştirilmiştir.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "İnşaat sektörü için açık kaynaklı araçlar.",
-    "website": "Web sitesi",
-    "github": "GitHub",
     "copyright": "MIT Lisansı"
   },
   "importPanel": {
     "title": "İçe aktar",
-    "fromFile": "Dosyadan (.ifcx)",
-    "fromFileDesc": "Daha önce kaydedilmiş bir keşfi açın.",
     "fromTemplate": "IFC dosyasından",
     "fromTemplateDesc": "IfcCostSchedule içeren bir IFC dosyasından keşif veya Open Planner Studio'dan bir iş programı aktarın.",
     "cufDesc": "CUF hesap dosyası 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Değiştirilme"
   },
   "recentFiles": "Son dosyalar",
-  "noRecentFiles": "Son kullanılan dosya yok",
-  "openRecent": "Son açılanlar",
   "exportPanel": {
     "title": "Dışa aktar",
-    "asPdf": "PDF olarak",
-    "asPdfDesc": "Keşfi PDF belgesi olarak dışa aktarın.",
-    "asImage": "CSV olarak",
     "asImageDesc": "Keşfi Excel teklif cetveli olarak dışa aktarın.",
     "asHtml": "IFC olarak",
     "asHtmlDesc": "IFC biçimine aktarın (IfcCostSchedule).",

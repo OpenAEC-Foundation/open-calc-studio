@@ -197,17 +197,12 @@
   "footer": {
     "page": "หน้า {{page}} / {{total}}",
     "pageOf": "หน้า: {{page}} จาก {{total}}",
-    "pageBreak": "ขึ้นหน้าใหม่",
     "terms": "ใบเสนอราคาทุกฉบับของเราอยู่ภายใต้เงื่อนไขทั่วไปของเรา เงื่อนไขดังกล่าวแนบมาพร้อมกับเอกสารฉบับนี้",
     "sampleBrand": "Bouw 1 - ตัวอย่างรูปแบบองค์กร Open Calc Studio",
     "generatedBy": "สร้างโดย Open Calc Studio v{{version}}",
     "phone": "โทร.",
     "email": "อีเมล",
     "fax": "แฟกซ์"
-  },
-  "actions": {
-    "print": "พิมพ์",
-    "close": "ปิด"
   },
   "offerte": {
     "title": "ใบเสนอราคา {{number}}",

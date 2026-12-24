@@ -197,17 +197,12 @@
   "footer": {
     "page": "Pagina {{page}} / {{total}}",
     "pageOf": "Pagina: {{page}} din {{total}}",
-    "pageBreak": "sfârșit de pagină",
     "terms": "Tuturor ofertelor noastre li se aplică condițiile noastre generale. Aceste condiții sunt anexate la prezentul document.",
     "sampleBrand": "Bouw 1 - identitate vizuală exemplu Open Calc Studio",
     "generatedBy": "Generat de Open Calc Studio v{{version}}",
     "phone": "tel.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "actions": {
-    "print": "Tipărire",
-    "close": "Închidere"
   },
   "offerte": {
     "title": "Ofertă {{number}}",

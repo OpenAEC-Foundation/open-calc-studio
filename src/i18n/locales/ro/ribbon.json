@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Fișier",
     "home": "Deviz",
-    "budget": "Deviz",
-    "view": "Vizualizare",
     "rapportage": "Rapoarte",
     "offerte": "Ofertă",
     "spreadsheet": "Foaie de calcul",
@@ -29,8 +27,6 @@
     "blankLine": "Linie goală",
     "display": "Afișare",
     "quantity": "Cantitate",
-    "theme": "Temă",
-    "companyDetails": "Setări deviz",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Simplu",
@@ -96,34 +92,20 @@
     "costRecipeTitle": "Calculează costul unui element de construcție din dimensiunile sale și îl plasează în deviz"
   },
   "budget": {
-    "rows": "Rânduri",
-    "addRow": "Rând",
-    "addChapter": "Capitol",
     "deleteRow": "Ștergere",
-    "organize": "Organizare",
     "moveUp": "Mutare în sus",
-    "moveDown": "Mutare în jos",
-    "indent": "Creștere indentare",
-    "outdent": "Reducere indentare"
+    "moveDown": "Mutare în jos"
   },
   "rapportage": {
     "printing": "Tipărire",
     "print": "Tipărire",
-    "preview": "Previzualizare",
     "export": "Export",
     "pdfExport": "Export PDF",
     "excelExport": "Export Excel",
     "ifcExport": "Export IFC",
     "htmlExport": "Export HTML",
-    "reports": "Rapoarte",
-    "clientBudget": "Deviz pentru beneficiar",
-    "internalBudget": "Intern",
-    "postCalc": "Postcalcul",
-    "excelNotYet": "Exportul în Excel nu este încă disponibil.",
-    "postCalcNotYet": "Postcalculul nu este încă disponibil.",
     "reporting": "Raportare",
     "display": "Afișare",
-    "quantities": "Cantități",
     "portrait": "Portret",
     "landscape": "Peisaj",
     "pdfExportFailed": "Exportul PDF a eșuat",
@@ -195,15 +177,8 @@
     "propName": "Nume"
   },
   "view": {
-    "zoom": "Zoom",
     "zoomIn": "Mărire",
-    "zoomOut": "Micșorare",
-    "structure": "Structură",
-    "propertiesPanel": "Proprietăți",
-    "preferences": "Preferințe",
-    "settings": "Setări",
-    "theme": "Temă",
-    "highContrast": "Contrast ridicat"
+    "zoomOut": "Micșorare"
   },
   "spreadsheet": {
     "sheets": "Foi",
