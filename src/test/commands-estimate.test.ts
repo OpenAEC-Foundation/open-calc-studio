@@ -238,6 +238,32 @@ describe('variants and changes', () => {
     expect(store().items.find(item => item.id === chapterId)!.branchId).toBe(id);
   });
 
+  it('adds an option to the estimate and drops the other options of its set, in one undo step (#161)', async () => {
+    const { chapterId } = wall();
+    const other = store().addChapter(null);
+    const { id: set, optionIds: [tiles, slate] } = await run('variant.addOptionSet', { name: 'Roof', options: ['Tiles', 'Slate'] });
+    await run('variant.assignRows', { variantId: tiles, rowIds: [chapterId] });
+    await run('variant.assignRows', { variantId: slate, rowIds: [other] });
+    await run('variant.activate', { id: tiles });
+    expect(await refused('variant.incorporate', { id: set })).toContain('options');
+    expect(await refused('variant.incorporate', { id: 'main' })).toContain('main');
+    const before = steps(), rows = store().items.length;
+    const result = await run('variant.incorporate', { id: tiles });
+    expect(result.removedIds.sort()).toEqual([set, tiles, slate].sort());
+    expect(result.deletedRowIds).toEqual([other]);
+    expect(store().items.find(item => item.id === chapterId)!.branchId).toBe('main');
+    expect(store().items.some(item => item.id === other)).toBe(false);
+    expect(await run('variant.list')).toMatchObject({ activeId: 'main', variants: [{ id: 'main' }] });
+    expect(result.totalWithoutVat).toBeGreaterThan(0);
+    expect(steps()).toBe(before + 1);
+    expect(modified()).toBe(true);
+    await undo();
+    expect(store().items).toHaveLength(rows);
+    expect(store().items.find(item => item.id === chapterId)!.branchId).toBe(tiles);
+    expect(await run('variant.list')).toMatchObject({ activeId: tiles });
+    expect((await run('variant.list')).variants).toHaveLength(4);
+  });
+
   it('refuses markups in a variant', async () => {
     await run('variant.setEnabled', { on: true });
     const profit = await find('markupProfit');

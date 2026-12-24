@@ -376,7 +376,22 @@
       "cylinderMantle": "Uso wa silinda",
       "cone": "Koni",
       "sphere": "Tufe"
-    }
+    },
+    "copyLines": "Nakili mistari ({{count}})",
+    "pasteLinesBelow": "Bandika mistari iliyonakiliwa chini",
+    "pasteLines": "Bandika mistari ya vipimo",
+    "pasteLinesUndo": "Bandika mistari ya vipimo",
+    "pasteFrozenRefs": "Fomula ilirejelea mstari ambao haukunakiliwa; thamani hiyo sasa ni nambari isiyobadilika.",
+    "pasteDroppedColumns": "Thamani katika safu zako mwenyewe ambazo hazitoshei tena katika kipengee hiki zimeachwa.",
+    "linkSource": "Unganisha {{field}} na mchoro, modeli au karatasi…",
+    "linkSourceAny": "Unganisha na mchoro, modeli au karatasi…",
+    "openSource": "Nenda kwenye chanzo",
+    "unlinkSource": "Ondoa kiungo (thamani ibaki)",
+    "linkUndo": "Unganisha mstari wa vipimo",
+    "unlinkUndo": "Ondoa kiungo cha mstari wa vipimo",
+    "linkedHint": "{{field}} inatoka {{source}}. Bofya kufungua chanzo.",
+    "linkedCellHint": "Thamani hii inatoka kwenye chanzo ({{badge}}). Ili kuandika thamani, ondoa kiungo kwanza (bofya kulia).",
+    "sourceMissing": "Chanzo hakipatikani tena. Thamani ya mwisho imehifadhiwa."
   },
   "wageAboveZero": "Weka mshahara wa saa ulio zaidi ya 0."
 }

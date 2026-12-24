@@ -5,6 +5,7 @@ import { effectiveTarieven } from '@/services/calculation/calculator';
 import { normHours, regelHours } from '@/services/calculation/labourHours';
 import { markupBlocks } from '@/services/calculation/markupBlocks';
 import { hasContractInfo, readContractInfo } from '@/services/contract/contractInfo';
+import { planIncorporation } from '@/services/grid/branchIncorporation';
 import { estimateTotals } from '@/services/grid/estimateTotals';
 import { freeVariantName } from '@/services/grid/variantNames';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
@@ -26,7 +27,7 @@ const VERSION_KIND = { draft: 'concept', sent: 'verstuurd', final: 'definitief',
 const wordOf = <T extends string>(words: Record<T, string>, stored: string) => (Object.keys(words) as T[]).find(word => words[word] === stored);
 
 /** 2026-02-31 has the right form but is no day. */
-function realDate(date: string | null | undefined): void {
+export function realDate(date: string | null | undefined): void {
   if (date == null) return;
   const read = new Date(`${date}T00:00:00Z`);
   if (Number.isNaN(read.getTime()) || read.toISOString().slice(0, 10) !== date) fail(`${date} is not a date.`);
@@ -278,6 +279,19 @@ export const estimateHandlers: Handlers = {
     store().removeBranch(id);
     const after = variants();
     return { removedIds: before.filter(old => !after.variants.some(left => left.id === old.id)).map(old => old.id), activeId: after.activeId, totalWithoutVat: total() };
+  },
+  'variant.incorporate': ({ id }: { id: string }) => {
+    variantsOn();
+    notMain(id, 'added to the estimate');
+    variant(id);
+    const { items, schedule } = store();
+    const plan = planIncorporation(items, schedule.branches ?? [], id)
+      ?? fail(`${id} has options on top of it; add one of those options instead.`);
+    const gone = new Set([...plan.incorporated, ...plan.discarded]);
+    store().setItems(plan.items);
+    // The variant on the screen is gone: show main, which now holds the chosen option.
+    store().setSchedule({ branches: plan.branches, ...(gone.has(schedule.activeBranchId ?? '') ? { activeBranchId: 'main' } : {}) });
+    return { movedRowIds: plan.movedIds, deletedRowIds: plan.deletedIds, removedIds: [...plan.incorporated, ...plan.discarded], totalWithoutVat: total() };
   },
   'variant.activate': ({ id }: { id?: string }) => {
     variantsOn();

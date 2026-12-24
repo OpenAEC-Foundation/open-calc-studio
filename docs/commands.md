@@ -20,7 +20,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `file.list` |  | The open estimates: id, name, path and whether there are unsaved changes. |
 | `file.new` | name?, templateId? | Open a new estimate in its own tab, with this name. It starts with the usual markups, VAT and rounding already filled in (markup.list has them), and has no file until file.save. With templateId it starts with the rows, prices, markups and rates of that template. |
 | `file.open` | path | Open a file from this computer in its own tab: an estimate (.ifcCalc, .ifcx, .ocs) or one of another program (.xlsx, .bc3, .x83, .rsx and more). One that is open already comes to the front. Not for a drawing (drawing.add), a building model (model.add) or a price list (library.import). |
-| `file.save` | path?, overwrite? | Save the estimate in its own file. With path in another file, which is its file from then on: .ifcCalc, or .ifcx to share it with other programs. file.export writes a copy, and other formats. |
+| `file.save` | path?, overwrite? | Save the estimate in its own file. With path in another file, which is its file from then on: .ifcCalc, or .ifcx to share it with other programs. merged in the answer: someone else changed the estimate in that .ifcx file too; both are saved, but theirs only show after file.close and file.open. file.export writes a copy, and other formats. |
 | `file.activate` | id | Bring an open estimate to the front. All other commands work on the one in front. |
 | `file.close` | id, discard? | Close an estimate. With unsaved changes it is refused, unless discard is true; file.save saves it first. |
 | `file.import` | fileName, dataBase64, format? | Open an estimate from the bytes of a file, in a new tab; file.open takes a path. format is only needed when the extension does not say it, such as CUF in an .xml. For a price list use library.import. |
@@ -90,6 +90,17 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `project.scalePrices` | factor | Multiply all prices and hourly rates, such as by 1.1 for 10 % more. Markup percentages stay. |
 | `project.recalculate` |  | Calculate everything again and read the new totals. |
 
+## term
+
+| Command | Parameters | What |
+|---|---|---|
+| `term.list` |  | The terms the client is billed in during construction, in order: id, number, period, whether it is locked, the value of the work and what is to pay. project.setContract has the contract sum, retention and advance. |
+| `term.get` | id, limit?, offset? | Read one term: its payment certificate and, per item, the quantity in the contract, in earlier terms, in this term and to date. Amounts are without VAT unless the name says otherwise. |
+| `term.add` | description?, periodStart?, periodEnd? | Add a term after the others. Without a period it starts the day after the last one and ends today. The first term lays the contract down: items count with their quantity and price of that moment from then on. |
+| `term.set` | id, values | Change the name or the period of a term. A locked term cannot change. |
+| `term.fill` | id, quantities | Fill in how much of items was carried out in this term, not to date. All of them or, when one is wrong, none. Refused for a locked term, and for an item that is measured in lines there. |
+| `term.remove` | id | Remove a term with everything filled in for it. A locked term stays. |
+
 ## hours
 
 | Command | Parameters | What |
@@ -115,6 +126,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `variant.addOptionSet` | name, options | Add a choice in one step: a variant with this name, and on top of it a variant for every option. Turns variants on when they are off. When another variant already has the name it gets a number behind it. Returns the name and the ids. |
 | `variant.rename` | id, name | Rename a variant. |
 | `variant.remove` | id | Remove a variant and the variants on top of it. Their rows go to the variant below. |
+| `variant.incorporate` | id | Make an option final: its rows, and those of the choice it is in, go to the main variant, and the other options of that choice are removed with their rows. Not for a variant with options on top of it: add one of those. A variant directly on main leaves the other variants alone. |
 | `variant.activate` | id? | Show and count one variant with what is below it; without id all rows of all variants together. |
 | `variant.assignRows` | variantId, rowIds | Put rows, with everything below them, in a variant. "main" puts them in all variants. |
 

@@ -146,6 +146,10 @@
     "viewDirectieTitle": "אומדן ללקוח — סקירה עבור הנהלת הלקוח",
     "viewAfmetingenstaat": "מדידות",
     "viewAfmetingenstaatTitle": "דף מדידות — שורות המדידה של כל סעיף, כנספח לאומדן",
+    "viewStandVanHetWerk": "התקדמות",
+    "viewStandVanHetWerkTitle": "מצב התקדמות העבודה — לכל סעיף מה נאמד ומה בוצע עד החשבון שנבחר, כולל",
+    "viewTermijnstaat": "חשבון ביניים",
+    "viewTermijnstaatTitle": "חשבון ביניים — מה שהלקוח משלם עבור החשבון שנבחר: שווי העבודה, עיכבון, מקדמה ומע\"מ",
     "properties": "מאפיינים",
     "propertiesTitle": "מאפייני הדוח: כמויות מוצגות/מוסתרות, הדגשת שינויים",
     "logos": "לוגואים",
@@ -181,7 +185,15 @@
     "docPresupuesto": "אומדן",
     "docResumen": "סיכום האומדן",
     "docJustificacionPrecios": "הצדקת מחירים",
-    "docListadoRecursos": "רשימת משאבים"
+    "docListadoRecursos": "רשימת משאבים",
+    "propSignatures": "חתימות מתחת ל-Resumen",
+    "propSignaturesHelp": "מקום, תאריך וחתימות בסוף המסמך הספרדי Resumen (סיכום).",
+    "propPlaceDate": "מקום ותאריך",
+    "propPlace": "מקום",
+    "propPrepared": "הוכן על ידי",
+    "propApproved": "אושר על ידי",
+    "propClient": "מזמין",
+    "propName": "שם"
   },
   "view": {
     "zoom": "מרחק מתצוגה",

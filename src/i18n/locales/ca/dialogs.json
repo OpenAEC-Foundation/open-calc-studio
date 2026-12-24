@@ -115,6 +115,27 @@
     },
     "plannerTitle": "Llegit d’Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Revisa el fitxer BC3",
+    "chapters": "Capítols",
+    "posts": "Partides",
+    "resources": "Línies de descompost",
+    "measurementLines": "Línies de mesura",
+    "indirect": "Costos indirectes",
+    "fileAmount": "Al fitxer",
+    "calculatedAmount": "Calculat",
+    "difference": "Diferència",
+    "basis": "Imports en {{currency}}, sense despeses generals, benefici ni impostos. Un guió: el fitxer no dona import o no és comparable.",
+    "indirectNote": "El {{percent}} % de costos indirectes s’ha afegit com a línia a cada partida. Els imports de partida del fitxer no els inclouen; per això només es comparen els capítols.",
+    "warnings": "Avisos ({{n}})",
+    "onlyDifferences": "Mostra només les diferències ({{n}})",
+    "row": "Capítol o partida",
+    "noDifferences": "Sense diferències.",
+    "previous": "Anterior",
+    "next": "Següent",
+    "page": "Pàgina {{page}} de {{total}}",
+    "import": "Importa"
+  },
   "costRecipe": {
     "title": "Recepta de costos",
     "recipes": "Receptes",

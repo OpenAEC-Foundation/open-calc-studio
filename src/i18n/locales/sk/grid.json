@@ -376,7 +376,22 @@
       "cylinderMantle": "Plášť valca",
       "cone": "Kužeľ",
       "sphere": "Guľa"
-    }
+    },
+    "copyLines": "Kopírovať riadky ({{count}})",
+    "pasteLinesBelow": "Vložiť skopírované riadky pod",
+    "pasteLines": "Vložiť riadky výmery",
+    "pasteLinesUndo": "Vložiť riadky výmery",
+    "pasteFrozenRefs": "Vzorec odkazoval na riadok, ktorý sa neskopíroval; hodnota je teraz pevné číslo.",
+    "pasteDroppedColumns": "Hodnoty vo vlastných stĺpcoch, ktoré sa do tejto položky už nezmestia, boli vynechané.",
+    "linkSource": "Prepojiť {{field}} s výkresom, modelom alebo hárkom…",
+    "linkSourceAny": "Prepojiť s výkresom, modelom alebo hárkom…",
+    "openSource": "Prejsť na zdroj",
+    "unlinkSource": "Odstrániť prepojenie (hodnota ostane)",
+    "linkUndo": "Prepojiť riadok výmery",
+    "unlinkUndo": "Odstrániť prepojenie riadku výmery",
+    "linkedHint": "{{field}} pochádza z {{source}}. Kliknutím otvoríte zdroj.",
+    "linkedCellHint": "Táto hodnota pochádza zo zdroja ({{badge}}). Ak chcete zadať hodnotu, najprv odstráňte prepojenie (pravé tlačidlo).",
+    "sourceMissing": "Zdroj sa už nedá nájsť. Zostáva posledná hodnota."
   },
   "wageAboveZero": "Zadajte hodinovú mzdu vyššiu ako 0."
 }

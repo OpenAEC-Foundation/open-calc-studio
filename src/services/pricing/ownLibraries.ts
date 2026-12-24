@@ -32,6 +32,12 @@ export interface OwnLibrary {
   version: string;
   currency?: string;
   region?: string;
+  /**
+   * Country (upper-case ISO code) whose estimates use this library as their
+   * country library (#161), set by the user on this computer. Only for a
+   * country without a built-in library; one library per country.
+   */
+  countryLibraryFor?: string;
   origin: OwnLibraryOrigin;
   /** Number of resources. */
   count: number;
@@ -340,6 +346,33 @@ export async function renameOwnLibrary(id: string, name: string): Promise<void> 
   if (!library) return;
   const renamed: OwnLibrary = { ...library, name: trimmed, library: { ...library.library, name: trimmed } };
   await persist(to => to.put(renamed), current => current.map(l => (l.id === id ? renamed : l)));
+}
+
+/** True for a two-letter country code. */
+const isCountryCode = (code: unknown): code is string => typeof code === 'string' && /^[a-z]{2}$/i.test(code);
+
+/** The own library that is the country library of `country` (#161), or null. */
+export function countryOwnLibraryId(country: string): string | null {
+  const code = country.toUpperCase();
+  return infoSnapshot.find(l => isCountryCode(l.countryLibraryFor) && l.countryLibraryFor.toUpperCase() === code)?.id ?? null;
+}
+
+/**
+ * Make own library `id` the country library of `country` (#161), or stop that
+ * with null. A country has one: a library that had it before loses it.
+ */
+export async function setOwnLibraryCountry(id: string, country: string | null): Promise<void> {
+  const code = country === null ? undefined : country.toUpperCase();
+  if (code !== undefined && !isCountryCode(code)) return;
+  await loadOwnLibraries();
+  const changed = libraries.flatMap(library => {
+    const current = isCountryCode(library.countryLibraryFor) ? library.countryLibraryFor.toUpperCase() : undefined;
+    const want = library.id === id ? code : current === code ? undefined : current;
+    if (want === library.countryLibraryFor) return [];
+    const { countryLibraryFor: _old, ...rest } = library;
+    return [want ? { ...rest, countryLibraryFor: want } : rest];
+  });
+  for (const next of changed) await persist(to => to.put(next), current => current.map(l => (l.id === next.id ? next : l)));
 }
 
 export function removeOwnLibrary(id: string): Promise<void> {

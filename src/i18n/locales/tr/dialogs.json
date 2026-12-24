@@ -115,6 +115,27 @@
     },
     "plannerTitle": "Open Planner Studio’dan içe aktarıldı"
   },
+  "bc3Review": {
+    "title": "BC3 dosyasını denetle",
+    "chapters": "Bölümler",
+    "posts": "Kalemler",
+    "resources": "Kaynak satırları",
+    "measurementLines": "Metraj satırları",
+    "indirect": "Dolaylı maliyetler",
+    "fileAmount": "Dosyada",
+    "calculatedAmount": "Hesaplanan",
+    "difference": "Fark",
+    "basis": "Tutarlar {{currency}} cinsinden, ek ücretler ve vergi hariç. Tire: dosya tutar vermiyor veya karşılaştırılamıyor.",
+    "indirectNote": "%{{percent}} dolaylı maliyet her kaleme satır olarak eklendi. Dosyadaki kalem tutarları bunu içermez; bu yüzden yalnızca bölümler karşılaştırılır.",
+    "warnings": "Bulgular ({{n}})",
+    "onlyDifferences": "Yalnızca farkları göster ({{n}})",
+    "row": "Bölüm veya kalem",
+    "noDifferences": "Fark yok.",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "page": "Sayfa {{page}} / {{total}}",
+    "import": "İçe aktar"
+  },
   "costRecipe": {
     "title": "Maliyet reçetesi",
     "recipes": "Reçeteler",

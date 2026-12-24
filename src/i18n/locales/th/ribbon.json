@@ -144,6 +144,10 @@
     "viewDirectieTitle": "ประมาณราคาสำหรับเจ้าของงาน — ภาพรวมสำหรับฝ่ายบริหารของเจ้าของงาน",
     "viewAfmetingenstaat": "การวัดปริมาณ",
     "viewAfmetingenstaatTitle": "บัญชีการวัดปริมาณ — บรรทัดการวัดปริมาณของแต่ละรายการ เป็นภาคผนวกของประมาณราคา",
+    "viewStandVanHetWerk": "ความคืบหน้า",
+    "viewStandVanHetWerkTitle": "รายงานความคืบหน้าของงาน — แสดงต่อรายการว่าประมาณการไว้เท่าใด และทำแล้วเท่าใดจนถึงงวดที่เลือก",
+    "viewTermijnstaat": "ใบเบิกงวดงาน",
+    "viewTermijnstaatTitle": "ใบเบิกงวดงาน — แสดงจำนวนที่เจ้าของงานต้องจ่ายสำหรับงวดที่เลือก: มูลค่างาน เงินประกันผลงาน เงินล่วงหน้า และภาษีมูลค่าเพิ่ม",
     "properties": "คุณสมบัติ",
     "propertiesTitle": "คุณสมบัติรายงาน: เปิด/ปิดปริมาณ การเน้นสีการเปลี่ยนแปลง",
     "logos": "โลโก้",
@@ -179,7 +183,15 @@
     "docPresupuesto": "ประมาณราคา",
     "docResumen": "สรุปประมาณราคา",
     "docJustificacionPrecios": "เหตุผลของราคา",
-    "docListadoRecursos": "รายการทรัพยากร"
+    "docListadoRecursos": "รายการทรัพยากร",
+    "propSignatures": "ลายมือชื่อท้าย Resumen",
+    "propSignaturesHelp": "สถานที่ วันที่ และลายมือชื่อท้ายเอกสารภาษาสเปน Resumen (สรุป)",
+    "propPlaceDate": "สถานที่และวันที่",
+    "propPlace": "สถานที่",
+    "propPrepared": "ผู้จัดทำ",
+    "propApproved": "ผู้อนุมัติ",
+    "propClient": "ผู้ว่าจ้าง",
+    "propName": "ชื่อ"
   },
   "view": {
     "zoom": "ย่อ/ขยาย",

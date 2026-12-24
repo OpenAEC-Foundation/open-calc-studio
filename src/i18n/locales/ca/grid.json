@@ -376,7 +376,22 @@
       "cylinderMantle": "Superfície de cilindre",
       "cone": "Con",
       "sphere": "Esfera"
-    }
+    },
+    "copyLines": "Copia línies ({{count}})",
+    "pasteLinesBelow": "Enganxa les línies copiades a sota",
+    "pasteLines": "Enganxa línies d’amidament",
+    "pasteLinesUndo": "Enganxa línies d’amidament",
+    "pasteFrozenRefs": "Una fórmula feia referència a una línia no copiada; ara aquest valor és un nombre fix.",
+    "pasteDroppedColumns": "S’han omès valors de columnes pròpies que ja no caben en aquesta partida.",
+    "linkSource": "Vincula {{field}} a un plànol, model o full…",
+    "linkSourceAny": "Vincula a un plànol, model o full…",
+    "openSource": "Ves a l’origen",
+    "unlinkSource": "Treu el vincle (conserva el valor)",
+    "linkUndo": "Vincula línia d’amidament",
+    "unlinkUndo": "Treu el vincle de la línia d’amidament",
+    "linkedHint": "{{field}} prové de {{source}}. Fes clic per obrir l’origen.",
+    "linkedCellHint": "Aquest valor prové de l’origen ({{badge}}). Per escriure un valor, treu primer el vincle (clic dret).",
+    "sourceMissing": "L’origen ja no es troba. Es conserva l’últim valor."
   },
   "wageAboveZero": "Introduïu un sou per hora superior a 0."
 }

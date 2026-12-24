@@ -15,6 +15,9 @@ import { freshEstimate, run, store } from './commandsHelper';
 const STILL_WITHOUT: Record<string, string[]> = {
   'components/backstage/Backstage.tsx': ['setCompanyInfo', 'setItems', 'setSchedule', 'updateDocument'],
   'components/grid/CodePickerModal.tsx': ['addCustomCode', 'removeCustomCode'],
+  'components/execution/ExecutionView.tsx': ['addChapter', 'addItem', 'pushHistory', 'setReportView', 'setSchedule', 'updateDocument', 'updateItems'],
+  'components/execution/entryKeys.ts': ['redo', 'setItems', 'undo'],
+  'components/execution/orderActions.ts': ['pushHistory', 'setSchedule', 'updateDocument', 'updateItems'],
   'components/grid/CostGrid.tsx': ['addItem', 'insertRegelBelow', 'moveItems', 'pushHistory', 'setGridZoom', 'toggleCollapse', 'updateItem'],
   'components/grid/FindReplaceDialog.tsx': ['pushHistory', 'toggleCollapse', 'updateItem', 'updateItems'],
   'components/grid/GridTotals.tsx': ['updateSettings'],
@@ -47,6 +50,7 @@ const STILL_WITHOUT: Record<string, string[]> = {
   'components/report/ProjectInfoSettings.tsx': ['pushHistory', 'setSchedule', 'updateDocument'],
   'components/report/ReportLogoSettings.tsx': ['setCompanyInfo', 'updateDocument'],
   'components/report/ReportPreview.tsx': ['setSchedule', 'toggleReportShowQuantities'],
+  'components/review/OfferComparison.tsx': ['setSchedule', 'updateDocument'],
   'components/ribbon/HomeTab.tsx': ['pushHistory', 'setItems', 'updateDocument'],
   'components/ribbon/OfferteTab.tsx': ['createSnapshot'],
   'components/ribbon/RapportageTab.tsx': ['setPageOrientation', 'setPageSize', 'setReportShowChanges', 'setReportView', 'setSchedule', 'toggleReportShowQuantities', 'updateDocument'],

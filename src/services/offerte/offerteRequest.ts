@@ -3,6 +3,7 @@
  * opgebouwd uit de store. Gedeeld door de offertetab en de REST/MCP-export,
  * zodat beide dezelfde PDF opleveren.
  */
+import { contractDocument } from '@/services/execution/contractChanges';
 import { useAppStore } from '@/state/appStore';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 
@@ -76,8 +77,8 @@ export function buildOfferteRequest(store: Store = useAppStore.getState()) {
       winstRisico: store.schedule?.winstRisico ?? 2,
     },
     // Alleen de gekozen variant (zoals grid en statusbalk): Rust telt de
-    // aanneemsom en staart uit deze regels op.
-    items: (store.schedule ? variantCalculatedItems(store.items, store.schedule) : store.items).map(i => ({
+    // aanneemsom en staart uit deze regels op. Meerwerk van na het contract hoort niet bij de offerte (#46).
+    items: (store.schedule ? contractDocument('offerte', variantCalculatedItems(store.items, store.schedule), store.schedule).items : store.items).map(i => ({
       id: i.id,
       code: i.code || '',
       description: i.description || '',

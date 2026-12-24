@@ -129,6 +129,27 @@
     },
     "plannerTitle": "Načítané z Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Skontrolovať súbor BC3",
+    "chapters": "Kapitoly",
+    "posts": "Položky",
+    "resources": "Riadky zdrojov",
+    "measurementLines": "Riadky výmery",
+    "indirect": "Nepriame náklady",
+    "fileAmount": "V súbore",
+    "calculatedAmount": "Vypočítané",
+    "difference": "Rozdiel",
+    "basis": "Sumy v {{currency}}, bez prirážok a dane. Pomlčka: súbor sumu neuvádza alebo ju nemožno porovnať.",
+    "indirectNote": "Nepriame náklady {{percent}} % boli pridané ku každej položke ako riadok. Sumy položiek v súbore ich neobsahujú, preto sa porovnávajú len kapitoly.",
+    "warnings": "Upozornenia ({{n}})",
+    "onlyDifferences": "Zobraziť len rozdiely ({{n}})",
+    "row": "Kapitola alebo položka",
+    "noDifferences": "Žiadne rozdiely.",
+    "previous": "Predchádzajúca",
+    "next": "Ďalšia",
+    "page": "Strana {{page}} z {{total}}",
+    "import": "Importovať"
+  },
   "costRecipe": {
     "title": "Nákladový recept",
     "recipes": "Recepty",

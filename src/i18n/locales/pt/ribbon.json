@@ -144,6 +144,10 @@
     "viewDirectieTitle": "Estimativa para o dono de obra — resumo para a sua direção",
     "viewAfmetingenstaat": "Medições",
     "viewAfmetingenstaatTitle": "Mapa de medições — as linhas de medição de cada artigo, como anexo ao orçamento",
+    "viewStandVanHetWerk": "Situação",
+    "viewStandVanHetWerkTitle": "Situação dos trabalhos — por artigo, o que foi orçamentado e o que foi executado até ao auto escolhido, inclusive",
+    "viewTermijnstaat": "Certificado",
+    "viewTermijnstaatTitle": "Certificado de pagamento — o que o dono de obra paga pelo auto escolhido: valor dos trabalhos, retenção, adiantamento e IVA",
     "properties": "Propriedades",
     "propertiesTitle": "Propriedades do relatório: quantidades sim/não, realce de alterações",
     "logos": "Logótipos",
@@ -179,7 +183,15 @@
     "docPresupuesto": "Orçamento",
     "docResumen": "Resumo do orçamento",
     "docJustificacionPrecios": "Justificação de preços",
-    "docListadoRecursos": "Lista de recursos"
+    "docListadoRecursos": "Lista de recursos",
+    "propSignatures": "Assinaturas no Resumen",
+    "propSignaturesHelp": "Local, data e assinaturas no final do documento espanhol Resumen (resumo).",
+    "propPlaceDate": "Local e data",
+    "propPlace": "Local",
+    "propPrepared": "Elaborado por",
+    "propApproved": "Aprovado por",
+    "propClient": "Cliente",
+    "propName": "Nome"
   },
   "view": {
     "zoom": "Zoom",

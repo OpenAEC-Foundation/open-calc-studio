@@ -416,6 +416,8 @@ function finishPrepared(draft: Draft, warnings: string[], origin: OwnLibraryOrig
     id: json.id, name: json.name, version: json.version,
     ...(json.currency ? { currency: json.currency } : {}),
     ...(json.region ? { region: json.region } : {}),
+    // A new version stays the country library it was (#161).
+    ...(replaces?.countryLibraryFor ? { countryLibraryFor: replaces.countryLibraryFor } : {}),
     origin, count: items.length, fileName: fileName.split(/[\\/]/).pop() ?? fileName,
     importedAt: (options.now ?? new Date()).toISOString(), library: json,
   };

@@ -24,6 +24,7 @@ Click **Variants** again to turn them off.
 - In the **Properties** panel, click **+** next to a variant to add a sub-variant, type its name and press `Enter`.
 - Double-click a name to rename it. Click **✕** to delete a variant together with its sub-variants.
 - **Option set** on the **Budget** tab makes a group with two options in one click, ready to rename.
+- **Adopt** next to an option makes that option final: its rows go to **main**, and the other options of the same set are removed with their rows. An option set itself has no Adopt button; adopt one of its options. Undo with `Ctrl+Z`.
 
 ## Choose a variant
 
