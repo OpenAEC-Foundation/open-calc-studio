@@ -148,6 +148,9 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
 - **Afdrukken:** tekens als `<` en `"` in Nr., Verrekenbaar en Tariefgroep komen als
   gewone tekst op papier.
 - **Desktop:** de app start zonder script van de website.
+- **Uitvoering:** tussen de totaalregels onder de tabel schemeren de posten niet meer door.
+- **Keuzelijsten:** het pijltje loopt niet meer door de gekozen tekst, zoals bij de termijn boven de
+  Termijnstaat.
 
 ## 2026.52.0
 
