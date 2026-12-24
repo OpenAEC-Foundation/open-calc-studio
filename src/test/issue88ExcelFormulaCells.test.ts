@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as XLSX from 'xlsx';
-import { parseCsv, parseXlsxTabular, autoDetectMapping, buildFromMapping } from '@/services/importers';
+import { parseCsv, autoDetectMapping, buildFromMapping } from '@/services/importers';
+import { parseXlsxTabular } from '@/services/importers/workbookReader';
 import { cellIssueKind } from '@/services/importers/genericTabularImporter';
 import { recalculateItems } from '@/services/calculation/calculator';
 

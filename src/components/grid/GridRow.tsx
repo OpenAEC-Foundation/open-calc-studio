@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { GridCell } from './GridCell';
 import { columnFieldKey } from './gridConstants';
+import type { CellView } from './useCellView';
 import type { CostItem, GridColumn } from '@/types/costModel';
 
 export type DropPosition = 'before' | 'after' | 'inside';
@@ -30,6 +31,7 @@ interface Props {
   columns: GridColumn[];
   columnWidths: number[];
   resourceTotals?: Record<string, number>;
+  cellView: CellView;
   cellSelectionMinRow?: number;
   cellSelectionMaxRow?: number;
   cellSelectionMinCol?: number;
@@ -63,7 +65,7 @@ function sameTotals(a: Record<string, number> | undefined, b: Record<string, num
 }
 
 export const GridRow: React.FC<Props> = React.memo(
-  ({ item, gridId, rowIndex, activeRow, activeCol, isSelected, isChanged, changeMode, changedFields, hideTotal, hasChildren, isChapterFooter, rowHeight, columns, columnWidths, resourceTotals, cellSelectionMinRow, cellSelectionMaxRow, cellSelectionMinCol, cellSelectionMaxCol, dropHintPosition, isDragging, onCellClick, onCellDoubleClick, onCellMouseDown, onCellMouseEnter, onToggleCollapse, onAddRow, onPointerDownRow }) => {
+  ({ item, gridId, rowIndex, activeRow, activeCol, isSelected, isChanged, changeMode, changedFields, hideTotal, hasChildren, isChapterFooter, rowHeight, columns, columnWidths, resourceTotals, cellView, cellSelectionMinRow, cellSelectionMaxRow, cellSelectionMinCol, cellSelectionMaxCol, dropHintPosition, isDragging, onCellClick, onCellDoubleClick, onCellMouseDown, onCellMouseEnter, onToggleCollapse, onAddRow, onPointerDownRow }) => {
     const { t } = useTranslation();
     const isActiveRow = rowIndex === activeRow;
     // Cel-modus: alleen de gewijzigde cellen kleuren; rij-modus: de hele regel.
@@ -147,6 +149,7 @@ export const GridRow: React.FC<Props> = React.memo(
                 hasChildren={hasChildren}
                 isChapterFooter={isChapterFooter}
                 resourceTotals={resourceTotals}
+                cellView={cellView}
                 isChangedCell={!!changedSet?.has(colToField(col.key))}
                 onToggleCollapse={col.key === 'description' ? () => onToggleCollapse(item.id) : undefined}
               />
@@ -180,6 +183,7 @@ export const GridRow: React.FC<Props> = React.memo(
     prev.columns === next.columns &&
     prev.columnWidths === next.columnWidths &&
     sameTotals(prev.resourceTotals, next.resourceTotals) &&
+    prev.cellView === next.cellView &&
     selectedColsIn(prev) === selectedColsIn(next) &&
     prev.dropHintPosition === next.dropHintPosition &&
     prev.isDragging === next.isDragging &&

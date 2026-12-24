@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as XLSX from 'xlsx';
-import { parseCsv, parseXlsxTabular, autoDetectMapping, decodeCsvText } from '@/services/importers/genericTabularImporter';
+import { parseCsv, autoDetectMapping, decodeCsvText } from '@/services/importers/genericTabularImporter';
+import { parseXlsxTabular } from '@/services/importers/workbookReader';
 import { importBudgetTable } from '@/services/exchange/tabularBudget';
 
 function xlsxBytes(rows: unknown[][]): Uint8Array {

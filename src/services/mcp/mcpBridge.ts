@@ -60,14 +60,19 @@ export async function initMcpBridge(): Promise<() => void> {
     // REST API can serve live data. Debounced to a few hundred ms to batch
     // bursts of mutations.
     let pushTimer: ReturnType<typeof setTimeout> | null = null;
-    // What Rust already has. Rows and libraries are large: a list that did not
-    // change is left out, and Rust keeps the one it has (`None` in api_push_state).
+    // What Rust already has. Rows, libraries and the schedule (with its PDF drawings)
+    // are large: what did not change is left out, and Rust keeps the one it has.
+    // `null` is something else: Rust then has no value any more (ApiSnapshot::apply).
     let sent: Pick<AppStore, SnapshotField> | null = null;
+    // Rust handles calls side by side. The next push starts only when the previous
+    // one is finished, so an older state never replaces a newer one.
+    let pushing = false;
+    let pushAgain = false;
     const pushSnapshot = () => {
       const s = useAppStore.getState();
       const unchanged = (key: SnapshotField) => sent !== null && sent[key] === s[key];
-      const payload = {
-        schedule: s.schedule,
+      const changes = {
+        schedule: unchanged('schedule') ? undefined : s.schedule,
         items: unchanged('items') ? undefined : s.items,
         companyInfo: s.companyInfo,
         subSheets: unchanged('subSheets') ? undefined : s.subSheets ?? [],
@@ -82,10 +87,17 @@ export async function initMcpBridge(): Promise<() => void> {
         staartBreakdown: null,
       };
       sent = pickSnapshot(s);
-      invoke('api_push_state', payload).catch((e) => {
+      pushing = true;
+      invoke('api_push_state', { changes }).catch((e) => {
         // Rust may have missed this one: send everything the next time.
         sent = null;
         console.warn('[MCP Bridge] api_push_state failed:', e);
+      }).finally(() => {
+        pushing = false;
+        if (pushAgain) {
+          pushAgain = false;
+          pushSnapshot();
+        }
       });
     };
     const schedulePush = (state: AppStore, previous: AppStore) => {
@@ -93,7 +105,8 @@ export async function initMcpBridge(): Promise<() => void> {
       if (pushTimer || SNAPSHOT_FIELDS.every((key) => state[key] === previous[key])) return;
       pushTimer = setTimeout(() => {
         pushTimer = null;
-        pushSnapshot();
+        if (pushing) pushAgain = true;
+        else pushSnapshot();
       }, 200);
     };
     // Push once on init
@@ -105,6 +118,7 @@ export async function initMcpBridge(): Promise<() => void> {
       unlistenFn();
       unsubscribe();
       if (pushTimer) clearTimeout(pushTimer);
+      pushAgain = false;
     };
   } catch (e) {
     // Not running in Tauri (e.g. browser dev mode)
@@ -265,11 +279,8 @@ function handleMutation(mutation: McpMutation) {
       // Apply provided fields
       const fields = ['description', 'code', 'unit', 'quantity', 'normUnitPrice',
         'normQuantity', 'normFactor', 'normDivisor', 'resourceType', 'tariefGroep', 'labourRate'] as const;
-      for (const field of fields) {
-        if (data[field] !== undefined && data[field] !== null) {
-          store.updateItem(newId, field, data[field] as string | number);
-        }
-      }
+      store.updateItems(fields.filter((field) => data[field] !== undefined && data[field] !== null)
+        .map((field) => ({ id: newId, field, value: data[field] as string | number })));
       break;
     }
 

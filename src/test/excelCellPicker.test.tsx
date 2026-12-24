@@ -1,6 +1,6 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as XLSX from 'xlsx';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -8,6 +8,7 @@ import i18next from '@/i18n/config';
 import ExcelCellPicker from '@/components/common/ExcelCellPicker';
 import { parseExcelFile, pickerCellValue, updateAllExcelLinks } from '@/services/excel/excelLinkService';
 import type { CostItem, ExcelLink } from '@/types/costModel';
+import { loadWorkbookReader } from '@/services/importers/loadWorkbookReader';
 
 const files = vi.hoisted(() => new Map<string, Uint8Array>());
 vi.mock('@tauri-apps/plugin-fs', () => ({
@@ -104,6 +105,9 @@ describe('Excel link service with a sheet that does not start at A1 (knownbugs 7
   });
 });
 
+// De Excel-bibliotheek wordt pas bij gebruik geladen; de tests hangen niet af van hoe lang dat duurt.
+beforeAll(() => loadWorkbookReader(), 60_000);
+
 describe('ExcelCellPicker', () => {
   let root: Root;
   let node: HTMLDivElement;
@@ -115,7 +119,7 @@ describe('ExcelCellPicker', () => {
       root.render(<ExcelCellPicker open={open} initialLink={initialLink} onSelect={onSelect} onCancel={onCancel} />);
     });
     // Let the async file load settle.
-    await act(async () => { await new Promise(r => setTimeout(r, 0)); });
+    await vi.waitFor(async () => { await act(async () => {}); expect(node.querySelector('.excel-picker-loading')).toBeNull(); });
   };
   const cellWithText = (text: string) =>
     [...node.querySelectorAll<HTMLTableCellElement>('td.excel-picker-cell')].find(td => td.textContent === text)!;

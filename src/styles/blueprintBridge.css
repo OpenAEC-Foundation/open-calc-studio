@@ -207,3 +207,8 @@
 .host-file-list small { color:var(--oa-text-secondary); }
 [data-oa-theme^="high-contrast"] :is(button, input, select, textarea) { border-width:2px; box-shadow:none; }
 [data-oa-theme^="high-contrast"] .start-action-btn { transform:none; }
+
+/* A list keeps the room for its arrow while it has the focus: .oa-field:focus takes it away, and the arrow then
+   runs through the chosen text. In a compact field the arrow stands in the middle of its lower height. */
+select.oa-field:focus { padding-right: 23px; }
+select.oa-field:where(.oa-field--compact) { background-position: calc(100% - 12px) 9px, calc(100% - 8px) 9px; }
