@@ -9645,6 +9645,26 @@
                     "type": "number"
                   }
                 ]
+              },
+              "markups": {
+                "type": "object",
+                "properties": {
+                  "uitvoeringskosten": {
+                    "type": "number"
+                  },
+                  "algemeneKosten": {
+                    "type": "number"
+                  },
+                  "winstRisico": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "uitvoeringskosten",
+                  "algemeneKosten",
+                  "winstRisico"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [],
