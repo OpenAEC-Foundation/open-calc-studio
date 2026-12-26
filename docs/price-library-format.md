@@ -85,7 +85,7 @@ Next to the Netherlands there is the **English library** (issue #86), `src/data/
 | `id` | yes* | Unique within the file and stable over versions (it is part of the price link). *If missing, `code` is used. |
 | `code` | yes | Code shown to the user. |
 | `description` | yes | Name of the resource in the country's language. |
-| `unit` | yes | One of the supported units below. Any other unit stays visible but cannot be added to an estimate until a conversion is defined; it is never silently treated as pieces. |
+| `unit` | yes | Preferably one of the supported units below. Any other unit (`ROL`, `PAK`, `100 st`) is kept exactly as written, and the price is per that unit; it is never silently treated as pieces. |
 | `resourceType` | yes | `arbeid` (labour), `materiaal` (material), `materieel` (equipment), `onderaannemer` (subcontractor) or `overig` (other). |
 | `category` | yes | Group shown on the left of the library dialog. |
 | `defaultUnitPrice` | yes | The **verified** price per unit, or `null`. Only a verified price with a source and a reference date belongs here; the app copies it into the estimate. Must be a finite number ≥ 0. |
@@ -99,6 +99,8 @@ Next to the Netherlands there is the **English library** (issue #86), `src/data/
 ### Supported units
 
 `uur` (hour), `dgn`/`dag` (day), `week`, `mnd` (month), `m`/`m1`, `m2`/`m²`, `m3`/`m³`, `kg`, `ton`, `km`, `st`/`stuk` (piece), `post`, `ls` (lump sum), `%`, `pm` (provisional), `keer` (times).
+
+Other spellings (`stuks`, `uren`) and the trade codes of supplier files (`MTR`, `MTK`, `MTQ`, `KGM`, `C62`, `PCE`, `HUR`, …) are read as these units.
 
 ## Rules for a contribution
 
@@ -135,7 +137,7 @@ One header row, then one row per resource. The app recognises the columns by the
 |---|---|---|---|
 | Code | yes | `Code`, `Id`, `Item`, `Article code`, `Artikelcode` | Code of the resource; also its article ID. |
 | Description | yes | `Description`, `Omschrijving`, `Name`, `Naam` | Name of the resource. |
-| Unit | no | `Unit`, `Eenheid` | One of the [supported units](#supported-units). Empty: `st` (piece). |
+| Unit | no | `Unit`, `Eenheid` | One of the [supported units](#supported-units); any other unit is kept as written. Empty: `st` (piece). |
 | Price | no | `Price`, `Unit price`, `Rate`, `Cost`, `Prijs`, `Eenheidsprijs` | Price per unit. Empty: no price; the estimate asks for one. |
 | Type | no | `Type`, `Resource type`, `Soort` | `labour`, `material`, `equipment`, `subcontractor`, `other` (or the Dutch words). Otherwise the app guesses from the category. |
 | Category | no | `Category`, `Categorie`, `Group`, `Chapter`, `Section` | Group shown on the left of the library dialog. |

@@ -484,6 +484,8 @@ A price library is a list of resources (labour, materials, equipment, subcontrac
 
 The resource becomes a calculation line under the item. At the bottom of the window **Adds to:** shows which item that will be. With no item selected, a new estimate item is made.
 
+Long descriptions: drag the edge next to **Description** to make the column wider, or double-click it to fit the longest text.
+
 A resource without a price shows **Enter price**. It is added without a price and with a note to fill in a checked price.
 
 ### Which libraries you see

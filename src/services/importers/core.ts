@@ -230,6 +230,19 @@ export function matchUnit(raw: string | null | undefined): CostUnit | null {
   return UNIT_MAP[s] ?? UNIT_MAP[s.replace(/\.$/, '')] ?? null;
 }
 
+/**
+ * UN/ECE Rec 20-codes, zoals leveranciers eenheden in BMEcat en andere XML
+ * schrijven (MTR, MTK, C62 …). Zonder deze tabel werden ze allemaal "st"
+ * (knownbug 71).
+ */
+export const REC20_UNITS: Readonly<Record<string, CostUnit>> = {
+  MTR: 'm', MTK: 'm²', MTQ: 'm³', KMT: 'km',
+  KGM: 'kg', TNE: 'ton',
+  C62: 'st', PCE: 'st', H87: 'st', EA: 'st',
+  HUR: 'uur', DAY: 'dgn', WEE: 'week', MON: 'mnd',
+  LS: 'ls',
+};
+
 /** Like normalizeUnit, but undefined for a unit it does not know (instead of 'st'). */
 export function knownUnit(raw: string | null | undefined): CostUnit | undefined {
   return matchUnit(raw) ?? undefined;

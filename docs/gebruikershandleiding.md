@@ -482,6 +482,8 @@ Een prijsbibliotheek is een lijst met middelen (arbeid, materiaal, materieel, on
 
 Het middel komt als rekenregel onder de post. Onderin het venster zie je bij **Wordt toegevoegd aan:** welke post dat wordt. Heb je geen post geselecteerd, dan komt er een nieuwe begrotingspost.
 
+Lange omschrijvingen: sleep de rand naast **Omschrijving** om de kolom breder te maken, of dubbelklik erop voor de langste tekst.
+
 Een middel zonder prijs toont **Invullen**. Het wordt zonder prijs toegevoegd, met een notitie dat je een gecontroleerde prijs moet invullen.
 
 ### Welke bibliotheken je ziet
