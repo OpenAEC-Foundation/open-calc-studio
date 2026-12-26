@@ -445,12 +445,16 @@ The lower table, **Markups**, builds the price from the direct costs. A new esti
 
 Type a percentage in the **%** column and press `Enter`; all totals follow at once. Every change can be undone with `Ctrl+Z`.
 
+#### Markups per country
+
+A new estimate gets the markups of the country you chose. The steps above are those of the Netherlands. Germany, Austria, France, the United Kingdom, Ireland, Italy, Spain and Mexico have rows of their own, with the names that are usual there. Other countries get site costs, general overheads, risk and profit. If they are at 0%, enter your own percentages.
+
 #### Your own markups: name, order and base
 
 - **Name:** click the name of a markup and type a new one. Press `Enter` to keep it or `Esc` to cancel.
 - **Order:** drag a markup by the handle (⋮⋮) in front of its name, or select the handle and use the arrow keys. Markups are calculated from top to bottom, so the order can change the amounts. A markup stays in its own block: above or below **Cost price**. Rounding and VAT stay at the bottom.
 - **Base:** the grey amount in the **Basis** column is what the markup is calculated on. Click it to choose: the costs alone, or the costs plus the markups above. The list shows the amount for each. In Spain, for example, overheads and profit are both on the direct costs. The overheads on subcontracting are on the subcontracted part alone, unless you choose **With markups above**: then the amounts of the markups above are added to it.
-- **Add:** click **+ Markup on direct costs** (it becomes part of the cost price) or **+ Markup on cost price**, and type its name and percentage. If an estimate has no markups at all yet, as after some imports, click **+ Add markup**: rows for VAT and rounding come with it.
+- **Add:** click **+ Markup on direct costs** (it becomes part of the cost price) or **+ Markup on cost price**, and type its name and percentage. If an estimate has no markups at all, click **+ Add markup**: rows for VAT and rounding come with it.
 - **Remove:** point at a markup and click the **×** behind its name.
 
 #### Rounding and a fixed final amount
@@ -1064,6 +1068,16 @@ The window also says how many numbers are results of Excel formulas (taken as la
 
 If the table looks like a price list, with codes and prices but no quantities, the window offers **Import as price library instead**.
 
+### Markups and tax after an import
+
+Many files hold costs only, without markups or tax. Calc then adds those rows, and says so in **Import notices**:
+
+- **Markups** at 0%, so the total without tax stays that of the file. Fill in your percentages in [Hours and markups](#hours-and-markups).
+- **Tax** of the country the file is from, for example Germany for GAEB and Austria for ÖNORM; otherwise of your country. If the prices already include tax, set the percentage to 0. For a country without a known standard rate, such as the United States, tax is at 0%.
+- **Rounding**, which does nothing until you choose a step.
+
+Markups or tax that are in the file stay as they are. The currency of the file stays too. An estimate of your own from which you removed the markups opens without them.
+
 ### Import notices
 
 When something could not be read exactly, the **Import notices** window lists what happened, for example cent differences after rounding in a BC3 file, or parts of the file that could not be taken over. Read it before you continue: the estimate is imported, but these points need a check. **Copy** puts the list on the clipboard.
@@ -1601,7 +1615,7 @@ To make everything larger or smaller, use the zoom in the status bar; see [Findi
 2. Click **Project details**.
 3. Choose the **Country** under **Project**.
 
-The country sets the price library, the currency and the VAT of this estimate. You can still change each of them afterwards. If no national VAT rate is known for the country, the VAT rows stay as they are.
+The country sets the price library, the currency, the VAT and the markups of this estimate. You can still change each of them afterwards. If you changed anything about the markups yourself, they stay as they are when you choose another country. `Ctrl+Z` undoes the choice in one go. If no national VAT rate is known for the country, as in the United States, the VAT rows are at 0% and you enter the percentage yourself.
 
 **Currency** only changes how amounts are shown: amounts are not converted.
 

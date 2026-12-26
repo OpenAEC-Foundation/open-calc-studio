@@ -536,7 +536,7 @@ function buildSummarySection(
     const bd = item.staartItemBreakdown;
     return `
       <tr>
-        <td>${esc(markupCaption(item, t))}</td>
+        <td>${esc(markupCaption(item, t, blocks.markups))}</td>
         <td class="num">${fx.pct(item.staartPercentage ?? 0)}</td>
         <td class="num">${fx.num(bd?.loon ?? null)}</td>
         <td class="num">${fx.num(bd?.materiaal ?? null)}</td>

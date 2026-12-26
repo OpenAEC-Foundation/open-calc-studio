@@ -539,11 +539,12 @@
     "currencyShowAll": "Show all currencies",
     "currencyExchangeWarning": "This estimate was imported from {{format}} in {{currency}}. With a different currency it can no longer be exported back to that file.",
     "country": "Country",
+    "countryMarkupsHelp": "Markups you have not changed follow the country too.",
     "countryHelp": "Sets the price library, currency and {{taxName, tax:VAT}} of this estimate. You can still change each of them afterwards.",
     "countryNone": "Not set",
     "countrySearch": "Type a country",
     "countryNoMatch": "No country found",
-    "countryNoTax": "No national {{taxName, tax:VAT}} rate known for {{country}}: the {{taxName, tax:VAT}} rows stay as they are. The price library and currency do follow the country.",
+    "countryNoTax": "No national {{taxName, tax:VAT}} rate known for {{country}}. Enter the percentage yourself.",
     "yourCompany": "Your company",
     "companyStreet": "Address",
     "companyPostalCode": "Postal code",
@@ -1071,6 +1072,9 @@
       "vatBasis": "{{taxName, tax:VAT}} basis"
     },
     "import": {
+      "tailMarkups": "This file has no markups. They are added at 0 %.",
+      "tailTax": "{{taxName, tax:VAT}}: {{rate}} % added. Set it to 0 if the prices already include it.",
+      "tailTaxUnknown": "{{taxName, tax:VAT}}: 0 %. No standard rate is known for this country.",
       "gaebBase": "Open the matching GAEB X83 bill of quantities first.",
       "gaebHelp": "Import a German bill of quantities; X84 prices require the matching X83 file.",
       "xmlHelp": "Italian and Czech estimates, retaining the source file for export.",
@@ -1177,6 +1181,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Overheads on subcontracting:",
+      "siteCosts": "Site costs:",
       "generalOverhead": "General overheads:",
       "guarantees": "Guarantees:",
       "preparation": "Work preparation & project management",

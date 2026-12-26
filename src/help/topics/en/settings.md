@@ -39,7 +39,7 @@ To make everything larger or smaller, use the zoom in the status bar; see [Findi
 2. Click **Project details**.
 3. Choose the **Country** under **Project**.
 
-The country sets the price library, the currency and the VAT of this estimate. You can still change each of them afterwards. If no national VAT rate is known for the country, the VAT rows stay as they are.
+The country sets the price library, the currency, the VAT and the markups of this estimate. You can still change each of them afterwards. If you changed anything about the markups yourself, they stay as they are when you choose another country. `Ctrl+Z` undoes the choice in one go. If no national VAT rate is known for the country, as in the United States, the VAT rows are at 0% and you enter the percentage yourself.
 
 **Currency** only changes how amounts are shown: amounts are not converted.
 

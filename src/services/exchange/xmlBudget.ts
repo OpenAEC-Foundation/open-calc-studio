@@ -1,4 +1,5 @@
 import { recalculateItems } from '../calculation/calculator';
+import { withoutNeutralTail } from '../calculation/markupBlocks';
 import type { CostItem, CostSchedule, CostUnit } from '../../types/costModel';
 import { BudgetBuilder } from '../importers/core';
 import { parseLiteXml, childElement, textContent, type XElement } from '../importers/liteXml';
@@ -123,10 +124,13 @@ const shape = (i: CostItem) => JSON.stringify([i.id,i.rowType,i.parentId,i.sortO
 
 /** Return to the original XML while preserving fields the app does not understand.
  * Structural changes fail explicitly: they must not silently disappear on export.
+ * Markups at 0 %, tax and rounding that is off are not in the source, and are left out.
  */
-export function exportXmlBudget(schedule: CostSchedule, items: CostItem[], format: ExchangeFormat): { text: string; warnings: string[] } {
+export function exportXmlBudget(schedule: CostSchedule, allItems: CostItem[], format: ExchangeFormat): { text: string; warnings: string[] } {
   const src = schedule.budgetExchange;
   if (!src || src.format !== format || src.version !== 1) throw new Error(`${format.toUpperCase()} export requires a ${format.toUpperCase()} source imported with the converter. Use CSV/XLSX for a new native budget.`);
+  const items = withoutNeutralTail(allItems);
+  if (items.some(i => i.rowType.startsWith('staart_'))) throw new Error('Markups and rounding cannot be returned to a direct-cost source. Set them to 0 first.');
   if (schedule.uitvoeringskosten || schedule.algemeneKosten || schedule.winstRisico) throw new Error('New overhead percentages cannot be returned to a direct-cost source.');
   if (schedule.currency !== src.scheduleSnapshot.currency) throw new Error('Changing currency requires currency conversion; return export refused.');
   if (items.length !== src.snapshot.length || items.some((i, n) => shape(i) !== shape(src.snapshot[n]))) throw new Error('Added, removed, moved or reordered rows cannot be returned to this source template. Export a normalized CSV/XLSX instead.');

@@ -40,6 +40,16 @@ The window also says how many numbers are results of Excel formulas (taken as la
 
 If the table looks like a price list, with codes and prices but no quantities, the window offers **Import as price library instead**.
 
+## Markups and tax after an import
+
+Many files hold costs only, without markups or tax. Calc then adds those rows, and says so in **Import notices**:
+
+- **Markups** at 0%, so the total without tax stays that of the file. Fill in your percentages in [Hours and markups](help:hours-and-markups).
+- **Tax** of the country the file is from, for example Germany for GAEB and Austria for ÖNORM; otherwise of your country. If the prices already include tax, set the percentage to 0. For a country without a known standard rate, such as the United States, tax is at 0%.
+- **Rounding**, which does nothing until you choose a step.
+
+Markups or tax that are in the file stay as they are. The currency of the file stays too. An estimate of your own from which you removed the markups opens without them.
+
 ## Import notices
 
 When something could not be read exactly, the **Import notices** window lists what happened, for example cent differences after rounding in a BC3 file, or parts of the file that could not be taken over. Read it before you continue: the estimate is imported, but these points need a check. **Copy** puts the list on the clipboard.

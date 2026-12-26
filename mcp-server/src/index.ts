@@ -33,6 +33,11 @@ import { isIfcxExchangeJson } from '../../src/services/importers/ifcxDetection';
 import { effectiveTarieven, recalculateItems, getStaartBreakdown } from '../../src/services/calculation/calculator';
 import { variantCalculatedItems } from '../../src/services/grid/variantTotals';
 import { hasContractInfo, readContractInfo } from '../../src/services/contract/contractInfo';
+import { completeTail } from '../../src/services/project/importedTail';
+import { newEstimateCountry } from '../../src/services/project/newEstimateCountry';
+import type { ImportResult } from '../../src/services/importers/types';
+import { makeStaartItem } from '../../src/services/calculation/staartDefaults';
+import { COST_ROW_TYPES } from '../../src/types/costModel';
 import { deserializeProject, FILE_FORMAT_VERSION } from '../../src/services/file/fileService';
 import { importBc3File } from '../../src/services/importers/bc3Importer';
 import { importWpCalcFile } from '../../src/services/importers/wpcalcImporter';
@@ -475,13 +480,23 @@ function makeItem(opts: {
 // MCP Server
 // ===========================================================================
 
+/**
+ * An import with the markups at 0 %, tax and rounding it lacks, as in the app. The country is that
+ * of the file or its format, else of this computer.
+ */
+const withTail = (imported: ImportResult): ImportResult =>
+  completeTail(imported, newEstimateCountry(undefined), Intl.DateTimeFormat().resolvedOptions().locale);
+
+/** The format name the app's importers give the files loadProjectFile reads. */
+const FORMAT_OF_EXT: Record<string, string> = { '.xtb': 'xtb', '.calc': 'wpcalc', '.mdb': 'wpcalc', '.cuf': 'cuf', '.rsx': 'rsx' };
+
 function createServer() {
 async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile; warnings: string[]; imported?: boolean }> {
   const ext = extname(filePath).toLowerCase();
   if (['.ifcx', '.json'].includes(ext) && isIfcxExchangeJson(readFileSync(filePath, 'utf8'))) {
     const text = readFileSync(filePath, 'utf8');
     assertComplete(JSON.parse(text.replace(/^\uFEFF/, '')));
-    const imported = importIfcx(text);
+    const imported = withTail(importIfcx(text));
     const conflict = ifcxSchemaConflict(text);
     // The estimate is added to the file of the other tool; only old Calc exports are a plain import.
     const extend = canAddEstimateTo(text);
@@ -505,13 +520,14 @@ async function loadProjectFile(filePath: string): Promise<{ project: ProjectFile
   if (['.xtb', '.calc', '.mdb', '.bc3', '.onlv', '.onlb', '.cuf', '.rsx', '.x81', '.x82', '.x83', '.x84', '.x86', '.x87'].includes(ext)) {
     const buffer = readFileSync(filePath);
     const data = buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer;
-    const imported: { schedule: Partial<CostSchedule>; items: CostItem[]; warnings: string[]; companyInfo?: Partial<CompanyInfo> } = ext === '.bc3' ? importBc3File(data)
+    const read: ImportResult = ext === '.bc3' ? importBc3File(data)
       : ext === '.xtb' ? await importXtb(buffer)
       : ext === '.calc' || ext === '.mdb' ? importWpCalcFile(data)
       : ext === '.onlv' || ext === '.onlb' ? importOnlvFile(data)
       : ext === '.cuf' ? importCufXml(buffer.toString('utf-8'))
       : ext === '.rsx' ? importRsxXml(buffer.toString('utf-8'))
       : importGaeb(buffer.toString('utf-8'), basename(filePath));
+    const imported = withTail({ format: FORMAT_OF_EXT[ext], ...read });
     const now = new Date().toISOString();
     return {
       project: {
@@ -1048,7 +1064,8 @@ server.tool("update_schedule", "Update schedule/project metadata", {
     if (changes.uitvoeringskosten !== undefined) s.uitvoeringskosten = changes.uitvoeringskosten;
     // Sync staart items
     if (changes.uitvoeringskosten !== undefined) { const u = b.items.find(i => i.rowType === 'staart_ukk'); if (u) u.staartPercentage = changes.uitvoeringskosten; }
-    if (changes.algemeneKosten !== undefined) { const a = b.items.find(i => i.rowType === 'staart_ak'); if (a) a.staartPercentage = changes.algemeneKosten; }
+    // With two staart_ak rows (a set of a country) the first are the site costs, the last the general overheads.
+    if (changes.algemeneKosten !== undefined) { const a = b.items.filter(i => i.rowType === 'staart_ak').pop(); if (a) a.staartPercentage = changes.algemeneKosten; }
     if (changes.winstRisico !== undefined) { const w = b.items.find(i => i.rowType === 'staart_wr'); if (w) w.staartPercentage = changes.winstRisico; }
     doRecalc();
 
@@ -2420,6 +2437,21 @@ function importLegacyCufXml(root: any): { items: CostItem[]; schedule: Partial<C
       });
     });
   });
+  // The markups, tax and rounding as Calc writes them: <Staart><Opslag type="abk">, as in the app (knownbug 103).
+  xmlChildren(root, 'Staart').forEach((staart: any) => xmlChildren(staart, 'Opslag').forEach((o: any) => {
+    const rowType = `staart_${(o.getAttribute('type') ?? '').trim()}` as RowType;
+    const description = xmlGetText(o, 'Omschrijving');
+    if (!COST_ROW_TYPES.includes(rowType)) { warnings.push(`Opslag "${description || o.getAttribute('type') || '?'}" wordt niet geïmporteerd`); return; }
+    const pct = rowType === 'staart_afronding' ? null : xmlGetNumber(o, 'Percentage');
+    const amount = (name: string) => ((o.getAttribute(name) ?? '').trim() ? parseNumber(o.getAttribute(name)) : null);
+    const basis = o.getAttribute('grondslag');
+    items.push({
+      ...makeStaartItem(rowType, description, pct, items.length), code: o.getAttribute('code') ?? '',
+      ...(basis === 'kostprijs' || basis === 'cumulatief' ? { staartBasis: basis } : {}),
+      ...(rowType === 'staart_afronding' ? { staartVastBedrag: amount('vastbedrag'), staartDoelbedrag: amount('doelbedrag'), staartAfrondingStap: amount('stap') } : {}),
+      ...(rowType === 'staart_btw_laag' ? { staartBtwBasis: amount('btwgrondslag') } : {}),
+    });
+  }));
   if (items.length === 0) warnings.push('CUF-bestand bevat geen hoofdstukken.');
   return { items, schedule: { name }, warnings };
 }
@@ -2560,22 +2592,64 @@ function importNsxXml(xml: string): { norms: any[]; warnings: string[] } {
   return { norms, warnings };
 }
 
-async function ensureBudgetForImport() {
-  if (!currentBudget) {
-    const schedule = defaultSchedule();
-    currentBudget = {
-      filePath: '',
-      project: {
-        version: FILE_FORMAT_VERSION, schedule, items: [],
-        resourceLibrary: [], companyInfo: emptyCompanyInfo(),
-        createdAt: new Date().toISOString(), modifiedAt: new Date().toISOString(),
-      },
-      items: [],
-      schedule,
-    };
-    // Its own tab: without one the import replaced the estimate that was open in the app.
-    await openInApp({ fileName: 'MCP Budget', items: [] });
+/**
+ * The rows of an import in the open budget. Its own markups, tax and rounding stay; those of the
+ * file only come along when it has none. A budget made for this import (`fresh`) gets what the file
+ * lacks. `importedCount` is the number of rows from the file.
+ */
+function addImport(read: ImportResult, replace: boolean | undefined, fresh: boolean): ImportResult & { importedCount: number } {
+  const b = req();
+  const result = fresh ? withTail(read) : read;
+  if (fresh) {
+    for (const key of ['country', 'priceCountry', 'currency', 'uitvoeringskosten', 'algemeneKosten', 'winstRisico'] as const) {
+      if (result.schedule[key] !== undefined) Object.assign(b.schedule, { [key]: result.schedule[key] });
+    }
   }
+  const own = b.items.filter(i => isStagart(i.rowType));
+  b.items = [
+    ...(replace ? [] : b.items.filter(i => !isStagart(i.rowType))),
+    ...result.items.filter(i => !isStagart(i.rowType)),
+    ...(own.length > 0 ? own : result.items.filter(i => isStagart(i.rowType))),
+  ];
+  return { ...result, importedCount: read.items.filter(i => own.length === 0 || !isStagart(i.rowType)).length };
+}
+
+/**
+ * Add an import to the open budget, or to a new one when there is none, and send it to the app.
+ * A new budget gets its own tab: without one the import replaced the estimate that was open there.
+ * When that fails there is no half-made budget left, so the next import starts clean.
+ */
+async function importRows(read: ImportResult, replace: boolean | undefined): Promise<ImportResult & { importedCount: number }> {
+  const fresh = ensureBudgetForImport();
+  try {
+    const b = req();
+    const result = addImport(read, replace, fresh);
+    // A table has no name of its own, only that of the file.
+    if (read.schedule.name && (read.format !== 'tabular' || !b.schedule.name)) b.schedule.name = read.schedule.name;
+    doRecalc();
+    await (fresh ? openInApp({ fileName: 'MCP Budget', schedule: b.schedule, items: b.items }) : sendRows());
+    return result;
+  } catch (e) {
+    if (fresh) currentBudget = null;
+    throw e;
+  }
+}
+
+/** True when there was no budget yet and one was made. */
+function ensureBudgetForImport(): boolean {
+  if (currentBudget) return false;
+  const schedule = defaultSchedule();
+  currentBudget = {
+    filePath: '',
+    project: {
+      version: FILE_FORMAT_VERSION, schedule, items: [],
+      resourceLibrary: [], companyInfo: emptyCompanyInfo(),
+      createdAt: new Date().toISOString(), modifiedAt: new Date().toISOString(),
+    },
+    items: [],
+    schedule,
+  };
+  return true;
 }
 
 server.tool("import_cuf_xml", "Import a CUF-XML (Calculatie Uitwisselings Formaat) string into the current budget. Returns parsed items and warnings.", {
@@ -2583,17 +2657,9 @@ server.tool("import_cuf_xml", "Import a CUF-XML (Calculatie Uitwisselings Formaa
   replace: z.boolean().optional().describe("Replace existing items (default: false, append)"),
 }, async ({ xmlContent, replace }) => {
   try {
-    await ensureBudgetForImport();
-    const b = req();
-    const res = importCufXml(xmlContent);
-    const baseItems = replace ? [] : b.items.filter(i => !isStagart(i.rowType));
-    const staart = b.items.filter(i => isStagart(i.rowType));
-    b.items = [...baseItems, ...res.items, ...staart];
-    if (res.schedule.name) b.schedule.name = res.schedule.name;
-    doRecalc();
-    await sendRows();
+    const res = await importRows({ ...importCufXml(xmlContent), format: 'cuf' }, replace);
     return ok({
-      success: true, format: 'cuf', importedCount: res.items.length,
+      success: true, format: 'cuf', importedCount: res.importedCount,
       warnings: res.warnings,
     });
   } catch (e: unknown) { return err((e as Error).message); }
@@ -2604,17 +2670,9 @@ server.tool("import_tradxml", "Import an IBIS-TRAD XML string (Hoofdstuk → Ele
   replace: z.boolean().optional().describe("Replace existing items (default: false)"),
 }, async ({ xmlContent, replace }) => {
   try {
-    await ensureBudgetForImport();
-    const b = req();
-    const res = importTradxmlXml(xmlContent);
-    const baseItems = replace ? [] : b.items.filter(i => !isStagart(i.rowType));
-    const staart = b.items.filter(i => isStagart(i.rowType));
-    b.items = [...baseItems, ...res.items, ...staart];
-    if (res.schedule.name) b.schedule.name = res.schedule.name;
-    doRecalc();
-    await sendRows();
+    const res = await importRows({ ...importTradxmlXml(xmlContent), format: 'tradxml' }, replace);
     return ok({
-      success: true, format: 'tradxml', importedCount: res.items.length,
+      success: true, format: 'tradxml', importedCount: res.importedCount,
       warnings: res.warnings,
     });
   } catch (e: unknown) { return err((e as Error).message); }
@@ -2625,17 +2683,9 @@ server.tool("import_rsx", "Import a RAW RSX (CROW) XML string into the current b
   replace: z.boolean().optional().describe("Replace existing items (default: false)"),
 }, async ({ xmlContent, replace }) => {
   try {
-    await ensureBudgetForImport();
-    const b = req();
-    const res = importRsxXml(xmlContent);
-    const baseItems = replace ? [] : b.items.filter(i => !isStagart(i.rowType));
-    const staart = b.items.filter(i => isStagart(i.rowType));
-    b.items = [...baseItems, ...res.items, ...staart];
-    if (res.schedule.name) b.schedule.name = res.schedule.name;
-    doRecalc();
-    await sendRows();
+    const res = await importRows({ ...importRsxXml(xmlContent), format: 'rsx' }, replace);
     return ok({
-      success: true, format: 'rsx', importedCount: res.items.length,
+      success: true, format: 'rsx', importedCount: res.importedCount,
       warnings: res.warnings,
     });
   } catch (e: unknown) { return err((e as Error).message); }
@@ -2682,21 +2732,13 @@ server.tool("import_excel_csv", "Import a generic Excel (.xlsx/.xls) or CSV begr
       return err('Geen kolom aan "description" gekoppeld. Roep aan met dryRun:true om de koppen te zien en geef een expliciete mapping mee.');
     }
 
-    await ensureBudgetForImport();
-    const b = req();
-    const res = buildFromMapping({ ...parsed, sourceName }, usedMapping);
-    const baseItems = replace ? [] : b.items.filter(i => !isStagart(i.rowType));
-    const staart = b.items.filter(i => isStagart(i.rowType));
-    b.items = [...baseItems, ...res.items, ...staart];
-    if (res.schedule.name && !b.schedule.name) b.schedule.name = res.schedule.name;
-    doRecalc();
-    await sendRows();
+    const res = await importRows(buildFromMapping({ ...parsed, sourceName }, usedMapping), replace);
 
     const bd = getStaartBreakdown(variantRows());
     return ok({
       success: true, format: 'tabular', sourceName,
       mapping: usedMapping, mappingSource,
-      importedCount: res.items.length, warnings: res.warnings,
+      importedCount: res.importedCount, warnings: res.warnings,
       ...(res.cellDiagnostics ? { cellDiagnostics: res.cellDiagnostics } : {}),
       grandTotal: bd.aanneemsomAfgerond,
     });

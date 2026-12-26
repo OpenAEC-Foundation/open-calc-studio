@@ -474,11 +474,12 @@
     "currencyShowAll": "Prikaži sve valute",
     "currencyExchangeWarning": "Ovaj troškovnik uvezen je iz {{format}} u valuti {{currency}}. S drugom valutom više se ne može izvesti natrag u tu datoteku.",
     "country": "Država",
+    "countryMarkupsHelp": "Dodaci koje niste mijenjali također slijede državu.",
     "countryHelp": "Određuje knjižnicu cijena, valutu i {{taxName, tax:PDV}} ovog troškovnika. Svaku od tih postavki i dalje možete naknadno zasebno promijeniti.",
     "countryNone": "Nije postavljeno",
     "countrySearch": "Upišite državu",
     "countryNoMatch": "Nije pronađena nijedna država",
-    "countryNoTax": "Za {{country}} nije poznata nacionalna stopa {{taxName, tax:PDV}}-a: retci {{taxName, tax:PDV}}-a ostaju nepromijenjeni. Knjižnica cijena i valuta ipak prate državu.",
+    "countryNoTax": "Za {{country}} nije poznata nacionalna stopa {{taxName, tax:PDV}}-a. Sami unesite postotak.",
     "yourCompany": "Vaša tvrtka",
     "companyStreet": "Adresa",
     "companyPostalCode": "Poštanski broj",
@@ -1044,6 +1045,9 @@
       "vatBasis": "Osnovica {{taxName, tax:PDV}}-a"
     },
     "import": {
+      "tailMarkups": "Ova datoteka nema dodataka na troškove. Dodani su s 0 %.",
+      "tailTax": "{{taxName, tax:PDV}}: dodano {{rate}} %. Postavite na 0 ako ga cijene već sadrže.",
+      "tailTaxUnknown": "{{taxName, tax:PDV}}: 0 %. Za ovu zemlju nije poznata opća stopa.",
       "gaebBase": "Najprije otvorite odgovarajući GAEB X83 popis radova.",
       "gaebHelp": "Uvezite njemački popis radova; X84 cijene zahtijevaju odgovarajuću X83 datoteku.",
       "xmlHelp": "Talijanski i češki troškovnici, uz zadržavanje izvorne datoteke za izvoz.",
@@ -1150,6 +1154,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Opći troškovi na podizvođenje:",
+      "siteCosts": "Troškovi gradilišta:",
       "generalOverhead": "Opći troškovi poslovanja:",
       "guarantees": "Jamstva:",
       "preparation": "Priprema rada i vođenje projekta",

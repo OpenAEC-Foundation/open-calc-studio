@@ -475,11 +475,12 @@
     "currencyShowAll": "Afișează toate monedele",
     "currencyExchangeWarning": "Acest deviz a fost importat din {{format}} în {{currency}}. Cu altă monedă nu mai poate fi exportat înapoi în acel fișier.",
     "country": "Țară",
+    "countryMarkupsHelp": "Adaosurile pe care nu le-ați modificat urmează și ele țara.",
     "countryHelp": "Stabilește biblioteca de prețuri, moneda și {{taxName, tax:TVA}}-ul acestui deviz. Fiecare dintre ele poate fi modificată separat și ulterior.",
     "countryNone": "Nesetată",
     "countrySearch": "Tastați o țară",
     "countryNoMatch": "Nicio țară găsită",
-    "countryNoTax": "Nu se cunoaște nicio cotă națională de {{taxName, tax:TVA}} pentru {{country}}: rândurile de {{taxName, tax:TVA}} rămân neschimbate. Biblioteca de prețuri și moneda urmează însă țara.",
+    "countryNoTax": "Nu se cunoaște nicio cotă națională de {{taxName, tax:TVA}} pentru {{country}}. Introduceți singur procentul.",
     "yourCompany": "Compania dvs.",
     "companyStreet": "Adresă",
     "companyPostalCode": "Cod poștal",
@@ -1045,6 +1046,9 @@
       "vatBasis": "Bază {{taxName, tax:TVA}}"
     },
     "import": {
+      "tailMarkups": "Acest fișier nu conține adaosuri. Au fost adăugate cu 0 %.",
+      "tailTax": "{{taxName, tax:TVA}}: s-a adăugat {{rate}} %. Puneți 0 dacă prețurile o includ deja.",
+      "tailTaxUnknown": "{{taxName, tax:TVA}}: 0 %. Nu se cunoaște o cotă standard pentru această țară.",
       "gaebBase": "Deschideți mai întâi lista de cantități GAEB X83 corespunzătoare.",
       "gaebHelp": "Importați o listă de cantități germană; prețurile X84 necesită fișierul X83 corespunzător.",
       "xmlHelp": "Devize italiene și cehe, cu păstrarea fișierului sursă pentru export.",
@@ -1151,6 +1155,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Cheltuieli generale pe subantrepriză:",
+      "siteCosts": "Cheltuieli de șantier:",
       "generalOverhead": "Cheltuieli generale ale firmei:",
       "guarantees": "Garanții:",
       "preparation": "Pregătirea lucrărilor și managementul proiectului",

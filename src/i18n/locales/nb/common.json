@@ -474,11 +474,12 @@
     "currencyShowAll": "Vis alle valutaer",
     "currencyExchangeWarning": "Dette overslaget er importert fra {{format}} i {{currency}}. Med en annen valuta kan det ikke lenger eksporteres tilbake til den filen.",
     "country": "Land",
+    "countryMarkupsHelp": "Påslag du ikke har endret, følger også landet.",
     "countryHelp": "Bestemmer prisbiblioteket, valutaen og {{taxName, tax:mva.}} for dette overslaget. Du kan fortsatt endre hver av dem etterpå.",
     "countryNone": "Ikke angitt",
     "countrySearch": "Skriv inn et land",
     "countryNoMatch": "Fant ikke noe land",
-    "countryNoTax": "Ingen kjent nasjonal {{taxName, tax:mva.}}-sats for {{country}}: {{taxName, tax:mva.}}-radene forblir uendret. Prisbiblioteket og valutaen følger likevel landet.",
+    "countryNoTax": "Ingen kjent nasjonal {{taxName, tax:mva.}}-sats for {{country}}. Fyll inn prosentsatsen selv.",
     "yourCompany": "Firmaet ditt",
     "companyStreet": "Adresse",
     "companyPostalCode": "Postnummer",
@@ -1044,6 +1045,9 @@
       "vatBasis": "{{taxName, tax:Mva}}-grunnlag"
     },
     "import": {
+      "tailMarkups": "Filen har ingen påslag. De er lagt til med 0 %.",
+      "tailTax": "{{taxName, tax:mva.}}: {{rate}} % lagt til. Sett den til 0 hvis den allerede er med i prisene.",
+      "tailTaxUnknown": "{{taxName, tax:mva.}}: 0 %. Ingen standardsats er kjent for dette landet.",
       "gaebBase": "Åpne først den tilhørende GAEB X83-mengdebeskrivelsen.",
       "gaebHelp": "Importer en tysk mengdebeskrivelse; X84-priser krever den tilhørende X83-filen.",
       "xmlHelp": "Italienske og tsjekkiske kalkyler, med kildefilen beholdt for eksport.",
@@ -1150,6 +1154,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Administrasjon på underentreprise:",
+      "siteCosts": "Rigg- og driftskostnader:",
       "generalOverhead": "Generelle administrasjonskostnader:",
       "guarantees": "Garantier:",
       "preparation": "Arbeidsforberedelse og prosjektledelse",

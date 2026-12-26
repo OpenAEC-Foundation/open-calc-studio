@@ -476,11 +476,12 @@
     "currencyShowAll": "הצג את כל המטבעות",
     "currencyExchangeWarning": "אומדן זה יובא מ-{{format}} במטבע {{currency}}. עם מטבע אחר לא ניתן עוד לייצא אותו בחזרה לקובץ זה.",
     "country": "מדינה",
+    "countryMarkupsHelp": "תוספות שלא שיניתם מותאמות גם הן למדינה.",
     "countryHelp": "קובע את ספריית המחירים, המטבע וה{{taxName, tax:מע\"מ}} של אומדן זה. עדיין אפשר לשנות כל אחד מהם בנפרד לאחר מכן.",
     "countryNone": "לא נקבע",
     "countrySearch": "הקלידו מדינה",
     "countryNoMatch": "לא נמצאה מדינה",
-    "countryNoTax": "לא ידוע שיעור {{taxName, tax:מע\"מ}} ארצי עבור {{country}}: שורות ה{{taxName, tax:מע\"מ}} נשארות כפי שהן. ספריית המחירים והמטבע כן עוקבים אחר המדינה.",
+    "countryNoTax": "לא ידוע שיעור {{taxName, tax:מע\"מ}} ארצי עבור {{country}}. הזינו את האחוז בעצמכם.",
     "yourCompany": "החברה שלך",
     "companyStreet": "כתובת",
     "companyPostalCode": "מיקוד",
@@ -1046,6 +1047,9 @@
       "vatBasis": "בסיס {{taxName, tax:מע״מ}}"
     },
     "import": {
+      "tailMarkups": "אין בקובץ הזה תוספות. הן נוספו בשיעור 0 %.",
+      "tailTax": "{{taxName, tax:מע\"מ}}: נוסף {{rate}} %. הגדירו 0 אם המחירים כבר כוללים אותו.",
+      "tailTaxUnknown": "{{taxName, tax:מע\"מ}}: 0 %. לא ידוע שיעור רגיל עבור המדינה הזו.",
       "gaebBase": "יש לפתוח תחילה את כתב הכמויות GAEB X83 התואם.",
       "gaebHelp": "ייבוא כתב כמויות גרמני; מחירי X84 מחייבים את קובץ ה-X83 התואם.",
       "xmlHelp": "אומדנים איטלקיים וצ'כיים, תוך שמירת קובץ המקור לייצוא.",
@@ -1152,6 +1156,7 @@
     },
     "defaults": {
       "subcontractOverhead": "הוצאות כלליות על קבלנות משנה:",
+      "siteCosts": "הוצאות אתר:",
       "generalOverhead": "הוצאות כלליות:",
       "guarantees": "אחריות:",
       "preparation": "הכנת עבודה וניהול פרויקט",

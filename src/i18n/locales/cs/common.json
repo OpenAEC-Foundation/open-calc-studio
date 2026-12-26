@@ -476,11 +476,12 @@
     "currencyShowAll": "Zobrazit všechny měny",
     "currencyExchangeWarning": "Tento rozpočet byl importován z {{format}} v měně {{currency}}. S jinou měnou jej již nelze exportovat zpět do tohoto souboru.",
     "country": "Země",
+    "countryMarkupsHelp": "Přirážky, které jste nezměnili, se také řídí zemí.",
     "countryHelp": "Určuje cenovou knihovnu, měnu a {{taxName, tax:DPH}} tohoto rozpočtu. Každou z nich lze později ještě změnit samostatně.",
     "countryNone": "Nenastaveno",
     "countrySearch": "Napište zemi",
     "countryNoMatch": "Žádná země nenalezena",
-    "countryNoTax": "Pro zemi {{country}} není známa žádná národní sazba {{taxName, tax:DPH}}: řádky {{taxName, tax:DPH}} zůstanou beze změny. Cenová knihovna a měna se však podle země řídí.",
+    "countryNoTax": "Pro zemi {{country}} není známa žádná národní sazba {{taxName, tax:DPH}}. Procento zadejte sami.",
     "yourCompany": "Vaše firma",
     "companyStreet": "Adresa",
     "companyPostalCode": "PSČ",
@@ -1046,6 +1047,9 @@
       "vatBasis": "Základ {{taxName, tax:DPH}}"
     },
     "import": {
+      "tailMarkups": "Tento soubor neobsahuje přirážky. Byly přidány s 0 %.",
+      "tailTax": "{{taxName, tax:DPH}}: přidáno {{rate}} %. Nastavte 0, pokud ji ceny už obsahují.",
+      "tailTaxUnknown": "{{taxName, tax:DPH}}: 0 %. Pro tuto zemi není známa základní sazba.",
       "gaebBase": "Nejprve otevřete odpovídající výkaz výměr GAEB X83.",
       "gaebHelp": "Import německého výkazu výměr; ceny X84 vyžadují odpovídající soubor X83.",
       "xmlHelp": "Italské a české rozpočty, se zachováním zdrojového souboru pro export.",
@@ -1152,6 +1156,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Režie na subdodávky:",
+      "siteCosts": "Režie stavby:",
       "generalOverhead": "Všeobecná režie:",
       "guarantees": "Záruky:",
       "preparation": "Příprava výroby a řízení projektu",

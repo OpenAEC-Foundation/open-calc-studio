@@ -30,6 +30,8 @@ import { uiText } from '../../i18n/uiText';
  * schema 2 decimalen.
  */
 import type { CostItem, CostSchedule } from '@/types/costModel';
+import { taxDefaultsOf } from '@/data/country-defaults';
+import { withoutNeutralTail } from '@/services/calculation/markupBlocks';
 import { buildXml, type XmlNode } from '@/services/exporters/xmlBuilder';
 import type { ExportInput, ExportResult } from '@/services/exporters/types';
 import { looseLinesAsItems } from '@/services/exporters/looseLines';
@@ -179,9 +181,10 @@ export function buildOnlv(schedule: CostSchedule, items: CostItem[], opts: OnlvB
   const now = opts.now ?? new Date();
 
   const byParent = new Map<string | null, CostItem[]>();
-  let staartCount = 0;
+  // Rows at 0 % are no surcharge: every import has them (completeTail).
+  const staartCount = withoutNeutralTail(items).filter((i) => i.rowType.startsWith('staart_')).length;
   for (const it of looseLinesAsItems(items)) {
-    if (it.rowType.startsWith('staart_')) { staartCount++; continue; }
+    if (it.rowType.startsWith('staart_')) continue;
     const list = byParent.get(it.parentId) ?? [];
     list.push(it);
     byParent.set(it.parentId, list);
@@ -557,8 +560,12 @@ export function buildOnlv(schedule: CostSchedule, items: CostItem[], opts: OnlvB
   if (priced) {
     body.push(gruppensumme('lv-summe', lvSum));
     // Angebotspreis incl. USt: het btw-percentage van de staart, anders het Oostenrijkse normaaltarief.
-    const btw = items.find((i) => i.rowType === 'staart_btw');
-    const ustsatz = btw?.staartPercentage != null && btw.staartPercentage > 0 && btw.staartPercentage < 100 ? btw.staartPercentage : 20;
+    // Het standaardtarief van een ander land hoort niet in een Oostenrijks bestand.
+    const pct = items.find((i) => i.rowType === 'staart_btw')?.staartPercentage;
+    const country = schedule.country?.toUpperCase();
+    // Zonder land is 21 % het tarief waarmee een begroting begint, niet een keuze.
+    const foreign = country !== 'AT' && pct === (country ? taxDefaultsOf(country)?.standard : 21);
+    const ustsatz = pct != null && pct > 0 && pct < 100 && !foreign ? pct : 20;
     const ustbetrag = round2(lvSum.gesamt * ustsatz / 100);
     body.push(el('summenormalausfuehrung', [
       text('summe-des-lv', money(lvSum.gesamt)),

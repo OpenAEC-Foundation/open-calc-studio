@@ -474,11 +474,12 @@
     "currencyShowAll": "Mostrar todas as moedas",
     "currencyExchangeWarning": "Este orçamento foi importado de {{format}} em {{currency}}. Com outra moeda, já não pode ser exportado de volta para esse ficheiro.",
     "country": "País",
+    "countryMarkupsHelp": "Os encargos adicionais que não alterou também seguem o país.",
     "countryHelp": "Define a biblioteca de preços, a moeda e o {{taxName, tax:IVA}} deste orçamento. Depois ainda pode alterar cada um deles separadamente.",
     "countryNone": "Não definido",
     "countrySearch": "Digite um país",
     "countryNoMatch": "Nenhum país encontrado",
-    "countryNoTax": "Não é conhecida nenhuma taxa de {{taxName, tax:IVA}} nacional para {{country}}: as linhas de {{taxName, tax:IVA}} ficam como estão. A biblioteca de preços e a moeda seguem, no entanto, o país.",
+    "countryNoTax": "Não é conhecida nenhuma taxa de {{taxName, tax:IVA}} nacional para {{country}}. Introduza a percentagem manualmente.",
     "yourCompany": "A sua empresa",
     "companyStreet": "Morada",
     "companyPostalCode": "Código postal",
@@ -1044,6 +1045,9 @@
       "vatBasis": "Base do {{taxName, tax:IVA}}"
     },
     "import": {
+      "tailMarkups": "Este ficheiro não tem encargos adicionais. Foram acrescentados a 0 %.",
+      "tailTax": "{{taxName, tax:IVA}}: acrescentado {{rate}} %. Coloque 0 se os preços já o incluírem.",
+      "tailTaxUnknown": "{{taxName, tax:IVA}}: 0 %. Não se conhece uma taxa normal para este país.",
       "gaebBase": "Abra primeiro o mapa de quantidades GAEB X83 correspondente.",
       "gaebHelp": "Importar um mapa de quantidades alemão; os preços X84 requerem o ficheiro X83 correspondente.",
       "xmlHelp": "Orçamentos italianos e checos, mantendo o ficheiro de origem para exportação.",
@@ -1150,6 +1154,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Encargos sobre subempreitadas:",
+      "siteCosts": "Custos de estaleiro:",
       "generalOverhead": "Encargos gerais:",
       "guarantees": "Garantias:",
       "preparation": "Preparação dos trabalhos e gestão da obra",

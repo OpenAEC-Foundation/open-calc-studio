@@ -476,11 +476,12 @@
     "currencyShowAll": "Pokaż wszystkie waluty",
     "currencyExchangeWarning": "Ten kosztorys zaimportowano z {{format}} w walucie {{currency}}. Przy innej walucie nie można go już wyeksportować z powrotem do tego pliku.",
     "country": "Kraj",
+    "countryMarkupsHelp": "Narzuty, których nie zmieniono, również dostosowują się do kraju.",
     "countryHelp": "Określa bibliotekę cen, walutę i {{taxName, tax:VAT}} tego kosztorysu. Każde z nich możesz później jeszcze zmienić osobno.",
     "countryNone": "Nie ustawiono",
     "countrySearch": "Wpisz kraj",
     "countryNoMatch": "Nie znaleziono kraju",
-    "countryNoTax": "Brak znanej krajowej stawki {{taxName, tax:VAT}} dla kraju {{country}}: wiersze {{taxName, tax:VAT}} pozostają bez zmian. Biblioteka cen i waluta są jednak dostosowywane do kraju.",
+    "countryNoTax": "Brak znanej krajowej stawki {{taxName, tax:VAT}} dla kraju {{country}}. Wpisz procent samodzielnie.",
     "yourCompany": "Twoja firma",
     "companyStreet": "Adres",
     "companyPostalCode": "Kod pocztowy",
@@ -1046,6 +1047,9 @@
       "vatBasis": "Podstawa {{taxName, tax:VAT}}"
     },
     "import": {
+      "tailMarkups": "Ten plik nie zawiera narzutów. Dodano je ze stawką 0 %.",
+      "tailTax": "{{taxName, tax:VAT}}: dodano {{rate}} %. Ustaw 0, jeśli ceny już go zawierają.",
+      "tailTaxUnknown": "{{taxName, tax:VAT}}: 0 %. Dla tego kraju nie jest znana stawka podstawowa.",
       "gaebBase": "Najpierw otwórz pasujący przedmiar GAEB X83.",
       "gaebHelp": "Importuj niemiecki przedmiar robót; ceny X84 wymagają pasującego pliku X83.",
       "xmlHelp": "Kosztorysy włoskie i czeskie, z zachowaniem pliku źródłowego do eksportu.",
@@ -1152,6 +1156,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Koszty ogólne od podwykonawstwa:",
+      "siteCosts": "Koszty ogólne budowy:",
       "generalOverhead": "Koszty ogólne:",
       "guarantees": "Gwarancje:",
       "preparation": "Przygotowanie robót i kierowanie projektem",

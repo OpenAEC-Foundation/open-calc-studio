@@ -2,7 +2,7 @@ import { uiText } from '@/i18n/uiText';
 import { useAppStore } from '@/state/appStore';
 import { documentChangedSince, serializeDocument } from '@/services/file/documentSnapshot';
 import { deserializeProject } from '@/services/file/fileService';
-import { openImportResult, openProjectInStore, openProjectJson } from '@/services/file/openProject';
+import { openImportResult, openProjectInStore, openProjectJson, prepareImport } from '@/services/file/openProject';
 import { readProjectText, saveFileToPath, showError } from '@/services/file/nativeFileService';
 import { withIfcxSource } from '@/services/ifcx/ifcxFile';
 import { ifcxSchemaWarnings } from '@/services/ifcx/schemaOf';
@@ -139,9 +139,10 @@ async function readDesktopFile(filePath: string, fullName: string, text?: string
     return id;
   }
   const imp = useAppStore.getState().extensionImporters.find(i => i.fileExtensions.some(fe => fe.replace(/^\./, '').toLowerCase() === ext));
-  const importResult = report && /^xlsx?$/.test(ext) ? await readWorkbookUnasked(data, fullName) : imp
+  const imported = report && /^xlsx?$/.test(ext) ? await readWorkbookUnasked(data, fullName) : imp
     ? { warnings: [], ...await imp.handler(new File([data], fullName)) }
     : await (await import('@/lib/importers')).importBudget(data, fullName);
+  const importResult = prepareImport(imported);
   // A FIEBDC-3 file is checked first (#161); the findings are in that window. Commands (report) skip it.
   if (!report && !await confirmBc3Import(importResult, fullName)) throw openCancelled();
   const id = openImportResult(importResult, baseName, filePath);

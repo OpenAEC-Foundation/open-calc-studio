@@ -69,11 +69,13 @@ describe.skipIf(skip)('MCP amounts are those of the app', () => {
     expect((await call('get_project_info')).schedule.currency).toBe('USD');
   });
 
-  it('.xtb: no markups that are not in the file', async () => {
+  it('.xtb: the markups that are not in the file are at 0 %, with tax', async () => {
     await call('open_budget', { filePath: resolve(process.cwd(), 'test/fixtures/import-formats/06-xtb-ibis.xtb') });
     const { staartItems, breakdown } = await call('get_staart');
-    expect(staartItems).toEqual([]);
+    expect(staartItems.filter((i: { percentage: number | null }) => i.percentage).map((i: { rowType: string; percentage: number }) => [i.rowType, i.percentage]))
+      .toEqual([['staart_btw_laag', 9], ['staart_btw', 21]]);
     expect(breakdown.kostprijs).toBeGreaterThan(0);
+    expect(breakdown.aanneemsomAfgerond - breakdown.btwAmount).toBeCloseTo(breakdown.kostprijs, 2);
   });
 
   it('totals and rows of the chosen variant only', async () => {

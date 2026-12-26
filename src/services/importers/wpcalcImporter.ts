@@ -135,12 +135,6 @@ const STAART_LABELS: Record<StaartKind, string> = {
   afronding: 'Afronding',
 };
 
-/** Standaardstaart, alleen voor een bestand zonder staarttabel (zoals een nieuwe begroting). */
-const DEFAULT_STAART: [StaartKind, number][] = [
-  ['ak_oa', 9], ['abk', 6], ['garanties', 2], ['wvpm', 2], ['risico', 3], ['winst', 5],
-  ['verzekering', 0.5], ['btw_laag', 9], ['btw', 21],
-];
-
 /** Volgorde van de staartregels in de app (fase 1, fase 2, klassiek, btw); afronding komt als laatste. */
 const STAART_ORDER: StaartKind[] = [
   'ak_oa', 'abk', 'garanties', 'wvpm', 'risico', 'winst', 'verzekering',
@@ -543,8 +537,8 @@ export function importWpCalcFile(buffer: ArrayBuffer): {
   // ── Also create staart_* CostItems so live calculator can do its job ──
   // Alleen de regels die echt in het bestand staan, met hun percentage
   // (knownbug 88): klassieke UKK/AK/W&R worden staart_ukk/ak/wr, en er komen
-  // geen verzonnen standaardregels bij. Alleen een bestand zonder staart
-  // krijgt de standaardstaart van een nieuwe begroting.
+  // geen verzonnen standaardregels bij. Een bestand zonder staart krijgt de
+  // opslagregels op 0 % bij het openen, zoals elke import (completeTail).
   let staartSort = sortOrder;
   if (staartRows.some((s) => readStaartCode(s.code))) {
     // Onze eigen export (#219): elke regel terug, met zijn eigen naam, plek en
@@ -570,13 +564,9 @@ export function importWpCalcFile(buffer: ArrayBuffer): {
       if (!staartByKind.has(kind)) continue;
       items.push(makeStaartItem(`staart_${kind}` as const, STAART_LABELS[kind], kindPct(kind) ?? 0, staartSort++));
     }
-  } else {
-    for (const [kind, pct] of DEFAULT_STAART) {
-      items.push(makeStaartItem(`staart_${kind}` as const, STAART_LABELS[kind], pct, staartSort++));
-    }
   }
   // Afronding draagt niets bij tot er een stap of doelbedrag is ingevuld.
-  if (!items.some((i) => i.rowType === 'staart_afronding')) {
+  if (staartRows.length > 0 && !items.some((i) => i.rowType === 'staart_afronding')) {
     items.push(makeStaartItem('staart_afronding', STAART_LABELS.afronding, null, staartSort++));
   }
 

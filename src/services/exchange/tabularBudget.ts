@@ -5,6 +5,7 @@ import type { CostSchedule, CostItem, CostUnit, ProjectFile } from '../../types/
 import { BudgetBuilder, genId, genIfcGuid } from '../importers/core';
 import { serializeProject, deserializeProject } from '../file/fileService';
 import { recalculateItems } from '../calculation/calculator';
+import { withoutNeutralTail } from '../calculation/markupBlocks';
 
 /** Explicit column/row mapping avoids guessing national tender layouts. Zero-based columns, one-based rows. */
 export interface BudgetTableProfile {
@@ -100,12 +101,13 @@ export function importBudgetTable(data: Uint8Array, fileName: string, profile?: 
 
 /** Portable OCS table, NOT a recreated national tender workbook. */
 export function exportBudgetTable(project: ProjectFile, format: 'csv'|'xlsx'): { data: Uint8Array; warnings: string[] } {
-  if (!project.items.length) throw new Error('Cannot export an empty budget table.');
-  for (const i of project.items) {
+  const items = withoutNeutralTail(project.items);
+  if (!items.length) throw new Error('Cannot export an empty budget table.');
+  for (const i of items) {
     if (!['chapter','begrotingspost'].includes(i.rowType) || i.normUnitPrice != null || i.normQuantity != null || i.branchId) throw new Error('Normalized table supports only chapters and direct-price items; resources, norms, variants and staart require another format.');
   }
   // Text values are explicitly strings in XLSX; refuse dangerous CSV cells rather than changing their meaning.
-  const rows = project.items.map(i => headers.map(h => i[h as keyof CostItem] ?? '').concat(project.schedule.currency));
+  const rows = items.map(i => headers.map(h => i[h as keyof CostItem] ?? '').concat(project.schedule.currency));
   if (format === 'csv' && rows.some(row => row.some(v => typeof v === 'string' && /^\s*[=+@-]/.test(v)))) throw new Error('Formula-like text cannot be exported safely to CSV. Use XLSX.');
   const sheet = XLSX.utils.aoa_to_sheet([[...headers,'currency'],...rows]);
   sheet['!cols'] = headers.concat('currency').map(h => ({wch:h === 'description' ? 70 : h === 'notes' ? 40 : 18}));

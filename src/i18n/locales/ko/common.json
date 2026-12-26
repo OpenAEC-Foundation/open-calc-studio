@@ -474,11 +474,12 @@
     "currencyShowAll": "모든 통화 표시",
     "currencyExchangeWarning": "이 견적은 {{format}}에서 {{currency}}(으)로 가져왔습니다. 다른 통화로 바꾸면 해당 파일로 다시 내보낼 수 없습니다.",
     "country": "국가",
+    "countryMarkupsHelp": "변경하지 않은 할증 항목도 국가에 맞게 바뀝니다.",
     "countryHelp": "이 견적의 가격 라이브러리, 통화, {{taxName, tax:부가세}}를 정합니다. 각 항목은 나중에 따로 변경할 수 있습니다.",
     "countryNone": "설정 안 함",
     "countrySearch": "국가 입력",
     "countryNoMatch": "국가를 찾을 수 없습니다",
-    "countryNoTax": "{{country}}의 국가 {{taxName, tax:부가세}}율을 알 수 없습니다. {{taxName, tax:부가세}} 행은 그대로 유지됩니다. 가격 라이브러리와 통화는 국가를 따릅니다.",
+    "countryNoTax": "{{country}}의 국가 {{taxName, tax:부가세}}율을 알 수 없습니다. 비율을 직접 입력하세요.",
     "yourCompany": "귀사",
     "companyStreet": "주소",
     "companyPostalCode": "우편번호",
@@ -1044,6 +1045,9 @@
       "vatBasis": "{{taxName, tax:부가가치세}} 기준"
     },
     "import": {
+      "tailMarkups": "이 파일에는 할증 항목이 없습니다. 0 %로 추가했습니다.",
+      "tailTax": "{{taxName, tax:부가세}}: {{rate}} %를 추가했습니다. 단가에 이미 포함되어 있으면 0으로 바꾸세요.",
+      "tailTaxUnknown": "{{taxName, tax:부가세}}: 0 %. 이 국가의 표준 세율을 알 수 없습니다.",
       "gaebBase": "먼저 해당하는 GAEB X83 물량 내역서를 여세요.",
       "gaebHelp": "독일 물량 내역서를 가져옵니다. X84 가격에는 해당하는 X83 파일이 필요합니다.",
       "xmlHelp": "이탈리아 및 체코 내역서로, 내보내기를 위해 원본 파일을 보존합니다.",
@@ -1150,6 +1154,7 @@
     },
     "defaults": {
       "subcontractOverhead": "하도급 관리비:",
+      "siteCosts": "현장 경비:",
       "generalOverhead": "일반 관리비:",
       "guarantees": "보증:",
       "preparation": "공사 준비 및 공사 관리",

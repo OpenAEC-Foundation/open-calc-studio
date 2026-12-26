@@ -474,11 +474,12 @@
     "currencyShowAll": "すべての通貨を表示",
     "currencyExchangeWarning": "この見積は {{format}} から {{currency}} でインポートされました。別の通貨にすると、そのファイルへ書き戻せなくなります。",
     "country": "国",
+    "countryMarkupsHelp": "変更していない諸経費の行も国に合わせて変わります。",
     "countryHelp": "この見積の価格ライブラリ、通貨、{{taxName, tax:消費税}}を設定します。それぞれ後から個別に変更することもできます。",
     "countryNone": "未設定",
     "countrySearch": "国名を入力",
     "countryNoMatch": "国が見つかりません",
-    "countryNoTax": "{{country}} の国内標準の{{taxName, tax:消費税}}率は登録されていないため、{{taxName, tax:消費税}}の行はそのままです。価格ライブラリと通貨は国に合わせて変わります。",
+    "countryNoTax": "{{country}} の国内標準の{{taxName, tax:消費税}}率は登録されていません。率はご自身で入力してください。",
     "yourCompany": "貴社",
     "companyStreet": "住所",
     "companyPostalCode": "郵便番号",
@@ -1044,6 +1045,9 @@
       "vatBasis": "付加価値税の基準{{taxName, tax:__optional__}}"
     },
     "import": {
+      "tailMarkups": "このファイルには諸経費の行がありません。0 % で追加しました。",
+      "tailTax": "{{taxName, tax:消費税}}：{{rate}} % を追加しました。価格にすでに含まれている場合は 0 にしてください。",
+      "tailTaxUnknown": "{{taxName, tax:消費税}}：0 %。この国の標準税率は登録されていません。",
       "gaebBase": "先に対応する GAEB X83 数量明細書を開いてください。",
       "gaebHelp": "ドイツの数量明細書をインポートします。X84 の価格には対応する X83 ファイルが必要です。",
       "xmlHelp": "イタリアとチェコの積算。エクスポート用に元ファイルを保持します。",
@@ -1150,6 +1154,7 @@
     },
     "defaults": {
       "subcontractOverhead": "下請に対する一般管理費：",
+      "siteCosts": "現場経費：",
       "generalOverhead": "一般管理費：",
       "guarantees": "保証：",
       "preparation": "施工準備・プロジェクト管理",

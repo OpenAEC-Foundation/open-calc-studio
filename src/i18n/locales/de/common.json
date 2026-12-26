@@ -474,11 +474,12 @@
     "currencyShowAll": "Alle Währungen anzeigen",
     "currencyExchangeWarning": "Diese Kalkulation wurde aus {{format}} in {{currency}} importiert. Mit einer anderen Währung kann sie nicht mehr in diese Datei zurückexportiert werden.",
     "country": "Land",
+    "countryMarkupsHelp": "Zuschläge, die Sie nicht geändert haben, richten sich ebenfalls nach dem Land.",
     "countryHelp": "Legt Preisbibliothek, Währung und {{taxName, tax:MwSt.}} dieser Kalkulation fest. Sie können jedes davon nachträglich noch einzeln ändern.",
     "countryNone": "Nicht festgelegt",
     "countrySearch": "Land eingeben",
     "countryNoMatch": "Kein Land gefunden",
-    "countryNoTax": "Für {{country}} ist kein nationaler {{taxName, tax:MwSt.}}-Satz bekannt: Die {{taxName, tax:MwSt.}}-Zeilen bleiben unverändert. Preisbibliothek und Währung folgen jedoch dem Land.",
+    "countryNoTax": "Für {{country}} ist kein nationaler {{taxName, tax:MwSt.}}-Satz bekannt. Tragen Sie den Prozentsatz selbst ein.",
     "yourCompany": "Ihr Unternehmen",
     "companyStreet": "Anschrift",
     "companyPostalCode": "PLZ",
@@ -910,6 +911,9 @@
       }
     },
     "import": {
+      "tailMarkups": "Diese Datei enthält keine Zuschläge. Sie wurden mit 0 % ergänzt.",
+      "tailTax": "{{taxName, tax:MwSt.}}: {{rate}} % ergänzt. Auf 0 setzen, wenn sie in den Preisen schon enthalten ist.",
+      "tailTaxUnknown": "{{taxName, tax:MwSt.}}: 0 %. Für dieses Land ist kein Regelsatz bekannt.",
       "offerApplied": "{{count}} GAEB-Angebotspreise übernommen.",
       "offerFileType": "GAEB-X84-Angebot",
       "gaebBase": "Öffnen Sie zuerst das passende GAEB-X83-Leistungsverzeichnis.",
@@ -1293,6 +1297,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Gemeinkosten auf Nachunternehmerleistungen:",
+      "siteCosts": "Baustellengemeinkosten:",
       "generalOverhead": "Allgemeine Geschäftskosten:",
       "guarantees": "Gewährleistungen:",
       "preparation": "Arbeitsvorbereitung & Projektleitung",
