@@ -480,7 +480,7 @@
     "countryNone": "Nenastavené",
     "countrySearch": "Napíšte krajinu",
     "countryNoMatch": "Nenašla sa žiadna krajina",
-    "countryNoTax": "Pre krajinu {{country}} nie je známa žiadna národná sadzba {{taxName, tax:DPH}}: riadky {{taxName, tax:DPH}} zostávajú bez zmeny. Cenová knižnica a mena sa však riadia krajinou.",
+    "countryNoTax": "Pre krajinu {{country}} nie je známa žiadna národná sadzba {{taxName, tax:DPH}}. Percento zadajte sami.",
     "yourCompany": "Vaša firma",
     "companyStreet": "Adresa",
     "companyPostalCode": "PSČ",
@@ -1046,6 +1046,9 @@
       "vatBasis": "Základ {{taxName, tax:DPH}}"
     },
     "import": {
+      "tailMarkups": "Tento súbor neobsahuje prirážky. Boli pridané s 0 %.",
+      "tailTax": "{{taxName, tax:DPH}}: pridané {{rate}} %. Nastavte 0, ak ju ceny už obsahujú.",
+      "tailTaxUnknown": "{{taxName, tax:DPH}}: 0 %. Pre túto krajinu nie je známa základná sadzba.",
       "gaebBase": "Najprv otvorte zodpovedajúci výkaz výmer GAEB X83.",
       "gaebHelp": "Import nemeckého výkazu výmer; ceny X84 vyžadujú zodpovedajúci súbor X83.",
       "xmlHelp": "Talianske a české rozpočty so zachovaním zdrojového súboru na export.",

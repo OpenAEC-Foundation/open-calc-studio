@@ -478,7 +478,7 @@
     "countryNone": "Ayarlanmadı",
     "countrySearch": "Bir ülke yazın",
     "countryNoMatch": "Ülke bulunamadı",
-    "countryNoTax": "{{country}} için bilinen bir ulusal {{taxName, tax:KDV}} oranı yok: {{taxName, tax:KDV}} satırları olduğu gibi kalır. Fiyat kitaplığı ve para birimi ise ülkeyi izler.",
+    "countryNoTax": "{{country}} için bilinen bir ulusal {{taxName, tax:KDV}} oranı yok. Yüzdeyi kendiniz girin.",
     "yourCompany": "Firmanız",
     "companyStreet": "Adres",
     "companyPostalCode": "Posta kodu",
@@ -1044,6 +1044,9 @@
       "vatBasis": "{{taxName, tax:KDV}} matrahı"
     },
     "import": {
+      "tailMarkups": "Bu dosyada kâr ve gider payları yok. %0 olarak eklendiler.",
+      "tailTax": "{{taxName, tax:KDV}}: %{{rate}} eklendi. Fiyatlara zaten dahilse 0 yapın.",
+      "tailTaxUnknown": "{{taxName, tax:KDV}}: %0. Bu ülke için bilinen bir standart oran yok.",
       "gaebBase": "Önce eşleşen GAEB X83 metraj cetvelini açın.",
       "gaebHelp": "Bir Alman metraj cetveli içe aktarın; X84 fiyatları eşleşen X83 dosyasını gerektirir.",
       "xmlHelp": "İtalyan ve Çek keşifleri; dışa aktarım için kaynak dosya korunur.",

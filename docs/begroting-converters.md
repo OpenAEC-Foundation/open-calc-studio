@@ -54,7 +54,7 @@ Een `.xml`-uitvoer betekent XC4. Bestaande uitvoerbestanden worden niet overschr
 
 ## Betekenis en grenzen
 
-- Dit zijn **directe postkosten**. Belasting, opslagen, meetformules en middelenanalyses worden niet als Nederlandse staart geïnterpreteerd. Bij heropenen worden geen standaard Nederlandse opslagen toegevoegd.
+- Dit zijn **directe postkosten**. Belasting, opslagen, meetformules en middelenanalyses worden niet als Nederlandse staart geïnterpreteerd. De converter voegt geen opslagen toe, en bij heropenen komen ze er ook niet bij. Open je zo'n XML-bestand in de app zelf, dan krijgt het opslagregels op 0 %, btw en afronding; bij teruggeven aan het bronbestand vallen die weg. Een opslag boven 0 % kan niet terug en geeft een melding.
 - Zonder valuta-optie neemt de XML-import EUR voor XPWE en CZK voor XC4 aan, met waarschuwing. Er vindt geen valutaconversie plaats.
 - Onbekende XML-eenheden worden als `post` getoond, met waarschuwing; de oorspronkelijke eenheid blijft in het bronbestand. Geen hoeveelheid- of prijsconversie naar een andere eenheid.
 - XPWE gebruikt `Prezzo1`. Een eventuele `PercPrezzi`-correctie wordt gemeld en niet toegepast. XC4 gebruikt `joc`. Nulprijzen kunnen een ongeprijsd bestek betekenen.

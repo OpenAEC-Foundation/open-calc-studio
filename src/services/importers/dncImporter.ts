@@ -27,6 +27,7 @@ import { uiText } from '../../i18n/uiText';
 import type { CostItem, CostSchedule, ResourceType } from '@/types/costModel';
 import { makeCostItem, parseAmount, readNumber, withUnreadableNumbers, normalizeUnit, genId } from './core';
 import { decodeCp850 } from './cp850';
+import { makeStaartItem } from '@/services/calculation/staartDefaults';
 export { decodeCp850 } from './cp850';
 
 // ── dBASE (DBF/DBT) parser ────────────────────────────────────────────────
@@ -356,9 +357,15 @@ function buildDncItems(
     const row = VT.find(r => re.test(r.OMSCHRIJF || ''));
     return row ? readNumber(row.WAARDE) : undefined;
   };
-  const ak = vtPct(/algemene kosten/i);
-  const wr = vtPct(/winst.*risico/i);
-  const ukk = vtPct(/co.?rdinatie|uitvoering/i);
+  // Als echte opslagregels, in de volgorde van het klassieke model: elk over het bedrag met de opslagen erboven.
+  const markup = (rowType: 'staart_ukk' | 'staart_ak' | 'staart_wr', re: RegExp, label: string): number | undefined => {
+    const pct = vtPct(re);
+    if (pct != null) items.push(makeStaartItem(rowType, label, pct, 9000 + items.length));
+    return pct;
+  };
+  const ukk = markup('staart_ukk', /co.?rdinatie|uitvoering/i, 'Uitvoeringskosten:');
+  const ak = markup('staart_ak', /algemene kosten/i, 'Algemene kosten:');
+  const wr = markup('staart_wr', /winst.*risico/i, 'Winst & risico:');
   if (ak != null) schedule.algemeneKosten = ak;
   if (wr != null) schedule.winstRisico = wr;
   if (ukk != null) schedule.uitvoeringskosten = ukk;

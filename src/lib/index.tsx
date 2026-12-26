@@ -220,7 +220,7 @@ export function mount(el: HTMLElement, props: OpenCalcStudioProps = {}): Mounted
 
 export { useAppStore as useOpenCalcStore } from '../state/appStore';
 export { serializeProject, deserializeProject } from '../services/file/fileService';
-export { openProjectInStore, openProjectJson, openImportResult } from '../services/file/openProject';
+export { openProjectInStore, openProjectJson, openImportResult, prepareImport } from '../services/file/openProject';
 export {
   recalculateItems,
   getKostprijs,

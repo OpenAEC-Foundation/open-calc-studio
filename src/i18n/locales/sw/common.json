@@ -478,7 +478,7 @@
     "countryNone": "Haijawekwa",
     "countrySearch": "Andika nchi",
     "countryNoMatch": "Hakuna nchi iliyopatikana",
-    "countryNoTax": "Hakuna kiwango cha kitaifa cha {{taxName, tax:VAT}} kinachojulikana kwa {{country}}: safu za {{taxName, tax:VAT}} zinabaki kama zilivyo. Maktaba ya bei na sarafu hufuata nchi.",
+    "countryNoTax": "Hakuna kiwango cha kitaifa cha {{taxName, tax:VAT}} kinachojulikana kwa {{country}}. Weka asilimia mwenyewe.",
     "yourCompany": "Kampuni yako",
     "companyStreet": "Anwani",
     "companyPostalCode": "Msimbo wa posta",
@@ -1044,6 +1044,9 @@
       "vatBasis": "Msingi wa {{taxName, tax:VAT}}"
     },
     "import": {
+      "tailMarkups": "Faili hii haina nyongeza za gharama. Zimeongezwa kwa 0 %.",
+      "tailTax": "{{taxName, tax:VAT}}: {{rate}} % imeongezwa. Weka 0 ikiwa bei tayari zinaijumuisha.",
+      "tailTaxUnknown": "{{taxName, tax:VAT}}: 0 %. Hakuna kiwango cha kawaida kinachojulikana kwa nchi hii.",
       "gaebBase": "Fungua orodha ya viasi ya GAEB X83 inayolingana kwanza.",
       "gaebHelp": "Ingiza orodha ya viasi ya Ujerumani; bei za X84 zinahitaji faili ya X83 inayolingana.",
       "xmlHelp": "Makadirio ya Italia na Cheki, huku faili ya chanzo ikihifadhiwa kwa ajili ya kuhamisha.",

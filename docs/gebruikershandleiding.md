@@ -448,7 +448,7 @@ Typ een percentage in de kolom **%** en druk op `Enter`; alle totalen rekenen di
 - **Naam:** klik op de naam van een opslag en typ een nieuwe. `Enter` bewaart, `Esc` zet de oude terug.
 - **Volgorde:** sleep een opslag aan het greepje (⋮⋮) voor de naam, of kies het greepje en gebruik de pijltjestoetsen. De opslagen rekenen van boven naar beneden, dus de volgorde kan de bedragen veranderen. Een opslag blijft in zijn eigen blok: boven of onder **Kostprijs**. Afronding en btw blijven onderaan.
 - **Grondslag:** het grijze bedrag in de kolom **Grondslag** is waarover de opslag rekent. Klik erop om te kiezen: alleen de kosten, of de kosten plus de opslagen erboven. De lijst toont bij elke keuze het bedrag. In Spanje rekenen algemene kosten en winst bijvoorbeeld allebei over de directe kosten. De opslag over onderaanneming rekent alleen over het onderaangenomen deel, tenzij je **Met opslagen erboven** kiest: dan komen de bedragen van de opslagen erboven erbij.
-- **Toevoegen:** klik op **+ Opslag op directe kosten** (die hoort dan bij de kostprijs) of **+ Opslag op kostprijs**, en typ de naam en het percentage. Heeft een begroting nog helemaal geen opslagen, zoals na sommige imports, klik dan op **+ Opslag toevoegen**: je krijgt er meteen regels voor btw en afronding bij.
+- **Toevoegen:** klik op **+ Opslag op directe kosten** (die hoort dan bij de kostprijs) of **+ Opslag op kostprijs**, en typ de naam en het percentage. Heeft een begroting helemaal geen opslagen meer, klik dan op **+ Opslag toevoegen**: je krijgt er meteen regels voor btw en afronding bij.
 - **Verwijderen:** wijs een opslag aan en klik op het **×** achter de naam.
 
 #### Afronden en een vast eindbedrag
@@ -1065,6 +1065,16 @@ Het venster meldt ook hoeveel getallen uitkomsten van Excel-formules zijn (overg
 
 Lijkt de tabel op een prijslijst, met codes en prijzen maar zonder hoeveelheden, dan biedt het venster **Importeer als prijsbibliotheek** aan.
 
+### Opslagen en btw na het importeren
+
+Veel bestanden bevatten alleen kosten, geen opslagen of btw. Calc zet die regels er dan zelf bij en zegt dat in **Importmeldingen**:
+
+- **Opslagen** op 0%, zodat het totaal exclusief btw gelijk blijft aan het bestand. Vul je percentages in bij [Uren en opslagen](#uren-en-opslagen).
+- **Btw** van het land van het bestand, bijvoorbeeld Duitsland bij GAEB en Oostenrijk bij ÖNORM; anders van jouw land. Zitten de prijzen al inclusief btw, zet het percentage dan op 0. Voor een land zonder bekend standaardtarief, zoals de Verenigde Staten, staat de btw op 0%.
+- **Afronding**, die niets doet tot je een stap kiest.
+
+Staan er wel opslagen of btw in het bestand, dan blijven die zoals ze zijn. Ook de valuta van het bestand blijft staan. Een eigen begroting waaruit je de opslagen hebt weggehaald, opent zonder opslagen.
+
 ### Importmeldingen
 
 Kon iets niet precies worden ingelezen, dan zie je in het venster **Importmeldingen** wat er is gebeurd, bijvoorbeeld centverschillen door afronding in een BC3-bestand, of delen van het bestand die niet konden worden overgenomen. Lees ze voordat je verdergaat: de begroting is ingelezen, maar deze punten moet je nalopen. **Kopiëren** zet de lijst op het klembord.
@@ -1602,7 +1612,7 @@ Alles groter of kleiner maken doe je met de zoom in de statusbalk; zie [Je weg v
 2. Klik op **Projectgegevens**.
 3. Kies het **Land** onder **Project**.
 
-Het land bepaalt de prijsbibliotheek, de valuta en de btw van deze begroting. Elk daarvan kun je daarna nog los aanpassen. Is er voor het land geen landelijk btw-tarief bekend, dan blijven de btw-regels zoals ze zijn.
+Het land bepaalt de prijsbibliotheek, de valuta en de btw van deze begroting. Elk daarvan kun je daarna nog los aanpassen. Is er voor het land geen landelijk btw-tarief bekend, zoals in de Verenigde Staten, dan staan de btw-regels op 0% en vul je het percentage zelf in.
 
 **Valuta** verandert alleen hoe bedragen worden getoond: bedragen worden niet omgerekend.
 

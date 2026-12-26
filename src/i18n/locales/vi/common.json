@@ -478,7 +478,7 @@
     "countryNone": "Chưa đặt",
     "countrySearch": "Nhập tên quốc gia",
     "countryNoMatch": "Không tìm thấy quốc gia",
-    "countryNoTax": "Không có thuế suất {{taxName, tax:GTGT}} quốc gia nào được biết cho {{country}}: các dòng {{taxName, tax:GTGT}} được giữ nguyên. Tuy nhiên thư viện giá và tiền tệ vẫn theo quốc gia.",
+    "countryNoTax": "Không có thuế suất {{taxName, tax:GTGT}} quốc gia nào được biết cho {{country}}. Hãy tự nhập tỷ lệ phần trăm.",
     "yourCompany": "Công ty của bạn",
     "companyStreet": "Địa chỉ",
     "companyPostalCode": "Mã bưu chính",
@@ -1044,6 +1044,9 @@
       "vatBasis": "Cơ sở tính {{taxName, tax:thuế GTGT}}"
     },
     "import": {
+      "tailMarkups": "Tệp này không có các khoản phụ phí. Chúng đã được thêm ở mức 0 %.",
+      "tailTax": "{{taxName, tax:GTGT}}: đã thêm {{rate}} %. Đặt về 0 nếu đơn giá đã bao gồm thuế này.",
+      "tailTaxUnknown": "{{taxName, tax:GTGT}}: 0 %. Chưa biết thuế suất tiêu chuẩn của quốc gia này.",
       "gaebBase": "Hãy mở bảng khối lượng GAEB X83 tương ứng trước.",
       "gaebHelp": "Nhập bảng khối lượng của Đức; giá X84 cần tệp X83 tương ứng.",
       "xmlHelp": "Dự toán của Ý và Séc, giữ lại tệp nguồn để xuất.",

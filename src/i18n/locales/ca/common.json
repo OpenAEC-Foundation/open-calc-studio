@@ -478,7 +478,7 @@
     "countryNone": "Sense definir",
     "countrySearch": "Escriviu un país",
     "countryNoMatch": "No s'ha trobat cap país",
-    "countryNoTax": "No es coneix cap tipus d'{{taxName, tax:IVA}} nacional per a {{country}}: les files d'{{taxName, tax:IVA}} es mantenen com estan. La biblioteca de preus i la moneda sí que segueixen el país.",
+    "countryNoTax": "No es coneix cap tipus d'{{taxName, tax:IVA}} nacional per a {{country}}. Introduïu vós mateix el percentatge.",
     "yourCompany": "La vostra empresa",
     "companyStreet": "Adreça",
     "companyPostalCode": "Codi postal",
@@ -1044,6 +1044,9 @@
       "vatBasis": "Base de l’{{taxName, tax:IVA}}"
     },
     "import": {
+      "tailMarkups": "Aquest fitxer no té recàrrecs. S’han afegit al 0 %.",
+      "tailTax": "{{taxName, tax:IVA}}: s’ha afegit el {{rate}} %. Poseu-lo a 0 si els preus ja l’inclouen.",
+      "tailTaxUnknown": "{{taxName, tax:IVA}}: 0 %. No es coneix cap tipus general per a aquest país.",
       "gaebBase": "Obriu primer l'estat d'amidaments GAEB X83 corresponent.",
       "gaebHelp": "Importa un estat d'amidaments alemany; els preus X84 requereixen el fitxer X83 corresponent.",
       "xmlHelp": "Pressupostos italians i txecs, conservant el fitxer d'origen per a l'exportació.",

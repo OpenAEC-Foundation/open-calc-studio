@@ -50,7 +50,7 @@ export function importIfcx(jsonText: string): ImportResult {
   }
 
   const project = calcIfcxToProject(doc);
-  if (project) return { schedule: project.schedule, items: project.items, companyInfo: project.companyInfo, warnings, format: 'ifcx' };
+  if (project) return { schedule: project.schedule, items: project.items, companyInfo: project.companyInfo, warnings, format: 'ifcx', ownEstimate: true };
 
   const raw = Array.isArray(doc.data) ? doc.data : [];
   const shared = importOpenaecIfcx(raw);
@@ -171,5 +171,7 @@ export function importIfcx(jsonText: string): ImportResult {
 
   if (items.length === 0) warnings.push(uiText("diagnostics.ifcxImporter.theIfcxFileContainsNoCostItems", "The ifcx file contains no cost items."));
 
-  return { schedule, items, warnings, format: 'ifcx' };
+  // Only a file Calc itself wrote opens without the rows someone removed.
+  const ownEstimate = raw.some((n) => Object.keys(n.attributes ?? {}).some((key) => /^ifcx::(ocs|cost)::/.test(key)));
+  return { schedule, items, warnings, format: 'ifcx', ownEstimate };
 }

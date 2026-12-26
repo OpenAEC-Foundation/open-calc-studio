@@ -202,6 +202,7 @@ export function registerBuiltinExtensions(): void {
         schedule: result.schedule,
         items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         companyInfo: result.companyInfo,
+        format: 'bascalc',
       };
     },
   });
@@ -229,6 +230,7 @@ export function registerBuiltinExtensions(): void {
         items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         companyInfo: result.companyInfo,
         warnings: result.warnings,
+        format: 'wpcalc',
       };
     },
   });
@@ -283,6 +285,7 @@ export function registerBuiltinExtensions(): void {
         items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         companyInfo: result.companyInfo,
         warnings: result.warnings,
+        format: 'inschrijfstaat',
       };
     },
   });
@@ -320,6 +323,7 @@ export function registerBuiltinExtensions(): void {
         schedule: result.schedule,
         items: recalculateItems(result.items, effectiveTarieven(result.schedule), result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         warnings: result.warnings,
+        format: 'dnc',
       };
     },
   });
@@ -346,6 +350,7 @@ export function registerBuiltinExtensions(): void {
         schedule: result.schedule,
         items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals),
         warnings: result.warnings,
+        format: 'xtb',
       };
     },
   });

@@ -478,7 +478,7 @@
     "countryNone": "Nincs beállítva",
     "countrySearch": "Írjon be egy országot",
     "countryNoMatch": "Nem található ország",
-    "countryNoTax": "{{country}} esetében nem ismert országos {{taxName, tax:áfa}}kulcs: az {{taxName, tax:áfa}}sorok változatlanok maradnak. Az árkönyvtár és a pénznem viszont követi az országot.",
+    "countryNoTax": "{{country}} esetében nem ismert országos {{taxName, tax:áfa}}kulcs. Adja meg saját maga a százalékot.",
     "yourCompany": "Az Ön cége",
     "companyStreet": "Cím",
     "companyPostalCode": "Irányítószám",
@@ -1044,6 +1044,9 @@
       "vatBasis": "{{taxName, tax:Áfa}}alap"
     },
     "import": {
+      "tailMarkups": "Ebben a fájlban nincsenek felárak. 0 %-kal hozzáadtuk őket.",
+      "tailTax": "{{taxName, tax:áfa}}: {{rate}} % hozzáadva. Állítsa 0-ra, ha az árak már tartalmazzák.",
+      "tailTaxUnknown": "{{taxName, tax:áfa}}: 0 %. Ehhez az országhoz nem ismert normál adókulcs.",
       "gaebBase": "Előbb nyissa meg a hozzá tartozó GAEB X83 költségvetési kiírást.",
       "gaebHelp": "Német költségvetési kiírás importálása; az X84 árakhoz a hozzá tartozó X83 fájl szükséges.",
       "xmlHelp": "Olasz és cseh költségvetések, a forrásfájl megtartásával az exporthoz.",

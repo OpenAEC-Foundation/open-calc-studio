@@ -478,7 +478,7 @@
     "countryNone": "Inte angivet",
     "countrySearch": "Skriv ett land",
     "countryNoMatch": "Inget land hittades",
-    "countryNoTax": "Ingen känd nationell {{taxName, tax:moms}}sats för {{country}}: {{taxName, tax:moms}}raderna förblir oförändrade. Prisbiblioteket och valutan följer däremot landet.",
+    "countryNoTax": "Ingen känd nationell {{taxName, tax:moms}}sats för {{country}}. Fyll i procentsatsen själv.",
     "yourCompany": "Ditt företag",
     "companyStreet": "Adress",
     "companyPostalCode": "Postnummer",
@@ -1044,6 +1044,9 @@
       "vatBasis": "{{taxName, tax:Moms}}underlag"
     },
     "import": {
+      "tailMarkups": "Filen har inga påslag. De har lagts till med 0 %.",
+      "tailTax": "{{taxName, tax:moms}}: {{rate}} % har lagts till. Sätt den till 0 om den redan ingår i priserna.",
+      "tailTaxUnknown": "{{taxName, tax:moms}}: 0 %. Ingen normalskattesats är känd för det här landet.",
       "gaebBase": "Öppna först den matchande GAEB X83-mängdförteckningen.",
       "gaebHelp": "Importera en tysk mängdförteckning; X84-priser kräver den matchande X83-filen.",
       "xmlHelp": "Italienska och tjeckiska kalkyler, med källfilen bevarad för export.",

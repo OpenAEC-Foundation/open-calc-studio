@@ -478,7 +478,7 @@
     "countryNone": "Sin definir",
     "countrySearch": "Escriba un país",
     "countryNoMatch": "No se encontró ningún país",
-    "countryNoTax": "No se conoce ningún tipo de {{taxName, tax:IVA}} nacional para {{country}}: las filas de {{taxName, tax:IVA}} se quedan como están. La biblioteca de precios y la moneda sí siguen al país.",
+    "countryNoTax": "No se conoce ningún tipo de {{taxName, tax:IVA}} nacional para {{country}}. Introduzca usted el porcentaje.",
     "yourCompany": "Su empresa",
     "companyStreet": "Dirección",
     "companyPostalCode": "Código postal",
@@ -1145,6 +1145,9 @@
       "vatBasis": "Base del {{taxName, tax:IVA}}"
     },
     "import": {
+      "tailMarkups": "Este archivo no tiene recargos. Se han añadido al 0 %.",
+      "tailTax": "{{taxName, tax:IVA}}: se ha añadido el {{rate}} %. Póngalo a 0 si los precios ya lo incluyen.",
+      "tailTaxUnknown": "{{taxName, tax:IVA}}: 0 %. No se conoce un tipo general para este país.",
       "gaebBase": "Abra primero el estado de mediciones GAEB X83 correspondiente.",
       "gaebHelp": "Importe un estado de mediciones alemán; los precios X84 requieren el archivo X83 correspondiente.",
       "xmlHelp": "Presupuestos italianos y checos, conservando el archivo de origen para la exportación.",

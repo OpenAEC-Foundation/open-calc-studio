@@ -478,7 +478,7 @@
     "countryNone": "Belum diatur",
     "countrySearch": "Ketik nama negara",
     "countryNoMatch": "Negara tidak ditemukan",
-    "countryNoTax": "Tidak ada tarif {{taxName, tax:PPN}} nasional yang diketahui untuk {{country}}: baris {{taxName, tax:PPN}} tetap seperti apa adanya. Pustaka harga dan mata uang tetap mengikuti negara.",
+    "countryNoTax": "Tidak ada tarif {{taxName, tax:PPN}} nasional yang diketahui untuk {{country}}. Isi sendiri persentasenya.",
     "yourCompany": "Perusahaan Anda",
     "companyStreet": "Alamat",
     "companyPostalCode": "Kode pos",
@@ -1044,6 +1044,9 @@
       "vatBasis": "Dasar {{taxName, tax:PPN}}"
     },
     "import": {
+      "tailMarkups": "Berkas ini tidak memiliki markup. Markup ditambahkan dengan 0 %.",
+      "tailTax": "{{taxName, tax:PPN}}: {{rate}} % ditambahkan. Ubah menjadi 0 jika harga sudah mencakupnya.",
+      "tailTaxUnknown": "{{taxName, tax:PPN}}: 0 %. Tarif standar untuk negara ini tidak diketahui.",
       "gaebBase": "Buka daftar kuantitas GAEB X83 yang sesuai terlebih dahulu.",
       "gaebHelp": "Impor daftar kuantitas Jerman; harga X84 memerlukan berkas X83 yang sesuai.",
       "xmlHelp": "Anggaran Italia dan Ceko, dengan mempertahankan berkas sumber untuk ekspor.",

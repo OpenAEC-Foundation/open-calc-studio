@@ -478,7 +478,7 @@
     "countryNone": "Ikke angivet",
     "countrySearch": "Skriv et land",
     "countryNoMatch": "Intet land fundet",
-    "countryNoTax": "Ingen kendt national {{taxName, tax:moms}}sats for {{country}}: {{taxName, tax:moms}}rækkerne forbliver uændrede. Prisbiblioteket og valutaen følger dog landet.",
+    "countryNoTax": "Ingen kendt national {{taxName, tax:moms}}sats for {{country}}. Angiv selv procentsatsen.",
     "yourCompany": "Din virksomhed",
     "companyStreet": "Adresse",
     "companyPostalCode": "Postnummer",
@@ -1044,6 +1044,9 @@
       "vatBasis": "{{taxName, tax:Moms}}grundlag"
     },
     "import": {
+      "tailMarkups": "Filen har ingen tillæg. De er tilføjet med 0 %.",
+      "tailTax": "{{taxName, tax:moms}}: {{rate}} % tilføjet. Sæt den til 0, hvis den allerede er med i priserne.",
+      "tailTaxUnknown": "{{taxName, tax:moms}}: 0 %. Der kendes ingen standardsats for dette land.",
       "gaebBase": "Åbn først den tilhørende GAEB X83-tilbudsliste.",
       "gaebHelp": "Importér en tysk tilbudsliste; X84-priser kræver den tilhørende X83-fil.",
       "xmlHelp": "Italienske og tjekkiske budgetter; kildefilen bevares til eksport.",

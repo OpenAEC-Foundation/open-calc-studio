@@ -480,7 +480,7 @@
     "countryNone": "Nie ustawiono",
     "countrySearch": "Wpisz kraj",
     "countryNoMatch": "Nie znaleziono kraju",
-    "countryNoTax": "Brak znanej krajowej stawki {{taxName, tax:VAT}} dla kraju {{country}}: wiersze {{taxName, tax:VAT}} pozostają bez zmian. Biblioteka cen i waluta są jednak dostosowywane do kraju.",
+    "countryNoTax": "Brak znanej krajowej stawki {{taxName, tax:VAT}} dla kraju {{country}}. Wpisz procent samodzielnie.",
     "yourCompany": "Twoja firma",
     "companyStreet": "Adres",
     "companyPostalCode": "Kod pocztowy",
@@ -1046,6 +1046,9 @@
       "vatBasis": "Podstawa {{taxName, tax:VAT}}"
     },
     "import": {
+      "tailMarkups": "Ten plik nie zawiera narzutów. Dodano je ze stawką 0 %.",
+      "tailTax": "{{taxName, tax:VAT}}: dodano {{rate}} %. Ustaw 0, jeśli ceny już go zawierają.",
+      "tailTaxUnknown": "{{taxName, tax:VAT}}: 0 %. Dla tego kraju nie jest znana stawka podstawowa.",
       "gaebBase": "Najpierw otwórz pasujący przedmiar GAEB X83.",
       "gaebHelp": "Importuj niemiecki przedmiar robót; ceny X84 wymagają pasującego pliku X83.",
       "xmlHelp": "Kosztorysy włoskie i czeskie, z zachowaniem pliku źródłowego do eksportu.",

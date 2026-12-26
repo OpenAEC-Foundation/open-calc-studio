@@ -133,6 +133,19 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 - **Opslag toevoegen kan altijd** (#330): ook in een begroting zonder
   opslagregels, zoals na sommige imports, staat nu **+ Opslag toevoegen**. De
   regels voor btw en afronding komen er dan meteen bij.
+- **Elke import heeft opslagen en btw** (vervolg op #330): bevat een bestand geen
+  opslagen, zoals Excel, CUF, RAW, ÖNORM of XPWE, dan staan ze er na het openen
+  op 0 %, met btw en afronding. Het totaal exclusief btw en de valuta blijven die
+  van het bestand. De importmelding noemt wat erbij kwam; zitten de prijzen al
+  inclusief btw, zet de btw dan op 0. De MCP-server doet hetzelfde: het totaal
+  inclusief btw (`grandTotal`) van een geïmporteerd bestand kan daardoor hoger zijn.
+  - Een DNC-bestand rekent nu met de percentages die erin staan.
+  - Een WpCalc-bestand zonder opslagen krijgt 0 % in plaats van Nederlandse percentages.
+  - Een nieuwe begroting in een land zonder bekend btw-tarief (VS, Canada, India en
+    landen die niet in de tabel staan) begint met 0 % btw in plaats van 21 %. Kies je
+    zo'n land in een bestaande begroting, dan gaat de btw ook naar 0 %, met de vraag
+    het percentage zelf in te vullen. Een zelf ingevuld percentage wijzigt niet zonder
+    te vragen.
 - **Afdrukken:** tekens als `<` en `"` in Nr., Verrekenbaar en Tariefgroep komen als
   gewone tekst op papier.
 - **Desktop:** de app start zonder script van de website.

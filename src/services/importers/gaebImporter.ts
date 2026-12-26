@@ -133,6 +133,7 @@ export function importGaeb(xml: string, fileName?: string): ImportResult {
       ...(gaebSource ? { gaebSource } : {}),
     },
     items: [...builder.items, ...importedTail('DE')],
+    tailAdded: true,
     warnings, format: 'gaeb',
   };
 }

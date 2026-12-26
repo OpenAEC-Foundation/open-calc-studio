@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getStaartBreakdown, recalculateItems } from '@/services/calculation/calculator';
 import { classifyWpCalcStaartLabel, importWpCalcFile, wpcalcCurrency } from '@/services/importers/wpcalcImporter';
+import { completeTail } from '@/services/project/importedTail';
 
 // Knownbug 88: de klassieke WpCalc-staart (UKK/AK/W&R) kwam op verzonnen
 // percentages binnen. En (voormalig issue #75): de valuta uit het bestand.
@@ -100,13 +101,17 @@ describe('knownbug 88: WpCalc-import van de klassieke staart', () => {
     expect(schedule.winstRisico).toBe(6);
   });
 
-  it('een bestand zonder staarttabel krijgt de standaardstaart van een nieuwe begroting', () => {
+  // Was: de Nederlandse percentages van een nieuwe begroting. Dan kwam er een hoger totaal uit dan in het bestand staat.
+  it('een bestand zonder staarttabel opent met de opslagen op 0 %', () => {
     mdb.tables = { data: dataRows };
-    const { items } = importWpCalcFile(new ArrayBuffer(8));
+    const result = importWpCalcFile(new ArrayBuffer(8));
+    expect(staartOf(result.items)).toEqual({});
+    const { items } = completeTail({ ...result, format: 'wpcalc' }, 'BE', 'nl');
     expect(staartOf(items)).toEqual({
-      staart_ak_oa: 9, staart_abk: 6, staart_garanties: 2, staart_wvpm: 2, staart_risico: 3,
-      staart_winst: 5, staart_verzekering: 0.5, staart_btw_laag: 9, staart_btw: 21, staart_afronding: null,
+      staart_ak_oa: 0, staart_abk: 0, staart_garanties: 0, staart_wvpm: 0, staart_risico: 0,
+      staart_winst: 0, staart_verzekering: 0, staart_btw_laag: 9, staart_btw: 21, staart_afronding: null,
     });
+    expect(getStaartBreakdown(recalculateItems(items)).aanneemsomExcl).toBe(1000);
   });
 
   it('herkent de labels', () => {

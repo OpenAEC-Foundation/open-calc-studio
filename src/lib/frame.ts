@@ -1,5 +1,5 @@
 // Each document runs this entry in its own JavaScript realm.
-import { mount, useOpenCalcStore, openImportResult, openProjectJson } from './index';
+import { mount, useOpenCalcStore, openImportResult, openProjectJson, prepareImport } from './index';
 import type { ImportResult } from './importers';
 import type { MountedOpenCalcStudio } from './index';
 const protocol = 'open-calc-studio/v1';
@@ -41,7 +41,7 @@ window.addEventListener('message', async (event) => {
         // A whole project, including what other software put in an .ifcx (#235).
         openProjectJson(new TextDecoder('utf-8', { ignoreBOM: true }).decode(data), fileName, null, (report) => { result = report; });
       } else {
-        result = await importBudget(data, fileName);
+        result = prepareImport(await importBudget(data, fileName));
         openImportResult(result, fileName);
       }
       // The host gets the warnings and, for spreadsheets, which values came from formulas (#88).
