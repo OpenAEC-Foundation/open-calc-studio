@@ -1698,5 +1698,11 @@
     "undo": "Målebok: desimaler"
   },
   "downloadExtract": "Last ned utdrag (OpenAEC IFCX)",
-  "downloadExtractHint": "Bare de prissatte postene med direkte kostnader, for andre programmer. Lagre som .ifcx for hele prosjektet."
+  "downloadExtractHint": "Bare de prissatte postene med direkte kostnader, for andre programmer. Lagre som .ifcx for hele prosjektet.",
+  "updateNotice": {
+    "button": "Oppdater til {{version}}",
+    "title": "Versjon {{version}} er tilgjengelig",
+    "body": "Du bruker versjon {{current}}. Last ned den nye versjonen og installer den over denne. Kalkylene dine blir liggende der de er.",
+    "installer": "Hvis du bruker OpenAEC Installer, kan du også oppdatere der."
+  }
 }

@@ -1699,5 +1699,11 @@
     "undo": "Mediciones: decimales"
   },
   "downloadExtract": "Descargar extracto (OpenAEC IFCX)",
-  "downloadExtractHint": "Solo las partidas con precio y sus costes directos, para otros programas. Guarde como .ifcx para el proyecto completo."
+  "downloadExtractHint": "Solo las partidas con precio y sus costes directos, para otros programas. Guarde como .ifcx para el proyecto completo.",
+  "updateNotice": {
+    "button": "Actualizar a {{version}}",
+    "title": "La versión {{version}} está disponible",
+    "body": "Está usando la versión {{current}}. Descargue la nueva versión e instálela encima de esta. Sus presupuestos se quedan donde están.",
+    "installer": "Si usa OpenAEC Installer, también puede actualizar desde allí."
+  }
 }

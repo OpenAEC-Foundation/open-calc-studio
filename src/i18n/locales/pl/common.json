@@ -1704,5 +1704,11 @@
     "undo": "Przedmiar: miejsca po przecinku"
   },
   "downloadExtract": "Pobierz wyciąg (OpenAEC IFCX)",
-  "downloadExtractHint": "Tylko wycenione pozycje z kosztami bezpośrednimi, dla innych programów. Aby zachować cały projekt, zapisz jako .ifcx."
+  "downloadExtractHint": "Tylko wycenione pozycje z kosztami bezpośrednimi, dla innych programów. Aby zachować cały projekt, zapisz jako .ifcx.",
+  "updateNotice": {
+    "button": "Aktualizuj do {{version}}",
+    "title": "Dostępna jest wersja {{version}}",
+    "body": "Używasz wersji {{current}}. Pobierz nową wersję i zainstaluj ją na obecnej. Twoje kosztorysy pozostaną na swoim miejscu.",
+    "installer": "Jeśli używasz OpenAEC Installer, możesz zaktualizować także tam."
+  }
 }

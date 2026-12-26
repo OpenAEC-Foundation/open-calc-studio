@@ -1698,5 +1698,11 @@
     "undo": "Felmérési napló: tizedesjegyek"
   },
   "downloadExtract": "Kivonat letöltése (OpenAEC IFCX)",
-  "downloadExtractHint": "Csak az árazott tételek a közvetlen költségeikkel, más programok számára. A teljes projekthez mentse .ifcx formátumban."
+  "downloadExtractHint": "Csak az árazott tételek a közvetlen költségeikkel, más programok számára. A teljes projekthez mentse .ifcx formátumban.",
+  "updateNotice": {
+    "button": "Frissítés erre: {{version}}",
+    "title": "Elérhető a(z) {{version}} verzió",
+    "body": "Ön a(z) {{current}} verziót használja. Töltse le az új verziót, és telepítse erre rá. A költségvetései a helyükön maradnak.",
+    "installer": "Ha az OpenAEC Installert használja, ott is frissíthet."
+  }
 }

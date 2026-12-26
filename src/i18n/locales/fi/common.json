@@ -1698,5 +1698,11 @@
     "undo": "Määräluettelo: desimaalit"
   },
   "downloadExtract": "Lataa ote (OpenAEC IFCX)",
-  "downloadExtractHint": "Vain hinnoitellut nimikkeet ja niiden välittömät kustannukset muita ohjelmia varten. Tallenna koko projekti .ifcx-muodossa."
+  "downloadExtractHint": "Vain hinnoitellut nimikkeet ja niiden välittömät kustannukset muita ohjelmia varten. Tallenna koko projekti .ifcx-muodossa.",
+  "updateNotice": {
+    "button": "Päivitä versioon {{version}}",
+    "title": "Versio {{version}} on saatavilla",
+    "body": "Käytössäsi on versio {{current}}. Lataa uusi versio ja asenna se tämän päälle. Kustannusarviosi pysyvät paikoillaan.",
+    "installer": "Jos käytät OpenAEC Installeria, voit päivittää myös siellä."
+  }
 }

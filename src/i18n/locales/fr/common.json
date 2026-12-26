@@ -1699,5 +1699,11 @@
     "undo": "Métré: décimales"
   },
   "downloadExtract": "Télécharger un extrait (OpenAEC IFCX)",
-  "downloadExtractHint": "Uniquement les postes chiffrés avec leurs coûts directs, pour d’autres programmes. Enregistrez en .ifcx pour le projet complet."
+  "downloadExtractHint": "Uniquement les postes chiffrés avec leurs coûts directs, pour d’autres programmes. Enregistrez en .ifcx pour le projet complet.",
+  "updateNotice": {
+    "button": "Mettre à jour vers {{version}}",
+    "title": "La version {{version}} est disponible",
+    "body": "Vous utilisez la version {{current}}. Téléchargez la nouvelle version et installez-la par-dessus celle-ci. Vos devis restent où ils sont.",
+    "installer": "Si vous utilisez l’OpenAEC Installer, vous pouvez aussi y faire la mise à jour."
+  }
 }

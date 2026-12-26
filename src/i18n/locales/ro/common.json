@@ -1701,5 +1701,11 @@
     "undo": "Antemăsurătoare: zecimale"
   },
   "downloadExtract": "Descarcă extras (OpenAEC IFCX)",
-  "downloadExtractHint": "Doar articolele cu preț și costurile lor directe, pentru alte programe. Salvați ca .ifcx pentru întregul proiect."
+  "downloadExtractHint": "Doar articolele cu preț și costurile lor directe, pentru alte programe. Salvați ca .ifcx pentru întregul proiect.",
+  "updateNotice": {
+    "button": "Actualizare la {{version}}",
+    "title": "Versiunea {{version}} este disponibilă",
+    "body": "Folosiți versiunea {{current}}. Descărcați versiunea nouă și instalați-o peste aceasta. Devizele dvs. rămân unde sunt.",
+    "installer": "Dacă folosiți OpenAEC Installer, puteți actualiza și de acolo."
+  }
 }

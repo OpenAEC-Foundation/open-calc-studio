@@ -1699,5 +1699,11 @@
     "undo": "Libretto delle misure: decimali"
   },
   "downloadExtract": "Scarica estratto (OpenAEC IFCX)",
-  "downloadExtractHint": "Solo le voci con prezzo e i loro costi diretti, per altri programmi. Salva come .ifcx per l’intero progetto."
+  "downloadExtractHint": "Solo le voci con prezzo e i loro costi diretti, per altri programmi. Salva come .ifcx per l’intero progetto.",
+  "updateNotice": {
+    "button": "Aggiorna alla {{version}}",
+    "title": "È disponibile la versione {{version}}",
+    "body": "Stai usando la versione {{current}}. Scarica la nuova versione e installala sopra questa. I tuoi preventivi restano dove sono.",
+    "installer": "Se usi OpenAEC Installer, puoi aggiornare anche da lì."
+  }
 }

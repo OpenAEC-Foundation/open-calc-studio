@@ -1698,5 +1698,11 @@
     "undo": "Metraj cetveli: ondalık basamak"
   },
   "downloadExtract": "Özeti indir (OpenAEC IFCX)",
-  "downloadExtractHint": "Yalnızca fiyatlandırılmış pozlar ve doğrudan maliyetleri, diğer programlar için. Projenin tamamı için .ifcx olarak kaydedin."
+  "downloadExtractHint": "Yalnızca fiyatlandırılmış pozlar ve doğrudan maliyetleri, diğer programlar için. Projenin tamamı için .ifcx olarak kaydedin.",
+  "updateNotice": {
+    "button": "{{version}} sürümüne güncelle",
+    "title": "{{version}} sürümü kullanılabilir",
+    "body": "{{current}} sürümünü kullanıyorsunuz. Yeni sürümü indirip bunun üzerine kurun. Keşifleriniz olduğu yerde kalır.",
+    "installer": "OpenAEC Installer kullanıyorsanız oradan da güncelleyebilirsiniz."
+  }
 }

@@ -1698,5 +1698,11 @@
     "undo": "Measurement sheet: decimal places"
   },
   "downloadExtract": "Download extract (OpenAEC IFCX)",
-  "downloadExtractHint": "Only the priced items with their direct costs, for other programs. Save as .ifcx for the whole project."
+  "downloadExtractHint": "Only the priced items with their direct costs, for other programs. Save as .ifcx for the whole project.",
+  "updateNotice": {
+    "button": "Update to {{version}}",
+    "title": "Version {{version}} is available",
+    "body": "You are using version {{current}}. Download the new version and install it over this one. Your estimates stay where they are.",
+    "installer": "If you use the OpenAEC Installer, you can also update there."
+  }
 }

@@ -1698,5 +1698,11 @@
     "undo": "Kitabu cha vipimo: nafasi za desimali"
   },
   "downloadExtract": "Pakua dondoo (OpenAEC IFCX)",
-  "downloadExtractHint": "Vipengee vyenye bei pekee na gharama zake za moja kwa moja, kwa programu nyingine. Hifadhi kama .ifcx kwa mradi mzima."
+  "downloadExtractHint": "Vipengee vyenye bei pekee na gharama zake za moja kwa moja, kwa programu nyingine. Hifadhi kama .ifcx kwa mradi mzima.",
+  "updateNotice": {
+    "button": "Sasisha hadi {{version}}",
+    "title": "Toleo {{version}} linapatikana",
+    "body": "Unatumia toleo {{current}}. Pakua toleo jipya na ulisakinishe juu ya hili. Makadirio yako yanabaki yalipo.",
+    "installer": "Ukitumia OpenAEC Installer, unaweza pia kusasisha huko."
+  }
 }
