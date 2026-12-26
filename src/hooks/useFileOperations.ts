@@ -8,7 +8,7 @@ import { documentChangedSince, serializeDocument } from '@/services/file/documen
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { openImportResult, openProjectJson } from '@/services/file/openProject';
-import { fileNameFromPath, isImportCancelled, isNativeSavePath, openDesktopFile, saveDocumentTo, toIfcCalcPath } from '@/services/file/desktopFiles';
+import { fileNameFromPath, isImportCancelled, isNativeSavePath, openDesktopFile, saveDocumentTo, toIfcCalcPath, toSavePath } from '@/services/file/desktopFiles';
 import { addRecentFile } from '@/services/file/recentFiles';
 import {
   isTauriEnvironment,
@@ -103,8 +103,8 @@ export function useFileOperations() {
     } else if (isTauriEnvironment()) {
       // Geen (native) pad — bv. een import uit .xls/.xtb: NOOIT het
       // bronbestand overschrijven met OCS-JSON, maar Opslaan-als tonen
-      // met .ifcCalc als standaard.
-      const defaultPath = toIfcCalcPath(doc.filePath, doc.fileName);
+      // met .ifcx als standaard.
+      const defaultPath = toSavePath(doc);
       try {
         const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }), doc.filePath);
         if (savedPath) {
@@ -136,10 +136,8 @@ export function useFileOperations() {
     // Zelfde serialisatie als de controle op wijzigingen: met de aanmaakdatum
     // van het bestand en het actieve spreadsheet (knownbugs 110, 111).
     const json = serializeDocument(state, doc);
-    // Prefer the active tab's folder + filename, but always with .ifcCalc als
-    // standaardformaat — ook als het document uit een import (.xls/.xtb/…)
-    // komt. Opslaan-als schrijft immers altijd het native OCS-formaat.
-    const defaultPath = toIfcCalcPath(doc.filePath, doc.fileName);
+    // The folder and name of the active tab, and the format it has already; a new estimate becomes .ifcx.
+    const defaultPath = toSavePath(doc);
 
     if (getSiteHost()) {
       try { await saveHostedFile(activeId, true); } catch (err) { await showError(`Failed to save: ${err instanceof Error ? err.message : JSON.stringify(err)}`); }
@@ -219,12 +217,12 @@ export function useFileOperations() {
     if (!showSaveFilePicker) return false;
     const native = { description: 'Open Calc Studio', accept: { 'application/json': ['.ifcCalc'] } };
     const ifcx = { description: 'IFCX (IFC5)', accept: { 'application/json': ['.ifcx'] } };
-    const suggested = toIfcCalcPath(null, doc.fileName);
+    const suggested = toSavePath({ ...doc, filePath: null });
     let chosen: BrowserFile;
     try {
       chosen = await showSaveFilePicker.call(window, {
-        suggestedName: doc.openedAsIfcx ? suggested.replace(/\.ifcCalc$/, '.ifcx') : suggested,
-        types: doc.openedAsIfcx ? [ifcx, native] : [native, ifcx],
+        suggestedName: suggested,
+        types: isIfcxPath(suggested) ? [ifcx, native] : [native, ifcx],
       });
     } catch (err) {
       // Cancelled: nothing is saved. Any other reason, such as a page inside another site: download it.
@@ -236,7 +234,7 @@ export function useFileOperations() {
       await stream.write(file.content);
       await stream.close();
       updateDocument(doc.id, {
-        fileName: fileNameFromPath(chosen.name), ifcxSource: file.ifcxSource, openedAsIfcx: isIfcxPath(chosen.name) || undefined,
+        fileName: fileNameFromPath(chosen.name), ifcxSource: file.ifcxSource, openedAsIfcx: isIfcxPath(chosen.name),
         isModified: documentChangedSince(useAppStore.getState(), doc.id, json),
       });
     } catch (err) {
@@ -247,9 +245,9 @@ export function useFileOperations() {
 
   /** Opslaan in de browser: het bestand downloaden. */
   async function browserDownload(json: string, doc: DocumentTab) {
-    // Een begroting uit een .ifcx gaat weer als .ifcx terug, met alles wat andere software erin zette (#235).
+    // Een .ifcx, met alles wat andere software erin zette, tenzij de begroting uit een .ifcCalc komt (#235).
     const native = toIfcCalcPath(null, doc.fileName || 'begroting');
-    let name = doc.openedAsIfcx ? native.replace(/\.ifcCalc$/, '.ifcx') : native;
+    let name = toSavePath({ ...doc, filePath: null });
     let file: ReturnType<typeof fileToWrite>;
     try { file = fileToWrite(name, withIfcxSource(json, doc.ifcxSource)); }
     catch (err) {

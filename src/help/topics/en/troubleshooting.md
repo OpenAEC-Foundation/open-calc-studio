@@ -42,7 +42,7 @@ Something does not work the way you expect? Look for your problem below. Still s
 
 **Saving gives an error that the file is read-only.** Use **File › Save As** and save it under another name or in another folder.
 
-**Save asks for a file name, although the estimate has one.** The estimate came from an imported file. The program never overwrites that file and asks for a new `.ifcCalc` file instead.
+**Save asks for a file name, although the estimate has one.** The estimate came from an imported file. The program never overwrites that file and asks for a new `.ifcx` file instead.
 
 **A recent file does not open.** It was moved, renamed or deleted. Open it with **File › Open** from its new place.
 

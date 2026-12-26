@@ -145,7 +145,7 @@ The line total appears in the **Total** column, and it adds up into the estimate
 1. Press `Ctrl+S`, or click **Save** above the grid.
 2. Because the estimate is new, the program asks where to save it. Choose a folder and a name and confirm.
 
-The estimate is saved as an `.ifcCalc` file. See [Save, open and recover](#save-open-and-recover).
+A new estimate is saved as an `.ifcx` file. See [Save, open and recover](#save-open-and-recover).
 
 ### Next steps
 
@@ -614,7 +614,7 @@ Use this example to follow a measured quantity through to its direct cost. Start
 4. Add *East wall*: count `1`, length `6`, height `3`: `18`.
 5. Add *Door opening*: count `-1`, length `1`, height `2`: `-2`. The estimate item's quantity becomes `12 + 18 − 2 = 28 m²`. Empty dimensions are skipped; an explicit zero participates in the multiplication.
 6. Add a calculation line under the item with count `28` and resource price `5`, leaving production norm and labour price empty. Its direct cost is `140`. The parent quantity does not multiply the child amount again: the item sums its children and divides that amount by its quantity to show a unit price. These numbers illustrate the calculation, not market prices.
-7. Expand the grid's total row to inspect markups, rounding and VAT. Choose **Reports › Measurements** to report measurement lines. Save the native `.ifcCalc` file to retain editable measurements and links.
+7. Expand the grid's total row to inspect markups, rounding and VAT. Choose **Reports › Measurements** to report measurement lines. Save the estimate to retain editable measurements and links.
 
 Child resources with the same count as the item scale along when the
 measurement lines change; they show an **↑** in the quantity cell. An `=` in a
@@ -953,11 +953,11 @@ The header above the grid shows whether the estimate is saved: **Unsaved changes
 
 ### The file type
 
-Estimates are saved as `.ifcCalc` files. **Open** also reads `.ifcx` and older `.ocs` files, plus the import formats.
+A new estimate is saved as an `.ifcx` file. An estimate that is an `.ifcCalc` file already stays one. With **Save as** you choose between the two file types. **Open** also reads older `.ocs` files, plus the import formats.
 
-To pass the estimate on to other OpenAEC programs, use **Save as** and choose the file type **IFCX (IFC5)** (`.ifcx`). It holds the whole project, and the program opens it again with everything in it. If another program put something in that file, **Save** keeps it: the program only changes what you changed. If an `.ifcx` file from another program holds no estimate yet, a message says so and your estimate is saved next to the rest in the same file. In **Recent files**, an `.ifcx` file shows the version of its IFCX schema; the version the program itself uses is under **File › About**. If a file was made with a newer version, the program first asks whether you still want to open it.
+Other OpenAEC programs read `.ifcx` too; the file type is called **IFCX (IFC5)**. It holds the whole project, and the program opens it again with everything in it. If another program put something in that file, **Save** keeps it: the program only changes what you changed. If an `.ifcx` file from another program holds no estimate yet, a message says so and your estimate is saved next to the rest in the same file. In **Recent files**, an `.ifcx` file shows the version of its IFCX schema; the version the program itself uses is under **File › About**. If a file was made with a newer version, the program first asks whether you still want to open it.
 
-An estimate that came from another file, such as Excel or an exchange format, is never written back into that file. **Save** then asks for a new name and saves an `.ifcCalc` file.
+An estimate that came from another file, such as Excel or an exchange format, is never written back into that file. **Save** then asks for a new name and saves an `.ifcx` file.
 
 ### Opening and recent files
 
@@ -1755,7 +1755,7 @@ Something does not work the way you expect? Look for your problem below. Still s
 
 **Saving gives an error that the file is read-only.** Use **File › Save As** and save it under another name or in another folder.
 
-**Save asks for a file name, although the estimate has one.** The estimate came from an imported file. The program never overwrites that file and asks for a new `.ifcCalc` file instead.
+**Save asks for a file name, although the estimate has one.** The estimate came from an imported file. The program never overwrites that file and asks for a new `.ifcx` file instead.
 
 **A recent file does not open.** It was moved, renamed or deleted. Open it with **File › Open** from its new place.
 

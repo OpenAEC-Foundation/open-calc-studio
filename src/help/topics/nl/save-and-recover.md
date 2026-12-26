@@ -2,7 +2,7 @@
 title: Opslaan, openen en herstellen
 section: files
 order: 10
-keywords: opslaan, opslaan als, openen, bestand, bestandstype, ifcCalc, recent, reservekopie, back-up, bak, vastgelopen, crash, herstel, kwijt, niet opgeslagen, sluiten
+keywords: opslaan, opslaan als, openen, bestand, bestandstype, ifcCalc, ifcx, recent, reservekopie, back-up, bak, vastgelopen, crash, herstel, kwijt, niet opgeslagen, sluiten
 ---
 
 Op deze pagina lees je hoe je begroting wordt bewaard, hoe je hem weer opent en wat het programma doet om je werk te beschermen.
@@ -18,11 +18,11 @@ Boven het grid zie je of de begroting is opgeslagen: **Niet-opgeslagen wijziging
 
 ## Het bestandstype
 
-Begrotingen worden opgeslagen als `.ifcCalc`-bestand. **Openen** leest ook `.ifcx` en oudere `.ocs`-bestanden, plus de importformaten.
+Een nieuwe begroting wordt opgeslagen als `.ifcx`-bestand. Een begroting die al als `.ifcCalc` op je computer staat, blijft een `.ifcCalc`. Met **Opslaan als** kies je zelf een van beide bestandstypen. **Openen** leest ook oudere `.ocs`-bestanden, plus de importformaten.
 
-Wil je de begroting doorgeven aan andere OpenAEC-programma's, sla dan met **Opslaan als** op als `.ifcx`: kies het bestandstype **IFCX (IFC5)**. Daarin staat het hele project, en het programma opent het weer met alles erin. Heeft een ander programma iets in dat bestand gezet, dan blijft dat bij **Opslaan** staan: het programma verandert alleen wat jij veranderde. Staat er in een `.ifcx` van een ander programma nog geen begroting, dan krijg je daar een melding van en komt jouw begroting naast de rest in hetzelfde bestand. Bij **Recente bestanden** staat achter een `.ifcx`-bestand de versie van het IFCX-schema; de versie die het programma zelf gebruikt staat onder **Bestand › Over**. Is een bestand met een nieuwere versie gemaakt, dan vraagt het programma eerst of je het toch wilt openen.
+Ook andere OpenAEC-programma's lezen `.ifcx`; het bestandstype heet **IFCX (IFC5)**. Daarin staat het hele project, en het programma opent het weer met alles erin. Heeft een ander programma iets in dat bestand gezet, dan blijft dat bij **Opslaan** staan: het programma verandert alleen wat jij veranderde. Staat er in een `.ifcx` van een ander programma nog geen begroting, dan krijg je daar een melding van en komt jouw begroting naast de rest in hetzelfde bestand. Bij **Recente bestanden** staat achter een `.ifcx`-bestand de versie van het IFCX-schema; de versie die het programma zelf gebruikt staat onder **Bestand › Over**. Is een bestand met een nieuwere versie gemaakt, dan vraagt het programma eerst of je het toch wilt openen.
 
-Komt een begroting uit een ander bestand, zoals Excel of een uitwisselformaat, dan schrijft het programma nooit terug in dat bestand. **Opslaan** vraagt dan om een nieuwe naam en bewaart een `.ifcCalc`-bestand.
+Komt een begroting uit een ander bestand, zoals Excel of een uitwisselformaat, dan schrijft het programma nooit terug in dat bestand. **Opslaan** vraagt dan om een nieuwe naam en bewaart een `.ifcx`-bestand.
 
 ## Openen en recente bestanden
 

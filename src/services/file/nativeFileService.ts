@@ -8,6 +8,8 @@ import { fileToSave } from '@/services/ifcx/sharedSave';
  */
 
 const IFCX_FILTER = { name: 'IFCX (IFC5)', extensions: ['ifcx'] };
+/** Save as: one extension per file type, so choosing the type changes the name too. */
+const IFCCALC_FILTER = { name: 'Open Calc Studio', extensions: ['ifcCalc'] };
 const OCS_FILTER = { name: 'Open Calc Studio', extensions: ['ifcCalc', 'ifcx', 'ocs'] };
 const JSON_FILTER = { name: 'JSON', extensions: ['json'] };
 const ALL_SUPPORTED_FILTER = { name: 'Alle ondersteunde bestanden', extensions: ['ifcCalc', 'ifcx', 'ocs', 'json', 'calc', 'mdb', 'xtb', 'xls', 'xlsx', 'csv', 'rsx', 'dnc', 'bc3', 'onlv', 'onlb', 'x81', 'x82', 'x83', 'x84', 'x86', 'x87', 'ifc'] };
@@ -146,14 +148,14 @@ async function textOnDisk(path: string): Promise<string | undefined> {
 /**
  * Show native save dialog and write content. Returns saved path or null if cancelled.
  * `defaultPath` is a full path or a bare file name, with its extension (see
- * `toIfcCalcPath`): nothing is added to it here. `onSaved` gets the IFCX file to keep with the document.
+ * `toSavePath`): nothing is added to it here. `onSaved` gets the IFCX file to keep with the document.
  * `openedPath` is the file the document is from: what someone else saved in that one counts (#250).
  */
 export async function saveFileAsNative(content: string, defaultPath: string, onSaved?: (source: IfcxSource | undefined) => void, openedPath?: string | null): Promise<string | null> {
   await loadTauriApis();
   if (!_dialog || !_fs) return null;
   const filePath = await _dialog.save({
-    filters: [OCS_FILTER, IFCX_FILTER],
+    filters: isIfcxPath(defaultPath) ? [IFCX_FILTER, IFCCALC_FILTER] : [IFCCALC_FILTER, IFCX_FILTER],
     defaultPath: nativeDialogDefaultPath(defaultPath),
   });
   if (!filePath) return null;

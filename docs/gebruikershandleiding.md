@@ -143,7 +143,7 @@ Het bedrag van de regel staat in de kolom **Totaal** en telt door in de post en 
 1. Druk op `Ctrl+S`, of klik op **Opslaan** boven het grid.
 2. Omdat de begroting nieuw is, vraagt het programma waar je hem wilt bewaren. Kies een map en een naam en bevestig.
 
-De begroting wordt opgeslagen als `.ifcCalc`-bestand. Zie [Opslaan, openen en herstellen](#opslaan-openen-en-herstellen).
+Een nieuwe begroting wordt opgeslagen als `.ifcx`-bestand. Zie [Opslaan, openen en herstellen](#opslaan-openen-en-herstellen).
 
 ### Hoe verder
 
@@ -612,7 +612,7 @@ Met dit voorbeeld volg je een gemeten hoeveelheid tot aan de directe kosten. Beg
 4. Voeg *Wand oost* toe met aantal `1`, lengte `6`, hoogte `3`: `18`.
 5. Voeg *Deuropening* toe met aantal `-1`, lengte `1`, hoogte `2`: `-2`. Controleer de som: `12 + 18 − 2 = 28 m²`. De hoeveelheid van de post volgt de meetregels. Een leeg maatvak wordt overgeslagen; een ingevulde nul telt wel mee.
 6. Voeg een rekenregel onder de post toe, met aantal `28` en prijs/middel `5`. Laat norm en loon leeg. Die regel draagt `28 × 5 = € 140` directe kosten bij. De `28` van de post vermenigvuldigt dit niet nogmaals: bij een post met onderliggende regels komt het bedrag uit die regels; de eenheidsprijs is het bedrag gedeeld door de posthoeveelheid. Dit zijn demonstratiewaarden.
-7. Klap onder het raster de totaalregel uit en controleer de stap van directe kosten naar opslagen, afronding en btw. Kies **Rapportage › Afmetingenstaat** voor de meetregels. Bewaar het native `.ifcCalc`-bestand om de regels en koppelingen later te kunnen bewerken.
+7. Klap onder het raster de totaalregel uit en controleer de stap van directe kosten naar opslagen, afronding en btw. Kies **Rapportage › Afmetingenstaat** voor de meetregels. Sla de begroting op om de regels en koppelingen later te kunnen bewerken.
 
 Onderliggende middelen met hetzelfde aantal als de post schalen mee als de
 meetregels veranderen; ze tonen een **↑** in de cel van het aantal. Een `=` in
@@ -954,11 +954,11 @@ Boven het grid zie je of de begroting is opgeslagen: **Niet-opgeslagen wijziging
 
 ### Het bestandstype
 
-Begrotingen worden opgeslagen als `.ifcCalc`-bestand. **Openen** leest ook `.ifcx` en oudere `.ocs`-bestanden, plus de importformaten.
+Een nieuwe begroting wordt opgeslagen als `.ifcx`-bestand. Een begroting die al als `.ifcCalc` op je computer staat, blijft een `.ifcCalc`. Met **Opslaan als** kies je zelf een van beide bestandstypen. **Openen** leest ook oudere `.ocs`-bestanden, plus de importformaten.
 
-Wil je de begroting doorgeven aan andere OpenAEC-programma's, sla dan met **Opslaan als** op als `.ifcx`: kies het bestandstype **IFCX (IFC5)**. Daarin staat het hele project, en het programma opent het weer met alles erin. Heeft een ander programma iets in dat bestand gezet, dan blijft dat bij **Opslaan** staan: het programma verandert alleen wat jij veranderde. Staat er in een `.ifcx` van een ander programma nog geen begroting, dan krijg je daar een melding van en komt jouw begroting naast de rest in hetzelfde bestand. Bij **Recente bestanden** staat achter een `.ifcx`-bestand de versie van het IFCX-schema; de versie die het programma zelf gebruikt staat onder **Bestand › Over**. Is een bestand met een nieuwere versie gemaakt, dan vraagt het programma eerst of je het toch wilt openen.
+Ook andere OpenAEC-programma's lezen `.ifcx`; het bestandstype heet **IFCX (IFC5)**. Daarin staat het hele project, en het programma opent het weer met alles erin. Heeft een ander programma iets in dat bestand gezet, dan blijft dat bij **Opslaan** staan: het programma verandert alleen wat jij veranderde. Staat er in een `.ifcx` van een ander programma nog geen begroting, dan krijg je daar een melding van en komt jouw begroting naast de rest in hetzelfde bestand. Bij **Recente bestanden** staat achter een `.ifcx`-bestand de versie van het IFCX-schema; de versie die het programma zelf gebruikt staat onder **Bestand › Over**. Is een bestand met een nieuwere versie gemaakt, dan vraagt het programma eerst of je het toch wilt openen.
 
-Komt een begroting uit een ander bestand, zoals Excel of een uitwisselformaat, dan schrijft het programma nooit terug in dat bestand. **Opslaan** vraagt dan om een nieuwe naam en bewaart een `.ifcCalc`-bestand.
+Komt een begroting uit een ander bestand, zoals Excel of een uitwisselformaat, dan schrijft het programma nooit terug in dat bestand. **Opslaan** vraagt dan om een nieuwe naam en bewaart een `.ifcx`-bestand.
 
 ### Openen en recente bestanden
 
@@ -1756,7 +1756,7 @@ Werkt iets niet zoals je verwacht? Zoek je probleem hieronder op. Kom je er niet
 
 **Opslaan geeft een foutmelding dat het bestand alleen-lezen is.** Gebruik **Bestand › Opslaan als** en bewaar het onder een andere naam of in een andere map.
 
-**Opslaan vraagt om een bestandsnaam, terwijl de begroting al een naam heeft.** De begroting komt uit een geïmporteerd bestand. Het programma overschrijft dat bestand nooit en vraagt om een nieuw `.ifcCalc`-bestand.
+**Opslaan vraagt om een bestandsnaam, terwijl de begroting al een naam heeft.** De begroting komt uit een geïmporteerd bestand. Het programma overschrijft dat bestand nooit en vraagt om een nieuw `.ifcx`-bestand.
 
 **Een recent bestand gaat niet open.** Het is verplaatst, hernoemd of verwijderd. Open het met **Bestand › Openen** vanaf de nieuwe plek.
 

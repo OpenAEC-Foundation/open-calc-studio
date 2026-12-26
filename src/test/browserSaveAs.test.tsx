@@ -4,6 +4,9 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAppStore } from '@/state/appStore';
 import { useFileOperations } from '@/hooks/useFileOperations';
+import { openProjectJson } from '@/services/file/openProject';
+import { createDefaultSchedule } from '@/data/defaultBudget';
+import { serializeProject } from '@/services/file/fileService';
 import { ifcxToProject } from '@/services/ifcx/readProject';
 
 const store = () => useAppStore.getState();
@@ -40,8 +43,8 @@ describe('Save as on the website', () => {
   it('writes .ifcx when that is chosen, and keeps that type from then on', async () => {
     const { file, show } = picker('Woning v2.ifcx');
     await act(async () => ops.saveFileAs());
-    expect(show.mock.calls[0][0].suggestedName).toBe('Woning.ifcCalc');
-    expect(show.mock.calls[0][0].types.map((type) => Object.values(type.accept)[0][0])).toEqual(['.ifcCalc', '.ifcx']);
+    expect(show.mock.calls[0][0].suggestedName).toBe('Woning.ifcx');
+    expect(show.mock.calls[0][0].types.map((type) => Object.values(type.accept)[0][0])).toEqual(['.ifcx', '.ifcCalc']);
     expect(file.closed).toBe(true);
     expect(ifcxToProject(file.text)).toBeTruthy();
     expect(active()).toMatchObject({ fileName: 'Woning v2', isModified: false, openedAsIfcx: true });
@@ -51,10 +54,18 @@ describe('Save as on the website', () => {
   });
 
   it('writes the own format for .ifcCalc', async () => {
-    const { file } = picker('Woning.ifcCalc');
+    const { file, show } = picker('Woning.ifcCalc');
     await act(async () => ops.saveFileAs());
     expect(JSON.parse(file.text).schedule).toBeTruthy();
-    expect(active().openedAsIfcx).toBeUndefined();
+    await act(async () => ops.saveFileAs());
+    expect(show.mock.calls[1][0].suggestedName).toBe('Woning.ifcCalc');
+  });
+
+  it('keeps .ifcCalc for an estimate that was opened from one', async () => {
+    const { show } = picker('Oud.ifcCalc');
+    openProjectJson(serializeProject(createDefaultSchedule(), []), 'Oud');
+    await act(async () => ops.saveFileAs());
+    expect(show.mock.calls[0][0].suggestedName).toBe('Oud.ifcCalc');
   });
 
   it('saves nothing after Cancel', async () => {

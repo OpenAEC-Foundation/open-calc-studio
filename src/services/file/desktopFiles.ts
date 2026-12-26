@@ -4,7 +4,8 @@ import { documentChangedSince, serializeDocument } from '@/services/file/documen
 import { deserializeProject } from '@/services/file/fileService';
 import { openImportResult, openProjectInStore, openProjectJson, showSharedFile } from '@/services/file/openProject';
 import { readProjectText, saveFileToPath, showError } from '@/services/file/nativeFileService';
-import { withIfcxSource } from '@/services/ifcx/ifcxFile';
+import type { DocumentTab } from '@/types/costModel';
+import { isIfcxPath, withIfcxSource } from '@/services/ifcx/ifcxFile';
 import { ifcxSchemaWarnings } from '@/services/ifcx/schemaOf';
 import type { TabularData } from '@/services/importers/genericTabularImporter';
 import type { ImportResult } from '@/services/importers/types';
@@ -46,11 +47,16 @@ export function isNativeSavePath(filePath: string): boolean {
 }
 
 /**
- * Voorstel-pad voor Opslaan (als): map + bestandsnaam van het document
- * behouden, maar de extensie altijd .ifcCalc — het standaard native formaat.
- * Ook voor documenten die uit een import (.xls/.xtb/…) komen: opslaan
- * schrijft immers altijd het OCS-formaat, nooit het bronformaat.
+ * Voorstel voor Opslaan (als): een nieuwe begroting wordt een `.ifcx` (#235), ook als die uit een import komt
+ * (.xls/.xtb/…): dat bestand blijft zoals het is. Een begroting die al in het eigen formaat staat, houdt dat.
  */
+export function toSavePath({ filePath, fileName, openedAsIfcx }: Pick<DocumentTab, 'filePath' | 'fileName' | 'openedAsIfcx'>): string {
+  const own = filePath && isNativeSavePath(filePath) ? !isIfcxPath(filePath) : openedAsIfcx === false;
+  const path = toIfcCalcPath(filePath, fileName);
+  return own ? path : path.replace(/\.ifcCalc$/, '.ifcx');
+}
+
+/** Map en bestandsnaam van het document, met `.ifcCalc` als extensie. */
 export function toIfcCalcPath(filePath: string | null | undefined, fileName: string | null | undefined): string {
   if (filePath) return filePath.replace(KNOWN_FILE_EXTENSION, '') + '.ifcCalc';
   const base = (fileName || 'begroting').replace(KNOWN_FILE_EXTENSION, '');

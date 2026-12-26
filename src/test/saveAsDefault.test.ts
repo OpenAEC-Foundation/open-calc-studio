@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { toIfcCalcPath, isNativeSavePath } from '@/services/file/desktopFiles';
+import { toIfcCalcPath, isNativeSavePath, toSavePath } from '@/services/file/desktopFiles';
 
 /**
  * Opslaan (als) — .ifcCalc is het standaardformaat, en een geïmporteerd
@@ -19,6 +19,17 @@ describe('Opslaan als → standaard .ifcCalc', () => {
     expect(toIfcCalcPath(null, 'import.xls')).toBe('import.ifcCalc');
     expect(toIfcCalcPath(null, null)).toBe('begroting.ifcCalc');
     expect(toIfcCalcPath(undefined, '')).toBe('begroting.ifcCalc');
+  });
+
+  it('stelt .ifcx voor bij een nieuwe begroting, en houdt het formaat van een bestaande (#235)', () => {
+    const propose = (filePath: string | null, openedAsIfcx?: boolean) => toSavePath({ filePath, fileName: 'Woning', openedAsIfcx });
+    expect(propose(null)).toBe('Woning.ifcx');
+    expect(propose('C:\\a\\bron.xls')).toBe('C:\\a\\bron.ifcx');
+    expect(propose('C:\\a\\b.ifcx')).toBe('C:\\a\\b.ifcx');
+    for (const old of ['ifcCalc', 'ocs', 'json']) expect(propose(`C:\\a\\b.${old}`)).toBe('C:\\a\\b.ifcCalc');
+    // In de browser is er geen pad.
+    expect(propose(null, true)).toBe('Woning.ifcx');
+    expect(propose(null, false)).toBe('Woning.ifcCalc');
   });
 
   it('mappen met punten in de naam breken het pad niet', () => {
