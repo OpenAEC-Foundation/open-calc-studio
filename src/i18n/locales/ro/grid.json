@@ -162,6 +162,7 @@
     "cannotHide": "Această coloană conține informații structurale și nu poate fi ascunsă",
     "showHide": "Afișare / ascundere coloane",
     "showAll": "Afișare toate coloanele",
+    "resetWidths": "Restabilește lățimile implicite",
     "explain": "Explicația coloanei {{name}}"
   },
   "findReplace": {

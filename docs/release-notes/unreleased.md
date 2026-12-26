@@ -16,6 +16,20 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   Backspace opent de cel leeg, en een afgekapte tekst lees je helemaal als je
   hem aanwijst. Nieuwe toetsen: Ctrl+D voert een waarde door naar beneden,
   Alt+pijl omhoog of omlaag verplaatst regels.
+- **Meteen typen in een nieuwe begroting:** na de knop **+** gaat wat je typt naar de
+  tabel. Voorheen bleef de knop actief en maakte Enter nog een begroting.
+- **Een nieuwe begroting wordt een `.ifcx`** (#235): dat stelt Calc voor bij **Opslaan** en
+  **Opslaan als**. Een begroting die al een `.ifcCalc` is, blijft dat. Je kunt altijd zelf
+  kiezen. Dubbelklikken op een `.ifcx` opent Calc. Opslaan in SuperCloud verandert niet.
+- **Opslaan als op de website:** in Chrome en Edge kies je nu zelf de map, de naam en het
+  bestandstype, `.ifcx` of `.ifcCalc`. Andere browsers downloaden het bestand, zoals
+  voorheen.
+- **Kolombreedtes blijven staan:** Calc onthoudt hoe breed je de kolommen maakte. Klik met
+  rechts op een kolomkop en kies **Standaardbreedtes herstellen** om ze terug te zetten.
+- **Melding tijdens importeren:** bij elk bestand zie je nu ook via Importeren dat Calc het bestand leest, net als bij Openen.
+- **BC3-bestand controleren** is overzichtelijker: het totaal in het bestand, het
+  berekende totaal en het verschil staan groot naast elkaar, met daaronder de
+  hoofdstukken en posten.
 - **Eigen recept van een post** (#233): klik met rechts op een post met regels en
   kies **Bewaren als recept…**. Per regel kies je of hij het aantal van de post
   volgt of vast blijft. Zet je het recept in een begroting, dan rekenen de regels
@@ -32,8 +46,8 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   nieuwe begroting mee. Projectgegevens en koppelingen gaan niet mee.
 - **Met twee mensen in hetzelfde `.ifcx`-bestand** (#250): sloeg een collega het
   bestand op terwijl jij het open had, dan blijven bij Opslaan die
-  wijzigingen en die van jou allebei staan. Calc meldt dat; open het bestand opnieuw
-  om die van je collega te zien. Veranderden jullie allebei hetzelfde, dan slaat Calc
+  wijzigingen en die van jou allebei staan. Die van je collega zie je meteen op je
+  scherm, met een melding welke regels anders zijn. Ongedaan maken begint dan opnieuw. Veranderden jullie allebei hetzelfde, dan slaat Calc
   niets op, noemt het de regels en kun je jouw versie onder een andere naam bewaren.
   Ook `save_budget` in de MCP-server werkt zo.
 - **Meten op PDF-tekeningen** (#161, idee en eerste versie van Juan): punten van een

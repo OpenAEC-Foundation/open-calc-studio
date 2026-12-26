@@ -1141,7 +1141,8 @@
       "ifcxNotKept": "Haijahifadhiwa: data ya programu nyingine katika faili hii ya .ifcx ingepotea. Tumia Hifadhi kama na uchague .ifcCalc.",
       "ifcxIncomplete": "Faili hii ya IFCX haijakamilika: ina sehemu za makadirio, lakini si makadirio yenyewe.",
       "ifcxClash": "Haijahifadhiwa: mtu mwingine alibadilisha kitu kilekile katika faili hii baada ya wewe kuifungua: {{places}}. Hifadhi toleo lako kwa jina lingine.",
-      "ifcxMerged": "Mtu mwingine pia amebadilisha {{name}}. Mabadiliko yake na yako yote yamehifadhiwa; fungua faili tena ili kuona yake."
+      "ifcxMerged": "Mtu mwingine pia amebadilisha {{name}}. Mabadiliko yake na yako yote yamehifadhiwa; fungua faili tena ili kuona yake.",
+      "ifcxMergedShown": "Mtu mwingine pia amebadilisha {{name}}. Mabadiliko yake na yako yote yamehifadhiwa, na sasa unaona yake kwenye skrini."
     },
     "summary": {
       "siteCosts": "Gharama za eneo la ujenzi",

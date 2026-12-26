@@ -1,6 +1,9 @@
 import { useAppStore } from '@/state/appStore';
 import { deserializeProject } from './fileService';
-import type { IfcxSource, ProjectFile } from '@/types/costModel';
+import type { CostItem, IfcxSource, ProjectFile } from '@/types/costModel';
+import { computeDiffs } from '@/state/slices/versionSlice';
+import { keepSelection } from '@/commands/handlers/common';
+import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
 import type { ImportResult } from '@/services/importers/types';
 import { uiText } from '@/i18n/uiText';
 import { createDefaultItems, createDefaultSchedule } from '@/data/defaultBudget';
@@ -23,6 +26,14 @@ export function openProjectInStore(parsed: ProjectFile, fileName: string, filePa
   const id = crypto.randomUUID();
   store.addDocument({ id, filePath, fileName, isModified: false, items: parsed.items, schedule: parsed.schedule,
     ...(parsed.createdAt ? { createdAt: parsed.createdAt } : {}) });
+  fillStore(parsed);
+  if (parsed.ifcxSource) keepIfcxSource(id, parsed.ifcxSource);
+  return id;
+}
+
+/** Alles van een project naast de regels en het schema. */
+function fillStore(parsed: ProjectFile): void {
+  const store = useAppStore.getState();
   if (parsed.companyInfo) store.setCompanyInfo(parsed.companyInfo);
   const sheets = parsed.spreadsheets?.sheets ?? parsed.subSheets ?? [];
   store.setSubSheets(sheets);
@@ -32,8 +43,34 @@ export function openProjectInStore(parsed: ProjectFile, fileName: string, filePa
   store.setSnapshots(parsed.snapshots ?? []);
   if (parsed.offerte) store.setOfferte(parsed.offerte);
   if (parsed.schedule.projectInfo) store.setProjectInfo(parsed.schedule.projectInfo);
-  if (parsed.ifcxSource) keepIfcxSource(id, parsed.ifcxSource);
-  return id;
+}
+
+/**
+ * Zet wat er nu in het `.ifcx`-bestand staat in de open begroting, op hetzelfde tabblad: iemand anders wijzigde
+ * het ook (#250). Alleen als het scherm verder niets nieuws heeft. Geeft per regel wat er anders is geworden.
+ * De stappen van Ongedaan maken vervallen: die zouden de wijzigingen van de ander weer terugdraaien.
+ */
+export function showSharedFile(id: string, content: string): string[] {
+  const project = deserializeProject(content);
+  const { schedule } = project;
+  const before = useAppStore.getState();
+  const sheet = before.activeSubSheetId;
+  const items = recalculateItems(project.items, effectiveTarieven(schedule), schedule.priceRounding, schedule.measurementDecimals);
+  useAppStore.setState({ items, schedule, undoStack: [], redoStack: [], spreadsheetUndo: [], spreadsheetRedo: [] });
+  fillStore(project);
+  // Het blad waar je op stond, niet dat van de ander.
+  if (sheet && useAppStore.getState().subSheets.some((entry) => entry.id === sheet)) useAppStore.getState().setActiveSubSheet(sheet);
+  before.updateDocument(id, { hostProject: undefined, ...(project.createdAt ? { createdAt: project.createdAt } : {}) });
+  keepIfcxSource(id, { text: content });
+  keepSelection();
+  return describeChanges(before.items, items);
+}
+
+/** "21.02 Beton storten: Hoeveelheid gewijzigd (4 → 6)". Het totaal telt niet mee: dat volgt uit de rest. */
+function describeChanges(before: CostItem[], after: CostItem[]): string[] {
+  const shown = (value: unknown) => typeof value === 'number' ? value.toLocaleString(i18next.language, { maximumFractionDigits: 3 }) : value || '–';
+  return computeDiffs(before, after).filter((diff) => diff.field !== 'total').map((diff) => (
+    diff.type === 'changed' && diff.field !== 'description' ? `${diff.description} (${shown(diff.oldValue)} → ${shown(diff.newValue)})` : diff.description));
 }
 
 /**
@@ -57,7 +94,7 @@ export function openProjectJson(json: string, fileName: string, filePath: string
   const project = deserializeProject(json);
   const id = openProjectInStore(project, fileName, path);
   // Een `.ifcCalc` met een IFCX-bestand erin heeft de vergelijking al; een `.ifcx` zelf nog niet.
-  if (project.ifcxSource && project.ifcxSource.base === undefined) useAppStore.getState().updateDocument(id, { openedAsIfcx: true });
+  useAppStore.getState().updateDocument(id, { openedAsIfcx: !!project.ifcxSource && project.ifcxSource.base === undefined });
   // Ook wat Calc niet toont, zoals prijsartikelen die geen regel gebruikt, moet na opslaan nog in het bestand staan.
   if (!project.ifcxSource) useAppStore.getState().updateDocument(id, { hostProject: project });
   return id;

@@ -1143,7 +1143,8 @@
       "ifcxNotKept": "Nie zapisano: dane innych programów w tym pliku .ifcx zostałyby utracone. Użyj polecenia Zapisz jako i wybierz .ifcCalc.",
       "ifcxIncomplete": "Ten plik IFCX jest niekompletny: zawiera części kosztorysu, ale nie sam kosztorys.",
       "ifcxClash": "Nie zapisano: ktoś inny zmienił to samo w tym pliku po jego otwarciu: {{places}}. Zapisz swoją wersję pod inną nazwą.",
-      "ifcxMerged": "Ktoś inny również zmienił {{name}}. Jego i Twoje zmiany są zapisane; otwórz plik ponownie, aby zobaczyć jego zmiany."
+      "ifcxMerged": "Ktoś inny również zmienił {{name}}. Jego i Twoje zmiany są zapisane; otwórz plik ponownie, aby zobaczyć jego zmiany.",
+      "ifcxMergedShown": "Ktoś inny również zmienił {{name}}. Jego i Twoje zmiany są zapisane, a jego zmiany widzisz teraz na ekranie."
     },
     "summary": {
       "siteCosts": "Koszty budowy",

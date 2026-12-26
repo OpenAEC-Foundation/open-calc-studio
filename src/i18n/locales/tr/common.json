@@ -1141,7 +1141,8 @@
       "ifcxNotKept": "Kaydedilmedi: bu .ifcx dosyasındaki diğer yazılımlara ait veriler kaybolurdu. Farklı kaydet’i kullanın ve .ifcCalc seçin.",
       "ifcxIncomplete": "Bu IFCX dosyası eksik: bir keşfin bölümlerini içeriyor, ancak keşfin kendisini içermiyor.",
       "ifcxClash": "Kaydedilmedi: siz açtıktan sonra başka biri bu dosyada aynı şeyi değiştirdi: {{places}}. Kendi sürümünüzü başka bir adla kaydedin.",
-      "ifcxMerged": "{{name}} başka biri tarafından da değiştirildi. Onun ve sizin değişiklikleriniz kaydedildi; onunkileri görmek için dosyayı yeniden açın."
+      "ifcxMerged": "{{name}} başka biri tarafından da değiştirildi. Onun ve sizin değişiklikleriniz kaydedildi; onunkileri görmek için dosyayı yeniden açın.",
+      "ifcxMergedShown": "{{name}} başka biri tarafından da değiştirildi. Onun ve sizin değişiklikleriniz kaydedildi; onunkileri artık ekranda görüyorsunuz."
     },
     "summary": {
       "siteCosts": "Şantiye giderleri",

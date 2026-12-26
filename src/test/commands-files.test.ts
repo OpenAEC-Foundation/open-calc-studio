@@ -163,7 +163,7 @@ describe('opening and saving', () => {
     disk.set('/tmp/raw.rsx', new Uint8Array(readFileSync('src/test/fixtures/imports/sample.rsx')));
     const { id } = await run('file.open', { path: '/tmp/raw.rsx' });
     expect(store().activeDocumentId).toBe(id);
-    expect(await refused('file.save')).toContain('/tmp/raw.ifcCalc');
+    expect(await refused('file.save')).toContain('/tmp/raw.ifcx');
     expect(document.querySelector('[role="dialog"]')).toBeNull();
     expect(await refused('file.open', { path: '/tmp/plan.pdf' })).toContain('drawing.add');
     expect(await refused('file.open', { path: '/tmp/a.docx' })).toContain('.docx');

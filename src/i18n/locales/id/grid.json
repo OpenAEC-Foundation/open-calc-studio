@@ -162,6 +162,7 @@
     "cannotHide": "Kolom ini memuat informasi struktur dan tidak dapat disembunyikan",
     "showHide": "Tampilkan / sembunyikan kolom",
     "showAll": "Tampilkan semua kolom",
+    "resetWidths": "Kembalikan lebar kolom bawaan",
     "explain": "Penjelasan kolom {{name}}"
   },
   "findReplace": {

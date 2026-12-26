@@ -1141,7 +1141,8 @@
       "ifcxNotKept": "Nincs mentve: más szoftverek adatai elvesznének ebből az .ifcx fájlból. Használja a Mentés másként parancsot, és válassza az .ifcCalc formátumot.",
       "ifcxIncomplete": "Ez az IFCX fájl hiányos: egy költségvetés részeit tartalmazza, de magát a költségvetést nem.",
       "ifcxClash": "Nincs mentve: valaki más ugyanazt módosította ebben a fájlban, miután megnyitotta: {{places}}. Mentse a saját változatát más néven.",
-      "ifcxMerged": "Valaki más is módosította ezt: {{name}}. Az ő módosításai és az Önéi is mentve vannak; nyissa meg újra a fájlt, hogy lássa az övéit."
+      "ifcxMerged": "Valaki más is módosította ezt: {{name}}. Az ő módosításai és az Önéi is mentve vannak; nyissa meg újra a fájlt, hogy lássa az övéit.",
+      "ifcxMergedShown": "Valaki más is módosította ezt: {{name}}. Az ő módosításai és az Önéi is mentve vannak, és az övéi most már látszanak a képernyőn."
     },
     "summary": {
       "siteCosts": "Építéshelyi költségek",

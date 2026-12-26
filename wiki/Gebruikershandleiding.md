@@ -45,7 +45,7 @@ Een aangepast urentotaal schaalt de onderliggende normen naar rato. Bekijk de ge
 
 ## Opslaan en openen
 
-Bestand → Opslaan bewaart het actieve document; Opslaan als maakt een afzonderlijke kopie. `.ifcCalc` is de standaard voor het eigen formaat; native `.ocs` wordt ook herkend. Bewaar een native hoofdbestand naast exports voor andere programma's.
+Bestand → Opslaan bewaart het actieve document; Opslaan als maakt een afzonderlijke kopie. Een nieuwe begroting wordt een `.ifcx`; een bestaande `.ifcCalc` blijft een `.ifcCalc`. Native `.ocs` wordt ook herkend. Bewaar een native hoofdbestand naast exports voor andere programma's.
 
 Open Calc Studio slaat niet automatisch op in je projectbestand. Gebruik zelf Opslaan, ook voor andere open tabbladen vóór sluiten. Het aparte hersteljournal is een extra vangnet, geen opgeslagen bestand. In de browser wordt bij opslaan een bestand gedownload.
 

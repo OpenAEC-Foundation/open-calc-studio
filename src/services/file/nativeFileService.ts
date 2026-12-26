@@ -8,6 +8,8 @@ import { fileToSave } from '@/services/ifcx/sharedSave';
  */
 
 const IFCX_FILTER = { name: 'IFCX (IFC5)', extensions: ['ifcx'] };
+/** Save as: one extension per file type, so choosing the type changes the name too. */
+const IFCCALC_FILTER = { name: 'Open Calc Studio', extensions: ['ifcCalc'] };
 const OCS_FILTER = { name: 'Open Calc Studio', extensions: ['ifcCalc', 'ifcx', 'ocs'] };
 const JSON_FILTER = { name: 'JSON', extensions: ['json'] };
 const ALL_SUPPORTED_FILTER = { name: 'Alle ondersteunde bestanden', extensions: ['ifcCalc', 'ifcx', 'ocs', 'json', 'calc', 'mdb', 'xtb', 'xls', 'xlsx', 'csv', 'rsx', 'dnc', 'bc3', 'onlv', 'onlb', 'x81', 'x82', 'x83', 'x84', 'x86', 'x87', 'ifc'] };
@@ -134,6 +136,9 @@ export async function openTextFileNative(
   return { path: filePath, content };
 }
 
+/** More lines than this do not fit in a message. */
+const MOST_CHANGES = 10;
+
 /** Wat er nu op schijf staat, voor een bestand dat ook andere programma's opslaan (#235). */
 async function textOnDisk(path: string): Promise<string | undefined> {
   if (!isIfcxPath(path)) return undefined;
@@ -143,14 +148,14 @@ async function textOnDisk(path: string): Promise<string | undefined> {
 /**
  * Show native save dialog and write content. Returns saved path or null if cancelled.
  * `defaultPath` is a full path or a bare file name, with its extension (see
- * `toIfcCalcPath`): nothing is added to it here. `onSaved` gets the IFCX file to keep with the document.
+ * `toSavePath`): nothing is added to it here. `onSaved` gets the IFCX file to keep with the document.
  * `openedPath` is the file the document is from: what someone else saved in that one counts (#250).
  */
 export async function saveFileAsNative(content: string, defaultPath: string, onSaved?: (source: IfcxSource | undefined) => void, openedPath?: string | null): Promise<string | null> {
   await loadTauriApis();
   if (!_dialog || !_fs) return null;
   const filePath = await _dialog.save({
-    filters: [OCS_FILTER, IFCX_FILTER],
+    filters: isIfcxPath(defaultPath) ? [IFCX_FILTER, IFCCALC_FILTER] : [IFCCALC_FILTER, IFCX_FILTER],
     defaultPath: nativeDialogDefaultPath(defaultPath),
   });
   if (!filePath) return null;
@@ -168,19 +173,23 @@ export async function saveFileAsNative(content: string, defaultPath: string, onS
  * than the one the project is from, so what it holds now does not count. The answer is true when someone else
  * changed the estimate in the file too: both are in it now, but the screen does not show theirs yet (#250).
  */
-export async function saveFileToPath(path: string, content: string, onSaved?: (source: IfcxSource | undefined) => void, replaces = false): Promise<boolean> {
+export async function saveFileToPath(path: string, content: string, onSaved?: (source: IfcxSource | undefined, written: string) => void, replaces = false): Promise<boolean> {
   await loadTauriApis();
   if (!_fs) throw new Error('File system not available in browser mode');
   const { invoke } = await import('@tauri-apps/api/core');
   const file = await fileToSave(path, content, replaces ? undefined : await textOnDisk(path));
   await invoke('save_project_atomic', { path, content: file.content });
-  onSaved?.(file.ifcxSource);
+  onSaved?.(file.ifcxSource, file.content);
   return !!file.merged;
 }
 
-/** Tell that the file also holds changes of someone else, which are not on the screen. */
-export async function showMerged(path: string): Promise<void> {
-  const message = uiText('files.ifcxMerged', 'Someone else changed {{name}} too. Their changes and yours are both saved; open the file again to see theirs.', { name: path.split(/[\\/]/).pop() ?? path });
+/** Tell that the file also holds changes of someone else. `changes`: what those changed on the screen; without it they are not there yet. */
+export async function showMerged(path: string, changes?: string[]): Promise<void> {
+  const name = path.split(/[\\/]/).pop() ?? path;
+  const message = changes
+    ? [uiText('files.ifcxMergedShown', 'Someone else changed {{name}} too. Their changes and yours are both saved, and you now see theirs on the screen.', { name }),
+      ...(changes.length ? ['', ...changes.slice(0, MOST_CHANGES).map((change) => `• ${change}`), ...(changes.length > MOST_CHANGES ? [`… (+${changes.length - MOST_CHANGES})`] : [])] : [])].join('\n')
+    : uiText('files.ifcxMerged', 'Someone else changed {{name}} too. Their changes and yours are both saved; open the file again to see theirs.', { name });
   await loadTauriApis();
   if (_dialog) await _dialog.message(message, { title: 'Open Calc Studio', kind: 'info' });
   else window.alert(message);

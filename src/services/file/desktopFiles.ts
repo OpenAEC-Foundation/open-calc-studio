@@ -2,9 +2,10 @@ import { uiText } from '@/i18n/uiText';
 import { useAppStore } from '@/state/appStore';
 import { documentChangedSince, serializeDocument } from '@/services/file/documentSnapshot';
 import { deserializeProject } from '@/services/file/fileService';
-import { openImportResult, openProjectInStore, openProjectJson } from '@/services/file/openProject';
+import { openImportResult, openProjectInStore, openProjectJson, showSharedFile } from '@/services/file/openProject';
 import { readProjectText, saveFileToPath, showError } from '@/services/file/nativeFileService';
-import { withIfcxSource } from '@/services/ifcx/ifcxFile';
+import type { DocumentTab } from '@/types/costModel';
+import { isIfcxPath, withIfcxSource } from '@/services/ifcx/ifcxFile';
 import { ifcxSchemaWarnings } from '@/services/ifcx/schemaOf';
 import type { TabularData } from '@/services/importers/genericTabularImporter';
 import type { ImportResult } from '@/services/importers/types';
@@ -46,11 +47,16 @@ export function isNativeSavePath(filePath: string): boolean {
 }
 
 /**
- * Voorstel-pad voor Opslaan (als): map + bestandsnaam van het document
- * behouden, maar de extensie altijd .ifcCalc — het standaard native formaat.
- * Ook voor documenten die uit een import (.xls/.xtb/…) komen: opslaan
- * schrijft immers altijd het OCS-formaat, nooit het bronformaat.
+ * Voorstel voor Opslaan (als): een nieuwe begroting wordt een `.ifcx` (#235), ook als die uit een import komt
+ * (.xls/.xtb/…): dat bestand blijft zoals het is. Een begroting die al in het eigen formaat staat, houdt dat.
  */
+export function toSavePath({ filePath, fileName, openedAsIfcx }: Pick<DocumentTab, 'filePath' | 'fileName' | 'openedAsIfcx'>): string {
+  const own = filePath && isNativeSavePath(filePath) ? !isIfcxPath(filePath) : openedAsIfcx === false;
+  const path = toIfcCalcPath(filePath, fileName);
+  return own ? path : path.replace(/\.ifcCalc$/, '.ifcx');
+}
+
+/** Map en bestandsnaam van het document, met `.ifcCalc` als extensie. */
 export function toIfcCalcPath(filePath: string | null | undefined, fileName: string | null | undefined): string {
   if (filePath) return filePath.replace(KNOWN_FILE_EXTENSION, '') + '.ifcCalc';
   const base = (fileName || 'begroting').replace(KNOWN_FILE_EXTENSION, '');
@@ -189,9 +195,12 @@ export async function openDesktopFiles(filePaths: string[]): Promise<void> {
 /**
  * Een begroting in dit bestand bewaren (desktop). Een ander bestand dan het eigen is Opslaan als: dat wordt
  * vanaf dan het bestand van de begroting. Wat iemand tijdens het schrijven wijzigt, blijft onopgeslagen.
- * `true` als iemand anders de begroting in dat bestand ook wijzigde, zie `saveFileToPath`.
+ * `merged` als iemand anders de begroting in dat bestand ook wijzigde, zie `saveFileToPath`. Die wijzigingen komen
+ * dan op het scherm: `changes` zegt welke. Kan dat nu niet, omdat er net getypt wordt, dan bij de volgende keer opslaan.
  */
-export function saveDocumentTo(id: string, filePath: string): Promise<boolean> {
+export interface SavedDocument { merged: boolean; changes?: string[] }
+
+export function saveDocumentTo(id: string, filePath: string): Promise<SavedDocument> {
   // Eén tegelijk: automatisch opslaan en Ctrl+S zagen elkaars bestand anders aan voor dat van een ander.
   const saved = turn.then(() => writeDocument(id, filePath));
   turn = saved.catch(() => {});
@@ -199,15 +208,22 @@ export function saveDocumentTo(id: string, filePath: string): Promise<boolean> {
 }
 let turn: Promise<unknown> = Promise.resolve();
 
-async function writeDocument(id: string, filePath: string): Promise<boolean> {
+async function writeDocument(id: string, filePath: string): Promise<SavedDocument> {
   const state = useAppStore.getState();
   const doc = state.documents.find((d) => d.id === id);
-  if (!doc) return false;
+  if (!doc) return { merged: false };
   const own = doc.filePath === filePath;
   // Zelfde serialisatie als de controle op wijzigingen: met de aanmaakdatum
   // van het bestand en het actieve spreadsheet (knownbugs 110, 111).
   const json = serializeDocument(state, doc);
-  const merged = await saveFileToPath(filePath, withIfcxSource(json, doc.ifcxSource), (ifcxSource) => state.updateDocument(id, { ifcxSource }), !own);
+  let shared: string | undefined;
+  const merged = await saveFileToPath(filePath, withIfcxSource(json, doc.ifcxSource), (ifcxSource, written) => {
+    state.updateDocument(id, { ifcxSource });
+    // `onDisk`: in het bestand staat meer dan op het scherm.
+    if (ifcxSource?.onDisk !== undefined) shared = written;
+  }, !own);
   state.updateDocument(id, { ...(own ? {} : { filePath, fileName: fileNameFromPath(filePath) }), isModified: documentChangedSince(useAppStore.getState(), id, json) });
-  return merged;
+  const now = useAppStore.getState();
+  if (shared === undefined || now.activeDocumentId !== id || now.isEditing || now.documents.find((d) => d.id === id)?.isModified !== false) return { merged };
+  return { merged, changes: showSharedFile(id, shared) };
 }

@@ -192,6 +192,67 @@ describe('elke weg naar een bestand (#235)', () => {
     expect(after.schedule.projectInfo!.architect).toBe('Nieuwe naam');
   });
 
+  describe('wat de ander wijzigde komt op het scherm (#250)', () => {
+    const open = () => {
+      const file = ownFile(); // één keer: elke keer schrijven geeft een andere tijd
+      m.files.set(PATH, file);
+      openProjectJson(file, 'a', PATH);
+      const post = store().items.find((item) => item.rowType === 'begrotingspost')!;
+      return { file, post, theirs: () => { m.files.set(PATH, edit(file, (p) => { p.items.find((item) => item.id === post.id)!.notes = 'nakijken'; p.items.find((item) => item.id === post.id)!.description = 'Van de collega'; })); } };
+    };
+    const save = async () => (await import('@/services/file/desktopFiles')).saveDocumentTo(active().id, PATH);
+
+    it('na Opslaan, met de mijne erbij en op hetzelfde tabblad', async () => {
+      const { post, theirs } = open();
+      const id = active().id;
+      store().setProjectInfo({ ...store().projectInfo, architect: 'Nieuwe naam' });
+      store().pushHistory(store().items, 'stap');
+      theirs();
+      const saved = await save();
+      expect(saved.merged).toBe(true);
+      expect(saved.changes!.join()).toContain('Van de collega');
+      expect(active().id).toBe(id);
+      expect(store().items.find((item) => item.id === post.id)).toMatchObject({ description: 'Van de collega', notes: 'nakijken' });
+      expect(store().projectInfo.architect).toBe('Nieuwe naam');
+      expect(active().isModified).toBe(false);
+      // Ongedaan maken zou anders de wijziging van de ander terugdraaien.
+      expect(store().canUndo()).toBe(false);
+      // Daarna is het een gewoon geopend bestand: nog eens opslaan verandert niets.
+      const onDisk = m.files.get(PATH);
+      expect(await save()).toEqual({ merged: false });
+      expect(m.files.get(PATH)).toBe(onDisk);
+    });
+
+    it('ook als ik zelf niets wijzigde: Opslaan haalt de wijzigingen op', async () => {
+      const { post, theirs } = open();
+      theirs();
+      const onDisk = m.files.get(PATH);
+      await save();
+      expect(store().items.find((item) => item.id === post.id)!.description).toBe('Van de collega');
+      expect(m.files.get(PATH)).toBe(onDisk);
+    });
+
+    it('niet terwijl er een cel openstaat; de volgende keer opslaan wel', async () => {
+      const { post, theirs } = open();
+      theirs();
+      useAppStore.setState({ isEditing: true });
+      expect(await save()).toEqual({ merged: true });
+      expect(store().items.find((item) => item.id === post.id)!.description).not.toBe('Van de collega');
+      useAppStore.setState({ isEditing: false });
+      expect((await save()).changes).not.toHaveLength(0);
+      expect(store().items.find((item) => item.id === post.id)!.description).toBe('Van de collega');
+    });
+
+    it('een wijziging daarna gaat samen met die van de ander het bestand in', async () => {
+      const { post, theirs } = open();
+      theirs();
+      await save();
+      store().updateItem(post.id, 'unit', 'm³');
+      await save();
+      expect(ifcxToProject(m.files.get(PATH)!)!.items.find((item) => item.id === post.id)).toMatchObject({ description: 'Van de collega', notes: 'nakijken', unit: 'm³' });
+    });
+  });
+
   it('Opslaan weigert als iemand anders hetzelfde veld veranderde (#250)', async () => {
     openProjectJson(ownFile(), 'a', PATH);
     store().setProjectInfo({ ...store().projectInfo, architect: 'Nieuwe naam' });

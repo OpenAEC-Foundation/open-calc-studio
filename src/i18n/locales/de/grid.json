@@ -162,6 +162,7 @@
     "cannotHide": "Diese Spalte enthält strukturelle Informationen und kann nicht ausgeblendet werden",
     "showHide": "Spalten ein-/ausblenden",
     "showAll": "Alle Spalten einblenden",
+    "resetWidths": "Standardbreiten wiederherstellen",
     "explain": "Erklärung zur Spalte {{name}}"
   },
   "findReplace": {

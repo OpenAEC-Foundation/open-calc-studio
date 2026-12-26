@@ -162,6 +162,7 @@
     "cannotHide": "Esta coluna contém informação estrutural e não pode ser ocultada",
     "showHide": "Mostrar / ocultar colunas",
     "showAll": "Mostrar todas as colunas",
+    "resetWidths": "Repor larguras predefinidas",
     "explain": "Explicação da coluna {{name}}"
   },
   "findReplace": {
