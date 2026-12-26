@@ -146,26 +146,23 @@ async function textOnDisk(path: string): Promise<string | undefined> {
 }
 
 /**
- * Show native save dialog and write content. Returns saved path or null if cancelled.
- * `defaultPath` is a full path or a bare file name, with its extension (see
- * `toSavePath`): nothing is added to it here. `onSaved` gets the IFCX file to keep with the document.
- * `openedPath` is the file the document is from: what someone else saved in that one counts (#250).
+ * Ask in the save window of the computer where a file goes; null when cancelled. `defaultPath` is a full
+ * path or a bare file name, with its extension (see `toSavePath`): nothing is added to it here.
  */
-export async function saveFileAsNative(content: string, defaultPath: string, onSaved?: (source: IfcxSource | undefined) => void, openedPath?: string | null): Promise<string | null> {
+export async function askSavePath(defaultPath: string): Promise<string | null> {
   await loadTauriApis();
   if (!_dialog || !_fs) return null;
   const filePath = await _dialog.save({
     filters: isIfcxPath(defaultPath) ? [IFCX_FILTER, IFCCALC_FILTER] : [IFCCALC_FILTER, IFCX_FILTER],
     defaultPath: nativeDialogDefaultPath(defaultPath),
   });
-  if (!filePath) return null;
-  const { invoke } = await import('@tauri-apps/api/core');
-  // Een ander bestand dat de gebruiker wil vervangen, telt niet mee; hetzelfde bestand wel.
-  const file = await fileToSave(filePath, content, filePath === openedPath ? await textOnDisk(filePath) : undefined);
-  await invoke('save_project_atomic', { path: filePath, content: file.content });
-  onSaved?.(file.ifcxSource);
-  if (file.merged) await showMerged(filePath);
-  return filePath;
+  return filePath || null;
+}
+
+/** Ask where to, and write this project there: a copy, no estimate that is open. */
+export async function saveFileAsNative(content: string, defaultPath: string): Promise<void> {
+  const filePath = await askSavePath(defaultPath);
+  if (filePath) await saveFileToPath(filePath, content, undefined, true);
 }
 
 /**

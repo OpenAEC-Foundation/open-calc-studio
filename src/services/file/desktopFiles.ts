@@ -140,6 +140,7 @@ async function readDesktopFile(filePath: string, fullName: string, text?: string
   const native = ext === 'calc' || ext === 'mdb' ? sniffNativeProject(data) : null;
   if (native) {
     const id = openProjectInStore(native, baseName, filePath);
+    useAppStore.getState().updateDocument(id, { openedAsIfcx: false });
     // Ook wat Calc niet toont, zoals ongebruikte prijsartikelen, net als bij een ander ouder bestand (#244).
     if (!native.ifcxSource) useAppStore.getState().updateDocument(id, { hostProject: native });
     return id;
@@ -206,6 +207,14 @@ export function saveDocumentTo(id: string, filePath: string): Promise<SavedDocum
   turn = saved.catch(() => {});
   return saved;
 }
+
+/** Een veld waar iemand in staat, houdt de oude waarde vast en zou die straks terugzetten. */
+function isFieldOpen(): boolean {
+  const field = document.activeElement;
+  return field instanceof HTMLTextAreaElement || (field instanceof HTMLElement && field.isContentEditable)
+    || (field instanceof HTMLInputElement && !['checkbox', 'radio', 'button', 'range', 'file'].includes(field.type));
+}
+
 let turn: Promise<unknown> = Promise.resolve();
 
 async function writeDocument(id: string, filePath: string): Promise<SavedDocument> {
@@ -220,10 +229,10 @@ async function writeDocument(id: string, filePath: string): Promise<SavedDocumen
   const merged = await saveFileToPath(filePath, withIfcxSource(json, doc.ifcxSource), (ifcxSource, written) => {
     state.updateDocument(id, { ifcxSource });
     // `onDisk`: in het bestand staat meer dan op het scherm.
-    if (ifcxSource?.onDisk !== undefined) shared = written;
+    if (own && isIfcxPath(filePath) && ifcxSource?.onDisk !== undefined) shared = written;
   }, !own);
   state.updateDocument(id, { ...(own ? {} : { filePath, fileName: fileNameFromPath(filePath) }), isModified: documentChangedSince(useAppStore.getState(), id, json) });
   const now = useAppStore.getState();
-  if (shared === undefined || now.activeDocumentId !== id || now.isEditing || now.documents.find((d) => d.id === id)?.isModified !== false) return { merged };
+  if (shared === undefined || now.activeDocumentId !== id || now.isEditing || isFieldOpen() || now.documents.find((d) => d.id === id)?.isModified !== false) return { merged };
   return { merged, changes: showSharedFile(id, shared) };
 }

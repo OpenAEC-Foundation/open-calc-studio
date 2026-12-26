@@ -68,6 +68,15 @@ describe('Save as on the website', () => {
     expect(show.mock.calls[0][0].suggestedName).toBe('Oud.ifcCalc');
   });
 
+  it('does not offer .ifcx when the file would lose data: choosing a file empties it already', async () => {
+    vi.spyOn(window, 'alert').mockImplementation(() => {});
+    const { show } = picker('Woning.ifcCalc');
+    store().updateDocument(active().id, { ifcxSource: { text: '{broken' } });
+    await act(async () => ops.saveFileAs());
+    expect(show.mock.calls[0][0].suggestedName).toBe('Woning.ifcCalc');
+    expect(show.mock.calls[0][0].types).toHaveLength(1);
+  });
+
   it('saves nothing after Cancel', async () => {
     vi.stubGlobal('showSaveFilePicker', async () => { throw new DOMException('', 'AbortError'); });
     await act(async () => ops.saveFileAs());

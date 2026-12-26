@@ -3,6 +3,7 @@ import type { DocumentTab, IfcxSource } from '@/types/costModel';
 import { serializeDocument } from './documentSnapshot';
 import { deserializeProject } from './fileService';
 import { openProjectInStore } from './openProject';
+import { isIfcxPath } from '@/services/ifcx/ifcxFile';
 
 export interface RecoveryRecord {
   version: 1; id: string; savedAt: string; activeIndex: number;
@@ -132,7 +133,7 @@ export function restoreRecovery(record: RecoveryRecord): string[] {
     const id = openProjectInStore(project, record.documents[index].fileName, null);
     const { ifcxSource, originalPath } = record.documents[index];
     // It has no path any more; what it was saved as stays the format.
-    const openedAsIfcx = record.documents[index].openedAsIfcx ?? (/\.(ifccalc|ocs|json)$/i.test(originalPath ?? '') ? false : undefined);
+    const openedAsIfcx = isIfcxPath(originalPath ?? '') || (/\.(ifccalc|ocs|json)$/i.test(originalPath ?? '') ? false : record.documents[index].openedAsIfcx);
     // Zonder IFCX-bestand ook wat Calc niet toont, zoals ongebruikte prijsartikelen.
     useAppStore.getState().updateDocument(id, { isModified: true, ifcxSource, openedAsIfcx, ...(ifcxSource ? {} : { hostProject: project }) });
     return id;

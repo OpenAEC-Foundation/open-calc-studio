@@ -954,7 +954,7 @@ Boven het grid zie je of de begroting is opgeslagen: **Niet-opgeslagen wijziging
 
 ### Het bestandstype
 
-Een nieuwe begroting wordt opgeslagen als `.ifcx`-bestand. Een begroting die al als `.ifcCalc` op je computer staat, blijft een `.ifcCalc`. Met **Opslaan als** kies je zelf een van beide bestandstypen. **Openen** leest ook oudere `.ocs`-bestanden, plus de importformaten.
+Een nieuwe begroting wordt opgeslagen als `.ifcx`-bestand. Een begroting die al als `.ifcCalc` op je computer staat, blijft een `.ifcCalc`. Met **Opslaan als** kies je zelf een van beide bestandstypen; dat kan in de desktop-app en in Chrome en Edge. **Openen** leest ook oudere `.ocs`-bestanden, plus de importformaten.
 
 Ook andere OpenAEC-programma's lezen `.ifcx`; het bestandstype heet **IFCX (IFC5)**. Daarin staat het hele project, en het programma opent het weer met alles erin. Heeft een ander programma iets in dat bestand gezet, dan blijft dat bij **Opslaan** staan: het programma verandert alleen wat jij veranderde. Staat er in een `.ifcx` van een ander programma nog geen begroting, dan krijg je daar een melding van en komt jouw begroting naast de rest in hetzelfde bestand. Bij **Recente bestanden** staat achter een `.ifcx`-bestand de versie van het IFCX-schema; de versie die het programma zelf gebruikt staat onder **Bestand › Over**. Is een bestand met een nieuwere versie gemaakt, dan vraagt het programma eerst of je het toch wilt openen.
 

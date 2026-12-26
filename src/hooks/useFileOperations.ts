@@ -13,7 +13,7 @@ import { addRecentFile } from '@/services/file/recentFiles';
 import {
   isTauriEnvironment,
   openFileNative,
-  saveFileAsNative,
+  askSavePath,
   showMerged,
   showError,
 } from '@/services/file/nativeFileService';
@@ -41,6 +41,20 @@ function focusNewEstimate(): void {
 
 /** The file that the save window of the browser gives back. */
 interface BrowserFile { name: string; createWritable: () => Promise<{ write: (text: string) => Promise<void>; close: () => Promise<void> }> }
+
+/** Saves, and says so when someone else changed the file too. */
+async function saveAndTell(id: string, path: string): Promise<void> {
+  const { merged, changes } = await saveDocumentTo(id, path);
+  if (merged || changes) await showMerged(path, changes);
+}
+
+/** Proposes the folder and name of the tab, and the format it has already; a new estimate becomes .ifcx. */
+async function saveToChosenPath(doc: DocumentTab): Promise<void> {
+  const path = await askSavePath(toSavePath(doc));
+  if (!path) return;
+  await saveAndTell(doc.id, path);
+  addRecentFile(path);
+}
 
 export function useFileOperations() {
   const { t } = useTranslation();
@@ -95,8 +109,7 @@ export function useFileOperations() {
 
     if (doc.filePath && isNativeSavePath(doc.filePath) && isTauriEnvironment()) {
       try {
-        const { merged, changes } = await saveDocumentTo(activeId, doc.filePath);
-        if (merged || changes) await showMerged(doc.filePath, changes);
+        await saveAndTell(activeId, doc.filePath);
       } catch (err) {
         await showError(`Failed to save: ${err}`);
       }
@@ -104,17 +117,8 @@ export function useFileOperations() {
       // Geen (native) pad — bv. een import uit .xls/.xtb: NOOIT het
       // bronbestand overschrijven met OCS-JSON, maar Opslaan-als tonen
       // met .ifcx als standaard.
-      const defaultPath = toSavePath(doc);
       try {
-        const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }), doc.filePath);
-        if (savedPath) {
-          updateDocument(activeId, {
-            filePath: savedPath,
-            fileName: fileNameFromPath(savedPath),
-            isModified: documentChangedSince(useAppStore.getState(), activeId, json),
-          });
-          addRecentFile(savedPath);
-        }
+        await saveToChosenPath(doc);
       } catch (err) {
         await showError(`Failed to save: ${err}`);
       }
@@ -136,8 +140,6 @@ export function useFileOperations() {
     // Zelfde serialisatie als de controle op wijzigingen: met de aanmaakdatum
     // van het bestand en het actieve spreadsheet (knownbugs 110, 111).
     const json = serializeDocument(state, doc);
-    // The folder and name of the active tab, and the format it has already; a new estimate becomes .ifcx.
-    const defaultPath = toSavePath(doc);
 
     if (getSiteHost()) {
       try { await saveHostedFile(activeId, true); } catch (err) { await showError(`Failed to save: ${err instanceof Error ? err.message : JSON.stringify(err)}`); }
@@ -145,15 +147,7 @@ export function useFileOperations() {
     }
     if (isTauriEnvironment()) {
       try {
-        const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }), doc.filePath);
-        if (savedPath) {
-          updateDocument(activeId, {
-            filePath: savedPath,
-            fileName: fileNameFromPath(savedPath),
-            isModified: documentChangedSince(useAppStore.getState(), activeId, json),
-          });
-          addRecentFile(savedPath);
-        }
+        await saveToChosenPath(doc);
       } catch (err) {
         await showError(`Failed to save: ${err}`);
       }
@@ -217,19 +211,24 @@ export function useFileOperations() {
     if (!showSaveFilePicker) return false;
     const native = { description: 'Open Calc Studio', accept: { 'application/json': ['.ifcCalc'] } };
     const ifcx = { description: 'IFCX (IFC5)', accept: { 'application/json': ['.ifcx'] } };
-    const suggested = toSavePath({ ...doc, filePath: null });
+    const withSource = withIfcxSource(json, doc.ifcxSource);
+    // Choosing an existing file empties it at once, so what cannot be written must not be on offer.
+    let ifcxFile: ReturnType<typeof fileToWrite> | undefined;
+    try { ifcxFile = fileToWrite('a.ifcx', withSource); }
+    catch (err) { await showError(`${err instanceof Error ? err.message : err}`); }
+    const suggested = toSavePath({ ...doc, filePath: null, ...(ifcxFile ? {} : { openedAsIfcx: false }) });
     let chosen: BrowserFile;
     try {
       chosen = await showSaveFilePicker.call(window, {
         suggestedName: suggested,
-        types: isIfcxPath(suggested) ? [ifcx, native] : [native, ifcx],
+        types: !ifcxFile ? [native] : isIfcxPath(suggested) ? [ifcx, native] : [native, ifcx],
       });
     } catch (err) {
       // Cancelled: nothing is saved. Any other reason, such as a page inside another site: download it.
       return (err as { name?: string } | null)?.name === 'AbortError';
     }
     try {
-      const file = fileToWrite(chosen.name, withIfcxSource(json, doc.ifcxSource));
+      const file = ifcxFile && isIfcxPath(chosen.name) ? ifcxFile : fileToWrite(chosen.name, withSource);
       const stream = await chosen.createWritable();
       await stream.write(file.content);
       await stream.close();

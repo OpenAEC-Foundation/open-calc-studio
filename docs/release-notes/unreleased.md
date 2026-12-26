@@ -19,8 +19,8 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 - **Meteen typen in een nieuwe begroting:** na de knop **+** gaat wat je typt naar de
   tabel. Voorheen bleef de knop actief en maakte Enter nog een begroting.
 - **Een nieuwe begroting wordt een `.ifcx`** (#235): dat stelt Calc voor bij **Opslaan** en
-  **Opslaan als**. Een begroting die al een `.ifcCalc` is, blijft dat. Je kunt altijd zelf
-  kiezen. Dubbelklikken op een `.ifcx` opent Calc. Opslaan in SuperCloud verandert niet.
+  **Opslaan als**. Een begroting die al een `.ifcCalc` is, blijft dat. In de desktop-app
+  en in Chrome en Edge kun je zelf kiezen; andere browsers downloaden een `.ifcx`. Dubbelklikken op een `.ifcx` opent Calc. Opslaan in SuperCloud verandert niet.
 - **Opslaan als op de website:** in Chrome en Edge kies je nu zelf de map, de naam en het
   bestandstype, `.ifcx` of `.ifcCalc`. Andere browsers downloaden het bestand, zoals
   voorheen.

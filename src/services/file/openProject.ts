@@ -1,6 +1,6 @@
 import { useAppStore } from '@/state/appStore';
 import { deserializeProject } from './fileService';
-import type { CostItem, IfcxSource, ProjectFile } from '@/types/costModel';
+import type { CostItem, CostSchedule, IfcxSource, ProjectFile } from '@/types/costModel';
 import { computeDiffs } from '@/state/slices/versionSlice';
 import { keepSelection } from '@/commands/handlers/common';
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
@@ -52,10 +52,14 @@ function fillStore(parsed: ProjectFile): void {
  */
 export function showSharedFile(id: string, content: string): string[] {
   const project = deserializeProject(content);
-  const { schedule } = project;
   const before = useAppStore.getState();
   const sheet = before.activeSubSheetId;
-  const items = recalculateItems(project.items, effectiveTarieven(schedule), schedule.priceRounding, schedule.measurementDecimals);
+  const schedule = withOwnView(project.schedule, before.schedule);
+  const rows = new Map(before.items.map((item) => [item.id, item]));
+  const items = recalculateItems(project.items.map((item) => {
+    const own = rows.get(item.id);
+    return own ? { ...item, isCollapsed: own.isCollapsed, measurementLinesCollapsed: own.measurementLinesCollapsed } : item;
+  }), effectiveTarieven(schedule), schedule.priceRounding, schedule.measurementDecimals);
   useAppStore.setState({ items, schedule, undoStack: [], redoStack: [], spreadsheetUndo: [], spreadsheetRedo: [] });
   fillStore(project);
   // Het blad waar je op stond, niet dat van de ander.
@@ -64,6 +68,18 @@ export function showSharedFile(id: string, content: string): string[] {
   keepIfcxSource(id, { text: content });
   keepSelection();
   return describeChanges(before.items, items);
+}
+
+/** De variant en de tekening die je zelf open had: de ander kiest niet waar jij verder werkt. */
+function withOwnView(schedule: CostSchedule, own: CostSchedule): CostSchedule {
+  const { activeBranchId } = own;
+  const pdf = schedule.pdfWorkspace;
+  const activeSourceId = own.pdfWorkspace?.activeSourceId;
+  return {
+    ...schedule,
+    ...(!activeBranchId || schedule.branches?.some((branch) => branch.id === activeBranchId) ? { activeBranchId } : {}),
+    ...(pdf && activeSourceId && pdf.sources.some((source) => source.id === activeSourceId) ? { pdfWorkspace: { ...pdf, activeSourceId } } : {}),
+  };
 }
 
 /** "21.02 Beton storten: Hoeveelheid gewijzigd (4 → 6)". Het totaal telt niet mee: dat volgt uit de rest. */

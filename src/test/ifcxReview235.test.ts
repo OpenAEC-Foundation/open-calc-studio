@@ -243,6 +243,47 @@ describe('elke weg naar een bestand (#235)', () => {
       expect(store().items.find((item) => item.id === post.id)!.description).toBe('Van de collega');
     });
 
+    it('opslaan als .ifcCalc terwijl het scherm nog achterloopt laat het IFCX-bestand heel', async () => {
+      const { theirs } = open();
+      theirs();
+      useAppStore.setState({ isEditing: true });
+      await save();
+      useAppStore.setState({ isEditing: false });
+      const { saveDocumentTo } = await import('@/services/file/desktopFiles');
+      const OTHER = 'C:\\werk\\b.ifcCalc';
+      expect(await saveDocumentTo(active().id, OTHER)).toEqual({ merged: false });
+      store().pushHistory(store().items, 'stap');
+      store().setProjectInfo({ ...store().projectInfo, architect: 'Nieuwe naam' });
+      expect(await saveDocumentTo(active().id, OTHER)).toEqual({ merged: false });
+      expect(store().canUndo()).toBe(true);
+      expect(Array.isArray(JSON.parse(active().ifcxSource!.text).data)).toBe(true);
+      await saveDocumentTo(active().id, 'C:\\werk\\c.ifcx');
+      expect(ifcxToProject(m.files.get('C:\\werk\\c.ifcx')!)!.schedule.projectInfo!.architect).toBe('Nieuwe naam');
+    });
+
+    it('je blijft in je eigen variant en houdt open wat je open had', async () => {
+      const { theirs } = open();
+      const own = store().schedule.activeBranchId === 'main' ? 'variant-b' : 'main';
+      store().setSchedule({ activeBranchId: own });
+      const chapter = store().items.find((item) => item.rowType === 'chapter')!;
+      useAppStore.setState({ items: store().items.map((item) => (item.id === chapter.id ? { ...item, isCollapsed: !chapter.isCollapsed } : item)) });
+      theirs();
+      expect((await save()).changes).not.toHaveLength(0);
+      expect(store().schedule.activeBranchId).toBe(own);
+      expect(store().items.find((item) => item.id === chapter.id)!.isCollapsed).toBe(!chapter.isCollapsed);
+    });
+
+    it('klapte de ander alleen iets dicht, dan is er niets te melden', async () => {
+      const { file } = open();
+      store().pushHistory(store().items, 'stap');
+      m.files.set(PATH, edit(file, (p) => { for (const item of p.items) if (item.rowType === 'chapter') item.isCollapsed = !item.isCollapsed; }));
+      expect(m.files.get(PATH)).not.toBe(file);
+      const saved = await save();
+      expect(saved.merged).toBeFalsy();
+      expect(saved.changes).toBeUndefined();
+      expect(store().canUndo()).toBe(true);
+    });
+
     it('een wijziging daarna gaat samen met die van de ander het bestand in', async () => {
       const { post, theirs } = open();
       theirs();

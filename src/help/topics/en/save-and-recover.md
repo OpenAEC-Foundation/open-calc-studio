@@ -18,7 +18,7 @@ The header above the grid shows whether the estimate is saved: **Unsaved changes
 
 ## The file type
 
-A new estimate is saved as an `.ifcx` file. An estimate that is an `.ifcCalc` file already stays one. With **Save as** you choose between the two file types. **Open** also reads older `.ocs` files, plus the import formats.
+A new estimate is saved as an `.ifcx` file. An estimate that is an `.ifcCalc` file already stays one. With **Save as** you choose between the two file types, in the desktop app and in Chrome and Edge. **Open** also reads older `.ocs` files, plus the import formats.
 
 Other OpenAEC programs read `.ifcx` too; the file type is called **IFCX (IFC5)**. It holds the whole project, and the program opens it again with everything in it. If another program put something in that file, **Save** keeps it: the program only changes what you changed. If an `.ifcx` file from another program holds no estimate yet, a message says so and your estimate is saved next to the rest in the same file. In **Recent files**, an `.ifcx` file shows the version of its IFCX schema; the version the program itself uses is under **File › About**. If a file was made with a newer version, the program first asks whether you still want to open it.
 

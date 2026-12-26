@@ -25,7 +25,7 @@ export interface ReviewResult {
 
 /** Difference rounded to cents; null when one side is missing or the amounts are not comparable. */
 function difference(source: number | null, current: number, comparable: boolean): number | null {
-  return source === null || !comparable ? null : Math.round((current - source) * 100) / 100;
+  return source === null || !comparable ? null : Math.round((current - source) * 100) / 100 || 0;
 }
 
 export function Bc3ReviewDialog({ result, fileName, onAnswer }: { result: ReviewResult; fileName: string; onAnswer: (accepted: boolean) => void }) {
@@ -68,8 +68,8 @@ export function Bc3ReviewDialog({ result, fileName, onAnswer }: { result: Review
 
   const answer = (accepted: boolean) => { setOpen(false); onAnswer(accepted); };
 
-  /** A difference says which way it goes: + is more in Calc than in the file. */
-  const signed = (value: number | null) => value !== null && value > 0 ? `+${money(value)}` : money(value);
+  /** A difference says which way it goes: + is more in Calc than in the file. It stands where the minus would, also right to left. */
+  const signed = (value: number | null) => value !== null && value > 0 ? money(-value).replace(/[-\u2212]/, '+') : money(value);
   const label = (key: string) => t(`dialogs:bc3Review.${key}`);
   const contents: [string, string | number][] = [
     [label('chapters'), counts.chapters],

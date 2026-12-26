@@ -210,19 +210,19 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           if (isIfcx && !await confirmIfcxSchema(content, file.name)) return;
           // Een .ifcx opent met alles erin, niet alleen de regels.
           if (isIfcx) {
-            const id = openProjectJson(content, file.name.replace(/\.ifcx?$/i, ''), null, (result) => showImportWarnings(result, file.name));
+            const id = await withReadingFile(file.name, () => openProjectJson(content, file.name.replace(/\.ifcx?$/i, ''), null, (result) => showImportWarnings(result, file.name)));
             if (!holdsCalcProject(content)) useAppStore.getState().updateDocument(id, { isModified: true });
             return;
           }
           // Een .ifc met taken en zonder kostenplan is een planning (#155).
           if (isPlannerIfc(content)) {
-            const planning = importPlannerIfc(content);
+            const planning = await withReadingFile(file.name, () => importPlannerIfc(content));
             const id = openImportResult(planning, file.name.replace(/\.ifc$/i, ''));
             useAppStore.getState().updateDocument(id, { isModified: true });
             showImportWarnings(planning, file.name);
             return;
           }
-          const { schedule: s, items: i } = parseIfcCostFile(content);
+          const { schedule: s, items: i } = await withReadingFile(file.name, () => parseIfcCostFile(content));
           newFile();
           const store = useAppStore.getState();
           store.setSchedule(s);
@@ -350,7 +350,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     onClose();
     const applyResult = async (xml: string, fileName: string) => {
       try {
-        const result = importZsx(xml);
+        const result = await withReadingFile(fileName, () => importZsx(xml));
         if (result.resources.length === 0) {
           if (!await importOtherXmlPriceList(xml, fileName)) alert(t('importPanel.zsxNoResources', { fileName }));
           return;
@@ -637,9 +637,12 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
   const handleGaebOffer = useCallback(async () => {
     const apply = async (xml: string, fileName: string) => {
-      const store = useAppStore.getState();
-      if (!store.activeDocumentId) throw new Error(uiText("import.gaebBase", "Open the matching GAEB X83 bill of quantities first."));
-      const result = await withReadingFile(fileName, () => applyGaebX84(xml, store.items));
+      // The estimate as it is once the notice stands: something may have been typed until then.
+      const { store, result } = await withReadingFile(fileName, () => {
+        const store = useAppStore.getState();
+        if (!store.activeDocumentId) throw new Error(uiText("import.gaebBase", "Open the matching GAEB X83 bill of quantities first."));
+        return { store, result: applyGaebX84(xml, store.items) };
+      });
       store.setItems(recalculateItems(result.items, effectiveTarieven(store.schedule), store.schedule.priceRounding, store.schedule.measurementDecimals));
       store.updateDocument(store.activeDocumentId, { isModified: true });
       onClose();
