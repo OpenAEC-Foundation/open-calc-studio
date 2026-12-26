@@ -176,7 +176,7 @@ export const commands = [
   ['variant.list', 'The variants of the estimate, which one is on the screen and whether variants are on.', {}],
   ['variant.setEnabled', 'Turn variants on or off. Off keeps them, and shows and counts all rows.', on, changes],
   ['variant.add', 'Add a variant, on top of another one: it counts the rows of that one and its own (variant.assignRows). For this instead of that, make two variants and put each in its own. Returns the id. Variants have to be on.', { name, parentId: optional(about(text, 'Without it the main variant.')) }, changes],
-  ['variant.addOptionSet', 'Add a choice in one step: a variant with this name, and on top of it a variant for every option. Turns variants on when they are off. Returns the ids.', { name, options: some(name) }, changes],
+  ['variant.addOptionSet', 'Add a choice in one step: a variant with this name, and on top of it a variant for every option. Turns variants on when they are off. When another variant already has the name it gets a number behind it. Returns the name and the ids.', { name, options: some(name) }, changes],
   ['variant.rename', 'Rename a variant.', { id: text, name }, changes],
   ['variant.remove', 'Remove a variant and the variants on top of it. Their rows go to the variant below.', id, changes],
   ['variant.incorporate', 'Make an option final: its rows, and those of the choice it is in, go to the main variant, and the other options of that choice are removed with their rows. Not for a variant with options on top of it: add one of those. A variant directly on main leaves the other variants alone.', id, changes],

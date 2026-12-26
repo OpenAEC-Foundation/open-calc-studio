@@ -133,6 +133,9 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 - **Opslag toevoegen kan altijd** (#330): ook in een begroting zonder
   opslagregels, zoals na sommige imports, staat nu **+ Opslag toevoegen**. De
   regels voor btw en afronding komen er dan meteen bij.
+- **Bij welke optieset hoort een optie** (#325): de lijstjes bij **Variant:** en
+  **Toewijzen aan variant** tonen "Optieset 6 › Optie A". Een nieuwe optieset
+  krijgt ook na verwijderen geen naam die al bestaat.
 - **Afdrukken:** tekens als `<` en `"` in Nr., Verrekenbaar en Tariefgroep komen als
   gewone tekst op papier.
 - **Desktop:** de app start zonder script van de website.

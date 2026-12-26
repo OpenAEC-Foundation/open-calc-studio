@@ -3,6 +3,7 @@ import type { NewRowKind } from "@/commands/rowFields";
 import { selectedGridItems } from '@/services/grid/selectedItems';
 import { getColumnsForView } from '@/components/grid/gridConstants';
 import { copyCellRange, pasteCells } from '@/components/grid/gridCellActions';
+import { freeVariantName } from '@/services/grid/variantNames';
 import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { MEASUREMENT_VIEWS } from '@/components/grid/MeasurementLinesBlock';
 import { canHaveMeasurementLines } from '@/services/measurement/measurementLines';
@@ -51,10 +52,9 @@ export default function HomeTab() {
 
   // Maak in één klik een optieset (variant-groep) met twee opties aan.
   const handleCreateOptieSet = () => {
-    const n = (schedule.branches ?? []).filter(b => b.parentId === 'main').length + 1;
     // Names follow the UI language (they used to be Dutch in every language).
     void runCommand('variant.addOptionSet', {
-      name: t('home.optionSetName', { n }),
+      name: freeVariantName(schedule.branches ?? [], (n) => t('home.optionSetName', { n })),
       options: ['A', 'B'].map((letter) => t('home.optionName', { letter })),
     }, t('home.optionSet'));
   };
