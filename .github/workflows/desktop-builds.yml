@@ -229,7 +229,19 @@ jobs:
 
       - name: Build Linux packages
         if: runner.os == 'Linux'
+        env:
+          # The display libraries come from the computer itself. An older copy inside the
+          # AppImage clashes with a newer Mesa and leaves the window blank (EGL_BAD_PARAMETER).
+          LINUXDEPLOY_EXCLUDED_LIBRARIES: 'libwayland-client.so*;libwayland-cursor.so*;libwayland-egl.so*;libwayland-server.so*;libxkbcommon.so*;libxcb-randr.so*;libxcb-render.so*;libxcb-shm.so*;libXau.so*;libXdmcp.so*'
         run: npm run tauri -- build --target x86_64-unknown-linux-gnu --bundles appimage,deb,rpm
+      - name: Check that the AppImage leaves the display libraries out
+        if: runner.os == 'Linux'
+        run: |
+          image=$(realpath src-tauri/target/x86_64-unknown-linux-gnu/release/bundle/appimage/*.AppImage)
+          mkdir "$RUNNER_TEMP/appimage" && cd "$RUNNER_TEMP/appimage"
+          "$image" --appimage-extract > /dev/null
+          test -d squashfs-root/usr
+          test -z "$(find squashfs-root -name 'libwayland-*')"
 
       - name: Collect installers and checksums
         env:
