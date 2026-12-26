@@ -1,6 +1,6 @@
 # Open Calc Studio — releasehistorie en voorbereiding
 
-Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
+Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
 
 ## Nog niet uitgebracht
 
@@ -150,6 +150,11 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
 - **Uitvoering:** tussen de totaalregels onder de tabel schemeren de posten niet meer door.
 - **Keuzelijsten:** het pijltje loopt niet meer door de gekozen tekst, zoals bij de termijn boven de
   Termijnstaat.
+
+## 2026.52.1
+
+- **Linux:** de AppImage opent weer op computers met een nieuw stuurprogramma voor
+  het beeld. Daar bleef het venster leeg.
 
 ## 2026.52.0
 
