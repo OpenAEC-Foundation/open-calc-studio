@@ -1,10 +1,10 @@
 # Commands
 
-What Open Calc Studio does is a command with a fixed name (#236). An AI assistant finds them with `calc_command_list`
+What Open Calc Studio does is a command with a fixed name (#236). An AI assistant finds them with `calc_command_search`
 and runs them with `calc_command_run`; in the code it is `execute(id, params)` in `src/commands/execute.ts`. Names of
 commands, parameters and values do not change any more once they are released.
 
-A `?` means that a parameter may be left out. `calc_command_list` gives the full parameters with their explanation.
+A `?` means that a parameter may be left out. `calc_command_search` gives the full parameters with their explanation.
 Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do not edit this page.
 
 ## document

@@ -53,8 +53,10 @@ export const calcToolNames = definitions.tools.map(tool => tool.name);
 
 export function registerCalcTools(server: McpServer) {
   for (const tool of definitions.tools) {
-    if (tool.name === 'calc_command_list') {
-      server.tool(tool.name, tool.description, shapeFromSchema(tool.inputSchema as Schema), async args => ok(searchCommands(args.search as string | undefined)));
+    if (tool.name === 'calc_command_search') {
+      server.tool(tool.name, tool.description, shapeFromSchema(tool.inputSchema as Schema), async args => {
+        try { return ok(searchCommands(args.search as string | undefined, args.max as number | undefined)); } catch (e) { return error(e); }
+      });
       continue;
     }
     server.tool(tool.name, `${tool.description} Requires the running desktop app.`, shapeFromSchema(tool.inputSchema as Schema), async args => {

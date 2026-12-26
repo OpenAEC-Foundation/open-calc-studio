@@ -4,7 +4,7 @@
  * On the site there is no Tauri bridge and no local port: the assistant sends its tool calls through the bridge of the
  * site to this interface in the frame of the application. Behind it runs the code behind the desktop MCP tools:
  * `executeDesktopCommand`, the assistant proposals and the action catalogue. There is no second implementation of the
- * estimate logic; only the transport differs. `calc_command_list` and `calc_command_run` reach the commands of
+ * estimate logic; only the transport differs. `calc_command_search` and `calc_command_run` reach the commands of
  * `src/commands` (#236), which take the place of the action catalogue in the end. What needs a file system or a popup
  * answers `niet_in_browser`: opening and saving run through the host contract, by the user.
  *
@@ -201,9 +201,9 @@ async function runAction(args: Args, refuse: Refuse) {
   return executeDesktopCommand(action, (args.params ?? {}) as Args);
 }
 
-async function listCommands(args: Args, browser: boolean) {
+async function findCommands(args: Args, browser: boolean) {
   const { commands, searchCommands } = await import('@/commands/list');
-  return searchCommands(args.search as string | undefined, browser ? commands.filter(command => !command.desktopOnly) : commands);
+  return searchCommands(args.search as string | undefined, args.max as number | undefined, browser ? commands.filter(command => !command.desktopOnly) : commands);
 }
 
 /**
@@ -251,7 +251,7 @@ export function createSiteAppTools(options: { desktop?: boolean } = {}): SiteApp
     calc_undo: async () => (await import('./desktopCommand')).executeDesktopCommand('undo', {}),
     calc_list_actions: args => listActions(args, refuse),
     calc_action: args => runAction(args, refuse),
-    calc_command_list: args => listCommands(args, browser),
+    calc_command_search: args => findCommands(args, browser),
     calc_command_run: args => runCommands(args, browser),
   };
   return {

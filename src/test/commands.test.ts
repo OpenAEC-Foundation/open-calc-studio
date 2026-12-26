@@ -13,6 +13,17 @@ import { freshEstimate, modified, refused, store } from './commandsHelper';
 
 // The list of commands, the check of a call and what holds for every command (#236). What the commands do is tested per group.
 
+/** What people ask for, in their own words. */
+const SEARCHES = [
+  ['add a chapter', 'row.add'], ['insert line', 'row.add'], ['change the price of a line', 'row.set'], ['delete a line', 'row.remove'],
+  ['surcharge', 'markup.list'], ['add a surcharge', 'markup.add'], ['round off the total', 'markup.setRounding'], ['hourly wage', 'project.setLabourRates'],
+  ['raise all prices by 5 percent', 'project.scalePrices'], ['total cost', 'project.summary'], ['customer address', 'project.set'],
+  ['export to excel', 'file.export'], ['save as', 'file.save'], ['load a budget', 'file.open'], ['print a pdf', 'report.savePdf'], ['landscape', 'report.setPage'],
+  ['revert', 'edit.undo'], ['duplicate rows', 'edit.copy'], ['switch to an alternative', 'variant.activate'], ['make a backup', 'version.add'],
+  ['compare snapshots', 'version.compare'], ['material price lookup', 'library.search'], ['area on the floor plan', 'drawing.measure'],
+  ['quantities from a bim model', 'model.takeoff'], ['mistakes in the estimate', 'review.list'], ['dark mode', 'settings.set'], ['type a formula in a cell', 'sheet.setCells'],
+] as const;
+
 describe('the list', () => {
   it('is the one that the definitions give', () => {
     expect(() => execFileSync(process.execPath, ['scripts/generate-commands.mjs', '--check'], { stdio: 'pipe' })).not.toThrow();
@@ -32,23 +43,32 @@ describe('the list', () => {
     expect(() => findCommand('edit.undoo')).toThrow('Unknown command edit.undoo. There are: edit.undo, edit.redo, edit.copy, edit.cut, edit.paste.');
     expect(() => findCommand('nope')).toThrow('Unknown command nope. The list of commands has them all.');
   });
-  it('is searched by every word, in the name, the description and the parameters', () => {
-    const all = searchCommands();
-    expect(all.total).toBe(commands.length);
-    expect(all.commands[0]).not.toHaveProperty('params');
-    const found = searchCommands('ROW measurement lines').commands;
-    expect(found.map(command => command.id)).toContain('row.setMeasurementLines');
-    expect(found.every(command => command.params)).toBe(true);
-    expect(searchCommands('vatBase').commands.map(command => command.id)).toEqual(['markup.set']);
-    expect(searchCommands('thickOuter').commands.map(command => command.id)).toEqual(['sheet.setBorders']);
-    expect(searchCommands('row.set').commands[0].id).toBe('row.set');
-    expect(searchCommands('row nonsenseword')).toEqual({ total: 0, commands: [], note: expect.stringMatching(/a group: document, file, .*, settings\.$/) });
+  const ids = (search: string, max?: number) => searchCommands(search, max).commands!.map(command => command.id);
+  it('gives an assistant only the names, until it searches', () => {
+    expect(searchCommands()).toEqual({ names: commands.map(command => command.id) });
+    expect(searchCommands('  ', 1)).toEqual(searchCommands());
+    const { commands: found, total } = searchCommands('row', 2);
+    expect(found).toHaveLength(2);
+    expect(total).toBeGreaterThan(2);
+    expect(found![0]).toHaveProperty('params');
+    expect(found![0]).not.toHaveProperty('keywords');
+    expect(ids('row')).toHaveLength(20);
+    expect(searchCommands('edit.redo', 200)).not.toHaveProperty('total');
+    expect(searchCommands('zebra')).toEqual({ commands: [], groups: [...new Set(commands.map(command => command.id.split('.')[0]))] });
+    for (const max of [0, -1, 1.5]) expect(() => searchCommands('row', max)).toThrow('max is a whole number from 1.');
+  });
+  it('finds every command by its own name', () => {
+    expect(commands.map(({ id }) => id).filter(id => ids(id, 1)[0] !== id)).toEqual([]);
+  });
+  it.each(SEARCHES)('finds "%s" among the first three: %s', (search, id) => {
+    expect(ids(search, 3)).toContain(id);
   });
   it('stays short enough for an assistant, whatever it searches for', () => {
-    for (const search of ['', 'a', 'e', 'row', 'the', 'set']) expect(JSON.stringify(searchCommands(search)).length).toBeLessThan(30000);
-    const wide = searchCommands('e');
-    expect(wide.note).toContain('without their parameters');
-    expect(wide.commands).toHaveLength(wide.total);
+    for (const max of [undefined, 500]) for (const search of ['', 'row', 'set', 'estimate price row add set change remove show']) {
+      expect(JSON.stringify(searchCommands(search, max)).length).toBeLessThan(30000);
+    }
+    const wide = searchCommands('estimate price row add set change remove show', 500);
+    expect(wide.note).toContain('without their params');
   });
 });
 

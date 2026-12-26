@@ -4,6 +4,10 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ## Nog niet uitgebracht
 
+- **AI vindt opdrachten sneller** (#236): `calc_command_list` heet nu
+  `calc_command_search`. De beste treffer staat bovenaan, niet elk woord hoeft te
+  kloppen, en gewone woorden als "surcharge" of "wage" werken ook. Een AI krijgt
+  hoogstens 20 opdrachten terug. Zonder zoekterm komen alleen de namen.
 - **Een rekenblad verwijderen** (#271): het rechtermuisknopmenu op de tab van een
   blad gaat naar boven open. **Verwijderen** viel onder de rand van het venster.
   De vraag vooraf noemt de regels die hun hoeveelheid uit het blad halen; die
