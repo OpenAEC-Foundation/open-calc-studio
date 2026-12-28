@@ -508,16 +508,16 @@ ${printFontCss()}
   @bottom-right { content: ${cssPageCounter(t('footer.page'))}; font-family: 'Inter', sans-serif; font-size: 8pt; color: #A1A1AA; }
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', 'Segoe UI', sans-serif; font-size: 9pt; color: #36363E; line-height: 1.4; padding: 10mm; background: white; }
+body { font-family: 'Inter', 'Segoe UI', sans-serif; font-size: 9pt; color: #1C1917; line-height: 1.4; padding: 10mm; background: white; }
 .header { display: flex; justify-content: space-between; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid ${headerLineColor}; }
-.header-left h1 { font-family: 'Space Grotesk', sans-serif; font-size: 16pt; font-weight: 700; margin-bottom: 2px; color: #36363E; }
+.header-left h1 { font-family: 'Space Grotesk', sans-serif; font-size: 16pt; font-weight: 700; margin-bottom: 2px; color: #1C1917; }
 .header-left .subtitle { font-size: 10pt; color: #A1A1AA; font-weight: 500; }
 .header-right { text-align: right; font-size: 9pt; }
 .header-right .label { color: #A1A1AA; font-weight: 500; text-transform: uppercase; font-size: 7.5pt; letter-spacing: 0.3px; }
 .meta { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 2px 16px; margin-bottom: 12px; font-size: 9pt; }
 .meta .label { color: #A1A1AA; font-weight: 500; text-transform: uppercase; font-size: 7.5pt; letter-spacing: 0.3px; }
 table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
-thead th { background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%); border-top: 2px solid #D97706; border-bottom: 1px solid #D97706; border-left: none; border-right: none; padding: 5px 6px; text-align: left; vertical-align: bottom; font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.2px; color: #36363E; }
+thead th { background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%); border-top: 2px solid #D97706; border-bottom: 1px solid #D97706; border-left: none; border-right: none; padding: 5px 6px; text-align: left; vertical-align: bottom; font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.2px; color: #1C1917; }
 /* Koppen mogen omslaan, zodat smalle getalkolommen niet door een lange kop
    breder worden dan nodig (#161). */
 th.number, td.number, td.amount { text-align: right; font-variant-numeric: tabular-nums; }
@@ -526,9 +526,9 @@ th.code { width: 70px; }
 td.code { font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 8pt; color: #A1A1AA; }
 th.center, td.center { text-align: center; }
 tbody td { border-top: none; border-bottom: 1px solid #E7E5E4; border-left: none; border-right: none; padding: 3px 6px; }
-tr.even td { background: #FAFAF9; }
+tr.even td { background: #FAF4EA; }
 .chapter-row td { font-family: 'Space Grotesk', sans-serif; font-weight: 700; background: #F5F5F4; border-bottom: 1px solid #D97706; }
-.chapter-row.depth-0 td { font-size: 9.5pt; background: #FEF3C7; border-top: 2px solid #D97706; color: #36363E; }
+.chapter-row.depth-0 td { font-size: 9.5pt; background: #FEF3C7; border-top: 2px solid #D97706; color: #1C1917; }
 .chapter-row.depth-1 td { background: #FFFBEB; font-size: 9pt; }
 .chapter-row.depth-2 td { background: #F5F5F4; font-size: 8.5pt; font-weight: 600; }
 .tekstregel-row td { font-weight: 700; font-style: italic; }
@@ -536,14 +536,14 @@ tr.even td { background: #FAFAF9; }
 .spacer-row td { border: none; background: white; height: 10px; padding: 0; }
 .subtotal-row .total-label { text-align: right; padding-right: 12px; }
 .staart-row td { background: #FFFBEB; border-bottom: 1px solid #E7E5E4; border-top: none; border-left: none; border-right: none; font-style: italic; }
-.total-row td { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 10pt; border-top: 3px double #D97706; background: #FEF3C7; padding: 6px; color: #36363E; }
+.total-row td { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 10pt; border-top: 3px double #D97706; background: #FEF3C7; padding: 6px; color: #1C1917; }
 .total-row .total-label { text-align: right; padding-right: 12px; }
 .footer { margin-top: 20px; padding-top: 6px; border-top: 1px solid #E7E5E4; font-size: 8pt; color: #A1A1AA; display: flex; justify-content: space-between; }
 .print-actions { position: fixed; top: 12px; right: 12px; display: flex; gap: 8px; z-index: 1000; }
-.print-btn { padding: 8px 24px; background: #D97706; color: white; border: none; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 10pt; font-weight: 600; transition: background 0.15s ease; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-.print-btn:hover { background: #EA580C; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-.close-btn { padding: 8px 24px; background: transparent; color: #36363E; border: 1.5px solid #A8A29E; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 10pt; font-weight: 500; transition: all 0.15s ease; }
-.close-btn:hover { background: #F5F5F4; border-color: #36363E; }
+.print-btn { padding: 8px 24px; background: #F08C0A; color: #1C1917; border: none; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 10pt; font-weight: 600; transition: background 0.15s ease; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.print-btn:hover { background: #FF9F1C; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+.close-btn { padding: 8px 24px; background: transparent; color: #1C1917; border: 1.5px solid #A8A29E; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 10pt; font-weight: 500; transition: all 0.15s ease; }
+.close-btn:hover { background: #F5F5F4; border-color: #1C1917; }
 ${cleanView ? `
 /* Clean besteksopmaak (werkbeschrijving/hoofdaanneming): geen cellijnen of
    vullingen; hiërarchie via typografie en inspringing, zoals een klassiek
@@ -564,7 +564,7 @@ tr.even td { background: transparent; }
 .subtotal-row td:last-child::before { content: ''; position: absolute; top: -1.4px; right: -5mm; width: 5mm; border-top: 1.4px solid #1a1a1a; }
 .subtotal-row td:last-child::after { content: '+'; position: absolute; top: -13px; right: -5mm; font-size: 10px; font-weight: 700; color: #1a1a1a; }
 .subtotal-row .total-label { text-align: left; padding-left: 22px; }
-.total-row td { background: transparent; border-top: 1px solid #36363E; }
+.total-row td { background: transparent; border-top: 1px solid #1C1917; }
 ` : ''}
 ${view === 'afmetingenstaat' ? MEASUREMENT_SHEET_CSS : ''}
 ${view === 'standvanhetwerk' ? PROGRESS_REPORT_CSS : ''}
