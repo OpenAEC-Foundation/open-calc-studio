@@ -1014,7 +1014,8 @@
       "ownArticles": "ລາຍການຊັບພະຍາກອນຂອງຕົນເອງ",
       "ownArticleNeedsDescription": "ປ້ອນຄຳອະທິບາຍ.",
       "ownArticleRemove": "ລຶບຊັບພະຍາກອນຂອງຕົນເອງ",
-      "ownArticleRemoveConfirm": "ລຶບ “{{name}}” ອອກຈາກຄອມພິວເຕີນີ້ບໍ? ແຖວໃນການປະເມີນຍັງຄົງລາຄາຂອງມັນ."
+      "ownArticleRemoveConfirm": "ລຶບ “{{name}}” ອອກຈາກຄອມພິວເຕີນີ້ບໍ? ແຖວໃນການປະເມີນຍັງຄົງລາຄາຂອງມັນ.",
+      "libraryValue": "ໃນຄັງ: {{value}}"
     },
     "import": {
       "tailMarkups": "ໄຟລ໌ນີ້ບໍ່ມີລາຍການບວກເພີ່ມ. ໄດ້ເພີ່ມໃຫ້ທີ່ 0 %.",

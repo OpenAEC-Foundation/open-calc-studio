@@ -1017,7 +1017,8 @@
       "ownArticles": "الموارد الخاصة",
       "ownArticleNeedsDescription": "أدخل وصفًا.",
       "ownArticleRemove": "إزالة المورد الخاص",
-      "ownArticleRemoveConfirm": "إزالة “{{name}}” من هذا الكمبيوتر؟ تحتفظ الصفوف في التقديرات بأسعارها."
+      "ownArticleRemoveConfirm": "إزالة “{{name}}” من هذا الكمبيوتر؟ تحتفظ الصفوف في التقديرات بأسعارها.",
+      "libraryValue": "في المكتبة: {{value}}"
     },
     "import": {
       "tailMarkups": "لا يحتوي هذا الملف على إضافات. أُضيفت بنسبة 0 %.",

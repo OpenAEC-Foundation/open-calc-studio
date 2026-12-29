@@ -1013,7 +1013,8 @@
       "ownArticles": "Omat resurssit",
       "ownArticleNeedsDescription": "Anna kuvaus.",
       "ownArticleRemove": "Poista oma resurssi",
-      "ownArticleRemoveConfirm": "Poistetaanko ”{{name}}” tältä tietokoneelta? Kalkyylien rivit säilyttävät hintansa."
+      "ownArticleRemoveConfirm": "Poistetaanko ”{{name}}” tältä tietokoneelta? Kalkyylien rivit säilyttävät hintansa.",
+      "libraryValue": "Kirjastossa: {{value}}"
     },
     "import": {
       "tailMarkups": "Tiedostossa ei ole lisiä. Ne on lisätty arvolla 0 %.",

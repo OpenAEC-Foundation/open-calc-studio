@@ -1014,7 +1014,8 @@
       "ownArticles": "Resurse proprii",
       "ownArticleNeedsDescription": "Introduceți o descriere.",
       "ownArticleRemove": "Eliminare resursă proprie",
-      "ownArticleRemoveConfirm": "Eliminați „{{name}}” de pe acest computer? Rândurile din devize își păstrează prețul."
+      "ownArticleRemoveConfirm": "Eliminați „{{name}}” de pe acest computer? Rândurile din devize își păstrează prețul.",
+      "libraryValue": "În bibliotecă: {{value}}"
     },
     "import": {
       "tailMarkups": "Acest fișier nu conține adaosuri. Au fost adăugate cu 0 %.",

@@ -1013,7 +1013,8 @@
       "ownArticles": "รายการทรัพยากรของตนเอง",
       "ownArticleNeedsDescription": "กรอกคำอธิบาย",
       "ownArticleRemove": "นำทรัพยากรของตนเองออก",
-      "ownArticleRemoveConfirm": "นำ “{{name}}” ออกจากคอมพิวเตอร์เครื่องนี้หรือไม่ แถวในการประมาณราคายังคงราคาเดิม"
+      "ownArticleRemoveConfirm": "นำ “{{name}}” ออกจากคอมพิวเตอร์เครื่องนี้หรือไม่ แถวในการประมาณราคายังคงราคาเดิม",
+      "libraryValue": "ในไลบรารี: {{value}}"
     },
     "import": {
       "tailMarkups": "ไฟล์นี้ไม่มีรายการบวกเพิ่ม จึงเพิ่มให้ที่ 0 %",

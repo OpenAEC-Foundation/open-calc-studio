@@ -6,7 +6,7 @@ import { ResourcePicker } from '@/components/library/ResourcePicker';
 import { createDefaultSchedule } from '@/data/defaultBudget';
 import { setActiveLibraries } from '@/services/pricing/choosePriceCountry';
 import { loadOwnLibraries, memoryBackend, setOwnLibraryBackend, type OwnLibrary } from '@/services/pricing/ownLibraries';
-import { getOwnPrice, listOwnPrices, loadOwnPrices, setOwnPriceBackend, type OwnPrice } from '@/services/pricing/ownPrices';
+import { getOwnPrice, listOwnPrices, loadOwnPrices, setOwnPriceBackend, type OwnRecord } from '@/services/pricing/ownPrices';
 import { useAppStore } from '@/state/appStore';
 
 // Own prices and own articles, typed in the window "Price library".
@@ -20,7 +20,7 @@ const library: OwnLibrary = {
   library: { id: 'list', name: 'List', version: '1', currency: 'EUR', resources },
 };
 
-let container: HTMLDivElement, root: Root, prices: ReturnType<typeof memoryBackend<OwnPrice>>;
+let container: HTMLDivElement, root: Root, prices: ReturnType<typeof memoryBackend<OwnRecord>>;
 async function open(language = 'nl', currency = 'EUR') {
   await changeLanguage(language);
   const schedule = { ...createDefaultSchedule(), currency };
@@ -38,7 +38,7 @@ beforeEach(async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   Element.prototype.scrollIntoView = vi.fn();
   setOwnLibraryBackend(memoryBackend([library]));
-  prices = memoryBackend<OwnPrice>();
+  prices = memoryBackend<OwnRecord>();
   setOwnPriceBackend(prices);
   await loadOwnLibraries();
   await loadOwnPrices();
@@ -46,7 +46,7 @@ beforeEach(async () => {
 });
 afterEach(async () => {
   await act(async () => root.unmount());
-  container.remove(); setOwnLibraryBackend(memoryBackend()); setOwnPriceBackend(memoryBackend<OwnPrice>()); vi.restoreAllMocks();
+  container.remove(); setOwnLibraryBackend(memoryBackend()); setOwnPriceBackend(memoryBackend<OwnRecord>()); vi.restoreAllMocks();
 });
 
 const row = (text: string) => [...container.querySelectorAll<HTMLElement>('.resource-picker-row')].find(r => r.textContent!.includes(text))!;
@@ -63,6 +63,7 @@ const fill = (el: HTMLInputElement, value: string) => act(async () => {
 const press = async (el: HTMLElement, key: string) => { await act(async () => { el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })); }); await settle(); };
 const doubleClick = async (el: HTMLElement) => { await act(async () => { el.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })); }); await settle(); };
 const setPrice = async (text: string, value: string) => { await click(cell(text)); await fill(field()!, value); await press(field()!, 'Enter'); };
+const stored = async () => (await prices.loadAll() as { libraries: OwnRecord[] }).libraries;
 const lines = () => useAppStore.getState().items.filter(i => i.rowType === 'regel');
 const isOpen = () => useAppStore.getState().resourcePickerOpen;
 
@@ -87,8 +88,9 @@ describe('the price of a row', () => {
     expect(field()).toBeNull();
     expect(document.activeElement).toBe(search());
     expect(listOwnPrices()).toHaveLength(1);
-    expect(cell('Brick').querySelector('.rp-own-price')!.textContent).toBe('eigen prijs');
-    expect(cell('Brick').title.replace(/\s/g, ' ')).toBe('Prijs in de bibliotheek: € 0,45');
+    expect(cell('Brick').classList.contains('own')).toBe(true);
+    expect(cell('Brick').textContent).toMatch(/^0,5\d*$/);
+    expect(cell('Brick').title.replace(/\s/g, ' ')).toBe('Eigen prijs. Prijs in de bibliotheek: € 0,45');
     expect(isOpen()).toBe(true);
     expect(lines()).toHaveLength(0);
   });
@@ -108,7 +110,7 @@ describe('the price of a row', () => {
     await act(async () => search().focus());
     await settle();
     expect(getOwnPrice('list:sand', 'EUR')?.price).toBe(30);
-    expect(cell('Sand').title).toBe('De bibliotheek heeft geen prijs voor dit middel.');
+    expect(cell('Sand').title).toBe('Eigen prijs. De bibliotheek heeft geen prijs voor dit middel.');
   });
 
   it('Escape closes only the field and saves nothing; the next Escape closes the window', async () => {
@@ -224,7 +226,80 @@ describe('the price of a row', () => {
     await fill(field()!, '0.45'); await press(field()!, 'Enter');
     expect(getOwnPrice('list:brick', 'USD')?.price).toBe(0.45);
     expect(getOwnPrice('list:brick', 'EUR')).toBeUndefined();
-    expect(cell('Brick').title).toBe('Library price: €0.45');
+    expect(cell('Brick').title).toBe('Own price. Library price: €0.45');
+  });
+});
+
+describe('the type and unit of a row', () => {
+  const at = (text: string, column: 'type' | 'unit') => row(text).querySelector<HTMLElement>(`.rp-col-${column}`)!;
+  const input = () => container.querySelector<HTMLInputElement & HTMLSelectElement>('.rp-cell-input');
+  const choose = async (type: string) => {
+    await act(async () => { input()!.value = type; input()!.dispatchEvent(new Event('change', { bubbles: true })); });
+    await settle();
+  };
+
+  it('changes both, and the resource goes into the estimate that way', async () => {
+    await open();
+    await click(at('Brick', 'type'));
+    expect(document.activeElement).toBe(input());
+    await choose('materieel');
+    expect(input()).toBeNull();
+    expect(at('Brick', 'type').textContent).toBe('Materieel');
+    expect(at('Brick', 'type').title).toBe('In de bibliotheek: Materiaal');
+    await click(at('Brick', 'unit'));
+    await fill(input()!, 'rol');
+    await press(input()!, 'Enter');
+    // On to the unit below, as with the prices.
+    expect(input()!.getAttribute('aria-label')).toBe('Eenheid: Sand');
+    await press(input()!, 'Escape');
+    expect(isOpen()).toBe(true);
+    expect(at('Brick', 'unit').textContent).toBe('rol');
+    expect(at('Brick', 'unit').classList.contains('own')).toBe(true);
+    expect(at('Sand', 'unit').classList.contains('own')).toBe(false);
+    expect(cell('Brick').textContent).toBe('0,45');
+    await doubleClick(row('Brick').querySelector<HTMLElement>('.rp-col-desc')!);
+    expect(lines()).toMatchObject([{ description: 'Brick', unit: 'rol', resourceType: 'materieel', normUnitPrice: 0.45, priceOrigin: { unit: 'rol' } }]);
+  });
+
+  it('back to the library: choose its type, empty the unit', async () => {
+    await open();
+    await click(at('Brick', 'type')); await choose('arbeid');
+    await click(at('Brick', 'unit')); await fill(input()!, 'm2x'); await act(async () => search().focus()); await settle();
+    expect(await stored()).toMatchObject([{ id: 'article|list:brick', resourceType: 'arbeid', unit: 'm2x' }]);
+    expect(listOwnPrices()).toEqual([]);
+    await click(at('Brick', 'type')); await choose('materiaal');
+    await click(at('Brick', 'unit')); await fill(input()!, ''); await act(async () => search().focus()); await settle();
+    expect(await stored()).toEqual([]);
+    expect(at('Brick', 'unit').classList.contains('own')).toBe(false);
+  });
+
+  it('Tab goes from the price back to the unit and the type, and keeps what was typed', async () => {
+    await open();
+    const tab = async (shiftKey: boolean) => { await act(async () => { input()!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey, bubbles: true, cancelable: true })); }); await settle(); };
+    await click(cell('Brick'));
+    await fill(field()!, '7');
+    await tab(true);
+    expect(getOwnPrice('list:brick', 'EUR')?.price).toBe(7);
+    expect(input()!.getAttribute('aria-label')).toBe('Eenheid: Brick');
+    await tab(true);
+    expect(input()!.tagName).toBe('SELECT');
+    await tab(false); await tab(false);
+    expect(field()!.value).toBe('7');
+    expect(await stored()).toHaveLength(1);
+  });
+
+  it('opening and leaving the fields stores nothing, and a double click adds nothing', async () => {
+    await open();
+    const put = vi.spyOn(prices, 'put'), remove = vi.spyOn(prices, 'remove');
+    for (const column of ['type', 'unit'] as const) {
+      await click(at('Sand', column));
+      await doubleClick(at('Sand', column));
+      await act(async () => search().focus()); await settle();
+      expect(input()).toBeNull();
+    }
+    expect(put).not.toHaveBeenCalled();
+    expect(remove).not.toHaveBeenCalled();
+    expect(lines()).toHaveLength(0);
   });
 });
 
@@ -293,6 +368,6 @@ describe('own articles', () => {
     await add('Hoekprofiel', '');
     expect(cell('Hoekprofiel').textContent).toBe('Invullen');
     await setPrice('Hoekprofiel', '3,10');
-    expect(cell('Hoekprofiel').textContent).toBe('3,10eigen prijs');
+    expect(cell('Hoekprofiel').textContent).toBe('3,10');
   });
 });

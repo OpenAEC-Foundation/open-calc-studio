@@ -1114,7 +1114,8 @@
       "ownArticles": "Recursos propios",
       "ownArticleNeedsDescription": "Introduzca una descripción.",
       "ownArticleRemove": "Quitar recurso propio",
-      "ownArticleRemoveConfirm": "¿Quitar «{{name}}» de este equipo? Las filas de los presupuestos conservan su precio."
+      "ownArticleRemoveConfirm": "¿Quitar «{{name}}» de este equipo? Las filas de los presupuestos conservan su precio.",
+      "libraryValue": "En la biblioteca: {{value}}"
     },
     "import": {
       "tailMarkups": "Este archivo no tiene recargos. Se han añadido al 0 %.",

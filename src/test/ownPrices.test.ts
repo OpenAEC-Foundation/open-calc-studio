@@ -7,7 +7,7 @@ import { getOwnLibrary, indexedDbBackend, loadOwnLibraries, memoryBackend, ownLi
 import { prepareOwnLibrary } from '@/services/pricing/ownLibraryImport';
 import {
   addOwnArticle, clearOwnPrice, getOwnPrice, isOwnArticle, listOwnPrices, loadOwnPrices, OWN_ARTICLES_ID, ownPricesLoadError,
-  removeOwnArticle, setOwnPrice, setOwnPriceBackend, subscribeOwnPrices, withOwnPrices, type OwnPrice,
+  removeOwnArticle, setOwnDetails, setOwnPrice, setOwnPriceBackend, subscribeOwnPrices, withOwnPrices, type OwnPrice, type OwnRecord,
 } from '@/services/pricing/ownPrices';
 import { ENGLISH_CATALOGUE_ID, libraryForFile, ownLibraryKey } from '@/services/pricing/priceLibraries';
 import { activateOwnLibrary, choosePriceCountry, setActiveLibraries } from '@/services/pricing/choosePriceCountry';
@@ -25,9 +25,10 @@ const BRICK = 'rates:A';
 const article = (id: string): ResourceLibraryItem => store().resourceLibrary.find(item => item.id === id)!;
 const setCurrency = (currency: string) => store().setSchedule({ currency });
 
-let prices: ReturnType<typeof memoryBackend<OwnPrice>>;
+let prices: ReturnType<typeof memoryBackend<OwnRecord>>;
+const stored = async () => (await prices.loadAll() as { libraries: OwnRecord[] }).libraries;
 beforeEach(async () => {
-  prices = memoryBackend<OwnPrice>();
+  prices = memoryBackend<OwnRecord>();
   setOwnLibraryBackend(memoryBackend());
   setOwnPriceBackend(prices);
   await Promise.all([loadOwnLibraries(), loadOwnPrices()]);
@@ -212,6 +213,54 @@ describe('price updates', () => {
     const second = await insert(english.id);
     await setOwnPrice(english.id, 'EUR', 31);
     expect(statusOf(second)).toBe('changed');
+  });
+});
+
+describe('another type or unit for a library article', () => {
+  it('is laid over it next to an own price, in every currency, and comes back after a restart', async () => {
+    const before = article(BRICK);
+    await Promise.all([setOwnDetails(article(BRICK), { unit: 'pallet' }), setOwnDetails(article(BRICK), { resourceType: 'materieel' }), setOwnPrice(BRICK, 'EUR', 12)]);
+    expect(article(BRICK)).toMatchObject({ unit: 'pallet', resourceType: 'materieel', defaultUnitPrice: 12, libraryDetails: { unit: 'st', resourceType: 'materiaal' }, libraryPrice: { price: 10 } });
+    expect(listOwnPrices()).toHaveLength(1);
+    setOwnPriceBackend(prices);
+    expect(article(BRICK)).toEqual(before);
+    await loadOwnPrices();
+    expect(article(BRICK)).toMatchObject({ unit: 'pallet', defaultUnitPrice: 12 });
+    setCurrency('USD');
+    expect(article(BRICK)).toMatchObject({ unit: 'pallet', defaultUnitPrice: 10 });
+    setCurrency('EUR');
+    expect(withOwnPrices(store().resourceLibrary, 'EUR')).toBe(store().resourceLibrary);
+    await clearOwnPrice(BRICK, 'EUR');
+    await setOwnDetails(article(BRICK), { unit: 'st', resourceType: 'materiaal' });
+    expect(article(BRICK)).toEqual(before);
+    expect(await stored()).toEqual([]);
+  });
+
+  it('stays with a new version of the list, and never goes into a file as the library', async () => {
+    await setOwnDetails(article(BRICK), { unit: 'pallet' });
+    await install(20, '2');
+    expect(article(BRICK)).toMatchObject({ catalogueVersion: '2', unit: 'pallet', defaultUnitPrice: 20 });
+    expect(libraryForFile(store().resourceLibrary).find(item => item.id === BRICK) ?? { unit: 'st' }).toMatchObject({ unit: 'st' });
+    const id = await insert(BRICK);
+    expect(row(id)).toMatchObject({ unit: 'pallet', normUnitPrice: 20 });
+    expect(serializeActiveDocument(store())).not.toContain('libraryDetails');
+    expect(statusOf(id)).toBe('unchanged');
+  });
+
+  it('leaves the price of a row in the old unit alone', async () => {
+    const id = await insert(BRICK);
+    await setOwnDetails(article(BRICK), { unit: 'pallet' });
+    await setOwnPrice(BRICK, 'EUR', 500);
+    expect(statusOf(id)).toBe('unit');
+  });
+
+  it('goes with an own article that is removed', async () => {
+    const id = await addOwnArticle({ code: '', description: 'Bead', resourceType: 'materiaal', unit: 'm', price: 1 }, 'EUR');
+    activateOwnLibrary(OWN_ARTICLES_ID);
+    await setOwnDetails(article(id), { unit: 'rol' });
+    await setOwnPrice(id, 'EUR', 2);
+    await removeOwnArticle(id);
+    expect(await stored()).toEqual([]);
   });
 });
 

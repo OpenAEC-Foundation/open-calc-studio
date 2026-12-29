@@ -2,15 +2,16 @@ import { uiText } from '@/i18n/uiText';
 import React, { useState, useMemo, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
-import type { ResourceLibraryItem } from '@/types/costModel';
+import type { ResourceLibraryItem, ResourceType } from '@/types/costModel';
 import { formatCurrency, formatCurrencyKeepZero, formatMoneyKeepZero } from '@/utils/formatting';
 import { confirmDialog } from '@/utils/confirmDialog';
 import { formatUnit } from '@/i18n/formatUnit';
 import { capturePriceOrigin } from '@/services/pricing/priceUpdates';
 import { activeLibrariesOf, assignedCountryLibrary, COUNTRY_LIBRARY, ENGLISH_LIBRARY, hasPriceLibrary, isBuiltInLibraryItem, libraryOfCountry, priceCountryOf } from '@/services/pricing/priceLibraries';
 import { activateOwnLibrary } from '@/services/pricing/choosePriceCountry';
-import { clearOwnPrice, isOwnArticle, loadOwnPrices, OWN_ARTICLES_ID, ownPricesLoadError, removeOwnArticle, setOwnPrice } from '@/services/pricing/ownPrices';
+import { clearOwnPrice, isOwnArticle, loadOwnPrices, OWN_ARTICLES_ID, ownPricesLoadError, removeOwnArticle, setOwnDetails, setOwnPrice } from '@/services/pricing/ownPrices';
 import { OwnArticleDialog } from './OwnArticleDialog';
+import { OwnTypeField, OwnUnitField, UnitList } from './OwnDetailFields';
 import { OwnPriceField, type OwnPriceChange } from './OwnPriceField';
 import { libraryChoiceName, PriceLibraryPanel, useOwnLibraries, type PanelMessage } from './PriceLibraryPanel';
 import { Banner } from './Banner';
@@ -39,9 +40,15 @@ function priceTitle(item: ResourceLibraryItem): string | undefined {
   if (item.unitSupported === false) return undefined;
   if (!item.libraryPrice) return uiText('pricing.ownPriceHint', 'Click to enter your own price. Leave it empty to go back to the library price.');
   const { price, currency } = item.libraryPrice;
-  if (price === null) return uiText('pricing.ownPriceNoLibrary', 'The library has no price for this resource.');
-  return uiText('pricing.ownPriceLibrary', 'Library price: {{price}}', { price: currency ? formatMoneyKeepZero(price, currency) : formatCurrencyKeepZero(price) });
+  const own = uiText('pricing.ownPrice', 'own price');
+  return `${own.charAt(0).toUpperCase()}${own.slice(1)}. ${price === null
+    ? uiText('pricing.ownPriceNoLibrary', 'The library has no price for this resource.')
+    : uiText('pricing.ownPriceLibrary', 'Library price: {{price}}', { price: currency ? formatMoneyKeepZero(price, currency) : formatCurrencyKeepZero(price) })}`;
 }
+
+type EditField = 'type' | 'unit' | 'price';
+const EDIT_FIELDS: EditField[] = ['type', 'unit', 'price'];
+const UNIT_LIST = 'resource-picker-units';
 
 export const ResourcePicker: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -96,22 +103,24 @@ export const ResourcePicker: React.FC = () => {
   }, []);
   const dialogRef = useRef<HTMLDivElement>(null);
   const estimateCurrency = useAppStore(s => s.schedule.currency);
-  /** Article whose price is a text field now. The ref is ahead of the state: leaving a field that is already gone must save nothing. */
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const editing = useRef<{ id: string; invalid: boolean } | null>(null);
-  /** The price being stored; false when that failed. Adding the resource waits for it. */
+  /** The cell that is a field now: a type, unit or price. The ref is ahead of the state: leaving a field that is already gone must save nothing. */
+  const [editingCell, setEditingCell] = useState<{ id: string; field: EditField } | null>(null);
+  const editingId = editingCell?.id ?? null;
+  const editing = useRef<{ id: string; field: EditField; invalid: boolean } | null>(null);
+  /** The change being stored; false when that failed. Adding the resource waits for it. */
   const saving = useRef<Promise<boolean> | null>(null);
   const [addingArticle, setAddingArticle] = useState(false);
   /** A new own article, to select as soon as it is in the list. */
   const [selectId, setSelectId] = useState<string | null>(null);
-  const editPrice = (item: ResourceLibraryItem) => {
-    if (item.unitSupported === false || editing.current?.id === item.id) return;
-    editing.current = { id: item.id, invalid: false };
-    setEditingId(item.id);
+  const isEditing = (item: ResourceLibraryItem, field: EditField) => editing.current?.id === item.id && editing.current.field === field;
+  const edit = (item: ResourceLibraryItem, field: EditField) => {
+    if (item.unitSupported === false || isEditing(item, field)) return;
+    editing.current = { id: item.id, field, invalid: false };
+    setEditingCell({ id: item.id, field });
   };
-  const stopEditing = () => { editing.current = null; setEditingId(null); };
+  const stopEditing = () => { editing.current = null; setEditingCell(null); };
   // Tab stays in the dialog, Escape closes it, focus returns to where it came from.
-  // With a price field open, Escape only closes that field.
+  // With a field in a row open, Escape only closes that field.
   useDialogFocus(dialogRef, resourcePickerOpen, () => {
     if (!editing.current) return closeResourcePicker();
     stopEditing();
@@ -246,7 +255,7 @@ export const ResourcePicker: React.FC = () => {
     listRef.current?.querySelector(`[data-index="${index}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [selectId, filtered]);
 
-  // An open price field ends with its row: it must not take the focus back when a search shows the row again.
+  // An open field ends with its row: it must not take the focus back when a search shows the row again.
   useEffect(() => {
     if (editingId !== null && !filtered.some(i => i.id === editingId)) stopEditing();
   }, [editingId, filtered]);
@@ -316,31 +325,56 @@ export const ResourcePicker: React.FC = () => {
     closeResourcePicker();
   }, [target, pushHistory, items, addRegel, closeResourcePicker, t]);
 
-  /** Finish the price field: store what was typed, or nothing when it did not change. */
-  const finishPrice = (item: ResourceLibraryItem, change: OwnPriceChange, byEnter: boolean) => {
-    if (editing.current?.id !== item.id) return;
-    stopEditing();
-    if (byEnter) {
-      // On to the price below, like in a spreadsheet; after the last one back to the search field.
-      const from = filtered.findIndex(i => i.id === item.id);
-      const below = filtered.findIndex((i, index) => index > from && i.unitSupported !== false);
-      if (below === -1) searchRef.current?.focus();
-      else { setSelectedIndex(below); editPrice(filtered[below]); }
-    }
-    if (change.kind === 'none') return;
+  /** On to the same field below, like in a spreadsheet; after the last one back to the search field. */
+  const editBelow = (item: ResourceLibraryItem, field: EditField) => {
+    const from = filtered.findIndex(i => i.id === item.id);
+    const below = filtered.findIndex((i, index) => index > from && i.unitSupported !== false);
+    if (below === -1) searchRef.current?.focus();
+    else { setSelectedIndex(below); edit(filtered[below], field); }
+  };
+  /** Store a change of an article. Changes before it that are still being stored count too. */
+  const store = (change: () => Promise<void>, failed: (reason: string) => string) => {
     setError('');
+    const before = saving.current;
     const run = (async () => {
-      try {
-        if (change.kind === 'set') await setOwnPrice(item.id, estimateCurrency, change.price);
-        else await clearOwnPrice(item.id, estimateCurrency);
-        return true;
-      } catch (e) {
-        setError(uiText('pricing.ownPriceFailed', 'The price could not be saved on this computer: {{error}}', { error: messageOf(e) }));
-        return false;
-      }
+      let ok = true;
+      try { await change(); } catch (e) { setError(failed(messageOf(e))); ok = false; }
+      return (await before ?? true) && ok;
     })();
     saving.current = run;
     void run.then(() => { if (saving.current === run) saving.current = null; });
+  };
+  /** Finish the price field: store what was typed, or nothing when it did not change. */
+  const finishPrice = (item: ResourceLibraryItem, change: OwnPriceChange, byEnter: boolean) => {
+    if (!isEditing(item, 'price')) return;
+    stopEditing();
+    if (byEnter) editBelow(item, 'price');
+    if (change.kind === 'none') return;
+    store(() => change.kind === 'set' ? setOwnPrice(item.id, estimateCurrency, change.price) : clearOwnPrice(item.id, estimateCurrency),
+      error => uiText('pricing.ownPriceFailed', 'The price could not be saved on this computer: {{error}}', { error }));
+  };
+  const finishType = (item: ResourceLibraryItem, resourceType: ResourceType | null) => {
+    if (!isEditing(item, 'type')) return;
+    stopEditing();
+    if (resourceType === null) return;
+    searchRef.current?.focus();
+    if (resourceType !== item.resourceType) store(() => setOwnDetails(item, { resourceType }), error => error);
+  };
+  const finishUnit = (item: ResourceLibraryItem, unit: string, byEnter: boolean) => {
+    if (!isEditing(item, 'unit')) return;
+    stopEditing();
+    if (byEnter) editBelow(item, 'unit');
+    if (unit !== item.unit) store(() => setOwnDetails(item, { unit }), error => error);
+  };
+  /** Tab goes through the type, unit and price of the row; past them it leaves the row as usual. */
+  const tabInRow = (e: React.KeyboardEvent, item: ResourceLibraryItem) => {
+    if (e.key !== 'Tab' || !editing.current) return;
+    const next = EDIT_FIELDS[EDIT_FIELDS.indexOf(editing.current.field) + (e.shiftKey ? -1 : 1)];
+    if (!next) return;
+    e.preventDefault();
+    // Leaving the field stores it; a price that is no number stays open.
+    (e.target as HTMLElement).blur();
+    if (!editing.current) edit(item, next);
   };
 
   /** Add the resource with the price that was typed last: not the old one while that is still being stored. */
@@ -368,8 +402,8 @@ export const ResourcePicker: React.FC = () => {
   };
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-    // A price field has its own keys.
-    if ((e.target as HTMLElement).classList.contains('rp-price-input')) return;
+    // A field in a row has its own keys.
+    if ((e.target as HTMLElement).classList.contains('rp-cell-input')) return;
     // Arrows, Enter and Space in the library controls belong to those controls.
     const tag = (e.target as HTMLElement).tagName;
     if ((tag === 'SELECT' || tag === 'BUTTON' || (tag === 'INPUT' && (e.target as HTMLInputElement).type !== 'text')) && e.key !== 'Escape') return;
@@ -381,7 +415,7 @@ export const ResourcePicker: React.FC = () => {
       setSelectedIndex(i => Math.max(i - 1, 0));
     } else if (e.key === 'F2') {
       e.preventDefault();
-      if (filtered[selectedIndex]) editPrice(filtered[selectedIndex]);
+      if (filtered[selectedIndex]) edit(filtered[selectedIndex], 'price');
     } else if (e.key === 'Enter') {
       e.preventDefault();
       if (filtered[selectedIndex]) {
@@ -510,6 +544,15 @@ export const ResourcePicker: React.FC = () => {
               {drawnRows.map(idx => {
                 const item = filtered[idx];
                 const library = showLibrary ? libraryOf(item) : undefined;
+                const editable = item.unitSupported !== false;
+                const field = editingCell?.id === item.id ? editingCell.field : null;
+                const own = item.libraryDetails;
+                const cellClass = (name: EditField, isOwn: boolean) => `rp-col-${name}${field === name ? ' editing' : isOwn ? ' own' : ''}${editable ? ' editable' : ''}`;
+                const cellEvents = (name: EditField) => ({
+                  onClick: () => edit(item, name),
+                  onDoubleClick: editable ? (e: React.MouseEvent) => e.stopPropagation() : undefined,
+                });
+                const inLibrary = (value: string) => uiText('pricing.libraryValue', 'In the library: {{value}}', { value });
                 return (
                   <div
                     key={item.id}
@@ -525,44 +568,54 @@ export const ResourcePicker: React.FC = () => {
                     className={`resource-picker-row${idx === selectedIndex ? ' selected' : ''}${item.unitSupported === false ? ' blocked' : ''}`}
                     onClick={() => setSelectedIndex(idx)}
                     onDoubleClick={() => insert(item)}
+                    onKeyDown={field ? e => tabInRow(e, item) : undefined}
                   >
                     <span className="rp-col-code" title={item.code}>{item.code}</span>
                     <span className="rp-col-desc" title={library ? `${item.description} · ${library}` : item.description}>
                       <span className="rp-desc-text">{item.description}</span>
                       {library && <span className="rp-lib-badge">{library}</span>}
                     </span>
-                    <span className="rp-col-type">
-                      <span
-                        className="rp-type-badge"
-                        title={t(`dialogs:resourceTypes.${item.resourceType}`)}
-                      >
-                        {t(`dialogs:resourceTypes.${item.resourceType}`)}
-                      </span>
-                    </span>
-                    <span className="rp-col-unit">{item.unitSupported === false ? item.originalUnit : formatUnit(item.unit, t)}</span>
                     <span
-                      className={`rp-col-price${editingId === item.id ? ' editing' : item.libraryPrice ? ' own' : item.defaultUnitPrice === null ? ' empty' : ''}${item.unitSupported === false ? '' : ' editable'}`}
-                      title={editingId === item.id ? undefined : priceTitle(item)}
-                      onClick={() => editPrice(item)}
-                      onDoubleClick={item.unitSupported === false ? undefined : e => e.stopPropagation()}
+                      className={cellClass('type', !!own && own.resourceType !== item.resourceType)}
+                      title={field === 'type' ? undefined : own && own.resourceType !== item.resourceType
+                        ? inLibrary(t(`dialogs:resourceTypes.${own.resourceType}`)) : t(`dialogs:resourceTypes.${item.resourceType}`)}
+                      {...cellEvents('type')}
                     >
-                      {editingId === item.id
+                      {field === 'type'
+                        ? <OwnTypeField item={item} onDone={type => finishType(item, type)} />
+                        : <span className="rp-value">{t(`dialogs:resourceTypes.${item.resourceType}`)}</span>}
+                    </span>
+                    <span
+                      className={cellClass('unit', !!own && own.unit !== item.unit)}
+                      title={field !== 'unit' && own && own.unit !== item.unit ? inLibrary(formatUnit(own.unit, t)) : undefined}
+                      {...cellEvents('unit')}
+                    >
+                      {field === 'unit'
+                        ? <OwnUnitField item={item} list={UNIT_LIST} onDone={(unit, byEnter) => finishUnit(item, unit, byEnter)} />
+                        : <span className="rp-value">{editable ? formatUnit(item.unit, t) : item.originalUnit}</span>}
+                    </span>
+                    <span
+                      className={`${cellClass('price', !!item.libraryPrice)}${field !== 'price' && item.defaultUnitPrice === null ? ' empty' : ''}`}
+                      title={field === 'price' ? undefined : priceTitle(item)}
+                      {...cellEvents('price')}
+                    >
+                      {field === 'price'
                         ? <OwnPriceField
                             item={item}
                             currency={estimateCurrency}
                             onDone={(change, byEnter) => finishPrice(item, change, byEnter)}
-                            onInvalid={() => { if (editing.current?.id === item.id) editing.current.invalid = true; }}
+                            onInvalid={() => { if (editing.current && isEditing(item, 'price')) editing.current.invalid = true; }}
                           />
-                        : item.defaultUnitPrice === null ? uiText("pricing.enter", "Enter price")
-                        // An own price of 0 is a choice, so it shows; an empty cell would hide it.
-                        : item.libraryPrice || isOwnArticle(item) ? formatCurrencyKeepZero(item.defaultUnitPrice) : formatCurrency(item.defaultUnitPrice)}
-                      {editingId !== item.id && item.libraryPrice && <span className="rp-own-price">{uiText('pricing.ownPrice', 'own price')}</span>}
+                        : <span className="rp-value">{item.defaultUnitPrice === null ? uiText("pricing.enter", "Enter price")
+                          // An own price of 0 is a choice, so it shows; an empty cell would hide it.
+                          : item.libraryPrice || isOwnArticle(item) ? formatCurrencyKeepZero(item.defaultUnitPrice) : formatCurrency(item.defaultUnitPrice)}</span>}
                     </span>
                   </div>
                 );
               })}
               </div>
             </div>
+            <UnitList id={UNIT_LIST} />
             <div className="rp-list-actions">
               <button type="button" className="rp-link-btn rp-own-article-add" title={uiText('pricing.ownArticleAdd', 'Add own resource')} onClick={() => setAddingArticle(true)}>
                 <span aria-hidden="true">+ </span>{uiText('pricing.ownArticle', 'Own resource')}

@@ -1015,7 +1015,8 @@
       "ownArticles": "Vlastní zdroje",
       "ownArticleNeedsDescription": "Zadejte popis.",
       "ownArticleRemove": "Odebrat vlastní zdroj",
-      "ownArticleRemoveConfirm": "Odebrat „{{name}}“ z tohoto počítače? Řádky v rozpočtech si ponechají cenu."
+      "ownArticleRemoveConfirm": "Odebrat „{{name}}“ z tohoto počítače? Řádky v rozpočtech si ponechají cenu.",
+      "libraryValue": "V knihovně: {{value}}"
     },
     "import": {
       "tailMarkups": "Tento soubor neobsahuje přirážky. Byly přidány s 0 %.",

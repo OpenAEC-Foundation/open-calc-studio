@@ -1013,7 +1013,8 @@
       "ownArticles": "独自のリソース一覧",
       "ownArticleNeedsDescription": "説明を入力してください。",
       "ownArticleRemove": "独自のリソースを削除",
-      "ownArticleRemoveConfirm": "「{{name}}」をこのコンピューターから削除しますか？積算の行は価格を保持します。"
+      "ownArticleRemoveConfirm": "「{{name}}」をこのコンピューターから削除しますか？積算の行は価格を保持します。",
+      "libraryValue": "ライブラリでは: {{value}}"
     },
     "import": {
       "tailMarkups": "このファイルには諸経費の行がありません。0 % で追加しました。",

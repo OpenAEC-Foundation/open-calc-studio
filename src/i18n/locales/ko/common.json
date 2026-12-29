@@ -1013,7 +1013,8 @@
       "ownArticles": "내 리소스 목록",
       "ownArticleNeedsDescription": "설명을 입력하세요.",
       "ownArticleRemove": "내 리소스 제거",
-      "ownArticleRemoveConfirm": "이 컴퓨터에서 “{{name}}”을(를) 제거할까요? 견적의 행은 가격을 유지합니다."
+      "ownArticleRemoveConfirm": "이 컴퓨터에서 “{{name}}”을(를) 제거할까요? 견적의 행은 가격을 유지합니다.",
+      "libraryValue": "라이브러리: {{value}}"
     },
     "import": {
       "tailMarkups": "이 파일에는 할증 항목이 없습니다. 0 %로 추가했습니다.",

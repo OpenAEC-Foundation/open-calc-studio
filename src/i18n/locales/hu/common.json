@@ -1013,7 +1013,8 @@
       "ownArticles": "Saját erőforrások",
       "ownArticleNeedsDescription": "Adjon meg egy leírást.",
       "ownArticleRemove": "Saját erőforrás eltávolítása",
-      "ownArticleRemoveConfirm": "Eltávolítja a következőt erről a számítógépről: „{{name}}”? A költségvetések sorai megtartják az árukat."
+      "ownArticleRemoveConfirm": "Eltávolítja a következőt erről a számítógépről: „{{name}}”? A költségvetések sorai megtartják az árukat.",
+      "libraryValue": "A könyvtárban: {{value}}"
     },
     "import": {
       "tailMarkups": "Ebben a fájlban nincsenek felárak. 0 %-kal hozzáadtuk őket.",

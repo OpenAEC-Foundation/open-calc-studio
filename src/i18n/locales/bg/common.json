@@ -1013,7 +1013,8 @@
       "ownArticles": "Собствени ресурси",
       "ownArticleNeedsDescription": "Въведете описание.",
       "ownArticleRemove": "Премахване на собствен ресурс",
-      "ownArticleRemoveConfirm": "Да се премахне ли „{{name}}“ от този компютър? Редовете в сметките запазват цената си."
+      "ownArticleRemoveConfirm": "Да се премахне ли „{{name}}“ от този компютър? Редовете в сметките запазват цената си.",
+      "libraryValue": "В библиотеката: {{value}}"
     },
     "import": {
       "tailMarkups": "Този файл не съдържа надбавки. Те са добавени с 0 %.",

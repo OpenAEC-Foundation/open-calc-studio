@@ -1013,7 +1013,8 @@
       "ownArticles": "Egne ressurser",
       "ownArticleNeedsDescription": "Skriv inn en beskrivelse.",
       "ownArticleRemove": "Fjern egen ressurs",
-      "ownArticleRemoveConfirm": "Fjerne «{{name}}» fra denne datamaskinen? Rader i kalkyler beholder prisen sin."
+      "ownArticleRemoveConfirm": "Fjerne «{{name}}» fra denne datamaskinen? Rader i kalkyler beholder prisen sin.",
+      "libraryValue": "I biblioteket: {{value}}"
     },
     "import": {
       "tailMarkups": "Filen har ingen påslag. De er lagt til med 0 %.",

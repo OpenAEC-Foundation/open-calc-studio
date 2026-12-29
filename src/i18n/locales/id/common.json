@@ -1013,7 +1013,8 @@
       "ownArticles": "Daftar sumber daya sendiri",
       "ownArticleNeedsDescription": "Masukkan deskripsi.",
       "ownArticleRemove": "Hapus sumber daya sendiri",
-      "ownArticleRemoveConfirm": "Hapus “{{name}}” dari komputer ini? Baris di anggaran tetap memakai harganya."
+      "ownArticleRemoveConfirm": "Hapus “{{name}}” dari komputer ini? Baris di anggaran tetap memakai harganya.",
+      "libraryValue": "Di pustaka: {{value}}"
     },
     "import": {
       "tailMarkups": "Berkas ini tidak memiliki markup. Markup ditambahkan dengan 0 %.",

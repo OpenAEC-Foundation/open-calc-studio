@@ -1013,7 +1013,8 @@
       "ownArticles": "Vlastiti resursi",
       "ownArticleNeedsDescription": "Unesite opis.",
       "ownArticleRemove": "Ukloni vlastiti resurs",
-      "ownArticleRemoveConfirm": "Ukloniti „{{name}}“ s ovog računala? Retci u troškovnicima zadržavaju svoju cijenu."
+      "ownArticleRemoveConfirm": "Ukloniti „{{name}}“ s ovog računala? Retci u troškovnicima zadržavaju svoju cijenu.",
+      "libraryValue": "U biblioteci: {{value}}"
     },
     "import": {
       "tailMarkups": "Ova datoteka nema dodataka na troškove. Dodani su s 0 %.",

@@ -1013,7 +1013,8 @@
       "ownArticles": "Senarai sumber sendiri",
       "ownArticleNeedsDescription": "Masukkan penerangan.",
       "ownArticleRemove": "Alih keluar sumber sendiri",
-      "ownArticleRemoveConfirm": "Alih keluar “{{name}}” daripada komputer ini? Baris dalam anggaran mengekalkan harganya."
+      "ownArticleRemoveConfirm": "Alih keluar “{{name}}” daripada komputer ini? Baris dalam anggaran mengekalkan harganya.",
+      "libraryValue": "Dalam pustaka: {{value}}"
     },
     "import": {
       "tailMarkups": "Fail ini tiada tokokan. Ia ditambah pada 0 %.",

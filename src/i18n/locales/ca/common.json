@@ -1013,7 +1013,8 @@
       "ownArticles": "Recursos propis",
       "ownArticleNeedsDescription": "Introduïu una descripció.",
       "ownArticleRemove": "Elimina el recurs propi",
-      "ownArticleRemoveConfirm": "Voleu eliminar «{{name}}» d'aquest ordinador? Les files dels pressupostos conserven el preu."
+      "ownArticleRemoveConfirm": "Voleu eliminar «{{name}}» d'aquest ordinador? Les files dels pressupostos conserven el preu.",
+      "libraryValue": "A la biblioteca: {{value}}"
     },
     "import": {
       "tailMarkups": "Aquest fitxer no té recàrrecs. S’han afegit al 0 %.",

@@ -1013,7 +1013,8 @@
       "ownArticles": "Rasilimali zako",
       "ownArticleNeedsDescription": "Weka maelezo.",
       "ownArticleRemove": "Ondoa rasilimali yako",
-      "ownArticleRemoveConfirm": "Ondoa “{{name}}” kwenye kompyuta hii? Safu katika makadirio huhifadhi bei zake."
+      "ownArticleRemoveConfirm": "Ondoa “{{name}}” kwenye kompyuta hii? Safu katika makadirio huhifadhi bei zake.",
+      "libraryValue": "Katika maktaba: {{value}}"
     },
     "import": {
       "tailMarkups": "Faili hii haina nyongeza za gharama. Zimeongezwa kwa 0 %.",

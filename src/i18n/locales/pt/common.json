@@ -1013,7 +1013,8 @@
       "ownArticles": "Recursos próprios",
       "ownArticleNeedsDescription": "Introduza uma descrição.",
       "ownArticleRemove": "Remover recurso próprio",
-      "ownArticleRemoveConfirm": "Remover “{{name}}” deste computador? As linhas nos orçamentos mantêm o seu preço."
+      "ownArticleRemoveConfirm": "Remover “{{name}}” deste computador? As linhas nos orçamentos mantêm o seu preço.",
+      "libraryValue": "Na biblioteca: {{value}}"
     },
     "import": {
       "tailMarkups": "Este ficheiro não tem encargos adicionais. Foram acrescentados a 0 %.",

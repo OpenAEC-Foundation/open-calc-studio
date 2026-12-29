@@ -1040,7 +1040,8 @@
       "ownArticles": "Own resources",
       "ownArticleNeedsDescription": "Enter a description.",
       "ownArticleRemove": "Remove own resource",
-      "ownArticleRemoveConfirm": "Remove “{{name}}” from this computer? Rows in estimates keep their price."
+      "ownArticleRemoveConfirm": "Remove “{{name}}” from this computer? Rows in estimates keep their price.",
+      "libraryValue": "In the library: {{value}}"
     },
     "import": {
       "tailMarkups": "This file has no markups. They are added at 0 %.",

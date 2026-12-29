@@ -36,9 +36,11 @@ You can change the prices in the list, also in the English library and in your o
 1. In the price library window, click the price, or **Enter price** if there is none.
 2. Type your price and press `Enter`; you go on to the price below. `Esc` cancels.
 
-Below the price you now see **own price**. Point at it to see the price of the library. To go back to the library price, click your price, empty the field and press `Enter`.
+Your own price has a dotted line below it. Point at it to see the price of the library. To go back to the library price, click your price, empty the field and press `Enter`.
 
-- Your own prices are kept on this computer, for all your estimates. They are not in the estimate file.
+Change the type or the unit the same way: click it in the list. The price stays the same, so check that it is right for the new unit. Rows already in an estimate keep their unit, and **Review price updates** then leaves their price alone.
+
+- Your own prices, types and units are kept on this computer, for all your estimates. They are not in the estimate file.
 - An own price applies to one currency. A price in euros does not show in an estimate in dollars.
 - A new version of the library or price list does not change your own price.
 - Rows already in an estimate do not change by themselves. Click **Review price updates** to take over the new price there. See [Price sources and updates](help:price-sources).

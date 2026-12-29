@@ -1013,7 +1013,8 @@
       "ownArticles": "Egne ressourcer",
       "ownArticleNeedsDescription": "Indtast en beskrivelse.",
       "ownArticleRemove": "Fjern egen ressource",
-      "ownArticleRemoveConfirm": "Fjern “{{name}}” fra denne computer? Rækker i kalkulationer beholder deres pris."
+      "ownArticleRemoveConfirm": "Fjern “{{name}}” fra denne computer? Rækker i kalkulationer beholder deres pris.",
+      "libraryValue": "I biblioteket: {{value}}"
     },
     "import": {
       "tailMarkups": "Filen har ingen tillæg. De er tilføjet med 0 %.",

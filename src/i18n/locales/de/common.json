@@ -980,7 +980,8 @@
       "ownArticles": "Eigene Ressourcen",
       "ownArticleNeedsDescription": "Geben Sie eine Beschreibung ein.",
       "ownArticleRemove": "Eigene Ressource entfernen",
-      "ownArticleRemoveConfirm": "„{{name}}“ von diesem Computer entfernen? Zeilen in Kalkulationen behalten ihren Preis."
+      "ownArticleRemoveConfirm": "„{{name}}“ von diesem Computer entfernen? Zeilen in Kalkulationen behalten ihren Preis.",
+      "libraryValue": "In der Bibliothek: {{value}}"
     },
     "shell": {
       "navigation": "Arbeitsbereich-Navigation",

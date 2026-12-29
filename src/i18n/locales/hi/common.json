@@ -1013,7 +1013,8 @@
       "ownArticles": "अपने संसाधन",
       "ownArticleNeedsDescription": "विवरण दर्ज करें।",
       "ownArticleRemove": "अपना संसाधन हटाएँ",
-      "ownArticleRemoveConfirm": "“{{name}}” को इस कंप्यूटर से हटाएँ? अनुमानों की पंक्तियाँ अपनी कीमत रखती हैं।"
+      "ownArticleRemoveConfirm": "“{{name}}” को इस कंप्यूटर से हटाएँ? अनुमानों की पंक्तियाँ अपनी कीमत रखती हैं।",
+      "libraryValue": "लाइब्रेरी में: {{value}}"
     },
     "import": {
       "tailMarkups": "इस फ़ाइल में कोई मार्कअप नहीं है। इन्हें 0 % पर जोड़ा गया है।",

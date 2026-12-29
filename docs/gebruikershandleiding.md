@@ -506,9 +506,11 @@ Je kunt de prijzen in de lijst aanpassen, ook in de Engelse bibliotheek en in je
 1. Klik in het venster van de prijsbibliotheek op de prijs, of op **Invullen** als er geen prijs is.
 2. Typ je prijs en druk op `Enter`; je gaat dan door naar de prijs eronder. Met `Esc` annuleer je.
 
-Onder de prijs staat nu **eigen prijs**. Wijs hem aan om de prijs uit de bibliotheek te zien. Wil je die terug, klik dan op je prijs, maak het vak leeg en druk op `Enter`.
+Onder je eigen prijs staat een stippellijn. Wijs hem aan om de prijs uit de bibliotheek te zien. Wil je die terug, klik dan op je prijs, maak het vak leeg en druk op `Enter`.
 
-- Je eigen prijzen worden op deze computer bewaard, voor al je begrotingen. Ze staan niet in het begrotingsbestand.
+De soort en de eenheid pas je op dezelfde manier aan: klik erop in de lijst. De prijs blijft gelijk, dus kijk of hij klopt bij de nieuwe eenheid. Regels die al in een begroting staan, houden hun eenheid; **Prijsupdates beoordelen** laat hun prijs dan met rust.
+
+- Je eigen prijzen, soorten en eenheden worden op deze computer bewaard, voor al je begrotingen. Ze staan niet in het begrotingsbestand.
 - Een eigen prijs geldt voor één valuta. Een prijs in euro's zie je niet in een begroting in dollars.
 - Een nieuwe versie van de bibliotheek of prijslijst verandert je eigen prijs niet.
 - Regels die al in een begroting staan, veranderen niet vanzelf. Klik op **Prijsupdates beoordelen** om de nieuwe prijs daar over te nemen. Zie [Prijsbronnen en updates](#prijsbronnen-en-updates).

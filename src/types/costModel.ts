@@ -530,6 +530,12 @@ export interface ResourceLibraryItem {
    * @internal
    */
   libraryPrice?: { price: number | null; currency?: string; priceDate?: string | null; source?: string };
+  /**
+   * There exactly when the user gave the article another type or unit
+   * (ownPrices.ts): what the library itself says. Never in a file.
+   * @internal
+   */
+  libraryDetails?: Pick<ResourceLibraryItem, 'resourceType' | 'unit'>;
 }
 
 export interface PriceOrigin {

@@ -1013,7 +1013,8 @@
       "ownArticles": "Власні ресурси",
       "ownArticleNeedsDescription": "Введіть опис.",
       "ownArticleRemove": "Видалити власний ресурс",
-      "ownArticleRemoveConfirm": "Видалити «{{name}}» з цього комп’ютера? Рядки в кошторисах збережуть свою ціну."
+      "ownArticleRemoveConfirm": "Видалити «{{name}}» з цього комп’ютера? Рядки в кошторисах збережуть свою ціну.",
+      "libraryValue": "У бібліотеці: {{value}}"
     },
     "import": {
       "tailMarkups": "У цьому файлі немає націнок. Їх додано зі значенням 0 %.",

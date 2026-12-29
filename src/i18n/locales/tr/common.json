@@ -1013,7 +1013,8 @@
       "ownArticles": "Kendi kaynaklarınız",
       "ownArticleNeedsDescription": "Bir açıklama girin.",
       "ownArticleRemove": "Kendi kaynağınızı kaldırın",
-      "ownArticleRemoveConfirm": "“{{name}}” bu bilgisayardan kaldırılsın mı? Keşiflerdeki satırlar fiyatlarını korur."
+      "ownArticleRemoveConfirm": "“{{name}}” bu bilgisayardan kaldırılsın mı? Keşiflerdeki satırlar fiyatlarını korur.",
+      "libraryValue": "Kütüphanede: {{value}}"
     },
     "import": {
       "tailMarkups": "Bu dosyada kâr ve gider payları yok. %0 olarak eklendiler.",

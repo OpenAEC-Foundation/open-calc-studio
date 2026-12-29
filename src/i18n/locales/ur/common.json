@@ -1013,7 +1013,8 @@
       "ownArticles": "اپنے وسائل",
       "ownArticleNeedsDescription": "تفصیل درج کریں۔",
       "ownArticleRemove": "اپنا وسیلہ ہٹائیں",
-      "ownArticleRemoveConfirm": "“{{name}}” کو اس کمپیوٹر سے ہٹائیں؟ تخمینوں کی قطاریں اپنی قیمت برقرار رکھتی ہیں۔"
+      "ownArticleRemoveConfirm": "“{{name}}” کو اس کمپیوٹر سے ہٹائیں؟ تخمینوں کی قطاریں اپنی قیمت برقرار رکھتی ہیں۔",
+      "libraryValue": "لائبریری میں: {{value}}"
     },
     "import": {
       "tailMarkups": "اس فائل میں اضافی چارجز نہیں ہیں۔ انہیں 0 % پر شامل کیا گیا ہے۔",

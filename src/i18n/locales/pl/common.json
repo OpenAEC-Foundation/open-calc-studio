@@ -1015,7 +1015,8 @@
       "ownArticles": "Własne zasoby",
       "ownArticleNeedsDescription": "Wprowadź opis.",
       "ownArticleRemove": "Usuń własny zasób",
-      "ownArticleRemoveConfirm": "Usunąć „{{name}}” z tego komputera? Wiersze w kosztorysach zachowają swoją cenę."
+      "ownArticleRemoveConfirm": "Usunąć „{{name}}” z tego komputera? Wiersze w kosztorysach zachowają swoją cenę.",
+      "libraryValue": "W bibliotece: {{value}}"
     },
     "import": {
       "tailMarkups": "Ten plik nie zawiera narzutów. Dodano je ze stawką 0 %.",

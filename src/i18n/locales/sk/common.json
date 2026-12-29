@@ -1015,7 +1015,8 @@
       "ownArticles": "Vlastné zdroje",
       "ownArticleNeedsDescription": "Zadajte popis.",
       "ownArticleRemove": "Odstrániť vlastný zdroj",
-      "ownArticleRemoveConfirm": "Odstrániť „{{name}}“ z tohto počítača? Riadky v rozpočtoch si ponechajú cenu."
+      "ownArticleRemoveConfirm": "Odstrániť „{{name}}“ z tohto počítača? Riadky v rozpočtoch si ponechajú cenu.",
+      "libraryValue": "V knižnici: {{value}}"
     },
     "import": {
       "tailMarkups": "Tento súbor neobsahuje prirážky. Boli pridané s 0 %.",

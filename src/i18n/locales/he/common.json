@@ -1015,7 +1015,8 @@
       "ownArticles": "משאבים משלך",
       "ownArticleNeedsDescription": "הזינו תיאור.",
       "ownArticleRemove": "הסרת משאב משלך",
-      "ownArticleRemoveConfirm": "להסיר את “{{name}}” מהמחשב הזה? שורות באומדנים שומרות על המחיר שלהן."
+      "ownArticleRemoveConfirm": "להסיר את “{{name}}” מהמחשב הזה? שורות באומדנים שומרות על המחיר שלהן.",
+      "libraryValue": "בספרייה: {{value}}"
     },
     "import": {
       "tailMarkups": "אין בקובץ הזה תוספות. הן נוספו בשיעור 0 %.",

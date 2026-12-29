@@ -1013,7 +1013,8 @@
       "ownArticles": "منابع شخصی",
       "ownArticleNeedsDescription": "شرحی وارد کنید.",
       "ownArticleRemove": "حذف منبع شخصی",
-      "ownArticleRemoveConfirm": "«{{name}}» از این رایانه حذف شود؟ ردیف‌های برآوردها قیمت خود را نگه می‌دارند."
+      "ownArticleRemoveConfirm": "«{{name}}» از این رایانه حذف شود؟ ردیف‌های برآوردها قیمت خود را نگه می‌دارند.",
+      "libraryValue": "در کتابخانه: {{value}}"
     },
     "import": {
       "tailMarkups": "این فایل ضرایب بالاسری ندارد. با 0 % افزوده شدند.",

@@ -1013,7 +1013,8 @@
       "ownArticles": "Eigen artikelen",
       "ownArticleNeedsDescription": "Vul een omschrijving in.",
       "ownArticleRemove": "Eigen artikel verwijderen",
-      "ownArticleRemoveConfirm": "“{{name}}” van deze computer verwijderen? Regels in begrotingen houden hun prijs."
+      "ownArticleRemoveConfirm": "“{{name}}” van deze computer verwijderen? Regels in begrotingen houden hun prijs.",
+      "libraryValue": "In de bibliotheek: {{value}}"
     },
     "import": {
       "tailMarkups": "In dit bestand staan geen opslagen. Ze zijn toegevoegd op 0 %.",

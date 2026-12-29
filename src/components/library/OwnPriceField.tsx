@@ -52,7 +52,7 @@ export const OwnPriceField: React.FC<{
         type="text"
         inputMode="decimal"
         autoComplete="off"
-        className="rp-price-input"
+        className="rp-cell-input rp-price-input"
         aria-label={uiText('pricing.ownPriceField', 'Price of {{name}}', { name: item.description || item.code })}
         aria-invalid={invalid || undefined}
         aria-describedby={invalid ? errorId : undefined}

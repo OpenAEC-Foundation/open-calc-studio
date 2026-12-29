@@ -1013,7 +1013,8 @@
       "ownArticles": "Ressources personnelles",
       "ownArticleNeedsDescription": "Saisissez une description.",
       "ownArticleRemove": "Supprimer la ressource personnelle",
-      "ownArticleRemoveConfirm": "Supprimer « {{name}} » de cet ordinateur ? Les lignes des devis conservent leur prix."
+      "ownArticleRemoveConfirm": "Supprimer « {{name}} » de cet ordinateur ? Les lignes des devis conservent leur prix.",
+      "libraryValue": "Dans la bibliothèque : {{value}}"
     },
     "import": {
       "tailMarkups": "Ce fichier ne contient pas de majorations. Elles sont ajoutées à 0 %.",

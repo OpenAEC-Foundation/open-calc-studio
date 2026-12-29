@@ -1013,7 +1013,8 @@
       "ownArticles": "Egna resurser",
       "ownArticleNeedsDescription": "Ange en beskrivning.",
       "ownArticleRemove": "Ta bort egen resurs",
-      "ownArticleRemoveConfirm": "Ta bort ”{{name}}” från den här datorn? Rader i kalkyler behåller sitt pris."
+      "ownArticleRemoveConfirm": "Ta bort ”{{name}}” från den här datorn? Rader i kalkyler behåller sitt pris.",
+      "libraryValue": "I biblioteket: {{value}}"
     },
     "import": {
       "tailMarkups": "Filen har inga påslag. De har lagts till med 0 %.",

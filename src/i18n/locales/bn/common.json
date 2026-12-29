@@ -1013,7 +1013,8 @@
       "ownArticles": "নিজের রিসোর্সসমূহ",
       "ownArticleNeedsDescription": "একটি বিবরণ লিখুন।",
       "ownArticleRemove": "নিজের রিসোর্স সরান",
-      "ownArticleRemoveConfirm": "এই কম্পিউটার থেকে “{{name}}” সরাবেন? এস্টিমেটের সারিগুলো তাদের মূল্য রাখবে।"
+      "ownArticleRemoveConfirm": "এই কম্পিউটার থেকে “{{name}}” সরাবেন? এস্টিমেটের সারিগুলো তাদের মূল্য রাখবে।",
+      "libraryValue": "লাইব্রেরিতে: {{value}}"
     },
     "import": {
       "tailMarkups": "এই ফাইলে কোনো মার্কআপ নেই। সেগুলো 0 % হিসেবে যোগ করা হয়েছে।",

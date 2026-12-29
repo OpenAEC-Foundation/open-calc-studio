@@ -1013,7 +1013,8 @@
       "ownArticles": "Risorse proprie",
       "ownArticleNeedsDescription": "Inserisci una descrizione.",
       "ownArticleRemove": "Rimuovi risorsa propria",
-      "ownArticleRemoveConfirm": "Rimuovere “{{name}}” da questo computer? Le righe nei computi mantengono il loro prezzo."
+      "ownArticleRemoveConfirm": "Rimuovere “{{name}}” da questo computer? Le righe nei computi mantengono il loro prezzo.",
+      "libraryValue": "Nella libreria: {{value}}"
     },
     "import": {
       "tailMarkups": "Questo file non contiene maggiorazioni. Sono state aggiunte allo 0 %.",
