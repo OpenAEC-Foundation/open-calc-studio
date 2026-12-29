@@ -7,7 +7,7 @@ import { currencySymbol, formatCurrency, formatNumber, formatNumberForEdit, form
 import { parseNumericInput } from '@/utils/numericInput';
 import { computeBtwLaagDirect, computeKostprijsBreakdown, computeStaartItemBreakdowns, effectiveTarieven, getStaartBreakdown } from '@/services/calculation/calculator';
 import { isMarkupRow, markupBlocks } from '@/services/calculation/markupBlocks';
-import { applyIndirectCosts, indirectCostsInfo } from '@/services/calculation/indirectCosts';
+import { applyIndirectCosts, indirectCostLines, indirectCostsInfo } from '@/services/calculation/indirectCosts';
 import { showsIndirectCosts } from '@/services/project/countryMarkups';
 import { useVariantItems } from '@/hooks/useVariantItems';
 import { projectCountryOf, reducedRateUnavailable } from '@/services/project/projectCountry';
@@ -372,19 +372,32 @@ function UrenFullScreen() {
   );
 }
 
-/** The five cost columns of the estimate: what the first markups are calculated over. */
+/**
+ * The five cost columns of the estimate: what the first markups are calculated over.
+ * Indirect costs (#161) are lines in the items; here they have a row of their own under
+ * the direct costs, as in the markups table, instead of counting as provisional sums.
+ */
 function DirectCostsCard() {
   const { t } = useTranslation('common');
   const scopedItems = useVariantItems();
   const amountHeader = useAmountHeader();
-  const breakdown = useMemo(() => computeKostprijsBreakdown(scopedItems), [scopedItems]);
-  const rows: Array<[string, number]> = [
-    [t('wpcalc.colLabor'), breakdown.loon],
-    [t('wpcalc.colMaterial'), breakdown.materiaal],
-    [t('wpcalc.colEquipment'), breakdown.materieel],
-    [t('wpcalc.typeProvision'), breakdown.stelpost],
-    [t('wpcalc.typeSubcontract'), breakdown.onderaanneming],
-  ];
+  const { all, inIndirect } = useMemo(() => ({
+    all: computeKostprijsBreakdown(scopedItems),
+    inIndirect: computeKostprijsBreakdown(indirectCostLines(scopedItems)),
+  }), [scopedItems]);
+  const columns = [
+    ['wpcalc.colLabor', 'loon'],
+    ['wpcalc.colMaterial', 'materiaal'],
+    ['wpcalc.colEquipment', 'materieel'],
+    ['wpcalc.typeProvision', 'stelpost'],
+    ['wpcalc.typeSubcontract', 'onderaanneming'],
+  ] as const;
+  const rows = columns.map(([label, column]): [string, number] => {
+    const value = all[column] - inIndirect[column];
+    // What is left of a column with only indirect costs is rounding noise.
+    return [t(label), Math.abs(value) < 0.005 ? 0 : value];
+  });
+  const indirect = columns.reduce((s, [, column]) => s + inIndirect[column], 0);
   const total = rows.reduce((s, [, v]) => s + v, 0);
   const share = (v: number) => (total > 0 && v !== 0 ? `${formatDecimals((v / total) * 100, 0) || '0'}%` : '');
 
@@ -410,6 +423,20 @@ function DirectCostsCard() {
           <td></td>
           <td className="hm-num">{formatCurrency(total)}</td>
         </tr>
+        {indirect !== 0 && (
+          <>
+            <tr>
+              <td>{t('wpcalc.indirectCosts')}</td>
+              <td></td>
+              <td className="hm-num">{formatCurrency(indirect)}</td>
+            </tr>
+            <tr className="wpcalc-bottom-total hm-sub">
+              <td>{t('wpcalc.withIndirectCosts')}</td>
+              <td></td>
+              <td className="hm-num">{formatCurrency(total + indirect)}</td>
+            </tr>
+          </>
+        )}
       </tbody>
     </table>
     </Panel>

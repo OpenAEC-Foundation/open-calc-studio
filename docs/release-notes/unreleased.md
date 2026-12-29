@@ -6,6 +6,9 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ### [2026.53.0](v2026.53.0.md)
 
+- **Indirecte kosten bij Uren & opslagen:** in "Directe kosten per soort" hebben ze een
+  eigen regel onder de directe kosten. Voorheen stonden ze bij de stelposten, en was
+  "Directe kosten" daar een ander bedrag dan bij de opslagen.
 - **Bestellijst** (#347): een rapport met het materiaal per leverancier, voor alle
   leveranciers of één. Prijzen staan standaard uit; een artikel zonder prijs staat
   er met "opvragen" in. Akkoord meer- en minderwerk telt mee. Stuur de PDF of de

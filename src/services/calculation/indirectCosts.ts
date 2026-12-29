@@ -103,6 +103,11 @@ export interface IndirectCostsInfo {
   differ: number;
 }
 
+/** The lines that carry the indirect costs: those `indirectCostsInfo` adds up. */
+export function indirectCostLines(items: CostItem[]): CostItem[] {
+  return partidas(items).flatMap((p) => p.lines);
+}
+
 /** What the estimate's items hold in indirect costs. */
 export function indirectCostsInfo(items: CostItem[]): IndirectCostsInfo {
   const counts = new Map<number, number>();
