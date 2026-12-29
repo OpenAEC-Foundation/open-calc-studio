@@ -169,6 +169,11 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   grote knoppen klein en komen ze onder elkaar, in dezelfde volgorde. De
   hover-tekst noemt nu ook de sneltoets, en een knop met een lijst heeft een
   pijltje.
+- **Rekendienst (API) voor de SuperCloud** (#273): werkt nu ook op ARM-servers,
+  zegt bij onvolledige invoer wat er ontbreekt, en telt bij een gekozen variant
+  alleen die variant mee, net als het programma. Aantallen uit een rekenblad rekenen
+  mee als een cel wijzigt, en van een `.ifcx` geeft de dienst de totalen. Standaard
+  nu hoogstens 2 MB per verzoek en 2 berekeningen tegelijk; beide zijn in te stellen.
 
 ## 2026.52.1
 

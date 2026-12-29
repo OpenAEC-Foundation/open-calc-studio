@@ -1,7 +1,7 @@
 # Open Calc Studio — API Documentatie
 
 > Product: 2026.44.0; native bestandsformaat: 2.2.0. Vite 7, React 19, TypeScript 5.9, Zustand 5, Tauri 2.
-> De onafhankelijke headless REST/HTTP-MCP-service staat in [cloud-api.md](cloud-api.md); de bestaande desktop-API staat in [api/README.md](api/README.md).
+> De onafhankelijke headless REST/HTTP-MCP-service staat in [cloud-api.md](cloud-api.md), met de bewerkingen en voorbeelden met `curl`; de bestaande desktop-API staat in [api/README.md](api/README.md).
 
 ---
 
