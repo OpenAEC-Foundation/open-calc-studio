@@ -1,14 +1,8 @@
 {
   "title": "Настройки",
-  "resetToDefaults": "Сбросить до значений по умолчанию",
-  "resetConfirm": "Действительно сбросить все настройки?",
   "tabs": {
     "general": "Общие",
     "appearance": "Оформление",
-    "grid": "Таблица",
-    "files": "Файлы",
-    "shortcuts": "Сочетания клавиш",
-    "plugins": "Плагины",
     "about": "О программе",
     "company": "Организация"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "Как в интерфейсе",
     "reportLanguageHelp": "Язык печатных форм и PDF-отчётов. Удобно, если язык интерфейса отличается от языка вашего заказчика.",
     "numberFormat": "Формат чисел",
-    "numberFormatAuto": "Как в языке приложения",
-    "startup": "Запуск",
-    "restoreSession": "Восстанавливать сеанс при запуске",
-    "checkUpdates": "Проверять обновления",
-    "author": "Автор",
-    "authorName": "Имя"
+    "numberFormatAuto": "Как в языке приложения"
   },
   "appearance": {
     "theme": "Тема",
     "system": "Системная",
-    "default": "По умолчанию",
     "dark": "Тёмная",
     "light": "Светлая",
-    "blue": "Синяя",
-    "amberNavy": "Янтарно-синяя",
-    "warmEmber": "Тёплый янтарь",
-    "highContrast": "Высокая контрастность",
-    "font": "Шрифт",
-    "uiFontSize": "Размер шрифта интерфейса",
     "assistant": "Чат-ассистент",
     "chatBubble": "Показывать кнопку чата в правом нижнем углу",
     "chatBubbleHelp": "Если выключено, ассистент остаётся доступным в рабочей области «Prompt & Estimate».",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "Высокая контрастность, тёмная",
     "highContrastLight": "Высокая контрастность, светлая"
-  },
-  "grid": {
-    "general": "Таблица",
-    "showRowNumbers": "Показывать номера строк",
-    "alternateRowColors": "Чередовать цвет строк"
-  },
-  "files": {
-    "autoSave": "Автосохранение",
-    "autoSaveOption": "Автосохранение",
-    "off": "Выкл.",
-    "afterDelay": "С задержкой",
-    "onFocusChange": "При смене фокуса",
-    "onWindowChange": "При смене окна",
-    "encoding": "Кодировка",
-    "defaultEncoding": "Кодировка по умолчанию",
-    "backup": "Резервная копия",
-    "autoBackup": "Автоматическая резервная копия"
-  },
-  "shortcuts": {
-    "placeholder": "Здесь будут настраиваться сочетания клавиш"
-  },
-  "plugins": {
-    "placeholder": "Здесь будут управляться плагины"
   },
   "about": {
     "appName": "Open Calc Studio",

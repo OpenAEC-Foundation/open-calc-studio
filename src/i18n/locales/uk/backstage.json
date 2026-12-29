@@ -44,14 +44,10 @@
     "description": "Збереження у форматі IFC (IfcCostSchedule/IfcCostItem). Створено на Tauri, React і TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Інструменти з відкритим кодом для будівельної галузі.",
-    "website": "Сайт",
-    "github": "GitHub",
     "copyright": "Ліцензія MIT"
   },
   "importPanel": {
     "title": "Імпорт",
-    "fromFile": "З файлу (.ifcx)",
-    "fromFileDesc": "Відкрити раніше збережений кошторис.",
     "fromTemplate": "З файлу IFC",
     "fromTemplateDesc": "Імпорт кошторису з файлу IFC з IfcCostSchedule або графіка робіт з Open Planner Studio.",
     "cufDesc": "Розрахунковий файл CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Змінено"
   },
   "recentFiles": "Нещодавні файли",
-  "noRecentFiles": "Немає нещодавніх файлів",
-  "openRecent": "Нещодавно відкриті",
   "exportPanel": {
     "title": "Експорт",
-    "asPdf": "У PDF",
-    "asPdfDesc": "Експортувати кошторис у документ PDF.",
-    "asImage": "У CSV",
     "asImageDesc": "Експортувати кошторис як відомість цін у форматі Excel.",
     "asHtml": "У IFC",
     "asHtmlDesc": "Експорт у формат IFC (IfcCostSchedule).",

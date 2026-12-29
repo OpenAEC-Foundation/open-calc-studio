@@ -1,14 +1,8 @@
 {
   "title": "설정",
-  "resetToDefaults": "기본값으로 초기화",
-  "resetConfirm": "모든 설정을 초기화하시겠습니까?",
   "tabs": {
     "general": "일반",
     "appearance": "모양",
-    "grid": "표",
-    "files": "파일",
-    "shortcuts": "단축키",
-    "plugins": "플러그인",
     "about": "정보",
     "company": "회사"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "인터페이스와 동일",
     "reportLanguageHelp": "인쇄물과 PDF 보고서의 언어입니다. 인터페이스 언어가 발주처의 언어와 다를 때 유용합니다.",
     "numberFormat": "숫자 형식",
-    "numberFormatAuto": "앱 언어를 따름",
-    "startup": "시작",
-    "restoreSession": "시작할 때 세션 복원",
-    "checkUpdates": "업데이트 확인",
-    "author": "작성자",
-    "authorName": "이름"
+    "numberFormatAuto": "앱 언어를 따름"
   },
   "appearance": {
     "theme": "테마",
     "system": "시스템 설정",
-    "default": "기본",
     "dark": "어둡게",
     "light": "밝게",
-    "blue": "블루",
-    "amberNavy": "앰버 네이비",
-    "warmEmber": "웜 엠버",
-    "highContrast": "고대비",
-    "font": "글꼴",
-    "uiFontSize": "화면 글자 크기",
     "assistant": "채팅 어시스턴트",
     "chatBubble": "오른쪽 아래에 채팅 버튼 표시",
     "chatBubbleHelp": "끄더라도 어시스턴트는 “Prompt & Estimate” 작업 공간에서 계속 사용할 수 있습니다.",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "고대비 어두움",
     "highContrastLight": "고대비 밝음"
-  },
-  "grid": {
-    "general": "표",
-    "showRowNumbers": "행 번호 표시",
-    "alternateRowColors": "행 색상 번갈아 표시"
-  },
-  "files": {
-    "autoSave": "자동 저장",
-    "autoSaveOption": "자동 저장",
-    "off": "끔",
-    "afterDelay": "일정 시간 후",
-    "onFocusChange": "포커스 변경 시",
-    "onWindowChange": "창 전환 시",
-    "encoding": "인코딩",
-    "defaultEncoding": "기본 인코딩",
-    "backup": "백업",
-    "autoBackup": "자동 백업"
-  },
-  "shortcuts": {
-    "placeholder": "단축키는 여기에서 설정합니다"
-  },
-  "plugins": {
-    "placeholder": "플러그인은 여기에서 관리합니다"
   },
   "about": {
     "appName": "Open Calc Studio",

@@ -197,17 +197,12 @@
   "footer": {
     "page": "Stranica {{page}} / {{total}}",
     "pageOf": "Stranica: {{page}} od {{total}}",
-    "pageBreak": "prijelom stranice",
     "terms": "Na sve naše ponude primjenjuju se naši opći uvjeti poslovanja. Ti su uvjeti priloženi ovom dokumentu.",
     "sampleBrand": "Bouw 1 - primjer vizualnog identiteta Open Calc Studio",
     "generatedBy": "Izrađeno u Open Calc Studio v{{version}}",
     "phone": "tel.",
     "email": "e-pošta",
     "fax": "faks"
-  },
-  "actions": {
-    "print": "Ispis",
-    "close": "Zatvori"
   },
   "offerte": {
     "title": "Ponuda {{number}}",

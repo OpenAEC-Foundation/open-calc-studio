@@ -3,7 +3,6 @@ import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import i18n, { changeLanguage } from '@/i18n/config';
 import { PdfViewer } from '@/components/viewers/PdfViewer';
-import { SubSheetTabBar } from '@/components/grid/SubSheetTabBar';
 import { ResourcePicker } from '@/components/library/ResourcePicker';
 import { useAppStore } from '@/state/appStore';
 import { createDefaultItems } from '@/data/defaultBudget';
@@ -31,16 +30,13 @@ beforeEach(async () => {
 afterEach(async () => { if (root) await act(async () => root!.unmount()); root = undefined; container?.remove(); vi.restoreAllMocks(); });
 
 describe('workspace language selection', () => {
-  it('renders the PDF workspace and navigation in English and reacts to a language switch', async () => {
-    await renderUi(<><SubSheetTabBar /><PdfViewer /></>);
-    expect(button('Prompt & Estimate')).toBeInTheDocument();
-    expect(button('3D & Estimate')).toBeInTheDocument();
+  it('renders the PDF workspace in English and reacts to a language switch', async () => {
+    await renderUi(<PdfViewer />);
     expect(button('Add PDF')).toBeInTheDocument();
     // No PDF yet: the empty state leads (tools and scale appear once a drawing is added).
     expect(container.textContent).toContain('Add a PDF to measure');
     expect(container.textContent).not.toContain('Voeg een PDF toe');
     await act(async () => { await changeLanguage('nl'); });
-    expect(button('Prompt & Begroot')).toBeInTheDocument();
     expect(button('PDF toevoegen')).toBeInTheDocument();
     expect(container.textContent).toContain('Voeg een PDF toe om te meten');
   });

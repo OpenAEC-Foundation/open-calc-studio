@@ -197,17 +197,12 @@
   "footer": {
     "page": "Side {{page}} / {{total}}",
     "pageOf": "Side: {{page}} af {{total}}",
-    "pageBreak": "sideskift",
     "terms": "Vores almindelige betingelser gælder for alle vores tilbud. Betingelserne er vedlagt dette dokument.",
     "sampleBrand": "Bouw 1 - Open Calc Studio eksempel på designprofil",
     "generatedBy": "Genereret af Open Calc Studio v{{version}}",
     "phone": "tlf.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "actions": {
-    "print": "Udskriv",
-    "close": "Luk"
   },
   "offerte": {
     "title": "Tilbud {{number}}",

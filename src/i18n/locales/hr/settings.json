@@ -1,14 +1,8 @@
 {
   "title": "Postavke",
-  "resetToDefaults": "Vrati na zadano",
-  "resetConfirm": "Sigurno želite vratiti sve postavke na zadano?",
   "tabs": {
     "general": "Općenito",
     "appearance": "Izgled",
-    "grid": "Tablica",
-    "files": "Datoteke",
-    "shortcuts": "Prečaci",
-    "plugins": "Dodaci",
     "about": "O programu",
     "company": "Tvrtka"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "Isto kao sučelje",
     "reportLanguageHelp": "Jezik ispisa i PDF izvještaja. Korisno kada se jezik sučelja razlikuje od jezika vašeg naručitelja.",
     "numberFormat": "Format brojeva",
-    "numberFormatAuto": "Prema jeziku aplikacije",
-    "startup": "Pokretanje",
-    "restoreSession": "Vrati sesiju pri pokretanju",
-    "checkUpdates": "Provjeri ima li ažuriranja",
-    "author": "Autor",
-    "authorName": "Ime"
+    "numberFormatAuto": "Prema jeziku aplikacije"
   },
   "appearance": {
     "theme": "Tema",
     "system": "Sustav",
-    "default": "Zadano",
     "dark": "Tamna",
     "light": "Svijetla",
-    "blue": "Plava",
-    "amberNavy": "Jantar i tamnoplava",
-    "warmEmber": "Topli žar",
-    "highContrast": "Visoki kontrast",
-    "font": "Font",
-    "uiFontSize": "Veličina fonta sučelja",
     "assistant": "Chat asistent",
     "chatBubble": "Prikaži gumb za chat dolje desno",
     "chatBubbleHelp": "Kad je isključeno, asistent ostaje dostupan u radnom prostoru „Prompt & Estimate“.",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "Visoki kontrast tamno",
     "highContrastLight": "Visoki kontrast svijetlo"
-  },
-  "grid": {
-    "general": "Tablica",
-    "showRowNumbers": "Prikaži brojeve redaka",
-    "alternateRowColors": "Naizmjenične boje redaka"
-  },
-  "files": {
-    "autoSave": "Automatsko spremanje",
-    "autoSaveOption": "Automatski spremi",
-    "off": "Isključeno",
-    "afterDelay": "Nakon odgode",
-    "onFocusChange": "Pri promjeni fokusa",
-    "onWindowChange": "Pri promjeni prozora",
-    "encoding": "Kodiranje",
-    "defaultEncoding": "Zadano kodiranje",
-    "backup": "Sigurnosna kopija",
-    "autoBackup": "Automatska sigurnosna kopija"
-  },
-  "shortcuts": {
-    "placeholder": "Ovdje će se postavljati prečaci"
-  },
-  "plugins": {
-    "placeholder": "Ovdje će se upravljati dodacima"
   },
   "about": {
     "appName": "Open Calc Studio",

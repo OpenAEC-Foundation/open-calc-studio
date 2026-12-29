@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Αρχείο",
     "home": "Προϋπολογισμός",
-    "budget": "Προϋπολογισμός",
-    "view": "Προβολή",
     "rapportage": "Αναφορές",
     "offerte": "Προσφορά",
     "spreadsheet": "Φύλλο υπολογισμού",
@@ -29,8 +27,6 @@
     "blankLine": "Κενή γραμμή",
     "display": "Εμφάνιση",
     "quantity": "Ποσότητα",
-    "theme": "Θέμα",
-    "companyDetails": "Ρυθμίσεις προϋπολογισμού",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Απλή",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Υπολογισμός του κόστους ενός δομικού στοιχείου από τις διαστάσεις του και τοποθέτησή του στον προϋπολογισμό"
   },
   "budget": {
-    "rows": "Γραμμές",
-    "addRow": "Γραμμή",
-    "addChapter": "Κεφάλαιο",
     "deleteRow": "Διαγραφή",
-    "organize": "Οργάνωση",
     "moveUp": "Μετακίνηση επάνω",
-    "moveDown": "Μετακίνηση κάτω",
-    "indent": "Αύξηση εσοχής",
-    "outdent": "Μείωση εσοχής"
+    "moveDown": "Μετακίνηση κάτω"
   },
   "rapportage": {
     "printing": "Εκτύπωση",
     "print": "Εκτύπωση",
-    "preview": "Προεπισκόπηση",
     "export": "Εξαγωγή",
     "pdfExport": "Εξαγωγή PDF",
     "excelExport": "Εξαγωγή Excel",
     "ifcExport": "Εξαγωγή IFC",
     "htmlExport": "Εξαγωγή HTML",
-    "reports": "Αναφορές",
-    "clientBudget": "Προϋπολογισμός κυρίου του έργου",
-    "internalBudget": "Εσωτερική",
-    "postCalc": "Απολογισμός",
-    "excelNotYet": "Η εξαγωγή σε Excel δεν είναι ακόμη διαθέσιμη.",
-    "postCalcNotYet": "Ο απολογισμός δεν είναι ακόμη διαθέσιμος.",
     "reporting": "Αναφορές",
     "display": "Εμφάνιση",
-    "quantities": "Ποσότητες",
     "portrait": "Κατακόρυφος",
     "landscape": "Οριζόντιος",
     "pdfExportFailed": "Η εξαγωγή PDF απέτυχε",
@@ -194,15 +176,8 @@
     "propName": "Όνομα"
   },
   "view": {
-    "zoom": "Ζουμ",
     "zoomIn": "Μεγέθυνση",
-    "zoomOut": "Σμίκρυνση",
-    "structure": "Δομή",
-    "propertiesPanel": "Ιδιότητες",
-    "preferences": "Προτιμήσεις",
-    "settings": "Ρυθμίσεις",
-    "theme": "Θέμα",
-    "highContrast": "Υψηλή αντίθεση"
+    "zoomOut": "Σμίκρυνση"
   },
   "spreadsheet": {
     "sheets": "Φύλλα",

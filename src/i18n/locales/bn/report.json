@@ -197,17 +197,12 @@
   "footer": {
     "page": "পৃষ্ঠা {{page}} / {{total}}",
     "pageOf": "পৃষ্ঠা: {{total}}-এর মধ্যে {{page}}",
-    "pageBreak": "পৃষ্ঠা বিরতি",
     "terms": "আমাদের সব কোটেশনে আমাদের সাধারণ শর্তাবলি প্রযোজ্য। এই শর্তাবলি এই ডকুমেন্টের সাথে সংযুক্ত করা হয়েছে।",
     "sampleBrand": "Bouw 1 - Open Calc Studio নমুনা হাউস স্টাইল",
     "generatedBy": "Open Calc Studio v{{version}} দ্বারা তৈরি",
     "phone": "ফোন",
     "email": "ইমেইল",
     "fax": "ফ্যাক্স"
-  },
-  "actions": {
-    "print": "প্রিন্ট",
-    "close": "বন্ধ"
   },
   "offerte": {
     "title": "কোটেশন {{number}}",

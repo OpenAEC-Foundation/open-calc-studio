@@ -1,6 +1,6 @@
 # Open Calc Studio — handleiding
 
-Open Calc Studio is een open begrotingsprogramma voor de bouw. Deze handleiding beschrijft de ontwikkelbuild 2026.44.0. De software is in publieke testfase: controleer een geïmporteerde begroting altijd tegen de bron en bewaar een reservekopie.
+Open Calc Studio is een open begrotingsprogramma voor de bouw. De software is in publieke testfase: controleer een geïmporteerde begroting altijd tegen de bron en bewaar een reservekopie.
 
 ## Begin hier
 

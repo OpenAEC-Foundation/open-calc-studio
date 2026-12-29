@@ -2,8 +2,6 @@
   "tabs": {
     "file": "文件",
     "home": "预算",
-    "budget": "预算",
-    "view": "视图",
     "rapportage": "报表",
     "offerte": "报价单",
     "spreadsheet": "电子表格",
@@ -29,8 +27,6 @@
     "blankLine": "空行",
     "display": "显示",
     "quantity": "工程量",
-    "theme": "主题",
-    "companyDetails": "预算设置",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "简易",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "根据尺寸计算一个建筑构件的成本并放入预算"
   },
   "budget": {
-    "rows": "行",
-    "addRow": "行",
-    "addChapter": "章节",
     "deleteRow": "删除",
-    "organize": "排列",
     "moveUp": "上移",
-    "moveDown": "下移",
-    "indent": "降级",
-    "outdent": "升级"
+    "moveDown": "下移"
   },
   "rapportage": {
     "printing": "打印",
     "print": "打印",
-    "preview": "预览",
     "export": "导出",
     "pdfExport": "PDF 导出",
     "excelExport": "Excel 导出",
     "ifcExport": "IFC 导出",
     "htmlExport": "HTML 导出",
-    "reports": "报表",
-    "clientBudget": "业主预算",
-    "internalBudget": "内部",
-    "postCalc": "后核算",
-    "excelNotYet": "Excel 导出尚不可用。",
-    "postCalcNotYet": "后核算尚不可用。",
     "reporting": "报表",
     "display": "显示",
-    "quantities": "工程量",
     "portrait": "纵向",
     "landscape": "横向",
     "pdfExportFailed": "PDF 导出失败",
@@ -194,15 +176,8 @@
     "propName": "姓名"
   },
   "view": {
-    "zoom": "缩放",
     "zoomIn": "放大",
-    "zoomOut": "缩小",
-    "structure": "结构",
-    "propertiesPanel": "属性",
-    "preferences": "首选项",
-    "settings": "设置",
-    "theme": "主题",
-    "highContrast": "高对比度"
+    "zoomOut": "缩小"
   },
   "spreadsheet": {
     "sheets": "工作表",
