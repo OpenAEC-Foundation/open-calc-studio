@@ -313,7 +313,7 @@ export const leftOut = {
   setSubSheetCellDecimals: SAME + 'sheet.format', setSubSheetCellFontSize: SAME + 'sheet.format', getSubSheet: SAME + 'sheet.get', setSubSheetCellValues: SAME + 'sheet.setCells', getDiffsWithCurrent: SAME + 'version.compare', getDiffsBetween: SAME + 'version.compare',
   getVisibleItems: SAME + 'row.list', getGridRows: SAME + 'row.list', canUndo: 'edit.undo says when there is nothing', canRedo: 'edit.redo says when there is nothing',
   setSelectedSnapshot: 'no screen uses it', addProjectProperty: LATER, updateProjectProperty: LATER, removeProjectProperty: LATER, openReviewItem: SAME + 'row.show',
-  toggleHoeveelheid: LATER, toggleSoort: LATER, setColumnHidden: LATER, toggleColumnHidden: LATER, showAllColumns: LATER, setTheme: 'the theme that is kept is another one (App.tsx); the command comes when these are one', setReportMode: DEAD,
+  toggleHoeveelheid: LATER, toggleSoort: LATER, setColumnHidden: LATER, toggleColumnHidden: LATER, showAllColumns: LATER, resetColumnWidths: LATER, setTheme: 'the theme that is kept is another one (App.tsx); the command comes when these are one', setReportMode: DEAD,
   setReportTermId: EXECUTION, setReportProgressAtContract: EXECUTION,
   toggleSplitView: LATER, setSplitDocumentId: LATER, showQuantityOrigin: LATER, setReviewIssue: LATER, openResourcePicker: LATER, closeResourcePicker: LATER, setPdfPage: SAME + 'drawing.show',
   toggleIncludeCover: 'has no button', toggleIncludeSummary: 'has no button',
