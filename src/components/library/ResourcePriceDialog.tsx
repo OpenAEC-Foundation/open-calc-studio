@@ -1,6 +1,6 @@
 import '../panels/panels.css';
 import './ResourcePriceDialog.css';
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { runCommand } from '@/commands/buttons';
 import Modal from '@/components/common/Modal';
@@ -40,6 +40,15 @@ const readList = () => {
   return pricedResources(items, schedule);
 };
 
+/** Enter gaat naar de prijs eronder, zoals in een rekenblad. */
+function nextPrice(e: KeyboardEvent<HTMLInputElement>): void {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const next = e.currentTarget.closest('tr')?.nextElementSibling?.querySelector<HTMLInputElement>('.rp-new-price');
+  next?.focus();
+  next?.select();
+}
+
 /** De prijs van een middel één keer wijzigen voor de hele begroting (#292). */
 export function ResourcePriceDialog() {
   const { t } = useTranslation();
@@ -76,8 +85,11 @@ export function ResourcePriceDialog() {
   }), [resources, typed, factor, currency]);
   const hasInvalid = badPct || resources.some(({ id }) => invalid(id));
 
-  const hasWages = useMemo(() => variantItems(items, schedule).some(({ rowType, tariefGroep, laborPrice, labourRate }) =>
-    rowType === 'regel' && !!(tariefGroep || laborPrice || labourRate)), [items, schedule]);
+  // Wat niet in de lijst staat, maar wel met het percentage meegaat.
+  const wageLines = useMemo(() => variantItems(items, schedule).filter(({ rowType, tariefGroep, laborPrice, labourRate }) =>
+    rowType === 'regel' && !!(tariefGroep || laborPrice || labourRate)).length, [items, schedule]);
+  const pricedItems = useMemo(() => variantItems(items, schedule).filter(({ rowType, normUnitPrice }) =>
+    rowType !== 'regel' && !rowType.startsWith('staart_') && !!normUnitPrice).length, [items, schedule]);
 
   // Alle bedragen opnieuw rekenen duurt bij een grote begroting langer dan een toetsaanslag.
   const previewed = useDeferredValue(changes);
@@ -129,10 +141,12 @@ export function ResourcePriceDialog() {
   }
 
   const longList = resources.length > FILTER_FROM;
+  const outside = [
+    { label: t('grid:columns.labour'), lines: wageLines, follows: wages },
+    { label: t('dialogs:bc3Review.posts'), lines: pricedItems, follows: true },
+  ].filter(({ lines }) => lines > 0);
   // Zonder middelen kan een percentage nog wel over de lonen of prijzen op posten gaan.
-  const hasItemPrices = useMemo(() => variantItems(items, schedule).some(({ rowType, normUnitPrice }) =>
-    rowType !== 'regel' && !rowType.startsWith('staart_') && !!normUnitPrice), [items, schedule]);
-  if (!resources.length && !hasWages && !hasItemPrices) {
+  if (!resources.length && !outside.length) {
     return <Modal open onClose={closeDialog} title={t('ribbon:home.resourcePrices')} className="resource-price-dialog rp-empty" helpTopic="price-libraries">
       <p className="rp-none">{t('common:noResourcesFound')}</p>
       <div className="modal-footer"><button type="button" className="modal-btn modal-btn-primary" onClick={closeDialog}>{t('common:close')}</button></div>
@@ -147,7 +161,7 @@ export function ResourcePriceDialog() {
         <label className="rp-percent">{t('dialogs:resourcePrices.allPrices')}
           <input type="text" inputMode="decimal" placeholder="0" value={percent} aria-invalid={badPct || undefined} onChange={(e) => setPercent(e.target.value)} />%
         </label>
-        {hasWages && <label><input type="checkbox" checked={wages} onChange={(e) => setWages(e.target.checked)} />{t('dialogs:resourcePrices.wages')}</label>}
+        {wageLines > 0 && <label><input type="checkbox" checked={wages} onChange={(e) => setWages(e.target.checked)} />{t('dialogs:resourcePrices.wages')}</label>}
       </div>
 
       {shown.length === 0 ? resources.length > 0 && <p className="rp-none">{t('common:noResourcesFound')}</p> : <>
@@ -170,13 +184,22 @@ export function ResourcePriceDialog() {
                   aria-label={`${t('dialogs:resourcePrices.newPrice')}: ${description || code} (${showPrice(price)})`}
                   aria-invalid={invalid(id) || undefined} title={invalid(id) ? t('common:mobile.invalidNumber') : undefined}
                   placeholder={showPrice(price)} value={newPrice(id, price)} onChange={(e) => { const { value } = e.target; setTyped((old) => ({ ...old, [id]: value })); }}
+                  onKeyDown={nextPrice}
                   // Leeg gemaakt: de prijs volgt weer het percentage.
                   onBlur={() => { if (typed[id] !== undefined && !typed[id].trim()) setTyped(({ [id]: _empty, ...rest }) => rest); }} />
               </td>
               <td className={typed[id]?.trim() ? 'num rp-change rp-own' : 'num rp-change'}>{priceChange(id, price)}</td>
             </tr>
           ))}</tbody>
-          <tfoot><tr>
+          <tfoot>{outside.map(({ label, lines, follows }) => (
+            <tr key={label} className="rp-outside">
+              <td className="rp-code" />
+              <td colSpan={2}>{label}</td>
+              <td className="num">{lines}</td>
+              <td colSpan={3} />
+              <td className="num rp-change">{follows && factor !== 1 && signedPercent((factor - 1) * 100)}</td>
+            </tr>
+          ))}<tr>
             <td className="rp-code" />
             <td colSpan={4}>{t('common:totalExclVat')}</td>
             <td className={preview.total === before ? 'num' : 'num rp-old'}>{formatMoneyKeepZero(before, currency)}</td>

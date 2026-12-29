@@ -249,6 +249,19 @@ describe('the window', () => {
     expect(row('wage').laborPrice).toBe(66);
   });
 
+  it('goes to the price below with Enter, and stays in the last one', async () => {
+    estimate(line('a'), line('b', { code: 'B2' }));
+    await open();
+    const fields = [...document.querySelectorAll<HTMLInputElement>('input.rp-new-price')];
+    const enter = () => act(async () => { document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); });
+    fields[0].focus();
+    await enter();
+    expect(document.activeElement).toBe(fields[1]);
+    await enter();
+    expect(document.activeElement).toBe(fields[1]);
+    expect(store().activeDialog).toBe('resourcePrices');
+  });
+
   it('leaves the wages alone when the box is off', async () => {
     estimate(line('a'), line('wage', { tariefGroep: 'A', normQuantity: 1, normUnitPrice: null }));
     store().updateTarieven({ A: 60, B: 43, C: 82 });
@@ -258,6 +271,20 @@ describe('the window', () => {
     await act(async () => apply().click());
     expect(prices('a')).toEqual([9.5]);
     expect(row('wage').laborPrice).toBe(60);
+  });
+
+  it('shows what follows the percentage outside the list, also when every price is typed', async () => {
+    estimate(line('a'), line('wage', { tariefGroep: 'A', normQuantity: 1, normUnitPrice: null }));
+    store().setItems([...store().items, makeCostItem({ id: 'fixed', rowType: 'begrotingspost', parentId: 'chapter', description: 'Fixed', quantity: 1, normUnitPrice: 100 })]);
+    await open();
+    const outside = () => [...document.querySelectorAll('tfoot .rp-outside')].map((tr) => tr.querySelector('.rp-change')!.textContent);
+    expect(outside()).toEqual(['', '']);
+    await type('12');
+    await put('.rp-percent input', '10');
+    expect(newPrices()).toEqual(['12']);
+    expect(outside()).toEqual(['+10%', '+10%']);
+    await act(async () => document.querySelector<HTMLInputElement>('.rp-tools input[type=checkbox]')!.click());
+    expect(outside()).toEqual(['', '+10%']);
   });
 
   it('takes a price on an item along, also when the wages stay', async () => {
