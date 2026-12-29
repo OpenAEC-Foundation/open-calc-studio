@@ -168,6 +168,7 @@
     "totalsTitle": "TOTAIS",
     "columnTotals": "Total das colunas:",
     "overheadSubcontract": "Encargos gerais sobre subempreitadas:",
+    "siteCosts": "Custos de estaleiro:",
     "generalOverhead": "Encargos gerais:",
     "guarantees": "Garantias:",
     "preparation": "Preparação da obra e gestão do projeto",
@@ -197,17 +198,12 @@
   "footer": {
     "page": "Página {{page}} / {{total}}",
     "pageOf": "Página: {{page}} de {{total}}",
-    "pageBreak": "quebra de página",
     "terms": "Todas as nossas propostas estão sujeitas às nossas condições gerais, que seguem em anexo a este documento.",
     "sampleBrand": "Bouw 1 - imagem corporativa de exemplo do Open Calc Studio",
     "generatedBy": "Gerado pelo Open Calc Studio v{{version}}",
     "phone": "tel.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "actions": {
-    "print": "Imprimir",
-    "close": "Fechar"
   },
   "offerte": {
     "title": "Proposta {{number}}",

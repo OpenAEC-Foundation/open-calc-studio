@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Fail",
     "home": "Anggaran",
-    "budget": "Anggaran",
-    "view": "Papar",
     "rapportage": "Laporan",
     "offerte": "Sebut harga",
     "spreadsheet": "Hamparan",
@@ -29,8 +27,6 @@
     "blankLine": "Baris kosong",
     "display": "Paparan",
     "quantity": "Kuantiti",
-    "theme": "Tema",
-    "companyDetails": "Tetapan anggaran",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Ringkas",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Kira kos satu elemen bangunan daripada dimensinya dan letakkannya dalam anggaran"
   },
   "budget": {
-    "rows": "Baris",
-    "addRow": "Baris",
-    "addChapter": "Bab",
     "deleteRow": "Padam",
-    "organize": "Susun",
     "moveUp": "Alih ke atas",
-    "moveDown": "Alih ke bawah",
-    "indent": "Inden",
-    "outdent": "Nyahinden"
+    "moveDown": "Alih ke bawah"
   },
   "rapportage": {
     "printing": "Percetakan",
     "print": "Cetak",
-    "preview": "Pratonton",
     "export": "Eksport",
     "pdfExport": "Eksport PDF",
     "excelExport": "Eksport Excel",
     "ifcExport": "Eksport IFC",
     "htmlExport": "Eksport HTML",
-    "reports": "Laporan",
-    "clientBudget": "Anggaran klien",
-    "internalBudget": "Dalaman",
-    "postCalc": "Kira akhir",
-    "excelNotYet": "Eksport Excel belum tersedia.",
-    "postCalcNotYet": "Pengiraan akhir belum tersedia.",
     "reporting": "Pelaporan",
     "display": "Paparan",
-    "quantities": "Kuantiti",
     "portrait": "Menegak",
     "landscape": "Melintang",
     "pdfExportFailed": "Eksport PDF gagal",
@@ -194,15 +176,8 @@
     "propName": "Nama"
   },
   "view": {
-    "zoom": "Zum",
     "zoomIn": "Zum masuk",
-    "zoomOut": "Zum keluar",
-    "structure": "Struktur",
-    "propertiesPanel": "Sifat",
-    "preferences": "Keutamaan",
-    "settings": "Tetapan",
-    "theme": "Tema",
-    "highContrast": "Kontras tinggi"
+    "zoomOut": "Zum keluar"
   },
   "spreadsheet": {
     "sheets": "Helaian",

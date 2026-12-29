@@ -814,16 +814,6 @@
         }
       ]
     },
-    "toggleIncludeCover": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "toggleIncludeSummary": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
-    },
     "toggleSplitView": {
       "group": "Ui",
       "signature": "() => void",
@@ -9574,6 +9564,26 @@
                     "type": "number"
                   }
                 ]
+              },
+              "markups": {
+                "type": "object",
+                "properties": {
+                  "uitvoeringskosten": {
+                    "type": "number"
+                  },
+                  "algemeneKosten": {
+                    "type": "number"
+                  },
+                  "winstRisico": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "uitvoeringskosten",
+                  "algemeneKosten",
+                  "winstRisico"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [],
@@ -16097,6 +16107,16 @@
           }
         }
       ]
+    },
+    "toggleIncludeCover": {
+      "group": "Offerte",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "toggleIncludeSummary": {
+      "group": "Offerte",
+      "signature": "() => void",
+      "parameters": []
     },
     "setProjectInfo": {
       "group": "Offerte",

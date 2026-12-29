@@ -78,7 +78,7 @@ Het eerste tabblad, **Bestand**, opent het bestandsmenu: **Nieuw**, **Openen**, 
 
 #### Werkruimtenavigatie
 
-Met de kolom links wissel je tussen weergaven van dezelfde begroting. Onder **Begroten** staan **Begroting** (het grid), **Uren & opslagen**, **Rapporten**, **Controlecentrum**, **Uitvoering**, **Begeleid begroten** en **Prompt & Begroot**. Onder **Tekeningen & gegevens** staan **PDF & metingen**, **3D & hoeveelheden**, **Rekenbladen** en **IFC-gegevens**. **Projecten & bestanden** bovenaan opent het startpaneel met nieuw, openen, de voorbeeldbegroting en recente bestanden. Met **Menu inklappen** onderaan wordt de kolom smal, met alleen icoontjes.
+Met de kolom links wissel je tussen weergaven van dezelfde begroting. Onder **Begroten** staan **Begroting** (het grid), **Uren & opslagen**, **Rapporten**, **Controlecentrum**, **Uitvoering** en **Begeleid begroten**. Onder **Tekeningen & gegevens** staan **PDF & metingen**, **3D & hoeveelheden**, **Rekenbladen** en **IFC-gegevens**. **Projecten & bestanden** bovenaan opent het startpaneel met nieuw, openen, de voorbeeldbegroting en recente bestanden. Met **Menu inklappen** onderaan wordt de kolom smal, met alleen icoontjes.
 
 #### Het begrotingsgrid
 
@@ -443,12 +443,16 @@ De onderste tabel, **Staartkosten**, bouwt vanuit de directe kosten de prijs op.
 
 Typ een percentage in de kolom **%** en druk op `Enter`; alle totalen rekenen direct mee. Elke wijziging maak je ongedaan met `Ctrl+Z`.
 
+#### Opslagen per land
+
+Een nieuwe begroting krijgt de opslagen van het gekozen land. De stappen hierboven zijn die van Nederland. Duitsland, Oostenrijk, Frankrijk, het Verenigd Koninkrijk, Ierland, Italië, Spanje en Mexico hebben eigen regels met de namen die daar gebruikelijk zijn. Andere landen krijgen bouwplaatskosten, algemene kosten, risico en winst. Staan ze op 0%, vul dan zelf je percentages in.
+
 #### Eigen opslagen: naam, volgorde en grondslag
 
 - **Naam:** klik op de naam van een opslag en typ een nieuwe. `Enter` bewaart, `Esc` zet de oude terug.
 - **Volgorde:** sleep een opslag aan het greepje (⋮⋮) voor de naam, of kies het greepje en gebruik de pijltjestoetsen. De opslagen rekenen van boven naar beneden, dus de volgorde kan de bedragen veranderen. Een opslag blijft in zijn eigen blok: boven of onder **Kostprijs**. Afronding en btw blijven onderaan.
 - **Grondslag:** het grijze bedrag in de kolom **Grondslag** is waarover de opslag rekent. Klik erop om te kiezen: alleen de kosten, of de kosten plus de opslagen erboven. De lijst toont bij elke keuze het bedrag. In Spanje rekenen algemene kosten en winst bijvoorbeeld allebei over de directe kosten. De opslag over onderaanneming rekent alleen over het onderaangenomen deel, tenzij je **Met opslagen erboven** kiest: dan komen de bedragen van de opslagen erboven erbij.
-- **Toevoegen:** klik op **+ Opslag op directe kosten** (die hoort dan bij de kostprijs) of **+ Opslag op kostprijs**, en typ de naam en het percentage. Heeft een begroting nog helemaal geen opslagen, zoals na sommige imports, klik dan op **+ Opslag toevoegen**: je krijgt er meteen regels voor btw en afronding bij.
+- **Toevoegen:** klik op **+ Opslag op directe kosten** (die hoort dan bij de kostprijs) of **+ Opslag op kostprijs**, en typ de naam en het percentage. Heeft een begroting helemaal geen opslagen meer, klik dan op **+ Opslag toevoegen**: je krijgt er meteen regels voor btw en afronding bij.
 - **Verwijderen:** wijs een opslag aan en klik op het **×** achter de naam.
 
 #### Afronden en een vast eindbedrag
@@ -481,6 +485,8 @@ Een prijsbibliotheek is een lijst met middelen (arbeid, materiaal, materieel, on
 4. Selecteer het middel en klik op **Toevoegen**, of dubbelklik erop. `Enter` voegt het geselecteerde middel toe; `Esc` sluit het venster.
 
 Het middel komt als rekenregel onder de post. Onderin het venster zie je bij **Wordt toegevoegd aan:** welke post dat wordt. Heb je geen post geselecteerd, dan komt er een nieuwe begrotingspost.
+
+Lange omschrijvingen: sleep de rand naast **Omschrijving** om de kolom breder te maken, of dubbelklik erop voor de langste tekst in beeld.
 
 Een middel zonder prijs toont **Invullen**. Het wordt zonder prijs toegevoegd, met een notitie dat je een gecontroleerde prijs moet invullen.
 
@@ -1065,6 +1071,16 @@ Het venster meldt ook hoeveel getallen uitkomsten van Excel-formules zijn (overg
 
 Lijkt de tabel op een prijslijst, met codes en prijzen maar zonder hoeveelheden, dan biedt het venster **Importeer als prijsbibliotheek** aan.
 
+### Opslagen en btw na het importeren
+
+Veel bestanden bevatten alleen kosten, geen opslagen of btw. Calc zet die regels er dan zelf bij en zegt dat in **Importmeldingen**:
+
+- **Opslagen** op 0%, zodat het totaal exclusief btw gelijk blijft aan het bestand. Vul je percentages in bij [Uren en opslagen](#uren-en-opslagen).
+- **Btw** van het land van het bestand, bijvoorbeeld Duitsland bij GAEB en Oostenrijk bij ÖNORM; anders van jouw land. Zitten de prijzen al inclusief btw, zet het percentage dan op 0. Voor een land zonder bekend standaardtarief, zoals de Verenigde Staten, staat de btw op 0%.
+- **Afronding**, die niets doet tot je een stap kiest.
+
+Staan er wel opslagen of btw in het bestand, dan blijven die zoals ze zijn. Ook de valuta van het bestand blijft staan. Een eigen begroting waaruit je de opslagen hebt weggehaald, opent zonder opslagen.
+
 ### Importmeldingen
 
 Kon iets niet precies worden ingelezen, dan zie je in het venster **Importmeldingen** wat er is gebeurd, bijvoorbeeld centverschillen door afronding in een BC3-bestand, of delen van het bestand die niet konden worden overgenomen. Lees ze voordat je verdergaat: de begroting is ingelezen, maar deze punten moet je nalopen. **Kopiëren** zet de lijst op het klembord.
@@ -1483,16 +1499,25 @@ Rechtsboven in het Controlecentrum staan ook **Prijsupdates beoordelen**, om een
 
 Deze pagina is voor als je de assistent iets wilt vragen over de geopende begroting, of hem regels wilt laten voorstellen die je eerst controleert voordat ze erin komen.
 
+### De assistent aanzetten
+
+De assistent staat standaard uit. Je ziet hem dan nergens in het programma.
+
+1. Open **Bestand › Extensies**.
+2. Zet **Prompt & Begroot** aan. Het programma onthoudt dat op deze computer.
+
+Zet je hem weer uit, dan verdwijnt hij van het scherm. Je gekoppelde AI-model blijft bewaard. Op een telefoon, en in een begroting die binnen een andere website open staat, is hij er niet.
+
 ### Waar je hem vindt
 
-- De chatknop rechtsonder opent de **OpenAEC calculatieassistent** als paneel over je werk. Die knop kun je uitzetten onder **Voorkeuren › Uiterlijk**.
 - **Prompt & Begroot** in de navigatie links zet de assistent links en de begroting rechts, zodat je het effect van elke wijziging meteen ziet.
+- De chatknop rechtsonder opent de **OpenAEC calculatieassistent** als paneel over je werk. Die knop zet je aan onder **Voorkeuren › Uiterlijk**.
 
 De assistent werkt altijd in de begroting die open staat. Met **Gesprek wissen** (de prullenbak bovenaan) begin je een nieuw gesprek.
 
-### Wat hij kan in de standaardversie
+### Wat hij kan zonder AI-model
 
-De standaardversie van Open Calc Studio heeft geen verbinding met een AI-dienst. De assistent beantwoordt dan een paar vragen uit de begroting zelf:
+Open Calc Studio wordt geleverd zonder AI-model. De assistent beantwoordt dan een paar vragen uit de begroting zelf:
 
 - het totaal, met de verdeling per hoofdstuk ("Wat is het totaal?");
 - de hoofdstukken met hun bedragen ("Welke hoofdstukken zijn er?");
@@ -1502,9 +1527,23 @@ De standaardversie van Open Calc Studio heeft geen verbinding met een AI-dienst.
 
 Hij kan ook één regel toevoegen als je die zo intypt: "Voeg onder 21.01 een regel toe: 12 m³ Beton C30 à 145". Gebruik het nummer van een bestaande begrotingspost, dan aantal, eenheid, omschrijving en prijs. Uren kun je zo niet toevoegen.
 
-De assistent begrijpt deze vragen in het Nederlands en het Engels. In andere talen begrijpt hij zijn eigen voorbeeldknoppen en vragen waarin "m²" staat; een regel toevoegen gaat alleen met de Nederlandse of Engelse vorm hierboven. De voorbeeldknoppen tonen alleen wat in jouw versie werkt.
+De assistent begrijpt deze vragen in het Nederlands en het Engels. In andere talen begrijpt hij zijn eigen voorbeeldknoppen en vragen waarin "m²" staat; een regel toevoegen gaat alleen met de Nederlandse of Engelse vorm hierboven. De voorbeeldknoppen tonen alleen wat bij jou werkt.
 
-Andere vragen en opdrachten, zoals een aantal met 10% verhogen, vragen om de volledige AI-assistent, die alleen sommige versies van het programma hebben.
+Voor andere vragen en opdrachten, zoals een aantal met 10% verhogen, is een AI-model nodig.
+
+### Een eigen AI-model koppelen
+
+Dit werkt in het bureaubladprogramma. Een browser heeft geen veilige plek voor de sleutel.
+
+1. Open **Voorkeuren › AI-model**, of klik in de assistent op **Instellingen AI-model**.
+2. Kies de **Verbinding**: Claude (Anthropic), OpenAI, een **Lokaal model (Ollama)** of een **Ander adres (OpenAI-formaat)**.
+3. Vul de **Modelnaam** en de **Sleutel (API-key)** in. De sleutel maak je in je account bij de aanbieder, die je het gebruik in rekening brengt. Een lokaal model heeft geen sleutel nodig.
+4. Klik op **Verbinding testen**. In het venster zie je het antwoord, of wat er mis is.
+5. Klik op **Opslaan**.
+
+Boven het invoerveld lees je wie je vraag krijgt. Bij een aanbieder op internet gaat elke vraag daarheen, samen met de begroting en de prijzen. Een lokaal model werkt op je eigen computer; er gaat dan niets naar buiten.
+
+De sleutel blijft in de wachtwoordkluis van je computer. Hij staat niet in je begrotingen en het programma toont hem niet opnieuw. Met **Sleutel verwijderen** gaat hij weg zodra je opslaat.
 
 ### Een voorstel controleren
 
@@ -1513,6 +1552,8 @@ De assistent verandert de begroting nooit uit zichzelf. Wil hij iets wijzigen, d
 1. Lees de lijst met voorgestelde wijzigingen en het **Financieel voorstel**, met de totalen voor en na.
 2. Open **Aannames en prijsgrondslag** om te zien waar het voorstel op gebaseerd is.
 3. Klik op **Toepassen in begroting** om de wijzigingen door te voeren, of op **Verwerpen** om ze te laten vallen.
+
+Het model krijgt de opdracht om geen prijzen te verzinnen: een regel zonder bekende prijs blijft leeg. Staan er toch prijzen in het voorstel die niet in je vraag of in de begroting staan, dan noemt de assistent ze apart. Controleer die voordat je toepast.
 
 Heb je de begroting intussen zelf gewijzigd, dan kan het voorstel niet meer worden toegepast; stel de vraag dan opnieuw. Na het toepassen draai je met **Gehele voorstel ongedaan maken** alle wijzigingen in één keer terug, zolang je daarna niets anders hebt bewerkt.
 
@@ -1525,7 +1566,7 @@ Deze pagina is voor als je een scherm niet kunt vinden, het programma wilt inric
 Met de kolom links ga je naar elke hoofdweergave van de geopende begroting.
 
 - **Projecten & bestanden** bovenaan toont je recente bestanden; hier begin of open je een begroting.
-- Onder **Begroten**, in de volgorde van het werk: **Begroting** (de begroting zelf), **Uren & opslagen**, **Rapporten**, **Controlecentrum** en **Uitvoering**, en daarna **Begeleid begroten** en **Prompt & Begroot**, twee manieren om een begroting op te zetten.
+- Onder **Begroten**, in de volgorde van het werk: **Begroting** (de begroting zelf), **Uren & opslagen**, **Rapporten**, **Controlecentrum** en **Uitvoering**, en daarna **Begeleid begroten**, een manier om een begroting stap voor stap op te zetten. Zet je de extensie **Prompt & Begroot** aan, dan staat die eronder (zie [De calculatieassistent](#de-calculatieassistent)).
 - Onder **Tekeningen & gegevens**: **PDF & metingen**, **3D & hoeveelheden**, **Rekenbladen** en **IFC-gegevens**.
 - Onderaan: **Voorkeuren**, en **Menu inklappen** om de kolom tot icoontjes te verkleinen als je ruimte nodig hebt. In een smal venster staan er alleen icoontjes.
 
@@ -1585,12 +1626,16 @@ Open **Voorkeuren** onderaan de navigatie links, via **Bestand › Voorkeuren**,
 **Uiterlijk**
 
 - **Thema**: **Systeem** volgt de licht- of donkerinstelling van je computer. Je kunt ook kiezen voor **Licht**, **Donker**, **Blueprint**, **Hoog contrast donker** of **Hoog contrast licht**.
-- **Chatknop rechtsonder tonen**: zet dit uit als je de assistent niet gebruikt. Hij blijft bereikbaar via **Prompt & Begroot** (zie [De calculatieassistent](#de-calculatieassistent)).
+- **Chatknop rechtsonder tonen**: een knop die de assistent over je werk heen opent. Je ziet deze keuze alleen als **Prompt & Begroot** aan staat onder **Bestand › Extensies** (zie [De calculatieassistent](#de-calculatieassistent)).
 
 **Bedrijf**
 
 - Je eigen bedrijf: naam, adres, postcode, plaats, telefoon en e-mail. Elke nieuwe begroting start met deze gegevens. Rapporten en uitwisselbestanden, zoals een GAEB-aanbieding, gebruiken ze.
 - **Wijzigingen in Projectgegevens onthouden voor nieuwe begrotingen** (staat standaard aan): pas je je bedrijf aan in een begroting, dan wordt dat ook het bedrijf hier. Zet het uit als je soms een begroting maakt voor een ander bedrijf.
+
+**AI-model** (alleen als **Prompt & Begroot** aan staat)
+
+- Koppel Claude, OpenAI of een lokaal model aan de assistent, in het bureaubladprogramma (zie [De calculatieassistent](#de-calculatieassistent)).
 
 **Over** toont het versienummer; handig als je een probleem meldt.
 
@@ -1602,7 +1647,7 @@ Alles groter of kleiner maken doe je met de zoom in de statusbalk; zie [Je weg v
 2. Klik op **Projectgegevens**.
 3. Kies het **Land** onder **Project**.
 
-Het land bepaalt de prijsbibliotheek, de valuta en de btw van deze begroting. Elk daarvan kun je daarna nog los aanpassen. Is er voor het land geen landelijk btw-tarief bekend, dan blijven de btw-regels zoals ze zijn.
+Het land bepaalt de prijsbibliotheek, de valuta, de btw en de opslagregels van deze begroting. Elk daarvan kun je daarna nog los aanpassen. Heb je zelf iets aan de opslagen gewijzigd, dan blijven ze staan als je een ander land kiest. Met `Ctrl+Z` maak je de keuze in één keer ongedaan. Is er voor het land geen landelijk btw-tarief bekend, zoals in de Verenigde Staten, dan staan de btw-regels op 0% en vul je het percentage zelf in.
 
 **Valuta** verandert alleen hoe bedragen worden getoond: bedragen worden niet omgerekend.
 

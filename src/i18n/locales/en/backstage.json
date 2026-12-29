@@ -44,14 +44,10 @@
     "description": "Save in IFC format (IfcCostSchedule/IfcCostItem). Built with Tauri, React and TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Open source tools for the construction industry.",
-    "website": "Website",
-    "github": "GitHub",
     "copyright": "MIT License"
   },
   "importPanel": {
     "title": "Import",
-    "fromFile": "From file (.ifcx)",
-    "fromFileDesc": "Open a previously saved budget.",
     "fromTemplate": "From IFC file",
     "fromTemplateDesc": "Import a budget from an IFC file with IfcCostSchedule, or a planning from Open Planner Studio.",
     "cufDesc": "CUF calculation file 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Modified"
   },
   "recentFiles": "Recent Files",
-  "noRecentFiles": "No recent files",
-  "openRecent": "Recently opened",
   "exportPanel": {
     "title": "Export",
-    "asPdf": "As PDF",
-    "asPdfDesc": "Export the budget as a PDF document.",
-    "asImage": "As CSV",
     "asImageDesc": "Export the estimate as an Excel tender schedule.",
     "asHtml": "As IFC",
     "asHtmlDesc": "Export to IFC format (IfcCostSchedule).",

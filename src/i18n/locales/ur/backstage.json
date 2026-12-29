@@ -44,14 +44,10 @@
     "description": "IFC فارمیٹ میں محفوظ کریں (IfcCostSchedule/IfcCostItem)۔ Tauri، React اور TypeScript سے تیار کردہ۔",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "تعمیراتی صنعت کے لیے اوپن سورس اوزار۔",
-    "website": "ویب سائٹ",
-    "github": "GitHub",
     "copyright": "MIT لائسنس"
   },
   "importPanel": {
     "title": "درآمد",
-    "fromFile": "فائل سے (.ifcx)",
-    "fromFileDesc": "پہلے محفوظ کیا گیا تخمینہ کھولیں۔",
     "fromTemplate": "IFC فائل سے",
     "fromTemplateDesc": "IfcCostSchedule والی IFC فائل سے تخمینہ، یا Open Planner Studio سے شیڈول درآمد کریں۔",
     "cufDesc": "CUF حسابی فائل 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "ترمیم شدہ"
   },
   "recentFiles": "حالیہ فائلیں",
-  "noRecentFiles": "کوئی حالیہ فائل نہیں",
-  "openRecent": "حال ہی میں کھولی گئیں",
   "exportPanel": {
     "title": "برآمد",
-    "asPdf": "بطور PDF",
-    "asPdfDesc": "تخمینہ PDF دستاویز کے طور پر برآمد کریں۔",
-    "asImage": "بطور CSV",
     "asImageDesc": "تخمینہ Excel ٹینڈر شیڈول کے طور پر برآمد کریں۔",
     "asHtml": "بطور IFC",
     "asHtmlDesc": "IFC فارمیٹ میں برآمد (IfcCostSchedule)۔",

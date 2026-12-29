@@ -73,11 +73,12 @@ describe('an imported planning (#330)', () => {
     expect(estimateTotals(store().items).excl).toBeCloseTo(1372848 * 1.1);
   });
 
-  it('gets the same rows from a CSV', () => {
+  it('gets the rows of its country from a CSV', () => {
     setCountryDetector(() => 'DE');
     const csv = 'OPS Task ID;WBS;Outline Level;Name;Duration (days)\r\n1;1;1;Ruwbouw;5\r\n2;1.1;2;Fundering;5\r\n';
     openImportResult(importPlannerCsv(parseCsv(csv, 'planning.csv')), 'planning');
-    expect(tail().map(i => i.rowType)).toEqual(STANDARD);
+    // This computer is in Germany: its own set (countryMarkups.ts).
+    expect(tail().map(i => i.rowType)).toEqual(['staart_ak', 'staart_ak', 'staart_wr', 'staart_btw_laag', 'staart_btw', 'staart_afronding']);
     expect(rate('staart_btw')).toBe(19);
     expect(tail().filter(isMarkupRow).every(i => i.staartPercentage === 0)).toBe(true);
   });
@@ -89,7 +90,8 @@ describe('an estimate without markup rows (#330)', () => {
 
   const line: CostItem = { ...makeStaartItem('begrotingspost', 'Concrete', null, 0), unit: 'st', quantity: 1, materialPrice: 1000, unitPrice: 1000, total: 1000 };
   const render = async (schedule: Partial<CostSchedule> = {}) => {
-    openImportResult({ schedule, items: [line], warnings: [] }, 'import');
+    // An estimate of Calc itself whose rows were removed: those do not come back by themselves.
+    openImportResult({ schedule, items: [line], warnings: [], ownEstimate: true }, 'import');
     node = document.createElement('div');
     document.body.appendChild(node);
     root = createRoot(node);

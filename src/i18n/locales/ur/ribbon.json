@@ -2,8 +2,6 @@
   "tabs": {
     "file": "فائل",
     "home": "تخمینہ",
-    "budget": "تخمینہ",
-    "view": "منظر",
     "rapportage": "رپورٹس",
     "offerte": "قیمت کی پیشکش",
     "spreadsheet": "اسپریڈ شیٹ",
@@ -29,8 +27,6 @@
     "blankLine": "خالی سطر",
     "display": "نمائش",
     "quantity": "مقدار",
-    "theme": "تھیم",
-    "companyDetails": "تخمینے کی ترتیبات",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "سادہ",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "ایک تعمیراتی جزو کی لاگت اس کی پیمائشوں سے نکالیں اور اسے تخمینے میں رکھیں"
   },
   "budget": {
-    "rows": "سطریں",
-    "addRow": "سطر",
-    "addChapter": "باب",
     "deleteRow": "حذف",
-    "organize": "ترتیب",
     "moveUp": "اوپر لے جائیں",
-    "moveDown": "نیچے لے جائیں",
-    "indent": "اندر کریں",
-    "outdent": "باہر کریں"
+    "moveDown": "نیچے لے جائیں"
   },
   "rapportage": {
     "printing": "پرنٹنگ",
     "print": "پرنٹ",
-    "preview": "پیش منظر",
     "export": "برآمد",
     "pdfExport": "PDF برآمد",
     "excelExport": "Excel برآمد",
     "ifcExport": "IFC برآمد",
     "htmlExport": "HTML برآمد",
-    "reports": "رپورٹس",
-    "clientBudget": "کلائنٹ کا تخمینہ",
-    "internalBudget": "داخلی",
-    "postCalc": "اصل لاگت",
-    "excelNotYet": "Excel برآمد ابھی دستیاب نہیں۔",
-    "postCalcNotYet": "اصل لاگت کا حساب ابھی دستیاب نہیں۔",
     "reporting": "رپورٹنگ",
     "display": "نمائش",
-    "quantities": "مقادیر",
     "portrait": "عمودی",
     "landscape": "افقی",
     "pdfExportFailed": "PDF برآمد ناکام رہی",
@@ -194,15 +176,8 @@
     "propName": "نام"
   },
   "view": {
-    "zoom": "زوم",
     "zoomIn": "زوم اِن",
-    "zoomOut": "زوم آؤٹ",
-    "structure": "ساخت",
-    "propertiesPanel": "خصوصیات",
-    "preferences": "ترجیحات",
-    "settings": "ترتیبات",
-    "theme": "تھیم",
-    "highContrast": "اعلیٰ تضاد"
+    "zoomOut": "زوم آؤٹ"
   },
   "spreadsheet": {
     "sheets": "شیٹس",

@@ -40,6 +40,16 @@ Het venster meldt ook hoeveel getallen uitkomsten van Excel-formules zijn (overg
 
 Lijkt de tabel op een prijslijst, met codes en prijzen maar zonder hoeveelheden, dan biedt het venster **Importeer als prijsbibliotheek** aan.
 
+## Opslagen en btw na het importeren
+
+Veel bestanden bevatten alleen kosten, geen opslagen of btw. Calc zet die regels er dan zelf bij en zegt dat in **Importmeldingen**:
+
+- **Opslagen** op 0%, zodat het totaal exclusief btw gelijk blijft aan het bestand. Vul je percentages in bij [Uren en opslagen](help:hours-and-markups).
+- **Btw** van het land van het bestand, bijvoorbeeld Duitsland bij GAEB en Oostenrijk bij ÖNORM; anders van jouw land. Zitten de prijzen al inclusief btw, zet het percentage dan op 0. Voor een land zonder bekend standaardtarief, zoals de Verenigde Staten, staat de btw op 0%.
+- **Afronding**, die niets doet tot je een stap kiest.
+
+Staan er wel opslagen of btw in het bestand, dan blijven die zoals ze zijn. Ook de valuta van het bestand blijft staan. Een eigen begroting waaruit je de opslagen hebt weggehaald, opent zonder opslagen.
+
 ## Importmeldingen
 
 Kon iets niet precies worden ingelezen, dan zie je in het venster **Importmeldingen** wat er is gebeurd, bijvoorbeeld centverschillen door afronding in een BC3-bestand, of delen van het bestand die niet konden worden overgenomen. Lees ze voordat je verdergaat: de begroting is ingelezen, maar deze punten moet je nalopen. **Kopiëren** zet de lijst op het klembord.

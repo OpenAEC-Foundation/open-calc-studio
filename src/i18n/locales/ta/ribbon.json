@@ -2,8 +2,6 @@
   "tabs": {
     "file": "கோப்பு",
     "home": "மதிப்பீடு",
-    "budget": "மதிப்பீடு",
-    "view": "காட்சி",
     "rapportage": "அறிக்கைகள்",
     "offerte": "விலைப்புள்ளி",
     "spreadsheet": "விரிதாள்",
@@ -29,8 +27,6 @@
     "blankLine": "வெற்று வரி",
     "display": "காட்சி",
     "quantity": "அளவு",
-    "theme": "தீம்",
-    "companyDetails": "மதிப்பீட்டு அமைப்புகள்",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "எளிமை",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "ஒரு கட்டடக் கூறின் செலவை அதன் அளவுகளிலிருந்து கணக்கிட்டு மதிப்பீட்டில் வைக்கவும்"
   },
   "budget": {
-    "rows": "வரிசைகள்",
-    "addRow": "வரிசை",
-    "addChapter": "அத்தியாயம்",
     "deleteRow": "நீக்கு",
-    "organize": "ஒழுங்குபடுத்து",
     "moveUp": "மேலே நகர்த்து",
-    "moveDown": "கீழே நகர்த்து",
-    "indent": "உள்ளே நகர்த்து",
-    "outdent": "வெளியே நகர்த்து"
+    "moveDown": "கீழே நகர்த்து"
   },
   "rapportage": {
     "printing": "அச்சிடல்",
     "print": "அச்சிடு",
-    "preview": "முன்னோட்டம்",
     "export": "ஏற்றுமதி",
     "pdfExport": "PDF ஏற்றுமதி",
     "excelExport": "Excel ஏற்றுமதி",
     "ifcExport": "IFC ஏற்றுமதி",
     "htmlExport": "HTML ஏற்றுமதி",
-    "reports": "அறிக்கைகள்",
-    "clientBudget": "வாடிக்கையாளர் மதிப்பீடு",
-    "internalBudget": "உள்நோக்கு",
-    "postCalc": "பிந்தைய கணக்கீடு",
-    "excelNotYet": "Excel ஏற்றுமதி இன்னும் கிடைக்கவில்லை.",
-    "postCalcNotYet": "பிந்தைய கணக்கீடு இன்னும் கிடைக்கவில்லை.",
     "reporting": "அறிக்கையிடல்",
     "display": "காட்சி",
-    "quantities": "அளவுகள்",
     "portrait": "நெடுவாக்கு",
     "landscape": "குறுக்குவாக்கு",
     "pdfExportFailed": "PDF ஏற்றுமதி தோல்வி",
@@ -194,15 +176,8 @@
     "propName": "பெயர்"
   },
   "view": {
-    "zoom": "பெரிதாக்கம்",
     "zoomIn": "பெரிதாக்கு",
-    "zoomOut": "சிறிதாக்கு",
-    "structure": "அமைப்பு",
-    "propertiesPanel": "பண்புகள்",
-    "preferences": "விருப்பங்கள்",
-    "settings": "அமைப்புகள்",
-    "theme": "தீம்",
-    "highContrast": "உயர் மாறுபாடு"
+    "zoomOut": "சிறிதாக்கு"
   },
   "spreadsheet": {
     "sheets": "தாள்கள்",

@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Tệp",
     "home": "Dự toán",
-    "budget": "Dự toán",
-    "view": "Xem",
     "rapportage": "Báo cáo",
     "offerte": "Báo giá",
     "spreadsheet": "Trang tính",
@@ -29,8 +27,6 @@
     "blankLine": "Dòng trống",
     "display": "Hiển thị",
     "quantity": "Khối lượng",
-    "theme": "Giao diện",
-    "companyDetails": "Thiết lập dự toán",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Đơn giản",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Tính chi phí của một cấu kiện từ kích thước của nó và đưa vào dự toán"
   },
   "budget": {
-    "rows": "Dòng",
-    "addRow": "Dòng",
-    "addChapter": "Chương",
     "deleteRow": "Xóa",
-    "organize": "Sắp xếp",
     "moveUp": "Chuyển lên",
-    "moveDown": "Chuyển xuống",
-    "indent": "Tăng cấp lùi",
-    "outdent": "Giảm cấp lùi"
+    "moveDown": "Chuyển xuống"
   },
   "rapportage": {
     "printing": "In",
     "print": "In",
-    "preview": "Xem trước",
     "export": "Xuất",
     "pdfExport": "Xuất PDF",
     "excelExport": "Xuất Excel",
     "ifcExport": "Xuất IFC",
     "htmlExport": "Xuất HTML",
-    "reports": "Báo cáo",
-    "clientBudget": "Dự toán cho chủ đầu tư",
-    "internalBudget": "Nội bộ",
-    "postCalc": "Quyết toán",
-    "excelNotYet": "Chức năng xuất Excel chưa khả dụng.",
-    "postCalcNotYet": "Chức năng quyết toán chưa khả dụng.",
     "reporting": "Lập báo cáo",
     "display": "Hiển thị",
-    "quantities": "Khối lượng",
     "portrait": "Dọc",
     "landscape": "Ngang",
     "pdfExportFailed": "Xuất PDF thất bại",
@@ -194,15 +176,8 @@
     "propName": "Tên"
   },
   "view": {
-    "zoom": "Thu phóng",
     "zoomIn": "Phóng to",
-    "zoomOut": "Thu nhỏ",
-    "structure": "Cấu trúc",
-    "propertiesPanel": "Thuộc tính",
-    "preferences": "Tùy chọn",
-    "settings": "Cài đặt",
-    "theme": "Giao diện",
-    "highContrast": "Tương phản cao"
+    "zoomOut": "Thu nhỏ"
   },
   "spreadsheet": {
     "sheets": "Trang tính",
