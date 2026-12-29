@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Cantidades de Excel y mediciones en planos",
     "v0.13.0": "ÖNORM A 2063 austríaco (.onlv/.onlb) + ida y vuelta BC3 demostrada",
     "v0.12.1": "Números y fechas de los informes PDF en el idioma de los informes",
     "v0.12.0": "Informes y unidades en tu idioma",
@@ -27,6 +28,10 @@
     "v2026.52.0": "Ejercicios, recetas de costes y archivos IFCX completos"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Revise los cambios de cantidades de Excel antes de aplicarlos. Cuente elementos en PDF y mida en planos DXF.",
+      "Los presupuestos nuevos se guardan en .ifcx por defecto. Compruebe el IVA al importar precios con impuestos incluidos."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, el formato de intercambio austríaco: importación de mediciones (.onlv) como presupuesto y de libros de servicios estándar (.onlb, como LB-Hochbau y LB-Haustechnik del BMWET) como catálogo; exportación como .onlv, válida contra los esquemas XML oficiales",
       "FIEBDC-3 (.bc3): la ida y vuelta con 22 archivos ahora es idéntica campo por campo en 21; cada diferencia con los archivos de origen se explica en el informe, con capturas de pantalla como prueba",

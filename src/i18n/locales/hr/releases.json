@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Količine iz Excela i mjerenje na nacrtima",
     "v0.13.0": "Austrijski ÖNORM A 2063 (.onlv/.onlb) + dokazan kružni put BC3",
     "v0.12.1": "Brojevi i datumi u PDF izvještajima na jeziku izvještaja",
     "v0.12.0": "Izvještaji i jedinice na vašem jeziku",
@@ -27,6 +28,10 @@
     "v2026.52.0": "Vježbe, troškovni recepti i potpune IFCX datoteke"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Provjerite promjene količina iz Excela prije primjene. Brojite elemente u PDF-u i mjerite na DXF nacrtima.",
+      "Novi troškovnici zadano se spremaju kao .ifcx. Provjerite PDV nakon uvoza cijena s uključenim PDV-om."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, austrijski format razmjene: uvoz popisa radova (.onlv) kao troškovnika i standardnih knjiga usluga (.onlb, poput LB-Hochbau i LB-Haustechnik iz BMWET-a) kao kataloga; izvoz kao .onlv, valjan prema službenim XML shemama",
       "FIEBDC-3 (.bc3): kružni put na 22 datoteke sada je polje po polje identičan u 21; svaka razlika u odnosu na izvorne datoteke objašnjena je u izvještaju, sa snimkama zaslona kao dokazom",

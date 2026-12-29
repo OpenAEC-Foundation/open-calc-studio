@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Ilości z Excela i pomiary na rysunkach",
     "v0.13.0": "Austriacki ÖNORM A 2063 (.onlv/.onlb) + obieg BC3 w obie strony potwierdzony",
     "v0.12.1": "Liczby i daty w raportach PDF w języku raportów",
     "v0.12.0": "Raporty i jednostki w Twoim języku",
@@ -27,6 +28,10 @@
     "v2026.52.0": "Ćwiczenia, receptury kosztowe i pełne pliki IFCX"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Sprawdź zmiany ilości z Excela przed ich zastosowaniem. Zliczaj elementy w plikach PDF i wykonuj pomiary na rysunkach DXF.",
+      "Nowe kosztorysy są domyślnie zapisywane jako .ifcx. Po imporcie cen brutto sprawdź VAT."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, austriacki format wymiany: import przedmiarów (.onlv) jako kosztorysu i standardowych katalogów robót (.onlb, np. LB-Hochbau i LB-Haustechnik od BMWET) jako katalogu; eksport jako .onlv, poprawny względem oficjalnych schematów XML",
       "FIEBDC-3 (.bc3): obieg w obie strony na 22 plikach jest teraz identyczny pole po polu w 21; każda różnica względem plików źródłowych jest wyjaśniona w raporcie, ze zrzutami ekranu jako dowodem",

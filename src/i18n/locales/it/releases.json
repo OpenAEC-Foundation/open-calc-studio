@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Quantità da Excel e misure sui disegni",
     "v0.13.0": "ÖNORM A 2063 austriaco (.onlv/.onlb) + andata e ritorno BC3 dimostrati",
     "v0.12.1": "Numeri e date nei report PDF nella lingua dei report",
     "v0.12.0": "Report e unità nella tua lingua",
@@ -27,6 +28,10 @@
     "v2026.52.0": "Esercizi, ricette di costo e file IFCX completi"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Verifica le modifiche alle quantità da Excel prima di applicarle. Conta gli elementi nei PDF e misura sui disegni DXF.",
+      "I nuovi preventivi vengono salvati in .ifcx per impostazione predefinita. Controlla l’IVA dopo aver importato prezzi IVA inclusa."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, il formato di scambio austriaco: importazione di elenchi prestazioni (.onlv) come computo e di libri di prestazioni standard (.onlb, come LB-Hochbau e LB-Haustechnik del BMWET) come catalogo; esportazione in .onlv, valida rispetto agli schemi XML ufficiali",
       "FIEBDC-3 (.bc3): l'andata e ritorno su 22 file è ora identico campo per campo in 21; ogni differenza rispetto ai file di origine è spiegata nel report, con schermate come prova",

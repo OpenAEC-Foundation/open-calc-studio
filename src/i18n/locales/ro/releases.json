@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Cantități din Excel și măsurători pe planuri",
     "v0.13.0": "ÖNORM A 2063 austriac (.onlv/.onlb) + dus-întors BC3 dovedit",
     "v0.12.1": "Numere și date în rapoartele PDF în limba rapoartelor",
     "v0.12.0": "Rapoarte și unități în limba dumneavoastră",
@@ -27,6 +28,10 @@
     "v2026.52.0": "Exerciții, rețete de cost și fișiere IFCX complete"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Verificați modificările cantităților din Excel înainte de aplicare. Numărați elemente în PDF și măsurați pe planuri DXF.",
+      "Devizele noi se salvează implicit în format .ifcx. Verificați TVA după importul prețurilor cu TVA inclus."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, formatul de schimb austriac: import de liste de cantități (.onlv) ca deviz și de cărți de servicii standard (.onlb, precum LB-Hochbau și LB-Haustechnik de la BMWET) drept catalog; export ca .onlv, valid față de schemele XML oficiale",
       "FIEBDC-3 (.bc3): dus-întorsul pe 22 de fișiere este acum identic câmp cu câmp la 21; fiecare diferență față de fișierele sursă este explicată în raport, cu capturi de ecran drept dovadă",

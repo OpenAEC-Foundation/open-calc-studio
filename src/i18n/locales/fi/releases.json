@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Excel-määrät ja piirustusten mittaus",
     "v0.13.0": "Itävaltalainen ÖNORM A 2063 (.onlv/.onlb) + BC3-edestakainen siirto todennettu",
     "v0.12.1": "Luvut ja päivämäärät PDF-raporteissa raporttien kielellä",
     "v0.12.0": "Raportit ja yksiköt omalla kielelläsi",
@@ -27,6 +28,10 @@
     "v2026.52.0": "Harjoitukset, kustannusreseptit ja täydelliset IFCX-tiedostot"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Tarkista Excelistä tuodut määrämuutokset ennen hyväksymistä. Laske kohteita PDF-tiedostoissa ja mittaa DXF-piirustuksissa.",
+      "Uusien kustannusarvioiden oletusmuoto on .ifcx. Tarkista arvonlisävero, kun tuot verollisia hintoja."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, itävaltalainen vaihtomuoto: tuo määräluettelot (.onlv) kustannusarvioksi ja vakiosuoritekirjat (.onlb, kuten BMWET:n LB-Hochbau ja LB-Haustechnik) luetteloksi; vienti .onlv-muotoon, kelvollinen virallisia XML-skeemoja vastaan",
       "FIEBDC-3 (.bc3): edestakainen siirto 22 tiedostolla on nyt kenttä kentältä identtinen 21:ssä; jokainen ero lähdetiedostoihin on selitetty raportissa, kuvakaappaukset todisteena",

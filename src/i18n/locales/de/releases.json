@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Excel-Mengen und Aufmaß in Zeichnungen",
     "v0.13.0": "Österreichische ÖNORM A 2063 (.onlv/.onlb) + BC3-Hin- und Rückweg belegt",
     "v0.12.1": "Zahlen und Datumsangaben in PDF-Berichten in der Berichtssprache",
     "v0.12.0": "Berichte und Einheiten in Ihrer eigenen Sprache",
@@ -27,6 +28,10 @@
     "v2026.52.0": "Übungen, Kostenrezepte und vollständige IFCX-Dateien"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Prüfen Sie Mengenänderungen aus Excel vor der Übernahme. Zählen Sie Objekte in PDFs und messen Sie in DXF-Zeichnungen.",
+      "Neue Kalkulationen werden standardmäßig als .ifcx gespeichert. Prüfen Sie beim Import von Bruttopreisen die Umsatzsteuer."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, das österreichische Austauschformat: Leistungsverzeichnisse (.onlv) als Kalkulation und Leistungsbücher (.onlb, etwa LB-Hochbau und LB-Haustechnik des BMWET) als Katalog importieren; Export als .onlv, gültig gegen die offiziellen XML-Schemata",
       "FIEBDC-3 (.bc3): der Hin- und Rückweg an 22 Dateien ist jetzt bei 21 Feld für Feld identisch; jede Abweichung von den Quelldateien ist im Bericht erklärt, mit Screenshots als Beleg",

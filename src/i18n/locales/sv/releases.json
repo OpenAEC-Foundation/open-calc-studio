@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Mängder från Excel och mätning i ritningar",
     "v0.13.0": "Österrikisk ÖNORM A 2063 (.onlv/.onlb) + BC3 tur och retur bevisad",
     "v0.12.1": "Tal och datum i PDF-rapporter följer rapportspråket",
     "v0.12.0": "Rapporter och enheter på ditt eget språk",
@@ -27,6 +28,10 @@
     "v2026.52.0": "Övningar, kostnadsrecept och kompletta IFCX-filer"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Granska mängdändringar från Excel innan du tillämpar dem. Räkna objekt i PDF-filer och mät i DXF-ritningar.",
+      "Nya kalkyler sparas som standard i .ifcx. Kontrollera momsen när du importerar priser inklusive moms."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, det österrikiska utbytesformatet: importera mängdförteckningar (.onlv) som kalkyl och standardtjänstböcker (.onlb, som LB-Hochbau och LB-Haustechnik från BMWET) som katalog; exportera som .onlv, giltig mot de officiella XML-schemana",
       "FIEBDC-3 (.bc3): tur och retur på 22 filer är nu identisk fält för fält i 21; varje skillnad mot källfilerna förklaras i rapporten, med skärmbilder som bevis",

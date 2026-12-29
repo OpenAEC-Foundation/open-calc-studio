@@ -17,6 +17,24 @@ import { ReleaseNotesPanel } from '@/components/welcome/ReleaseNotesPanel';
 afterEach(() => { vi.unstubAllGlobals(); localStorage.removeItem('ocs-releases-cache-v1'); });
 
 describe('knownbug 40: "Wat is nieuw" offline', () => {
+  it('toont de Nederlandse wijzigingen en btw-waarschuwing ook zonder GitHub', async () => {
+    await i18next.changeLanguage('nl');
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))));
+    const host = document.createElement('div');
+    const root = createRoot(host);
+    try {
+      await act(async () => { root.render(<ReleaseNotesPanel />); });
+      const entry = Array.from(host.querySelectorAll('article')).find(
+        article => article.querySelector('.welcome-release-tag')?.textContent === 'v2026.53.0',
+      );
+      expect(entry?.textContent).toContain('Hoeveelheden uit Excel');
+      expect(entry?.textContent).toContain('Controleer de btw');
+    } finally {
+      await act(async () => { root.unmount(); });
+    }
+  });
+
   it('houdt de releases uit de cache als GitHub niet bereikbaar is', async () => {
     await i18next.changeLanguage('en');
     localStorage.setItem('ocs-releases-cache-v1', JSON.stringify({

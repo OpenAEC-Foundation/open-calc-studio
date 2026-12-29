@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Excel-mennyiségek és mérés rajzokon",
     "v0.13.0": "Osztrák ÖNORM A 2063 (.onlv/.onlb) + igazolt BC3 oda-vissza átalakítás",
     "v0.12.1": "Számok és dátumok a PDF-jelentésekben a jelentések nyelvén",
     "v0.12.0": "Jelentések és mértékegységek a saját nyelvén",
@@ -27,6 +28,10 @@
     "v2026.52.0": "Gyakorlatok, költségreceptek és teljes IFCX-fájlok"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Alkalmazás előtt ellenőrizze az Excelből érkező mennyiségi változásokat. Számolja meg az elemeket PDF-ben, és mérjen DXF-rajzokon.",
+      "Az új költségvetések alapértelmezett formátuma .ifcx. Bruttó árak importálása után ellenőrizze az áfát."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, az osztrák csereformátum: tételjegyzékek (.onlv) importálása költségvetésként és szabványos szolgáltatáskönyvek (.onlb, például a BMWET LB-Hochbau és LB-Haustechnik kiadványai) importálása katalógusként; exportálás .onlv formátumba, érvényes a hivatalos XML-sémák szerint",
       "FIEBDC-3 (.bc3): a 22 fájlon végzett oda-vissza átalakítás már 21-nél mezőről mezőre azonos; a forrásfájloktól való minden eltérést a jelentés elmagyaráz, képernyőképekkel bizonyítékként",

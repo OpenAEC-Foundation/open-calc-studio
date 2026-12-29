@@ -3,6 +3,7 @@
     "unreleased": "In development"
   },
   "names": {
+    "v2026.53.0": "Excel quantities and drawing measurements",
     "unreleased": "Mobile web app for estimates",
     "v0.13.0": "Austrian ÖNORM A 2063 (.onlv/.onlb) + BC3 round trip proven",
     "v0.12.1": "Numbers and dates in PDF reports follow the report language",
@@ -30,6 +31,10 @@
     "v2026.52.0": "Tutorials, cost recipes and complete IFCX files"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Review quantity changes from Excel before applying them. Count items on PDFs and measure DXF drawings.",
+      "New estimates default to .ifcx. Check VAT after importing tax-inclusive prices."
+    ],
     "unreleased": [
       "Edit estimates on Android and iPhone with a compact view for chapters, items, calculation lines, quantities and prices",
       "Open and download .ifcCalc files, edit spreadsheet cells and use Prompt & Estimate on your phone",

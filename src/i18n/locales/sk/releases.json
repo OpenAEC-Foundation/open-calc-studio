@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Množstvá z Excelu a meranie vo výkresoch",
     "v0.13.0": "Rakúsky ÖNORM A 2063 (.onlv/.onlb) + obojsmerný prevod BC3 preukázaný",
     "v0.12.1": "Čísla a dátumy v PDF zostavách v jazyku zostáv",
     "v0.12.0": "Zostavy a jednotky vo vašom jazyku",
@@ -27,6 +28,10 @@
     "v2026.52.0": "Cvičenia, nákladové recepty a úplné súbory IFCX"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Pred použitím skontrolujte zmeny množstiev z Excelu. Počítajte prvky v PDF a merajte vo výkresoch DXF.",
+      "Nové rozpočty sa predvolene ukladajú ako .ifcx. Po importe cien vrátane DPH skontrolujte DPH."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, rakúsky výmenný formát: import výkazov výmer (.onlv) ako rozpočtu a štandardných katalógov prác (.onlb, napríklad LB-Hochbau a LB-Haustechnik od BMWET) ako katalógu; export ako .onlv, platný voči oficiálnym XML schémam",
       "FIEBDC-3 (.bc3): obojsmerný prevod na 22 súboroch je teraz pri 21 zhodný pole po poli; každý rozdiel oproti zdrojovým súborom je vysvetlený v správe, so snímkami obrazovky ako dôkazom",

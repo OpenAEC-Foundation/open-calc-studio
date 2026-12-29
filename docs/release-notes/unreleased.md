@@ -4,6 +4,14 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ## Nog niet uitgebracht
 
+### [2026.53.0](v2026.53.0.md)
+
+- **Eenheden van leveranciers** (#339) zoals MTR worden herkend als meter.
+  Onbekende eenheden zoals ROL blijven behouden. De kolom met de omschrijving
+  kun je breder maken.
+- De beschrijving voor de **Snap Store** (#352) noemt voorbeelden van rapporten,
+  onderscheidt de landgebonden documenten en vermeldt LGPL-3.0-only voor de
+  applicatiecode. De publieke vermelding volgt bij de volgende synchronisatie.
 - **Eigen prijzen in de prijsbibliotheek:** klik in de lijst op een prijs of op
   **Invullen**, typ je eigen prijs en druk op Enter. Dat kan in elke bibliotheek, ook
   in de Engelse zonder prijzen. Een prijs van jezelf herken je aan de stippellijn;

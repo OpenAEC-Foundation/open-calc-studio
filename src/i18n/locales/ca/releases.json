@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Quantitats d’Excel i amidaments en plànols",
     "v0.13.0": "ÖNORM A 2063 austríac (.onlv/.onlb) + anada i tornada BC3 demostrada",
     "v0.12.1": "Nombres i dates dels informes PDF en l’idioma dels informes",
     "v0.12.0": "Informes i unitats en el vostre idioma",
@@ -27,6 +28,10 @@
     "v2026.52.0": "Exercicis, receptes de costos i fitxers IFCX complets"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Reviseu els canvis de quantitats d’Excel abans d’aplicar-los. Compteu elements en PDF i mesureu en plànols DXF.",
+      "Els pressupostos nous es desen en .ifcx per defecte. Reviseu l’IVA quan importeu preus amb impostos inclosos."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, el format d’intercanvi austríac: importació d’amidaments (.onlv) com a pressupost i de llibres de serveis estàndard (.onlb, com ara LB-Hochbau i LB-Haustechnik del BMWET) com a catàleg; exportació com a .onlv, vàlida contra els esquemes XML oficials",
       "FIEBDC-3 (.bc3): l’anada i tornada amb 22 fitxers ara és idèntica camp per camp en 21; cada diferència amb els fitxers d’origen s’explica a l’informe, amb captures de pantalla com a prova",
