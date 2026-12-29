@@ -31,12 +31,13 @@ description: |
   - IBIS-TRAD (SQLite) import, including resources and wage codes
   - IFC 4.x (IfcCostSchedule/IfcCostItem) import and export
   - CUF-XML, TRADXML, and RAW RSX export
-  - Excel (.xlsx) import
-  - Its own open, human-readable format (.ocs / .ifcCalc)
+  - Excel (.xlsx) import and export
+  - Save complete estimates as .ifcx or .ifcCalc
 
   Reporting:
-  - Seven report views (work description, main contract, subcontract,
-    tender schedule, actual-cost, and two Dutch industry-standard formats)
+  - Work descriptions, client budgets, tender schedules, measurement
+    sheets, progress reports and payment certificates
+  - Separate project documents tailored to the project country
   - Live print preview and PDF export
 
   Also included:
@@ -47,9 +48,9 @@ description: |
   - An MCP server for driving estimates from an AI assistant, plus a plugin
     architecture for custom importers
 
-  Open Calc Studio is free and open source (MIT), part of the OpenAEC
-  Foundation family of applications, and built with Tauri for a small,
-  native footprint.
+  Open Calc Studio is part of the OpenAEC Foundation family of applications.
+  The application code is licensed under LGPL-3.0-only. Bundled third-party
+  components have their own licenses.
 
 grade: stable
 confinement: strict
