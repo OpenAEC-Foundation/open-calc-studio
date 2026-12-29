@@ -963,7 +963,6 @@
       "ownBc3NoCurrency": "Datoteka ne navodi valutu. Starije BC3 datoteke često su u pezetama: provjerite cijene prije upotrebe.",
       "selectAll": "Odaberi sve promjene",
       "priceQuantity": "Cijena vrijedi za (broj)",
-      "listType": "Što sadrži ovaj popis?",
       "ownBadPrices": "Uvezeno bez cijene jer cijena u datoteci nije upotrebljiv broj ({{count}}): {{codes}}",
       "ownWithoutPrice": "Bez cijene: {{count}}.",
       "ownUnitsKept": "Jedinice zadržane kako su napisane u datoteci; cijena vrijedi za tu jedinicu: {{units}}.",

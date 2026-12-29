@@ -963,7 +963,6 @@
       "ownBc3NoCurrency": "Fail tidak menyatakan mata wangnya. Fail BC3 lama selalunya dalam peseta: semak harga sebelum menggunakannya.",
       "selectAll": "Pilih semua perubahan",
       "priceQuantity": "Harga bagi (bilangan)",
-      "listType": "Apakah kandungan senarai ini?",
       "ownBadPrices": "Diimport tanpa harga, kerana harga dalam fail bukan nombor yang boleh digunakan ({{count}}): {{codes}}",
       "ownWithoutPrice": "Tanpa harga: {{count}}.",
       "ownUnitsKept": "Unit dikekalkan seperti dalam fail; harga adalah bagi unit itu: {{units}}.",

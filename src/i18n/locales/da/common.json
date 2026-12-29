@@ -963,7 +963,6 @@
       "ownBc3NoCurrency": "Filen angiver ingen valuta. Ældre BC3-filer er ofte i pesetas: kontrollér priserne, før du bruger dem.",
       "selectAll": "Vælg alle ændringer",
       "priceQuantity": "Prisen gælder pr. (antal)",
-      "listType": "Hvad indeholder denne liste?",
       "ownBadPrices": "Importeret uden pris, fordi prisen i filen ikke er et brugbart tal ({{count}}): {{codes}}",
       "ownWithoutPrice": "Uden pris: {{count}}.",
       "ownUnitsKept": "Enheder beholdt, som de står i filen; prisen gælder pr. denne enhed: {{units}}.",

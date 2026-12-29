@@ -104,24 +104,6 @@
 }
 .cmd-notice p { margin: 2px 0; }
 .cmd-notice-unusable { color: var(--theme-danger-color, #dc2626); }
-/* Questions about a whole price list: type and currency (#358). */
-.cmd-extra {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  padding: 10px 16px;
-  border-top: 1px solid var(--theme-dialog-border);
-  font-size: 12px;
-}
-.cmd-extra label { display: flex; align-items: center; gap: 8px; }
-.cmd-extra select {
-  padding: 4px 6px;
-  font: inherit;
-  color: var(--theme-text);
-  background: var(--theme-dialog-bg);
-  border: 1px solid var(--theme-border);
-  border-radius: 4px;
-}
 /* A price list opened as an estimate: offer the price library instead. */
 .cmd-suggestion {
   display: flex;

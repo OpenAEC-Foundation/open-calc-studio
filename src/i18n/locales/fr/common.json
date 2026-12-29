@@ -963,7 +963,6 @@
       "ownBc3NoCurrency": "Le fichier n'indique pas sa devise. Les anciens fichiers BC3 sont souvent en pesetas : vérifiez les prix avant de les utiliser.",
       "selectAll": "Sélectionner toutes les modifications",
       "priceQuantity": "Prix pour (nombre)",
-      "listType": "Que contient cette liste ?",
       "ownBadPrices": "Importés sans prix, car le prix du fichier n’est pas un nombre utilisable ({{count}}) : {{codes}}",
       "ownWithoutPrice": "Sans prix : {{count}}.",
       "ownUnitsKept": "Unités conservées telles quelles ; le prix s’entend par cette unité : {{units}}.",

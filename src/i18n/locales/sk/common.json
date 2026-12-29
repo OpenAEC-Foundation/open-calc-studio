@@ -965,7 +965,6 @@
       "ownBc3NoCurrency": "Súbor neuvádza menu. Staršie súbory BC3 bývajú v pesetách: pred použitím ceny skontrolujte.",
       "selectAll": "Vybrať všetky zmeny",
       "priceQuantity": "Cena platí za (počet)",
-      "listType": "Čo obsahuje tento zoznam?",
       "ownBadPrices": "Importované bez ceny, pretože cena v súbore nie je použiteľné číslo ({{count}}): {{codes}}",
       "ownWithoutPrice": "Bez ceny: {{count}}.",
       "ownUnitsKept": "Jednotky ponechané tak, ako sú v súbore; cena platí za túto jednotku: {{units}}.",

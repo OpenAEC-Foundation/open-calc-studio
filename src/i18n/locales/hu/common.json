@@ -963,7 +963,6 @@
       "ownBc3NoCurrency": "A fájl nem adja meg a pénznemet. A régebbi BC3 fájlok gyakran pesetában vannak: használat előtt ellenőrizze az árakat.",
       "selectAll": "Összes változás kijelölése",
       "priceQuantity": "Az ár ennyire vonatkozik (darabszám)",
-      "listType": "Mit tartalmaz ez a lista?",
       "ownBadPrices": "Ár nélkül importálva, mert a fájlban szereplő ár nem használható szám ({{count}}): {{codes}}",
       "ownWithoutPrice": "Ár nélkül: {{count}}.",
       "ownUnitsKept": "Az egységek a fájl szerint maradtak; az ár erre az egységre vonatkozik: {{units}}.",
