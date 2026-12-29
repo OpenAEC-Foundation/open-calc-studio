@@ -90,7 +90,7 @@ export function ResourcePriceDialog() {
 
   const showFilter = resources.length > FILTER_FROM;
   const closeText = uiText('close', 'Close');
-  return <div className="resource-picker-overlay"><section ref={dialog} tabIndex={-1} className="resource-picker safeguard-dialog price-update-dialog" data-help-topic="price-libraries" role="dialog" aria-modal="true" aria-labelledby="resource-price-title">
+  return <div className="resource-picker-overlay"><section ref={dialog} tabIndex={-1} className="resource-picker safeguard-dialog price-update-dialog resource-price-dialog" data-help-topic="price-libraries" role="dialog" aria-modal="true" aria-labelledby="resource-price-title">
     <div className="resource-picker-header">
       <h2 id="resource-price-title">{t('ribbon:home.resourcePrices')}</h2>
       <HelpLink topicId="price-libraries" />
@@ -103,7 +103,6 @@ export function ResourcePriceDialog() {
       {message && <Banner kind="warn" role="alert" onClose={() => setMessage('')}>{message}</Banner>}
       <p className="pu-intro">{t('dialogs:resourcePrices.intro')}</p>
       {schedule.branchesEnabled && <p className="pu-intro">{t('dialogs:resourcePrices.variants')}</p>}
-      {wageLines > 0 && <p className="pu-intro">{t('dialogs:resourcePrices.wageLines', { n: wageLines })}</p>}
       {showFilter && <input type="search" autoFocus value={filter} aria-label={t('dialogs:resourcePrices.filter')} placeholder={t('dialogs:resourcePrices.filter')}
         onChange={(e) => { setFilter(e.target.value); setLimit(PAGE); }} />}
 
@@ -133,11 +132,12 @@ export function ResourcePriceDialog() {
         </table>
         {shown.length > limit && <button type="button" className="rp-link-btn pu-more" onClick={() => setLimit((value) => value + PAGE)}>{uiText('revisions.more', 'Show more')}</button>}
       </div>}
+      {wageLines > 0 && <p className="pu-intro">{t('dialogs:resourcePrices.wageLines', { n: wageLines })}</p>}
     </div>
 
     <div className="resource-picker-footer">
       <div className="rp-footer-info" role="status">
-        <div>{t('common:totalExclVat')}: {formatMoneyKeepZero(before, currency)}{preview.lines > 0 && <>
+        <div className="rp-total">{t('common:totalExclVat')}: {formatMoneyKeepZero(before, currency)}{preview.lines > 0 && <>
           {' '}<span className="pu-arrow" aria-hidden="true">→</span>{' '}
           <strong>{formatMoneyKeepZero(preview.total, currency)}</strong> ({difference > 0 ? '+' : ''}{formatMoneyKeepZero(difference, currency)})
         </>}</div>
