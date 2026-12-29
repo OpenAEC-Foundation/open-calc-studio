@@ -85,8 +85,8 @@ export function pricedResources(items: CostItem[], schedule: Scope): { resources
 /** Voor een percentage over wat niet in de lijst staat: prijzen op posten van de gekozen variant, en met `wages` de uurlonen. */
 export function outsideList(items: CostItem[], schedule: Scope, wages: boolean): ScaleScope {
   return {
-    rowIds: new Set(variantItems(items, schedule).map(({ id }) => id)),
-    keepPriceOf: new Set(pricedResources(items, schedule).resources.flatMap(({ rowIds }) => rowIds)),
+    rowIds: variantItems(items, schedule).map(({ id }) => id),
+    keepPriceOf: pricedResources(items, schedule).resources.flatMap(({ rowIds }) => rowIds),
     keepWages: !wages,
   };
 }

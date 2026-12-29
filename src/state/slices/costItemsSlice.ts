@@ -330,12 +330,12 @@ function applyFieldUpdate(item: any, field: string, value: ItemFieldValue, s: an
 
 export interface ItemPatch { id: string; field: string; value: ItemFieldValue }
 
-/** Wat `scaledPrices` overslaat. */
+/** Wat `scaledPrices` overslaat. Lijsten, geen Sets: zo blijft de actie als JSON aan te roepen (desktopActions.json). */
 export interface ScaleScope {
   /** Alleen deze rijen; de tarieven van de groepen gelden altijd voor de hele begroting. */
-  rowIds: ReadonlySet<string>;
+  rowIds: readonly string[];
   /** Van deze rijen blijft de prijs staan; alleen het loon schaalt mee. */
-  keepPriceOf: ReadonlySet<string>;
+  keepPriceOf: readonly string[];
   /** Uurlonen en tarieven blijven staan. */
   keepWages: boolean;
 }
@@ -351,16 +351,18 @@ export function scaledPrices(
   // Ook zonder eigen tarieven (nieuwe begroting) rekent elke bewerking met de
   // standaardtarieven, dus die worden dan geschaald en vastgelegd. Op centen.
   const wages = !scope?.keepWages;
+  const inScope = scope && new Set(scope.rowIds);
+  const keepPriceOf = new Set(scope?.keepPriceOf);
   const tarieven = Object.fromEntries(
     Object.entries(effectiveTarieven(schedule)).map(([k, v]) => [k, wages ? Math.round(v * factor * 100) / 100 : v]),
   ) as ReturnType<typeof effectiveTarieven>;
   return { tarieven, items: recalculateItems(items.map((item) => {
     if (item.rowType.startsWith('staart_')) return item; // percentages, geen prijzen
-    if (scope && !scope.rowIds.has(item.id)) return item;
+    if (inScope && !inScope.has(item.id)) return item;
     if (item.normUnitPrice == null && item.materialPrice == null && item.laborPrice == null && item.labourRate == null) return item;
     return {
       ...item,
-      ...(scope?.keepPriceOf.has(item.id) ? {} : { normUnitPrice: schaal(item.normUnitPrice), materialPrice: schaal(item.materialPrice) }),
+      ...(keepPriceOf.has(item.id) ? {} : { normUnitPrice: schaal(item.normUnitPrice), materialPrice: schaal(item.materialPrice) }),
       ...(wages ? { laborPrice: schaal(item.laborPrice) } : {}),
       // Een eigen uurloon schaalt mee, op centen zoals de tarieven;
       // anders draait de volgende herberekening het loon terug.
