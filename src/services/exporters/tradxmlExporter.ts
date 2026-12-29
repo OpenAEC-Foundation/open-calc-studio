@@ -1,12 +1,13 @@
 import type { ExportInput, ExportResult } from './types';
 import type { CostItem } from '@/types/costModel';
+import { looseLinesAsItems } from './looseLines';
 import { buildXml, formatDutchPrecise, denormalizeUnit, wrapRootPosts, currencyNotInFormatWarning, type XmlNode } from './xmlBuilder';
 
 export function exportTradxml(input: ExportInput): ExportResult {
   const _warnings: string[] = [];
   const { schedule } = input;
   // Activiteiten zonder hoofdstuk komen in een eigen hoofdstuk (knownbug 59).
-  const items = wrapRootPosts(input.items, isActivity, schedule.name ?? '');
+  const items = wrapRootPosts(looseLinesAsItems(input.items), isActivity, schedule.name ?? '');
   const topChapters = items.filter((it) => it.rowType === 'chapter' && !it.parentId);
   const currencyWarning = currencyNotInFormatWarning('TRADXML', schedule.currency);
   if (currencyWarning) _warnings.push(currencyWarning);
@@ -41,7 +42,7 @@ function renderChapter(ch: CostItem, all: CostItem[], depth: number, _warnings: 
 }
 
 function isActivity(it: CostItem): boolean {
-  return it.rowType === 'begrotingspost' || it.rowType === 'bewakingspost' || it.rowType === 'regel';
+  return it.rowType === 'begrotingspost' || it.rowType === 'bewakingspost';
 }
 
 function renderActivity(a: CostItem): XmlNode {

@@ -89,7 +89,7 @@ export const markupHandlers: Handlers = {
     }
     if (values.vatBase !== undefined) {
       if (item.rowType !== 'staart_btw_laag') fail('vatBase is for the low VAT row; the other VAT is over the rest.');
-      if (computeBtwLaagDirect(store().items) > 0) fail('the base of the low VAT follows from the rows with vatRate low; change those with row.set.');
+      if (computeBtwLaagDirect(countedRows()) > 0) fail('the base of the low VAT follows from the rows with vatRate low; change those with row.set.');
     }
     patch(item, {
       ...(values.description !== undefined ? { description: /:\s*$/.test(item.description) ? withColon(values.description) : plainName(values.description.trim()) } : {}),

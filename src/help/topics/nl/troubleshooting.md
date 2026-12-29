@@ -24,7 +24,7 @@ Werkt iets niet zoals je verwacht? Zoek je probleem hieronder op. Kom je er niet
 
 **De tekst is te klein of te groot.** Druk op `Ctrl+=` of `Ctrl+-`, of gebruik de zoomknoppen rechts in de statusbalk. Met `Ctrl+0` ga je terug naar 100%.
 
-**Het paneel Structuur of Eigenschappen is weg.** Het is weggeklapt. Klik op het tabje **Structuur** aan de linkerrand of **Eigenschappen** aan de rechterrand.
+**Het paneel Structuur of Eigenschappen is weg.** Het is weggeklapt. Klik op het tabje **Structuur** aan de linkerrand of **Eigenschappen** aan de rechterrand. In **Uitvoering** staat daar de **Termijnstaat**; Eigenschappen vind je in de andere weergaven.
 
 ## Bewerken
 
@@ -42,7 +42,7 @@ Werkt iets niet zoals je verwacht? Zoek je probleem hieronder op. Kom je er niet
 
 **Opslaan geeft een foutmelding dat het bestand alleen-lezen is.** Gebruik **Bestand › Opslaan als** en bewaar het onder een andere naam of in een andere map.
 
-**Opslaan vraagt om een bestandsnaam, terwijl de begroting al een naam heeft.** De begroting komt uit een geïmporteerd bestand. Het programma overschrijft dat bestand nooit en vraagt om een nieuw `.ifcCalc`-bestand.
+**Opslaan vraagt om een bestandsnaam, terwijl de begroting al een naam heeft.** De begroting komt uit een geïmporteerd bestand. Het programma overschrijft dat bestand nooit en vraagt om een nieuw `.ifcx`-bestand.
 
 **Een recent bestand gaat niet open.** Het is verplaatst, hernoemd of verwijderd. Open het met **Bestand › Openen** vanaf de nieuwe plek.
 

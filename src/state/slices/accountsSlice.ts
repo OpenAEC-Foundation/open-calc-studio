@@ -120,10 +120,10 @@ export const createAccountsSlice: StateCreator<AccountsSlice> = (set, get) => ({
 
   cloudUploadCurrent: async (path?: string[], fileName?: string) => {
     const s = get() as any;
-    const { serializeProject } = await import('@/services/file/fileService');
+    const { serializeActiveDocument } = await import('@/services/file/documentSnapshot');
     const { fileContentFor, withIfcxSource } = await import('@/services/ifcx/ifcxFile');
     const source = s.documents?.find((doc: { id: string }) => doc.id === s.activeDocumentId)?.ifcxSource;
-    const content = fileContentFor('.ifcCalc', withIfcxSource(serializeProject(s.schedule, s.items, s.companyInfo, s.subSheets, s.offerte), source));
+    const content = fileContentFor('.ifcCalc', withIfcxSource(serializeActiveDocument(s), source));
     const base = (fileName?.trim() || s.schedule?.name || s.schedule?.projectName || 'begroting') as string;
     const cleanBase = `${base.replace(/\.(ifcCalc|ocs|json)$/i, '')}.ifcCalc`;
     // Mappen via "/"-prefix — werkt zodra het platform paden in namen toestaat.

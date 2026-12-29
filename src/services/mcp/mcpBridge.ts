@@ -27,6 +27,8 @@ const pickSnapshot = (s: AppStore) =>
 interface McpMutation {
   action: string;
   data: Record<string, unknown>;
+  /** The estimate the change is for. Older MCP servers and the REST API leave it out: then it is the active one. */
+  documentId?: string;
 }
 
 /**
@@ -46,7 +48,11 @@ export async function initMcpBridge(): Promise<() => void> {
     if (getCurrentWindow().label !== 'main') return () => {};
 
     const unlistenFn = await listen<McpMutation>('mcp-mutation', (event) => {
-      handleMutation(event.payload);
+      try {
+        handleMutation(event.payload);
+      } catch (e) {
+        console.warn('[MCP Bridge] Change refused:', e);
+      }
     });
     console.log('[MCP Bridge] Listening for mcp-mutation events');
 
@@ -54,14 +60,19 @@ export async function initMcpBridge(): Promise<() => void> {
     // REST API can serve live data. Debounced to a few hundred ms to batch
     // bursts of mutations.
     let pushTimer: ReturnType<typeof setTimeout> | null = null;
-    // What Rust already has. Rows and libraries are large: a list that did not
-    // change is left out, and Rust keeps the one it has (`None` in api_push_state).
+    // What Rust already has. Rows, libraries and the schedule (with its PDF drawings)
+    // are large: what did not change is left out, and Rust keeps the one it has.
+    // `null` is something else: Rust then has no value any more (ApiSnapshot::apply).
     let sent: Pick<AppStore, SnapshotField> | null = null;
+    // Rust handles calls side by side. The next push starts only when the previous
+    // one is finished, so an older state never replaces a newer one.
+    let pushing = false;
+    let pushAgain = false;
     const pushSnapshot = () => {
       const s = useAppStore.getState();
       const unchanged = (key: SnapshotField) => sent !== null && sent[key] === s[key];
-      const payload = {
-        schedule: s.schedule,
+      const changes = {
+        schedule: unchanged('schedule') ? undefined : s.schedule,
         items: unchanged('items') ? undefined : s.items,
         companyInfo: s.companyInfo,
         subSheets: unchanged('subSheets') ? undefined : s.subSheets ?? [],
@@ -76,10 +87,17 @@ export async function initMcpBridge(): Promise<() => void> {
         staartBreakdown: null,
       };
       sent = pickSnapshot(s);
-      invoke('api_push_state', payload).catch((e) => {
+      pushing = true;
+      invoke('api_push_state', { changes }).catch((e) => {
         // Rust may have missed this one: send everything the next time.
         sent = null;
         console.warn('[MCP Bridge] api_push_state failed:', e);
+      }).finally(() => {
+        pushing = false;
+        if (pushAgain) {
+          pushAgain = false;
+          pushSnapshot();
+        }
       });
     };
     const schedulePush = (state: AppStore, previous: AppStore) => {
@@ -87,7 +105,8 @@ export async function initMcpBridge(): Promise<() => void> {
       if (pushTimer || SNAPSHOT_FIELDS.every((key) => state[key] === previous[key])) return;
       pushTimer = setTimeout(() => {
         pushTimer = null;
-        pushSnapshot();
+        if (pushing) pushAgain = true;
+        else pushSnapshot();
       }, 200);
     };
     // Push once on init
@@ -99,6 +118,7 @@ export async function initMcpBridge(): Promise<() => void> {
       unlistenFn();
       unsubscribe();
       if (pushTimer) clearTimeout(pushTimer);
+      pushAgain = false;
     };
   } catch (e) {
     // Not running in Tauri (e.g. browser dev mode)
@@ -121,6 +141,37 @@ const ITEM_MUTATIES: Record<string, string> = {
   outdent_item: 'Assistent: uitspringen',
 };
 
+/** The rows of each estimate as MCP last sent them. MCP sends all rows back, so these show whether the user changed any since. */
+const rowsAtMcp = new Map<string, CostItem[]>();
+
+const sameRows = (a: CostItem[] | undefined, b: CostItem[]): boolean => {
+  // Folding a row changes nothing in the estimate.
+  const text = (rows: CostItem[] | undefined) => JSON.stringify(rows, (key, value) => (key === 'isCollapsed' ? undefined : value));
+  return a === b || text(a) === text(b);
+};
+
+/** A change for one estimate. Throws when it would end up in another one, or replace what the user did meanwhile. */
+function mutateDocument(mutation: McpMutation, documentId: string) {
+  const { action } = mutation;
+  if (action !== 'open_budget') {
+    const store = useAppStore.getState();
+    const doc = store.documents.find((d) => d.id === documentId);
+    if (!doc) {
+      rowsAtMcp.delete(documentId);
+      throw Error('This estimate is no longer open in the app, so nothing was changed. save_budget still saves the copy in MCP; open_budget opens a file in the app again.');
+    }
+    if (store.activeDocumentId !== documentId) throw Error(`"${doc.fileName}" is not the tab in front in the app, so nothing was changed. Bring it to the front (switch_document with id ${documentId}) and try again.`);
+    if (!sameRows(rowsAtMcp.get(documentId), store.items)) {
+      if (action in ITEM_MUTATIES) throw Error(`The rows of "${doc.fileName}" were changed in the app since MCP opened them, so nothing was changed. Save the estimate in the app and open that file again with open_budget, or use the app_* tools.`);
+      // Not about the rows: allowed, but MCP still does not have the rows of the user.
+      handleMutation(mutation);
+      return;
+    }
+  }
+  handleMutation(mutation);
+  rowsAtMcp.set(documentId, useAppStore.getState().items);
+}
+
 function handleMutation(mutation: McpMutation) {
   const { action, data } = mutation;
   const store = useAppStore.getState();
@@ -138,6 +189,13 @@ function handleMutation(mutation: McpMutation) {
         const { invoke } = await import('@tauri-apps/api/core');
         let result: Record<string, unknown>;
         try {
+          if (data.action === 'mcp.mutate') {
+            const mutation = data.params as McpMutation;
+            if (mutation.documentId) mutateDocument(mutation, mutation.documentId);
+            else handleMutation(mutation);
+            await invoke('api_export_result', { requestId: data.requestId, result: { success: true, result: null } });
+            return;
+          }
           const { executeDesktopCommand } = await import('./desktopCommand');
           result = { success: true, result: await executeDesktopCommand(String(data.action), (data.params ?? {}) as Record<string, unknown>) };
         } catch (e) { result = { success: false, error: e instanceof Error ? e.message : String(e) }; }
@@ -160,9 +218,11 @@ function handleMutation(mutation: McpMutation) {
       {
         const fileName = (data.fileName as string) || (data.schedule as any)?.name || 'MCP Budget';
         const filePath = (data.filePath as string) || undefined;
+        // The id MCP names in its later changes for this estimate.
+        const own = mutation.documentId ? { id: mutation.documentId } : {};
         // A budget with its own schedule is a file, not a new estimate: it
         // keeps its own country, currency and tax rows (issue #115).
-        store.addDocument({ fileName, filePath, schedule: data.schedule ? { ...createDefaultSchedule(), ...(data.schedule as Partial<CostSchedule>) } : mcpSchedule() });
+        store.addDocument({ ...own, fileName, filePath, schedule: data.schedule ? { ...createDefaultSchedule(), ...(data.schedule as Partial<CostSchedule>) } : mcpSchedule() });
         if (Array.isArray(data.items)) {
           store.setItems(data.items as CostItem[]);
         }
@@ -219,11 +279,8 @@ function handleMutation(mutation: McpMutation) {
       // Apply provided fields
       const fields = ['description', 'code', 'unit', 'quantity', 'normUnitPrice',
         'normQuantity', 'normFactor', 'normDivisor', 'resourceType', 'tariefGroep', 'labourRate'] as const;
-      for (const field of fields) {
-        if (data[field] !== undefined && data[field] !== null) {
-          store.updateItem(newId, field, data[field] as string | number);
-        }
-      }
+      store.updateItems(fields.filter((field) => data[field] !== undefined && data[field] !== null)
+        .map((field) => ({ id: newId, field, value: data[field] as string | number })));
       break;
     }
 
@@ -271,11 +328,8 @@ function handleMutation(mutation: McpMutation) {
     // ── Spreadsheet (sub-sheet) actions ──
     case 'add_sheet': {
       const name = (data.name as string) ?? undefined;
-      const id = store.addSubSheet(name);
-      // If MCP supplied an explicit id, store doesn't know about it — but the
-      // Zustand store generated its own. We accept that authoritative state
-      // here lives in the UI; MCP shadow id is used only for its own bookkeeping.
-      console.log(`[MCP Bridge] add_sheet -> UI id ${id}`);
+      // The id MCP returned to its client: set_cell, rename_sheet and remove_sheet use it.
+      store.addSubSheet(name, typeof data.id === 'string' ? data.id : undefined);
       break;
     }
 
@@ -423,7 +477,8 @@ function handleMutation(mutation: McpMutation) {
     case 'add_document': {
       const fileName = (data.fileName as string) ?? 'Nieuwe begroting';
       const filePath = (data.filePath as string | null) ?? null;
-      store.addDocument({ fileName, filePath });
+      // The id MCP returned to its client: switch_document and remove_document use it.
+      store.addDocument({ ...(typeof data.id === 'string' ? { id: data.id } : {}), fileName, filePath });
       break;
     }
 

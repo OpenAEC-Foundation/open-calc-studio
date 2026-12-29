@@ -13,7 +13,7 @@ If you made a planning in Open Planner Studio, you can open it here as an estima
 2. Here, choose **File › Open** and pick that file. **File › Import › From IFC file** works too.
 3. Read the **Import notices** window: it says what was read and what was not.
 
-The planning opens as a new estimate. An estimate you had open stays as it was.
+The planning opens as a new estimate, with the markup rows at 0% and the VAT of your country. An estimate you had open stays as it was.
 
 ## What comes over from the planning
 
@@ -36,7 +36,7 @@ A planning says how long work takes, not how much you build. So add yourself:
 
 - the quantities of the work, such as m² or m³;
 - material prices;
-- markups and VAT, in [Hours and markups](help:hours-and-markups).
+- the markup percentages, in [Hours and markups](help:hours-and-markups). They are at 0%, so the total excluding VAT is the same as in the planning. Check the VAT there too.
 
 Relations between tasks, calendars, constraints, baselines and progress do not come over. If the planning already has progress, the hours are the planned hours of the whole task.
 

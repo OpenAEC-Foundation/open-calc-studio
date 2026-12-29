@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { GridColumn } from '@/types/costModel';
 import { useAppStore } from '@/state/appStore';
 import type { GridView } from '@/state/slices/uiSlice';
-import { hiddenByQuantityToggle, isColumnHideable, isColumnHidden } from './gridConstants';
+import { columnWidthKey, hiddenByQuantityToggle, isColumnHideable, isColumnHidden } from './gridConstants';
 import { columnHelpTarget } from '@/help/columnHelp';
 import { requestHelp } from '@/help/helpNavigation';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
@@ -30,6 +30,8 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
   const country = useAppStore((s) => s.schedule.country);
   const setColumnHidden = useAppStore((s) => s.setColumnHidden);
   const showAllColumns = useAppStore((s) => s.showAllColumns);
+  const resetColumnWidths = useAppStore((s) => s.resetColumnWidths);
+  const anyResized = useAppStore((s) => Object.keys(s.columnWidths).some((key) => key.startsWith(columnWidthKey(gridView, ''))));
   // De lintknop Hoeveelheid verbergt dezelfde kolom langs een andere weg; het menu toont en herstelt beide.
   const showHoeveelheid = useAppStore((s) => s.showHoeveelheid);
   const toggleHoeveelheid = useAppStore((s) => s.toggleHoeveelheid);
@@ -144,6 +146,14 @@ export const ColumnHeaderMenu: React.FC<Props> = ({ x, y, column, columns, selec
         }}
       >
         <span>{t('columnMenu.showAll')}</span>
+      </button>
+      <button
+        className="grid-context-menu-item"
+        role="menuitem"
+        disabled={!anyResized}
+        onClick={() => { resetColumnWidths(gridView); onClose(); }}
+      >
+        <span>{t('columnMenu.resetWidths')}</span>
       </button>
     </div>
   );

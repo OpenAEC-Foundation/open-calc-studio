@@ -4,13 +4,18 @@ import { runCommand } from '@/commands/buttons';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { isFooterRow } from '@/services/grid/gridRows';
+import { variantItems } from '@/services/grid/variantScope';
 import { canHaveMeasurementLines, hasMeasurementLines } from '@/services/measurement/measurementLines';
 import { MEASUREMENT_VIEWS } from './MeasurementLinesBlock';
+import { measurementClip } from '@/services/measurement/measurementClipboard';
+import { pasteMeasurementClip } from '@/services/measurement/measurementPaste';
 import { reducedRateUnavailable } from '@/services/project/projectCountry';
 import { countryName } from '@/utils/countries';
 import { assignBranch } from '@/services/grid/branchAssignment';
 import { formatNumberForEdit } from '@/utils/formatting';
+import { confirmThen } from '@/utils/confirmDialog';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
+import { makeContractWork, orderChoice, orderForItem } from '@/components/execution/orderActions';
 
 interface Props {
   x: number;
@@ -20,9 +25,10 @@ interface Props {
   onClose: () => void;
   onExcelLink?: (item: import('@/types/costModel').CostItem) => void;
   onQuantityLink?: (item: import('@/types/costModel').CostItem) => void;
+  onSaveRecipe?: (item: import('@/types/costModel').CostItem) => void;
 }
 
-export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClose, onExcelLink, onQuantityLink }) => {
+export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClose, onExcelLink, onQuantityLink, onSaveRecipe }) => {
   const { t, i18n } = useTranslation();
   const menuRef = useRef<HTMLDivElement>(null);
   const {
@@ -119,16 +125,18 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
 
   // Een nieuwe regel komt in het hoofdstuk zelf, anders naast deze rij. Een post
   // op het hoogste niveau krijgt hem erin: een regel hoort daar niet los. Bij een subtotaal komt hij achteraan in het hoofdstuk.
-  const insertsInside = item.rowType === 'chapter' || !item.parentId;
-  const insertParentId = insertsInside ? item.id : item.parentId!;
-  const newRegel = { rows: [{ kind: 'resource' }], parentId: insertParentId };
+  // In een andere rij op het hoogste niveau (tekst, witregel) past niets: daarnaast komt een post. De staart heeft zijn eigen plek.
+  const insertsInside = item.rowType === 'chapter' || (!item.parentId && (item.rowType === 'begrotingspost' || item.rowType === 'bewakingspost'));
+  const insertParentId = insertsInside ? item.id : item.parentId;
+  const canInsert = !!insertParentId || !item.rowType.startsWith('staart_');
+  const newRow = insertParentId ? { rows: [{ kind: 'resource' }], parentId: insertParentId } : { rows: [{ kind: 'item' }] };
 
   const handleInsertAbove = () => {
     // In een hoofdstuk: als eerste kind. Anders direct boven deze rij (knownbug 31).
     const first = insertsInside ? items.find((i) => i.parentId === item.id && !i.rowType.startsWith('staart_')) : isFooter ? undefined : item;
-    run('row.add', { ...newRegel, ...(first ? { beforeId: first.id } : {}) }, t('insertRowAbove'));
+    run('row.add', { ...newRow, ...(first ? { beforeId: first.id } : {}) }, t('insertRowAbove'));
   };
-  const handleInsertBelow = () => run('row.add', { ...newRegel, ...(insertsInside || isFooter ? {} : { afterId: item.id }) }, t('insertRowBelow'));
+  const handleInsertBelow = () => run('row.add', { ...newRow, ...(insertsInside || isFooter ? {} : { afterId: item.id }) }, t('insertRowBelow'));
 
   const handleDelete = () => runOnRows('row.remove', t('delete'));
 
@@ -159,22 +167,17 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
   const hasExcelLink = !!item.excelLink;
 
   // Een koppeling vervangt de meetregels (#96): eerst vragen.
-  const linkMayReplaceLines = () =>
-    !item.measurementLines?.length || window.confirm(t('grid:measurement.linkReplacesConfirm'));
+  const startLink = (open: typeof onExcelLink) => confirmThen(
+    !!item.measurementLines?.length && t('grid:measurement.linkReplacesConfirm'),
+    () => { open?.(item); onClose(); },
+    onClose,
+  );
 
-  const handleExcelLink = () => {
-    if (!linkMayReplaceLines()) { onClose(); return; }
-    if (onExcelLink) onExcelLink(item);
-    onClose();
-  };
+  const handleExcelLink = () => startLink(onExcelLink);
 
   const handleRemoveExcelLink = () => run('quantity.unlink', { rowId: item.id }, t('grid:contextMenu.removeExcelLink'));
 
-  const handleQuantityLink = () => {
-    if (!linkMayReplaceLines()) { onClose(); return; }
-    if (onQuantityLink) onQuantityLink(item);
-    onClose();
-  };
+  const handleQuantityLink = () => startLink(onQuantityLink);
 
   const handleRemoveQuantityLink = () => run('quantity.unlink', { rowId: item.id }, t('grid:contextMenu.removeQuantityLink'));
 
@@ -184,15 +187,26 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
   // als aantal, zodat het totaal niet verspringt. Een gekoppelde hoeveelheid
   // (Excel, PDF, IFC) verliest die koppeling: eerst vragen.
   const measurementsHere = MEASUREMENT_VIEWS.has(gridView) && canHaveMeasurementLines(item);
-  const handleAddMeasurementLines = () => {
-    if ((item.excelLink || item.quantityLink) && !window.confirm(t('grid:measurement.dropLinkConfirm'))) { onClose(); return; }
+  const handleAddMeasurementLines = () => confirmThen(!!(item.excelLink || item.quantityLink) && t('grid:measurement.dropLinkConfirm'), () => {
     const qty = item.quantity ?? 0;
     run('row.setMeasurementLines', { id: item.id, lines: [qty !== 0 ? { count: qty } : {}] }, t('grid:undo.measurementLines'));
     if (item.isCollapsed) void runCommand('row.setCollapsed', { id: item.id, on: false });
-  };
-  const handleRemoveMeasurementLines = () => {
-    if (!window.confirm(t('grid:measurement.removeConfirm'))) return;
-    run('row.setMeasurementLines', { id: item.id, lines: [] }, t('grid:undo.measurementLines'));
+  }, onClose);
+  const handleRemoveMeasurementLines = () => confirmThen(t('grid:measurement.removeConfirm'),
+    () => run('row.setMeasurementLines', { id: item.id, lines: [] }, t('grid:undo.measurementLines')));
+
+  // Een post met regels bewaren als eigen recept (#233); regels mogen ook onder een bewakingspost staan.
+  const canSaveRecipe = !!onSaveRecipe && !hasMultipleSelected && item.rowType === 'begrotingspost' && (() => {
+    const active = variantItems(items, schedule);
+    const parents = new Set([item.id, ...active.filter((row) => row.parentId === item.id).map((row) => row.id)]);
+    return active.some((line) => line.rowType === 'regel' && !!line.parentId && parents.has(line.parentId));
+  })();
+
+  // Gekopieerde meetregels (#161) achteraan bij deze post.
+  const handlePasteMeasurementLines = () => {
+    onClose();
+    confirmThen(!!(item.excelLink || item.quantityLink) && t('grid:measurement.dropLinkConfirm'),
+      () => { pasteMeasurementClip(item.id, t('grid:measurement.pasteLinesUndo')); });
   };
 
   // Btw-tarief per onderdeel: hoofdstukken, posten en regels. Kinderen erven
@@ -231,15 +245,22 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     ? t('grid:staart.noReducedRate', { country: countryName(noReducedRate.country, i18n.language), name: noReducedRate.name, rate: formatNumberForEdit(noReducedRate.rate) })
     : undefined;
 
+  // Variation orders of the execution (#46): a row that came after the contract as extra work, or back to a line like any other; work of the contract dropped.
+  const choice = hasMultipleSelected ? null : orderChoice(item.id);
+
   const menuItems = [
-    { label: t('insertRowAbove'), action: handleInsertAbove },
-    { label: t('insertRowBelow'), action: handleInsertBelow },
+    { label: t('insertRowAbove'), action: handleInsertAbove, disabled: !canInsert },
+    { label: t('insertRowBelow'), action: handleInsertBelow, disabled: !canInsert },
     { label: '-' },
     { label: deleteLabel, action: handleDelete },
     { label: '-' },
     { label: copyLabel, action: handleCopy, shortcut: 'Ctrl+C' },
     { label: t('grid:contextMenu.copyToExcel'), action: handleCopyToExcel },
     { label: t('paste'), action: handlePaste, disabled: clipboardItems.length === 0, shortcut: 'Ctrl+V' },
+    ...(canSaveRecipe ? [
+      { label: '-' },
+      { label: `${t('dialogs:saveRecipe.title')}…`, action: () => { onSaveRecipe?.(item); onClose(); } },
+    ] : []),
     { label: '-' },
     { label: t('indent'), action: handleIndent },
     { label: t('outdent'), action: handleOutdent },
@@ -262,6 +283,13 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
       hasMeasurementLines(item)
         ? { label: t('grid:measurement.removeLines'), action: handleRemoveMeasurementLines }
         : { label: t('grid:measurement.addLines'), action: handleAddMeasurementLines },
+      ...(measurementClip() ? [{ label: t('grid:measurement.pasteLines'), action: handlePasteMeasurementLines }] : []),
+    ] : []),
+    ...(choice ? [
+      { label: '-' },
+      choice === 'new' || choice === 'contract'
+        ? { label: t(choice === 'new' ? 'execution.rowAsExtra' : 'execution.dropRow'), action: () => { orderForItem(item.id, choice === 'contract'); onClose(); } }
+        : { label: t('execution.makeContractWork'), action: () => { onClose(); makeContractWork(item.id); }, disabled: choice.locked, title: choice.locked ? t('execution.makeContractWorkLocked') : undefined },
     ] : []),
     ...(canSetBtw ? [
       { label: '-' },

@@ -102,20 +102,7 @@ export async function installFromJsFile(): Promise<InstallResult> {
         // Try to extract manifest from a comment block or use defaults
         const manifest = extractManifestFromCode(mainCode, file.name);
 
-        await saveExtensionToDb({
-          id: manifest.id,
-          manifest,
-          mainCode,
-          enabled: true,
-        });
-
-        const installed: InstalledExtension = {
-          id: manifest.id,
-          manifest,
-          status: 'disabled',
-        };
-        useAppStore.getState().registerExtension(installed);
-        await enableExtension(manifest.id);
+        await storeAndEnable(manifest, mainCode);
 
         resolve({ ok: true });
       } catch (err) {
@@ -125,6 +112,24 @@ export async function installFromJsFile(): Promise<InstallResult> {
     };
     input.click();
   });
+}
+
+/** Store the code and run it. A version that is still running stops first, otherwise it would keep running. */
+async function storeAndEnable(manifest: ExtensionManifest, mainCode: string): Promise<void> {
+  const { id } = manifest;
+  const wasActive = getActivePlugins().has(id);
+  try {
+    if (wasActive) await disableExtension(id);
+    await saveExtensionToDb({ id, manifest, mainCode, enabled: true });
+  } catch (err) {
+    // Nothing was replaced: the version that was running goes on.
+    if (wasActive) await enableExtension(id);
+    throw err;
+  }
+
+  const installed: InstalledExtension = { id, manifest, status: 'disabled' };
+  useAppStore.getState().registerExtension(installed);
+  await enableExtension(id);
 }
 
 function extractManifestFromCode(code: string, fileName: string): ExtensionManifest {
@@ -188,25 +193,7 @@ async function installFromZipBlob(blob: Blob, overrideId?: string): Promise<Inst
     const { manifest, mainCode } = readExtensionZipEntries(await parseZipEntries(arrayBuffer));
     const id = overrideId || manifest.id;
 
-    // Check if already installed — disable first
-    if (getActivePlugins().has(id)) {
-      await disableExtension(id);
-    }
-
-    await saveExtensionToDb({
-      id,
-      manifest: { ...manifest, id },
-      mainCode,
-      enabled: true,
-    });
-
-    const installed: InstalledExtension = {
-      id,
-      manifest: { ...manifest, id },
-      status: 'disabled',
-    };
-    useAppStore.getState().registerExtension(installed);
-    await enableExtension(id);
+    await storeAndEnable({ ...manifest, id }, mainCode);
 
     return { ok: true };
   } catch (err) {

@@ -3,9 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { formatCurrency, formatNumber } from '@/utils/formatting';
 import { isFooterRow } from '@/services/grid/gridRows';
+import { regelParts } from '@/services/calculation/regelParts';
+import { useVariantItems } from '@/hooks/useVariantItems';
 import { formatUnit } from '@/i18n/formatUnit';
 import { BranchTreeEditor } from './BranchTreeEditor';
-import type { FieldChange } from '@/types/costModel';
+import type { CostItem, FieldChange } from '@/types/costModel';
 import './panels.css';
 import { QuantityOriginCard } from '@/components/common/QuantityOriginCard';
 import { PriceOriginCard } from '@/components/common/PriceOriginCard';
@@ -118,7 +120,10 @@ export const PropertiesPanel: React.FC = () => {
   // geselecteerde grid-rij. De rij-index alleen als fallback (bv. vlak na
   // laden), en dan via de gerenderde rijenlijst — een index in
   // getVisibleItems() wijst een ander item aan zodra er footerrijen zijn.
-  const fromId = activeItemId ? items.find((i) => i.id === activeItemId) : undefined;
+  // Eerst uit de gekozen variant: dan is het totaal dat van het raster (#277).
+  const scopedItems = useVariantItems();
+  const isActive = (i: CostItem) => i.id === activeItemId;
+  const fromId = activeItemId ? scopedItems.find(isActive) ?? items.find(isActive) : undefined;
   const rowItem = fromId ? undefined : getGridRows()[activeRow];
   const item = fromId ?? (rowItem && !isFooterRow(rowItem.id) ? rowItem : undefined);
   // Notities: één undo-stap per bewerking, vastgelegd bij de eerste wijziging
@@ -185,7 +190,8 @@ export const PropertiesPanel: React.FC = () => {
           <div style={{ marginBottom: 8, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
             <div>
               <div className="prop-label">{t('unitPrice')}</div>
-              <div className="prop-value">{formatCurrency(item.unitPrice)}</div>
+              {/* Bij een regel bewaart `unitPrice` het regelbedrag, niet de prijs per eenheid. */}
+              <div className="prop-value">{formatCurrency(item.rowType === 'regel' ? regelParts(item).costPerUnit : item.unitPrice)}</div>
             </div>
             <div>
               <div className="prop-label">{t('total')}</div>

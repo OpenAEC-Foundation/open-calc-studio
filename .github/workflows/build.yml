@@ -31,7 +31,7 @@ jobs:
       # src/test/knownbugsMcpServer176 starts mcp-server via tsx; it needs mcp-server's own packages.
       - run: npm --prefix mcp-server ci
       - run: npx tsc --noEmit
-      - run: npm test -- --maxWorkers=2 --testTimeout=20000
+      - run: npm test -- --maxWorkers="$(nproc)" --testTimeout=20000
       - run: npm run test:platform
       - run: npm run version:check
       - run: npm run test:version
@@ -52,15 +52,11 @@ jobs:
       - run: npm run build
 
   # ── 1b. Inbouwpakket (@openaec/open-calc-studio) ────────────
-  # Bouwt de React-component/bibliotheek als npm-pakket bij elke push; op een
-  # tag gaat de .tgz mee als release-asset en, als er een NPM_TOKEN-secret is,
-  # naar npm.
+  # Bouwt de React-component/bibliotheek als npm-pakket bij elke push, naast de
+  # check; op een tag gaat de .tgz mee als release-asset.
   embed:
     name: Embed package
-    needs: check
     runs-on: ubuntu-latest
-    env:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -81,11 +77,28 @@ jobs:
           name: open-calc-studio-embed
           path: release-embed/*.tgz
           retention-days: 14
+
+  # Naar npm: alleen op een tag, met een NPM_TOKEN-secret en na de check.
+  publish-npm:
+    name: Publish to npm
+    needs: [check, embed]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.18.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: open-calc-studio-embed
+          path: release-embed
       - name: Publish to npm
-        if: startsWith(github.ref, 'refs/tags/v') && env.NPM_TOKEN != ''
+        if: env.NPM_TOKEN != ''
         run: |
           echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
-          cd packages/embed && npm publish --access public
+          npm publish ./release-embed/*.tgz --access public
 
   # Signed installers for tagged releases and manual test runs.
   build:
@@ -98,8 +111,20 @@ jobs:
     uses: ./.github/workflows/desktop-builds.yml
     secrets: inherit
 
+  # Pushes and PRs: builds and tests only, so it does not wait for the check.
   platform:
+    if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/platform-builds.yml
+
+  # On a tag the same workflow also pushes the API image, so after the check.
+  platform-release:
     needs: check
+    if: startsWith(github.ref, 'refs/tags/v')
     permissions:
       contents: read
       packages: write
@@ -121,10 +146,10 @@ jobs:
   # ── 3. Publish release (only on tag push) ───────────────────
   publish:
     name: Publish Release
-    needs: [build, embed, platform, desktop-container]
+    needs: [check, build, embed, publish-npm, platform-release, desktop-container]
     # A manual test build never creates a release. Only verified, successful
     # platform builds may enter the draft release.
-    if: startsWith(github.ref, 'refs/tags/v') && needs.build.result == 'success' && needs.embed.result == 'success' && needs.platform.result == 'success' && needs.desktop-container.result == 'success'
+    if: startsWith(github.ref, 'refs/tags/v') && needs.check.result == 'success' && needs.build.result == 'success' && needs.embed.result == 'success' && needs.publish-npm.result == 'success' && needs.platform-release.result == 'success' && needs.desktop-container.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write

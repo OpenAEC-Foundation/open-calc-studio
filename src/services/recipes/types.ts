@@ -65,6 +65,13 @@ export interface RecipeComponent {
   labour?: RecipeLabour;
   /** Het onderdeel doet alleen mee als deze formule waar is. */
   condition?: string;
+  /**
+   * De hoeveelheid is recht evenredig met `outputQuantity` (0,6 m² per m¹). In
+   * de begroting volgt de regel dan het aantal van zijn post. Niet zetten bij
+   * een vaste hoeveelheid of bij afronden op hele stuks: vermenigvuldigen
+   * klopt daar niet.
+   */
+  followsOutput?: boolean;
 }
 
 export interface RecipeConstraint {

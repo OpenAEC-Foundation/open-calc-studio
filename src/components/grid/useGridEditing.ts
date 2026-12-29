@@ -16,7 +16,8 @@ import { resourceTypeLabel } from './resourceTypeLabel';
 import { askTariefChoice } from './TariefChoiceDialog';
 import { formatPerUnitPlain, hasNormDivisor, normDivisor, perUnitNorm } from '@/services/grid/perUnit';
 import { priceIsHourlyRate, regelHourlyRate } from '@/services/calculation/regelParts';
-import { askHourLine, convertToHourLine, withHourLineEdit } from './hourLineChoice';
+import { convertToHourLine, hourLineChange, withHourLineEdit } from './hourLineChoice';
+import { confirmThen } from '@/utils/confirmDialog';
 
 /**
  * Tariefgroep op een verbruiksregel (norm = kg per m²): eerst vragen wat je
@@ -92,7 +93,13 @@ export function useGridEditing() {
   const columns = getColumnsForView(gridView, !!schedule.branchesEnabled);
 
   const commitEdit = useCallback(
-    (item: CostItem, colIndex: number, value: string) => {
+    function commit(item: CostItem, colIndex: number, value: string, confirmed = false): void {
+      // Per wijziging is er hoogstens één vraag. Na OK (in de desktop-app pas later) gaat
+      // dezelfde wijziging opnieuw door deze functie, dan zonder te vragen.
+      const askFirst = (question: string) => {
+        if (!confirmed) confirmThen(question, () => commit(item, colIndex, value, true));
+        return !confirmed;
+      };
       const col = columns[colIndex];
       if (!col || !col.editable) return;
 
@@ -147,7 +154,7 @@ export function useGridEditing() {
         if (sameQuantity(typed, item.quantity)) return;
         // De som van de regels intypen past de hoeveelheid aan en houdt de regels.
         if (!quantityMatchesLines({ quantity: typed, measurementLines: item.measurementLines }, measurementDecimalsOf(schedule))
-          && !window.confirm(i18next.t('grid:measurement.replaceConfirm'))) return;
+          && askFirst(i18next.t('grid:measurement.replaceConfirm'))) return;
       }
 
       // Tariefgroep op een verbruiksregel: de norm zou ongemerkt uren worden.
@@ -178,7 +185,7 @@ export function useGridEditing() {
         const shown = perUnitNorm(item);
         if (typed != null && shown != null && Math.abs(typed - shown) < 1e-9) return;
         // Leegmaken hoeft geen vraag: zonder norm doet de deler niets.
-        if (typed != null && item.normQuantity && !window.confirm(i18next.t('grid:perUnit.dropDivisor', {
+        if (typed != null && item.normQuantity && askFirst(i18next.t('grid:perUnit.dropDivisor', {
           norm: formatPerUnitPlain(item.normQuantity),
           cap: formatPerUnitPlain(normDivisor(item)),
           shown: formatPerUnitPlain(shown),
@@ -219,8 +226,8 @@ export function useGridEditing() {
       // UI-2: wordt de regel arbeid in uren met een uurloon maar zonder Per
       // eenheid, in welke volgorde je ook kiest, dan is dat 1 uur per uur en
       // wordt het uurloon de prijs (#173). Een oude prijs vervalt: eerst vragen.
-      const hourLine = gridView === 'wpcalc' ? askHourLine(item, withHourLineEdit(item, col.type, value), schedule) : 'none';
-      if (hourLine === 'cancel') return;
+      const hourLine = gridView === 'wpcalc' ? hourLineChange(item, withHourLineEdit(item, col.type, value), schedule) : undefined;
+      if (hourLine?.question && askFirst(hourLine.question)) return;
 
       pushHistory(items, i18next.t('grid:undo.editCell', { column: col.key }));
 
@@ -279,7 +286,7 @@ export function useGridEditing() {
           break;
       }
 
-      if (hourLine === 'convert') convertToHourLine(item.id);
+      if (hourLine?.convert) convertToHourLine(item.id);
     },
     [columns, updateItem, pushHistory, items, gridView, prorateUrenForChapter, schedule]
   );

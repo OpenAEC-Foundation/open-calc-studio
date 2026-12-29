@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { companyDefaultsOf, type CompanyDefaults } from '@/services/company/companyDetails';
+import type { CompanyDefaults } from '@/services/company/companyDetails';
 import './CompanyFields.css';
 
 /**
@@ -42,6 +42,3 @@ export function CompanyFields({ value, onChange, autoFocus }: {
     </div>
   );
 }
-
-/** The fields of a company as the form edits them (postcode apart, also for an old file). */
-export const companyFormValue = companyDefaultsOf;

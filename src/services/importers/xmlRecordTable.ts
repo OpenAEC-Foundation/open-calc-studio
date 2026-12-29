@@ -77,12 +77,23 @@ function headersFor(keys: string[]): string[] {
   return keys.map(k => ((count.get(last(k)) ?? 0) > 1 ? k : last(k)).replace(/^@/, ''));
 }
 
+/** Recognising a file and reading it follow each other directly: parse a large list once. Not kept after that. */
+let lastTable: { xml: string; table: Omit<TabularData, 'sourceName'> | null } | undefined;
+
 /**
  * The repeating element of `xml` as a table, or null when the file has no
  * element that repeats with at least two values (then it is not a list).
  * Throws on XML that cannot be parsed.
  */
 export function xmlRecordTable(xml: string, sourceName: string): TabularData | null {
+  if (lastTable?.xml !== xml) {
+    lastTable = { xml, table: readRecordTable(xml) };
+    queueMicrotask(() => { lastTable = undefined; });
+  }
+  return lastTable.table && { ...lastTable.table, sourceName };
+}
+
+function readRecordTable(xml: string): Omit<TabularData, 'sourceName'> | null {
   const root = parseXml(xml).documentElement;
   let best: { rows: Map<string, string>[]; keys: string[]; score: number } | null = null;
   for (const group of repeatingGroups(root)) {
@@ -99,5 +110,5 @@ export function xmlRecordTable(xml: string, sourceName: string): TabularData | n
   }
   if (!best) return null;
   const { rows, keys } = best;
-  return { headers: headersFor(keys), rows: rows.map(row => keys.map(k => row.get(k) ?? '')), sourceName };
+  return { headers: headersFor(keys), rows: rows.map(row => keys.map(k => row.get(k) ?? '')) };
 }

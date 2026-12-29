@@ -7,13 +7,14 @@ import { useAppStore } from '@/state/appStore';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { generateIfcGuid } from '@/services/ifc/ifcHelpers';
 import {
-  compareRecipeVariants, evaluateRecipe, listRecipes, recipeEstimateItems, recipePlacementFor,
+  compareRecipeVariants, evaluateRecipe, listRecipes, recipeEstimateItems, recipePlacementFor, recipeVariantParent,
   type CostRecipe, type RecipeContext, type RecipeParameter, type RecipeVariantInput,
 } from '@/services/recipes';
 import { loadOwnRecipes, parseRecipeFile, recipeFileText, removeOwnRecipe, saveOwnRecipe } from '@/services/recipes/ownRecipes';
 import { useMoney } from '@/hooks/useMoney';
 import { formatUnit } from '@/i18n/formatUnit';
 import { formatDecimals, getNumberLocale } from '@/utils/formatting';
+import { confirmThen } from '@/utils/confirmDialog';
 import { formatInputNumber, parseLocaleNumber, usesDecimalComma } from '@/utils/numberInput';
 import { resourceTypeLabel } from '@/components/grid/resourceTypeLabel';
 import { isTauriEnvironment } from '@/services/file/nativeFileService';
@@ -112,6 +113,13 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
     setVariants((list) => [...list.filter((v) => v.name !== name), { name, parameters }]);
   };
 
+  const placementNow = () => {
+    const state = useAppStore.getState();
+    // De cursor kan op een rij staan zonder dat die als actieve post is vastgelegd.
+    const activeId = state.activeItemId ?? state.getGridRows()[state.activeRow]?.id ?? null;
+    return recipePlacementFor(state.items, activeId);
+  };
+
   /**
    * Zet één of meer doorgerekende recepten als post met regels in de begroting: één ongedaan-stap.
    * `before`: de varianten vóór deze stap, als de stap varianten heeft gemaakt; ongedaan maken zet die terug.
@@ -122,9 +130,7 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
     before?: { branches: NonNullable<typeof schedule.branches> | null; branchesEnabled: boolean },
   ) => {
     const state = useAppStore.getState();
-    // De cursor kan op een rij staan zonder dat die als actieve post is vastgelegd.
-    const activeId = state.activeItemId ?? state.getGridRows()[state.activeRow]?.id ?? null;
-    const placement = recipePlacementFor(state.items, activeId);
+    const placement = placementNow();
     const rows = entries.flatMap((entry) => recipeEstimateItems(
       entry.evaluation,
       { ...placement, description: entry.description, branchId: entry.branchId },
@@ -153,10 +159,11 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
       branchesEnabled: state.schedule.branchesEnabled === true,
     };
     if (!state.schedule.branchesEnabled) state.toggleBranchesEnabled();
+    const parentVariant = recipeVariantParent(state.items, placementNow().parentId);
     const entries = valid.map((v) => ({
       evaluation: v.evaluation,
       description: `${recipe.name}: ${v.name}`,
-      branchId: useAppStore.getState().addBranch(v.name, null),
+      branchId: useAppStore.getState().addBranch(v.name, parentVariant),
     }));
     place(entries, t('dialogs:costRecipe.undoInsertVariants', { name: recipe.name, count: entries.length }), before);
   };
@@ -166,7 +173,12 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
     const result = parseRecipeFile(await file.text());
     setImportErrors(result.errors);
     if (!result.recipe) return;
-    setOwn(saveOwnRecipe(result.recipe));
+    try {
+      setOwn(saveOwnRecipe(result.recipe));
+    } catch {
+      setImportErrors([t('dialogs:saveRecipe.notStored')]);
+      return;
+    }
     select(result.recipe);
   };
 
@@ -193,11 +205,14 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
   };
 
   const remove = () => {
-    setOwn(removeOwnRecipe(recipe.id));
-    if (builtIn[0]) select(builtIn[0]);
+    confirmThen(`${t('dialogs:costRecipe.remove')}: ${recipe.name}?`, () => {
+      setOwn(removeOwnRecipe(recipe.id));
+      if (builtIn[0]) select(builtIn[0]);
+    });
   };
 
   const quantity = (value: number) => formatDecimals(value, 0, 3);
+  const priceDate = isOwn && recipe.priceDate ? new Date(`${recipe.priceDate}T00:00:00`) : null;
   const best = comparison?.variants.find((v) => v.rank === 1);
 
   return (
@@ -285,6 +300,7 @@ export default function CostRecipeDialog({ open, onClose }: CostRecipeDialogProp
                     </tr>
                   </tfoot>
                 </table>
+                {priceDate && !Number.isNaN(priceDate.getTime()) && <p className="cost-recipe-note">{t('common:workspace.pricing.date')}: {priceDate.toLocaleDateString(language)}</p>}
                 {indicative && <p className="cost-recipe-note" role="note">* {t('dialogs:costRecipe.indicative')}</p>}
                 {otherCurrency && <p className="cost-recipe-note" role="note">{t('dialogs:costRecipe.otherCurrency', { recipe: recipeCurrency, estimate: estimateCurrency })}</p>}
               </>}

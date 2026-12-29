@@ -3,16 +3,18 @@ import { createDefaultItems } from '@/data/defaultBudget';
 import { uiText } from '@/i18n/uiText';
 import { estimateTotals } from '@/services/grid/estimateTotals';
 import { addRecentFile } from '@/services/file/recentFiles';
+import { syncLinkedQuantities } from '@/services/quantity/syncLinkedQuantities';
 import { isStagartRowType, type CostItem, type DocumentTab } from '@/types/costModel';
 import { safeCurrency } from '@/utils/formatting';
-import { byId, checkFullPath, checkPath, desktop, fail, filled, store, type Handlers } from './common';
+import { byId, checkFullPath, checkPath, desktop, fail, filled, keepSelection, store, type Handlers } from './common';
 import { countedRows } from './markups';
 import { REPORT, TAB } from './screen';
+import { startFromTemplate } from './templates';
 
 const estimate = (id: string) => byId(store().documents, id, 'open estimate', 'file.list');
 
 /** The name, or the name with a number when an open estimate has it already. */
-function freeName(base: string): string {
+export function freeName(base: string): string {
   const taken = new Set(store().documents.map(doc => doc.fileName));
   let name = base;
   for (let number = 2; taken.has(name); number++) name = `${base} ${number}`;
@@ -21,9 +23,17 @@ function freeName(base: string): string {
 
 const last = <T,>(stack: T[]): T | undefined => stack[stack.length - 1];
 
-function travel(restored: CostItem[] | null, description: string) {
-  // The rates are back already; the rows are calculated with them, as the shortcut does.
+/** `step` takes the step from its list and gives the rows of then. Every undo and redo of the rows goes through here. */
+function travel(step: () => CostItem[] | null, description: string) {
+  const shown = () => store().getGridRows().map(item => item.id).join();
+  const before = shown();
+  const restored = step();
+  // The rates are back already; the rows are calculated with them.
   store().setItems(restored!);
+  // The sources of linked quantities do not go back, so an old quantity would stay.
+  syncLinkedQuantities();
+  // With the same rows on the screen a selected range still means the same rows.
+  if (shown() !== before) keepSelection();
   return { description, canUndo: store().canUndo(), canRedo: store().canRedo() };
 }
 
@@ -68,9 +78,10 @@ export const fileHandlers: Handlers = {
     estimates: store().documents.map(describe),
   }),
 
-  'file.new': ({ name }: { name?: string }) => {
+  'file.new': ({ name, templateId }: { name?: string; templateId?: string }) => {
     const id = crypto.randomUUID();
     const fileName = freeName(name?.trim() || uiText('newBudget', 'New budget'));
+    if (templateId) return startFromTemplate(templateId, fileName).then(id => ({ id, name: fileName }));
     store().addDocument({ id, filePath: null, fileName, isModified: false, items: createDefaultItems() });
     store().setSchedule({ name: fileName });
     return { id, name: fileName };
@@ -96,20 +107,20 @@ export const fileHandlers: Handlers = {
     const { activeDocumentId, documents } = store();
     if (!activeDocumentId) fail('no estimate is open. file.new opens one.');
     const { filePath, fileName } = estimate(activeDocumentId);
-    const { isNativeSavePath, saveDocumentTo, toIfcCalcPath } = await import('@/services/file/desktopFiles');
+    const { isNativeSavePath, saveDocumentTo, toSavePath } = await import('@/services/file/desktopFiles');
     const own = filePath && isNativeSavePath(filePath) ? filePath : null;
     const path = given === undefined || (own && samePath(own, given)) ? own : given;
-    if (!path) return fail(`${fileName} has no file of its own yet; give a path${filePath ? `, such as ${toIfcCalcPath(filePath, fileName)}` : ' that ends in .ifcCalc'}.`);
+    if (!path) return fail(`${fileName} has no file of its own yet; give a path${filePath ? `, such as ${toSavePath(estimate(activeDocumentId))}` : ' that ends in .ifcx'}.`);
     if (path !== own) {
       if (!isNativeSavePath(path)) fail('path has to end in .ifcCalc or .ifcx. For another format there is file.export.');
       if (documents.some(doc => doc.id !== activeDocumentId && doc.filePath && samePath(doc.filePath, path))) fail(`${path} is open in another tab.`);
       await checkPath(path, overwrite);
     }
-    await saveDocumentTo(activeDocumentId, path);
+    const { merged, changes } = await saveDocumentTo(activeDocumentId, path);
     addRecentFile(path);
     // The person may have closed it meanwhile; the file is there.
     const saved = store().documents.find(doc => doc.id === activeDocumentId);
-    return saved ? describe(saved) : { path };
+    return { ...(saved ? describe(saved) : { path }), ...(merged ? { merged } : {}), ...(changes?.length ? { changes } : {}) };
   },
 
   'file.activate': ({ id }: { id: string }) => {
@@ -138,8 +149,9 @@ export const fileHandlers: Handlers = {
   },
 
   'file.export': async ({ path, format, overwrite }: { path: string; format: string; overwrite?: boolean }) => {
-    const { activeDocumentId, items } = store();
+    const { activeDocumentId } = store();
     if (!activeDocumentId) fail('no estimate is open. file.new opens one.');
+    const items = countedRows();
     await checkPath(path, overwrite);
     if (format === 'ifc') return { path: (await desktop<{ outputPath: string }>('export.ifc', { outputPath: path })).outputPath };
     const { outputPath, warnings = [] } = await desktop<{ outputPath: string; warnings?: string[] }>('file.export',
@@ -152,11 +164,11 @@ export const fileHandlers: Handlers = {
 
   'edit.undo': () => {
     const step = last(store().undoStack) ?? fail('there is nothing to undo.');
-    return travel(store().undo(), step.description);
+    return travel(() => store().undo(), step.description);
   },
 
   'edit.redo': () => {
     const step = last(store().redoStack) ?? fail('there is nothing to do again.');
-    return travel(store().redo(), step.description);
+    return travel(() => store().redo(), step.description);
   },
 };

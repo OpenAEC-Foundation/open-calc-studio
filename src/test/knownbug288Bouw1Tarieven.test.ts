@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { buildBouw1Html } from '@/services/print/bouw1PrintService';
 import { createDefaultSchedule } from '@/data/defaultBudget';
 import { useAppStore } from '@/state/appStore';
+import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
 import type { CostItem, CostSchedule } from '@/types/costModel';
 
 // Knownbug 288: de Bouw 1-afdruk viel alleen terug op de standaardtarieven als
@@ -16,15 +17,16 @@ function schedule(tarieven: Record<string, number> | undefined): CostSchedule {
   return { ...createDefaultSchedule(), name: 'Testbegroting', projectName: 'Testproject', tarieven } as CostSchedule;
 }
 
-// Regel zonder middelsoort: de afdruk splitst het totaal in loon
-// (uren × tarief) en materiaal (de rest). 10 × norm 1 = 10 uur.
-function regel(tariefGroep: string): CostItem {
-  return {
+// Regel zonder middelsoort, doorgerekend zoals in de app: het loon per eenheid
+// volgt uit norm × tarief en de afdruk zet het in de loonkolom. 10 × norm 1 = 10 uur.
+function regels(sched: CostSchedule, tariefGroep: string): CostItem[] {
+  const regel = {
     id: 'r1', parentId: null, sortOrder: 0, depth: 0, rowType: 'regel', nr: '1',
     code: '', description: 'Metselwerk', unit: 'm2', quantity: 10,
     normQuantity: 1, normFactor: 1, normDivisor: 1, normUnitPrice: 0,
-    tariefGroep, unitPrice: 1000, total: 1000,
+    tariefGroep, unitPrice: 0, total: 0,
   } as unknown as CostItem;
+  return recalculateItems([regel], effectiveTarieven(sched));
 }
 
 function loonCell(html: string): string {
@@ -35,17 +37,20 @@ function loonCell(html: string): string {
 
 describe('Bouw 1-afdruk: tarieven (knownbug 288)', () => {
   it('rekent groep B tegen 43 bij een lege tarieventabel', () => {
-    const html = buildBouw1Html(schedule({}), [regel('B')], false);
+    const sched = schedule({});
+    const html = buildBouw1Html(sched, regels(sched, 'B'), false);
     expect(loonCell(html)).toMatch(/^430[.,]00$/);
   });
 
   it('rekent groep B tegen 43 als de tabel ontbreekt', () => {
-    const html = buildBouw1Html(schedule(undefined), [regel('B')], false);
+    const sched = schedule(undefined);
+    const html = buildBouw1Html(sched, regels(sched, 'B'), false);
     expect(loonCell(html)).toMatch(/^430[.,]00$/);
   });
 
   it('een groep die in een eigen tabel ontbreekt telt als tarief 0, net als de rekenkern', () => {
-    const html = buildBouw1Html(schedule({ A: 50 }), [regel('B')], false);
+    const sched = schedule({ A: 50 });
+    const html = buildBouw1Html(sched, regels(sched, 'B'), false);
     expect(loonCell(html)).toBe('');
   });
 });

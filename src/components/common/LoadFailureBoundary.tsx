@@ -1,18 +1,10 @@
 import React from 'react';
 import { uiText } from '@/i18n/uiText';
+import { isLoadFailure, loadFailureText } from '@/utils/loadFailure';
 import Modal from './Modal';
 import './ExcelCellPicker.css'; // shared .modal-footer / .modal-btn
 
-/**
- * Is this the browser failing to fetch a part of the app that is loaded on
- * demand? On the website that happens when a new version was put online while
- * the page was open: the new version removes the files of the old one.
- * Chrome, Firefox and Safari each word it differently.
- */
-export function isLoadFailure(error: unknown): boolean {
-  const message = error instanceof Error ? error.message : String(error ?? '');
-  return /dynamically imported module|Importing a module script failed|Failed to fetch|Loading chunk|ChunkLoadError/i.test(message);
-}
+export { isLoadFailure };
 
 interface Props {
   /** Closes the part that could not be loaded (the tutorial, the tour). */
@@ -38,13 +30,10 @@ export class LoadFailureBoundary extends React.Component<Props, { error: unknown
     if (error == null) return this.props.children;
     if (!isLoadFailure(error)) throw error;
     const t = (key: string, english: string) => uiText(`loadFailure.${key}`, english);
-    const newVersion = /dynamically imported module|Importing a module script failed|Loading chunk|ChunkLoadError/i.test(error instanceof Error ? error.message : String(error));
     return (
       <Modal open onClose={this.props.onClose} title={t('title', 'This part could not be loaded')} className="load-failure-dialog">
         <p style={{ margin: '12px 16px', maxWidth: 420, lineHeight: 1.5 }}>
-          {newVersion
-            ? t('newVersion', 'A new version of Open Calc Studio was just put online. Save your work and reload the page to open this.')
-            : t('other', 'Check your connection and try again. If it keeps happening, save your work and reload the page.')}
+          {loadFailureText(error)}
         </p>
         <div className="modal-footer">
           <button type="button" className="modal-btn modal-btn-secondary" onClick={this.props.onClose}>{t('close', 'Close')}</button>

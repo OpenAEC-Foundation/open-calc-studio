@@ -1,5 +1,6 @@
 import { importBudget } from '@/lib/importers';
-import { decodeCsvText, parseCsv, parseXlsxTabular } from './genericTabularImporter';
+import { decodeCsvText, parseCsv } from './genericTabularImporter';
+import { parseXlsxTabular } from './workbookReader';
 import { importBasCalcFile } from './bascalcImporter';
 import { importInschrijfstaatFile } from './inschrijfstaatImporter';
 

@@ -4,11 +4,14 @@ import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { formatCurrency, formatNumber } from "../../utils/formatting";
 import { useMoney } from "@/hooks/useMoney";
 import { estimateTotals } from '@/services/grid/estimateTotals';
+import { contractSummary } from '@/services/execution/contractChanges';
 import { getColumnsForView } from "../grid/gridConstants";
 import { summarizeCellSelection, needsResourceTotals } from "../../services/grid/cellValue";
+import { computeHideTotalSet } from "../../services/grid/hideTotal";
 import { getScopedPostHours } from "../../services/grid/postHours";
 import { computeResourceTotals } from "../../services/grid/resourceTotals";
 import { effectiveTarieven } from "../../services/calculation/calculator";
+import { isStagartRowType } from "@/types/costModel";
 import { RecoverySavedStatus } from "../common/RecoveryBar";
 import "./StatusBar.css";
 import { useVariantItems } from '@/hooks/useVariantItems';
@@ -126,7 +129,8 @@ function ZoomControl() {
 /** Excel-achtige samenvatting van een celselectie: som, aantal en gemiddelde. */
 function SelectionSummary() {
   const { t } = useTranslation();
-  const items = useAppStore((s) => s.items);
+  // De rijen van de actieve variant: bij een andere variant telt de som opnieuw.
+  const items = useVariantItems();
   const gridView = useAppStore((s) => s.gridView);
   const branchesEnabled = useAppStore((s) => s.schedule.branchesEnabled ?? false);
   const currency = useAppStore((s) => s.schedule.currency);
@@ -154,7 +158,11 @@ function SelectionSummary() {
     const schedule = useAppStore.getState().schedule;
     // UI-2: Prijs op een regel met uurloon telt als het uurloon, zoals je het ziet (#173).
     const wpRates = gridView === 'wpcalc' ? effectiveTarieven(schedule) : undefined;
-    const s = summarizeCellSelection(getGridRows(), columns, cellSelectionStart, cellSelectionEnd, rt, getScopedPostHours(items, schedule), wpRates);
+    // Ook in UI-2: een Totaal dat het grid leeg laat, telt niet mee (dezelfde rijen als CostGrid).
+    const hiddenTotals = wpRates && columns.slice(minCol, maxCol + 1).some((c) => c.key === 'total')
+      ? computeHideTotalSet(useAppStore.getState().items)
+      : undefined;
+    const s = summarizeCellSelection(getGridRows(), columns, cellSelectionStart, cellSelectionEnd, rt, getScopedPostHours(items, schedule), wpRates, hiddenTotals);
     return s.count > 0 ? s : null;
   }, [items, gridView, branchesEnabled, cellSelectionStart, cellSelectionEnd, getGridRows]);
 
@@ -203,11 +211,12 @@ function UiZoomControl() {
 
 export default function StatusBar() {
   const { t } = useTranslation();
-  const money = useMoney();
-  const { items, activeRow, activeCol, schedule, setActiveBranch } = useAppStoreFields('items', 'activeRow', 'activeCol', 'schedule', 'setActiveBranch');
+  const money = useMoney({ keepZero: true });
+  const { activeRow, activeCol, schedule, setActiveBranch } = useAppStoreFields('activeRow', 'activeCol', 'schedule', 'setActiveBranch');
   const scopedItems = useVariantItems();
   const totals = useMemo(() => estimateTotals(scopedItems), [scopedItems]);
-  const grandTotal = totals.incl;
+  // With agreed extra or omitted work the same sum as in the footer of the estimate (#46).
+  const agreed = useMemo(() => contractSummary(scopedItems, schedule), [scopedItems, schedule]);
   const branchesEnabled = schedule.branchesEnabled ?? false;
   const branches = schedule.branches ?? [];
   const activeBranchId = schedule.activeBranchId;
@@ -216,12 +225,13 @@ export default function StatusBar() {
     <div className="status-bar">
       <div className="status-bar-left">
         <div className="status-item">
-          <span className="status-item-label">{schedule.status}</span>
+          <span className="status-item-label">{schedule.status ? t(`report:status.${schedule.status}`, { defaultValue: schedule.status }) : ''}</span>
         </div>
         <div className="status-separator" />
         <div className="status-item">
           <span className="status-item-label">{t("items")}:</span>
-          <span className="status-item-value">{items.length}</span>
+          {/* De rijen van het raster, ook ingeklapte; opslagen en btw staan eronder (#277). */}
+          <span className="status-item-value">{scopedItems.filter((i) => !isStagartRowType(i.rowType)).length}</span>
         </div>
         <div className="status-separator" />
         <div className="status-item">
@@ -251,8 +261,8 @@ export default function StatusBar() {
       <div className="status-bar-right">
         <SelectionSummary />
         <div className="status-item">
-          <span className="status-item-label">{totals.hasVat ? t("totalInclVat") : t("totalExclVat")}:</span>
-          <span className="status-item-value" style={{ fontWeight: 600 }}>{money(grandTotal)}</span>
+          <span className="status-item-label">{agreed ? t('execution.contractSumAfterExclVat') : totals.hasVat ? t("totalInclVat") : t("totalExclVat")}:</span>
+          <span className="status-item-value" style={{ fontWeight: 600 }}>{money(agreed ? agreed.after : totals.incl)}</span>
         </div>
         <div className="status-separator" />
         <UiZoomControl />

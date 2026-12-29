@@ -1,8 +1,12 @@
+import { contractDocument } from '@/services/execution/contractChanges';
 import './report.css';
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useMemo, useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { measurementSheetFor, projectDocumentFor, reportRequestItems, reportRequestSchedule } from '@/services/print/reportRequest';
+import { progressReportFor, progressReportTermId } from '@/services/print/progressReportRequest';
+import { paymentCertificateFor } from '@/services/print/paymentCertificateRequest';
+import { readExecution, termNumbers } from '@/services/execution/executionStatement';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { getReportRequestLocale } from '@/i18n/reportI18n';
 import ProgressModal from '@/components/common/ProgressModal';
@@ -18,6 +22,12 @@ async function getTauriInvoke(): Promise<((cmd: string, args?: any) => Promise<a
   }
 }
 
+/**
+ * The report that is being made now, also after leaving this tab. Rust cannot
+ * stop halfway, so the next report starts when this one is ready.
+ */
+let rendering: Promise<void> | undefined;
+
 export const ReportPreview: React.FC = () => {
   const { t, i18n } = useTranslation();
   // Rapporttaal (instelling) — bij "auto" volgt hij i18n.language; beide
@@ -26,10 +36,16 @@ export const ReportPreview: React.FC = () => {
   const {
     schedule, items, reportView, reportShowQuantities, toggleReportShowQuantities, companyInfo,
     pageOrientation, pageSize, includeCover, includeSummary, setSchedule,
+    reportTermId, setReportTermId, reportProgressAtContract, setReportProgressAtContract,
   } = useAppStoreFields(
     'schedule', 'items', 'reportView', 'reportShowQuantities', 'toggleReportShowQuantities',
     'companyInfo', 'pageOrientation', 'pageSize', 'includeCover', 'includeSummary', 'setSchedule',
+    'reportTermId', 'setReportTermId', 'reportProgressAtContract', 'setReportProgressAtContract',
   );
+  // The report "Stand van het werk" and the payment certificate are about one term: the chosen one, or the latest.
+  const execution = useMemo(() => readExecution(schedule.execution), [schedule.execution]);
+  const numbers = useMemo(() => termNumbers(execution), [execution]);
+  const progressTermId = progressReportTermId(schedule, reportTermId);
 
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -78,13 +94,16 @@ export const ReportPreview: React.FC = () => {
         // Alle regels van de gekozen variant, met totalen over die variant
         // (zoals grid en statusbalk). Rust toont bij "alleen hoofdstuktotalen"
         // alleen de hoofdstukken, maar rekent de staart over alle regels.
-        const reportItems = variantCalculatedItems(items, schedule);
+        const { items: reportItems, changes } = contractDocument(reportView, variantCalculatedItems(items, schedule), schedule);
         const request = {
           schedule: reportRequestSchedule(schedule),
           items: reportRequestItems(reportItems),
           reportView,
           measurementSheet: measurementSheetFor(reportView, reportItems, schedule),
-          projectDocument: await projectDocumentFor(reportView, reportItems, schedule),
+          progressReport: progressReportFor(reportView, reportItems, schedule),
+          paymentCertificate: paymentCertificateFor(reportView, reportItems, schedule),
+          contractChanges: changes,
+          projectDocument: await projectDocumentFor(reportView, reportItems, schedule, changes),
           pageSize,
           pageOrientation,
           showHoeveelheid: reportShowQuantities,
@@ -98,7 +117,13 @@ export const ReportPreview: React.FC = () => {
         // IBIS-stijl en de directiebegroting delen de IBIS Typst-generator
         // (dezelfde tabel; de directiebegroting is een stijlvariant).
         const previewCommand = (reportView === 'ibis' || reportView === 'directie') ? 'generate_ibis_preview' : 'generate_pdf_preview';
-        const bytes: number[] = await invoke(previewCommand, { request });
+
+        // One report at a time: of the changes made meanwhile only the last one is still wanted.
+        await rendering;
+        if (thisId !== generationIdRef.current) return;
+        const pdf: Promise<ArrayBuffer> = invoke(previewCommand, { request });
+        rendering = pdf.then(() => {}, () => {});
+        const bytes = await pdf;
 
         // If cancelled or a newer generation started, discard this result
         if (thisId !== generationIdRef.current) return;
@@ -124,11 +149,12 @@ export const ReportPreview: React.FC = () => {
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
-  }, [schedule, items, reportView, pageSize, pageOrientation, reportShowQuantities, companyInfo, includeCover, includeSummary, reportLocale, i18n.language]);
+  }, [schedule, items, reportView, pageSize, pageOrientation, reportShowQuantities, companyInfo, includeCover, includeSummary, reportLocale, i18n.language, reportTermId, reportProgressAtContract]);
 
   // Cleanup blob URL on unmount
   useEffect(() => {
     return () => {
+      generationIdRef.current += 1; // a report that is still being made is no longer wanted
       if (prevUrlRef.current) URL.revokeObjectURL(prevUrlRef.current);
     };
   }, []);
@@ -154,6 +180,22 @@ export const ReportPreview: React.FC = () => {
             />
             {t('report.subtotalsOnly')}
           </label>
+        )}
+        {(reportView === 'standvanhetwerk' || reportView === 'termijnstaat') && execution.terms.length > 0 && (
+          <>
+            <select className="oa-field oa-field--compact report-toolbar-term" aria-label={t('execution.termPicker')} value={progressTermId ?? ''} onChange={(e) => setReportTermId(e.target.value)}>
+              {execution.terms.map((term, index) => (
+                <option key={term.id} value={term.id}>{[t('execution.term', { number: numbers[index] }), term.description.trim()].filter(Boolean).join(' · ')}</option>
+              ))}
+            </select>
+            {/* The payment certificate is at contract level by nature. */}
+            {reportView === 'standvanhetwerk' && (
+              <label className="report-toolbar-check">
+                <input type="checkbox" checked={reportProgressAtContract} onChange={() => setReportProgressAtContract(!reportProgressAtContract)} />
+                {t('report.progressAtContract')}
+              </label>
+            )}
+          </>
         )}
         <div className="report-toolbar-zoom">
           <button className="report-zoom-btn" onClick={() => setZoom(z => Math.max(30, z - 10))}>−</button>

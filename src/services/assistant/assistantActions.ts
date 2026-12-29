@@ -3,6 +3,8 @@ import type { CostItem, CostSchedule, RowType } from '@/types/costModel';
 import { useAppStore } from '@/state/appStore';
 import { createStore } from 'zustand/vanilla';
 import { createCostItemsSlice, type CostItemsSlice } from '@/state/slices/costItemsSlice';
+import { variantItems } from '@/services/grid/variantScope';
+import { withVariantAmounts } from '@/services/grid/variantTotals';
 import { recalculateItems, effectiveTarieven, DEFAULT_TARIEVEN } from '@/services/calculation/calculator';
 import { safeCurrency } from '@/utils/formatting';
 import { generateIfcGuid } from '@/services/ifc/ifcHelpers';
@@ -28,7 +30,10 @@ const MAX_CONTEXT_REGELS = 2000;
 
 export function buildBudgetContext(schedule: CostSchedule, items: CostItem[]): string {
   const tarieven = effectiveTarieven(schedule);
-  const zichtbaar = items.filter((i) => !i.rowType.startsWith('staart_'));
+  // Dezelfde regels en bedragen als in het grid: alleen de gekozen variant.
+  const zichtbaar = withVariantAmounts(variantItems(items, schedule), items, schedule).filter((i) => !i.rowType.startsWith('staart_'));
+  const variant = schedule.branchesEnabled && schedule.activeBranchId
+    ? schedule.branches?.find((b) => b.id === schedule.activeBranchId)?.name : undefined;
   const kostprijs = zichtbaar
     .filter((i) => i.parentId === null)
     .reduce((s, i) => s + (i.total ?? 0), 0);
@@ -52,6 +57,7 @@ export function buildBudgetContext(schedule: CostSchedule, items: CostItem[]): s
 
   return [
     `Project: ${schedule.projectName || schedule.name || '(naamloos)'}`,
+    ...(variant ? [`Variant: ${variant} (alleen de regels en bedragen van deze variant)`] : []),
     `Valuta: ${safeCurrency(schedule.currency)} (alle bedragen en prijzen; niets omrekenen)`,
     `Kostprijs (excl. staart/btw): ${Math.round(kostprijs)}`,
     `Tarieven per uur: A=${tarieven.A} B=${tarieven.B} C=${tarieven.C}`,

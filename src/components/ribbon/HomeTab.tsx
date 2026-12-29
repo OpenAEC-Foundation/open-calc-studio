@@ -2,6 +2,8 @@ import type { CostItem } from "@/types/costModel";
 import type { NewRowKind } from "@/commands/rowFields";
 import { selectedGridItems } from '@/services/grid/selectedItems';
 import { getColumnsForView } from '@/components/grid/gridConstants';
+import { copyCellRange, pasteCells } from '@/components/grid/gridCellActions';
+import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { MEASUREMENT_VIEWS } from '@/components/grid/MeasurementLinesBlock';
 import { canHaveMeasurementLines } from '@/services/measurement/measurementLines';
 import { uiText } from '@/i18n/uiText';
@@ -20,6 +22,7 @@ import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, a
 import { requestHelp, TUTORIALS_TOPIC } from "@/help/helpNavigation";
 import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { addRowAtCursor, placeAtCursor, runCommand } from "@/commands/buttons";
+import { confirmThen } from "@/utils/confirmDialog";
 import { updateAllExcelLinks } from "../../services/excel/excelLinkService";
 import { effectiveTarieven, recalculateItems } from "@/services/calculation/calculator";
 
@@ -29,11 +32,11 @@ export default function HomeTab() {
   const { t: tGrid } = useTranslation("grid");
   const {
     canUndo, canRedo, setItems, undoStack,
-    activeItemId, clipboardItems, items, pushHistory,
+    activeItemId, clipboardItems, clipboardCells, items, pushHistory,
     showHoeveelheid, toggleHoeveelheid, showSoort, toggleSoort,
     gridView, schedule,
   } = useAppStoreFields(
-    'canUndo', 'canRedo', 'setItems', 'undoStack', 'activeItemId', 'clipboardItems', 'items', 'pushHistory',
+    'canUndo', 'canRedo', 'setItems', 'undoStack', 'activeItemId', 'clipboardItems', 'clipboardCells', 'items', 'pushHistory',
     'showHoeveelheid', 'toggleHoeveelheid', 'showSoort', 'toggleSoort', 'gridView', 'schedule',
     // Voor canRedo() en de geselecteerde rijen hieronder.
     'redoStack', 'activeRow', 'selectionStart', 'selectionEnd',
@@ -135,6 +138,12 @@ export default function HomeTab() {
   const state = useAppStore.getState();
   const selectedItems = activeItem || state.selectionStart != null ? selectedGridItems(state.getGridRows(), state.getSelectedRowIndices()) : [];
   const selectedIds = selectedItems.map((item) => item.id);
+  /** Zoals Ctrl+C (#278): een gekozen blok cellen, anders de rijen; ook als tekst voor een ander programma. */
+  const handleCopy = () => {
+    if (copyCellRange()) return;
+    void runCommand('edit.copy', { ids: selectedIds });
+    void copyItemsToExcel(selectedItems);
+  };
   const canAddMonitor = !!placeAtCursor('controlItem', activeItemId);
   const percentage = Number(pricePct.trim().replace(',', '.'));
   const validPercentage = !!pricePct.trim() && Number.isFinite(percentage) && percentage !== 0 && percentage > -100;
@@ -160,8 +169,11 @@ export default function HomeTab() {
     const post = measurementPost;
     if (!post || !canAddMeasurementLine) return;
     // Een gekoppelde hoeveelheid (Excel, PDF, IFC) verliest de koppeling: eerst vragen.
-    if (!post.measurementLines?.length && (post.excelLink || post.quantityLink)
-      && !window.confirm(tGrid('measurement.dropLinkConfirm'))) return;
+    confirmThen(!post.measurementLines?.length && !!(post.excelLink || post.quantityLink)
+      && tGrid('measurement.dropLinkConfirm'), () => addMeasurementLine(post));
+  };
+
+  const addMeasurementLine = (post: CostItem) => {
     const existing = post.measurementLines ?? [];
     const qty = post.quantity ?? 0;
     void runCommand('row.setMeasurementLines', {
@@ -188,20 +200,27 @@ export default function HomeTab() {
   const hasExcelLinks = items.some(i => !!i.excelLink);
 
   const handleUpdateExcel = async () => {
-    pushHistory(items, t('home.updateExcel'));
     const documentId = useAppStore.getState().activeDocumentId;
     const { updatedItems, updateCount, errors } = await updateAllExcelLinks(items);
     // Alleen de nieuwe hoeveelheden toepassen op de huidige stand: wat tijdens
     // een trage verversing is gewijzigd, blijft staan (knownbug 84).
     const quantities = new Map(updatedItems.filter((u, i) => u !== items[i]).map((u) => [u.id, u.quantity]));
     const withQuantities = (list: CostItem[]) => list.map((i) => (quantities.has(i.id) ? { ...i, quantity: quantities.get(i.id)! } : i));
+    const changes = (list: CostItem[]) => list.some((i) => quantities.has(i.id) && i.quantity !== quantities.get(i.id));
     const now = useAppStore.getState();
     const doc = now.documents.find((d) => d.id === documentId);
-    if (quantities.size > 0 && now.activeDocumentId === documentId) {
-      setItems(withQuantities(now.items));
-    } else if (quantities.size > 0 && doc) {
-      // Intussen naar een ander tabblad gegaan: het eigen document bijwerken.
-      now.updateDocument(documentId, { isModified: true, items: recalculateItems(withQuantities(doc.items), effectiveTarieven(doc.schedule), doc.schedule.priceRounding, doc.schedule.measurementDecimals) });
+    // Pas hier een stap in Ongedaan maken: met de stand van nu, en alleen als er echt iets verandert.
+    if (now.activeDocumentId === documentId) {
+      if (changes(now.items)) {
+        pushHistory(now.items, t('home.updateExcel'));
+        setItems(withQuantities(now.items));
+        now.updateDocument(documentId, { isModified: true });
+      }
+    } else if (doc && changes(doc.items)) {
+      // Intussen naar een ander tabblad gegaan: het eigen document bijwerken, met de stap in zijn eigen lijst.
+      const step = { items: doc.items, description: t('home.updateExcel'), tarieven: effectiveTarieven(doc.schedule) };
+      const context = doc.context && { ...doc.context, undoStack: [...doc.context.undoStack.slice(-49), step], redoStack: [] };
+      now.updateDocument(documentId, { isModified: true, ...(context ? { context } : {}), items: recalculateItems(withQuantities(doc.items), effectiveTarieven(doc.schedule), doc.schedule.priceRounding, doc.schedule.measurementDecimals) });
     }
     const msg = t('home.excelUpdated', { count: updateCount });
     if (errors.length > 0) {
@@ -248,10 +267,10 @@ export default function HomeTab() {
         </RibbonGroup>
 
         <RibbonGroup label={t("home.clipboard")}>
-          <RibbonButton helpId="home.paste" icon={clipboardIcon} label={t("home.paste")} onClick={() => void runCommand('edit.paste')} disabled={clipboardItems.length === 0} />
+          <RibbonButton helpId="home.paste" icon={clipboardIcon} label={t("home.paste")} onClick={() => { if (clipboardCells) pasteCells(); else void runCommand('edit.paste'); }} disabled={clipboardItems.length === 0 && !clipboardCells} />
           <RibbonButtonStack>
             <RibbonButton helpId="home.cut" icon={cutIcon} label={t("home.cut")} size="small" disabled={!selectedItems.length} onClick={() => void runCommand('edit.cut', { ids: selectedIds })} />
-            <RibbonButton helpId="home.copy" icon={copyIcon} label={t("home.copy")} size="small" disabled={!selectedItems.length} onClick={() => void runCommand('edit.copy', { ids: selectedIds })} />
+            <RibbonButton helpId="home.copy" icon={copyIcon} label={t("home.copy")} size="small" disabled={!selectedItems.length} onClick={handleCopy} />
           </RibbonButtonStack>
         </RibbonGroup>
 
