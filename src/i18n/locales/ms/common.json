@@ -810,47 +810,6 @@
       "entry_one": "{{file}} · {{label}} ({{count}} elemen)",
       "entry_other": "{{file}} · {{label}} ({{count}} elemen)"
     },
-    "dxf": {
-      "add": "Buka DXF",
-      "addConfirm": "Tambah",
-      "asLine": "Baris ukuran baharu",
-      "asQuantity": "Kuantiti item (menggantikannya)",
-      "blockLabel": "blok {{block}} pada lapisan {{layer}}",
-      "close": "Tutup lukisan",
-      "count": "Bilangan",
-      "drawing": "Lukisan DXF",
-      "empty": "Tiada garisan, bentuk atau blok dalam ruang model lukisan ini.",
-      "fit": "Tunjuk seluruh lukisan",
-      "how": "Tambah sebagai",
-      "layerLabel": "lapisan {{layer}}",
-      "layers": "Lapisan",
-      "measureHint": "Klik titik pada lukisan. Titik melekat pada lukisan.",
-      "measuredLabel": "diukur secara manual",
-      "noResult": "Belum ada yang dipilih atau diukur.",
-      "pieces": "unit",
-      "pointsHint": "{{count}} titik. Tekan Enter atau klik Selesaikan ukuran.",
-      "replaceLines": "Item ini ada baris ukuran. Gantikan dengan kuantiti ini?",
-      "result": "Pilihan",
-      "select": "Pilih",
-      "selectBlock": "Pilih semua blok {{block}} pada lapisan ini",
-      "selectHint": "Klik lapisan atau blok dalam senarai, atau bentuk dalam lukisan (Ctrl+klik menambah). Seret untuk menggerak, tatal untuk zum.",
-      "selectLayer": "Pilih semua pada lapisan ini",
-      "selectionLabel": "pilihan",
-      "showLayer": "Tunjuk lapisan {{layer}}",
-      "skipped": "{{count}} elemen tanpa panjang atau luas (teks, lorekan) ditinggalkan.",
-      "start": "Buka lukisan DXF untuk mengukur panjang, luas dan bilangan, atau mengambil jumlah setiap lapisan.",
-      "toRow": "Tambah ke item…",
-      "tooComplex": "Lukisan ini terlalu banyak elemen untuk dibuka di sini.",
-      "tooLarge": "Lukisan ini melebihi 20 MB.",
-      "undo": "Tambah kuantiti DXF",
-      "unit": "Unit lukisan",
-      "unitNeeded": "Pilih unit lukisan untuk mendapat meter.",
-      "unitUnknown": "Pilih…",
-      "units": "unit",
-      "unreadable": "Fail tidak dapat dibaca sebagai lukisan DXF.",
-      "what": "Kuantiti",
-      "wrongType": "Pilih fail DXF. Simpan fail DWG sebagai DXF dalam program CAD anda dahulu."
-    },
     "pdf": {
       "shape": {
         "polygon": "Poligon (klik setiap bucu)",
@@ -1126,7 +1085,8 @@
       "ifcxNotKept": "Tidak disimpan: data perisian lain dalam fail .ifcx ini akan hilang. Gunakan Simpan sebagai dan pilih .ifcCalc.",
       "ifcxIncomplete": "Fail IFCX ini tidak lengkap: ia mengandungi bahagian anggaran, tetapi bukan anggaran itu sendiri.",
       "ifcxClash": "Tidak disimpan: orang lain mengubah perkara yang sama dalam fail ini selepas anda membukanya: {{places}}. Simpan versi anda dengan nama lain.",
-      "ifcxMerged": "Orang lain juga mengubah {{name}}. Perubahan mereka dan perubahan anda telah disimpan; buka semula fail untuk melihat perubahan mereka."
+      "ifcxMerged": "Orang lain juga mengubah {{name}}. Perubahan mereka dan perubahan anda telah disimpan; buka semula fail untuk melihat perubahan mereka.",
+      "ifcxMergedShown": "Orang lain juga mengubah {{name}}. Perubahan mereka dan perubahan anda telah disimpan, dan perubahan mereka kini dipaparkan pada skrin."
     },
     "defaults": {
       "subcontractOverhead": "Overhed atas subkontrak:",
@@ -1397,7 +1357,6 @@
       "execution": "Pelaksanaan",
       "model": "3D & kuantiti",
       "pdf": "PDF & ukuran",
-      "cad": "Lukisan DXF",
       "sheets": "Hamparan",
       "ifc": "Data IFC",
       "quotation": "Sebut harga",
@@ -1574,41 +1533,6 @@
     }
   },
   "review": {
-    "offers": {
-      "title": "Bandingkan tawaran",
-      "intro": "Tambah tawaran subkontraktor atau pembekal (BC3, Excel, CSV atau fail anggaran lain). Baris dipadankan mengikut kod dan setiap tawaran dinilai pada kuantiti anggaran.",
-      "add": "Tambah tawaran…",
-      "reading": "Membaca tawaran…",
-      "mappingIntro": "Pautkan sekurang-kurangnya kod dan harga seunit.",
-      "mappingRequired": "Pautkan lajur kod dahulu",
-      "noLines": "Tiada baris berharga dengan kod dalam {{file}}.",
-      "readFailed": "Tawaran tidak dapat dibaca: {{error}}",
-      "downloadExcel": "Muat turun Excel",
-      "downloadCsv": "Muat turun CSV",
-      "downloadFailed": "Jadual tidak dapat disimpan: {{error}}",
-      "empty": "Belum ada tawaran.",
-      "choose": "Pilih",
-      "chosen": "Dipilih",
-      "remove": "Buang tawaran {{name}}",
-      "total": "Jumlah",
-      "notPriced": "Tanpa harga: {{count}}",
-      "lowest": "Tawaran lengkap terendah",
-      "status": {
-        "missing": "Tanpa harga",
-        "unit": "Unit lain",
-        "ambiguous": "Kod tidak unik"
-      },
-      "columns": {
-        "item": "Item",
-        "chapter": "Bab",
-        "code": "Kod",
-        "unit": "Unit",
-        "quantity": "Kuantiti",
-        "offeredQuantity": "Kuantiti ditawarkan",
-        "unitPrice": "Harga seunit",
-        "amount": "Amaun pada kuantiti anggaran"
-      }
-    },
     "title": "Pusat semakan",
     "badge": "{{count}} isu semakan",
     "summary": "{{count}} isu dalam {{affected}} daripada {{rows}} baris anggaran",
@@ -1711,5 +1635,11 @@
     "undo": "Buku ukuran: tempat perpuluhan"
   },
   "downloadExtract": "Muat turun ringkasan (OpenAEC IFCX)",
-  "downloadExtractHint": "Hanya item berharga dengan kos langsungnya, untuk program lain. Simpan sebagai .ifcx untuk seluruh projek."
+  "downloadExtractHint": "Hanya item berharga dengan kos langsungnya, untuk program lain. Simpan sebagai .ifcx untuk seluruh projek.",
+  "updateNotice": {
+    "button": "Kemas kini ke {{version}}",
+    "title": "Versi {{version}} tersedia",
+    "body": "Anda menggunakan versi {{current}}. Muat turun versi baharu dan pasang di atas versi ini. Anggaran anda kekal di tempatnya.",
+    "installer": "Jika anda menggunakan OpenAEC Installer, anda juga boleh mengemas kini di sana."
+  }
 }

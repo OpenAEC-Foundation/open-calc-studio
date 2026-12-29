@@ -162,6 +162,7 @@
     "cannotHide": "Ovaj stupac nosi strukturne informacije i ne može se sakriti",
     "showHide": "Prikaži / sakrij stupce",
     "showAll": "Prikaži sve stupce",
+    "resetWidths": "Vrati zadane širine stupaca",
     "explain": "Objašnjenje stupca {{name}}"
   },
   "findReplace": {

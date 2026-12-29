@@ -162,6 +162,7 @@
     "cannotHide": "Safu wima hii ina taarifa za kimuundo na haiwezi kufichwa",
     "showHide": "Onyesha / ficha safu wima",
     "showAll": "Onyesha safu wima zote",
+    "resetWidths": "Rejesha upana wa kawaida",
     "explain": "Maelezo ya safu {{name}}"
   },
   "findReplace": {

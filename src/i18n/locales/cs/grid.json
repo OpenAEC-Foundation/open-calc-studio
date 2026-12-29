@@ -162,6 +162,7 @@
     "cannotHide": "Tento sloupec nese strukturní informace a nelze jej skrýt",
     "showHide": "Zobrazit / skrýt sloupce",
     "showAll": "Zobrazit všechny sloupce",
+    "resetWidths": "Obnovit výchozí šířky sloupců",
     "explain": "Vysvětlení sloupce {{name}}"
   },
   "findReplace": {

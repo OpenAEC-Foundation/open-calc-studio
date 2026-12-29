@@ -42,4 +42,4 @@
 .pdf-ws-row-links { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; color: var(--theme-editable-text, var(--theme-accent)); }
 .pdf-ws-row-links-more { color: var(--theme-text-secondary); }
 .pdf-ws-row-link { color: var(--theme-text-secondary); }
-.pdf-ws-row-link:hover { color: var(--theme-accent); }
+.pdf-ws-row-link:hover { color: var(--theme-accent-tint); }

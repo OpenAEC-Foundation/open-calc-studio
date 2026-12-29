@@ -810,47 +810,6 @@
       "entry_one": "{{file}} · {{label}} ({{count}} elemento)",
       "entry_other": "{{file}} · {{label}} ({{count}} elementos)"
     },
-    "dxf": {
-      "add": "Abrir DXF",
-      "addConfirm": "Adicionar",
-      "asLine": "Nova linha de medição",
-      "asQuantity": "Quantidade do artigo (substitui-a)",
-      "blockLabel": "bloco {{block}} na camada {{layer}}",
-      "close": "Fechar desenho",
-      "count": "Contagem",
-      "drawing": "Desenho DXF",
-      "empty": "Não foram encontradas linhas, formas ou blocos no espaço modelo deste desenho.",
-      "fit": "Mostrar desenho inteiro",
-      "how": "Adicionar como",
-      "layerLabel": "camada {{layer}}",
-      "layers": "Camadas",
-      "measureHint": "Clique em pontos do desenho. Os pontos ajustam-se ao desenho.",
-      "measuredLabel": "medido à mão",
-      "noResult": "Nada selecionado ou medido.",
-      "pieces": "un",
-      "pointsHint": "{{count}} pontos. Prima Enter ou clique em Concluir a medição.",
-      "replaceLines": "Este artigo tem linhas de medição. Substituí-las por esta quantidade?",
-      "result": "Seleção",
-      "select": "Selecionar",
-      "selectBlock": "Selecionar todos os blocos {{block}} nesta camada",
-      "selectHint": "Clique numa camada ou bloco da lista, ou em formas do desenho (Ctrl+clique adiciona). Arraste para mover, roda para zoom.",
-      "selectLayer": "Selecionar tudo nesta camada",
-      "selectionLabel": "seleção",
-      "showLayer": "Mostrar camada {{layer}}",
-      "skipped": "{{count}} elementos sem comprimento ou área (textos, tramas) foram omitidos.",
-      "start": "Abra um desenho DXF para medir comprimentos, áreas e contagens, ou obter totais por camada.",
-      "toRow": "Adicionar ao artigo…",
-      "tooComplex": "Este desenho tem demasiados elementos para abrir aqui.",
-      "tooLarge": "Este desenho tem mais de 20 MB.",
-      "undo": "Adicionar quantidade DXF",
-      "unit": "Unidade do desenho",
-      "unitNeeded": "Escolha a unidade do desenho para obter metros.",
-      "unitUnknown": "Escolher…",
-      "units": "unidades",
-      "unreadable": "Não foi possível ler este ficheiro como desenho DXF.",
-      "what": "Quantidade",
-      "wrongType": "Escolha um ficheiro DXF. Guarde primeiro os DWG como DXF no seu programa CAD."
-    },
     "pdf": {
       "shape": {
         "polygon": "Polígono (clique em cada canto)",
@@ -1126,7 +1085,8 @@
       "ifcxNotKept": "Não guardado: perder-se-iam dados de outros programas neste ficheiro .ifcx. Use Guardar como e escolha .ifcCalc.",
       "ifcxIncomplete": "Este ficheiro IFCX está incompleto: contém partes de um orçamento, mas não o orçamento em si.",
       "ifcxClash": "Não guardado: outra pessoa alterou o mesmo neste ficheiro depois de o ter aberto: {{places}}. Guarde a sua versão com outro nome.",
-      "ifcxMerged": "Outra pessoa também alterou {{name}}. As alterações dessa pessoa e as suas estão guardadas; volte a abrir o ficheiro para ver as dela."
+      "ifcxMerged": "Outra pessoa também alterou {{name}}. As alterações dessa pessoa e as suas estão guardadas; volte a abrir o ficheiro para ver as dela.",
+      "ifcxMergedShown": "Outra pessoa também alterou {{name}}. As alterações dessa pessoa e as suas estão guardadas, e as dela já aparecem no ecrã."
     },
     "defaults": {
       "subcontractOverhead": "Encargos sobre subempreitadas:",
@@ -1397,7 +1357,6 @@
       "execution": "Execução",
       "model": "3D e quantidades",
       "pdf": "PDF e medições",
-      "cad": "Desenhos DXF",
       "sheets": "Folhas de cálculo",
       "ifc": "Dados IFC",
       "quotation": "Proposta",
@@ -1574,41 +1533,6 @@
     }
   },
   "review": {
-    "offers": {
-      "title": "Comparar propostas",
-      "intro": "Adicione propostas de subempreiteiros ou fornecedores: um ficheiro BC3, Excel, CSV ou outro orçamento. As linhas são ligadas ao orçamento pelo código e cada proposta é valorizada com as quantidades do orçamento, para que os totais sejam comparáveis.",
-      "add": "Adicionar proposta…",
-      "reading": "A ler a proposta…",
-      "mappingIntro": "Ligue pelo menos o código e o preço unitário. As linhas são ligadas pelo seu código.",
-      "mappingRequired": "Ligue primeiro a coluna do código",
-      "noLines": "Não foram encontradas linhas com código e preço em {{file}}.",
-      "readFailed": "Não foi possível ler a proposta: {{error}}",
-      "downloadExcel": "Transferir Excel",
-      "downloadCsv": "Transferir CSV",
-      "downloadFailed": "Não foi possível guardar a tabela: {{error}}",
-      "empty": "Ainda sem propostas. Adicione a primeira com \"Adicionar proposta…\".",
-      "choose": "Escolher",
-      "chosen": "Escolhida",
-      "remove": "Remover proposta {{name}}",
-      "total": "Total",
-      "notPriced": "Sem preço: {{count}}",
-      "lowest": "Proposta completa mais baixa",
-      "status": {
-        "missing": "Sem preço",
-        "unit": "Outra unidade",
-        "ambiguous": "Código não único"
-      },
-      "columns": {
-        "item": "Artigo",
-        "chapter": "Capítulo",
-        "code": "Código",
-        "unit": "Unidade",
-        "quantity": "Quantidade",
-        "offeredQuantity": "Quantidade proposta",
-        "unitPrice": "Preço unitário",
-        "amount": "Valor na quantidade do orçamento"
-      }
-    },
     "title": "Centro de revisão",
     "badge": "{{count}} questões de revisão",
     "summary": "{{count}} questões em {{affected}} de {{rows}} linhas do orçamento",
@@ -1712,5 +1636,11 @@
     "undo": "Mapa de medições: casas decimais"
   },
   "downloadExtract": "Transferir extrato (OpenAEC IFCX)",
-  "downloadExtractHint": "Apenas os artigos com preço e os seus custos diretos, para outros programas. Guarde como .ifcx para o projeto completo."
+  "downloadExtractHint": "Apenas os artigos com preço e os seus custos diretos, para outros programas. Guarde como .ifcx para o projeto completo.",
+  "updateNotice": {
+    "button": "Atualizar para {{version}}",
+    "title": "A versão {{version}} está disponível",
+    "body": "Está a usar a versão {{current}}. Transfira a nova versão e instale-a por cima desta. Os seus orçamentos ficam onde estão.",
+    "installer": "Se usa o OpenAEC Installer, também pode atualizar aí."
+  }
 }

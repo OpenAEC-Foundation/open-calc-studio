@@ -162,6 +162,7 @@
     "cannotHide": "Aquesta columna conté informació estructural i no es pot amagar",
     "showHide": "Mostra / amaga columnes",
     "showAll": "Mostra totes les columnes",
+    "resetWidths": "Restableix les amplades de columna",
     "explain": "Explicació de la columna {{name}}"
   },
   "findReplace": {

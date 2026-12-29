@@ -162,6 +162,7 @@
     "cannotHide": "Den här kolumnen bär strukturinformation och kan inte döljas",
     "showHide": "Visa / dölj kolumner",
     "showAll": "Visa alla kolumner",
+    "resetWidths": "Återställ standardbredder",
     "explain": "Förklaring av kolumnen {{name}}"
   },
   "findReplace": {

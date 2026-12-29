@@ -162,6 +162,7 @@
     "cannotHide": "Deze kolom is nodig voor de structuur en kan niet verborgen worden",
     "showHide": "Kolommen tonen / verbergen",
     "showAll": "Alle kolommen tonen",
+    "resetWidths": "Standaardbreedtes herstellen",
     "explain": "Uitleg over kolom {{name}}"
   },
   "findReplace": {

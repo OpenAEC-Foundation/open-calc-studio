@@ -660,11 +660,11 @@ ${printFontCss()}
   --oaec-accent: #D97706;
   --oaec-accent-hover: #EA580C;
   --oaec-highlight: #F59E0B;
-  --oaec-text: #36363E;
+  --oaec-text: #1C1917;
   --oaec-text-secondary: #A1A1AA;
-  --oaec-bg: #FAFAF9;
+  --oaec-bg: #FAF4EA;
   --oaec-surface: #F5F5F4;
-  --oaec-dark: #2A2A32;
+  --oaec-dark: #1C1917;
   --oaec-success: #16A34A;
   --oaec-border: #E7E5E4;
   --oaec-border-strong: #A8A29E;

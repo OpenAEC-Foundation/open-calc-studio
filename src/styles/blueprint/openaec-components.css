@@ -8,21 +8,18 @@
 /* ---------- Base ---------- */
 
 :root {
-  /* Soft shadow of the website tiles: warm grey in light themes, black in dark ones. */
-  --oa-c-shadow: rgba(42, 42, 50, 0.2);
-  --oa-c-shine: rgba(255, 255, 255, 0.5);
+  /* Soft warm shadow of the website cards; it only appears on hover. */
+  --oa-c-shadow: rgba(146, 84, 10, 0.5);
   --oa-c-glass: rgba(255, 255, 255, 0.07);
   --oa-c-glass-border: rgba(255, 255, 255, 0.09);
   --oa-c-chip: var(--oa-hover);
 }
 [data-oa-theme="dark"], [data-oa-theme="blueprint"] {
   --oa-c-shadow: rgba(0, 0, 0, 0.44);
-  --oa-c-shine: rgba(255, 255, 255, 0.08);
   --oa-c-chip: rgba(255, 255, 255, 0.06);
 }
 [data-oa-theme^="high-contrast"] {
   --oa-c-shadow: transparent;
-  --oa-c-shine: transparent;
 }
 
 .oa-app {
@@ -49,30 +46,35 @@
 
 /* ---------- Text ---------- */
 
-.oa-heading { margin: 0; font-family: var(--oa-font-heading); font-weight: var(--oa-weight-medium); /* Space Grotesk Medium, as openaec_ui::fonts::HEADING */ letter-spacing: var(--oa-letter-spacing-heading); color: var(--oa-text); }
+.oa-heading { margin: 0; font-family: var(--oa-font-heading); font-weight: var(--oa-weight-bold); /* Space Grotesk Bold, as openaec_ui::fonts::HEADING */ letter-spacing: var(--oa-letter-spacing-heading); color: var(--oa-text); }
 .oa-heading--page { font-size: var(--oa-size-page-heading); }
 .oa-heading--dialog { font-size: var(--oa-size-dialog-heading); }
 .oa-heading--panel { font-size: var(--oa-size-panel-heading); }
 .oa-secondary { color: var(--oa-text-secondary); }
-.oa-mono-label { font-family: var(--oa-font-mono); font-size: var(--oa-size-label); letter-spacing: var(--oa-letter-spacing-mono-label); text-transform: uppercase; color: var(--oa-text-secondary); }
+/* A plain sentence since the December 2026 house style; the class keeps its name. */
+.oa-mono-label { font-family: var(--oa-font-body); font-weight: var(--oa-weight-semibold); font-size: var(--oa-size-label); color: var(--oa-text-secondary); }
 /* Numbers in Inter AEC: tabular figures and a distinct I and l without OpenType features (issue #28). */
-.oa-number { font-family: var(--oa-font-numbers); text-align: right; font-variant-numeric: tabular-nums; }
+/* .oa-number remains the compatible font + alignment combination.
+   The field selectors keep its font and tabular figures above .oa-field's shorthand. */
+.oa-number, .oa-number-font, .oa-field.oa-number, .oa-field.oa-number-font {
+  font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums;
+}
 .oa-divider { height: 1px; border: 0; margin: 0; background: var(--oa-border); }
 
 /* ---------- Buttons (besluit 1: 28 px, 24 px compact) ---------- */
 
 .oa-button {
   display: inline-flex; align-items: center; gap: 6px;
-  height: 28px; padding: 0 12px;
-  border: 1px solid var(--oa-border-strong); border-radius: var(--oa-radius-medium);
+  height: var(--oa-row); padding: 0 14px;
+  border: 1px solid var(--oa-border-strong); border-radius: var(--oa-radius-full);
   background: var(--oa-raised); color: var(--oa-text);
-  font: var(--oa-weight-semibold) var(--oa-size-body) / 1 var(--oa-font-body);
+  font: var(--oa-weight-regular) var(--oa-size-body) / 1 var(--oa-font-body);
   white-space: nowrap; cursor: pointer; text-decoration: none;
 }
 .oa-button:hover { background: var(--oa-hover); }
 .oa-button:active { background: var(--oa-pressed); }
-.oa-button--compact { height: 24px; padding: 0 8px; }
-.oa-button--primary { background: var(--oa-accent); border-color: transparent; color: var(--oa-text-on-accent); }
+.oa-button--compact { height: calc(var(--oa-row) - 4px); padding: 0 10px; }
+.oa-button--primary { font-weight: var(--oa-weight-semibold); background: var(--oa-accent); border-color: transparent; color: var(--oa-text-on-accent); }
 .oa-button--primary .oa-icon { --icon-accent: currentColor; }
 .oa-button--primary:hover { background: var(--oa-accent-hover); }
 .oa-button--primary:active { background: var(--oa-accent-pressed); }
@@ -121,26 +123,25 @@
 
 .oa-site-button {
   display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
-  border: 1px solid var(--oa-border); border-radius: 8px;
-  background: linear-gradient(180deg, var(--oa-c-shine) 0, var(--oa-raised) 4%, color-mix(in srgb, var(--oa-frame) 30%, var(--oa-raised)) 100%);
-  color: var(--oa-text); box-shadow: 0 4px 12px -4px var(--oa-c-shadow);
-  font: var(--oa-weight-semibold) 14px / 1.2 var(--oa-font-body); white-space: nowrap; cursor: pointer; text-decoration: none;
-  transition: transform .15s, box-shadow .15s, border-color .15s;
+  border: 1px solid var(--oa-border); border-radius: var(--oa-radius-full);
+  background: var(--oa-raised); color: var(--oa-text);
+  font: var(--oa-weight-regular) 14px / 1.2 var(--oa-font-body); white-space: nowrap; cursor: pointer; text-decoration: none;
+  transition: background-color .15s, border-color .15s;
 }
-.oa-site-button:hover { border-color: var(--oa-accent); transform: translateY(-1px); }
-.oa-site-button:active { transform: none; box-shadow: none; }
+.oa-site-button:hover { border-color: var(--oa-accent); }
+.oa-site-button:active { background: var(--oa-pressed); }
 .oa-site-button--small { padding: 7px 14px; font-size: 13px; }
 /* Text stays dark on amber: white fails the contrast check. */
 .oa-site-button--primary {
+  font-weight: var(--oa-weight-semibold);
   border-color: transparent; color: var(--oa-text-on-accent);
-  background: linear-gradient(180deg, color-mix(in srgb, #fff 35%, var(--oa-accent-hover)) 0, color-mix(in srgb, var(--oa-accent-hover) 60%, var(--oa-accent)) 4%, var(--oa-accent) 100%);
-  box-shadow: 0 7px 20px -6px color-mix(in srgb, var(--oa-accent) 70%, transparent);
+  background: var(--oa-accent);
 }
 .oa-site-button--primary .oa-icon { --icon-accent: currentColor; }
-.oa-site-button--primary:hover { border-color: transparent; background: linear-gradient(180deg, var(--oa-accent-hover), var(--oa-accent)); box-shadow: 0 9px 24px -6px color-mix(in srgb, var(--oa-accent) 85%, transparent); }
+.oa-site-button--primary:hover { border-color: transparent; background: var(--oa-accent-hover); }
 .oa-site-button--primary:active { background: var(--oa-accent-pressed); }
-.oa-site-button--glass { border-color: var(--oa-c-glass-border); background: var(--oa-c-glass); color: #EDEBE8; box-shadow: none; }
-.oa-site-button:disabled { background: var(--oa-hover); border-color: var(--oa-border); color: var(--oa-text-disabled); box-shadow: none; transform: none; cursor: default; }
+.oa-site-button--glass { border-color: var(--oa-c-glass-border); background: var(--oa-c-glass); color: #EDE4D8; }
+.oa-site-button:disabled { background: var(--oa-hover); border-color: var(--oa-border); color: var(--oa-text-disabled); cursor: default; }
 
 /* Round 34 px icon button of the website tiles: source code, web tab, external. */
 .oa-round-icon {
@@ -154,12 +155,12 @@
 /* ---------- Form controls ---------- */
 
 .oa-field {
-  height: 28px; padding: 0 8px; min-width: 0;
+  height: var(--oa-row); padding: 0 8px; min-width: 0;
   border: 1px solid var(--oa-border-strong); border-radius: var(--oa-radius-medium);
-  background: var(--oa-raised); color: var(--oa-text);
+  background: var(--oa-field); color: var(--oa-text);
   font: var(--oa-weight-regular) var(--oa-size-body) / 1 var(--oa-font-body);
 }
-.oa-field--compact { height: 24px; }
+.oa-field--compact { height: calc(var(--oa-row) - 4px); }
 textarea.oa-field { height: auto; min-height: 64px; padding: 6px 8px; line-height: 1.4; resize: vertical; }
 .oa-field::placeholder { color: var(--oa-text-secondary); }
 .oa-field:hover { border-color: var(--oa-text); }
@@ -168,8 +169,22 @@ textarea.oa-field:focus { padding: 5px 7px; }
 .oa-field[aria-invalid="true"] { border-color: var(--oa-error); }
 .oa-field:disabled { background: var(--oa-panel); border-color: var(--oa-border); color: var(--oa-text-disabled); }
 .oa-field-message { margin-top: 4px; font-size: var(--oa-size-label); color: var(--oa-error); }
-select.oa-field { padding-right: 24px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--oa-text) 50%), linear-gradient(135deg, var(--oa-text) 50%, transparent 50%); background-position: calc(100% - 12px) 12px, calc(100% - 8px) 12px; background-size: 4px 4px; background-repeat: no-repeat; }
+select.oa-field { padding-right: 24px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--oa-text) 50%), linear-gradient(135deg, var(--oa-text) 50%, transparent 50%); background-position: calc(100% - 12px) center, calc(100% - 8px) center; background-size: 4px 4px; background-repeat: no-repeat; }
 .oa-label { display: grid; gap: 4px; font-weight: var(--oa-weight-medium); }
+
+/* Numeric stepper (issue #77). Inset keeps both arrows inside the field contour. */
+.oa-number-input { position: relative; display: block; min-width: 0; width: 100%; }
+.oa-number-input > .oa-field { box-sizing: border-box; width: 100%; padding-right: 26px; appearance: textfield; -moz-appearance: textfield; }
+.oa-number-input > .oa-field:focus { padding-right: 25px; }
+.oa-number-input input::-webkit-inner-spin-button, .oa-number-input input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.oa-number-stepper { position: absolute; top: 2px; right: 2px; bottom: 2px; z-index: 1; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); width: 20px; overflow: hidden; border-radius: 0 4px 4px 0; background: var(--oa-field); visibility: hidden; }
+.oa-number-input:hover > .oa-number-stepper, .oa-number-input:focus-within > .oa-number-stepper { visibility: visible; }
+.oa-number-stepper > .oa-button { display: grid; place-items: center; width: 100%; height: auto; min-height: 0; padding: 0; border: 0; border-radius: 0; }
+.oa-number-arrow { width: 0; height: 0; border-left: 3px solid transparent; border-right: 3px solid transparent; }
+.oa-number-arrow--up { border-bottom: 4px solid currentColor; }
+.oa-number-arrow--down { border-top: 4px solid currentColor; }
+@media (hover: none) { .oa-number-input > .oa-number-stepper { visibility: visible; } }
+/* End numeric stepper. */
 
 .oa-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .oa-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--oa-accent); }
@@ -188,9 +203,9 @@ select.oa-field { padding-right: 24px; appearance: none; background-image: linea
 
 /* ---------- Labels: status, chip, pill ---------- */
 
-.oa-status, .oa-chip { display: inline-flex; align-items: center; gap: 4px; font: var(--oa-weight-regular) var(--oa-size-label) / 1.4 var(--oa-font-mono); white-space: nowrap; }
+.oa-status, .oa-chip { display: inline-flex; align-items: center; gap: 4px; font: var(--oa-weight-regular) var(--oa-size-label) / 1.4 var(--oa-font-body); white-space: nowrap; }
 .oa-status { padding: 1px 8px; border-radius: var(--oa-radius-full); border: 1px solid var(--oa-text-secondary); color: var(--oa-text-secondary); }
-.oa-chip { padding: 1px 7px; border-radius: 4px; border: 1px solid var(--oa-border); background: var(--oa-c-chip); color: var(--oa-text-secondary); text-transform: uppercase; }
+.oa-chip { padding: 1px 8px; border-radius: var(--oa-radius-full); border: 1px solid var(--oa-border); background: var(--oa-c-chip); color: var(--oa-text-secondary); }
 .oa-status--error, .oa-chip--error { border-color: var(--oa-error); background: var(--oa-error-tint); color: var(--oa-error); }
 .oa-status--warning, .oa-chip--warning { border-color: var(--oa-warning); background: var(--oa-warning-tint); color: var(--oa-warning); }
 .oa-status--success, .oa-chip--success { border-color: var(--oa-success); background: var(--oa-success-tint); color: var(--oa-success); }
@@ -200,17 +215,17 @@ select.oa-field { padding-right: 24px; appearance: none; background-image: linea
 .oa-pill {
   display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
   border: 1px solid var(--oa-border); border-radius: var(--oa-radius-full);
-  background: var(--oa-raised); color: var(--oa-text); box-shadow: 0 2px 6px -2px var(--oa-c-shadow);
+  background: var(--oa-raised); color: var(--oa-text);
   font: var(--oa-weight-semibold) 14px / 1.2 var(--oa-font-body); cursor: pointer;
 }
 .oa-pill:hover { border-color: var(--oa-accent); }
-.oa-pill[aria-pressed="true"] { border-color: transparent; color: var(--oa-text-on-accent); background: linear-gradient(180deg, var(--oa-accent-hover), var(--oa-accent)); box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--oa-accent) 80%, transparent); }
-.oa-count { padding: 1px 7px; border-radius: var(--oa-radius-full); background: var(--oa-hover); font: var(--oa-weight-regular) 11px / 1.4 var(--oa-font-mono); }
+.oa-pill[aria-pressed="true"] { border-color: transparent; color: var(--oa-text-on-accent); background: var(--oa-accent); }
+.oa-count { padding: 1px 7px; border-radius: var(--oa-radius-full); background: var(--oa-hover); font: var(--oa-weight-regular) 11px / 1.4 var(--oa-font-numbers); }
 .oa-pill[aria-pressed="true"] .oa-count { background: rgba(28, 25, 23, 0.12); }
-.oa-pill-letter { padding: 0 5px; border: 1px solid var(--oa-border); border-radius: 4px; font: 10px / 1.5 var(--oa-font-mono); }
+.oa-pill-letter { padding: 0 5px; border: 1px solid var(--oa-border); border-radius: 4px; font: 10px / 1.5 var(--oa-font-body); }
 .oa-pill[aria-pressed="true"] .oa-pill-letter { border-color: rgba(28, 25, 23, 0.2); }
 
-/* ---------- Tiles and cards (tiles never lift, the website cards do) ---------- */
+/* ---------- Tiles and cards (tiles never lift, website cards get a shadow) ---------- */
 
 .oa-icon-tile {
   display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px;
@@ -221,7 +236,7 @@ select.oa-field { padding-right: 24px; appearance: none; background-image: linea
 .oa-icon-tile--compact { width: 32px; height: 32px; }
 .oa-icon-tile--compact .oa-icon { width: 18px; height: 18px; }
 /* The website's amber tile, also for app logos. */
-.oa-icon-tile--amber { border-color: color-mix(in srgb, var(--oa-accent) 25%, transparent); border-radius: 25%; background: linear-gradient(145deg, color-mix(in srgb, var(--oa-accent) 18%, transparent), color-mix(in srgb, var(--oa-accent) 5%, transparent)); }
+.oa-icon-tile--amber { border-color: color-mix(in srgb, var(--oa-accent) 25%, transparent); border-radius: 25%; background: color-mix(in srgb, var(--oa-accent) 12%, transparent); }
 .oa-icon-tile img { width: 72%; height: 72%; object-fit: contain; }
 
 .oa-tile {
@@ -251,7 +266,7 @@ select.oa-field { padding-right: 24px; appearance: none; background-image: linea
 .oa-info-card dl { display: grid; grid-template-columns: 2fr 3fr; gap: 6px 8px; margin: 10px 0 0; }
 .oa-info-card dt { color: var(--oa-text-secondary); }
 .oa-info-card dd { margin: 0; font-weight: var(--oa-weight-medium); }
-.oa-figure { font: var(--oa-weight-medium) var(--oa-size-page-heading) / 1.2 var(--oa-font-heading); letter-spacing: var(--oa-letter-spacing-heading); }
+.oa-figure { font: var(--oa-weight-bold) var(--oa-size-page-heading) / 1.2 var(--oa-font-heading); letter-spacing: var(--oa-letter-spacing-heading); }
 .oa-figure--accent { color: var(--oa-accent-text); }
 
 .oa-recent { border: 1px solid var(--oa-border); border-radius: var(--oa-radius-large); background: var(--oa-raised); overflow: hidden; }
@@ -260,24 +275,23 @@ select.oa-field { padding-right: 24px; appearance: none; background-image: linea
 .oa-recent a:hover { background: var(--oa-hover); }
 .oa-recent b { font-weight: var(--oa-weight-medium); }
 
-/* Website card: white-to-warm gradient, light line on top, 12 px corners, deep soft shadow. */
+/* Website card: white with a fine line and 20 px corners; a soft warm shadow on hover only. */
 .oa-site-card {
   display: flex; flex-direction: column; gap: 12px; padding: 18px;
-  border: 1px solid var(--oa-border); border-radius: 12px;
-  background: linear-gradient(180deg, var(--oa-c-shine) 0, var(--oa-raised) 2px, color-mix(in srgb, var(--oa-frame) 30%, var(--oa-raised)) 100%);
-  box-shadow: 0 14px 30px -12px var(--oa-c-shadow);
-  transition: transform .2s, box-shadow .2s;
+  border: 1px solid var(--oa-border); border-radius: var(--oa-radius-card);
+  background: var(--oa-raised);
+  transition: border-color .2s, box-shadow .2s;
 }
-.oa-site-card:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -14px var(--oa-c-shadow); }
+.oa-site-card:hover { border-color: var(--oa-accent); box-shadow: 0 22px 44px -26px var(--oa-c-shadow); }
 .oa-site-card--featured { border: 2px solid var(--oa-accent); }
-.oa-site-card .oa-preview-image { display: block; width: 100%; border-radius: 8px; aspect-ratio: 640 / 304; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, #000 66%, transparent); mask-image: linear-gradient(180deg, #000 66%, transparent); }
+.oa-site-card .oa-preview-image { display: block; width: 100%; border-radius: 12px; aspect-ratio: 640 / 304; object-fit: cover; }
 .oa-card-actions { display: flex; align-items: center; gap: 8px; margin-top: auto; }
 
 /* The website's dark band and its glass cards. Always dark, whatever the theme. */
-.oa-dark-band { position: relative; padding: 32px; color: #EDEBE8; background: linear-gradient(180deg, color-mix(in srgb, #fff 6%, #33333C) 0, #2A2A32 70%); border-bottom: 3px solid var(--oa-brand-amber); }
+.oa-dark-band { position: relative; padding: 32px; color: #EDE4D8; background: #1C1917; border-bottom: 3px solid var(--oa-brand-amber); }
 .oa-dark-band .oa-heading { color: #fff; }
-.oa-dark-band .oa-secondary, .oa-dark-band .oa-mono-label { color: #B8B5B0; }
-.oa-glass-card { padding: 18px; border: 1px solid var(--oa-c-glass-border); border-radius: 12px; background: linear-gradient(180deg, rgba(255,255,255,0.16) 0, var(--oa-c-glass) 2px, rgba(255,255,255,0.024) 100%); box-shadow: 0 16px 34px -12px rgba(0,0,0,0.5); }
+.oa-dark-band .oa-secondary, .oa-dark-band .oa-mono-label { color: #C2B9AE; }
+.oa-glass-card { padding: 18px; border: 1px solid var(--oa-c-glass-border); border-radius: var(--oa-radius-card); background: var(--oa-c-glass); }
 
 /* ---------- Notifications and dialogs ---------- */
 
@@ -293,6 +307,15 @@ select.oa-field { padding-right: 24px; appearance: none; background-image: linea
 .oa-banner--success > .oa-icon { color: var(--oa-success); --icon-accent: currentColor; }
 .oa-banner--info > .oa-icon, .oa-banner > .oa-icon { color: var(--oa-info); --icon-accent: currentColor; }
 
+/* Update notice in the title bar (issue #33): "Versie … staat klaar" and a compact Bijwerken button. */
+.oa-update-notice { display: inline-flex; align-items: center; gap: 8px; font-size: var(--oa-size-label); color: var(--oa-text-secondary); white-space: nowrap; }
+
+/* Feedback dialog (design 0.4, Feedback, decision 11): to Open Feedback Studio. */
+.oa-feedback-form { display: grid; gap: 12px; }
+.oa-feedback-kinds { display: flex; flex-wrap: wrap; gap: 16px; }
+.oa-feedback-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.oa-feedback-form .oa-secondary { margin: 0; font-size: var(--oa-size-label); }
+
 .oa-toast { display: flex; gap: 10px; width: 340px; padding: 12px; border-radius: var(--oa-radius-large); background: var(--oa-raised); box-shadow: var(--oa-shadow-popup); }
 .oa-toast > div { flex: 1; display: grid; gap: 2px; }
 .oa-toast b { font-weight: var(--oa-weight-semibold); }
@@ -303,7 +326,7 @@ select.oa-field { padding-right: 24px; appearance: none; background-image: linea
 .oa-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 
 .oa-menu { min-width: 200px; padding: 4px; border-radius: var(--oa-radius-large); background: var(--oa-raised); box-shadow: var(--oa-shadow-popup); }
-.oa-menu button { display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 8px; border: 0; border-radius: var(--oa-radius-small); background: none; color: var(--oa-text); font: inherit; text-align: left; cursor: pointer; }
+.oa-menu button { display: flex; align-items: center; gap: 8px; width: 100%; height: var(--oa-row); padding: 0 8px; border: 0; border-radius: var(--oa-radius-small); background: none; color: var(--oa-text); font: inherit; text-align: left; cursor: pointer; }
 .oa-menu button:hover { background: var(--oa-hover); }
 .oa-menu kbd { margin-left: auto; font: var(--oa-size-label) var(--oa-font-mono); color: var(--oa-text-secondary); }
 .oa-menu hr { margin: 4px 0; border: 0; height: 1px; background: var(--oa-border); }
@@ -316,28 +339,31 @@ select.oa-field { padding-right: 24px; appearance: none; background-image: linea
 .oa-panel { display: flex; flex-direction: column; background: var(--oa-panel); border: 1px solid var(--oa-border); box-shadow: var(--oa-shadow-panel); }
 .oa-panel-header { display: flex; align-items: center; gap: 4px; height: var(--oa-shell-panel-header); padding: 0 8px; border-bottom: 1px solid var(--oa-border); }
 .oa-panel-header > .oa-mono-label { flex: 1; }
-.oa-property { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 8px; height: 28px; padding: 0 8px; }
+.oa-property { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 8px; height: var(--oa-row); padding: 0 8px; }
 .oa-property > span:first-child { color: var(--oa-text-secondary); }
 
 /* Table: header 28 px with a strong line, rows 28 px with a line, no zebra stripes. */
 .oa-table { width: 100%; border-collapse: collapse; font-size: var(--oa-size-body); }
-.oa-table th { height: 28px; padding: 0 8px; text-align: left; border-bottom: 1px solid var(--oa-border-strong); font: var(--oa-size-label) var(--oa-font-mono); letter-spacing: var(--oa-letter-spacing-mono-label); text-transform: uppercase; color: var(--oa-text-secondary); font-weight: var(--oa-weight-regular); }
-.oa-table td { height: 28px; padding: 0 8px; border-bottom: 1px solid var(--oa-border); }
+.oa-table th { height: var(--oa-row); padding: 0 8px; text-align: left; border-bottom: 1px solid var(--oa-border-strong); font: var(--oa-size-label) var(--oa-font-mono); letter-spacing: var(--oa-letter-spacing-mono-label); text-transform: uppercase; color: var(--oa-text-secondary); font-weight: var(--oa-weight-regular); }
+.oa-table td { height: var(--oa-row); padding: 0 8px; border-bottom: 1px solid var(--oa-border-subtle); }
 .oa-table tbody tr:hover { background: var(--oa-hover); }
 .oa-table tr[aria-selected="true"] { background: var(--oa-selected); box-shadow: inset 3px 0 var(--oa-selected-bar); }
 .oa-table .oa-number { font-family: var(--oa-font-numbers); }
+/* Alignment is independent of the number font; apps may override the inherited token.
+   Include table specificity so column headings follow the same choice as values. */
+.oa-number, .oa-number-align, .oa-table .oa-number-align { text-align: var(--oa-number-align, right); }
 
 /* Tabs with an amber underline (ribbon tabs, settings pages). */
 .oa-tabs { display: flex; gap: 0; height: var(--oa-shell-ribbon-tabs); border-bottom: 1px solid var(--oa-border); }
 .oa-tabs button, .oa-tabs a { position: relative; padding: 0 12px; border: 0; background: none; color: var(--oa-text-secondary); font: var(--oa-weight-medium) var(--oa-size-body) var(--oa-font-body); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
 .oa-tabs button:hover, .oa-tabs a:hover { color: var(--oa-text); background: var(--oa-hover); }
 .oa-tabs [aria-selected="true"] { color: var(--oa-text); font-weight: var(--oa-weight-semibold); }
-.oa-tabs [aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--oa-accent); }
+.oa-tabs [aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--oa-selected-bar); }
 
 /* Document tabs: 30 px, active one in the panel colour with an accent line on top. */
 .oa-document-tabs { display: flex; height: var(--oa-shell-document-tabs); background: var(--oa-docbar); border-bottom: 1px solid var(--oa-border); }
 .oa-document-tab { display: inline-flex; align-items: center; gap: 6px; max-width: 220px; padding: 0 6px 0 12px; border-right: 1px solid var(--oa-border); color: var(--oa-text-secondary); cursor: pointer; }
-.oa-document-tab[aria-selected="true"] { background: var(--oa-panel); color: var(--oa-text); box-shadow: inset 0 2px var(--oa-accent); }
+.oa-document-tab[aria-selected="true"] { background: var(--oa-panel); color: var(--oa-text); box-shadow: inset 0 2px var(--oa-selected-bar); }
 .oa-document-tab .oa-dirty { width: 6px; height: 6px; border-radius: 50%; background: var(--oa-accent); }
 
 /* ---------- Workflow pages ---------- */
@@ -367,7 +393,7 @@ select.oa-field { padding-right: 24px; appearance: none; background-image: linea
 /* ---------- High contrast: no gradients, glows or lifts; borders get 2 px ---------- */
 
 [data-oa-theme^="high-contrast"] :is(.oa-site-button, .oa-site-card, .oa-pill, .oa-glass-card) { background: var(--oa-raised); box-shadow: none; transform: none; }
-[data-oa-theme^="high-contrast"] :is(.oa-site-button--primary, .oa-pill[aria-pressed="true"]) { background: var(--oa-accent); }
+[data-oa-theme^="high-contrast"] :is(.oa-site-button--primary:not(:disabled), .oa-pill[aria-pressed="true"]) { background: var(--oa-accent); }
 [data-oa-theme^="high-contrast"] :is(.oa-button, .oa-icon-button, .oa-tile, .oa-site-button, .oa-pill, .oa-round-icon):hover { border-color: var(--oa-accent); box-shadow: inset 0 0 0 1px var(--oa-accent); }
 [data-oa-theme^="high-contrast"] .oa-button--primary:hover { border-color: var(--oa-text); }
 [data-oa-theme^="high-contrast"] .oa-tile:active { box-shadow: inset 0 0 0 3px var(--oa-accent); background: var(--oa-raised); }

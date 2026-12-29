@@ -1,13 +1,13 @@
 # Open Calc Studio — API Documentatie
 
 > Product: 2026.44.0; native bestandsformaat: 2.2.0. Vite 7, React 19, TypeScript 5.9, Zustand 5, Tauri 2.
-> De onafhankelijke headless REST/HTTP-MCP-service staat in [cloud-api.md](cloud-api.md); de bestaande desktop-API staat in [api/README.md](api/README.md).
+> De onafhankelijke headless REST/HTTP-MCP-service staat in [cloud-api.md](cloud-api.md), met de bewerkingen en voorbeelden met `curl`; de bestaande desktop-API staat in [api/README.md](api/README.md).
 
 ---
 
 ## 1. Bestandsformaat (.ifcCalc)
 
-Open Calc Studio slaat projecten op als `.ifcCalc` (JSON). Het formaat is gebaseerd op het `ProjectFile` type. Bij opslaan met de extensie `.ifcx` wordt hetzelfde complete project als IFCX geschreven; zie 4.2.
+`.ifcCalc` (JSON) is het eigen formaat van Open Calc Studio; een nieuwe begroting wordt standaard een `.ifcx`. Het formaat is gebaseerd op het `ProjectFile` type. Bij opslaan met de extensie `.ifcx` wordt hetzelfde complete project als IFCX geschreven; zie 4.2.
 
 ### 1.1 ProjectFile (root)
 

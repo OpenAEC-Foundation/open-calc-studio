@@ -106,7 +106,7 @@
 
 .settings-select:focus {
   border-color: var(--theme-focus-color);
-  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
+  box-shadow: 0 0 0 2px rgba(240, 140, 10, 0.2);
 }
 
 .settings-select option {

@@ -1,6 +1,6 @@
 {
   "name": "@openaec/open-calc-studio",
-  "version": "2026.52.0",
+  "version": "2026.52.1",
   "description": "Open Calc Studio as an embeddable React component and library: construction cost estimating with import/export of .ifcCalc, FIEBDC-3 (.bc3), ÖNORM A 2063 (.onlv/.onlb), CUF, IBIS-TRAD and more.",
   "license": "LGPL-3.0-only",
   "type": "module",
@@ -80,7 +80,6 @@
     "@tauri-apps/plugin-store": "^2.4.2",
     "7z-wasm": "^1.2.0",
     "buffer": "^6.0.3",
-    "dxf-parser": "^1.1.2",
     "i18next": "^25.8.18",
     "i18next-browser-languagedetector": "^8.2.1",
     "pdfjs-dist": "6.4.299",

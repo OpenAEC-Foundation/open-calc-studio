@@ -162,6 +162,7 @@
     "cannotHide": "Lajur ini membawa maklumat struktur dan tidak boleh disembunyikan",
     "showHide": "Papar / sembunyikan lajur",
     "showAll": "Papar semua lajur",
+    "resetWidths": "Pulihkan lebar lajur lalai",
     "explain": "Penerangan lajur {{name}}"
   },
   "findReplace": {

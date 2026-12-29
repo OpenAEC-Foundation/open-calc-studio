@@ -681,15 +681,15 @@ tr.pd-chapter td { font-weight: 700; border-top: 1px solid #A8A29E; padding-top:
 tr.pd-item td { font-weight: 600; padding-top: 4px; }
 tr.pd-text td, tr.pd-line td { color: #57575E; }
 tr.pd-subtotal td { font-style: italic; }
-tr.pd-words td { font-size: 7.5pt; color: #36363E; padding-bottom: 5px; }
+tr.pd-words td { font-size: 7.5pt; color: #1C1917; padding-bottom: 5px; }
 tr.pd-itemTotal td { font-weight: 600; border-top: 1px solid #E7E5E4; }
-tr.pd-chapterTotal td { font-weight: 700; border-top: 1px solid #36363E; }
-tr.pd-grandTotal td { font-weight: 700; font-size: 9.5pt; border-top: 3px double #36363E; padding-top: 5px; }
+tr.pd-chapterTotal td { font-weight: 700; border-top: 1px solid #1C1917; }
+tr.pd-grandTotal td { font-weight: 700; font-size: 9.5pt; border-top: 3px double #1C1917; padding-top: 5px; }
 tr.pd-spacer td { height: 6px; padding: 0; }
 .pd-signatures { margin-top: 10mm; page-break-inside: avoid; break-inside: avoid; font-size: 8.5pt; }
 .pd-place-date { margin: 0 0 4mm; }
 .pd-signers { display: flex; gap: 10mm; }
 .pd-sign { flex: 1; max-width: 70mm; }
 .pd-sign-role { color: #57575E; }
-.pd-sign-name { margin-top: 20mm; padding-top: 3px; border-top: 1px solid #36363E; min-height: 1em; }
+.pd-sign-name { margin-top: 20mm; padding-top: 3px; border-top: 1px solid #1C1917; min-height: 1em; }
 `;

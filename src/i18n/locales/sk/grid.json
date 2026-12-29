@@ -162,6 +162,7 @@
     "cannotHide": "Tento stĺpec nesie štruktúrne informácie a nedá sa skryť",
     "showHide": "Zobraziť / skryť stĺpce",
     "showAll": "Zobraziť všetky stĺpce",
+    "resetWidths": "Obnoviť predvolené šírky stĺpcov",
     "explain": "Vysvetlenie stĺpca {{name}}"
   },
   "findReplace": {
