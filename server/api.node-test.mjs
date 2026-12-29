@@ -220,3 +220,12 @@ test('the service refuses to start without valid key digests', () => {
   assert.throws(() => createApi({ keyHashes: [] }), /OPENAEC_API_SLEUTELS/);
   assert.throws(() => createApi({ keyHashes: ['plain-text-key'] }), error => /OPENAEC_API_SLEUTELS/.test(error.message) && !error.message.includes('plain-text-key'));
 });
+test('the totals of an .ifcx file are given over HTTP; a file that cannot be used says why', async () => {
+  const ifcx = JSON.parse(readFileSync(new URL('../src/test/fixtures/ifcx/full-project-2026.52.0.ifcx', import.meta.url), 'utf8'));
+  const response = await tool('get_project_totals', { project: ifcx }), body = await response.json();
+  assert.equal(response.status, 200); assert.ok(body.totals.aanneemsomAfgerond > 0); assert.deepEqual(Object.keys(body), ['totals']);
+  for (const [name, project, code] of [['calculate_project', ifcx, 'IFCX_TOTALS_ONLY'], ['get_project_totals', { data: [] }, 'IFCX_WITHOUT_ESTIMATE']]) {
+    const refused = await tool(name, { project }), error = await refused.json();
+    assert.deepEqual([refused.status, error.error_code], [422, code]); assert.ok(error.melding.includes('.ifcx'));
+  }
+});

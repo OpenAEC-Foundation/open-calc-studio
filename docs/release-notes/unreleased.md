@@ -6,7 +6,8 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 - **Rekendienst (API) voor de SuperCloud** (#273): werkt nu ook op ARM-servers,
   zegt bij onvolledige invoer wat er ontbreekt, en telt bij een gekozen variant
-  alleen die variant mee, net als het programma. Standaard nu hoogstens 2 MB per
+  alleen die variant mee, net als het programma. Aantallen uit een rekenblad rekenen
+  mee als een cel wijzigt, en van een `.ifcx` geeft de dienst de totalen. Standaard nu hoogstens 2 MB per
   verzoek en 2 berekeningen tegelijk; beide zijn in te stellen.
 - **Een rekenblad verwijderen** (#271): het rechtermuisknopmenu op de tab van een
   blad gaat naar boven open. **Verwijderen** viel onder de rand van het venster.

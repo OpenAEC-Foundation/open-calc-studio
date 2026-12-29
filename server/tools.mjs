@@ -1,6 +1,9 @@
 import { COST_ROW_TYPES } from '../src/types/costModel.ts';
 import { FILE_FORMAT_VERSION } from '../src/services/file/fileService.ts';
 import { variantCalculatedItems } from '../src/services/grid/variantTotals.ts';
+import { linkedItems } from '../src/services/quantity/linkedQuantities.ts';
+import { recalcSheetCells } from '../src/state/slices/subSheetSlice.ts';
+import { assertComplete, calcIfcxToProject } from '../src/services/ifcx/readProject.ts';
 import { calculateProject, deserializeProject, getStaartBreakdown, listRecipes, getRecipe, validateRecipe, evaluateRecipe, compareRecipeVariants } from '../src/lib/core.ts';
 const rowTypes = new Set(COST_ROW_TYPES);
 const numberFields = ['quantity','normQuantity','normFactor','normDivisor','normUnitPrice','laborPrice','materialPrice','unitPrice','total','staartPercentage','staartDoelbedrag','staartVastBedrag','staartAfrondingStap','staartBtwBasis'];
@@ -44,6 +47,10 @@ export const projectSchema = {
     } },
   },
 };
+export const ifcxSchema = {
+  type: 'object', required: ['data'], additionalProperties: true, description: 'The JSON of an .ifcx file that holds a Calc estimate.',
+  properties: { header: { type: 'object', additionalProperties: true }, data: { type: 'array', items: { type: 'object', additionalProperties: true } } },
+};
 // Cost recipes: the cost build-up of one building element as a function of its dimensions.
 const parameterValues = { type: 'object', additionalProperties: { type: ['number', 'string'] }, maxProperties: 100, description: 'Parameter values that differ from the recipe defaults.' };
 const recipeArguments = {
@@ -57,8 +64,8 @@ const projectTools = ['calculate_project', 'get_project_totals'];
 export const tools = [
   { name: 'calculate_project', description: 'Recalculate an inline native estimate with the same calculator as the desktop; returns project and totals.',
     inputSchema: { type: 'object', properties: { project: projectSchema }, required: ['project'], additionalProperties: false } },
-  { name: 'get_project_totals', description: 'Calculate and summarize an inline estimate without changing it.',
-    inputSchema: { type: 'object', properties: { project: projectSchema }, required: ['project'], additionalProperties: false } },
+  { name: 'get_project_totals', description: 'Calculate and summarize an inline estimate without changing it. Accepts a native estimate (.ifcCalc) or an .ifcx file with a Calc estimate.',
+    inputSchema: { type: 'object', properties: { project: { anyOf: [projectSchema, ifcxSchema] } }, required: ['project'], additionalProperties: false } },
   { name: 'list_cost_recipes', description: 'List the built-in cost recipes (timber joist floor, precast concrete pile, steel tube pile) with their parameters, formulas and components.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
   { name: 'evaluate_cost_recipe', description: 'Calculate the direct cost of one building element from its dimensions: lines per resource, labour hours, total and cost per unit. "valid" is false when a price is missing, a formula fails or a constraint is not met; such a result must not be used.',
@@ -133,12 +140,54 @@ function calculate(name, args) {
     return executeRecipeTool(name, args);
   }
   if (!args || typeof args !== 'object' || Array.isArray(args) || Object.keys(args).some(key => key !== 'project')) throw new ApiError(422, 'INVALID_ARGUMENTS', 'Only inline project data is accepted; server paths and desktop commands are not available.');
-  const calculated = calculateProject(validateProject(args.project));
+  const input = isIfcx(args.project) ? projectFromIfcx(name, args.project) : args.project;
+  const calculated = calculateLikeApp(withAmounts(validateProject(input)));
   for (const item of calculated.items) if (!Number.isFinite(item.total) || !Number.isFinite(item.unitPrice)) throw new ApiError(422, 'CALCULATION_OVERFLOW', 'The calculated amount is outside the numeric range.');
   const totals = totalsOf(calculated);
-  const result = name === 'get_project_totals' ? { totals } : { project: calculated, totals };
-  const warnings = formatWarnings(args.project, totals);
+  const result = name === 'get_project_totals' ? { totals } : { project: withShownAmounts(calculated), totals };
+  const warnings = formatWarnings(input, totals);
   return warnings.length ? { ...result, warnings } : result;
+}
+const isIfcx = project => !!project && typeof project === 'object' && Array.isArray(project.data) && !Array.isArray(project.items);
+/** The estimate in an .ifcx file, for its totals. Giving it back as a project would lose what other software keeps in the file. */
+function projectFromIfcx(name, doc) {
+  if (name !== 'get_project_totals') throw new ApiError(422, 'IFCX_TOTALS_ONLY', 'An .ifcx file is accepted by get_project_totals only; calculate_project needs a native estimate (.ifcCalc).');
+  let project;
+  try { assertComplete(doc); project = calcIfcxToProject(doc); }
+  catch { throw new ApiError(422, 'IFCX_UNREADABLE', 'The estimate in this .ifcx file is incomplete, or was made with a newer version of Calc.'); }
+  if (!project) throw new ApiError(422, 'IFCX_WITHOUT_ESTIMATE', 'This .ifcx file holds no Calc estimate. Open and save it in Calc first.');
+  return project;
+}
+/** A row without amounts, such as a chapter written by hand, starts at 0 as in the app. */
+function withAmounts(project) {
+  return { ...project, items: project.items.map(item => item.unitPrice == null || item.total == null ? { ...item, unitPrice: item.unitPrice ?? 0, total: item.total ?? 0 } : item) };
+}
+/**
+ * What the app does on opening: calculate, and set linked quantities to what their source says now. The formulas
+ * of the sheets first, so a caller can change a cell. A formula that Calc cannot calculate keeps its stored result.
+ */
+function calculateLikeApp(project) {
+  const stored = project.spreadsheets?.sheets ?? project.subSheets;
+  const sheets = (Array.isArray(stored) ? stored : []).map(sheet => sheet?.cells && typeof sheet.cells === 'object' ? { ...sheet, cells: calculatedCells(sheet.cells) } : { ...sheet, cells: {} });
+  const calculated = calculateProject(project);
+  const items = linkedItems({ items: calculated.items, schedule: calculated.schedule, subSheets: sheets, ifcQuantities: [] });
+  if (!sheets.length) return { ...calculated, items };
+  return project.spreadsheets?.sheets ? { ...calculated, items, spreadsheets: { ...project.spreadsheets, sheets } } : { ...calculated, items, subSheets: sheets };
+}
+function calculatedCells(cells) {
+  const next = recalcSheetCells(cells);
+  for (const [ref, cell] of Object.entries(next)) if (cell?.computed === undefined && cells[ref]?.computed !== undefined) next[ref] = cells[ref];
+  return next;
+}
+/**
+ * With a chosen variant: the amounts of that variant, as the grid shows them and as `totals` adds them up. Rows of
+ * other variants stay in the project with their own amounts, so nothing is lost when the caller saves the result.
+ */
+function withShownAmounts(calculated) {
+  const shown = variantCalculatedItems(calculated.items, calculated.schedule);
+  if (shown === calculated.items) return calculated;
+  const byId = new Map(shown.map(item => [item.id, item]));
+  return { ...calculated, items: calculated.items.map(item => { const own = byId.get(item.id); return own ? { ...item, unitPrice: own.unitPrice, total: own.total } : item; }) };
 }
 /** Like the app: with a chosen design variant the totals are those of that variant, not of all variants together. */
 function totalsOf(calculated) {
@@ -146,14 +195,15 @@ function totalsOf(calculated) {
 }
 /**
  * The service calculates the rows as sent. The app converts a file in an older format first, and then adds
- * the standard markup and VAT rows when they are missing. Say so when that gives another amount.
+ * the standard markup and VAT rows when they are missing. A file without a version counts as the oldest format.
+ * Say so when that gives another amount.
  */
 function formatWarnings(project, totals) {
-  if (project.version == null || project.version === FILE_FORMAT_VERSION) return [];
+  if (project.version === FILE_FORMAT_VERSION) return [];
   let inApp;
-  try { inApp = totalsOf(calculateProject(deserializeProject(JSON.stringify(project)))); }
+  try { inApp = totalsOf(calculateLikeApp(withAmounts(deserializeProject(JSON.stringify(project))))); }
   catch { return [{ code: 'UNSUPPORTED_FORMAT', message: 'The app of this version cannot open this file format; check the amounts.' }]; }
   if (Math.abs(inApp.aanneemsomAfgerond - totals.aanneemsomAfgerond) < 0.005) return [];
-  return [{ code: 'OLD_FILE_FORMAT', message: 'This file has an older format. The app converts it when opening, for example by adding the standard markups and VAT, and then shows another total. Open and save it in the app first to get that total here.' }];
+  return [{ code: 'OLD_FILE_FORMAT', message: `This file has an older format or no version. The app converts it when opening, for example by adding the standard markups and VAT, and then shows another total. Open and save it in the app first to get that total here, or send version "${FILE_FORMAT_VERSION}" if the rows are complete.` }];
 }
 export { ApiError };
