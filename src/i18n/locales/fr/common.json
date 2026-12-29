@@ -567,6 +567,7 @@
     "variationGone": "ne figure plus dans l'estimation",
     "counts": "Pris en compte",
     "countsNotAgreed": "non, pas encore accepté",
+    "notAgreedYet": "pas encore accepté",
     "countsNoAmount": "non, montant manquant",
     "countsIn": "dans {{term}}",
     "countsFrom": "dès {{term}}, à ce jour {{percent}} réalisé",

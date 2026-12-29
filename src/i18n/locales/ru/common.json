@@ -567,6 +567,7 @@
     "variationGone": "больше нет в смете",
     "counts": "Учитывается",
     "countsNotAgreed": "нет, ещё не согласовано",
+    "notAgreedYet": "ещё не согласовано",
     "countsNoAmount": "нет, не указана сумма",
     "countsIn": "да, {{term}}",
     "countsFrom": "начиная с: {{term}}, сейчас готово {{percent}}",

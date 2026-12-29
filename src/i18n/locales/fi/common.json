@@ -567,6 +567,7 @@
     "variationGone": "ei enää kustannusarviossa",
     "counts": "Lasketaan mukaan",
     "countsNotAgreed": "ei, ei vielä sovittu",
+    "notAgreedYet": "ei vielä sovittu",
     "countsNoAmount": "ei, summa puuttuu",
     "countsIn": "kyllä, {{term}}",
     "countsFrom": "alkaen: {{term}}, nyt {{percent}} valmis",

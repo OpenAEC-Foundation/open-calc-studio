@@ -567,6 +567,7 @@
     "variationGone": "више није у предмеру",
     "counts": "Рачуна се",
     "countsNotAgreed": "не, још није договорено",
+    "notAgreedYet": "још није договорено",
     "countsNoAmount": "не, недостаје износ",
     "countsIn": "да, {{term}}",
     "countsFrom": "од: {{term}}, сада {{percent}} готово",

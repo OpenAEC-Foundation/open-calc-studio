@@ -114,7 +114,7 @@ export function measurementMinWidth(columnCount: number = 0): number {
 export const MEASUREMENT_TRAILING = ACTION_WIDTH + GAP + PAD_RIGHT - 6;
 
 /** Sneltoetsen (met Ctrl) die vanuit een meetregel naar de app mogen. */
-const APP_SHORTCUTS: ReadonlySet<string> = new Set(['s', 'o', 'n', 'p', '+', '=', '-', '_', '0']);
+export const APP_SHORTCUTS: ReadonlySet<string> = new Set(['s', 'o', 'n', 'p', '+', '=', '-', '_', '0']);
 
 /** Esc: het vak terugzetten en de grid weer de focus geven, zodat pijltjes werken. */
 function leaveToGrid(el: HTMLInputElement): void {

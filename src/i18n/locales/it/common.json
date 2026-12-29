@@ -567,6 +567,7 @@
     "variationGone": "non è più nel preventivo",
     "counts": "Conta?",
     "countsNotAgreed": "no, non ancora concordata",
+    "notAgreedYet": "non ancora concordata",
     "countsNoAmount": "no, manca l'importo",
     "countsIn": "in {{term}}",
     "countsFrom": "da {{term}}, ora {{percent}} eseguito",

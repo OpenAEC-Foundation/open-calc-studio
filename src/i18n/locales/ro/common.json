@@ -568,6 +568,7 @@
     "variationGone": "nu mai este în deviz",
     "counts": "Se ia în calcul",
     "countsNotAgreed": "nu, încă neconvenit",
+    "notAgreedYet": "încă neconvenit",
     "countsNoAmount": "nu, lipsește suma",
     "countsIn": "în {{term}}",
     "countsFrom": "începând cu {{term}}, acum {{percent}} realizat",

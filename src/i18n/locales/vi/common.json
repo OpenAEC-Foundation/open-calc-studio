@@ -567,6 +567,7 @@
     "variationGone": "không còn trong dự toán",
     "counts": "Được tính",
     "countsNotAgreed": "không, chưa thống nhất",
+    "notAgreedYet": "chưa thống nhất",
     "countsNoAmount": "không, thiếu số tiền",
     "countsIn": "trong {{term}}",
     "countsFrom": "từ {{term}}, nay hoàn thành {{percent}}",

@@ -569,6 +569,7 @@
     "variationGone": "nie ma już w kosztorysie",
     "counts": "Liczy się",
     "countsNotAgreed": "nie, jeszcze nieuzgodnione",
+    "notAgreedYet": "jeszcze nieuzgodnione",
     "countsNoAmount": "nie, brak kwoty",
     "countsIn": "tak, {{term}}",
     "countsFrom": "od: {{term}}, teraz wykonano {{percent}}",

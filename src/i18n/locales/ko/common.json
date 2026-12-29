@@ -567,6 +567,7 @@
     "variationGone": "견적에 더 이상 없음",
     "counts": "집계",
     "countsNotAgreed": "아니요, 합의 전",
+    "notAgreedYet": "합의 전",
     "countsNoAmount": "아니요, 금액 없음",
     "countsIn": "{{term}}에 집계",
     "countsFrom": "{{term}}부터, 현재 {{percent}} 완료",

@@ -568,6 +568,7 @@
     "variationGone": "ບໍ່ມີໃນການຄາດຄະເນແລ້ວ",
     "counts": "ນັບ",
     "countsNotAgreed": "ບໍ່ນັບ, ຍັງບໍ່ໄດ້ຕົກລົງ",
+    "notAgreedYet": "ຍັງບໍ່ໄດ້ຕົກລົງ",
     "countsNoAmount": "ບໍ່ນັບ, ຍັງບໍ່ມີຈຳນວນເງິນ",
     "countsIn": "ໃນ{{term}}",
     "countsFrom": "ຕັ້ງແຕ່{{term}}, ຕອນນີ້ສຳເລັດ {{percent}}",

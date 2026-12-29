@@ -567,6 +567,7 @@
     "variationGone": "دیگر در برآورد نیست",
     "counts": "محاسبه می‌شود",
     "countsNotAgreed": "خیر، هنوز توافق نشده",
+    "notAgreedYet": "هنوز توافق نشده",
     "countsNoAmount": "خیر، مبلغ وارد نشده",
     "countsIn": "در {{term}}",
     "countsFrom": "از {{term}} به بعد، اکنون {{percent}} انجام‌شده",

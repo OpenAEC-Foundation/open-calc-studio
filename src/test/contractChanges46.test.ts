@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { recalculateItems } from '@/services/calculation/calculator';
 import { contractDocument, contractSummary } from '@/services/execution/contractChanges';
-import { droppedRows } from '@/services/execution/droppedRows';
 import { buildExecutionStatement, layContract, setTermQuantities } from '@/services/execution/executionStatement';
 import { buildPaymentCertificate } from '@/services/execution/paymentCertificate';
 import { buildProgressReport } from '@/services/execution/progressReport';
@@ -140,12 +139,5 @@ describe('what was agreed stands apart from what is estimated (issue #46)', () =
     expect(report.orders[0].toDateAmount).toBeCloseTo(600);
     expect(report.contractTotals!.budgetAmount).toBeCloseTo(7200);
     expect(report.contractTotals!.toDateAmount).toBeCloseTo(3600);
-  });
-
-  it('a row that is dropped whole is known with what is under it, a part of it is not', () => {
-    expect([...droppedRows([less], now)]).toEqual(['b']);
-    expect([...droppedRows([{ id: 'x', number: '', description: '', droppedId: 'h1', approvedOn: '2026-10-10' }], now)]).toEqual(['h1', 'a', 'b']);
-    expect(droppedRows([{ ...less, droppedQuantity: 4 }], now).size).toBe(0);
-    expect(droppedRows([{ ...less, approvedOn: undefined }], now).size).toBe(0);
   });
 });

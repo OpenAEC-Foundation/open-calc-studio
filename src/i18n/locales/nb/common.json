@@ -567,6 +567,7 @@
     "variationGone": "ikke lenger i kalkylen",
     "counts": "Teller med",
     "countsNotAgreed": "nei, ikke avtalt ennå",
+    "notAgreedYet": "ikke avtalt ennå",
     "countsNoAmount": "nei, beløp mangler",
     "countsIn": "i {{term}}",
     "countsFrom": "fra {{term}}, nå {{percent}} ferdig",

@@ -632,6 +632,7 @@
     "variationGone": "no longer in the estimate",
     "counts": "Counts",
     "countsNotAgreed": "no, not agreed yet",
+    "notAgreedYet": "not agreed yet",
     "countsNoAmount": "no, amount missing",
     "countsIn": "in {{term}}",
     "countsFrom": "from {{term}}, now {{percent}} complete",

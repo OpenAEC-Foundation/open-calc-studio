@@ -17,6 +17,8 @@ import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
 import { ROW_HEIGHT, columnFill, columnWidthKey, getColumnWidth, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden, isHoursColumn } from './gridConstants';
 import { GridTotals } from './GridTotals';
+import { OrderLineRows } from './OrderLineRows';
+import { orderLines, placeOrderLines } from '@/services/execution/orderLines';
 import { gridShortcut, isCopiedBlock, pasteCells } from './gridCellActions';
 import { GridSumBar } from './GridSumBar';
 import { isFooterRow, computeParentIds } from '@/services/grid/gridRows';
@@ -101,6 +103,7 @@ export const CostGrid: React.FC = () => {
   const changeDisplayMode = useAppStore(s => s.schedule.changeDisplayMode ?? 'row');
 
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number; rowIndex: number; itemId?: string } | null>(null);
+  const [newOrderLine, setNewOrderLine] = useState<string | null>(null);
   const [dropHint, setDropHint] = useState<{ rowId: string; pos: 'before' | 'after' | 'inside' } | null>(null);
   const [draggingIds, setDraggingIds] = useState<Set<string>>(new Set());
   const [excelPickerItem, setExcelPickerItem] = useState<CostItem | null>(null);
@@ -197,13 +200,18 @@ export const CostGrid: React.FC = () => {
     !!item && MEASUREMENT_VIEWS.has(gridView) && !item.isCollapsed && hasMeasurementLines(item),
   [gridView]);
 
+  // Extra and omitted work (#46) stands under the row it is about, as lines that are no rows of the estimate.
+  const execution = useAppStore(s => s.schedule.execution);
+  const contract = useAppStore(s => s.schedule.contract);
+  const orderLinesAfter = useMemo(() => placeOrderLines(visibleItems, orderLines(scopedItems, { execution, contract })), [visibleItems, scopedItems, execution, contract]);
+
   const getRowHeight = useCallback((index: number) => {
     const item = visibleItems[index];
-    const main = getMainRowHeight(index);
+    const main = getMainRowHeight(index) + (orderLinesAfter.get(item?.id)?.length ?? 0) * ROW_HEIGHT;
     return showsMeasurements(item) ? main + measurementBlockHeight(item) : main;
     // getMainRowHeight leest visibleItems, gridView, columns en de breedtes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visibleItems, showsMeasurements, gridView, columns, effectiveColumnWidths]);
+  }, [visibleItems, showsMeasurements, orderLinesAfter, gridView, columns, effectiveColumnWidths]);
 
   function getMainRowHeight(index: number): number {
     const item = visibleItems[index];
@@ -296,6 +304,18 @@ export const CostGrid: React.FC = () => {
     container.addEventListener('wheel', onWheel, { passive: false });
     return () => container.removeEventListener('wheel', onWheel);
   }, [gridZoom, setGridZoom]);
+
+  // A new line of extra work comes into view with the focus in its quantity. It can stand under many rows of the post.
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!newOrderLine || !container) return;
+    const index = visibleItems.findIndex(item => orderLinesAfter.get(item.id)?.some(line => line.id === newOrderLine));
+    const field = container.querySelector<HTMLElement>(`[data-order-line="${newOrderLine}"] input`);
+    if (index >= 0 && !field && (index < startIndex || index > endIndex)) { container.scrollTop = Math.max(0, rowOffsets[index] - HEADER_HEIGHT); setScrollTop(container.scrollTop); return; }
+    setNewOrderLine(null);
+    // After the menu gave the focus back to the table.
+    requestAnimationFrame(() => { field?.scrollIntoView?.({ block: 'nearest' }); field?.focus(); });
+  }, [newOrderLine, visibleItems, orderLinesAfter, rowOffsets, startIndex, endIndex, setScrollTop]);
 
   // Auto-scroll to keep active row visible
   useEffect(() => {
@@ -470,6 +490,7 @@ export const CostGrid: React.FC = () => {
     return index < startIndex ? [pinned, ...rows] : [...rows, pinned];
   }, [visibleSlice, visibleItems, startIndex, endIndex, editingMeasurementPost, showsMeasurements]);
 
+  const itemDepth = useMemo(() => new Map(orderLinesAfter.size > 0 ? visibleItems.map(item => [item.id, item.depth]) : []), [orderLinesAfter, visibleItems]);
   const hideTotalSet = useMemo(() => computeHideTotalSet(items), [items]);
   // Welke rijen hebben daadwerkelijk iets onder zich? Alleen die krijgen een
   // klikbare chevron; lege posten houden de plek vrij zodat de omschrijving
@@ -717,7 +738,7 @@ export const CostGrid: React.FC = () => {
                     : undefined}
                   hideTotal={hideTotalSet.has(item.id)}
                   hasChildren={parentIds.has(item.id)}
-                  rowHeight={block ? getMainRowHeight(rowIndex) : getRowHeight(rowIndex)}
+                  rowHeight={getMainRowHeight(rowIndex)}
                   columns={columns}
                   columnWidths={effectiveColumnWidths}
                   isChapterFooter={chapterFooterIds.has(item.id)}
@@ -749,6 +770,7 @@ export const CostGrid: React.FC = () => {
                     pinnedTop={pinned ? (rowOffsets[rowIndex] ?? 0) + getMainRowHeight(rowIndex) - offsetY : undefined}
                   />
                 )}
+                {!pinned && orderLinesAfter.get(item.id)?.map(line => <OrderLineRows key={line.id} line={line} depth={itemDepth.get(line.rowId) ?? 0} columns={columns} widths={effectiveColumnWidths} items={scopedItems} />)}
                 </React.Fragment>
               );
             })}
@@ -786,6 +808,7 @@ export const CostGrid: React.FC = () => {
             onExcelLink={(item) => { setContextMenu(null); setExcelPickerItem(item); }}
             onQuantityLink={(item) => { setContextMenu(null); setQuantityLinkItem(item); }}
             onSaveRecipe={(item) => { setContextMenu(null); setSaveRecipeItem(item); }}
+            onOrderLine={setNewOrderLine}
           />
         )}
       </div>

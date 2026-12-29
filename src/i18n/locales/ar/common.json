@@ -571,6 +571,7 @@
     "variationGone": "لم يعد في التقدير",
     "counts": "يُحتسب",
     "countsNotAgreed": "لا، لم تتم الموافقة بعد",
+    "notAgreedYet": "لم تتم الموافقة بعد",
     "countsNoAmount": "لا، المبلغ غير مُدخل",
     "countsIn": "في {{term}}",
     "countsFrom": "ابتداءً من {{term}}، المنجز الآن {{percent}}",

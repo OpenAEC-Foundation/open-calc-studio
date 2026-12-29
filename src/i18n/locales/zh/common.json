@@ -567,6 +567,7 @@
     "variationGone": "已不在估算中",
     "counts": "计入",
     "countsNotAgreed": "否，尚未确认",
+    "notAgreedYet": "尚未确认",
     "countsNoAmount": "否，缺少金额",
     "countsIn": "计入{{term}}",
     "countsFrom": "自{{term}}起，现已完成 {{percent}}",

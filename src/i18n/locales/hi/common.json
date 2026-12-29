@@ -567,6 +567,7 @@
     "variationGone": "अब अनुमान में नहीं है",
     "counts": "गिना जाता है",
     "countsNotAgreed": "नहीं, अभी सहमति नहीं",
+    "notAgreedYet": "अभी सहमति नहीं",
     "countsNoAmount": "नहीं, राशि नहीं भरी",
     "countsIn": "{{term}} में",
     "countsFrom": "{{term}} से, अभी {{percent}} पूरा",

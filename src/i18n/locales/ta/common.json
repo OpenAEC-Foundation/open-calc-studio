@@ -567,6 +567,7 @@
     "variationGone": "மதிப்பீட்டில் இனி இல்லை",
     "counts": "கணக்கில் சேரும்",
     "countsNotAgreed": "இல்லை, இன்னும் ஒப்புதல் இல்லை",
+    "notAgreedYet": "இன்னும் ஒப்புதல் இல்லை",
     "countsNoAmount": "இல்லை, தொகை நிரப்பப்படவில்லை",
     "countsIn": "{{term}}-இல்",
     "countsFrom": "{{term}} முதல், இப்போது {{percent}} முடிந்தது",

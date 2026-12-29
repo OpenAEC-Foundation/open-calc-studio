@@ -567,6 +567,7 @@
     "variationGone": "már nincs a költségvetésben",
     "counts": "Számít",
     "countsNotAgreed": "nem, még nincs elfogadva",
+    "notAgreedYet": "még nincs elfogadva",
     "countsNoAmount": "nem, hiányzik az összeg",
     "countsIn": "igen, {{term}}",
     "countsFrom": "ettől: {{term}}, most {{percent}} kész",

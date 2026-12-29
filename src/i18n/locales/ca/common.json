@@ -567,6 +567,7 @@
     "variationGone": "ja no és al pressupost",
     "counts": "Compta?",
     "countsNotAgreed": "no, encara no aprovat",
+    "notAgreedYet": "encara no aprovat",
     "countsNoAmount": "no, falta l'import",
     "countsIn": "a {{term}}",
     "countsFrom": "des de {{term}}, ara {{percent}} executat",
