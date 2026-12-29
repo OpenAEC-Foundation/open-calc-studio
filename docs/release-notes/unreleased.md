@@ -4,6 +4,13 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ## Nog niet uitgebracht
 
+- **De prijs van een middel één keer wijzigen** (#292): met **Prijzen per middel**
+  op de tab Begroting zie je elk middel één keer, met het aantal regels en de
+  totale hoeveelheid. Typ een nieuwe prijs, bekijk het nieuwe totaal en klik op
+  Toepassen: alle regels met dat middel en die prijs veranderen in één stap. Een
+  assistent doet hetzelfde met `resourcePrice.list` en `resourcePrice.set`.
+  Een percentage over alle prijzen vul je in hetzelfde venster in; de losse knop
+  **Prijzen %** is weg. Je ziet nu vooraf het nieuwe totaal.
 - **Prompt & Begroot staat standaard uit** (#307): de assistent is een ingebouwde
   extensie geworden. Zolang hij uit staat, zie je hem nergens. Gebruikte je hem al,
   zet hem dan één keer aan bij **Bestand › Extensies › Prompt & Begroot**. Op een

@@ -179,5 +179,16 @@
     "noLines": "Posten har inga rader eller pris att spara.",
     "notStored": "Inte sparat: den här webbläsaren kan inte lagra receptet.",
     "replaces": "Det finns redan ett eget recept med det här namnet. När du sparar ersätts det."
+  },
+  "resourcePrices": {
+    "filter": "Filtrera på kod eller beskrivning",
+    "lines": "Rader",
+    "totalQuantity": "Total mängd",
+    "newPrice": "Nytt pris",
+    "changing": "Rader som ändras: {{n}}",
+    "variants": "Bara raderna i den valda varianten ändras. Rader som andra varianter också använder ändras även där.",
+    "skipped": "Ändrade rader: {{changed}}. Lämnade som de var, eftersom de ändrades medan fönstret var öppet: {{skipped}}.",
+    "allPrices": "Alla priser",
+    "wages": "Även timlöner"
   }
 }

@@ -47,13 +47,6 @@
     "expandAll": "全部展开",
     "collapseMeasurementLines": "折叠计量明细行",
     "expandMeasurementLines": "显示计量明细行",
-    "pricesPct": "价格 %",
-    "pricesPctTitle": "按百分比调高或调低所有价格（资源价、材料费、人工费）",
-    "pricesHistory": "价格 {{pct}}%",
-    "priceDialogTitle": "调整价格",
-    "percentage": "百分比",
-    "percentageHelp": "所有价格（资源价、材料费、人工费）按此百分比上调。负数表示下调（例如 -5）。取费百分比保持不变；操作始终可撤销。",
-    "apply": "应用",
     "changesGroup": "修订",
     "trackChanges": "跟踪",
     "trackChangesOnTitle": "修订跟踪已开启 —— 变更行会高亮显示。点击可关闭。",
@@ -88,7 +81,9 @@
     "resourceType": "成本类型",
     "resourceTypeTitle": "显示或隐藏“成本类型”列",
     "costRecipe": "成本配方",
-    "costRecipeTitle": "根据尺寸计算一个建筑构件的成本并放入预算"
+    "costRecipeTitle": "根据尺寸计算一个建筑构件的成本并放入预算",
+    "resourcePrices": "资源价格",
+    "resourcePricesTitle": "一次更改整个预算中某项资源的价格"
   },
   "budget": {
     "deleteRow": "删除",

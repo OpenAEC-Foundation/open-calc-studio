@@ -271,6 +271,11 @@
                 "enum": [
                   "revisions"
                 ]
+              },
+              {
+                "enum": [
+                  "resourcePrices"
+                ]
               }
             ]
           }
@@ -6998,13 +7003,54 @@
     },
     "scaleAllPrices": {
       "group": "CostItems",
-      "signature": "(factor: number) => void",
+      "signature": "(factor: number, scope?: ScaleScope) => void",
       "parameters": [
         {
           "name": "factor",
           "optional": false,
           "schema": {
             "type": "number"
+          }
+        },
+        {
+          "name": "scope",
+          "optional": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "rowIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "keepPriceOf": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "keepWages": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              }
+            },
+            "required": [
+              "rowIds",
+              "keepPriceOf",
+              "keepWages"
+            ],
+            "additionalProperties": false
           }
         }
       ]

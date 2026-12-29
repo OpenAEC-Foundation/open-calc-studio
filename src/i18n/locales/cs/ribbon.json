@@ -47,13 +47,6 @@
     "expandAll": "Rozbalit vše",
     "collapseMeasurementLines": "Sbalit řádky výměry",
     "expandMeasurementLines": "Zobrazit řádky výměry",
-    "pricesPct": "Ceny %",
-    "pricesPctTitle": "Zvýšit nebo snížit všechny ceny (cena/zdroj, materiál, mzdy) o procento",
-    "pricesHistory": "Ceny {{pct}} %",
-    "priceDialogTitle": "Úprava cen",
-    "percentage": "Procento",
-    "percentageHelp": "Všechny ceny (cena/zdroj, materiál, mzdy) se zvýší o toto procento. Záporná hodnota = snížení (např. -5). Procenta přirážek zůstávají beze změny; krok zpět je vždy k dispozici.",
-    "apply": "Použít",
     "changesGroup": "Změny",
     "trackChanges": "Sledovat",
     "trackChangesOnTitle": "Sledování změn je zapnuté — změněné řádky jsou zvýrazněny. Kliknutím vypnete.",
@@ -90,7 +83,9 @@
     "resourceType": "Druh",
     "resourceTypeTitle": "Zobrazit nebo skrýt sloupec Druh",
     "costRecipe": "Nákladový recept",
-    "costRecipeTitle": "Vypočítá náklady jednoho stavebního prvku z jeho rozměrů a vloží jej do rozpočtu"
+    "costRecipeTitle": "Vypočítá náklady jednoho stavebního prvku z jeho rozměrů a vloží jej do rozpočtu",
+    "resourcePrices": "Ceny zdrojů",
+    "resourcePricesTitle": "Změnit cenu zdroje jednou pro celý rozpočet"
   },
   "budget": {
     "deleteRow": "Smazat",

@@ -179,5 +179,16 @@
     "noLines": "Bu kalemde kaydedilecek satır veya fiyat yok.",
     "notStored": "Kaydedilmedi: bu tarayıcı reçeteyi saklayamıyor.",
     "replaces": "Bu adda bir reçeteniz zaten var. Kaydederseniz onun yerine geçer."
+  },
+  "resourcePrices": {
+    "filter": "Koda veya açıklamaya göre filtrele",
+    "lines": "Satırlar",
+    "totalQuantity": "Toplam miktar",
+    "newPrice": "Yeni fiyat",
+    "changing": "Değişecek satırlar: {{n}}",
+    "variants": "Yalnızca seçilen varyantın satırları değişir. Diğer varyantlarla ortak satırlar orada da değişir.",
+    "skipped": "Değişen satırlar: {{changed}}. Bu pencere açıkken değiştikleri için olduğu gibi bırakılanlar: {{skipped}}.",
+    "allPrices": "Tüm fiyatlar",
+    "wages": "Saatlik ücretler de"
   }
 }

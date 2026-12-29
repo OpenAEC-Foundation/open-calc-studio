@@ -47,13 +47,6 @@
     "expandAll": "Udvid alle",
     "collapseMeasurementLines": "Fold opmålingslinjer sammen",
     "expandMeasurementLines": "Vis opmålingslinjer",
-    "pricesPct": "Priser %",
-    "pricesPctTitle": "Forøg eller reducer alle priser (pris/ressource, materialer, arbejdsløn) med en procentsats",
-    "pricesHistory": "Priser {{pct}} %",
-    "priceDialogTitle": "Juster priser",
-    "percentage": "Procent",
-    "percentageHelp": "Alle priser (pris/ressource, materialer, arbejdsløn) forhøjes med denne procentsats. Negativ = reduktion (f.eks. -5). Tillægsprocenter ændres ikke; fortryd er altid muligt.",
-    "apply": "Anvend",
     "changesGroup": "Ændringer",
     "trackChanges": "Registrer",
     "trackChangesOnTitle": "Registrering af ændringer er slået til — ændrede linjer fremhæves. Klik for at slå fra.",
@@ -88,7 +81,9 @@
     "resourceType": "Art",
     "resourceTypeTitle": "Vis eller skjul kolonnen Art",
     "costRecipe": "Omkostningsopskrift",
-    "costRecipeTitle": "Beregn omkostningerne for én bygningsdel ud fra dens mål, og indsæt den i budgettet"
+    "costRecipeTitle": "Beregn omkostningerne for én bygningsdel ud fra dens mål, og indsæt den i budgettet",
+    "resourcePrices": "Priser pr. ressource",
+    "resourcePricesTitle": "Ret prisen på en ressource én gang for hele kalkulationen"
   },
   "budget": {
     "deleteRow": "Slet",

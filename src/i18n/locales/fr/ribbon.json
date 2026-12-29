@@ -47,13 +47,6 @@
     "expandAll": "Tout développer",
     "collapseMeasurementLines": "Replier les lignes de métré",
     "expandMeasurementLines": "Afficher les lignes de métré",
-    "pricesPct": "Prix %",
-    "pricesPctTitle": "Augmenter ou diminuer tous les prix (prix/ressource, matériaux, main-d'œuvre) d'un pourcentage",
-    "pricesHistory": "Prix {{pct}} %",
-    "priceDialogTitle": "Ajuster les prix",
-    "percentage": "Pourcentage",
-    "percentageHelp": "Tous les prix (prix/ressource, matériaux, main-d'œuvre) sont majorés de ce pourcentage. Négatif = diminution (p. ex. -5). Les pourcentages de majoration restent inchangés ; l'annulation reste toujours possible.",
-    "apply": "Appliquer",
     "changesGroup": "Modifications",
     "trackChanges": "Suivi",
     "trackChangesOnTitle": "Le suivi des modifications est activé — les lignes modifiées sont mises en évidence. Cliquez pour le désactiver.",
@@ -88,7 +81,9 @@
     "resourceType": "Nature",
     "resourceTypeTitle": "Afficher ou masquer la colonne Nature",
     "costRecipe": "Recette de coût",
-    "costRecipeTitle": "Calcule le coût d'un élément de construction à partir de ses dimensions et le place dans le devis"
+    "costRecipeTitle": "Calcule le coût d'un élément de construction à partir de ses dimensions et le place dans le devis",
+    "resourcePrices": "Prix par ressource",
+    "resourcePricesTitle": "Modifier le prix d’une ressource une seule fois pour tout le devis"
   },
   "budget": {
     "deleteRow": "Supprimer",

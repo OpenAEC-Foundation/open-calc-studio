@@ -179,5 +179,16 @@
     "noLines": "Kipengele hiki hakina mistari au bei ya kuhifadhi.",
     "notStored": "Haijahifadhiwa: kivinjari hiki hakiwezi kutunza resipi.",
     "replaces": "Tayari kuna resipi binafsi yenye jina hili. Kuhifadhi kutaibadilisha."
+  },
+  "resourcePrices": {
+    "filter": "Chuja kwa msimbo au maelezo",
+    "lines": "Mistari",
+    "totalQuantity": "Jumla ya kiasi",
+    "newPrice": "Bei mpya",
+    "changing": "Mistari itakayobadilika: {{n}}",
+    "variants": "Mistari ya toleo lililochaguliwa pekee ndiyo inayobadilika. Mistari inayotumiwa pia na matoleo mengine hubadilika huko pia.",
+    "skipped": "Mistari iliyobadilishwa: {{changed}}. Iliyoachwa kama ilivyokuwa, kwa sababu ilibadilika dirisha hili likiwa wazi: {{skipped}}.",
+    "allPrices": "Bei zote",
+    "wages": "Pia mishahara ya saa"
   }
 }
