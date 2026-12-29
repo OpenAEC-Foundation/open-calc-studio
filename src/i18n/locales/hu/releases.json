@@ -1,6 +1,6 @@
 {
   "names": {
-    "v2026.53.0": "Excel-mennyiségek és mérés rajzokon",
+    "v2026.53.0": "Kivitelezés · Excel-mennyiségek és mérés rajzokon",
     "v0.13.0": "Osztrák ÖNORM A 2063 (.onlv/.onlb) + igazolt BC3 oda-vissza átalakítás",
     "v0.12.1": "Számok és dátumok a PDF-jelentésekben a jelentések nyelvén",
     "v0.12.0": "Jelentések és mértékegységek a saját nyelvén",
@@ -29,6 +29,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Új „Kivitelezés” nézet: előrehaladás fizetési időszakonként, pót- és elmaradó munka, valamint fizetési igazolás. Új „Rendelési lista” jelentés: anyagok szállítónként.",
       "Alkalmazás előtt ellenőrizze az Excelből érkező mennyiségi változásokat. Számolja meg az elemeket PDF-ben, és mérjen DXF-rajzokon.",
       "Az új költségvetések alapértelmezett formátuma .ifcx. Bruttó árak importálása után ellenőrizze az áfát."
     ],

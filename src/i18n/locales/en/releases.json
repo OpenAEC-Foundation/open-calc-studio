@@ -3,7 +3,7 @@
     "unreleased": "In development"
   },
   "names": {
-    "v2026.53.0": "Excel quantities and drawing measurements",
+    "v2026.53.0": "Execution · Excel quantities and drawing measurements",
     "unreleased": "Mobile web app for estimates",
     "v0.13.0": "Austrian ÖNORM A 2063 (.onlv/.onlb) + BC3 round trip proven",
     "v0.12.1": "Numbers and dates in PDF reports follow the report language",
@@ -32,6 +32,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "New Execution view: progress per payment period, extra and omitted work, and the payment certificate. New Order list report: materials per supplier.",
       "Review quantity changes from Excel before applying them. Count items on PDFs and measure DXF drawings.",
       "New estimates default to .ifcx. Check VAT after importing tax-inclusive prices."
     ],

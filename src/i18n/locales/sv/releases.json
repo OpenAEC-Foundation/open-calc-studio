@@ -1,6 +1,6 @@
 {
   "names": {
-    "v2026.53.0": "Mängder från Excel och mätning i ritningar",
+    "v2026.53.0": "Utförande · Mängder från Excel och mätning i ritningar",
     "v0.13.0": "Österrikisk ÖNORM A 2063 (.onlv/.onlb) + BC3 tur och retur bevisad",
     "v0.12.1": "Tal och datum i PDF-rapporter följer rapportspråket",
     "v0.12.0": "Rapporter och enheter på ditt eget språk",
@@ -29,6 +29,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Ny vy ”Utförande”: framdrift per betalningsperiod, tilläggs- och avgående arbeten samt underlag för delbetalning. Ny rapport ”Beställningslista”: material per leverantör.",
       "Granska mängdändringar från Excel innan du tillämpar dem. Räkna objekt i PDF-filer och mät i DXF-ritningar.",
       "Nya kalkyler sparas som standard i .ifcx. Kontrollera momsen när du importerar priser inklusive moms."
     ],

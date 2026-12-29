@@ -1,6 +1,6 @@
 {
   "names": {
-    "v2026.53.0": "Quantidades do Excel e medições em desenhos",
+    "v2026.53.0": "Execução · Quantidades do Excel e medições em desenhos",
     "v0.13.0": "ÖNORM A 2063 austríaco (.onlv/.onlb) + ida e volta BC3 comprovada",
     "v0.12.1": "Números e datas nos relatórios PDF no idioma dos relatórios",
     "v0.12.0": "Relatórios e unidades no seu idioma",
@@ -29,6 +29,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Nova vista «Execução»: progresso por período de pagamento, trabalhos a mais e a menos e certificado de pagamento. Novo relatório «Lista de encomenda»: materiais por fornecedor.",
       "Reveja as alterações de quantidades do Excel antes de as aplicar. Conte elementos em PDF e faça medições em desenhos DXF.",
       "Os novos orçamentos usam o formato .ifcx por padrão. Verifique o IVA ao importar preços com impostos incluídos."
     ],

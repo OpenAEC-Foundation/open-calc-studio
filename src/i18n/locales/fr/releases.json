@@ -1,6 +1,6 @@
 {
   "names": {
-    "v2026.53.0": "Quantités Excel et métrés sur plan",
+    "v2026.53.0": "Exécution · Quantités Excel et métrés sur plan",
     "v0.13.0": "ÖNORM A 2063 autrichien (.onlv/.onlb) + aller-retour BC3 prouvé",
     "v0.12.1": "Nombres et dates des rapports PDF dans la langue des rapports",
     "v0.12.0": "Rapports et unités dans votre langue",
@@ -29,6 +29,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Nouvelle vue « Exécution » : avancement par période de paiement, travaux en plus et en moins, et situation de travaux. Nouveau rapport « Liste de commande » : matériaux par fournisseur.",
       "Vérifiez les modifications de quantités issues d’Excel avant de les appliquer. Comptez les éléments sur un PDF et mesurez sur des plans DXF.",
       "Le format par défaut des nouveaux devis est .ifcx. Vérifiez la TVA après avoir importé des prix TTC."
     ],

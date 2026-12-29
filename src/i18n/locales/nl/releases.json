@@ -3,7 +3,7 @@
     "unreleased": "In ontwikkeling"
   },
   "names": {
-    "v2026.53.0": "Hoeveelheden uit Excel en meten op tekeningen",
+    "v2026.53.0": "Uitvoering · Hoeveelheden uit Excel en meten op tekeningen",
     "unreleased": "Mobiele webapp voor begrotingen",
     "v0.13.0": "Oostenrijks ÖNORM A 2063 (.onlv/.onlb) + BC3-rondreis bewezen",
     "v0.12.1": "Getallen en datums in PDF-rapporten in de rapporttaal",
@@ -32,6 +32,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Nieuwe weergave Uitvoering: voortgang per termijn, meer- en minderwerk en de Termijnstaat. Nieuw rapport Bestellijst: het materiaal per leverancier.",
       "Bekijk wijzigingen in hoeveelheden uit Excel voordat je ze toepast. Tel stuks op een PDF en meet op DXF-tekeningen.",
       "Nieuwe begrotingen krijgen standaard de extensie .ifcx. Controleer de btw na import van prijzen inclusief btw."
     ],

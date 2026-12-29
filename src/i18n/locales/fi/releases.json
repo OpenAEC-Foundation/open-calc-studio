@@ -1,6 +1,6 @@
 {
   "names": {
-    "v2026.53.0": "Excel-määrät ja piirustusten mittaus",
+    "v2026.53.0": "Toteutus · Excel-määrät ja piirustusten mittaus",
     "v0.13.0": "Itävaltalainen ÖNORM A 2063 (.onlv/.onlb) + BC3-edestakainen siirto todennettu",
     "v0.12.1": "Luvut ja päivämäärät PDF-raporteissa raporttien kielellä",
     "v0.12.0": "Raportit ja yksiköt omalla kielelläsi",
@@ -29,6 +29,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Uusi näkymä ”Toteutus”: edistyminen maksujaksoittain, lisä- ja poistuvat työt sekä maksuerälaskelma. Uusi raportti ”Tilauslista”: materiaalit toimittajittain.",
       "Tarkista Excelistä tuodut määrämuutokset ennen hyväksymistä. Laske kohteita PDF-tiedostoissa ja mittaa DXF-piirustuksissa.",
       "Uusien kustannusarvioiden oletusmuoto on .ifcx. Tarkista arvonlisävero, kun tuot verollisia hintoja."
     ],

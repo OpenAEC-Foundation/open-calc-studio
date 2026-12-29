@@ -1,6 +1,6 @@
 {
   "names": {
-    "v2026.53.0": "Quantitats d’Excel i amidaments en plànols",
+    "v2026.53.0": "Execució · Quantitats d’Excel i amidaments en plànols",
     "v0.13.0": "ÖNORM A 2063 austríac (.onlv/.onlb) + anada i tornada BC3 demostrada",
     "v0.12.1": "Nombres i dates dels informes PDF en l’idioma dels informes",
     "v0.12.0": "Informes i unitats en el vostre idioma",
@@ -29,6 +29,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Nova vista «Execució»: avanç per període de pagament, addicionals i deductius i certificació d'obra. Nou informe «Llista de comanda»: materials per proveïdor.",
       "Reviseu els canvis de quantitats d’Excel abans d’aplicar-los. Compteu elements en PDF i mesureu en plànols DXF.",
       "Els pressupostos nous es desen en .ifcx per defecte. Reviseu l’IVA quan importeu preus amb impostos inclosos."
     ],

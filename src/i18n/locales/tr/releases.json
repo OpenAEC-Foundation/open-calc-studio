@@ -1,6 +1,6 @@
 {
   "names": {
-    "v2026.53.0": "Excel miktarları ve çizimlerde ölçüm",
+    "v2026.53.0": "Uygulama · Excel miktarları ve çizimlerde ölçüm",
     "v0.13.0": "Avusturya ÖNORM A 2063 (.onlv/.onlb) + BC3 gidiş-dönüş kanıtlandı",
     "v0.12.1": "PDF raporlarında sayılar ve tarihler rapor dilinde",
     "v0.12.0": "Kendi dilinizde raporlar ve birimler",
@@ -29,6 +29,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Yeni \"Uygulama\" görünümü: ödeme dönemi başına ilerleme, ek ve eksilen işler ve hakediş raporu. Yeni \"Sipariş listesi\" raporu: tedarikçiye göre malzemeler.",
       "Excel’den gelen miktar değişikliklerini uygulamadan önce inceleyin. PDF üzerinde öğeleri sayın ve DXF çizimlerinde ölçüm yapın.",
       "Yeni keşifler varsayılan olarak .ifcx biçiminde kaydedilir. Vergi dahil fiyatları içe aktardıktan sonra KDV’yi kontrol edin."
     ],

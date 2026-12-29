@@ -6,6 +6,13 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ### [2026.53.0](v2026.53.0.md)
 
+- **Bestellijst** (#347): een rapport met het materiaal per leverancier, voor alle
+  leveranciers of één. Prijzen staan standaard uit; een artikel zonder prijs staat
+  er met "opvragen" in. Akkoord meer- en minderwerk telt mee. Stuur de PDF of de
+  afdruk: **Excel Export** geeft bij dit rapport nog de hele begroting met prijzen.
+- **Meer- en minderwerk in de begroting** (#46): meer of minder van een post is een
+  regel eronder, zoals **+50** of **-50**; de post houdt zijn contracthoeveelheid.
+  Je typt de hoeveelheid op die regel. Nog geen akkoord: grijs, met de tekst erbij.
 - **Eenheden van leveranciers** (#339) zoals MTR worden herkend als meter.
   Onbekende eenheden zoals ROL blijven behouden. De kolom met de omschrijving
   kun je breder maken.

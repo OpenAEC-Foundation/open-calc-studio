@@ -1,6 +1,6 @@
 {
   "names": {
-    "v2026.53.0": "Excel-Mengen und Aufmaß in Zeichnungen",
+    "v2026.53.0": "Ausführung · Excel-Mengen und Aufmaß in Zeichnungen",
     "v0.13.0": "Österreichische ÖNORM A 2063 (.onlv/.onlb) + BC3-Hin- und Rückweg belegt",
     "v0.12.1": "Zahlen und Datumsangaben in PDF-Berichten in der Berichtssprache",
     "v0.12.0": "Berichte und Einheiten in Ihrer eigenen Sprache",
@@ -29,6 +29,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Neue Ansicht „Ausführung“: Baufortschritt je Abrechnungszeitraum, Mehr- und Minderleistungen und Abschlagsrechnung. Neuer Bericht „Bestellliste“: Material je Lieferant.",
       "Prüfen Sie Mengenänderungen aus Excel vor der Übernahme. Zählen Sie Objekte in PDFs und messen Sie in DXF-Zeichnungen.",
       "Neue Kalkulationen werden standardmäßig als .ifcx gespeichert. Prüfen Sie beim Import von Bruttopreisen die Umsatzsteuer."
     ],

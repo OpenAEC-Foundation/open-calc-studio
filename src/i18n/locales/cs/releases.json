@@ -1,6 +1,6 @@
 {
   "names": {
-    "v2026.53.0": "Množství z Excelu a měření ve výkresech",
+    "v2026.53.0": "Realizace · Množství z Excelu a měření ve výkresech",
     "v0.13.0": "Rakouský ÖNORM A 2063 (.onlv/.onlb) + obousměrný převod BC3 prokázán",
     "v0.12.1": "Čísla a data v PDF sestavách v jazyce sestav",
     "v0.12.0": "Sestavy a jednotky ve vašem jazyce",
@@ -29,6 +29,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Nové zobrazení „Realizace“: postup prací za platební období, vícepráce a méněpráce a zjišťovací protokol. Nová sestava „Objednací seznam“: materiál podle dodavatele.",
       "Před použitím zkontrolujte změny množství z Excelu. Počítejte prvky v PDF a měřte ve výkresech DXF.",
       "Nové rozpočty se standardně ukládají jako .ifcx. Po importu cen včetně DPH zkontrolujte DPH."
     ],

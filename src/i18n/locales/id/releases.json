@@ -1,6 +1,6 @@
 {
   "names": {
-    "v2026.53.0": "Kuantitas dari Excel dan pengukuran pada gambar",
+    "v2026.53.0": "Pelaksanaan · Kuantitas dari Excel dan pengukuran pada gambar",
     "v0.13.0": "ÖNORM A 2063 Austria (.onlv/.onlb) + perjalanan bolak-balik BC3 terbukti",
     "v0.12.1": "Angka dan tanggal di laporan PDF mengikuti bahasa laporan",
     "v0.12.0": "Laporan dan satuan dalam bahasa Anda sendiri",
@@ -29,6 +29,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Tampilan baru \"Pelaksanaan\": kemajuan per periode pembayaran, pekerjaan tambah kurang, dan sertifikat pembayaran. Laporan baru \"Daftar pesanan\": material per pemasok.",
       "Tinjau perubahan kuantitas dari Excel sebelum menerapkannya. Hitung objek pada PDF dan ukur pada gambar DXF.",
       "Estimasi baru disimpan dalam format .ifcx secara default. Periksa PPN setelah mengimpor harga termasuk pajak."
     ],

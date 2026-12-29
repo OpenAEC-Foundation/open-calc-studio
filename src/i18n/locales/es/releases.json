@@ -1,6 +1,6 @@
 {
   "names": {
-    "v2026.53.0": "Cantidades de Excel y mediciones en planos",
+    "v2026.53.0": "Ejecución · Cantidades de Excel y mediciones en planos",
     "v0.13.0": "ÖNORM A 2063 austríaco (.onlv/.onlb) + ida y vuelta BC3 demostrada",
     "v0.12.1": "Números y fechas de los informes PDF en el idioma de los informes",
     "v0.12.0": "Informes y unidades en tu idioma",
@@ -29,6 +29,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Nueva vista «Ejecución»: avance por periodo de pago, obra adicional y deductiva y certificación de obra. Nuevo informe «Lista de pedido»: materiales por proveedor.",
       "Revise los cambios de cantidades de Excel antes de aplicarlos. Cuente elementos en PDF y mida en planos DXF.",
       "Los presupuestos nuevos se guardan en .ifcx por defecto. Compruebe el IVA al importar precios con impuestos incluidos."
     ],

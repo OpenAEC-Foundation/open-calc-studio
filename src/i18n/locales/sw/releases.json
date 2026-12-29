@@ -1,6 +1,6 @@
 {
   "names": {
-    "v2026.53.0": "Kiasi kutoka Excel na vipimo kwenye michoro",
+    "v2026.53.0": "Utekelezaji · Kiasi kutoka Excel na vipimo kwenye michoro",
     "v0.13.0": "ÖNORM A 2063 ya Austria (.onlv/.onlb) + safari ya kwenda na kurudi ya BC3 imethibitishwa",
     "v0.12.1": "Nambari na tarehe katika ripoti za PDF kwa lugha ya ripoti",
     "v0.12.0": "Ripoti na vipimo kwa lugha yako",
@@ -29,6 +29,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Mwonekano mpya \"Utekelezaji\": maendeleo kwa kila kipindi cha malipo, kazi za ziada na zilizoondolewa, na hati ya malipo. Ripoti mpya \"Orodha ya oda\": vifaa kwa kila msambazaji.",
       "Kagua mabadiliko ya kiasi kutoka Excel kabla ya kuyatumia. Hesabu vitu kwenye PDF na upime kwenye michoro ya DXF.",
       "Makadirio mapya huhifadhiwa kama .ifcx kwa chaguo-msingi. Kagua VAT baada ya kuingiza bei zinazojumuisha kodi."
     ],

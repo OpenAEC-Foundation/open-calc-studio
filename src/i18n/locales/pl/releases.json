@@ -1,6 +1,6 @@
 {
   "names": {
-    "v2026.53.0": "Ilości z Excela i pomiary na rysunkach",
+    "v2026.53.0": "Realizacja · Ilości z Excela i pomiary na rysunkach",
     "v0.13.0": "Austriacki ÖNORM A 2063 (.onlv/.onlb) + obieg BC3 w obie strony potwierdzony",
     "v0.12.1": "Liczby i daty w raportach PDF w języku raportów",
     "v0.12.0": "Raporty i jednostki w Twoim języku",
@@ -29,6 +29,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Nowy widok „Realizacja”: postęp w każdym okresie płatności, roboty dodatkowe i zaniechane oraz świadectwo płatności. Nowy raport „Lista zamówienia”: materiały według dostawcy.",
       "Sprawdź zmiany ilości z Excela przed ich zastosowaniem. Zliczaj elementy w plikach PDF i wykonuj pomiary na rysunkach DXF.",
       "Nowe kosztorysy są domyślnie zapisywane jako .ifcx. Po imporcie cen brutto sprawdź VAT."
     ],

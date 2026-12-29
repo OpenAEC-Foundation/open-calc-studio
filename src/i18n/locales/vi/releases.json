@@ -1,6 +1,6 @@
 {
   "names": {
-    "v2026.53.0": "Khối lượng từ Excel và đo trên bản vẽ",
+    "v2026.53.0": "Thi công · Khối lượng từ Excel và đo trên bản vẽ",
     "v0.13.0": "ÖNORM A 2063 của Áo (.onlv/.onlb) + vòng nhập-xuất BC3 đã được chứng minh",
     "v0.12.1": "Số và ngày trong báo cáo PDF theo ngôn ngữ báo cáo",
     "v0.12.0": "Báo cáo và đơn vị bằng ngôn ngữ của bạn",
@@ -29,6 +29,7 @@
   },
   "highlights": {
     "v2026.53.0": [
+      "Chế độ xem mới \"Thi công\": tiến độ theo kỳ thanh toán, phát sinh tăng giảm và chứng chỉ thanh toán. Báo cáo mới \"Danh sách đặt hàng\": vật liệu theo nhà cung cấp.",
       "Kiểm tra thay đổi khối lượng từ Excel trước khi áp dụng. Đếm đối tượng trong PDF và đo trên bản vẽ DXF.",
       "Dự toán mới mặc định được lưu dưới dạng .ifcx. Kiểm tra thuế GTGT sau khi nhập giá đã bao gồm thuế."
     ],
