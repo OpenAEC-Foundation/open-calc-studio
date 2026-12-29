@@ -127,7 +127,7 @@
   width: 32px;
   height: 32px;
   border: 3px solid var(--theme-border);
-  border-top-color: var(--theme-accent, #D97706);
+  border-top-color: var(--theme-accent, #F08C0A);
   border-radius: 50%;
   animation: progress-spin 0.8s linear infinite;
 }

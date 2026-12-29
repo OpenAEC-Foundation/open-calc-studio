@@ -1,11 +1,11 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useDeferredValue, useMemo, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/state/appStore';
+import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { localStore } from '@/utils/browserStorage';
 import type { ContentTab } from '@/state/slices/uiSlice';
 import { uiText } from '@/i18n/uiText';
-import appIcon from '@/assets/app-icon.svg';
-import { useBudgetReview } from '@/components/review/useBudgetReview';
+import appIcon from '@/assets/app-icon-192.png';
+import { reviewBudget } from '@/services/review/budgetReview';
 
 /** The views of the column; also the views the help search can point at (`nav.<key>`, issue #148). */
 export const WORKSPACE_VIEWS: readonly { tab: ContentTab; key: string; label: string; path: string; group: 'estimate' | 'sources' }[] = [
@@ -13,6 +13,7 @@ export const WORKSPACE_VIEWS: readonly { tab: ContentTab; key: string; label: st
   { tab: 'urenstaart', key: 'hours', label: 'Hours & markups', path: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2', group: 'estimate' },
   { tab: 'rapport', key: 'report', label: 'Reports', path: 'M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8', group: 'estimate' },
   { tab: 'review', key: 'review', label: 'Review center', path: 'M12 3 3 7v6c0 5 9 9 9 9s9-4 9-9V7zM8 12l3 3 5-6', group: 'estimate' },
+  { tab: 'uitvoering', key: 'execution', label: 'Execution', path: 'M4 20V10M10 20V4M16 20v-8M3 20h18M20 20v-5', group: 'estimate' },
   { tab: 'wizard', key: 'wizard', label: 'Guided estimate', path: 'M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6', group: 'estimate' },
   { tab: 'promptBudget', key: 'prompt', label: 'Prompt & Estimate', path: 'M4 4h16v12H9l-5 4zM8 8h8M8 12h5', group: 'estimate' },
   { tab: 'pdf', key: 'pdf', label: 'PDF & measurements', path: 'M4 3h11l5 5v13H4zM14 3v6h6M7 14h10M7 14v3M12 14v2M17 14v3', group: 'sources' },
@@ -44,6 +45,17 @@ const subscribeNarrow = (notify: () => void) => {
 };
 const isNarrow = () => !!narrowMedia?.matches;
 
+/**
+ * Aantal meldingen van de controle. De controle leest de hele begroting; daarom
+ * komt eerst de bewerking zelf in beeld en meteen daarna dit getal. React rekent
+ * altijd na tot de laatste stand, dus het eindigt op het juiste aantal.
+ */
+function ReviewCount() {
+  const input = useDeferredValue(useAppStoreFields('items', 'schedule', 'subSheets', 'ifcQuantities'));
+  const count = useMemo(() => reviewBudget(input).counts.all, [input]);
+  return <small className="workspace-review-count" aria-label={uiText('review.badge', '{{count}} review issues', { count })}>{count}</small>;
+}
+
 export function WorkspaceNavigation({ onStart, onSettings }: { onStart: () => void; onSettings: () => void }) {
   const { t } = useTranslation();
   // Open of ingeklapt tot alleen icoontjes (meer breedte voor de begroting); de keuze blijft bewaard.
@@ -54,7 +66,6 @@ export function WorkspaceNavigation({ onStart, onSettings }: { onStart: () => vo
   const toggleLabel = collapsed ? uiText('shell.expandNav', 'Expand menu') : uiText('shell.collapseNav', 'Collapse menu');
   const active = useAppStore(s => s.activeContentTab);
   const hasDocument = useAppStore(s => s.documents.length > 0);
-  const report = useBudgetReview();
   // Alleen met icoontjes heeft een tooltip zin; open herhaalt hij de zichtbare tekst.
   const iconsOnly = collapsed || narrow;
   const tip = (label: string) => iconsOnly ? label : undefined;
@@ -79,7 +90,7 @@ export function WorkspaceNavigation({ onStart, onSettings }: { onStart: () => vo
           const label = uiText(`shell.${view.key}`, view.label);
           return <button key={view.tab} data-help-id={`nav.${view.key}`} className="workspace-nav-item" disabled={!hasDocument} aria-label={label} title={tip(label)} aria-current={active === view.tab && hasDocument ? 'page' : undefined} onClick={() => navigate(view.tab)}>
             <WorkspaceIcon path={view.path} /><span>{label}</span>
-            {view.tab === 'review' && hasDocument && <small className="workspace-review-count" aria-label={uiText('review.badge', '{{count}} review issues', { count: report.counts.all })}>{report.counts.all}</small>}
+            {view.tab === 'review' && hasDocument && <ReviewCount />}
           </button>;
         })}
       </section>)}

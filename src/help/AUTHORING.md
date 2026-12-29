@@ -21,8 +21,8 @@ its own file for a topic shows the English text with a short notice.
   ```
 
   - `title`: what the contents list shows; sentence case, no full stop.
-  - `section`: one of `start`, `estimate`, `files`, `reports`, `models`,
-    `review`, `workspace`, `reference` (see `sections.ts`).
+  - `section`: one of `start`, `estimate`, `execution`, `files`, `reports`,
+    `models`, `review`, `workspace`, `reference` (see `sections.ts`).
   - `order`: position inside the section, low first; the same in every language.
   - `keywords`: words a user may type that are not in the title, comma separated,
     in the language of the file. Include the words of someone who does not know

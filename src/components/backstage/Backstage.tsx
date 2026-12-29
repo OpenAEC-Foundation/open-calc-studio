@@ -12,34 +12,39 @@ import { holdsCalcProject } from "@/services/ifcx/ifcxFile";
 import { IFCX_SCHEMA_VERSION } from "@/services/ifcx/schemaVersion";
 import { confirmIfcxSchema } from "@/components/common/NewerSchemaDialog";
 import { useRecentSchemas } from "@/hooks/useRecentSchemas";
-import { openProjectJson } from "@/services/file/openProject";
+import { openImportResult, openProjectJson } from "@/services/file/openProject";
 import { importPlannerIfc, isPlannerIfc } from "../../services/importers/plannerIfcImporter";
 import { importPlannerCsv, isPlannerCsv } from "../../services/importers/plannerCsvImporter";
 import { effectiveTarieven, recalculateItems } from "../../services/calculation/calculator";
 import { exportInschrijfstaatAsync } from "../../services/export/inschrijfstaatExporter";
-import { exportWpCalcFile } from "../../services/export/wpcalcExporter";
+import { exportWpCalcFile, wpcalcCurrencyWarning } from "../../services/export/wpcalcExporter";
 import { outputCurrentReport } from "@/services/report/reportOutput";
+import { variantCalculatedItems } from "@/services/grid/variantTotals";
 import { isTauriEnvironment } from "../../services/file/nativeFileService";
 import {
   importCuf, importTradxml, importRsx, importRsu, importZsx, importNsx, importS01, importSufx, importBmecat, importOnlv, importGaeb,
   buildFromMapping,
   type ImportResult, type TabularData, type ColumnMapping,
 } from "../../services/importers";
+import { decodeCsvText } from "../../services/importers/genericTabularImporter";
 import { exportCuf, exportTradxml, exportRsx, exportOnlv, type ExportInput, type ExportResult } from "../../services/exporters";
 import { applyGaebX84 } from '../../services/importers/gaebImporter';
 import ExtensionManagerPanel from "./ExtensionManagerPanel";
 import { CloudPanel } from "./CloudPanel";
 import ColumnMappingDialog from "./ColumnMappingDialog";
+import { openTemplates, saveAsTemplate } from "../templates/TemplatesDialog";
 import { showImportWarnings } from "../common/ImportWarningsDialog";
+import { confirmBc3Import } from "../common/Bc3ReviewDialog";
 import { looksLikePriceList, OWN_LIBRARY_FILE_TYPES, prepareOwnLibrary, prepareOwnLibraryFromTable } from '@/services/pricing/ownLibraryImport';
 import { installOwnLibrary, ownLibraryImportedMessage } from '@/services/pricing/installOwnLibrary';
 import type { PreparedOwnLibrary } from '@/services/pricing/ownLibraryImport';
 import { askLibraryColumnMapping } from '@/components/library/askLibraryColumnMapping';
 import { importOwnLibraryFile } from '@/components/library/importOwnLibraryFile';
 import { withReadingFile } from '@/components/common/BusyIndicator';
+import { isLoadFailure, loadFailureText } from '@/utils/loadFailure';
 import { rememberLibraryMapping } from '@/services/pricing/libraryColumnMappings';
 import { OPENAEC_ENABLED, USER_EXTENSIONS_ENABLED, allowsExternalServices } from "../../services/buildFlags";
-import appIcon from '@/assets/app-icon.svg';
+import appIcon from '@/assets/app-icon-192.png';
 import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { topmostOpenDialog } from "@/help/contextTopic";
 import { loadHelpPanel } from "@/help/preload";
@@ -52,6 +57,16 @@ import { rememberCompany } from "@/services/company/rememberCompany";
 
 // The help page and its topic texts load on first use, not at start-up.
 const HelpPanel = lazy(loadHelpPanel);
+
+/**
+ * Native open dialog for an XML file, read as bytes: UTF-8, or else Windows-1252.
+ * As text a list with other accents than UTF-8 would arrive garbled.
+ */
+const openXmlFileNative = async (filterName: string, extensions: string[]): Promise<{ path: string; content: string } | null> => {
+  const { openBinaryFileNative } = await import('../../services/file/nativeFileService');
+  const res = await openBinaryFileNative(filterName, extensions);
+  return res && { path: res.path, content: decodeCsvText(res.data) };
+};
 
 /** After a price-library import: open the library dialog, with what was imported in it. */
 const showImportedLibrary = (prepared: PreparedOwnLibrary) =>
@@ -122,6 +137,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   const {
     schedule, items, companyInfo, offerte, settings,
   } = useAppStoreFields('schedule', 'items', 'companyInfo', 'offerte', 'settings');
+  const hasEstimate = useAppStore((s) => !!s.activeDocumentId);
   const allExtensionImporters = useAppStore((s) => s.extensionImporters);
   const installedExtensions = useAppStore((s) => s.installedExtensions);
   // Only show importers for enabled extensions
@@ -194,13 +210,19 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           if (isIfcx && !await confirmIfcxSchema(content, file.name)) return;
           // Een .ifcx opent met alles erin, niet alleen de regels.
           if (isIfcx) {
-            const id = openProjectJson(content, file.name.replace(/\.ifcx?$/i, ''), null, (result) => showImportWarnings(result, file.name));
+            const id = await withReadingFile(file.name, () => openProjectJson(content, file.name.replace(/\.ifcx?$/i, ''), null, (result) => showImportWarnings(result, file.name)));
             if (!holdsCalcProject(content)) useAppStore.getState().updateDocument(id, { isModified: true });
             return;
           }
           // Een .ifc met taken en zonder kostenplan is een planning (#155).
-          const imported = isPlannerIfc(content) ? importPlannerIfc(content) : parseIfcCostFile(content);
-          const { schedule: s, items: i } = imported;
+          if (isPlannerIfc(content)) {
+            const planning = await withReadingFile(file.name, () => importPlannerIfc(content));
+            const id = openImportResult(planning, file.name.replace(/\.ifc$/i, ''));
+            useAppStore.getState().updateDocument(id, { isModified: true });
+            showImportWarnings(planning, file.name);
+            return;
+          }
+          const { schedule: s, items: i } = await withReadingFile(file.name, () => parseIfcCostFile(content));
           newFile();
           const store = useAppStore.getState();
           store.setSchedule(s);
@@ -209,7 +231,6 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
             fileName: file.name.replace(/\.ifcx?$/i, ''),
             isModified: true,
           });
-          if ('warnings' in imported) showImportWarnings(imported, file.name);
         } catch (err: any) {
           console.error('[Import IFC] failed:', err);
           alert(t('importPanel.importFailed', { error: err?.message || err }));
@@ -227,10 +248,12 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     onClose();
 
     // Helper: after handler returns data, load it into the app
-    const loadImportResult = (
-      result: { schedule: any; items: any; companyInfo?: any; warnings?: string[]; warningCodes?: ImportResult['warningCodes']; format?: string },
+    const loadImportResult = async (
+      result: { schedule: any; items: any; companyInfo?: any; warnings?: string[]; warningCodes?: ImportResult['warningCodes']; format?: string; bc3Review?: ImportResult['bc3Review'] },
       fileName: string,
     ) => {
+      // A FIEBDC-3 file is checked first (#161); the findings are in that window.
+      if (!await confirmBc3Import(result, fileName)) return;
       // First create a new document via newFile so everything is properly initialized
       newFile();
       // Now set the imported data
@@ -242,7 +265,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         fileName,
         isModified: true,
       });
-      showImportWarnings(result, fileName);
+      if (!result.bc3Review) showImportWarnings(result, fileName);
     };
 
     try {
@@ -257,14 +280,14 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           const file = new File([res.content], res.path.split(/[\\/]/).pop() || 'import', { type: 'text/plain' });
           const result = await withReadingFile(file.name, () => imp.handler(file));
           const name = (res.path.split(/[\\/]/).pop() || '').replace(/\.[^.]+$/, '');
-          loadImportResult(result, name);
+          await loadImportResult(result, name);
         } else {
           const res = await openBinaryFileNative(imp.name, extensions);
           if (!res) return;
           const name = (res.path.split(/[\\/]/).pop() || '').replace(/\.[^.]+$/, '');
           const file = new File([res.data], name);
           const result = await withReadingFile(file.name, () => imp.handler(file));
-          loadImportResult(result, name);
+          await loadImportResult(result, name);
         }
       } else {
         // Browser fallback
@@ -277,7 +300,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           try {
             const result = await withReadingFile(file.name, () => imp.handler(file));
             const name = file.name.replace(/\.[^.]+$/, '');
-            loadImportResult(result, name);
+            await loadImportResult(result, name);
           } catch (err: any) {
             if (err?.name === 'ImportCancelledError') return; // koppelvenster gesloten (#40)
             console.error(`[Import] ${imp.name} failed:`, err);
@@ -327,7 +350,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     onClose();
     const applyResult = async (xml: string, fileName: string) => {
       try {
-        const result = importZsx(xml);
+        const result = await withReadingFile(fileName, () => importZsx(xml));
         if (result.resources.length === 0) {
           if (!await importOtherXmlPriceList(xml, fileName)) alert(t('importPanel.zsxNoResources', { fileName }));
           return;
@@ -341,8 +364,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
     try {
       if (isTauriEnvironment()) {
-        const { openTextFileNative } = await import('../../services/file/nativeFileService');
-        const res = await openTextFileNative(t('importPanel.zsxTitle'), ['zsx', 'xml']);
+        const res = await openXmlFileNative(t('importPanel.zsxTitle'), ['zsx', 'xml']);
         if (!res) return;
         const baseName = (res.path.split(/[\\/]/).pop() || 'import');
         await applyResult(res.content, baseName);
@@ -353,7 +375,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         input.onchange = async (e) => {
           const file = (e.target as HTMLInputElement).files?.[0];
           if (!file) return;
-          const xml = await file.text();
+          const xml = decodeCsvText(await file.arrayBuffer());
           await applyResult(xml, file.name);
         };
         input.click();
@@ -366,9 +388,9 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
   const handleNsxImport = useCallback(async () => {
     onClose();
-    const applyResult = (xml: string, fileName: string) => {
+    const applyResult = async (xml: string, fileName: string) => {
       try {
-        const result = importNsx(xml);
+        const result = await withReadingFile(fileName, () => importNsx(xml));
         if (result.norms.length === 0) {
           alert(t('importPanel.nsxNoNorms', { fileName }));
           return;
@@ -389,11 +411,10 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
     try {
       if (isTauriEnvironment()) {
-        const { openTextFileNative } = await import('../../services/file/nativeFileService');
-        const res = await openTextFileNative(t('importPanel.nsxFilterName'), ['nsx', 'xml']);
+        const res = await openXmlFileNative(t('importPanel.nsxFilterName'), ['nsx', 'xml']);
         if (!res) return;
         const baseName = (res.path.split(/[\\/]/).pop() || 'import');
-        applyResult(res.content, baseName);
+        await applyResult(res.content, baseName);
       } else {
         const input = document.createElement('input');
         input.type = 'file';
@@ -401,8 +422,8 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         input.onchange = async (e) => {
           const file = (e.target as HTMLInputElement).files?.[0];
           if (!file) return;
-          const xml = await file.text();
-          applyResult(xml, file.name);
+          const xml = decodeCsvText(await file.arrayBuffer());
+          await applyResult(xml, file.name);
         };
         input.click();
       }
@@ -420,14 +441,11 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   const openTable = useCallback((data: TabularData) => {
     if (!isPlannerCsv(data.headers)) { setMappingData(data); return; }
     const result = importPlannerCsv(data);
-    newFile();
-    const store = useAppStore.getState();
-    store.setSchedule(result.schedule);
-    store.setItems(recalculateItems(result.items, undefined, result.schedule.priceRounding, result.schedule.measurementDecimals));
-    store.updateDocument(store.activeDocumentId, { fileName: result.schedule.name ?? data.sourceName, isModified: true });
+    const id = openImportResult(result, result.schedule.name ?? data.sourceName);
+    useAppStore.getState().updateDocument(id, { isModified: true });
     showImportWarnings(result, data.sourceName);
     onClose();
-  }, [newFile, onClose]);
+  }, [onClose]);
 
   const handleGenericImport = useCallback(async () => {
     const extensions = ['xlsx', 'xls', 'csv'];
@@ -438,7 +456,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         if (!res) return;
         const fileName = res.path.split(/[\\/]/).pop() || 'import';
         const bytes = res.data instanceof Uint8Array ? res.data : new Uint8Array(res.data);
-        const data = await runImportWorker<TabularData>('tabular', Uint8Array.from(bytes).buffer, fileName);
+        const data = await withReadingFile(fileName, () => runImportWorker<TabularData>('tabular', Uint8Array.from(bytes).buffer, fileName));
         if (data.headers.length === 0) { alert(t('importPanel.noColumnsFound')); return; }
         openTable(data);
       } else {
@@ -451,7 +469,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           if (file.size > 64 * 1024 * 1024) { alert(t('importPanel.importFailed', { error: 'Spreadsheet exceeds 64 MiB.' })); return; }
           // Een kapotte xlsx of een volle importrij geeft een melding (knownbug 68).
           try {
-            const data = await runImportWorker<TabularData>('tabular', await file.arrayBuffer(), file.name);
+            const data = await withReadingFile(file.name, async () => runImportWorker<TabularData>('tabular', await file.arrayBuffer(), file.name));
             if (data.headers.length === 0) { alert(t('importPanel.noColumnsFound')); return; }
             openTable(data);
           } catch (err: any) {
@@ -532,7 +550,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     onClose();
     const applyResult = async (xml: string, fileName: string) => {
       try {
-        const result = importBmecat(xml);
+        const result = await withReadingFile(fileName, () => importBmecat(xml));
         if (result.resources.length === 0) {
           if (!await importOtherXmlPriceList(xml, fileName)) alert(t('importPanel.bmecatNoResources', { fileName }));
           return;
@@ -545,8 +563,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     };
     try {
       if (isTauriEnvironment()) {
-        const { openTextFileNative } = await import('../../services/file/nativeFileService');
-        const res = await openTextFileNative(t('importPanel.bmecatFilterName'), ['xml', 'bmecat']);
+        const res = await openXmlFileNative(t('importPanel.bmecatFilterName'), ['xml', 'bmecat']);
         if (!res) return;
         applyResult(res.content, res.path.split(/[\\/]/).pop() || 'import');
       } else {
@@ -556,7 +573,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         input.onchange = async (e) => {
           const file = (e.target as HTMLInputElement).files?.[0];
           if (!file) return;
-          applyResult(await file.text(), file.name);
+          applyResult(decodeCsvText(await file.arrayBuffer()), file.name);
         };
         input.click();
       }
@@ -590,12 +607,10 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
       try {
         if (isTauriEnvironment()) {
-          const { openTextFileNative } = await import('../../services/file/nativeFileService');
-          const res = await openTextFileNative(formatLabel, extensions);
+          const res = await openXmlFileNative(formatLabel, extensions);
           if (!res) return;
           const baseName = (res.path.split(/[\\/]/).pop() || 'import').replace(/\.[^.]+$/, '');
-          const result = run(res.content);
-          loadResult(result, baseName);
+          await withReadingFile(baseName, () => loadResult(run(res.content), baseName));
         } else {
           const input = document.createElement('input');
           input.type = 'file';
@@ -604,9 +619,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
             const file = (e.target as HTMLInputElement).files?.[0];
             if (!file) return;
             try {
-              const xml = await file.text();
-              const result = run(xml);
-              loadResult(result, file.name.replace(/\.[^.]+$/, ''));
+              await withReadingFile(file.name, async () => loadResult(run(decodeCsvText(await file.arrayBuffer())), file.name.replace(/\.[^.]+$/, '')));
             } catch (err: any) {
               console.error(`[Import ${formatLabel}] failed:`, err);
               alert(t('importPanel.importFailed', { error: err?.message || err }));
@@ -623,10 +636,13 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   );
 
   const handleGaebOffer = useCallback(async () => {
-    const apply = (xml: string) => {
-      const store = useAppStore.getState();
-      if (!store.activeDocumentId) throw new Error(uiText("import.gaebBase", "Open the matching GAEB X83 bill of quantities first."));
-      const result = applyGaebX84(xml, store.items);
+    const apply = async (xml: string, fileName: string) => {
+      // The estimate as it is once the notice stands: something may have been typed until then.
+      const { store, result } = await withReadingFile(fileName, () => {
+        const store = useAppStore.getState();
+        if (!store.activeDocumentId) throw new Error(uiText("import.gaebBase", "Open the matching GAEB X83 bill of quantities first."));
+        return { store, result: applyGaebX84(xml, store.items) };
+      });
       store.setItems(recalculateItems(result.items, effectiveTarieven(store.schedule), store.schedule.priceRounding, store.schedule.measurementDecimals));
       store.updateDocument(store.activeDocumentId, { isModified: true });
       onClose();
@@ -637,7 +653,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       if (isTauriEnvironment()) {
         const { openTextFileNative } = await import('../../services/file/nativeFileService');
         const selected = await openTextFileNative(uiText("import.offerFileType", "GAEB X84 bid"), ['x84']);
-        if (selected) apply(selected.content);
+        if (selected) await apply(selected.content, selected.path.split(/[\\/]/).pop() || 'x84');
       } else {
         const input = document.createElement('input');
         input.type = 'file';
@@ -645,7 +661,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         input.onchange = async () => {
           const file = input.files?.[0];
           if (!file) return;
-          try { apply(await file.text()); }
+          try { await apply(await file.text(), file.name); }
           catch (error) { alert((error as Error).message); }
         };
         input.click();
@@ -658,14 +674,15 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   const handleBc3Import = useCallback(async () => {
     onClose();
     const loadBc3 = async (buffer: ArrayBuffer, fileName: string) => {
-      const { importBc3File } = await import('@/services/importers/bc3Importer');
-      const result = importBc3File(buffer);
+      const result = await withReadingFile(fileName, async () => (await import('@/services/importers/bc3Importer')).importBc3File(buffer));
+      // First show what the file holds; the findings are in that window (#161).
+      if (!await confirmBc3Import(result, fileName || 'FIEBDC-3')) return;
       newFile();
       const store = useAppStore.getState();
       store.setSchedule(result.schedule);
       store.setItems(recalculateItems(result.items, undefined, result.schedule.priceRounding, result.schedule.measurementDecimals));
       store.updateDocument(store.activeDocumentId, { fileName, isModified: true });
-      if (result.warnings.length > 0) {
+      if (!result.bc3Review && result.warnings.length > 0) {
         console.warn(`[Import FIEBDC-3] ${result.warnings.length} waarschuwingen:`, result.warnings);
         showImportWarnings(result, fileName || 'FIEBDC-3');
       }
@@ -700,8 +717,11 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
   if (!visible) return null;
 
+  // Een export bevat de gekozen variant, net als het grid en de rapporten.
+  const exportItems = variantCalculatedItems(items, schedule);
+
   const handleExportIfc = () => {
-    const ifc = generateIfcCostFile(schedule, items, offerte);
+    const ifc = generateIfcCostFile(schedule, exportItems, offerte);
     const blob = new Blob([ifc], { type: 'application/x-step' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -714,15 +734,16 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
   const handleExportInschrijfstaat = async () => {
     try {
-      const blob = await exportInschrijfstaatAsync(schedule, items, companyInfo);
+      const blob = await exportInschrijfstaatAsync(schedule, exportItems, companyInfo);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = `${schedule.name || 'inschrijfstaat'}.xlsx`;
       a.click();
       URL.revokeObjectURL(url);
-    } catch (err) {
+    } catch (err: any) {
       console.error('[Export] Inschrijfstaat failed:', err);
+      alert(t('exportPanel.exportFailed', { error: isLoadFailure(err) ? loadFailureText(err) : err?.message || err }));
     }
     onClose();
   };
@@ -736,7 +757,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     const baseName = (schedule.projectName || schedule.name || 'begroting').replace(/\.(ifcCalc|ifcx|ocs)$/i, '');
     const defaultPath = `${baseName}.${ext}`;
 
-    const input: ExportInput = { schedule, items };
+    const input: ExportInput = { schedule, items: exportItems };
     let result: Pick<ExportResult, 'xml' | 'warnings'>;
     try {
       if (format === 'xpwe' || format === 'xc4') {
@@ -822,7 +843,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       const { exportGaebX84, bidderFromCompany } = await import('@/services/export/gaebX84Exporter');
       // Eerst controleren wat niet aan de inschrijver ligt (fase, versie, valuta), dan pas de inschrijver vragen.
       // De waarschuwingen (geen prijs, andere hoeveelheid ...) staan dan al in hetzelfde venster, vóór Exporteren.
-      const { warnings } = exportGaebX84({ schedule, items, x83, bidder: { name: '-', street: '-', postalCode: '', city: '-' } });
+      const { warnings } = exportGaebX84({ schedule, items: exportItems, x83, bidder: { name: '-', street: '-', postalCode: '', city: '-' } });
       // An estimate without a company (an older file) offers the one from the preferences.
       setGaebExport({ x83, warnings, initial: bidderFromCompany(withCompanyDefaults(companyInfo, settings.companyDefaults)) });
     } catch (err: any) {
@@ -853,7 +874,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     onClose();
     try {
       const { exportGaebX84 } = await import('@/services/export/gaebX84Exporter');
-      const result = exportGaebX84({ schedule, items, x83: pending.x83, bidder, appVersion: __APP_VERSION__ });
+      const result = exportGaebX84({ schedule, items: exportItems, x83: pending.x83, bidder, appVersion: __APP_VERSION__ });
       const baseName = (schedule.gaebSource?.fileName || schedule.projectName || schedule.name || 'angebot').replace(/\.(x83|ifcCalc|ifcx|ocs)$/i, '');
       // Wat het venster al toonde, niet nog eens als melding na het opslaan.
       const unseen = result.warnings.filter((w) => !pending.warnings.includes(w));
@@ -865,10 +886,13 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   };
 
   const handleExportWpCalc = async () => {
+    const currencyWarning = wpcalcCurrencyWarning(schedule.currency);
+    if (currencyWarning) alert(currencyWarning);
     try {
-      const result = await exportWpCalcFile(schedule, items, companyInfo);
+      const result = await exportWpCalcFile(schedule, exportItems, companyInfo);
       if (result) {
-        console.log('[Export] WPCalc saved to:', result);
+        console.log('[Export] WPCalc saved to:', result.path);
+        if (result.warnings.length > 0) alert(result.warnings.join('\n'));
       }
     } catch (err: any) {
       console.error('[Export] WPCalc failed:', err);
@@ -892,9 +916,11 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         </button>
         <div className="backstage-items">
           <MenuItem icon={ICONS.new} label={t("new")} shortcut="Ctrl+N" onClick={() => actionAndClose(newFile)} />
+          <MenuItem icon={ICONS.new} label={uiText('templates.newFrom', 'New from template')} onClick={() => actionAndClose(() => void openTemplates())} />
           <MenuItem icon={ICONS.open} label={t("open")} shortcut="Ctrl+O" active={activePanel === "open"} onClick={() => setActivePanel("open")} />
           <MenuItem icon={ICONS.save} label={t("save")} shortcut="Ctrl+S" onClick={() => { onClose(); void saveFile(); }} />
           <MenuItem icon={ICONS.save} label={t("saveAs")} shortcut="Ctrl+Shift+S" onClick={() => { onClose(); void saveFileAs(); }} />
+          <MenuItem icon={ICONS.save} label={uiText('templates.saveAs', 'Save as template')} disabled={!hasEstimate} onClick={() => actionAndClose(() => void saveAsTemplate())} />
           <Divider />
           <MenuItem icon={ICONS.print} label={t("printMenu")} shortcut="Ctrl+P" onClick={() => { onClose(); void outputCurrentReport('print').catch(error => alert(String(error))); }} />
           <Divider />
@@ -1209,10 +1235,10 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
                 className="bs-panel-option"
                 onClick={async () => {
                   const { exportBc3, bc3MarkupsLeftOut } = await import('@/services/export/bc3Exporter');
-                  if (bc3MarkupsLeftOut(items)) {
+                  if (bc3MarkupsLeftOut(exportItems)) {
                     alert(uiText('export.bc3MarkupsLeftOut', 'The markups are not in the BC3 file. BC3 holds only one overheads percentage and one profit percentage on the direct costs; this estimate has other markups.'));
                   }
-                  exportBc3(schedule, items);
+                  exportBc3(schedule, exportItems);
                   onClose();
                 }}
               >

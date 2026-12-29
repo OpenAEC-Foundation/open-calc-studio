@@ -375,6 +375,8 @@ export function registerBuiltinExtensions(): void {
         warnings: result.warnings,
         warningCodes: result.warningCodes,
         format: result.format,
+        // Bedragen uit het bestand voor het controlevenster vóór de import (#161).
+        bc3Review: result.bc3Review,
       };
     },
   });

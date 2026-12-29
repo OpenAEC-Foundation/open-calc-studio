@@ -11,6 +11,8 @@
     "directieTitle": "Estimativa orçamental do dono de obra (edificação)",
     "offerte": "Proposta",
     "afmetingenstaat": "Mapa de medições",
+    "standvanhetwerk": "Situação dos trabalhos",
+    "termijnstaat": "Certificado de pagamento",
     "report": "Relatório",
     "budget": "Orçamento",
     "budgetReport": "Relatório do orçamento"
@@ -57,6 +59,45 @@
     "post": "Artigo",
     "component": "Elemento",
     "image": "Imagem"
+  },
+  "progress": {
+    "budgeted": "Orçamentado",
+    "previous": "Autos anteriores",
+    "thisTerm": "Este auto",
+    "toDate": "Total executado",
+    "share": "% concluído",
+    "term": "Auto {{number}}",
+    "upTo": "até {{date}}",
+    "from": "a partir de {{date}}",
+    "totalDirect": "Total · Custos diretos",
+    "basisDirect": "Os valores são o valor dos trabalhos executados a preços de orçamento, sem majorações.",
+    "basisContract": "Os valores são o valor dos trabalhos executados ao nível do valor da empreitada, sem {{taxName, tax:IVA}}: as majorações são repartidas pelos artigos proporcionalmente.",
+    "missing": "{{number}} artigo(s) com quantidades registadas já não estão neste orçamento e não contam para os valores.",
+    "none": "Ainda não há nenhum auto. Crie um em Execução.",
+    "noPosts": "Este orçamento ainda não tem artigos.",
+    "quantityDone": "Qtd. executada",
+    "omitted": "trabalhos suprimidos"
+  },
+  "certificate": {
+    "valueToDate": "Valor dos trabalhos até este auto, inclusive",
+    "lessPrevious": "A deduzir: autos anteriores",
+    "lessRetention": "A deduzir: retenção {{percent}}%",
+    "lessAdvance": "A deduzir: reembolso do adiantamento",
+    "payableExcl": "A pagar sem {{taxName, tax:IVA}}",
+    "vat": "{{taxName, tax:IVA}}",
+    "payableIncl": "A pagar com {{taxName, tax:IVA}}",
+    "provisional": "Provisório, os valores ainda podem mudar.",
+    "milestonesToDate": "Marcos atingidos até este auto, inclusive",
+    "contractNumber": "Contrato {{number}}",
+    "signContractor": "Empreiteiro",
+    "signClient": "Dono de obra",
+    "variations": "Trabalhos a mais e a menos, acordados",
+    "contractSumAfter": "Valor da empreitada após alterações",
+    "variationsToDate": "Trabalhos a mais e a menos até este auto, inclusive",
+    "milestones": "Marcos",
+    "milestoneOpen": "ainda não atingido",
+    "extraWork": "Trabalhos a mais",
+    "omittedWork": "Trabalhos a menos"
   },
   "measurements": {
     "count": "N.º",
@@ -114,6 +155,7 @@
     "subtotal2": "Subtotal 2",
     "directCosts": "Subtotal de custos diretos (preço de custo)",
     "contractSumExclVat": "Valor da empreitada sem {{taxName, tax:IVA}}",
+    "contractSumAfterExclVat": "Valor da empreitada após alterações sem {{taxName, tax:IVA}}",
     "totalExclVat": "Total sem {{taxName, tax:IVA}}",
     "totalInclVat": "Total com {{taxName, tax:IVA}}",
     "vatLowPct": "{{taxName, tax:IVA}} reduzido {{pct}}%",
@@ -203,6 +245,10 @@
     "listadoRecursos": "Lista de recursos",
     "amountInWords": "O orçamento ascende a {{words}}",
     "otherResources": "Outros recursos",
-    "resourcesTotal": "Total de recursos"
+    "resourcesTotal": "Total de recursos",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Elaborado por",
+    "signApproved": "Aprovado por",
+    "signClient": "O cliente"
   }
 }

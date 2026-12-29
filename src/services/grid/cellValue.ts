@@ -31,9 +31,13 @@ export function getGridCellNumber(
    * Alleen in UI-2: de uurlonen per groep. Dan geeft Prijs op een regel met
    * uurloon het uurloon, net als de cel (#173).
    */
-  wpRates?: Record<string, number>
+  wpRates?: Record<string, number>,
+  /** Totaal is op deze rij leeg, omdat de rij eronder hetzelfde bedrag toont (computeHideTotalSet). */
+  hideTotal?: boolean
 ): number | null {
   const rt = item.rowType;
+  // Een hoofdstukrij is in UI-2 leeg: het totaal staat op de +-rij.
+  if (wpRates && rt === 'chapter') return null;
   const isRegel = rt === 'regel';
   const isBgr = rt === 'begrotingspost';
   const isBwk = rt === 'bewakingspost';
@@ -82,7 +86,7 @@ export function getGridCellNumber(
       return (isRegel || isBwk || isBgr) ? (item.unitPrice ?? null) : null;
 
     case 'total':
-      if (isRegel || rt === 'tekstregel' || rt === 'witregel') return null;
+      if (isRegel || rt === 'tekstregel' || rt === 'witregel' || hideTotal) return null;
       return item.total ?? null;
 
     case 'kostenEd': {
@@ -156,7 +160,9 @@ export function summarizeCellSelection(
   resourceTotalsMap?: Map<string, Record<string, number>>,
   postHours?: Map<string, number>,
   /** Alleen in UI-2: uurlonen per groep (zie getGridCellNumber). */
-  wpRates?: Record<string, number>
+  wpRates?: Record<string, number>,
+  /** Rijen waarvan het grid Totaal leeg laat (zie getGridCellNumber). */
+  hiddenTotals?: Set<string>
 ): SelectionSummary {
   const minRow = Math.min(start.row, end.row);
   const maxRow = Math.max(start.row, end.row);
@@ -175,7 +181,7 @@ export function summarizeCellSelection(
     for (let c = minCol; c <= maxCol; c++) {
       const col = columns[c];
       if (!col) continue;
-      const val = getGridCellNumber(item, col.key, resourceTotalsMap?.get(item.id), postHours, wpRates);
+      const val = getGridCellNumber(item, col.key, resourceTotalsMap?.get(item.id), postHours, wpRates, hiddenTotals?.has(item.id));
       if (val == null || !isFinite(val)) continue;
       count++;
       sum += val;

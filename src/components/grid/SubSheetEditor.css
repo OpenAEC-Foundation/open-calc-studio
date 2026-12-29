@@ -39,15 +39,6 @@
   flex-shrink: 0;
 }
 
-.subsheet-formula-value {
-  font-size: 11px;
-  color: var(--theme-text);
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .subsheet-grid-wrapper {
   flex: 1;
   overflow: auto;
@@ -382,6 +373,12 @@
   background: var(--theme-active);
   /* --theme-active is licht in de lichte thema's: wit was onleesbaar (knownbug 214). */
   color: var(--theme-text);
+}
+
+/* De bladtabs staan onderaan het venster: het menu gaat naar boven open. Naar
+   beneden viel "Verwijderen" buiten beeld (#271). */
+.subsheet-tab-menu {
+  transform: translateY(-100%);
 }
 
 .subsheet-ctx-sep {

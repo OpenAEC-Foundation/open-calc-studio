@@ -4,6 +4,7 @@ import { useAppStore } from '@/state/appStore';
 import { simulateActies, commitAssistantItems, type AssistantActie } from './assistantActions';
 import { uiText } from '@/i18n/uiText';
 import { safeCurrency } from '@/utils/formatting';
+import { variantCalculatedItems, withVariantAmounts } from '@/services/grid/variantTotals';
 
 export interface ProposalTotals { direct: number; excludingVat: number; vat: number; includingVat: number }
 export interface ProposalChange { id: string; kind: 'added' | 'removed' | 'changed'; before?: CostItem; after?: CostItem }
@@ -18,8 +19,8 @@ export function summarizeAssistantProposal(proposal: AssistantProposal): Assista
   const { afterItems: _items, basis: _basis, ...summary } = proposal;
   return summary;
 }
-function totals(items: CostItem[]): ProposalTotals {
-  const b = getStaartBreakdown(items);
+function totals(items: CostItem[], schedule: CostSchedule): ProposalTotals {
+  const b = getStaartBreakdown(variantCalculatedItems(items, schedule));
   return { direct: b.kostprijs, excludingVat: b.aanneemsom + b.afronding, vat: b.btwAmount + b.btwLaagAmount, includingVat: b.aanneemsomAfgerond };
 }
 const basisCache = new WeakMap<CostItem[], WeakMap<CostSchedule, string>>();
@@ -40,15 +41,17 @@ export function createAssistantProposal(actions: AssistantActie[], documentId: s
   const invalid = actions.findIndex(action => !action || typeof action !== 'object' || Array.isArray(action));
   if (invalid >= 0) throw Error(uiText('chat.actions.invalid', '{{p0}}: invalid action.', { p0: uiText('chat.actions.action', 'Action {{p0}}', { p0: invalid + 1 }) }));
   const { items: afterItems, results } = simulateActies(actions, items, schedule);
-  const before = new Map(items.map(item => [item.id, item]));
-  const after = new Map(afterItems.map(item => [item.id, item]));
+  // Amounts of the variant on the screen; afterItems keeps the stored ones.
+  const shownBefore = withVariantAmounts(items, items, schedule), shownAfter = withVariantAmounts(afterItems, afterItems, schedule);
+  const before = new Map(shownBefore.map(item => [item.id, item]));
+  const after = new Map(shownAfter.map(item => [item.id, item]));
   const changes: ProposalChange[] = [];
-  for (const item of items) {
+  for (const item of shownBefore) {
     const next = after.get(item.id);
     if (!next) changes.push({ id: item.id, kind: 'removed', before: item });
     else if (compareFields.some(field => item[field] !== next[field])) changes.push({ id: item.id, kind: 'changed', before: item, after: next });
   }
-  for (const item of afterItems) if (!before.has(item.id)) changes.push({ id: item.id, kind: 'added', after: item });
+  for (const item of shownAfter) if (!before.has(item.id)) changes.push({ id: item.id, kind: 'added', after: item });
   const assumptions = [uiText('proposal.existingRates', 'Existing project rates, markups, rounding and VAT rules are reused.'), uiText('proposal.noMarketPrices', 'Proposed unit prices are inputs; no market price check was performed.')];
   for (const action of actions) {
     if (action.type === 'add_regel' && !action.eenheid) assumptions.push(uiText('proposal.defaultUnit', '“{{name}}”: unit defaults to pieces.', { name: action.omschrijving }));
@@ -56,7 +59,7 @@ export function createAssistantProposal(actions: AssistantActie[], documentId: s
     if (action.type === 'add_regel' && String(action.eenheid).toLowerCase() === 'uur') assumptions.push(uiText('proposal.labourRate', '“{{name}}”: labour uses rate group {{group}}.', { name: action.omschrijving, group: action.tariefgroep ?? 'A' }));
   }
   return { id: crypto.randomUUID(), documentId, createdAt: new Date().toISOString(), basis: proposalBasis(items, schedule), currency: safeCurrency(schedule.currency), actions: structuredClone(actions), results,
-    errors: results.filter(line => line.startsWith('✖')), beforeTotals: totals(items), afterTotals: totals(afterItems), changes, assumptions, afterItems };
+    errors: results.filter(line => line.startsWith('✖')), beforeTotals: totals(items, schedule), afterTotals: totals(afterItems, schedule), changes, assumptions, afterItems };
 }
 
 // Proposals are session-local capabilities. MCP approves an ID, never arbitrary

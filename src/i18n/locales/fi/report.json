@@ -11,6 +11,8 @@
     "directieTitle": "Tilaajan kustannusarvio (rakennustyöt)",
     "offerte": "Tarjous",
     "afmetingenstaat": "Määräluettelo",
+    "standvanhetwerk": "Työn valmiustilanne",
+    "termijnstaat": "Maksuerälaskelma",
     "report": "Raportti",
     "budget": "Kustannusarvio",
     "budgetReport": "Kustannusarvioraportti"
@@ -57,6 +59,45 @@
     "post": "Nimike",
     "component": "Rakennusosa",
     "image": "Kuva"
+  },
+  "progress": {
+    "budgeted": "Arvioitu",
+    "previous": "Aiemmat maksuerät",
+    "thisTerm": "Tämä maksuerä",
+    "toDate": "Valmiina yhteensä",
+    "share": "% valmis",
+    "term": "Maksuerä {{number}}",
+    "upTo": "{{date}} asti",
+    "from": "{{date}} alkaen",
+    "totalDirect": "Yhteensä · Välittömät kustannukset",
+    "basisDirect": "Summat ovat tehdyn työn arvo kustannusarvion hinnoin, ilman lisiä.",
+    "basisContract": "Summat ovat tehdyn työn arvo urakkasumman tasolla, ilman {{taxName, tax:alv}}:tä: lisät on jaettu nimikkeille samassa suhteessa.",
+    "missing": "Nimikkeitä, joille on kirjattu määriä mutta joita ei enää ole tässä kustannusarviossa: {{number}}. Ne eivät ole mukana summissa.",
+    "none": "Maksueriä ei vielä ole. Luo sellainen kohdassa Toteutus.",
+    "noPosts": "Tässä kustannusarviossa ei ole vielä nimikkeitä.",
+    "quantityDone": "Määrä valmis",
+    "omitted": "jätetty pois"
+  },
+  "certificate": {
+    "valueToDate": "Työn arvo tämän maksuerän loppuun mennessä",
+    "lessPrevious": "Vähennetään: aiemmat maksuerät",
+    "lessRetention": "Vähennetään: pidätys {{percent}} %",
+    "lessAdvance": "Vähennetään: ennakkomaksun hyvitys",
+    "payableExcl": "Maksettava ilman {{taxName, tax:alv}}:tä",
+    "vat": "{{taxName, tax:Alv}}",
+    "payableIncl": "Maksettava sis. {{taxName, tax:alv}}",
+    "provisional": "Alustava, summat voivat vielä muuttua.",
+    "milestonesToDate": "Saavutetut välitavoitteet tämän maksuerän loppuun mennessä",
+    "contractNumber": "Sopimus {{number}}",
+    "signContractor": "Urakoitsija",
+    "signClient": "Tilaaja",
+    "variations": "Lisä- ja muutostyöt, sovitut",
+    "contractSumAfter": "Urakkasumma muutosten jälkeen",
+    "variationsToDate": "Lisä- ja muutostyöt tämän maksuerän loppuun mennessä",
+    "milestones": "Välitavoitteet",
+    "milestoneOpen": "ei vielä saavutettu",
+    "extraWork": "Lisätyö",
+    "omittedWork": "Poistuva työ"
   },
   "measurements": {
     "count": "Kpl",
@@ -114,6 +155,7 @@
     "subtotal2": "Välisumma 2",
     "directCosts": "Välisumma, välittömät kustannukset (omakustannushinta)",
     "contractSumExclVat": "Urakkasumma ilman {{taxName, tax:alv}}:tä",
+    "contractSumAfterExclVat": "Urakkasumma muutosten jälkeen ilman {{taxName, tax:alv}}:tä",
     "totalExclVat": "Yhteensä ilman {{taxName, tax:alv}}:tä",
     "totalInclVat": "Yhteensä sis. {{taxName, tax:alv}}",
     "vatLowPct": "{{taxName, tax:Alv}} alennettu {{pct}} %",
@@ -203,6 +245,10 @@
     "listadoRecursos": "Resurssiluettelo",
     "amountInWords": "Kustannusarvio on yhteensä {{words}}",
     "otherResources": "Muut resurssit",
-    "resourcesTotal": "Resurssit yhteensä"
+    "resourcesTotal": "Resurssit yhteensä",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Laatinut",
+    "signApproved": "Hyväksynyt",
+    "signClient": "Tilaaja"
   }
 }

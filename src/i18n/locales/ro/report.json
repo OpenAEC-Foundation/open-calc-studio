@@ -11,6 +11,8 @@
     "directieTitle": "Deviz estimativ pentru beneficiar (lucrări de construcții)",
     "offerte": "Ofertă",
     "afmetingenstaat": "Antemăsurătoare",
+    "standvanhetwerk": "Stadiul lucrărilor",
+    "termijnstaat": "Situație de plată",
     "report": "Raport",
     "budget": "Deviz",
     "budgetReport": "Raport deviz"
@@ -57,6 +59,45 @@
     "post": "Articol",
     "component": "Element de construcție",
     "image": "Imagine"
+  },
+  "progress": {
+    "budgeted": "Deviz",
+    "previous": "Situații anterioare",
+    "thisTerm": "Această situație",
+    "toDate": "Total realizat",
+    "share": "% realizat",
+    "term": "Situația {{number}}",
+    "upTo": "până la {{date}}",
+    "from": "de la {{date}}",
+    "totalDirect": "Total · Cheltuieli directe",
+    "basisDirect": "Sumele reprezintă valoarea lucrărilor executate la prețurile din deviz, fără adaosuri.",
+    "basisContract": "Sumele reprezintă valoarea lucrărilor executate la nivelul valorii contractului, fără {{taxName, tax:TVA}}: adaosurile sunt repartizate proporțional pe articole.",
+    "missing": "Articole cu cantități înregistrate care nu mai sunt în acest deviz: {{number}}. Nu sunt incluse în sume.",
+    "none": "Nu există încă nicio situație. Creați una în Execuție.",
+    "noPosts": "Acest deviz nu are încă articole.",
+    "quantityDone": "Cant. realizată",
+    "omitted": "lucrări eliminate"
+  },
+  "certificate": {
+    "valueToDate": "Valoarea lucrărilor până la această situație inclusiv",
+    "lessPrevious": "De scăzut: situații anterioare",
+    "lessRetention": "De scăzut: reținere {{percent}}%",
+    "lessAdvance": "De scăzut: recuperarea avansului",
+    "payableExcl": "De plată fără {{taxName, tax:TVA}}",
+    "vat": "{{taxName, tax:TVA}}",
+    "payableIncl": "De plată cu {{taxName, tax:TVA}}",
+    "provisional": "Provizoriu, sumele se mai pot modifica.",
+    "milestonesToDate": "Jaloane atinse până la această situație inclusiv",
+    "contractNumber": "Contract {{number}}",
+    "signContractor": "Antreprenor",
+    "signClient": "Beneficiar",
+    "variations": "Lucrări în plus și în minus, convenite",
+    "contractSumAfter": "Valoare contract după modificări",
+    "variationsToDate": "Lucrări în plus și în minus până la această situație inclusiv",
+    "milestones": "Jaloane",
+    "milestoneOpen": "încă neatins",
+    "extraWork": "Lucrări în plus",
+    "omittedWork": "Lucrări în minus"
   },
   "measurements": {
     "count": "Nr.",
@@ -114,6 +155,7 @@
     "subtotal2": "Subtotal 2",
     "directCosts": "Subtotal cheltuieli directe (preț de cost)",
     "contractSumExclVat": "Valoare contract fără {{taxName, tax:TVA}}",
+    "contractSumAfterExclVat": "Valoare contract după modificări fără {{taxName, tax:TVA}}",
     "totalExclVat": "Total fără {{taxName, tax:TVA}}",
     "totalInclVat": "Total cu {{taxName, tax:TVA}}",
     "vatLowPct": "{{taxName, tax:TVA}} redus {{pct}}%",
@@ -203,6 +245,10 @@
     "listadoRecursos": "Lista de resurse",
     "amountInWords": "Devizul se ridică la {{words}}",
     "otherResources": "Alte resurse",
-    "resourcesTotal": "Total resurse"
+    "resourcesTotal": "Total resurse",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Întocmit de",
+    "signApproved": "Aprobat de",
+    "signClient": "Beneficiarul"
   }
 }

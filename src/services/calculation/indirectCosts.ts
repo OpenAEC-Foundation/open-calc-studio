@@ -15,6 +15,7 @@
 import type { CostItem } from '@/types/costModel';
 import { isStagartRowType } from '@/types/costModel';
 import { generateIfcGuid } from '@/services/ifc/ifcHelpers';
+import { sameQuantity } from '@/services/measurement/measurementLines';
 
 /** Code of the line that carries the indirect costs in an item, as the BC3 import gives it. */
 export const INDIRECT_COSTS_CODE = '%CI';
@@ -233,4 +234,42 @@ export function applyIndirectCosts(items: CostItem[], pct: number): CostItem[] {
     ...items.filter((i) => !remove.has(i.id)).map((i) => patch.get(i.id) ?? i),
     ...append,
   ];
+}
+
+/**
+ * Is `line` the own price of `item` as applyIndirectCosts turns it into a
+ * line? An item without a code gives a line without one; then the name and
+ * the unit tell. The `.CD` line of a BC3 import has norm 1 and is not one:
+ * an imported estimate keeps the quantities of its lines.
+ */
+const isOwnPriceLine = (item: CostItem, line: CostItem) =>
+  line.rowType === 'regel' && line.normQuantity == null && line.normFactor == null
+  && !line.quantityLink && !line.excelLink
+  && (line.code.endsWith('.CD') || (!line.code && line.description === item.description && line.unit === item.unit));
+
+/**
+ * Lines do not follow the quantity of their item, but an item with its own
+ * price did count with it before the indirect costs made lines of that price.
+ * So when such an item (`ids`) got another quantity between `before` and
+ * `after`, these lines follow, as long as nothing else is in the item and all
+ * of them still have its old quantity. Not yet recalculated.
+ */
+export function followItemQuantity(before: CostItem[], after: CostItem[], ids: ReadonlySet<string>): CostItem[] {
+  const oldQuantity = new Map<string, number | null>();
+  for (const item of before) if (ids.has(item.id) && item.rowType === 'begrotingspost') oldQuantity.set(item.id, item.quantity);
+  const changed = after.filter((i) => oldQuantity.has(i.id) && !sameQuantity(oldQuantity.get(i.id), i.quantity));
+  if (changed.length === 0) return after;
+  const linesOf = new Map<string, CostItem[]>(changed.map((i) => [i.id, []]));
+  for (const item of after) if (item.parentId && !isTextRow(item)) linesOf.get(item.parentId)?.push(item);
+
+  const quantityOf = new Map<string, number | null>();
+  for (const item of changed) {
+    const lines = linesOf.get(item.id)!;
+    const costs = lines.filter((l) => !isIndirectCostLine(l));
+    if (costs.length !== 1 || lines.length === 1 || !isOwnPriceLine(item, costs[0])) continue;
+    if (!lines.every((l) => sameQuantity(l.quantity, oldQuantity.get(item.id)))) continue;
+    for (const line of lines) quantityOf.set(line.id, item.quantity);
+  }
+  if (quantityOf.size === 0) return after;
+  return after.map((i) => (quantityOf.has(i.id) ? { ...i, quantity: quantityOf.get(i.id)! } : i));
 }

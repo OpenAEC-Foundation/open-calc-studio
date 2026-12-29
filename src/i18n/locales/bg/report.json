@@ -11,6 +11,8 @@
     "directieTitle": "Сметка за възложителя (строителни работи)",
     "offerte": "Оферта",
     "afmetingenstaat": "Количествена сметка",
+    "standvanhetwerk": "Състояние на работата",
+    "termijnstaat": "Сертификат за плащане",
     "report": "Отчет",
     "budget": "Сметка",
     "budgetReport": "Отчет на сметката"
@@ -57,6 +59,45 @@
     "post": "Позиция",
     "component": "Елемент",
     "image": "Изображение"
+  },
+  "progress": {
+    "budgeted": "По сметка",
+    "previous": "Предишни плащания",
+    "thisTerm": "Това плащане",
+    "toDate": "Общо изпълнено",
+    "share": "% готовност",
+    "term": "Плащане {{number}}",
+    "upTo": "до {{date}}",
+    "from": "от {{date}}",
+    "totalDirect": "Общо · Преки разходи",
+    "basisDirect": "Сумите са стойността на изпълнената работа по цени от сметката, без начисления.",
+    "basisContract": "Сумите са стойността на изпълнената работа на ниво договорна цена, без {{taxName, tax:ДДС}}: начисленията са разпределени пропорционално по позициите.",
+    "missing": "Позиции със записани количества, които вече не са в тази сметка: {{number}}. Те не се включват в сумите.",
+    "none": "Все още няма плащане. Създайте го в Изпълнение.",
+    "noPosts": "Тази сметка все още няма позиции.",
+    "quantityDone": "Изп. кол.",
+    "omitted": "отпаднало"
+  },
+  "certificate": {
+    "valueToDate": "Стойност на работата до това плащане включително",
+    "lessPrevious": "Минус: предишни плащания",
+    "lessRetention": "Минус: задържане {{percent}}%",
+    "lessAdvance": "Минус: приспаднат аванс",
+    "payableExcl": "За плащане без {{taxName, tax:ДДС}}",
+    "vat": "{{taxName, tax:ДДС}}",
+    "payableIncl": "За плащане с {{taxName, tax:ДДС}}",
+    "provisional": "Предварително, сумите все още може да се променят.",
+    "milestonesToDate": "Достигнати ключови събития до това плащане включително",
+    "contractNumber": "Договор {{number}}",
+    "signContractor": "Изпълнител",
+    "signClient": "Възложител",
+    "variations": "Допълнителни и отпаднали работи, съгласувани",
+    "contractSumAfter": "Договорна цена след промените",
+    "variationsToDate": "Допълнителни и отпаднали работи до това плащане включително",
+    "milestones": "Ключови събития",
+    "milestoneOpen": "още не е достигнато",
+    "extraWork": "Допълнителни работи",
+    "omittedWork": "Отпаднали работи"
   },
   "measurements": {
     "count": "Бр.",
@@ -114,6 +155,7 @@
     "subtotal2": "Междинна сума 2",
     "directCosts": "Междинна сума на преките разходи (себестойност)",
     "contractSumExclVat": "Договорна цена без {{taxName, tax:ДДС}}",
+    "contractSumAfterExclVat": "Договорна цена след промените без {{taxName, tax:ДДС}}",
     "totalExclVat": "Общо без {{taxName, tax:ДДС}}",
     "totalInclVat": "Общо с {{taxName, tax:ДДС}}",
     "vatLowPct": "{{taxName, tax:ДДС}} намалена ставка {{pct}}%",
@@ -203,6 +245,10 @@
     "listadoRecursos": "Списък на ресурсите",
     "amountInWords": "Сметката възлиза на {{words}}",
     "otherResources": "Други ресурси",
-    "resourcesTotal": "Общо ресурси"
+    "resourcesTotal": "Общо ресурси",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Изготвил",
+    "signApproved": "Одобрил",
+    "signClient": "Възложител"
   }
 }

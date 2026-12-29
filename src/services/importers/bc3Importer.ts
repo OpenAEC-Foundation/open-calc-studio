@@ -22,7 +22,7 @@
  * De praktijk wijkt op een aantal punten af van de specificatie; zie de
  * opmerkingen bij `keyOf`, `isContainer`, `decodeBc3` en de variantafhandeling.
  */
-import { makeCostItem, parseNumber, readNumber, withUnreadableNumbers, knownUnit, normalizeCurrencyCode, genId, unknownUnitsWarning } from './core';
+import { makeCostItem, readNumber, withUnreadableNumbers, knownUnit, normalizeCurrencyCode, genId, unknownUnitsWarning } from './core';
 import { decodeCp850 } from './cp850';
 import { decodeWindows1252 } from './windows1252';
 import type { ImportResult, ImportWarningCode } from './types';
@@ -78,13 +78,14 @@ interface Bc3Data {
 
 /**
  * Indirecte kosten (CI, costes indirectos) uit ~K veld 2: `CI\GG\BI\BAJA\IVA`,
- * in procenten. Leeg, onleesbaar, negatief of 100 en meer → 0 (geen).
+ * in procenten. Leeg, negatief of 100 en meer → 0 (geen); onleesbaar → 0 met
+ * een melding (knownbug 278).
  */
 function parseKIndirectCosts(fields: string[]): number {
   const raw = ((fields[1] ?? '').split('\\')[0] ?? '').trim();
   if (!raw) return 0;
-  const ci = parseNumber(raw);
-  return Number.isFinite(ci) && ci > 0 && ci < 100 ? ci : 0;
+  const ci = readNumber(raw);
+  return ci > 0 && ci < 100 ? ci : 0;
 }
 
 /** Opslagen van een Spaanse begroting uit ~K veld 2, in procenten. */
@@ -98,8 +99,9 @@ interface Bc3Markups {
 }
 
 /**
- * GG, BI en IVA uit ~K veld 2 (`CI\GG\BI\BAJA\IVA`). Leeg, onleesbaar,
- * negatief of 100 en meer telt als niet genoemd: GG en BI worden 0, IVA null.
+ * GG, BI en IVA uit ~K veld 2 (`CI\GG\BI\BAJA\IVA`). Leeg, negatief of 100
+ * en meer telt als niet genoemd: GG en BI worden 0, IVA null. Onleesbaar wordt
+ * 0, met een melding (knownbug 278).
  */
 function parseKMarkups(fields: string[]): Bc3Markups {
   // CYPE schrijft het blok soms in veld 1 (`~K|0\13\6\\21|`): vijf
@@ -110,8 +112,8 @@ function parseKMarkups(fields: string[]): Bc3Markups {
   const pct = (raw: string | undefined): number | null => {
     const s = (raw ?? '').trim();
     if (!s) return null;
-    const n = parseNumber(s);
-    return Number.isFinite(n) && n >= 0 && n < 100 ? n : null;
+    const n = readNumber(s);
+    return n >= 0 && n < 100 ? n : null;
   };
   return { generalExpenses: pct(parts[1]) ?? 0, profit: pct(parts[2]) ?? 0, vat: pct(parts[4]) };
 }
@@ -292,9 +294,7 @@ function parseMeasurementLines(raw: string): MeasurementLine[] | null {
   // attachMeasurementLines aan de hand van het totaal (zie zerosAsEmpty).
   const num = (v: string | undefined): number | null => {
     const t = (v ?? '').trim();
-    if (!t) return null;
-    const n = parseNumber(t);
-    return Number.isFinite(n) ? n : null;
+    return t ? readNumber(t) : null;
   };
   let expression: string | undefined;
   for (let i = 0; i + 1 < parts.length; i += 6) {
@@ -933,6 +933,8 @@ function buildBc3Import(text: string): ImportResult {
    * de calculator onafgerond.
    */
   let computedTotal = 0;
+  /** Bedrag per hoofdstuk en post zoals het bestand het noemt, voor het controlevenster (#161). */
+  const sourceAmounts: Record<string, number | null> = {};
 
   /** Eén knoop: hoofdstuk (recursief) of begrotingspost met rekenregels. */
   const emit = (parentItem: CostItem | null, parentKey: string, c: Bc3Concept, ch: Bc3Child | null, path: number[], depth: number): void => {
@@ -945,6 +947,7 @@ function buildBc3Import(text: string): ImportResult {
         description: summaryOf(c),
         notes: c.text ?? '',
       });
+      sourceAmounts[chapter.id] = Math.abs(c.price) >= 0.005 ? c.price : null;
       addBranch(chapter, c, path, depth + 1);
       return;
     }
@@ -963,6 +966,7 @@ function buildBc3Import(text: string): ImportResult {
       notes: c.text ?? '',
     });
     attachMeasurementLines(post, measurementKey(path, parentKey, c.key, path[path.length - 1] ?? 1), qty);
+    sourceAmounts[post.id] = Math.abs(c.price) >= 0.005 ? roundHalfUp(c.price * qty, rounding.total) : null;
     if (c.children.length === 0) {
       bareWith(post, c, qty, depth);
       return;
@@ -1181,6 +1185,12 @@ function buildBc3Import(text: string): ImportResult {
     warnings: capped,
     warningCodes: cappedCodes,
     format: 'bc3',
+    bc3Review: {
+      sourceTotal: root && Math.abs(root.price) >= 0.005 ? root.price : null,
+      sourceAmounts,
+      indirectPercent: indirectCosts,
+      embeddedIndirect: ciPosts > 0,
+    },
   };
 }
 

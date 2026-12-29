@@ -25,7 +25,7 @@ import { uiText } from '../../i18n/uiText';
  * net als bij de andere zware importeurs.
  */
 import type { CostItem, CostSchedule, ResourceType } from '@/types/costModel';
-import { makeCostItem, parseNumber, readNumber, withUnreadableNumbers, normalizeUnit, genId } from './core';
+import { makeCostItem, parseAmount, readNumber, withUnreadableNumbers, normalizeUnit, genId } from './core';
 import { decodeCp850 } from './cp850';
 export { decodeCp850 } from './cp850';
 
@@ -200,6 +200,8 @@ export function buildDncImport(
   return withUnreadableNumbers(() => buildDncItems(tables, meta));
 }
 
+const DEFAULT_HOURLY_RATE = 55;
+
 function buildDncItems(
   tables: Record<string, DbfRecord[]>,
   meta?: { projectName?: string },
@@ -211,8 +213,12 @@ function buildDncItems(
   const VT = tables.VT ?? [];
   const VD = tables.VD ?? [];
 
-  // uurloon (VU "0e uurtarief")
-  const uurloon = parseNumber(VU.find(r => /0e uurtarief/i.test(r.OMSCHRIJF || ''))?.WAARDE) || 55;
+  // uurloon (VU "0e uurtarief"); ontbreekt het of is het niet te lezen, dan een standaardtarief mét melding (knownbug 278)
+  const fileRate = parseAmount(VU.find(r => /0e uurtarief/i.test(r.OMSCHRIJF || ''))?.WAARDE).value;
+  const uurloon = fileRate || DEFAULT_HOURLY_RATE;
+  if (!fileRate) {
+    warnings.push(uiText('diagnostics.dncHourlyRate', 'No readable hourly rate was found in the file, so € {{p0}} per hour was used. Check the rate.', { p0: DEFAULT_HOURLY_RATE }));
+  }
 
   // KU per post-code (CODE2)
   const kuByCode = new Map<string, DbfRecord[]>();
@@ -348,7 +354,7 @@ function buildDncItems(
   // Staartpercentages uit VT (op omschrijving)
   const vtPct = (re: RegExp): number | undefined => {
     const row = VT.find(r => re.test(r.OMSCHRIJF || ''));
-    return row ? parseNumber(row.WAARDE) : undefined;
+    return row ? readNumber(row.WAARDE) : undefined;
   };
   const ak = vtPct(/algemene kosten/i);
   const wr = vtPct(/winst.*risico/i);
@@ -357,12 +363,12 @@ function buildDncItems(
   if (wr != null) schedule.winstRisico = wr;
   if (ukk != null) schedule.uitvoeringskosten = ukk;
 
-  // Projectkengetallen uit VD (>0)
-  const props = VD.filter(r => parseNumber(r.WAARDE) > 0 && (r.OMSCHRIJF || '').trim())
+  // Projectkengetallen uit VD (>0); een onleesbaar kengetal komt als 0 binnen, met de melding
+  const props = VD.filter(r => (r.OMSCHRIJF || '').trim() && (parseAmount(r.WAARDE).value > 0 || parseAmount(r.WAARDE).invalid))
     .map(r => ({
       id: genId(),
       name: (r.OMSCHRIJF || '').trim(),
-      value: parseNumber(r.WAARDE),
+      value: readNumber(r.WAARDE),
       unit: /m2|m²/i.test(r.OMSCHRIJF || '') ? 'm²' : /m3|m³/i.test(r.OMSCHRIJF || '') ? 'm³' : '',
       isDefault: false,
     }));

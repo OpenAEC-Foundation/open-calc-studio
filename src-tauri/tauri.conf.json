@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Open Calc Studio",
-  "version": "2026.51.1",
+  "version": "2026.52.1",
   "identifier": "com.opencalcstudio.app",
   "mainBinaryName": "Open Calc Studio",
   "build": {
@@ -53,6 +53,15 @@
     "fileAssociations": [
       {
         "ext": [
+          "ifcx"
+        ],
+        "name": "IFCX",
+        "description": "IFCX-bestand (IFC5)",
+        "role": "Editor",
+        "mimeType": "application/x-ifcx"
+      },
+      {
+        "ext": [
           "ifcCalc"
         ],
         "name": "Open Calc Studio begroting",
@@ -79,7 +88,7 @@
         "installerIcon": "icons/icon.ico"
       },
       "wix": {
-        "version": "26.51.1"
+        "version": "26.52.1"
       }
     },
     "macOS": {

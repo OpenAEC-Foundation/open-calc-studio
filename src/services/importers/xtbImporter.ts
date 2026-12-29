@@ -19,7 +19,7 @@ import type {
   ResourceType,
 } from '@/types/costModel';
 import { createDefaultSchedule } from '@/data/defaultBudget';
-import { makeCostItem, normalizeUnit, genId } from './core';
+import { makeCostItem, normalizeUnit, genId, readNumber, withUnreadableNumbers } from './core';
 
 interface XtbBegroting {
   Naam: string;
@@ -114,6 +114,14 @@ export async function importXtbFile(buffer: ArrayBuffer): Promise<XtbImportResul
  * (the wasm URL import above is Vite-only).
  */
 export function buildXtbImport(db: SqlJsDatabase): XtbImportResult {
+  // Onleesbare hoeveelheden en bedragen geven een melding (knownbug 278).
+  return withUnreadableNumbers(() => buildXtbItems(db));
+}
+
+/** Hoeveelheid of bedrag uit een SQLite-cel; ook tekst ("12,50") kan in een getalkolom staan. */
+const cellNumber = (value: unknown): number => (typeof value === 'number' ? readNumber(value) : readNumber(value == null ? '' : String(value)));
+
+function buildXtbItems(db: SqlJsDatabase): XtbImportResult {
   const warnings: string[] = [];
 
   // ── Read Begroting metadata ──
@@ -144,7 +152,7 @@ export function buildXtbImport(db: SqlJsDatabase): XtbImportResult {
     Type: Number(r[3] ?? 0),
     CalculatieCode: String(r[4] ?? ''),
     Omschrijving: String(r[5] ?? ''),
-    Multipliciteit: Number(r[6] ?? 1),
+    Multipliciteit: cellNumber(r[6] ?? 1),
   }));
 
   // ── Read Kostenposten (keyed by Id) ──
@@ -156,13 +164,13 @@ export function buildXtbImport(db: SqlJsDatabase): XtbImportResult {
     kostenposten.set(Number(r[0]), {
       Id: Number(r[0]),
       MiddelId: r[1] != null ? Number(r[1]) : null,
-      Hoeveelheid: Number(r[2] ?? 0),
+      Hoeveelheid: cellNumber(r[2]),
       Eenheidsprijs: Number(r[3] ?? 0),
-      NettoArbeid: Number(r[4] ?? 0),
-      NettoMateriaal: Number(r[5] ?? 0),
-      NettoMaterieel: Number(r[6] ?? 0),
-      NettoOnderaanneming: Number(r[7] ?? 0),
-      NettoTotaal: Number(r[8] ?? 0),
+      NettoArbeid: cellNumber(r[4]),
+      NettoMateriaal: cellNumber(r[5]),
+      NettoMaterieel: cellNumber(r[6]),
+      NettoOnderaanneming: cellNumber(r[7]),
+      NettoTotaal: cellNumber(r[8]),
       ProductieFactor: Number(r[9] ?? 1),
       Uren: Number(r[10] ?? 0),
     });
@@ -196,8 +204,8 @@ export function buildXtbImport(db: SqlJsDatabase): XtbImportResult {
     elementen.set(Number(r[0]), {
       Id: Number(r[0]),
       Eenheid: String(r[1] ?? ''),
-      Hoeveelheid: Number(r[2] ?? 0),
-      NettoTotaal: Number(r[3] ?? 0),
+      Hoeveelheid: cellNumber(r[2]),
+      NettoTotaal: cellNumber(r[3]),
     });
   }
 

@@ -1,7 +1,8 @@
 use std::{fs::{self, OpenOptions}, io::Write, path::Path, sync::atomic::{AtomicU64, Ordering}};
 static SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
-fn write_replacement(path: &Path, content: &[u8]) -> Result<(), String> {
+/// Write a file in one go: whoever reads it, or a crash halfway, finds the old contents or the new ones.
+pub(crate) fn write_replacement(path: &Path, content: &[u8]) -> Result<(), String> {
     let parent = path.parent().filter(|p| !p.as_os_str().is_empty()).ok_or("An absolute file path is required")?;
     if !path.is_absolute() { return Err("An absolute file path is required".into()); }
     let name = path.file_name().ok_or("Missing file name")?.to_string_lossy();

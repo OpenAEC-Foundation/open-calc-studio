@@ -11,6 +11,8 @@
     "directieTitle": "Anggaran klien (kerja bangunan)",
     "offerte": "Sebut harga",
     "afmetingenstaat": "Buku ukuran",
+    "standvanhetwerk": "Penyata kemajuan kerja",
+    "termijnstaat": "Sijil bayaran",
     "report": "Laporan",
     "budget": "Anggaran",
     "budgetReport": "Laporan anggaran"
@@ -57,6 +59,45 @@
     "post": "Butiran",
     "component": "Komponen",
     "image": "Imej"
+  },
+  "progress": {
+    "budgeted": "Anggaran",
+    "previous": "Bayaran terdahulu",
+    "thisTerm": "Bayaran ini",
+    "toDate": "Jumlah siap",
+    "share": "% kemajuan",
+    "term": "Bayaran {{number}}",
+    "upTo": "hingga {{date}}",
+    "from": "dari {{date}}",
+    "totalDirect": "Jumlah · Kos langsung",
+    "basisDirect": "Amaun ialah nilai kerja yang telah dilaksanakan pada harga anggaran, tanpa tambahan.",
+    "basisContract": "Amaun ialah nilai kerja yang telah dilaksanakan pada paras jumlah kontrak, tidak termasuk {{taxName, tax:SST}}: tambahan diagihkan kepada item secara berkadar.",
+    "missing": "{{number}} item dengan kuantiti yang direkodkan tiada lagi dalam anggaran ini dan tidak dikira dalam amaun.",
+    "none": "Belum ada bayaran. Cipta satu dalam Pelaksanaan.",
+    "noPosts": "Anggaran ini belum mempunyai item.",
+    "quantityDone": "Kuan. siap",
+    "omitted": "digugurkan"
+  },
+  "certificate": {
+    "valueToDate": "Nilai kerja sehingga dan termasuk bayaran ini",
+    "lessPrevious": "Tolak: bayaran terdahulu",
+    "lessRetention": "Tolak: wang tahanan {{percent}}%",
+    "lessAdvance": "Tolak: bayaran balik pendahuluan",
+    "payableExcl": "Perlu dibayar tidak termasuk {{taxName, tax:SST}}",
+    "vat": "{{taxName, tax:SST}}",
+    "payableIncl": "Perlu dibayar termasuk {{taxName, tax:SST}}",
+    "provisional": "Sementara, jumlah masih boleh berubah.",
+    "milestonesToDate": "Tonggak yang dicapai sehingga dan termasuk bayaran ini",
+    "contractNumber": "Kontrak {{number}}",
+    "signContractor": "Kontraktor",
+    "signClient": "Klien",
+    "variations": "Kerja tambah dan kurang, dipersetujui",
+    "contractSumAfter": "Jumlah kontrak selepas perubahan",
+    "variationsToDate": "Kerja tambah dan kurang sehingga dan termasuk bayaran ini",
+    "milestones": "Tonggak",
+    "milestoneOpen": "belum dicapai",
+    "extraWork": "Kerja tambah",
+    "omittedWork": "Kerja kurang"
   },
   "measurements": {
     "count": "Bil.",
@@ -114,6 +155,7 @@
     "subtotal2": "Jumlah kecil 2",
     "directCosts": "Jumlah kecil kos langsung (harga kos)",
     "contractSumExclVat": "Jumlah kontrak tidak termasuk {{taxName, tax:SST}}",
+    "contractSumAfterExclVat": "Jumlah kontrak selepas perubahan tidak termasuk {{taxName, tax:SST}}",
     "totalExclVat": "Jumlah tidak termasuk {{taxName, tax:SST}}",
     "totalInclVat": "Jumlah termasuk {{taxName, tax:SST}}",
     "vatLowPct": "{{taxName, tax:SST}} rendah {{pct}}%",
@@ -203,6 +245,10 @@
     "listadoRecursos": "Senarai sumber",
     "amountInWords": "Anggaran berjumlah {{words}}",
     "otherResources": "Sumber lain",
-    "resourcesTotal": "Jumlah sumber"
+    "resourcesTotal": "Jumlah sumber",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Disediakan oleh",
+    "signApproved": "Diluluskan oleh",
+    "signClient": "Klien"
   }
 }

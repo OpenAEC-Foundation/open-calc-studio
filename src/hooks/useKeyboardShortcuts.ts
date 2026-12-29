@@ -37,6 +37,23 @@ function getItemsToCut() {
   return selectedGridItems(state.getGridRows(), indices);
 }
 
+/** Wat nog in een open vak staat vastleggen, zoals bij een klik ernaast: anders
+ *  mist opslaan, afdrukken of een nieuwe begroting die tekst. Een waarde die
+ *  het vak weigert, verandert ook hier niets. */
+function commitOpenInput(target: Element | null) {
+  const field = target?.closest<HTMLElement>('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]');
+  if (!field) return;
+  const grid = field.closest<HTMLElement>('.cost-grid');
+  field.blur();
+  // Daarna verder typen in hetzelfde vak, of met de pijltjes door het grid als
+  // het vak weg is. Pas na het tekenen: eerder kreeg het vak zijn oude waarde terug.
+  requestAnimationFrame(() => {
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    (field.isConnected ? field : grid?.isConnected ? grid : null)?.focus({ preventScroll: true });
+  });
+}
+
 /** `onOpenSettings`: Ctrl+, opent de voorkeuren, zoals het menu Bestand belooft (knownbug 39). */
 export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = {}) {
   const openSettings = useRef(options.onOpenSettings);
@@ -66,6 +83,7 @@ export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = 
       // button in the ribbon: with the report options (quantities, company details, paper).
       if (ctrl && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'p') {
         e.preventDefault();
+        commitOpenInput(target);
         import('../services/report/reportOutput').then(({ outputCurrentReport }) => outputCurrentReport('print')).catch(error => alert(String(error)));
         return;
       }
@@ -87,15 +105,19 @@ export function useKeyboardShortcuts(options: { onOpenSettings?: () => void } = 
         redoHere();
       } else if (letter('n')) {
         e.preventDefault();
+        commitOpenInput(target);
         newFile();
       } else if (ctrl && e.shiftKey && key === 's') {
         e.preventDefault();
+        commitOpenInput(target);
         void saveFileAs();
       } else if (letter('s')) {
         e.preventDefault();
+        commitOpenInput(target);
         void saveFile();
       } else if (letter('o')) {
         e.preventDefault();
+        commitOpenInput(target);
         void openFile();
       } else if (letter('c')) {
         if (isEditing || isInInput || !inGrid) return;

@@ -24,6 +24,28 @@ pub struct ProjectDocument {
     /// Tekst als er niets te tonen is.
     #[serde(default)]
     pub empty: Option<String>,
+    /// Plaats, datum en handtekeningen onder de tabel (Resumen); al in de rapporttaal.
+    #[serde(default)]
+    pub signatures: Option<ProjectDocumentSignatures>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectDocumentSignatures {
+    /// "En Madrid, a 22 de diciembre de 2026"; leeg = geen regel.
+    #[serde(default)]
+    pub place_date: String,
+    #[serde(default)]
+    pub signers: Vec<ProjectDocumentSigner>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectDocumentSigner {
+    #[serde(default)]
+    pub role: String,
+    #[serde(default)]
+    pub name: String,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -135,6 +157,60 @@ pub(crate) fn push_flowables(
         .with_col_alignments(alignments)
         .with_repeat_header(true);
     flowables.push(Box::new(table));
+    if let Some(signatures) = &doc.signatures {
+        push_signatures(signatures, flowables, content_width_mm);
+    }
+}
+
+fn signature_text_style(space_after: f32) -> ParagraphStyle {
+    ParagraphStyle {
+        font_size: Pt(8.5), leading: Pt(12.0), space_after: Pt(space_after),
+        text_color: Color::rgb(54, 54, 62), ..Default::default()
+    }
+}
+
+/// Rijen van het handtekeningenblok: ruimte om te tekenen, een lijn en de naam.
+/// De rollen zijn de kop. Los van het tekenen, zodat te testen.
+pub(crate) fn signature_rows(signatures: &ProjectDocumentSignatures) -> (Vec<String>, Vec<Vec<String>>) {
+    let headers: Vec<String> = signatures.signers.iter().map(|s| s.role.clone()).collect();
+    let blank: Vec<String> = signatures.signers.iter().map(|_| " ".to_string()).collect();
+    let line: Vec<String> = signatures.signers.iter().map(|_| "_".repeat(30)).collect();
+    let names: Vec<String> = signatures.signers.iter().map(|s| s.name.clone()).collect();
+    (headers, vec![blank.clone(), blank.clone(), blank.clone(), blank, line, names])
+}
+
+/// Plaats en datum, en de handtekeningen naast elkaar, onder de tabel.
+fn push_signatures(signatures: &ProjectDocumentSignatures, flowables: &mut Vec<Box<dyn Flowable>>, content_width_mm: f64) {
+    if signatures.place_date.is_empty() && signatures.signers.is_empty() {
+        return;
+    }
+    flowables.push(Box::new(Spacer::from_mm(10.0)));
+    if !signatures.place_date.is_empty() {
+        flowables.push(Box::new(Paragraph::new(&signatures.place_date, signature_text_style(8.0))));
+    }
+    if signatures.signers.is_empty() {
+        return;
+    }
+    let (headers, rows) = signature_rows(signatures);
+    let count = signatures.signers.len();
+    // Hooguit drie naast elkaar op de breedte, elk hooguit 80 mm.
+    let width = (content_width_mm / count.max(3) as f64).min(80.0);
+    let table = Table::new(headers, rows)
+        .with_col_widths_mm(vec![width; count])
+        .with_style(TableStyleConfig {
+            header_background: None,
+            header_text_color: Color::rgb(87, 87, 94),
+            grid_color: Color::rgb(231, 229, 228),
+            grid_width: Pt(0.0),
+            row_backgrounds: vec![None],
+            cell_padding: Padding::new(Pt(1.5), Pt(3.0), Pt(1.5), Pt(3.0)),
+            font_name: "LiberationSans".to_string(),
+            header_font_name: "LiberationSans".to_string(),
+            font_size: Pt(8.5),
+            header_font_size: Pt(8.5),
+            header_rule: false,
+        });
+    flowables.push(Box::new(table));
 }
 
 #[cfg(test)]
@@ -207,6 +283,26 @@ mod tests {
         let narrow = column_widths(columns, 80.0);
         assert!((narrow[2] - 40.0).abs() < 1e-6, "{narrow:?}");
         assert!((narrow.iter().sum::<f64>() - 80.0).abs() < 1e-6, "{narrow:?}");
+    }
+
+    #[test]
+    fn handtekeningen_onder_het_resumen() {
+        let mut value = doc();
+        value["signatures"] = serde_json::json!({
+            "placeDate": "En Madrid, a 22 de diciembre de 2026",
+            "signers": [{ "role": "Elaboró", "name": "Juan" }, { "role": "El cliente", "name": "" }]
+        });
+        let req = request(value);
+        let signatures = req.project_document.as_ref().unwrap().signatures.as_ref().expect("handtekeningen");
+        assert_eq!(signatures.place_date, "En Madrid, a 22 de diciembre de 2026");
+        let (headers, rows) = signature_rows(signatures);
+        assert_eq!(headers, vec!["Elaboró".to_string(), "El cliente".to_string()]);
+        assert_eq!(rows.last().unwrap(), &vec!["Juan".to_string(), String::new()]);
+        assert!(rows.iter().all(|row| row.len() == 2));
+        // Zonder handtekeningen (oude aanroep): geen blok
+        assert!(request(doc()).project_document.as_ref().unwrap().signatures.is_none());
+        let pdf = super::super::generator::generate_bytes(&req).expect("PDF");
+        assert_eq!(&pdf[0..4], b"%PDF");
     }
 
     #[test]

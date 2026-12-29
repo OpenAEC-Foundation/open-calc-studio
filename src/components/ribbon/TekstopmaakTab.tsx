@@ -3,6 +3,7 @@ import { useAppStore, useAppStoreFields } from "@/state/appStore";
 import { isFooterRow } from "@/services/grid/gridRows";
 import RibbonGroup from "./RibbonGroup";
 import RibbonButton from "./RibbonButton";
+import RibbonButtonStack from "./RibbonButtonStack";
 import {
   textBoldIcon,
   textItalicIcon,
@@ -87,34 +88,40 @@ export default function TekstopmaakTab() {
     <div className="ribbon-content">
       <div className="ribbon-groups">
         <RibbonGroup label={t('tekstopmaak.textStyle')}>
-          <RibbonButton helpId="text.bold" icon={textBoldIcon} label={t('tekstopmaak.bold')} title={t('tekstopmaak.boldTitle')}
-            size="small" disabled={uit} active={!!eerste?.textBold}
-            onClick={() => toggle('textBold', t('tekstopmaak.histBold'))} />
-          <RibbonButton helpId="text.italic" icon={textItalicIcon} label={t('tekstopmaak.italic')} title={t('tekstopmaak.italicTitle')}
-            size="small" disabled={uit} active={!!eerste?.textItalic}
-            onClick={() => toggle('textItalic', t('tekstopmaak.histItalic'))} />
-          <RibbonButton helpId="text.underline" icon={textUnderlineIcon} label={t('tekstopmaak.underline')} title={t('tekstopmaak.underlineTitle')}
-            size="small" disabled={uit} active={!!eerste?.textUnderline}
-            onClick={() => toggle('textUnderline', t('tekstopmaak.histUnderline'))} />
+          <RibbonButtonStack>
+            <RibbonButton helpId="text.bold" icon={textBoldIcon} label={t('tekstopmaak.bold')} title={t('tekstopmaak.boldTitle')}
+              size="small" disabled={uit} active={!!eerste?.textBold}
+              onClick={() => toggle('textBold', t('tekstopmaak.histBold'))} />
+            <RibbonButton helpId="text.italic" icon={textItalicIcon} label={t('tekstopmaak.italic')} title={t('tekstopmaak.italicTitle')}
+              size="small" disabled={uit} active={!!eerste?.textItalic}
+              onClick={() => toggle('textItalic', t('tekstopmaak.histItalic'))} />
+            <RibbonButton helpId="text.underline" icon={textUnderlineIcon} label={t('tekstopmaak.underline')} title={t('tekstopmaak.underlineTitle')}
+              size="small" disabled={uit} active={!!eerste?.textUnderline}
+              onClick={() => toggle('textUnderline', t('tekstopmaak.histUnderline'))} />
+          </RibbonButtonStack>
         </RibbonGroup>
 
         <RibbonGroup label={t('tekstopmaak.size')}>
-          <RibbonButton helpId="text.larger" icon={textSizeUpIcon} label={t('tekstopmaak.larger')} title={t('tekstopmaak.largerTitle', { max: MAX_SIZE })}
-            size="small" disabled={uit} onClick={() => stapGrootte(1)} />
-          <RibbonButton helpId="text.smaller" icon={textSizeDownIcon} label={t('tekstopmaak.smaller')} title={t('tekstopmaak.smallerTitle', { min: MIN_SIZE })}
-            size="small" disabled={uit} onClick={() => stapGrootte(-1)} />
+          <RibbonButtonStack>
+            <RibbonButton helpId="text.larger" icon={textSizeUpIcon} label={t('tekstopmaak.larger')} title={t('tekstopmaak.largerTitle', { max: MAX_SIZE })}
+              size="small" disabled={uit} onClick={() => stapGrootte(1)} />
+            <RibbonButton helpId="text.smaller" icon={textSizeDownIcon} label={t('tekstopmaak.smaller')} title={t('tekstopmaak.smallerTitle', { min: MIN_SIZE })}
+              size="small" disabled={uit} onClick={() => stapGrootte(-1)} />
+          </RibbonButtonStack>
         </RibbonGroup>
 
         <RibbonGroup label={t('tekstopmaak.alignment')}>
-          <RibbonButton helpId="text.alignLeft" icon={textAlignLeftIcon} label={t('tekstopmaak.alignLeft')} title={t('tekstopmaak.alignLeftTitle')}
-            size="small" disabled={uit} active={(eerste?.textAlign ?? 'left') === 'left'}
-            onClick={() => zetUitlijning('left')} />
-          <RibbonButton helpId="text.alignCenter" icon={textAlignCenterIcon} label={t('tekstopmaak.alignCenter')} title={t('tekstopmaak.alignCenterTitle')}
-            size="small" disabled={uit} active={eerste?.textAlign === 'center'}
-            onClick={() => zetUitlijning('center')} />
-          <RibbonButton helpId="text.alignRight" icon={textAlignRightIcon} label={t('tekstopmaak.alignRight')} title={t('tekstopmaak.alignRightTitle')}
-            size="small" disabled={uit} active={eerste?.textAlign === 'right'}
-            onClick={() => zetUitlijning('right')} />
+          <RibbonButtonStack>
+            <RibbonButton helpId="text.alignLeft" icon={textAlignLeftIcon} label={t('tekstopmaak.alignLeft')} title={t('tekstopmaak.alignLeftTitle')}
+              size="small" disabled={uit} active={(eerste?.textAlign ?? 'left') === 'left'}
+              onClick={() => zetUitlijning('left')} />
+            <RibbonButton helpId="text.alignCenter" icon={textAlignCenterIcon} label={t('tekstopmaak.alignCenter')} title={t('tekstopmaak.alignCenterTitle')}
+              size="small" disabled={uit} active={eerste?.textAlign === 'center'}
+              onClick={() => zetUitlijning('center')} />
+            <RibbonButton helpId="text.alignRight" icon={textAlignRightIcon} label={t('tekstopmaak.alignRight')} title={t('tekstopmaak.alignRightTitle')}
+              size="small" disabled={uit} active={eerste?.textAlign === 'right'}
+              onClick={() => zetUitlijning('right')} />
+          </RibbonButtonStack>
         </RibbonGroup>
 
         <RibbonGroup label={t('tekstopmaak.restore')}>

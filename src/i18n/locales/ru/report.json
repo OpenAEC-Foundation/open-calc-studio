@@ -11,6 +11,8 @@
     "directieTitle": "Смета заказчика (строительные работы)",
     "offerte": "Коммерческое предложение",
     "afmetingenstaat": "Ведомость обмеров",
+    "standvanhetwerk": "Ведомость выполнения работ",
+    "termijnstaat": "Справка о стоимости выполненных работ",
     "report": "Отчёт",
     "budget": "Смета",
     "budgetReport": "Сметный отчёт"
@@ -57,6 +59,45 @@
     "post": "Позиция",
     "component": "Конструкция",
     "image": "Изображение"
+  },
+  "progress": {
+    "budgeted": "По смете",
+    "previous": "Предыдущие акты",
+    "thisTerm": "Этот акт",
+    "toDate": "Всего выполнено",
+    "share": "% готовности",
+    "term": "Акт {{number}}",
+    "upTo": "по {{date}}",
+    "from": "с {{date}}",
+    "totalDirect": "Итого · Прямые затраты",
+    "basisDirect": "Суммы — это стоимость выполненных работ в сметных ценах, без начислений.",
+    "basisContract": "Суммы — это стоимость выполненных работ на уровне договорной цены, без {{taxName, tax:НДС}}: начисления распределены по позициям пропорционально.",
+    "missing": "Позиций с внесёнными объёмами, которых больше нет в этой смете: {{number}}. Они не учитываются в суммах.",
+    "none": "Актов пока нет. Создайте акт в разделе «Выполнение».",
+    "noPosts": "В этой смете пока нет позиций.",
+    "quantityDone": "Выполн. объём",
+    "omitted": "исключено"
+  },
+  "certificate": {
+    "valueToDate": "Стоимость выполненных работ по этот акт включительно",
+    "lessPrevious": "Минус: предыдущие акты",
+    "lessRetention": "Минус: удержание {{percent}}%",
+    "lessAdvance": "Минус: зачёт аванса",
+    "payableExcl": "К оплате без {{taxName, tax:НДС}}",
+    "vat": "{{taxName, tax:НДС}}",
+    "payableIncl": "К оплате с {{taxName, tax:НДС}}",
+    "provisional": "Предварительно, суммы ещё могут измениться.",
+    "milestonesToDate": "Достигнутые вехи по этот акт включительно",
+    "contractNumber": "Договор {{number}}",
+    "signContractor": "Подрядчик",
+    "signClient": "Заказчик",
+    "variations": "Дополнительные и исключённые работы, согласовано",
+    "contractSumAfter": "Договорная цена после изменений",
+    "variationsToDate": "Дополнительные и исключённые работы по этот акт включительно",
+    "milestones": "Вехи",
+    "milestoneOpen": "ещё не достигнута",
+    "extraWork": "Дополнительные работы",
+    "omittedWork": "Исключённые работы"
   },
   "measurements": {
     "count": "Кол.",
@@ -114,6 +155,7 @@
     "subtotal2": "Подытог 2",
     "directCosts": "Подытог прямых затрат (себестоимость)",
     "contractSumExclVat": "Договорная цена без {{taxName, tax:НДС}}",
+    "contractSumAfterExclVat": "Договорная цена после изменений без {{taxName, tax:НДС}}",
     "totalExclVat": "Итого без {{taxName, tax:НДС}}",
     "totalInclVat": "Итого с {{taxName, tax:НДС}}",
     "vatLowPct": "{{taxName, tax:НДС}} пониж. {{pct}}%",
@@ -203,6 +245,10 @@
     "listadoRecursos": "Перечень ресурсов",
     "amountInWords": "Смета составляет {{words}}",
     "otherResources": "Прочие ресурсы",
-    "resourcesTotal": "Всего ресурсов"
+    "resourcesTotal": "Всего ресурсов",
+    "placeDate": "{{place}}, {{date}}",
+    "signPrepared": "Составил",
+    "signApproved": "Утвердил",
+    "signClient": "Заказчик"
   }
 }

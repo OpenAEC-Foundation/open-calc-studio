@@ -3,20 +3,20 @@ import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { columnFieldKey, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden } from './gridConstants';
 import type { CostItem, CostUnit } from '@/types/costModel';
 import { priceIsHourlyRate } from '@/services/calculation/regelParts';
-import { effectiveTarieven } from '@/services/calculation/calculator';
-import { copyItemsToExcel, getGridCellDisplayValue, tsvCell } from '@/services/clipboard/excelClipboard';
-import { getScopedPostHours } from '@/services/grid/postHours';
+import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
+import { copyCellRange, gridShortcut, pasteCells } from './gridCellActions';
 import { isFooterRow } from '@/services/grid/gridRows';
+import { confirmThen } from '@/utils/confirmDialog';
 import i18next from '@/i18n/config';
 
 export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: string; rowType: string }[]) {
   const { activeRow, activeCol, isEditing, setActiveCell, setActiveCellExtend,
     getSelectedRowIndices, startEditing, stopEditing,
     updateItem, updateItems, pushHistory, items, copyItems, getGridRows, gridView,
-    cellSelectionStart, cellSelectionEnd, schedule, showHoeveelheid, showSoort, hiddenColumns } = useAppStoreFields(
+    schedule, showHoeveelheid, showSoort, hiddenColumns } = useAppStoreFields(
     'activeRow', 'activeCol', 'isEditing', 'setActiveCell', 'setActiveCellExtend',
     'getSelectedRowIndices', 'startEditing', 'stopEditing', 'updateItem', 'updateItems', 'pushHistory',
-    'items', 'copyItems', 'getGridRows', 'gridView', 'cellSelectionStart', 'cellSelectionEnd',
+    'items', 'copyItems', 'getGridRows', 'gridView',
     'schedule', 'showHoeveelheid', 'showSoort', 'hiddenColumns',
   );
 
@@ -51,45 +51,8 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
       if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'c') {
         e.preventDefault();
 
-        // If there is a cell range selection, copy that range as TSV.
-        // Cel-selectie-indices zijn grid-rij-indices → via de gerenderde
-        // rijenlijst vertalen; footerrijen slaan we over.
-        if (cellSelectionStart && cellSelectionEnd) {
-          const visible = getGridRows();
-          const minRow = Math.min(cellSelectionStart.row, cellSelectionEnd.row);
-          const maxRow = Math.max(cellSelectionStart.row, cellSelectionEnd.row);
-          const minCol = Math.min(cellSelectionStart.col, cellSelectionEnd.col);
-          const maxCol = Math.max(cellSelectionStart.col, cellSelectionEnd.col);
-
-          const lines: string[] = [];
-          const { items: allItems, schedule } = useAppStore.getState();
-          const postHours = getScopedPostHours(allItems, schedule);
-          // UI-2: Prijs op een regel met uurloon is het uurloon, ook op het klembord (#173).
-          const wpRates = gridView === 'wpcalc' ? effectiveTarieven(schedule) : undefined;
-          for (let r = minRow; r <= maxRow; r++) {
-            if (r < 0 || r >= visible.length) continue;
-            const item = visible[r];
-            if (isFooterRow(item.id)) continue;
-            const cells: string[] = [];
-            for (let c = minCol; c <= maxCol; c++) {
-              if (c < 0 || c >= columns.length) { cells.push(''); continue; }
-              cells.push(tsvCell(getGridCellDisplayValue(item, columns[c].key, postHours, wpRates)));
-            }
-            lines.push(cells.join('\t'));
-          }
-          const tsv = lines.join('\n');
-          navigator.clipboard.writeText(tsv).catch(() => {
-            const textarea = document.createElement('textarea');
-            textarea.value = tsv;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
-          });
-          return;
-        }
+        // Een gekozen blok cellen: als tekst en om in het grid te plakken (#278).
+        if (copyCellRange()) return;
 
         // Fallback: copy selected rows (indices → gerenderde rijenlijst)
         const visible = getGridRows();
@@ -105,6 +68,24 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
           // zonder deze regel bleef het klembord leeg (knownbug 29).
           void copyItemsToExcel(selectedItems);
         }
+        return;
+      }
+
+      // Ctrl+V na het kopiëren van cellen plakt die cellen. Gekopieerde rijen
+      // plakt de globale sneltoets (useKeyboardShortcuts).
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'v'
+        && useAppStore.getState().clipboardCells) {
+        e.preventDefault();
+        pasteCells();
+        return;
+      }
+
+      // Alt+pijl en Ctrl+D (#278). Ook als er niets te doen is niet doorgeven:
+      // Ctrl+D is in een browser "bladwijzer maken".
+      const shortcut = gridShortcut(e);
+      if (shortcut) {
+        e.preventDefault();
+        shortcut();
         return;
       }
 
@@ -164,13 +145,15 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
           startEditing();
           break;
         }
+        case 'Backspace':
         case 'Enter':
         case 'F2':
           e.preventDefault();
           if (columns[activeCol]?.editable && colVisible(activeCol) && visibleItems) {
             const item = visibleItems[activeRow];
             if (item && isCellEditable(columns[activeCol].key, item.rowType, gridView)) {
-              startEditing();
+              // Backspace opent de cel leeg, zoals in Excel; Escape zet de waarde terug.
+              if (e.key === 'Backspace') startEditing(''); else startEditing();
             }
           }
           break;
@@ -234,8 +217,6 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
             if (targets.length === 0) break;
             // Hoeveelheid wissen bij een post met meetregels haalt die weg (#96): eerst vragen.
             const dropsLines = fieldKey === 'quantity' && targets.some((it) => it.measurementLines?.length);
-            if (dropsLines && !window.confirm(i18next.t('grid:measurement.replaceConfirm'))) break;
-            pushHistory(items, `Clear ${col.key}`);
             // Alle cellen in één keer: één herberekening (knownbug 224).
             const patches: Parameters<typeof updateItems>[0] = [];
             for (const it of targets) {
@@ -254,7 +235,10 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
               if (col.type === 'tarief-select' && it.labourRate != null) patches.push({ id: it.id, field: 'labourRate', value: null });
               patches.push({ id: it.id, field: fieldKey, value: clearedValue });
             }
-            updateItems(patches);
+            confirmThen(dropsLines && i18next.t('grid:measurement.replaceConfirm'), () => {
+              pushHistory(items, `Clear ${col.key}`);
+              updateItems(patches);
+            });
           }
           break;
         }
@@ -272,7 +256,7 @@ export function useGridNavigation(visibleRowCount: number, visibleItems?: { id: 
     },
     [activeRow, activeCol, isEditing, visibleRowCount, setActiveCell, setActiveCellExtend,
       getSelectedRowIndices, startEditing, stopEditing, updateItem, updateItems, pushHistory, items, visibleItems,
-      copyItems, getGridRows, columns, cellSelectionStart, cellSelectionEnd, editIfPossible, gridView, colVisible, visibleIndices, firstVisibleCol, lastVisibleCol]
+      copyItems, getGridRows, columns, editIfPossible, gridView, colVisible, visibleIndices, firstVisibleCol, lastVisibleCol]
   );
 
   return { handleKeyDown };

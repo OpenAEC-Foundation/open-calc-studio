@@ -1,13 +1,15 @@
-import appIcon from '../../assets/app-icon.svg';
+import appIcon from '../../assets/app-icon-192.png';
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { redoHere, undoHere } from "@/commands/buttons";
+import { sheetRemovalStep } from "@/state/slices/spreadsheetHistorySlice";
 import { useAppStore } from "../../state/appStore";
 import { useFileOperations } from "../../hooks/useFileOperations";
 import { allowsAccounts, allowsExternalServices } from "../../services/buildFlags";
 import { whenWindowFitted } from "../../services/system/fitWindow";
 import { requestHelp } from "../../help/helpNavigation";
 import { contextTopicId } from "../../help/contextTopic";
+import { UpdateNotice } from "./UpdateNotice";
 import "./TitleBar.css";
 
 interface TitleBarProps {
@@ -22,12 +24,12 @@ function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
   // Staat er een rekenblad open, dan werken deze knoppen op dat blad (zoals
   // Ctrl+Z daar doet); anders op de begroting. Eerder bleven ze in een blad grijs.
   const openSheetId = useAppStore((s) => (s.activeContentTab === 'spreadsheet' ? s.activeSubSheetId : null));
-  const undoAvailable = useAppStore((s) => openSheetId
+  const undoAvailable = useAppStore((s) => !!sheetRemovalStep(s, 'spreadsheetUndo') || (openSheetId
     ? s.spreadsheetUndo.some((e) => e.sheetId === openSheetId)
-    : s.undoStack.length > 0);
-  const redoAvailable = useAppStore((s) => openSheetId
+    : s.undoStack.length > 0));
+  const redoAvailable = useAppStore((s) => !!sheetRemovalStep(s, 'spreadsheetRedo') || (openSheetId
     ? s.spreadsheetRedo.some((e) => e.sheetId === openSheetId)
-    : s.redoStack.length > 0);
+    : s.redoStack.length > 0));
   const activeDoc = useAppStore((s) => s.documents.find((d) => d.id === s.activeDocumentId));
   const [isMaximized, setIsMaximized] = useState(false);
   const [isMacOS, setIsMacOS] = useState(false);
@@ -225,6 +227,7 @@ function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
             {accountsBusy ? t('accounts.signingIn') : t('accounts.signIn')}
           </button>
         ) : null}
+        <UpdateNotice />
         {/* Same as F1: help on the screen you are in. The button keeps focus out of the way, so the view decides the topic. */}
         <button className="titlebar-text-btn titlebar-help-btn" title={tHelp("helpOnThis")} onClick={() => requestHelp(contextTopicId(null))} tabIndex={-1}>
           {tHelp("menu")}

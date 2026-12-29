@@ -165,6 +165,8 @@ class Merge {
     // Kinderen horen bij hun pad, niet bij hun naam: die leidt Calc af van de code.
     const byTarget = (children: Record<string, string> | undefined) => new Map(Object.entries(children ?? {}).map(([name, path]) => [path, name]));
     const [before, now] = [byTarget(known?.children), byTarget(ours?.children)];
+    /** Alle namen die al vergeven zijn: in het bestand, en wat hieronder een nieuwe naam krijgt. Een naam mag maar één keer voorkomen. */
+    const names = new Set(theirs.flatMap((node) => (section(node, 'children')?.members ?? []).map((m) => m.key)));
 
     const result: { parts: Map<string, Part[]>; left: boolean }[] = theirs.map((node, i) => {
       const parts = new Map<string, Part[]>();
@@ -182,7 +184,8 @@ class Merge {
             const [wasNamed, isNamed] = typeof target === 'string' ? [before.get(target), now.get(target)] : [];
             if (isNamed === undefined && (wasNamed !== undefined || this.gone.has(target))) continue;
             // De gebruiker gaf de regel een andere code: dan ook een andere naam, als die vrij is.
-            if (isNamed !== undefined && wasNamed !== undefined && wasNamed !== isNamed && wasNamed === member.key && !this.taken(content, isNamed)) {
+            if (isNamed !== undefined && wasNamed !== undefined && wasNamed !== isNamed && wasNamed === member.key && !names.has(isNamed)) {
+              names.add(isNamed);
               kept.push({ old, text: `${JSON.stringify(isNamed)}${this.text.slice(this.keyEnd(member), member.value.to)}` });
               left = true;
             } else keep();
@@ -215,7 +218,6 @@ class Merge {
       into.set(name, [...(into.get(name) ?? []), ...entries.map(([key, v]) => ({ key, text: this.fresh(v) }))]);
     };
     const present = new Set(theirs.flatMap((node) => (section(node, 'children')?.members ?? []).map((m) => this.parse(m.value))));
-    const names = new Set(theirs.flatMap((node) => (section(node, 'children')?.members ?? []).map((m) => m.key)));
     add('children', [...now].filter(([path]) => !present.has(path) && (this.mode || !before.has(path) || !this.paths.has(path))).map(([path, name]) => {
       let free = name;
       for (let n = 2; names.has(free); n++) free = `${name}_${n}`;
@@ -232,7 +234,6 @@ class Merge {
     const raw = parseRaw(this.text.slice(member.from, member.value.from).replace(/:\s*$/, ''));
     return member.from + raw.to;
   }
-  private taken(content: RawObject, name: string): boolean { return content.members.some((m) => m.key === name); }
 
   private nodeText(node: RawObject, sections: Map<string, Part[]>): string {
     const parts: Part[] = node.members.map((member) => {

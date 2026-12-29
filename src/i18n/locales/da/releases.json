@@ -23,7 +23,8 @@
     "v2026.44.2-dev": "Kontrolcenter for priser, kilder og enheder",
     "v2026.44.3-dev": "Sikrere indtastning, tilgængelige dialoger og komplette IFC-markeringer",
     "v2026.44.4-dev": "Knapkontrol, sikker markering og ensartet udskrivning",
-    "v2026.44.5-dev": "SuperCloud-indstillinger og forberedelse af container"
+    "v2026.44.5-dev": "SuperCloud-indstillinger og forberedelse af container",
+    "v2026.52.0": "Øvelser, omkostningsopskrifter og komplette IFCX-filer"
   },
   "highlights": {
     "v0.13.0": [
@@ -165,6 +166,12 @@
       "Hostede sessioner følger sprog og tema uden en dubleret titellinje.",
       "Native skrivebordscontainer og privat HTTP-MCP forberedt; egentlig godkendelse af containeren og udgivelse mangler stadig.",
       "Indsamling af opdateringssignaturer udvidet; en lille DynLex-aritmetikprototype er verificeret."
+    ],
+    "v2026.52.0": [
+      "Fem øvelser i Hjælp: du udfører selv trinnene i et separat øvebudget. De findes ikke i telefonvisningen.",
+      "Omkostningsopskrift: beregn en bygningsdel ud fra dens mål. De medfølgende priser er vejledende.",
+      "Du kan gemme hele budgettet som .ifcx; .ifcCalc er stadig den normale arbejdsfil.",
+      "Når du fjerner en variant, flyttes dens rækker til varianten ovenover. Den variants total kan stige."
     ]
   },
   "status": {

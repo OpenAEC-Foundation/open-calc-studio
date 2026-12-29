@@ -1,6 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import * as XLSX from 'xlsx';
-import { readWorkbook, checkWorkbookBytes } from '@/services/importers/safeWorkbook';
+import { readWorkbook } from '@/services/importers/safeWorkbook';
+import { checkWorkbookBytes } from '@/services/importers/workbookLimits';
 import { runImportWorker } from '@/services/importers/importWorkerClient';
 it('reads official SheetJS 0.20.3 workbooks and rejects oversized dimensions without truncating them', () => {
   expect(XLSX.version).toBe('0.20.3');
