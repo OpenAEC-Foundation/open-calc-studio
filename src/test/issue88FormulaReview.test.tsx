@@ -195,7 +195,8 @@ describe('#88 kolomdialoog: zien vóór het importeren, dan importeren of annule
     expect(close).toHaveBeenCalledOnce();
     expect(confirm).not.toHaveBeenCalled();
     await act(async () => buttons()[1].click());
-    expect(confirm).toHaveBeenCalledWith(['description', 'quantity', 'unitPrice']);
+    expect(confirm).toHaveBeenCalledOnce();
+    expect(confirm.mock.calls[0][0]).toEqual(['description', 'quantity', 'unitPrice']);
   });
 
   it('via askColumnMapping: annuleren levert null op, bevestigen de koppeling', async () => {

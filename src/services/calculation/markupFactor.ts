@@ -17,6 +17,7 @@ export function markupFactor(items: CostItem[]): number {
   if (factor !== null) return factor;
   // A price list without quantities (a French BPU) has no direct costs. Percentages work
   // out the same for any quantity; a fixed amount does not, and cannot be spread then.
+  // priceRounding: n.v.t. — only the ratio of the totals is used, never an amount.
   const withQuantity = (quantity: number) => factorOf(recalculateItems(items.map((item) => (item.rowType === 'begrotingspost' && !item.quantity ? { ...item, quantity } : item))));
   const small = withQuantity(100), large = withQuantity(10_000);
   return small !== null && large !== null && Math.abs(small - large) < 1e-6 ? large : 1;
