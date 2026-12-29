@@ -167,6 +167,9 @@ export const ReportPreview: React.FC = () => {
     };
   }, [schedule, items, reportView, pageSize, pageOrientation, reportShowQuantities, companyInfo, includeCover, includeSummary, reportLocale, i18n.language, reportTermId, reportProgressAtContract, reportOrderSupplier, reportOrderPrices, priceLists]);
 
+  // Other choices for the order list: the print button must not open the PDF of before, with prices.
+  useEffect(() => { setPdfUrl(null); }, [reportOrderSupplier, reportOrderPrices]);
+
   // Cleanup blob URL on unmount
   useEffect(() => {
     return () => {

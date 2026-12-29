@@ -1332,7 +1332,7 @@ Het bedrag per m² verschijnt als bij **Projectgegevens** het kengetal **BVO** (
 
 De bestellijst telt gelijke artikelen op, per leverancier apart. De leverancier is de naam van de eigen prijslijst waaruit je het artikel hebt toegevoegd. Materiaal uit de ingebouwde landenbibliotheek of uit een eigen recept, eigen artikelen en regels die je zelf hebt getypt staan onder **Leverancier onbekend**. Dat geldt ook voor een artikel waar je een andere code overheen hebt getypt.
 
-Op de lijst staat wat de kostensoort materiaal heeft of geen kostensoort, en alles uit een eigen prijslijst. Uren en onderaanneming staan er niet op.
+Op de lijst staat wat de kostensoort materiaal heeft of geen kostensoort, en alles uit een eigen prijslijst. Uren en onderaanneming staan er niet op. Is het contract vastgelegd, dan telt goedgekeurd meer- en minderwerk mee en meerwerk dat nog open staat niet.
 
 In de balk boven het rapport kies je:
 
@@ -1340,6 +1340,8 @@ In de balk boven het rapport kies je:
 - **Prijzen tonen**: de prijzen, de bedragen en het aandeel van elk artikel en elke materiaalsoort in het materiaal op de lijst. Zo zie je waar het meeste materiaalgeld zit. Standaard staan de prijzen uit.
 
 Een artikel zonder prijs blijft op de lijst staan. Met prijzen aan staat er **opvragen**, en onder het totaal zie je hoeveel artikelen niet zijn meegeteld. De hoeveelheden zijn die uit de begroting: ze worden niet afgerond op hele verpakkingen. Een prijs op de post zelf is geen artikel en staat er dus niet op. Ook een zelf getypte regel met alleen loon ontbreekt: vul de materiaalprijs in om hem op de lijst te krijgen.
+
+Bij het openen van een andere begroting staan beide keuzes weer op de standaard. **Excel Export** slaat bij dit rapport de hele begroting op, met prijzen; stuur een leverancier dus de PDF of de afdruk.
 
 #### Documenten voor Spanje en Mexico
 

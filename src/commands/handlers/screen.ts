@@ -59,7 +59,9 @@ export const screenHandlers: Handlers = {
     const reportView = report ? REPORT[report] : store().reportView;
     await checkPath(path, overwrite);
     const { outputPath } = await desktop<{ outputPath: string }>('export.pdf', { outputPath: path, reportView, pageSize, pageOrientation });
-    return { path: outputPath };
+    if (reportView !== 'orderList') return { path: outputPath };
+    const { reportOrderPrices, reportOrderSupplier } = store();
+    return { path: outputPath, note: `${reportOrderPrices ? 'With' : 'Without'} prices, for ${reportOrderSupplier === null ? 'all suppliers' : 'the supplier chosen on the screen'}.` };
   },
   'report.setPage': ({ pageSize, pageOrientation }: { pageSize?: PageSize; pageOrientation?: PageOrientation }) => {
     if (!pageSize && !pageOrientation) fail('give pageSize, pageOrientation or both.');

@@ -16,11 +16,12 @@ import { loadOwnLibraries, memoryBackend, ownLibraryItems, setOwnLibraryBackend 
 import { prepareOwnLibrary } from '@/services/pricing/ownLibraryImport';
 import { builtInLibraryItems } from '@/services/pricing/priceLibraries';
 import { printHtmlNow } from '@/services/print/printService';
+import { orderListSources } from '@/services/print/orderListRequest';
 import { projectDocumentFor } from '@/services/print/reportRequest';
 import { catalogueOfArticle, orderSuppliers, type OrderListOptions } from '@/services/report/orderList';
 import { buildProjectDocument } from '@/services/report/projectDocuments';
 import { useAppStore } from '@/state/appStore';
-import type { CostItem } from '@/types/costModel';
+import type { CostItem, VariationOrder } from '@/types/costModel';
 
 const names: Record<string, string> = { a: 'Supplier A', b: 'Supplier B' };
 const kinds: Record<string, string> = { 'a:balk': 'Hout', 'a:folie': 'Folies', 'b:folie': 'Folies', 'a:lat': 'Hout' };
@@ -110,6 +111,38 @@ describe('material per supplier', () => {
     expect(found(rows)).toEqual([['Supplier A', [['Folie', 5, 'ROL', 10]]]]);
   });
 
+  it('has the agreed quantities of a post of the contract, which the estimate does not follow', () => {
+    const make = (quantity: number) => recalculateItems([makeCostItem({ rowType: 'begrotingspost', id: 'p', parentId: null, quantity, description: 'p' }), line('a:folie', quantity * 2, 10)]);
+    const laid = layContract({ terms: [] }, make(100), 2000, true, '2026-10-01');
+    const rolls = (order: Partial<VariationOrder>, now = 100) => {
+      const execution = setVariations(laid, [{ id: 'v', number: '1', description: '', ...order }]);
+      const rows = contractDocument('orderList', make(now), { ...createDefaultSchedule(), execution } as never).items;
+      return orderSuppliers(rows, sources, false)[0]?.lines[0].quantity;
+    };
+    const approvedOn = '2026-12-01';
+    expect(rolls({ extraOf: 'p', extraQuantity: 25 })).toBe(200);
+    expect(rolls({ extraOf: 'p', extraQuantity: 25, approvedOn, amount: 500 })).toBe(250);
+    // Filled in in the estimate as well: not twice.
+    expect(rolls({ extraOf: 'p', extraQuantity: 25, approvedOn, amount: 500 }, 125)).toBe(250);
+    const less = { less: true, droppedId: 'p', approvedOn, droppedOf: 100, amount: -800 } as const;
+    expect(rolls({ ...less, droppedQuantity: 40 })).toBe(120);
+    expect(rolls({ ...less, droppedQuantity: 40 }, 60)).toBe(120);
+    expect(rolls({ ...less, droppedQuantity: 100 })).toBeUndefined();
+    expect(rolls({ less: true, droppedId: 'p' })).toBe(200);
+  });
+
+  it('keeps kinds that differ in capitals together, each with its own amount', () => {
+    kinds['c:1'] = 'Hout'; kinds['c:2'] = 'hout'; kinds['c:3'] = 'Hout'; names.c = 'C';
+    const items = estimate(...['1', '2', '3'].map((n) => line(`c:${n}`, 1, 10, { code: 'F1', description: n })));
+    expect(document(items, { prices: true }).rows.filter((r) => r.kind === 'item').map((r) => [r.cells[1], r.cells[5]])).toEqual([['Hout', '20,00'], ['hout', '10,00']]);
+  });
+
+  it('gives an article typed as labour its own price, and leaves out labour of a price list', () => {
+    const items = estimate(line('a:y', 4, 9, { description: 'Montagekit', resourceType: 'arbeid', laborPrice: 50 }),
+      ...['u', 'manuur', 'dgn'].map((unit) => line('a:m', 4, 60, { description: 'Monteur', resourceType: 'arbeid', unit: unit as never })));
+    expect(orderSuppliers(items, sources, true)[0].lines.map((l) => [l.description, l.quantity, l.price, l.amount])).toEqual([['Montagekit', 4, 9, 36]]);
+  });
+
   it('leaves out what is nothing to order', () => {
     const items = estimate(
       line(null, 5, 40, { resourceType: 'arbeid' }), line(null, 5, 40, { resourceType: 'onderaannemer' }), line(null, 5, null, { laborPrice: 40 }),
@@ -167,5 +200,19 @@ describe('with real price lists, on screen and on paper', () => {
     await act(async () => { select.selectedIndex = 0; select.dispatchEvent(new Event('change', { bubbles: true })); });
     expect(useAppStore.getState().reportOrderSupplier).toBeNull();
     await act(async () => root.unmount()); container.remove();
+  });
+
+  it('does not take prices or a supplier along to another estimate', () => {
+    useAppStore.setState({ reportOrderPrices: true, reportOrderSupplier: 'Bouwhandel' });
+    useAppStore.getState().addDocument({ fileName: 'other' });
+    expect(useAppStore.getState()).toMatchObject({ reportOrderPrices: false, reportOrderSupplier: null });
+  });
+
+  it('goes by the name in the article when the list is not on this computer', () => {
+    const [first] = useAppStore.getState().items.filter((item) => item.resourceLibraryId);
+    setOwnLibraryBackend(memoryBackend());
+    // As a project file brings it: with the code of a line somebody typed over.
+    useAppStore.setState({ resourceLibrary: [{ id: first.resourceLibraryId, code: 'ZZ', category: 'Folies' } as never] });
+    expect(orderSuppliers([first], orderListSources(), false)).toMatchObject([{ name: 'Bouwhandel', lines: [{ category: 'Folies', quantity: 2 }] }]);
   });
 });

@@ -10,7 +10,8 @@ import { effectiveContractSum, readContractInfo } from '@/services/contract/cont
 import { estimateTotals } from '@/services/grid/estimateTotals';
 import type { CostItem, CostSchedule, ExecutionData } from '@/types/costModel';
 import { buildExecutionStatement, readExecution } from './executionStatement';
-import { contractLevel, isLessWork, orderAmount, type ContractLevel } from './variations';
+import { droppedRows } from './droppedRows';
+import { contractLevel, isLessWork, orderAmount, type ContractLevel, extraQuantities } from './variations';
 
 type Scope = Pick<CostSchedule, 'execution' | 'contract' | 'priceRounding' | 'measurementDecimals'>;
 
@@ -82,6 +83,29 @@ function withContractQuantity(items: readonly CostItem[], quantities: ReadonlyMa
 }
 
 /**
+ * What is still to be ordered (#347): agreed orders for more or less of a post
+ * of the contract leave the estimate as it is, so their quantities come in
+ * here. An estimate that was already changed by hand is not changed twice.
+ */
+function withAgreedQuantities(items: CostItem[], data: ExecutionData, schedule: Scope): CostItem[] {
+  const agreed = data.variations!.filter(order => order.approvedOn);
+  const gone = droppedRows(agreed, items);
+  const more = extraQuantities(agreed);
+  const less = new Map<string, number>();
+  for (const { droppedId, droppedQuantity } of agreed) if (droppedId && droppedQuantity) less.set(droppedId, (less.get(droppedId) ?? 0) + droppedQuantity);
+  const left = gone.size > 0 ? items.filter(item => !gone.has(item.id)) : items;
+  const quantities = new Map<string, number>();
+  for (const { id, quantity } of left) {
+    const extra = more.get(id) ?? 0, dropped = less.get(id) ?? 0, post = data.baseline!.posts[id];
+    if (!post || !quantity || (!extra && !dropped)) continue;
+    const target = Math.max(0, post.quantity + extra - dropped);
+    const next = !dropped ? Math.max(quantity, target) : !extra ? Math.min(quantity, target) : target;
+    if (next !== quantity) quantities.set(id, next);
+  }
+  return quantities.size > 0 ? recalculateItems(withContractQuantity(left, quantities), undefined, schedule.priceRounding, schedule.measurementDecimals) : left;
+}
+
+/**
  * The rows a report about the estimate prints, and what comes after its total.
  * The work of orders for extra work is taken out, with the markups over what
  * is left. `items` are the rows of the chosen variant with their totals.
@@ -108,6 +132,7 @@ export function contractDocument(reportView: string, items: CostItem[], schedule
   const left = inExtra.size > 0 ? items.filter(item => !inExtra.has(item.id) || kept.has(item.id)) : items;
   const rows = inExtra.size === 0 && more.size === 0 ? items
     : recalculateItems(more.size > 0 ? withContractQuantity(left, more) : left, undefined, schedule.priceRounding, schedule.measurementDecimals);
+  if (reportView === 'orderList') return { items: withAgreedQuantities(rows, data, schedule), changes: null };
   if (listsWork) return { items: rows, changes: null };
   const orders = level.orderValues.filter(order => Math.abs(order.amount) >= 0.005)
     .map(order => ({ label: [order.number.trim(), order.description.trim()].filter(Boolean).join(' '), amount: order.amount }));

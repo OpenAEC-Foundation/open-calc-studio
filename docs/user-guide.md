@@ -1331,7 +1331,7 @@ The amount per m² appears when the key figure **BVO** (gross floor area) is fil
 
 The order list adds up equal articles, for each supplier apart. The supplier is the name of the own price list you added the article from. Material from the built-in country library or from an own recipe, own articles and lines you typed yourself are under **Supplier unknown**. So is an article with another code typed over it.
 
-The list has every line with the cost type material or without a cost type, and everything from an own price list. Hours and subcontracting are not on it.
+The list has every line with the cost type material or without a cost type, and everything from an own price list. Hours and subcontracting are not on it. Once the contract is laid down, approved extra and omitted work counts, and extra work that is still open does not.
 
 In the bar above the report you choose:
 
@@ -1339,6 +1339,8 @@ In the bar above the report you choose:
 - **Show prices**: the prices, the amounts and the share of each article and each kind of material in the material on the list. This shows where most of the material money goes. Prices are off by default.
 
 An article without a price stays on the list. With prices on it says **to request**, and under the total you see how many articles are not counted. The quantities are those of the estimate: they are not rounded up to whole packages. A price on the item itself is not an article, so it is not on the list. A line you typed yourself with only wage is missing too: fill in the material price to get it on the list.
+
+With another estimate both choices are back to the default. With this report, **Excel Export** saves the whole estimate, with prices; so send a supplier the PDF or the print.
 
 #### Documents for Spain and Mexico
 

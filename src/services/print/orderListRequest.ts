@@ -4,7 +4,7 @@
  * names and kinds of material come from the price lists on this computer.
  */
 import { useAppStore } from '@/state/appStore';
-import { getOwnLibrary, ownLibraryItems } from '@/services/pricing/ownLibraries';
+import { getOwnLibrary, isOwnLibraryId, ownLibraryItems } from '@/services/pricing/ownLibraries';
 import { OWN_ARTICLES_ID } from '@/services/pricing/ownPrices';
 import { isBuiltInCatalogueId } from '@/services/pricing/priceLibraries';
 import { catalogueOfArticle, type OrderListOptions, type OrderListSources } from '@/services/report/orderList';
@@ -22,7 +22,11 @@ export function orderListSources(): OrderListSources {
         read.add(catalogue);
         for (const article of ownLibraryItems(catalogue) ?? []) articles.set(article.id, article);
       }
-      return articles.get(articleId) ?? null;
+      const article = articles.get(articleId);
+      if (!article) return null;
+      // Articles that came along in a project file got their code from a line of the estimate, so that says nothing about the list.
+      const fromList = catalogue !== null && (isOwnLibraryId(catalogue) || isBuiltInCatalogueId(catalogue));
+      return { code: fromList ? article.code : null, category: article.category };
     },
   };
 }

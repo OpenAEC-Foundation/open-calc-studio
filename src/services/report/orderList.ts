@@ -5,6 +5,7 @@
  * adds up: the same article of two suppliers is two orders.
  */
 import type { CostItem } from '@/types/costModel';
+import { isHourUnit } from '@/services/calculation/labourHours';
 import { hasHourlyRate, regelParts } from '@/services/calculation/regelParts';
 import { toCents } from './amountInWordsEs';
 import { resourceKey, resourceUses } from './costOverviews';
@@ -16,8 +17,8 @@ export const UNKNOWN_SUPPLIER = '';
 export interface OrderListSources {
   /** Name of the supplier of a price list; null when the list is not a supplier's (a country library, own articles). */
   supplierName: (catalogueId: string) => string | null;
-  /** The article in its price list, with the kind of material as the list calls it; null when it cannot be read here. */
-  article: (articleId: string) => { code: string; category: string } | null;
+  /** The article in its price list, with the kind of material as the list calls it; null when it cannot be read here. No code when that of the list itself is not known. */
+  article: (articleId: string) => { code: string | null; category: string } | null;
 }
 
 export interface OrderListOptions {
@@ -48,6 +49,9 @@ export function catalogueOfArticle(articleId: string | null | undefined): string
   try { return decodeURIComponent(articleId.slice(0, end)); } catch { return null; }
 }
 
+/** Units of labour by the day, next to the hours. */
+const TIME_UNITS: ReadonlySet<string> = new Set(['dgn', 'dag', 'week', 'mnd']);
+
 /**
  * Is this something to order? Material, and a line without a cost type, which
  * counts as material everywhere. An article of a supplier's list always is:
@@ -55,7 +59,7 @@ export function catalogueOfArticle(articleId: string | null | undefined): string
  */
 function isOrdered(item: CostItem, fromSupplier: boolean): boolean {
   if (item.unit === 'uur' || item.resourceType === 'onderaannemer') return false;
-  if (fromSupplier) return true;
+  if (fromSupplier) return item.resourceType !== 'arbeid' || !(isHourUnit(item.unit) || TIME_UNITS.has(item.unit));
   if (item.resourceType !== 'materiaal' && item.resourceType !== null) return false;
   // Without a price: a line with only wage is labour, and an empty line is nothing to order.
   return !!item.normUnitPrice || !!item.resourceLibraryId || !(item.laborPrice || hasHourlyRate(item) || !(item.code || item.description));
@@ -75,11 +79,12 @@ export function orderSuppliers(items: readonly CostItem[], sources: OrderListSou
     if (!quantity) continue;
     // Another code typed over an article makes it another article: of whom is not known.
     const known = item.resourceLibraryId ? sources.article(item.resourceLibraryId) : null;
-    const same = !known || known.code.trim() === item.code.trim();
+    const same = !known || known.code === null || known.code.trim() === item.code.trim();
     const catalogue = same ? catalogueOfArticle(item.resourceLibraryId) : null;
     const name = catalogue === null ? null : sources.supplierName(catalogue);
     if (!isOrdered(item, name !== null)) continue;
-    const use = item.normUnitPrice ? resourceUses(item).find((u) => !u.labourPart) : undefined;
+    // Only what the goods cost: as labour the wage on the line would be in their price.
+    const use = item.normUnitPrice ? resourceUses({ ...item, resourceType: 'materiaal' }).find((u) => !u.labourPart) : undefined;
     const price = use ? toCents(use.price) : null;
     const supplierId = name === null ? UNKNOWN_SUPPLIER : catalogue!;
     const supplier = suppliers.get(supplierId) ?? { name: name ?? '', lines: new Map<string, OrderLine>() };
@@ -94,9 +99,11 @@ export function orderSuppliers(items: readonly CostItem[], sources: OrderListSou
     supplier.lines.set(key, line);
   }
   const compare = (a: string, b: string) => a.localeCompare(b, locale, { numeric: true, sensitivity: 'base' });
+  // "Hout" and "hout" are two kinds: each stays together.
+  const exact = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
   return [...suppliers].map(([id, { name, lines }]) => ({
     id, name,
-    lines: [...lines.values()].sort((a, b) => compare(a.category, b.category) || compare(a.code, b.code) || compare(a.description, b.description)),
+    lines: [...lines.values()].sort((a, b) => compare(a.category, b.category) || exact(a.category, b.category) || compare(a.code, b.code) || compare(a.description, b.description)),
   })).sort((a, b) => Number(a.id === UNKNOWN_SUPPLIER) - Number(b.id === UNKNOWN_SUPPLIER) || compare(a.name, b.name) || compare(a.id, b.id));
 }
 
