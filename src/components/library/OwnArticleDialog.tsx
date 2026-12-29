@@ -72,7 +72,7 @@ export const OwnArticleDialog: React.FC<{ currency: string; onAdded: (itemId: st
           {/* The units of the app as suggestions, any other one (roll, bag) as typed. Empty is the unit shown: pieces. */}
           <input id={`${id}-unit`} type="text" autoComplete="off" list={`${id}-units`} placeholder={formatUnit('st', t)} value={unit} onChange={typed(setUnit)} />
           <datalist id={`${id}-units`}>{COST_UNITS.map(u => <option key={u} value={formatUnit(u, t)} />)}</datalist>
-          <label htmlFor={`${id}-price`}>{t('price')} ({currency})</label>
+          <label htmlFor={`${id}-price`}>{t('price')}</label>
           <input ref={priceRef} id={`${id}-price`} type="text" inputMode="decimal" autoComplete="off" {...invalid('price')} value={price} onChange={typed(setPrice)} />
           {error && <p id={`${id}-error`} role="alert" className="own-article-error">{error.text}</p>}
         </div>
