@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Ei hintaa kustannusarviossa",
       "otherQuantity": "Eri määrä (tiedosto / kustannusarvio)",
-      "formulaPrice": "Hintasolussa on kaava; ei täytetty"
+      "formulaPrice": "Hintasolussa on kaava; ei täytetty",
+      "otherDescription": "Sama koodi, eri kuvaus; ei täytetty",
+      "otherUnit": "Eri yksikkö; ei täytetty"
     }
   }
 }

@@ -1321,7 +1321,8 @@
         "summary": "Tidsplan indlæst fra CSV. Opgaver: {{tasks}}. Kapitler: {{chapters}}, poster: {{posts}}. En CSV fra planlægningsprogrammet har ingen ressourcer, timer eller satser; åbn selve tidsplanfilen (.ifc) for at få dem med.",
         "noTasks": "Der blev ikke fundet nogen opgaver i denne CSV.",
         "unreadableDurations": "Opgaver med en varighed, der ikke kunne læses: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Rækker med en total er udeladt, fordi Calc selv lægger posterne sammen: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "En assistent ved siden af kalkulationen: svarer på spørgsmål og foreslår linjer, som du først kontrollerer. I skrivebordsprogrammet kan du tilslutte din egen AI-model.",

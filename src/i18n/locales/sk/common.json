@@ -1325,7 +1325,8 @@
         "summary": "Harmonogram je načítaný z CSV. Úlohy: {{tasks}}. Kapitoly: {{chapters}}, položky: {{posts}}. CSV z plánovacieho programu neobsahuje zdroje, hodiny ani sadzby; ak ich chcete získať, otvorte samotný súbor harmonogramu (.ifc).",
         "noTasks": "V tomto CSV sa nenašli žiadne úlohy.",
         "unreadableDurations": "Úlohy s trvaním, ktoré sa nepodarilo prečítať: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Riadky so súčtom boli vynechané, pretože Calc sčítava položky sám: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Asistent vedľa rozpočtu: odpovedá na otázky a navrhuje riadky, ktoré najprv skontrolujete. V počítačovej aplikácii môžete pripojiť vlastný model AI.",

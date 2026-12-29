@@ -218,7 +218,9 @@
     "status": {
       "noPrice": "Fără preț în deviz",
       "otherQuantity": "Altă cantitate (fișier / deviz)",
-      "formulaPrice": "Celula de preț conține o formulă; necompletată"
+      "formulaPrice": "Celula de preț conține o formulă; necompletată",
+      "otherDescription": "Același cod, altă descriere; necompletat",
+      "otherUnit": "Altă unitate; necompletat"
     }
   }
 }

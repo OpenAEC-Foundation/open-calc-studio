@@ -1321,7 +1321,8 @@
         "summary": "Planning ingelezen uit CSV. Taken: {{tasks}}. Hoofdstukken: {{chapters}}, posten: {{posts}}. Een CSV uit de planner heeft geen mensen, uren of tarieven; open het planningsbestand zelf (.ifc) om die mee te krijgen.",
         "noTasks": "In deze CSV zijn geen taken gevonden.",
         "unreadableDurations": "Taken met een duur die niet te lezen is: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Regels met een totaal zijn overgeslagen, omdat Calc de posten zelf optelt: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Een assistent naast je begroting. Hij beantwoordt vragen en stelt regels voor die je eerst controleert. In het bureaubladprogramma kun je een eigen AI-model koppelen.",

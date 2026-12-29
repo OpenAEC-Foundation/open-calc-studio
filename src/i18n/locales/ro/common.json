@@ -1323,7 +1323,8 @@
         "summary": "Planificarea a fost citită din CSV. Activități: {{tasks}}. Capitole: {{chapters}}, articole: {{posts}}. Un CSV din programul de planificare nu conține resurse, ore sau tarife; deschideți fișierul de planificare propriu-zis (.ifc) pentru a le obține.",
         "noTasks": "În acest CSV nu s-au găsit activități.",
         "unreadableDurations": "Activități cu o durată care nu a putut fi citită: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Rândurile de total au fost omise, deoarece Calc adună singur articolele: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Un asistent lângă deviz: răspunde la întrebări și propune rânduri pe care le verificați mai întâi. În aplicația desktop puteți conecta propriul model AI.",

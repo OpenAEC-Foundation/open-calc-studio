@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Pas de prix dans le devis",
       "otherQuantity": "Autre quantité (fichier / devis)",
-      "formulaPrice": "La cellule de prix contient une formule ; non renseignée"
+      "formulaPrice": "La cellule de prix contient une formule ; non renseignée",
+      "otherDescription": "Même code, autre désignation ; non renseigné",
+      "otherUnit": "Autre unité ; non renseigné"
     }
   }
 }

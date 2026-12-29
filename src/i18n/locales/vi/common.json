@@ -1321,7 +1321,8 @@
         "summary": "Đã đọc tiến độ từ CSV. Công việc: {{tasks}}. Chương: {{chapters}}, công tác: {{posts}}. CSV từ Open Planner Studio không có nguồn lực, giờ hay mức giá; hãy mở chính tệp tiến độ (.ifc) để lấy các thông tin đó.",
         "noTasks": "Không tìm thấy công việc nào trong CSV này.",
         "unreadableDurations": "Công việc có thời lượng không đọc được: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Các dòng tổng đã được bỏ qua vì Calc tự cộng các hạng mục: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Trợ lý bên cạnh dự toán: trả lời câu hỏi và đề xuất các dòng để bạn kiểm tra trước. Trong ứng dụng máy tính, bạn có thể kết nối mô hình AI của riêng mình.",

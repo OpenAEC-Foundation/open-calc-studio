@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "見積に単価がありません",
       "otherQuantity": "数量が異なります(ファイル / 見積)",
-      "formulaPrice": "単価セルに数式があるため入力しません"
+      "formulaPrice": "単価セルに数式があるため入力しません",
+      "otherDescription": "コードは同じで説明が異なるため未記入",
+      "otherUnit": "単位が異なるため未記入"
     }
   }
 }

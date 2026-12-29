@@ -1321,7 +1321,8 @@
         "summary": "Planning lu depuis le CSV. Tâches : {{tasks}}. Lots : {{chapters}}, ouvrages : {{posts}}. Un CSV issu du logiciel de planning ne contient ni ressources, ni heures, ni taux ; ouvrez le fichier de planning lui-même (.ifc) pour les obtenir.",
         "noTasks": "Aucune tâche n'a été trouvée dans ce CSV.",
         "unreadableDurations": "Tâches dont la durée n'a pas pu être lue : {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Les lignes de total ont été ignorées, car Calc additionne lui-même les postes : {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Un assistant à côté de votre devis : il répond aux questions et propose des lignes que vous vérifiez d’abord. Dans l’application de bureau, vous pouvez connecter votre propre modèle d’IA.",

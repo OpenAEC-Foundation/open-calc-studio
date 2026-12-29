@@ -867,7 +867,8 @@
         "summary": "Terminplan aus CSV eingelesen. Vorgänge: {{tasks}}. Titel: {{chapters}}, Positionen: {{posts}}. Eine CSV aus dem Planungsprogramm enthält keine Ressourcen, Stunden oder Kostensätze; öffnen Sie die Planungsdatei selbst (.ifc), um diese zu übernehmen.",
         "noTasks": "In dieser CSV wurden keine Vorgänge gefunden.",
         "unreadableDurations": "Vorgänge mit einer Dauer, die nicht gelesen werden konnte: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Zeilen mit einer Summe wurden ausgelassen, weil Calc die Positionen selbst addiert: {{rows}}."
     },
     "import": {
       "tailMarkups": "Diese Datei enthält keine Zuschläge. Sie wurden mit 0 % ergänzt.",

@@ -10,7 +10,7 @@ import { estimateTotals } from '@/services/grid/estimateTotals';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { variantItems } from '@/services/grid/variantScope';
 import { parseAmount } from '@/services/importers/core';
-import type { TabularData } from '@/services/importers/genericTabularImporter';
+import { unusableRows, type TabularData } from '@/services/importers/genericTabularImporter';
 import { matchTableUnit, readBareU } from '@/services/importers/tableUnits';
 import { sameQuantity } from '@/services/measurement/measurementLines';
 import { useAppStore } from '@/state/appStore';
@@ -61,14 +61,23 @@ export function quantityRows(table: TabularData, mapping: readonly QuantityColum
   const column = (field: QuantityColumn) => mapping.indexOf(field);
   const [code, description, unit, quantity] = (['code', 'description', 'unit', 'quantity'] as const).map(column);
   const cell = (row: string[], col: number) => (col >= 0 ? (row[col] ?? '').trim() : '');
+  // A formula that was never calculated reads as 0, which is not a quantity of 0.
+  const unusable = unusableRows(table, quantity);
   return {
     headers: table.headers,
-    rows: table.rows.filter((row) => cell(row, code) !== '').map((row) => {
-      const raw = cell(row, quantity);
+    rows: table.rows.map((row, index) => ({ row, index })).filter(({ row }) => cell(row, code) !== '').map(({ row, index }) => {
+      const raw = unusable.has(index) ? '' : cell(row, quantity);
       const amount = raw === '' ? null : parseAmount(raw);
       return { code: cell(row, code), description: cell(row, description), unit: cell(row, unit), quantity: amount && !amount.invalid ? amount.value : null };
     }),
   };
+}
+
+/** Compares a unit as written in a table with one of the estimate. No unit in the table is no difference, and neither is a "u" that can be both. */
+export function unitComparer(headers: string[], units: string[]): (written: string, own: string) => boolean {
+  const bareU = readBareU(headers, units);
+  const known = (unit: string) => matchTableUnit(unit, bareU.unit) ?? unit.trim().toLowerCase();
+  return (written, own) => !written.trim() || (!bareU.sure && /^u\.?$/i.test(written.trim()) && (own === 'st' || own === 'uur')) || known(written) === known(own);
 }
 
 const keyOf = (code: string) => code.trim().toLowerCase();
@@ -84,13 +93,7 @@ export function previewQuantityUpdate(items: CostItem[], schedule: CostSchedule,
   };
   const inEstimate = group(posts), inList = group(list);
 
-  const bareU = readBareU(headers, list.map((row) => row.unit ?? ''));
-  const sameUnit = (written: string, own: string): boolean => {
-    if (!written.trim()) return true;
-    if (!bareU.sure && /^u\.?$/i.test(written.trim()) && (own === 'st' || own === 'uur')) return true;
-    const known = (unit: string) => matchTableUnit(unit, bareU.unit) ?? unit.trim().toLowerCase();
-    return known(written) === known(own);
-  };
+  const sameUnit = unitComparer(headers, list.map((row) => row.unit ?? ''));
 
   const perUnit = perUnitPostIds(items);
   const linesOf = new Map<string, CostItem[]>();

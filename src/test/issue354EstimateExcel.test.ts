@@ -104,6 +104,19 @@ describe('estimate as a general Excel file (#354)', () => {
     expect(cell.f).toBeUndefined();
   });
 
+  it('keeps two tax rates as formulas, so a new quantity moves the right one', async () => {
+    const list = recalculateItems([
+      { ...chapter('1'), btwTarief: 'laag' }, post('1.1', '1', 10, 100), chapter('2'), post('2.1', '2', 5, 300),
+      tail('staart_ak', 'Frais', 10), tail('staart_btw', 'Btw hoog:', 20), tail('staart_btw_laag', 'Btw laag:', 10),
+    ]);
+    const ws = Object.values(XLSX.read(await estimateWorkbook(schedule(), list, makeReportContext('en')), { type: 'array', cellFormula: true }).Sheets)[0];
+    const end = `F${rowOf(ws, 'Total incl')}`;
+    expect(evaluate(ws, end)).toBeCloseTo(1100 * 1.1 + 1650 * 1.2, 6);
+    ws[`C${rowOf(ws, 'Post 1.1')}`].v = 20;
+    expect(evaluate(ws, end)).toBeCloseTo(2200 * 1.1 + 1650 * 1.2, 6);
+    expect(JSON.stringify(XLSX.utils.sheet_to_json(ws, { header: 1 }))).not.toMatch(/Btw/);
+  });
+
   it('names the file after the estimate, without characters a file name cannot have', async () => {
     const { fileName } = await exportEstimateExcel({ ...schedule(), name: 'Toiture 3/4' }, items());
     expect(fileName).toMatch(/^Toiture 3 4 - .+\.xlsx$/);

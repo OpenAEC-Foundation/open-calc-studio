@@ -1321,7 +1321,8 @@
         "summary": "Planeamento lido a partir de CSV. Tarefas: {{tasks}}. Capítulos: {{chapters}}, artigos: {{posts}}. Um CSV do programa de planeamento não tem recursos, horas nem tarifas; abra o próprio ficheiro de planeamento (.ifc) para os obter.",
         "noTasks": "Não foram encontradas tarefas neste CSV.",
         "unreadableDurations": "Tarefas com uma duração que não foi possível ler: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "As linhas de total foram omitidas, porque o Calc soma os itens por si: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Um assistente ao lado do orçamento: responde a perguntas e propõe linhas que verifica primeiro. Na aplicação de computador pode ligar o seu próprio modelo de IA.",

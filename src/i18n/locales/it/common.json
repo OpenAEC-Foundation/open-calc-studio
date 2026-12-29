@@ -1321,7 +1321,8 @@
         "summary": "Cronoprogramma letto da CSV. Attività: {{tasks}}. Capitoli: {{chapters}}, voci: {{posts}}. Un CSV del programma di pianificazione non contiene risorse, ore o tariffe; per averle apri il file del cronoprogramma stesso (.ifc).",
         "noTasks": "Nessuna attività trovata in questo CSV.",
         "unreadableDurations": "Attività con una durata non leggibile: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Le righe di totale sono state escluse, perché Calc somma le voci da sé: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Un assistente accanto al computo: risponde alle domande e propone righe che prima controlli. Nell’app desktop puoi collegare un tuo modello di IA.",

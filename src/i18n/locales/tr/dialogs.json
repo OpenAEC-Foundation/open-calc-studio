@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Keşifte fiyat yok",
       "otherQuantity": "Farklı miktar (dosya / keşif)",
-      "formulaPrice": "Fiyat hücresinde formül var; doldurulmadı"
+      "formulaPrice": "Fiyat hücresinde formül var; doldurulmadı",
+      "otherDescription": "Aynı kod, farklı açıklama; doldurulmadı",
+      "otherUnit": "Farklı birim; doldurulmadı"
     }
   }
 }

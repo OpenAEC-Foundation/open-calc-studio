@@ -1,3 +1,4 @@
+import { resolveReportLanguage } from '@/i18n/reportI18n';
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
@@ -130,7 +131,8 @@ export default function RapportageTab() {
         if (!result.saved) alert(result.reason);
         return;
       }
-      if (reportView !== 'inschrijfstaat') {
+      // That schedule is a Dutch document; in another report language the estimate goes out in that language.
+      if (reportView !== 'inschrijfstaat' || resolveReportLanguage() !== 'nl') {
         await (await import('@/services/export/estimateExcelExporter')).saveEstimateExcel(schedule, items);
         return;
       }

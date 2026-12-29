@@ -13,7 +13,10 @@ import './ColumnMappingDialog.css';
 
 export interface MappingOptions<F extends string> {
   fields?: { field: F; label: string }[];
-  initialMapping?: F[];
+  /** For another sheet of the same file it is worked out again, so a function gets the table. */
+  initialMapping?: F[] | ((table: TabularData) => F[]);
+  /** Offers the other sheets of an Excel file. */
+  chooseSheet?: boolean;
   requiredFields?: F[];
   requiredHint?: string;
   introduction?: string;
@@ -25,7 +28,7 @@ interface Props<F extends string> extends MappingOptions<F> {
   open: boolean;
   data: TabularData | null;
   onClose: () => void;
-  onConfirm: (mapping: F[]) => void;
+  onConfirm: (mapping: F[], table: TabularData) => void;
 }
 
 const PREVIEW_ROWS = 6;
@@ -36,13 +39,18 @@ const PREVIEW_ROWS = 6;
  * mapping wordt vooraf geraden (autoDetectMapping) en is door de gebruiker aan
  * te passen. Een doelveld kan aan hooguit één kolom hangen, behalve `ignore` en `note`.
  */
-export default function ColumnMappingDialog<F extends string = TargetField>({ open, data, onClose, onConfirm, fields, initialMapping, requiredFields, requiredHint, introduction, suggestion }: Props<F>) {
+export default function ColumnMappingDialog<F extends string = TargetField>({ open, data: file, onClose, onConfirm, fields, initialMapping, requiredFields, requiredHint, introduction, suggestion, chooseSheet }: Props<F>) {
   const { t } = useTranslation('dialogs');
   const [mapping, setMapping] = useState<F[]>([]);
+  const [data, setData] = useState(file);
+  const sheets = chooseSheet && file?.otherSheets ? [file, ...file.otherSheets] : [];
 
-  useEffect(() => {
-    if (data) setMapping(initialMapping ?? autoDetectMapping(data.headers) as F[]);
-  }, [data, initialMapping]);
+  const show = (table: TabularData | null) => {
+    setData(table);
+    if (table) setMapping((typeof initialMapping === 'function' ? initialMapping(table) : initialMapping) ?? autoDetectMapping(table.headers) as F[]);
+  };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- an inline function as initialMapping must not undo the choices
+  useEffect(() => show(file), [file]);
 
   const setCol = (idx: number, field: F) => {
     setMapping((prev) => {
@@ -83,6 +91,14 @@ export default function ColumnMappingDialog<F extends string = TargetField>({ op
             <p>{suggestion.text}</p>
             <button type="button" className="cmd-btn" onClick={suggestion.onAction}>{suggestion.action}</button>
           </div>
+        )}
+        {sheets.length > 1 && (
+          <label className="cmd-sheet">
+            {t('quantityPicker.sheet')}{' '}
+            <select value={sheets.indexOf(data)} onChange={(e) => show(sheets[Number(e.target.value)])}>
+              {sheets.map((sheet, i) => <option key={i} value={i}>{sheet.source?.sheet}</option>)}
+            </select>
+          </label>
         )}
         <div className="cmd-table-wrap">
           <table className="cmd-table">
@@ -136,7 +152,7 @@ export default function ColumnMappingDialog<F extends string = TargetField>({ op
             <button
               className="cmd-btn cmd-btn-primary"
               disabled={!hasRequiredFields}
-              onClick={() => onConfirm(mapping)}
+              onClick={() => onConfirm(mapping, data)}
             >
               {t('columnMapping.import')}
             </button>

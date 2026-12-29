@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "No price in the estimate",
       "otherQuantity": "Other quantity (file / estimate)",
-      "formulaPrice": "The price cell holds a formula; not filled in"
+      "formulaPrice": "The price cell holds a formula; not filled in",
+      "otherDescription": "Same code, other description; not filled in",
+      "otherUnit": "Other unit; not filled in"
     }
   }
 }

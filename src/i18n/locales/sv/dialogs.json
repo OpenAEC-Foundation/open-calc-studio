@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Inget pris i kalkylen",
       "otherQuantity": "Annan mängd (fil / kalkyl)",
-      "formulaPrice": "Priscellen innehåller en formel; inte ifylld"
+      "formulaPrice": "Priscellen innehåller en formel; inte ifylld",
+      "otherDescription": "Samma kod, annan beskrivning; inte ifylld",
+      "otherUnit": "Annan enhet; inte ifylld"
     }
   }
 }

@@ -2,7 +2,7 @@ import { WORKBOOK_LIMITS } from './workbookLimits';
 import { uiText } from '../../i18n/uiText';
 import type { CellObject } from 'xlsx';
 import { BudgetBuilder, parseAmount, unknownUnitsWarning } from './core';
-import { matchTableUnit, readBareU } from './tableUnits';
+import { matchTableUnit, readBareU, hasRomanceHeading } from './tableUnits';
 import { decodeWindows1252 } from './windows1252';
 import type { ImportCellDiagnostics, ImportResult } from './types';
 import type { CostItem, CostUnit } from '@/types/costModel';
@@ -76,6 +76,8 @@ export interface TabularData {
   formulaCells?: Record<number, number[]>;
   /** Excel only: where the table stands in the file, counted from 0; `rows` has the sheet row of each table row (#356). */
   source?: { sheet: string; column: number; rows: number[] };
+  /** Excel only: the tables on the other sheets, in the order of the file. */
+  otherSheets?: TabularData[];
 }
 
 export interface TabularCellIssue {
@@ -212,14 +214,14 @@ export function cellIssueKind(cell: CellObject, uncalculated: boolean): Pick<Tab
 const HEADER_SYNONYMS: { field: TargetField; pattern: RegExp }[] = [
   { field: 'code', pattern: /^(code|stabu|nlsfb|nl-sfb|besteksnr|besteknr|artikelnr|artikelcode|codigo|cod|ref|reference|article)$/ },
   { field: 'nr', pattern: /^(nr|nummer|regelnr|volgnr|positie|pos|numero|num|nº|n°|orden)$/ },
-  { field: 'description', pattern: /^(omschrijving|omschr|oms|description|benaming|naam|werk|activiteit|resumen|descripcion|concepto|designacion|designation|libelle)$/ },
+  { field: 'description', pattern: /^(omschrijving|omschr|oms|description|benaming|naam|werk|activiteit|resumen|descripcion|concepto|designacion|designation(des?(ouvrages|travaux|prestations|articles))?|libelle)$/ },
   { field: 'unit', pattern: /^(eh|ehd|eenh|eenheid|unit|ud|uds|unidad|unidades|unite|unites)$/ },
-  { field: 'quantity', pattern: /^(hoeveelheid|hoev|hvh|aantal|qty|quantity|medicion|cantidad|cant|quantite|quantites|qte|qtes)$/ },
+  { field: 'quantity', pattern: /^(hoeveelheid|hoev|hvh|aantal|qty|quantity|medicion|cantidad|cant|quantites?(estimees?|prevues?)?|qtes?)$/ },
   { field: 'materialPrice', pattern: /^(materiaal|materiaalprijs|mat|matprijs|material|materiales|fourniture|fournitures|materiaux)$/ },
   { field: 'laborPrice', pattern: /^(arbeid|arbeidsprijs|loon|loonprijs|labor|labour|uurprijs|urenprijs|manodeobra|mo|pose|maind['’]?(oe|œ)uvre)$/ },
   { field: 'equipmentPrice', pattern: /^(materieel|materieelprijs|equipment|machinery|plant|maquinaria|equipo|equipos|materiel)$/ },
-  { field: 'unitPrice', pattern: /^(eenheidsprijs|ehprijs|ehprs|prijs|price|unitprice|stukprijs|tarief|prijspereh|prijseh|precio|preciounitario|prixunitaire|prixunitaireht|puht|pu|prix)$/ },
-  { field: 'total', pattern: /^(totaal|bedrag|total|amount|subtotaal|regeltotaal|importe|montant|montantht|totalht|prixtotal|prixtotalht)$/ },
+  { field: 'unitPrice', pattern: /^(eenheidsprijs|ehprijs|ehprs|prijs|price|unitprice|stukprijs|tarief|prijspereh|prijseh|precio|preciounitario|prixunitaire(en)?(ht|horstaxes?)?|pu(en)?(ht)?|prix)$/ },
+  { field: 'total', pattern: /^(totaal|bedrag|total|amount|subtotaal|regeltotaal|importe|montant(total)?(en)?(ht|horstaxes?)?|totalht|prixtotal|prixtotalht)$/ },
 ];
 
 const headerKey = (header: string): string => header.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
@@ -243,18 +245,39 @@ function isMeasurementTable(headers: string[]): boolean {
   return ['measurementid', 'area', 'areaunit'].every((key) => keys.includes(key));
 }
 
+/** The words of a row that only adds up other rows. "Totaalstation huren" and "Total cleaning" are work, so the whole text counts. */
+const TOTAL_ROW = /^(montant )?(sous-?\s?total|subtotal|subtotaal|zwischensumme|subtotale)\b|^(montant )?(total|totaal|totale|gesamtsumme|summe)( (general|generaal|generale|lot|chapitre|hoofdstuk|capitulo|h\.?\s?t\.?|t\.?t\.?c\.?|hors|toutes|excl|incl|exkl|inkl|zonder|met|netto|brutto|ex)\b.*)?[\s:.]*$|^(montant )?(tva|t\.v\.a\.|btw|iva|mwst|ust|vat)( .*)?\d[\d.,]*\s*%.*$|^(tva|btw|iva|mwst|vat)[\s:]*$/;
+const isTotalRow = (description: string): boolean => TOTAL_ROW.test(description.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, ''));
+
 /** Raad per bronkolom een doelveld op basis van de kop. Elk veld max. één keer, behalve de notitie. */
 export function autoDetectMapping(headers: string[]): ColumnMapping {
   if (isMeasurementTable(headers)) return headers.map((h) => MEASUREMENT_FIELDS[headerKey(h)] ?? 'ignore');
   const used = new Set<TargetField>();
+  // "U" above a column is the unit in a French or Spanish table; elsewhere it can be hours.
+  const bareU = hasRomanceHeading(headers) && !headers.some((h) => HEADER_SYNONYMS.some((syn) => syn.field === 'unit' && syn.pattern.test(headerKey(h))));
   return headers.map((h) => {
     const norm = headerKey(h);
+    if (bareU && norm === 'u' && !used.has('unit')) { used.add('unit'); return 'unit'; }
     for (const syn of HEADER_SYNONYMS) {
       if (used.has(syn.field)) continue;
       if (syn.pattern.test(norm)) { used.add(syn.field); return syn.field; }
     }
     return 'ignore';
   });
+}
+
+/** The same, where the numbering of a file ("N°") is the code when it has no code column, as in the import. */
+export function detectCodeMapping<F extends string>(headers: string[], known: readonly F[]): F[] {
+  const guessed = autoDetectMapping(headers);
+  return guessed.map((field) => {
+    const own = field === 'nr' && !guessed.includes('code') ? 'code' : field;
+    return ((known as readonly string[]).includes(own) ? own : 'ignore') as F;
+  });
+}
+
+/** Rows whose cell in this column has no usable value: an Excel error, or a formula that was never calculated (#88). */
+export function unusableRows(data: TabularData, col: number): Set<number> {
+  return new Set([...(data.cellIssues ?? []).filter((issue) => issue.col === col).map((issue) => issue.row), ...(data.cellIssuesOverflow?.[col] ?? [])]);
 }
 
 // ── Formulecellen en cellen zonder waarde (#88) ─────────────────────────────
@@ -441,6 +464,15 @@ export function buildFromMapping(data: TabularData, mapping: ColumnMapping, opti
     issuesByRow.set(issue.row, [...(issuesByRow.get(issue.row) ?? []), issue]);
   }
   const reportedIssues: TabularCellIssue[] = [];
+  // Codes with something below them: "2.1" makes "2" a chapter.
+  const parentCodes = new Set<string>();
+  if (cUnit >= 0) {
+    for (const row of data.rows) {
+      const parts = (cCode >= 0 ? cell(row, cCode) : cell(row, cNr)).split('.');
+      for (let n = parts.length - 1; n > 0; n--) parentCodes.add(parts.slice(0, n).join('.'));
+    }
+  }
+  const totalRows: string[] = [];
 
   for (const [rowIndex, row] of data.rows.entries()) {
     if (row.every((c) => !c || !c.trim())) continue;
@@ -465,12 +497,15 @@ export function buildFromMapping(data: TabularData, mapping: ColumnMapping, opti
     const totRaw = cell(row, cTot);
 
     const hasQty = qtyRaw !== '';
+    // "Sous-total", "TOTAL HT" and "TVA 20 %" add up what is already in the rows above.
+    if (!code && !hasQty && !upRaw && !matRaw && !labRaw && !eqRaw && !cell(row, cUnit) && isTotalRow(description)) { totalRows.push(description); continue; }
     const hasMoney = [matRaw, labRaw, eqRaw, upRaw, totRaw].some((v) => v !== '');
 
     // Een regel met een kapotte getalcel blijft een post (met lege waarde),
     // anders zou hij stil een hoofdstuk worden (#88).
     if (measurements && !hasQty) withoutQuantity += 1;
-    else if (!hasQty && !hasMoney && rowIssues.length === 0) {
+    // A row with a unit is an item that still needs a quantity or a price (a French BPU has no quantities).
+    else if (!hasQty && !hasMoney && rowIssues.length === 0 && (!cell(row, cUnit) || parentCodes.has(code))) {
       const ch = builder.add({
         ...under(code ? chapterForCode(code) : null), rowType: 'chapter',
         code, description: description || code, unit: 'st', notes,
@@ -574,6 +609,9 @@ export function buildFromMapping(data: TabularData, mapping: ColumnMapping, opti
   if (builder.length === 0) warnings.push(uiText("diagnostics.genericTabularImporter.noUsableRowsFoundWithThisColumn", "No usable rows found with this column mapping."));
   if (withoutQuantity > 0) {
     warnings.push(uiText('diagnostics.genericTabularImporter.measurementsWithoutQuantity', 'Measurements without a value in the quantity column were imported without a quantity: {{p0}}. For lengths or counts, import the file again and link that column to Quantity.', { p0: withoutQuantity }));
+  }
+  if (totalRows.length > 0) {
+    warnings.push(uiText('diagnostics.totalRowsLeftOut', 'Rows with a total were left out, because Calc adds up the items itself: {{rows}}.', { rows: totalRows.slice(0, 8).join(', ') + (totalRows.length > 8 ? ', …' : '') }));
   }
   const unitWarning = unknownUnitsWarning(unknownUnits);
   if (unitWarning) warnings.push(unitWarning);

@@ -1321,7 +1321,8 @@
         "summary": "Ratiba imesomwa kutoka CSV. Kazi: {{tasks}}. Sura: {{chapters}}, vipengele: {{posts}}. CSV kutoka Open Planner Studio haina rasilimali, saa wala viwango vya malipo; fungua faili ya ratiba yenyewe (.ifc) ili kuvipata.",
         "noTasks": "Hakuna kazi zilizopatikana katika CSV hii.",
         "unreadableDurations": "Kazi zenye muda usioweza kusomwa: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Mistari ya jumla imeachwa, kwa sababu Calc hujumlisha vipengee yenyewe: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Msaidizi kando ya makadirio yako: hujibu maswali na kupendekeza mistari unayoikagua kwanza. Katika programu ya kompyuta unaweza kuunganisha modeli yako ya AI.",

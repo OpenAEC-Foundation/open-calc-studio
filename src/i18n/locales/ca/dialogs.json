@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Sense preu al pressupost",
       "otherQuantity": "Una altra quantitat (fitxer / pressupost)",
-      "formulaPrice": "La cel·la del preu conté una fórmula; no s'emplena"
+      "formulaPrice": "La cel·la del preu conté una fórmula; no s'emplena",
+      "otherDescription": "Mateix codi, una altra descripció; no s'emplena",
+      "otherUnit": "Una altra unitat; no s'emplena"
     }
   }
 }

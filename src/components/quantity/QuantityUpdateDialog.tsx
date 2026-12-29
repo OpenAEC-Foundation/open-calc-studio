@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '@/components/common/Modal';
-import { askColumnMapping } from '@/components/backstage/askColumnMapping';
+import { askTableMapping } from '@/components/backstage/askColumnMapping';
 import { mountDialog } from '@/components/common/mountDialog';
 import { formatUnit } from '@/i18n/formatUnit';
-import { autoDetectMapping } from '@/services/importers';
+import { detectCodeMapping } from '@/services/importers/genericTabularImporter';
 import {
   applyQuantityUpdate, proposeQuantityUpdate, QUANTITY_COLUMNS, quantityRows,
   type QuantityColumn, type QuantityUpdatePlan, type QuantityUpdateStatus,
@@ -94,17 +94,17 @@ export default function QuantityUpdateDialog({ plan, onClose }: Props) {
 /** File → columns → preview → apply. */
 export function updateQuantitiesFromFile(): Promise<void> {
   const t = i18next.getFixedT(null, 'dialogs');
-  return pickTable(['xlsx', 'xls', 'csv'], async ({ table }) => {
-    const known: readonly string[] = QUANTITY_COLUMNS;
-    const mapping = await askColumnMapping<QuantityColumn>(table, {
+  return pickTable(['xlsx', 'xls', 'csv'], async (picked) => {
+    const chosen = await askTableMapping<QuantityColumn>(picked.table, {
+      chooseSheet: true,
       fields: QUANTITY_COLUMNS.map((field) => ({ field, label: field })),
-      initialMapping: autoDetectMapping(table.headers).map((field) => (known.includes(field) ? field : 'ignore') as QuantityColumn),
+      initialMapping: (table) => detectCodeMapping(table.headers, QUANTITY_COLUMNS),
       requiredFields: ['code', 'quantity'],
       introduction: t('backstage:importPanel.quantitiesDesc'),
       requiredHint: t('columnMapping.linkFirst', { fields: `${t('columnMapping.fields.code')}, ${t('columnMapping.fields.quantity')}` }),
     });
-    if (!mapping) return;
-    const { rows, headers } = quantityRows(table, mapping);
+    if (!chosen) return;
+    const { rows, headers } = quantityRows(chosen.table, chosen.mapping);
     const plan = proposeQuantityUpdate(rows, headers);
     mountDialog((close) => <QuantityUpdateDialog plan={plan} onClose={close} />);
   });

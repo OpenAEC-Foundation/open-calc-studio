@@ -28,11 +28,11 @@ async function importSpreadsheetTable(file: File, originalError: unknown): Promi
   }
   if (table.headers.every((h) => !h)) throw originalError;
   const { buildFromMapping } = await import('../services/importers/genericTabularImporter');
-  const { askColumnMapping, ImportCancelledError } = await import('../components/backstage/askColumnMapping');
-  const mapping = await askColumnMapping(table);
-  if (!mapping) throw new ImportCancelledError();
+  const { askTableMapping, ImportCancelledError } = await import('../components/backstage/askColumnMapping');
+  const chosen = await askTableMapping(table, { chooseSheet: true });
+  if (!chosen) throw new ImportCancelledError();
   // De kolomdialoog heeft de formule-uitkomsten al getoond (#88).
-  const result = buildFromMapping(table, mapping, { formulaValuesReviewed: true });
+  const result = buildFromMapping(chosen.table, chosen.mapping, { formulaValuesReviewed: true });
   return { ...result, items: recalculateItems(result.items, undefined, result.schedule?.priceRounding, result.schedule?.measurementDecimals) };
 }
 

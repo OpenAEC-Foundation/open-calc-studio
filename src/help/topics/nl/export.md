@@ -41,10 +41,11 @@ Is de begroting ingelezen uit een XPWE- of XC4-bestand, dan verschijnt er een ex
 Stuurt een opdrachtgever een inschrijfstaat in Excel die je met prijzen terug moet sturen, importeer die dan via **Bestand › Importeren › Excel / CSV**, prijs de posten en kies daarna **Bestand › Exporteren › Excel-bestand van de opdrachtgever invullen**. Kies het originele .xlsx-bestand en controleer welke kolommen de omschrijving en de eenheidsprijs bevatten.
 
 - Alleen de cellen met de eenheidsprijs worden ingevuld, en de bedragcellen zonder formule. Opmaak, formules, andere bladen en al het andere blijven zoals ze zijn. Excel rekent de formules opnieuw uit bij het openen.
-- Rijen worden op code en omschrijving gezocht. Is niet zeker welke post bij een rij hoort, dan blijft de rij leeg en staat die in de lijst.
+- Rijen worden op code en omschrijving gezocht. Een rij blijft leeg en staat in de lijst als niet zeker is welke post erbij hoort, bijvoorbeeld bij dezelfde code met een andere omschrijving, of bij een andere eenheid.
 - **Opslagen verdelen over de eenheidsprijzen** verwerkt je opslagen en afronding in de prijzen. Zonder die keuze staan de prijzen zonder opslagen in het bestand.
-- Het venster noemt rijen en posten die niet bij elkaar gevonden zijn, posten zonder prijs en afwijkende hoeveelheden, en toont het totaal van het bestand naast dat van je begroting. Prijzen worden op centen afgerond, dus die kunnen iets verschillen.
-- De prijzen komen in het blad met de meeste rijen. Heeft het bestand meer bladen met prijzen, vul de andere dan zelf in.
+- Het venster noemt rijen en posten die niet bij elkaar gevonden zijn, posten zonder prijs en afwijkende hoeveelheden, en toont het totaal van het bestand naast dat van je begroting. Prijzen worden op centen afgerond (onder 1 op vier decimalen), dus die kunnen iets verschillen.
+- Een bestand met meer bladen, zoals een per perceel, vul je blad voor blad in: kies het **Blad** boven de kolommen, sla op, en kies het opgeslagen bestand voor het volgende blad.
+- Excel toont de nieuwe bedragen nadat je op **Bewerken inschakelen** klikt. Open het bestand in Excel en sla het op voordat je het verstuurt, dan ziet je opdrachtgever ze ook.
 
 ## Een bestand exporteren
 
@@ -56,6 +57,6 @@ Kan een formaat niet alles uit je begroting bevatten, dan meldt het programma na
 
 > Geen enkel uitwisselformaat bevat elk detail van een begroting. Houd je eigen begrotingsbestand als origineel aan en exporteer opnieuw na wijzigingen.
 
-Het tabblad **Rapportage** heeft ook de knoppen **Excel Export** en **IFC Export**, die hetzelfde wegschrijven. Bij het rapport **Inschrijfstaat** geeft Excel Export de Nederlandse inschrijfstaat, bij **Stand van het werk** dat overzicht, en bij de andere rapporten de begroting in de rapporttaal.
+Het tabblad **Rapportage** heeft ook de knoppen **Excel Export** en **IFC Export**, die hetzelfde wegschrijven. Bij het rapport **Inschrijfstaat** in het Nederlands geeft Excel Export de Nederlandse inschrijfstaat, bij **Stand van het werk** dat overzicht, en bij de andere rapporten de begroting in de rapporttaal.
 
 In het Excel-bestand van de begroting staan hoeveelheid × prijs, subtotalen en totalen als formules, met aparte regels voor het totaal zonder btw, de btw en het totaal met btw. Ook je opslagen staan er als eigen regels in; kijk of je opdrachtgever die mag zien.

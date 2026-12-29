@@ -141,3 +141,5 @@
 }
 .cmd-btn-primary:hover { background: var(--theme-accent-hover, #FF9F1C); color: var(--theme-accent-text); }
 .cmd-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.cmd-sheet { margin: 0 0 8px; }

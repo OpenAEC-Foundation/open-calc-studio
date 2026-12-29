@@ -254,7 +254,7 @@ export function knownUnit(raw: string | null | undefined): CostUnit | undefined 
  */
 export function unknownUnitsWarning(units: Set<string>): string | null {
   if (units.size === 0) return null;
-  const examples = Array.from(units).slice(0, 8).join(', ');
+  const examples = Array.from(units).slice(0, 8).join(', ') + (units.size > 8 ? ', …' : '');
   return uiText(
     'diagnostics.importUnits.unknownUnitsKept',
     '{{count}} units without an equivalent here were kept unchanged: {{examples}}.',

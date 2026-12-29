@@ -37,11 +37,13 @@ describe('units of an Excel/CSV table (#353)', () => {
     expect(warnings).toEqual([]);
   });
 
-  it('lets the other units decide when the headings do not', () => {
+  it('follows the other units when the headings do not say, with a notice', () => {
     const headers = ['Code', 'Description', 'Unit', 'Quantity', 'Unit price', 'Material', 'Total'];
     expect(readBareU(headers, ['u']).sure).toBe(false);
-    expect(readBareU(headers, ['u', 'ml', 'forf.'])).toEqual({ unit: 'st', sure: true });
-    expect(readBareU(headers, ['u', 'stuks'])).toEqual({ unit: 'uur', sure: true });
+    expect(readBareU(headers, ['u', 'ml', 'forf.'])).toEqual({ unit: 'st', sure: false });
+    expect(readBareU(headers, ['u', 'stuks'])).toEqual({ unit: 'uur', sure: false });
+    expect(readBareU(['Omschrijving / Désignation', 'Code'], ['u']).sure).toBe(false);
+    expect(readBareU(['Omschrijving', 'Eenheid', 'Montant'], ['u'])).toEqual({ unit: 'uur', sure: false });
   });
 
   it('says so when only the language of the app decided', () => {
@@ -54,6 +56,23 @@ describe('units of an Excel/CSV table (#353)', () => {
     const dutch = load(...lines);
     expect(dutch.items[0].unit).toBe('uur');
     expect(dutch.warnings).toHaveLength(1);
+  });
+
+  it('knows the headings of a real DPGF, with "U" for the unit', () => {
+    expect(autoDetectMapping(['N°', 'Désignation des ouvrages', 'U', 'Quantité estimée', 'Prix unitaire en € HT', 'Montant total HT']))
+      .toEqual(['nr', 'description', 'unit', 'quantity', 'unitPrice', 'total']);
+    expect(autoDetectMapping(['Omschrijving', 'U', 'Aantal'])).toEqual(['description', 'ignore', 'quantity']);
+  });
+
+  it('leaves out the rows that only add up other rows, and says so', () => {
+    const { items, warnings } = load('N°;Désignation;U;Quantité;Prix unitaire;Montant', '1;Lot 1;;;;', '1.1;Module;u;10;100;1000', ';Sous-total Lot 1;;;;1000', ';TOTAL HT;;;;1000', ';TVA 20 %;;;;200', ';TOTAL TTC;;;;1200', ';Totalisateur, pose;;;;50');
+    expect(items.map((i) => i.description)).toEqual(['Lot 1', 'Module', 'Totalisateur, pose']);
+    expect(warnings.join()).toContain('TVA 20 %');
+  });
+
+  it('keeps a row with a unit but no quantity as an item (BPU)', () => {
+    const { items } = load('N°;Désignation;U;Prix unitaire', '1;Câbles;;', '1.1;Câble 6 mm²;ml;', '1.2;Coffret;u;');
+    expect(items.map((i) => [i.rowType, i.unit])).toEqual([['chapter', 'st'], ['begrotingspost', 'm'], ['begrotingspost', 'st']]);
   });
 
   it('never turns an unknown unit into pieces without a notice', () => {

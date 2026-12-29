@@ -863,7 +863,8 @@
         "summary": "Planificación leída desde CSV. Tareas: {{tasks}}. Capítulos: {{chapters}}, partidas: {{posts}}. Un CSV del programa de planificación no incluye recursos, horas ni tarifas; abra el propio archivo de planificación (.ifc) para obtenerlos.",
         "noTasks": "No se han encontrado tareas en este CSV.",
         "unreadableDurations": "Tareas con una duración que no se ha podido leer: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Se han omitido las filas de total, porque Calc suma las partidas por sí mismo: {{rows}}."
     },
     "prompt": {
       "title": "Prompt y presupuesto",

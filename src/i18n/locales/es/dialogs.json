@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Sin precio en el presupuesto",
       "otherQuantity": "Otra cantidad (archivo / presupuesto)",
-      "formulaPrice": "La celda del precio contiene una fórmula; no se rellena"
+      "formulaPrice": "La celda del precio contiene una fórmula; no se rellena",
+      "otherDescription": "Mismo código, otra descripción; no se rellena",
+      "otherUnit": "Otra unidad; no se rellena"
     }
   }
 }

@@ -1322,7 +1322,8 @@
         "summary": "Terminski plan učitan je iz CSV-a. Zadaci: {{tasks}}. Poglavlja: {{chapters}}, stavke: {{posts}}. CSV iz programa za planiranje nema resurse, sate ni tarife; za njih otvorite samu datoteku terminskog plana (.ifc).",
         "noTasks": "U ovom CSV-u nisu pronađeni zadaci.",
         "unreadableDurations": "Zadaci čije trajanje nije moguće pročitati: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Redci s ukupnim iznosom izostavljeni su jer Calc sam zbraja stavke: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Pomoćnik uz troškovnik: odgovara na pitanja i predlaže stavke koje najprije provjerite. U aplikaciji za računalo možete povezati vlastiti AI model.",

@@ -9,6 +9,8 @@ import { contractDocument } from '@/services/execution/contractChanges';
 import { looseLinesAsItems } from '@/services/exporters/looseLines';
 import { estimateTotals } from '@/services/grid/estimateTotals';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
+import { markupCaption } from '@/services/print/markupCaption';
+import { isAutomaticTaxCaption } from '@/services/project/taxCaption';
 import type { CostItem, CostSchedule } from '@/types/costModel';
 
 /** An amount with the formula that gives it; without a formula the amount itself is in the cell. */
@@ -72,8 +74,11 @@ export function estimateSheet(schedule: CostSchedule, items: CostItem[], ctx: Re
   // The lines of an item are how its price came about; they are not for the reader of this file.
   const below = (id: string | null) => (children.get(id) ?? []).filter((it) => !isTail(it) && it.rowType !== 'regel' && it.rowType !== 'bewakingspost' && it.rowType !== 'witregel');
 
+  /** Items at the low tax rate, which an item takes from what it is in. */
+  const low: { row: number; value: number }[] = [];
   /** Writes a row with everything below it; gives the row number and value of its amount. */
-  const write = (item: CostItem): { row: number; value: number } | null => {
+  const write = (item: CostItem, above: CostItem['btwTarief'] = 'hoog'): { row: number; value: number } | null => {
+    const rate = item.btwTarief ?? above;
     if (item.rowType === 'tekstregel') { rows.push(['', item.description]); return null; }
     const under = below(item.id);
     if (item.rowType !== 'chapter' && !under.some((it) => it.rowType !== 'tekstregel')) {
@@ -82,17 +87,18 @@ export function estimateSheet(schedule: CostSchedule, items: CostItem[], ctx: Re
       rows.push([item.code, item.description, quantity, unit(item.unit), unitPrice,
         amount(total, quantity === null ? [] : [{ formula: `${QUANTITY}${row}*${PRICE}${row}`, value: quantity * unitPrice }])]);
       for (const text of under) write(text);
+      if (rate === 'laag') low.push({ row, value: total });
       return { row, value: total };
     }
     rows.push([item.code, item.description]);
-    const parts = under.map(write).filter((part) => part !== null);
+    const parts = under.map((it) => write(it, rate)).filter((part) => part !== null);
     // An empty chapter has a heading and nothing to add up.
     if (parts.length === 0 && Math.abs(item.total) < 0.005) return null;
     rows.push(['', [t('columns.subtotal'), item.code, item.description].filter(Boolean).join(' '), null, null, null,
       amount(item.total, parts.length ? [{ formula: sumOf(parts.map((part) => part.row)), value: parts.reduce((sum, part) => sum + part.value, 0) }] : [])]);
     return { row: rows.length, value: item.total };
   };
-  const tops = below(null).map(write).filter((part) => part !== null);
+  const tops = below(null).map((item) => write(item)).filter((part) => part !== null);
 
   const totals = estimateTotals(items);
   const line = (label: string, cell: AmountCell) => { rows.push(['', label, null, null, null, cell]); return rows.length; };
@@ -101,18 +107,18 @@ export function estimateSheet(schedule: CostSchedule, items: CostItem[], ctx: Re
   const tail = items.filter((item) => isTail(item) && item.parentId === null && Math.abs(item.total) >= 0.005).sort((a, b) => a.sortOrder - b.sortOrder);
   const markups = tail.filter((item) => !isTax(item));
   const direct = amount(totals.direct, tops.length ? [{ formula: sumOf(tops.map((part) => part.row)), value: tops.reduce((sum, part) => sum + part.value, 0) }] : []);
-  let exclRow: number;
+  let exclRow: number, directRow: number;
   if (markups.length === 0) {
-    exclRow = line(t('totals.totalExclVat'), direct);
+    exclRow = directRow = line(t('totals.totalExclVat'), direct);
   } else {
-    const first = line(t('totals.directCosts'), direct);
+    const first = directRow = line(t('totals.directCosts'), direct);
     let running = totals.direct;
     for (const item of markups) {
       const part = (item.staartPercentage ?? 0) / 100;
       const flat = { formula: `${at(first)}*${part}`, value: totals.direct * part };
       const row = rows.length + 1;
       const cascade = { formula: `SUM(${at(first)}:${at(row - 1)})*${part}`, value: running * part };
-      line(item.description, amount(item.total, part === 0 ? [] : item.staartBasis === 'kostprijs' ? [flat, cascade] : [cascade, flat]));
+      line(markupCaption(item, t, markups), amount(item.total, part === 0 ? [] : item.staartBasis === 'kostprijs' ? [flat, cascade] : [cascade, flat]));
       running += item.total;
     }
     exclRow = line(t('totals.totalExclVat'), amount(totals.excl, [{ formula: `SUM(${at(first)}:${at(rows.length)})`, value: running }]));
@@ -121,7 +127,14 @@ export function estimateSheet(schedule: CostSchedule, items: CostItem[], ctx: Re
     let running = totals.excl;
     for (const item of tail.filter(isTax)) {
       const part = (item.staartPercentage ?? 0) / 100;
-      line(item.description, amount(item.total, [{ formula: `${at(exclRow)}*${part}`, value: totals.excl * part }]));
+      // With two rates each counts over its own items, with their share of the markups.
+      const lowSum = low.reduce((sum, entry) => sum + entry.value, 0), share = totals.direct ? totals.excl / totals.direct : 1;
+      const lowBase = low.length ? sumOf(low.map((entry) => entry.row)) + (directRow === exclRow ? '' : `*${at(exclRow)}/${at(directRow)}`) : '0';
+      const split = item.rowType === 'staart_btw_laag' ? { formula: `${lowBase}*${part}`, value: lowSum * share * part }
+        : { formula: `(${at(exclRow)}-${lowBase})*${part}`, value: (totals.excl - lowSum * share) * part };
+      const percentage = new Intl.NumberFormat(ctx.intlLocale, { maximumFractionDigits: 3 }).format(item.staartPercentage ?? 0);
+      line(isAutomaticTaxCaption(item.description) ? t('totals.vatPct', { pct: percentage }) : item.description,
+        amount(item.total, low.length ? [split] : [{ formula: `${at(exclRow)}*${part}`, value: totals.excl * part }]));
       running += item.total;
     }
     line(t('totals.totalInclVat'), amount(totals.incl, [{ formula: `SUM(${at(exclRow)}:${at(rows.length)})`, value: running }]));

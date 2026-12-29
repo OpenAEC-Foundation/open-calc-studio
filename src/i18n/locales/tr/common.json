@@ -1321,7 +1321,8 @@
         "summary": "İş programı CSV'den okundu. Görevler: {{tasks}}. Bölümler: {{chapters}}, pozlar: {{posts}}. Open Planner Studio'dan gelen bir CSV'de kaynak, saat veya ücret bulunmaz; bunları almak için iş programı dosyasının kendisini (.ifc) açın.",
         "noTasks": "Bu CSV'de görev bulunamadı.",
         "unreadableDurations": "Süresi okunamayan görevler: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Toplam satırları atlandı, çünkü Calc kalemleri kendisi toplar: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Keşfinizin yanında bir asistan: soruları yanıtlar ve önce sizin denetlediğiniz satırlar önerir. Masaüstü uygulamasında kendi yapay zekâ modelinizi bağlayabilirsiniz.",

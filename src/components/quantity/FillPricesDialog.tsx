@@ -3,8 +3,8 @@ import i18next from 'i18next';
 import { useTranslation } from 'react-i18next';
 import Modal from '@/components/common/Modal';
 import { mountDialog } from '@/components/common/mountDialog';
-import { askColumnMapping } from '@/components/backstage/askColumnMapping';
-import { autoDetectMapping } from '@/services/importers';
+import { askTableMapping } from '@/components/backstage/askColumnMapping';
+import { detectCodeMapping } from '@/services/importers/genericTabularImporter';
 import type { TabularData } from '@/services/importers';
 import { downloadWorkbook } from '@/services/export/estimateExcelExporter';
 import { fillWorkbook, PRICE_COLUMNS, type FillResult, type PriceColumn } from '@/services/export/fillWorkbook';
@@ -23,6 +23,8 @@ const STATUS = {
   noPrice: 'fillPrices.status.noPrice',
   otherQuantity: 'fillPrices.status.otherQuantity',
   formulaPrice: 'fillPrices.status.formulaPrice',
+  otherDescription: 'fillPrices.status.otherDescription',
+  otherUnit: 'fillPrices.status.otherUnit',
   notInEstimate: 'quantityUpdate.status.notInEstimate',
   notInFile: 'quantityUpdate.status.notInList',
 } as const;
@@ -95,17 +97,15 @@ export default function FillPricesDialog({ bytes, table, mapping, items, fileNam
 /** Columns → preview → the same file with prices. */
 export async function showFillPrices({ table, fileName, bytes }: PickedTable): Promise<void> {
   const t = i18next.getFixedT(null, 'dialogs');
-  const known: readonly string[] = PRICE_COLUMNS;
-  const guessed = autoDetectMapping(table.headers);
-  const mapping = await askColumnMapping<PriceColumn>(table, {
+  const chosen = await askTableMapping<PriceColumn>(table, {
+    chooseSheet: true,
     fields: PRICE_COLUMNS.map((field) => ({ field, label: field })),
-    // Without a code column the numbering of the file is the code, as in the import.
-    initialMapping: guessed.map((field) => (field === 'nr' && !guessed.includes('code') ? 'code' : known.includes(field) ? field : 'ignore') as PriceColumn),
+    initialMapping: (sheet) => detectCodeMapping(sheet.headers, PRICE_COLUMNS),
     requiredFields: ['description', 'unitPrice'],
     introduction: t('backstage:exportPanel.fillExcelDesc'),
     requiredHint: t('columnMapping.linkFirst', { fields: `${t('columnMapping.fields.description')}, ${t('columnMapping.fields.unitPrice')}` }),
   });
-  if (!mapping) return;
+  if (!chosen) return;
   const { items, schedule } = useAppStore.getState();
-  mountDialog((close) => <FillPricesDialog bytes={bytes} table={table} mapping={mapping} items={variantCalculatedItems(items, schedule)} fileName={fileName} onClose={close} />);
+  mountDialog((close) => <FillPricesDialog bytes={bytes} table={chosen.table} mapping={chosen.mapping} items={variantCalculatedItems(items, schedule)} fileName={fileName} onClose={close} />);
 }
