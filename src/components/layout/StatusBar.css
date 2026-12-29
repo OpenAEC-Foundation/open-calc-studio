@@ -165,6 +165,6 @@
   background: var(--theme-hover);
 }
 .status-zoom-preset.active {
-  color: var(--theme-accent);
+  color: var(--theme-accent-tint);
   font-weight: 600;
 }

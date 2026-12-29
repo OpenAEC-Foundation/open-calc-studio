@@ -1,4 +1,4 @@
-import appIcon from '@/assets/app-icon.svg';
+import appIcon from '@/assets/app-icon-192.png';
 import { CalculationWizard } from '@/components/wizard/CalculationWizard';
 import { useEffect, useMemo, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';

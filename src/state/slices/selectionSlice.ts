@@ -13,6 +13,8 @@ export interface SelectionSlice {
   selectionEnd: number | null;
   isEditing: boolean;
   editValue: string;
+  /** De cel opent leeg in plaats van met zijn waarde (Backspace). */
+  editStartsEmpty: boolean;
   selectOnFocus: boolean;
   cellSelectionStart: CellCoord | null;
   cellSelectionEnd: CellCoord | null;
@@ -34,6 +36,7 @@ export interface SelectionSlice {
   setSelectionRange: (start: number, end: number) => void;
   clearSelection: () => void;
   getSelectedRowIndices: () => number[];
+  /** `initialValue`: de getypte toets, of '' om leeg te beginnen; zonder begint de cel met zijn waarde. */
   startEditing: (initialValue?: string) => void;
   stopEditing: () => void;
   setEditValue: (value: string) => void;
@@ -54,6 +57,7 @@ export const createSelectionSlice: StateCreator<SelectionSlice> = (set, get) => 
   selectionEnd: null,
   isEditing: false,
   editValue: '',
+  editStartsEmpty: false,
   selectOnFocus: false,
   cellSelectionStart: null,
   cellSelectionEnd: null,
@@ -122,7 +126,7 @@ export const createSelectionSlice: StateCreator<SelectionSlice> = (set, get) => 
     return indices;
   },
   startEditing: (initialValue) =>
-    set(() => ({ isEditing: true, editValue: initialValue ?? '', selectOnFocus: !initialValue })),
+    set(() => ({ isEditing: true, editValue: initialValue ?? '', editStartsEmpty: initialValue === '', selectOnFocus: !initialValue })),
   stopEditing: () => set({ isEditing: false }),
   setEditValue: (value) => set({ editValue: value }),
 });

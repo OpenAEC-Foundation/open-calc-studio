@@ -29,13 +29,6 @@ stand van `main` op die datum.
 
 ## Spreadsheets
 
-56. **Het verwijderen van een deelspreadsheet is niet ongedaan te maken.** `removeSubSheet` legt wel een stap
-    vast, maar daarna is er geen editor van dat blad meer om Ctrl+Z in te drukken (zonder open blad gaat Ctrl+Z
-    naar de begroting), en `undoSpreadsheet` vervangt alleen bladen die nog bestaan. Sinds de geschiedenis per
-    blad (punt 55) verbruikt Ctrl+Z in een ander blad die stap niet meer. Open vraag: waar hoort het terugzetten
-    van een verwijderd blad (Ctrl+Z in de begroting, een knop)? Voorstel: het blad op zijn oude plek opnieuw
-    invoegen als het niet meer bestaat. — B
-
 ## Bestanden, import en export
 
 77. **GAEB-Bedarfspositionen (`Provis WithoutTotal`) en alternatieven (`ALNGroupNo`) tellen mee in het totaal**,
@@ -166,11 +159,8 @@ stand van `main` op die datum.
 
 ## Assistent, MCP en extensies
 
-187. **Bestandskoppeling werkt onbetrouwbaar** (`src-tauri/src/lib.rs:262-274`). Op macOS wordt
-     `RunEvent::Opened` genegeerd, dus de app opent leeg. Op Windows/Linux gaat het event één keer af na vaste
-     800 ms, zodat het bij een koude start gemist kan worden. Een tweede dubbelklik start een tweede app-proces.
-     Voorstel: `RunEvent::Opened` afhandelen; de frontend het wachtende pad laten ophalen zodra zijn listener
-     klaar is; een single-instance-plugin gebruiken. — S
+187. **Een tweede dubbelklik start op Windows en Linux een tweede app-proces.** De app die al open is, krijgt het
+     bestand niet. Voorstel: een single-instance-plugin gebruiken, die het pad aan `opened_files.rs` geeft. — S
 
 303. **De losse MCP-server kent de getalnotatie van de app niet.** `set_cell` en `set_cells_batch`
      (`mcp-server/src/index.ts`) lezen getallen nu zoals de app, rekenen formules door en houden de opmaak
@@ -215,10 +205,6 @@ stand van `main` op die datum.
      teksttoetsenbord zodat er een mintoets is. Wat overblijft is het dubbelzinnige geval: precies drie cijfers
      achter het andere teken leest de app volgens de ingestelde getalnotatie, zonder melding. Het toetsenbord op
      iOS is niet op een toestel getest. Voorstel: bij zo'n invoer het gelezen getal tonen vóór het opslaan. — S
-
-213. **Een ingebouwde werkruimte-indeling wist zonder melding verborgen kolommen, rasterweergave en zoom.**
-     `workspaceSlice.ts:22`, `:38-40`. Nagespeeld; mogelijk bewust. Voorstel: `gridView`, `hiddenColumns` en
-     `gridZoom` buiten de ingebouwde indelingen houden. — B
 
 218. **Er is geen gedeelde z-index-schaal, en drie dialogen staan niet in een portal.** ResourcePicker,
      RevisionDialog en PriceUpdateDialog liggen op de laag van de dialogen (`.resource-picker-overlay`, 10000),

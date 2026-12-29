@@ -31,7 +31,9 @@ All keyboard shortcuts in one list. On macOS use Command instead of Ctrl.
 | `Ctrl+Y` or `Ctrl+Shift+Z` | Redo |
 | `Ctrl+C` | Copy the selected rows, or a dragged block of cells as text for Excel |
 | `Ctrl+X` | Cut the selected rows |
-| `Ctrl+V` | Paste the copied or cut rows |
+| `Ctrl+V` | Paste the copied or cut rows, or the copied block of cells |
+| `Ctrl+D` | Fill down: the top selected cell goes to the selected cells below it; with one row selected the value comes from the row above |
+| `Alt+Arrow up` / `Alt+Arrow down` | Move the selected rows up / down within their chapter or item |
 | `Ctrl+Enter` | New calculation line below the current row |
 | `Ctrl+F` | Find and replace (in the Estimate view) |
 | `Ctrl`+mouse wheel | Zoom the grid in or out |
@@ -45,6 +47,7 @@ All keyboard shortcuts in one list. On macOS use Command instead of Ctrl.
 | `Tab` / `Shift+Tab` | Next / previous cell you can change, and start editing |
 | `Enter` or `F2` | Start editing the cell |
 | Any letter or digit | Start typing in the cell |
+| `Backspace` | Empty the cell and start editing it; `Escape` puts the value back |
 | `Delete` | Empty the cell, or this column in all selected rows |
 | `Home` / `End` | First / last column of the row |
 | `Ctrl+Home` / `Ctrl+End` | First / last row |

@@ -40,7 +40,7 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
   background: var(--theme-selection-bg, rgba(59, 130, 246, 0.18));
   color: var(--theme-text);
   font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--theme-accent, #D97706);
+  box-shadow: inset 0 -2px 0 var(--theme-accent, #F08C0A);
 }
 
 .grid-header-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -76,16 +76,16 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
 
 /* Active row (cursor row) — subtle amber overlay preserving row-type color */
 .grid-row.grid-row-active {
-  box-shadow: inset 0 0 0 100px rgba(217, 119, 6, 0.25);
+  box-shadow: inset 0 0 0 100px rgba(240, 140, 10, 0.25);
 }
 
 /* Multi-selected rows */
 .grid-row.grid-row-selected {
-  box-shadow: inset 0 0 0 100px rgba(217, 119, 6, 0.2);
+  box-shadow: inset 0 0 0 100px rgba(240, 140, 10, 0.2);
 }
 
 .grid-row.grid-row-selected:hover {
-  box-shadow: inset 0 0 0 100px rgba(217, 119, 6, 0.3);
+  box-shadow: inset 0 0 0 100px rgba(240, 140, 10, 0.3);
 }
 
 .grid-row.chapter {
@@ -104,7 +104,7 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
   font-style: italic;
 }
 .grid-row.witregel {
-  background: var(--theme-grid-witregel-bg, #fafafa);
+  background: var(--theme-grid-witregel-bg, #FFFFFF);
   font-style: italic;
   color: var(--theme-text-muted, #888);
 }
@@ -126,14 +126,14 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
   top: 0;
   bottom: 0;
   width: 4px;
-  background: #ea580c;
+  background: #FF9F1C;
   pointer-events: none;
   z-index: 2;
 }
 /* Cel-niveau markering (modus 'cell'): alleen de gewijzigde cel kleurt. */
 .grid-cell.changed-cell {
   background-color: rgba(234, 88, 12, 0.20);
-  box-shadow: inset 2px 0 0 #ea580c;
+  box-shadow: inset 2px 0 0 #FF9F1C;
 }
 
 /* ── UI-2 (wpcalc) view overrides ── */
@@ -166,7 +166,7 @@ html.cursor-col-resizing * { cursor: col-resize !important; }
   background: transparent;
 }
 .grid-view-wpcalc .grid-row-active {
-  box-shadow: inset 0 0 0 100px rgba(217, 119, 6, 0.25) !important;
+  box-shadow: inset 0 0 0 100px rgba(240, 140, 10, 0.25) !important;
 }
 
 /* ── CostGrid wrapper for bottom panels ── */
@@ -476,7 +476,7 @@ select.oa-field.hm-select { width: 100%; max-width: 180px; padding-left: 6px; pa
 }
 
 .grid-cell.active {
-  box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(240, 140, 10, 0.6);
 }
 
 .grid-cell.cell-selected {
@@ -493,7 +493,7 @@ select.oa-field.hm-select { width: 100%; max-width: 180px; padding-left: 6px; pa
 .grid-cell.editable-value {
   color: var(--theme-editable-text, #1a4d8f);
   font-weight: 500;
-  background-color: var(--theme-editable-bg, rgba(217, 119, 6, 0.04));
+  background-color: var(--theme-editable-bg, rgba(240, 140, 10, 0.04));
 }
 
 .grid-cell-editor {
@@ -598,7 +598,7 @@ select.grid-cell-editor option {
 }
 
 .grid-collapse-btn:focus-visible {
-  outline: 1px solid var(--theme-accent, #D97706);
+  outline: 1px solid var(--theme-accent, #F08C0A);
   outline-offset: 0;
 }
 
@@ -614,10 +614,29 @@ select.grid-cell-editor option {
 
 .grid-excel-link-icon {
   flex-shrink: 0;
-  color: var(--theme-accent, #D97706);
+  color: var(--theme-accent-tint, var(--theme-accent, #B45309));
   opacity: 0.7;
   margin-right: 2px;
 }
+
+/* Dropped by an order the client agreed to: still there to read, and not to do. */
+.grid-cell.is-dropped { color: var(--oa-text-secondary); }
+.grid-cell.is-dropped.col-description { text-decoration: line-through; }
+.grid-extra-work {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 18px;
+  margin-inline-end: 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--oa-accent-text);
+  cursor: pointer;
+}
+.grid-extra-work:hover { color: var(--oa-text); }
+.grid-extra-work:focus-visible { outline: 2px solid var(--oa-focus); outline-offset: -2px; }
 
 .grid-empty-state {
   display: flex;
@@ -930,7 +949,7 @@ th.split-col-unit { text-align: center; }
 }
 .grid-row:hover .grid-row-drag-handle::after {
   opacity: 0.85;
-  color: var(--theme-accent, #D97706);
+  color: var(--theme-accent-tint, var(--theme-accent, #B45309));
 }
 .grid-row-drag-handle:hover {
   background: var(--theme-hover, rgba(0, 0, 0, 0.06));
@@ -952,13 +971,13 @@ th.split-col-unit { text-align: center; }
   opacity: 0.6;
 }
 .grid-row.drop-before {
-  box-shadow: inset 0 2px 0 0 #D97706;
+  box-shadow: inset 0 2px 0 0 #F08C0A;
 }
 .grid-row.drop-after {
-  box-shadow: inset 0 -2px 0 0 #D97706;
+  box-shadow: inset 0 -2px 0 0 #F08C0A;
 }
 .grid-row.drop-inside {
-  outline: 2px solid #D97706;
+  outline: 2px solid #F08C0A;
   outline-offset: -2px;
 }
 
@@ -973,7 +992,7 @@ th.split-col-unit { text-align: center; }
   user-select: none;
 }
 .grid-row-drag-handle:hover .grid-row-collapse-left {
-  color: var(--theme-accent, #d97706);
+  color: var(--theme-accent-tint, var(--theme-accent, #B45309));
   opacity: 1;
 }
 .grid-row-drag-handle:has(.grid-row-collapse-left)::after {
@@ -1052,7 +1071,7 @@ th.split-col-unit { text-align: center; }
   border: 1px solid var(--theme-border);
   border-radius: 3px;
   background: var(--theme-surface, transparent);
-  color: var(--theme-accent);
+  color: var(--theme-accent-tint);
   font: inherit;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -1061,6 +1080,27 @@ th.split-col-unit { text-align: center; }
 }
 .measurement-expr:hover,
 .measurement-expr:focus-visible { border-color: var(--theme-accent); }
+/* Bron van een regel (#161): PDF, IFC of een cel. Klikken opent de bron. */
+.measurement-source {
+  flex: none;
+  height: 18px;
+  padding: 0 4px;
+  border: 1px solid var(--theme-border);
+  border-radius: 3px;
+  background: var(--theme-surface, transparent);
+  color: var(--theme-accent-tint);
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.measurement-source:hover,
+.measurement-source:focus-visible { border-color: var(--theme-accent); }
+.measurement-source-missing { color: var(--theme-text-secondary); }
+/* Het gekoppelde vak: het getal komt uit de bron, typen kan pas na "Koppeling weghalen". */
+.measurement-linked { padding: 0 4px; color: var(--theme-text-secondary); cursor: default; }
+/* Gekozen regels (#161, Ctrl+klik of Shift+klik), zoals gekozen rijen in het grid. */
+.measurement-row.measurement-row-chosen { box-shadow: inset 0 0 0 100px rgba(240, 140, 10, 0.2); }
 /* Zelfde formule als de regel erboven: alleen het ƒ-teken. */
 .measurement-expr-cont { flex: none; border-color: transparent; background: transparent; color: var(--theme-text-secondary); }
 .measurement-desc > .measurement-expr-input { flex: 0 1 60%; font-variant-numeric: tabular-nums; }
@@ -1090,7 +1130,7 @@ th.split-col-unit { text-align: center; }
 .measurement-shape[aria-expanded="true"],
 .measurement-shape-set,
 .measurement-shape-warn { opacity: 1; }
-.measurement-shape-set { color: var(--theme-accent); }
+.measurement-shape-set { color: var(--theme-accent-tint); }
 .measurement-shape:hover,
 .measurement-shape:focus-visible { border-color: var(--theme-accent); outline: none; }
 .measurement-unused { opacity: 0.35; }
@@ -1129,7 +1169,7 @@ th.split-col-unit { text-align: center; }
 }
 .measurement-shape-option:hover,
 .measurement-shape-option:focus { outline: none; background: var(--theme-hover); }
-.measurement-shape-current { font-weight: 600; color: var(--theme-accent); }
+.measurement-shape-current { font-weight: 600; color: var(--theme-accent-tint); }
 .measurement-shape-option svg { grid-area: icon; }
 /* Toeslagregel (#198): een % in plaats van een vormicoon, met een lijn erboven in de lijst. */
 .measurement-shape-percent { flex: none; width: 14px; text-align: center; font-weight: 600; font-size: 12px; line-height: 14px; }
@@ -1140,7 +1180,7 @@ th.split-col-unit { text-align: center; }
 .measurement-percent,
 .measurement-percent > .measurement-input,
 .measurement-shape .measurement-shape-percent {
-  color: color-mix(in srgb, var(--oa-brand-signal-orange, #ea580c) 72%, var(--theme-text));
+  color: color-mix(in srgb, var(--oa-brand-signal-orange, #92400E) 72%, var(--theme-text));
   font-weight: 600;
 }
 .measurement-surcharge-base {
@@ -1184,7 +1224,7 @@ th.split-col-unit { text-align: center; }
 .measurement-delete:focus-visible { opacity: 1; }
 .measurement-add { padding: 2px 6px; }
 .measurement-delete:hover,
-.measurement-add:hover { color: var(--theme-accent); }
+.measurement-add:hover { color: var(--theme-accent-tint); }
 /* Eigen kolommen (#139): de + in de kopregel en de kop met de naam (klikken = hernoemen). */
 .measurement-add-column-cell { display: flex; align-items: center; justify-content: center; }
 .measurement-add-column,
@@ -1205,7 +1245,7 @@ th.split-col-unit { text-align: center; }
   line-height: 1;
 }
 .measurement-add-column:hover:not(:disabled),
-.measurement-column-remove:hover { color: var(--theme-accent); background: var(--theme-hover, transparent); }
+.measurement-column-remove:hover { color: var(--theme-accent-tint); background: var(--theme-hover, transparent); }
 .measurement-add-column:disabled { opacity: 0.3; cursor: default; }
 /* Een eigen kolom staat los van de kolom ervoor: een dun lijntje links en wat lucht, van kop tot onderste regel. */
 .measurement-column-cell {
@@ -1234,7 +1274,7 @@ th.split-col-unit { text-align: center; }
   font-weight: inherit;
   border-radius: 0 3px 3px 0;
 }
-.measurement-column-head:hover { color: var(--theme-accent); background: var(--theme-hover, transparent); }
+.measurement-column-head:hover { color: var(--theme-accent-tint); background: var(--theme-hover, transparent); }
 .measurement-column-edit { display: flex; align-items: center; gap: 2px; min-width: 0; padding-left: 3px; }
 /* Tijdens het typen: een zichtbaar vak, tekst links. */
 .measurement-column-edit > .measurement-input {
@@ -1307,7 +1347,7 @@ th.split-col-unit { text-align: center; }
   cursor: pointer;
 }
 .measurement-toggle:hover,
-.measurement-toggle:focus-visible { color: var(--theme-accent); }
+.measurement-toggle:focus-visible { color: var(--theme-accent-tint); }
 .measurement-summary { color: var(--theme-text-secondary); }
 
 /* Variant assignment stays inside the scrollable context menu. */
@@ -1318,8 +1358,10 @@ th.split-col-unit { text-align: center; }
 .grid-total-amount { overflow: hidden; text-overflow: ellipsis; min-width: 0; margin-left: auto; }
 .grid-total-details { box-sizing: border-box; position: sticky; left: 0; width: min(440px, calc(100vw - 32px)); max-width: 100%; padding: 8px 12px; font-size: 12px; background: var(--theme-content-bg); border-bottom: 1px solid var(--theme-grid-cell-border); }
 .grid-total-detail { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; }
+.grid-total-gap { height: 8px; }
+.grid-total-detail[data-total="after"] { border-top: 1px solid var(--theme-text); }
 .grid-total-detail > :last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.grid-total-detail button { border: 0; padding: 0; background: none; font: inherit; color: var(--theme-accent); text-decoration: underline; cursor: pointer; }
+.grid-total-detail button { border: 0; padding: 0; background: none; font: inherit; color: var(--theme-accent-tint); text-decoration: underline; cursor: pointer; }
 
 .grid-totals { position: sticky; bottom: 0; z-index: 15; background: var(--theme-content-bg); }
 .grid-totals > .grid-total-row { position: static; }

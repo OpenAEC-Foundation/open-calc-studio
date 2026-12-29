@@ -16,6 +16,7 @@
       "ignore": "— ignoră —",
       "code": "Cod",
       "nr": "Nr.",
+      "note": "Notă",
       "description": "Descriere",
       "unit": "Unitate",
       "quantity": "Cantitate",
@@ -121,6 +122,27 @@
     },
     "plannerTitle": "Importat din Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Verificare fișier BC3",
+    "chapters": "Capitole",
+    "posts": "Articole",
+    "resources": "Linii de resurse",
+    "measurementLines": "Linii de măsurătoare",
+    "indirect": "Costuri indirecte",
+    "fileAmount": "În fișier",
+    "calculatedAmount": "Calculat",
+    "difference": "Diferență",
+    "basis": "Sume în {{currency}}, fără adaosuri și taxe. O liniuță: fișierul nu dă o sumă sau nu este comparabilă.",
+    "indirectNote": "Costurile indirecte de {{percent}}% au fost adăugate ca linie la fiecare articol. Sumele articolelor din fișier nu le includ, deci se compară doar capitolele.",
+    "warnings": "Observații ({{n}})",
+    "onlyDifferences": "Arată doar diferențele ({{n}})",
+    "row": "Capitol sau articol",
+    "noDifferences": "Nicio diferență.",
+    "previous": "Înapoi",
+    "next": "Înainte",
+    "page": "Pagina {{page}} din {{total}}",
+    "import": "Importă"
+  },
   "costRecipe": {
     "title": "Rețetă de cost",
     "recipes": "Rețete",
@@ -149,5 +171,20 @@
     "insertVariants": "Plasare variante ca variante de deviz",
     "undoInsert": "Rețetă de cost: {{name}}",
     "undoInsertVariants": "Rețetă de cost: {{name}}, variante: {{count}}"
+  },
+  "saveRecipe": {
+    "title": "Salvează ca rețetă",
+    "now": "Acum, la {{quantity}}",
+    "inRecipe": "În rețetă",
+    "follows": "Se ajustează",
+    "fixed": "Fix",
+    "frozen": "Aceste linii procentuale se salvează ca sumă, nu ca procent: {{names}}.",
+    "noQuantity": "Acest articol nu are cantitate. Introduceți-o mai întâi; rețeta are nevoie de ea pentru cantitatea pe unitate.",
+    "unknownUnit": "O rețetă nu cunoaște această unitate: {{units}}. Alegeți mai întâi o unitate din listă.",
+    "saved": "Salvată la Rețete proprii. Inserați-o cu Rețetă de cost.",
+    "ratio": "{{quantity}} per {{unit}}",
+    "noLines": "Acest articol nu are linii sau preț de salvat.",
+    "notStored": "Nesalvată: acest browser nu poate păstra rețeta.",
+    "replaces": "Există deja o rețetă proprie cu acest nume. Salvarea o înlocuiește."
   }
 }

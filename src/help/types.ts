@@ -8,6 +8,7 @@
 export type HelpSectionId =
   | 'start'
   | 'estimate'
+  | 'execution'
   | 'files'
   | 'reports'
   | 'models'

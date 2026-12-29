@@ -40,6 +40,8 @@ fn view_title(request: &ReportRequest) -> &str {
         "inschrijfstaat" => request.lbl("views.inschrijfstaat", "Inschrijfstaat"),
         "nacalculatie" => request.lbl("views.nacalculatie", "Nacalculatie"),
         "afmetingenstaat" => request.lbl("views.afmetingenstaat", "Afmetingenstaat"),
+        "standvanhetwerk" => request.lbl("views.standvanhetwerk", "Stand van het werk"),
+        "termijnstaat" => request.lbl("views.termijnstaat", "Termijnstaat"),
         // bouw1/ibis lopen via de Typst-sjablonen (zie generate_bytes) en
         // komen hier in de praktijk niet langs.
         "bouw1" => request.lbl("views.bouw1", "Bouw 1 begroting"),
@@ -775,6 +777,26 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
         return doc.build_to_bytes(flowables).map_err(|e| e.to_string());
     }
 
+    // Stand van het werk (#142): eigen tabel met de voortgang per post, in de
+    // rustige opmaak van een document voor de opdrachtgever; de staart van de
+    // begroting hoort er niet onder.
+    if request.report_view == "standvanhetwerk" {
+        super::progress::push_flowables(request, &mut flowables, content_width_mm, TableStyleConfig {
+            header_background: Some(Color::rgb(244, 244, 245)),
+            header_text_color: Color::rgb(54, 54, 62),
+            grid_color: Color::rgb(231, 229, 228),
+            grid_width: Pt(0.0),
+            row_backgrounds: vec![None],
+            cell_padding: Padding::new(Pt(1.5), Pt(3.0), Pt(1.5), Pt(3.0)),
+            font_name: "LiberationSans".to_string(),
+            header_font_name: "LiberationSans-Bold".to_string(),
+            font_size: Pt(7.5),
+            header_font_size: Pt(7.0),
+            header_rule: true,
+        });
+        return doc.build_to_bytes(flowables).map_err(|e| e.to_string());
+    }
+
     // Spaanse projectdocumenten (#161): de app levert de rijen, in dezelfde
     // interne opmaak als de afmetingenstaat; geen staart of totaalregel.
     if let Some(project_document) = &request.project_document {
@@ -789,6 +811,25 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
             header_font_name: "LiberationSans-Bold".to_string(),
             font_size: Pt(7.5),
             header_font_size: Pt(7.0),
+            header_rule: true,
+        });
+        return doc.build_to_bytes(flowables).map_err(|e| e.to_string());
+    }
+
+    // Termijnstaat (#142): een korte opstelling van de waarde van het werk naar
+    // het te betalen bedrag, in dezelfde rustige opmaak.
+    if request.report_view == "termijnstaat" {
+        super::certificate::push_flowables(request, &mut flowables, content_width_mm, TableStyleConfig {
+            header_background: Some(Color::rgb(244, 244, 245)),
+            header_text_color: Color::rgb(54, 54, 62),
+            grid_color: Color::rgb(231, 229, 228),
+            grid_width: Pt(0.0),
+            row_backgrounds: vec![None],
+            cell_padding: Padding::new(Pt(2.5), Pt(3.0), Pt(2.5), Pt(3.0)),
+            font_name: "LiberationSans".to_string(),
+            header_font_name: "LiberationSans-Bold".to_string(),
+            font_size: Pt(9.0),
+            header_font_size: Pt(7.5),
             header_rule: true,
         });
         return doc.build_to_bytes(flowables).map_err(|e| e.to_string());
@@ -1098,6 +1139,27 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
                     font_size: Pt(9.0),
                     leading: Pt(12.0),
                     bold: true,
+                    ..Default::default()
+                },
+            )));
+        }
+    }
+
+    // Meer- en minderwerk met akkoord, onder het totaal van de begroting (#46).
+    if show_staart || has_total_col {
+        // Met opslagen staat de aanneemsom er al boven, anders de som van de getoonde regels.
+        let change_lines = if show_staart { request.contract_change_lines() } else { request.contract_change_lines_after(shown_total(&filtered)) };
+        for (index, (label, amount, strong)) in change_lines.into_iter().enumerate() {
+            if index == 0 {
+                flowables.push(Box::new(Spacer::from_mm(3.0)));
+            }
+            flowables.push(Box::new(Paragraph::new(
+                &format!("{}: {}", crate::reports::literal(&label), nf.currency(amount)),
+                ParagraphStyle {
+                    font_size: Pt(if strong { 9.0 } else { 8.0 }),
+                    leading: Pt(if strong { 12.0 } else { 11.0 }),
+                    bold: strong,
+                    space_after: Pt(1.0),
                     ..Default::default()
                 },
             )));

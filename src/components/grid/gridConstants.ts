@@ -253,6 +253,32 @@ export function getColumnWidth(
   return columnWidths[columnWidthKey(gridView, col.key)] ?? col.width;
 }
 
+/** How much wider than its own width a column may grow to fill the pane; the description has no limit. */
+const MAX_COLUMN_GROWTH = 0.6;
+
+/**
+ * What each column gets on top of its own width, so the grid fills the pane on
+ * a large screen. Every column shares in proportion to its width; past the
+ * limit, the rest goes to the description. A width set by hand stands.
+ */
+export function columnFill(
+  columns: Pick<GridColumn, 'key' | 'width'>[],
+  widths: number[],
+  columnWidths: Record<string, number>,
+  gridView: string,
+  available: number,
+): number[] {
+  const free = Math.max(0, Math.floor(available) - widths.reduce((sum, width) => sum + width, 0));
+  const grows = columns.map((col, i) => widths[i] > 0 && columnWidths[columnWidthKey(gridView, col.key)] === undefined);
+  const growing = widths.reduce((sum, width, i) => sum + (grows[i] ? width : 0), 0);
+  if (free === 0 || growing === 0) return widths.map(() => 0);
+  const growth = Math.min(free / growing, MAX_COLUMN_GROWTH);
+  const fill = widths.map((width, i) => (grows[i] ? Math.floor(width * growth) : 0));
+  const description = columns.findIndex((col) => col.key === 'description');
+  if (grows[description]) fill[description] += free - fill.reduce((sum, extra) => sum + extra, 0);
+  return fill;
+}
+
 export const COST_UNITS = ['st', 'm', 'm²', 'm³', 'kg', 'ton', 'uur', 'dgn', 'km', 'keer', 'ls', 'week', 'mnd', 'post', '%', 'pm'] as const;
 
 /** Check if a column is editable for a given rowType */

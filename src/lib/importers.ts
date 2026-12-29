@@ -61,8 +61,8 @@ export async function importBudget(data: ArrayBuffer, fileName: string): Promise
       return { ...(await import('../services/importers/wpcalcImporter')).importWpCalcFile(data), format: 'wpcalc' };
     }
     case 'csv': case 'xlsx': {
-      const { decodeCsvText, parseCsv, parseXlsxTabular, autoDetectMapping, buildFromMapping } = await import('../services/importers/genericTabularImporter');
-      const table = extension === 'csv' ? parseCsv(decodeCsvText(data), fileName) : parseXlsxTabular(data, fileName);
+      const { decodeCsvText, parseCsv, autoDetectMapping, buildFromMapping } = await import('../services/importers/genericTabularImporter');
+      const table = extension === 'csv' ? parseCsv(decodeCsvText(data), fileName) : (await import('../services/importers/workbookReader')).parseXlsxTabular(data, fileName);
       // Een CSV uit Open Planner Studio heeft een vaste indeling (#155).
       const { isPlannerCsv, importPlannerCsv } = await import('../services/importers/plannerCsvImporter');
       if (isPlannerCsv(table.headers)) return importPlannerCsv(table);

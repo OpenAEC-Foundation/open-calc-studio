@@ -2,6 +2,7 @@ import { toHostCoords } from '@/lib/hostRoot';
 import React, { useCallback, useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
+import { toSavePath } from '@/services/file/desktopFiles';
 import type { DocumentTab } from '@/types/costModel';
 import { useFileOperations } from '@/hooks/useFileOperations';
 import { showUnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
@@ -119,7 +120,7 @@ export const FileTabBar: React.FC = () => {
         const dir = await join(await appDataDir(), 'temp', String(Date.now()));
         await mkdir(dir, { recursive: true });
         // On Linux the file scope does not let a name start with a dot.
-        filePath = await join(dir, `${(doc.fileName || 'begroting').replace(/[\\/:*?"<>|]+|^\./g, '_')}.ifcCalc`);
+        filePath = await join(dir, `${(doc.fileName || 'begroting').replace(/[\\/:*?"<>|]+|^\./g, '_')}${/\.[^.]+$/.exec(toSavePath(doc))![0]}`);
         const store = useAppStore.getState();
         const { serializeProject } = await import('@/services/file/fileService');
         const active = doc.id === store.activeDocumentId;
