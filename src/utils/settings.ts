@@ -22,6 +22,11 @@ export interface AppSettings {
   currency: string;
   autoSave: boolean;
   autoSaveInterval: number;
+  /**
+   * The built-in extension Prompt & Estimate (#307): the assistant and everything that
+   * belongs to it. Off by default; while it is off nothing of it shows in the app.
+   */
+  assistantEnabled: boolean;
   /** De ronde chatknop rechtsonder, standaard uit. Uit = alleen nog via de werkplek "Prompt & Begroot". */
   showChatBubble: boolean;
   recentFiles: string[];
@@ -74,6 +79,7 @@ export const defaultSettings: AppSettings = {
   currency: 'EUR',
   autoSave: false,
   autoSaveInterval: 300000,
+  assistantEnabled: false,
   showChatBubble: false,
   showSumBar: false,
   recentFiles: [],

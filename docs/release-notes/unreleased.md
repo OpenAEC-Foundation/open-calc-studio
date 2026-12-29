@@ -4,6 +4,10 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ## Nog niet uitgebracht
 
+- **Prompt & Begroot staat standaard uit** (#307): de assistent is een ingebouwde
+  extensie geworden. Zolang hij uit staat, zie je hem nergens. Gebruikte je hem al,
+  zet hem dan één keer aan bij **Bestand › Extensies › Prompt & Begroot**. Op een
+  telefoon en binnen een andere website is hij er niet meer.
 - **Eigen AI-model voor de assistent**: bij **Voorkeuren › AI-model** koppel je
   in het bureaubladprogramma Claude, OpenAI, een lokaal model (Ollama) of een
   ander adres in OpenAI-formaat, met een knop om de verbinding te testen. De

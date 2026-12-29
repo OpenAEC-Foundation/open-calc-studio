@@ -78,7 +78,7 @@ Het eerste tabblad, **Bestand**, opent het bestandsmenu: **Nieuw**, **Openen**, 
 
 #### Werkruimtenavigatie
 
-Met de kolom links wissel je tussen weergaven van dezelfde begroting. Onder **Begroten** staan **Begroting** (het grid), **Uren & opslagen**, **Rapporten**, **Controlecentrum**, **Uitvoering**, **Begeleid begroten** en **Prompt & Begroot**. Onder **Tekeningen & gegevens** staan **PDF & metingen**, **3D & hoeveelheden**, **Rekenbladen** en **IFC-gegevens**. **Projecten & bestanden** bovenaan opent het startpaneel met nieuw, openen, de voorbeeldbegroting en recente bestanden. Met **Menu inklappen** onderaan wordt de kolom smal, met alleen icoontjes.
+Met de kolom links wissel je tussen weergaven van dezelfde begroting. Onder **Begroten** staan **Begroting** (het grid), **Uren & opslagen**, **Rapporten**, **Controlecentrum**, **Uitvoering** en **Begeleid begroten**. Onder **Tekeningen & gegevens** staan **PDF & metingen**, **3D & hoeveelheden**, **Rekenbladen** en **IFC-gegevens**. **Projecten & bestanden** bovenaan opent het startpaneel met nieuw, openen, de voorbeeldbegroting en recente bestanden. Met **Menu inklappen** onderaan wordt de kolom smal, met alleen icoontjes.
 
 #### Het begrotingsgrid
 
@@ -1483,10 +1483,19 @@ Rechtsboven in het Controlecentrum staan ook **Prijsupdates beoordelen**, om een
 
 Deze pagina is voor als je de assistent iets wilt vragen over de geopende begroting, of hem regels wilt laten voorstellen die je eerst controleert voordat ze erin komen.
 
+### De assistent aanzetten
+
+De assistent staat standaard uit. Je ziet hem dan nergens in het programma.
+
+1. Open **Bestand › Extensies**.
+2. Zet **Prompt & Begroot** aan. Het programma onthoudt dat op deze computer.
+
+Zet je hem weer uit, dan verdwijnt hij van het scherm. Je gekoppelde AI-model blijft bewaard. Op een telefoon, en in een begroting die binnen een andere website open staat, is hij er niet.
+
 ### Waar je hem vindt
 
-- De chatknop rechtsonder opent de **OpenAEC calculatieassistent** als paneel over je werk. Die knop kun je uitzetten onder **Voorkeuren › Uiterlijk**.
 - **Prompt & Begroot** in de navigatie links zet de assistent links en de begroting rechts, zodat je het effect van elke wijziging meteen ziet.
+- De chatknop rechtsonder opent de **OpenAEC calculatieassistent** als paneel over je werk. Die knop zet je aan onder **Voorkeuren › Uiterlijk**.
 
 De assistent werkt altijd in de begroting die open staat. Met **Gesprek wissen** (de prullenbak bovenaan) begin je een nieuw gesprek.
 
@@ -1541,7 +1550,7 @@ Deze pagina is voor als je een scherm niet kunt vinden, het programma wilt inric
 Met de kolom links ga je naar elke hoofdweergave van de geopende begroting.
 
 - **Projecten & bestanden** bovenaan toont je recente bestanden; hier begin of open je een begroting.
-- Onder **Begroten**, in de volgorde van het werk: **Begroting** (de begroting zelf), **Uren & opslagen**, **Rapporten**, **Controlecentrum** en **Uitvoering**, en daarna **Begeleid begroten** en **Prompt & Begroot**, twee manieren om een begroting op te zetten.
+- Onder **Begroten**, in de volgorde van het werk: **Begroting** (de begroting zelf), **Uren & opslagen**, **Rapporten**, **Controlecentrum** en **Uitvoering**, en daarna **Begeleid begroten**, een manier om een begroting stap voor stap op te zetten. Zet je de extensie **Prompt & Begroot** aan, dan staat die eronder (zie [De calculatieassistent](#de-calculatieassistent)).
 - Onder **Tekeningen & gegevens**: **PDF & metingen**, **3D & hoeveelheden**, **Rekenbladen** en **IFC-gegevens**.
 - Onderaan: **Voorkeuren**, en **Menu inklappen** om de kolom tot icoontjes te verkleinen als je ruimte nodig hebt. In een smal venster staan er alleen icoontjes.
 
@@ -1601,14 +1610,14 @@ Open **Voorkeuren** onderaan de navigatie links, via **Bestand › Voorkeuren**,
 **Uiterlijk**
 
 - **Thema**: **Systeem** volgt de licht- of donkerinstelling van je computer. Je kunt ook kiezen voor **Licht**, **Donker**, **Blueprint**, **Hoog contrast donker** of **Hoog contrast licht**.
-- **Chatknop rechtsonder tonen**: zet dit uit als je de assistent niet gebruikt. Hij blijft bereikbaar via **Prompt & Begroot** (zie [De calculatieassistent](#de-calculatieassistent)).
+- **Chatknop rechtsonder tonen**: een knop die de assistent over je werk heen opent. Je ziet deze keuze alleen als **Prompt & Begroot** aan staat onder **Bestand › Extensies** (zie [De calculatieassistent](#de-calculatieassistent)).
 
 **Bedrijf**
 
 - Je eigen bedrijf: naam, adres, postcode, plaats, telefoon en e-mail. Elke nieuwe begroting start met deze gegevens. Rapporten en uitwisselbestanden, zoals een GAEB-aanbieding, gebruiken ze.
 - **Wijzigingen in Projectgegevens onthouden voor nieuwe begrotingen** (staat standaard aan): pas je je bedrijf aan in een begroting, dan wordt dat ook het bedrijf hier. Zet het uit als je soms een begroting maakt voor een ander bedrijf.
 
-**AI-model**
+**AI-model** (alleen als **Prompt & Begroot** aan staat)
 
 - Koppel Claude, OpenAI of een lokaal model aan de assistent, in het bureaubladprogramma (zie [De calculatieassistent](#de-calculatieassistent)).
 

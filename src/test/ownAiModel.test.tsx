@@ -31,7 +31,7 @@ const callsOf = (command: string) => invoke.mock.calls.filter(call => call[0] ==
 beforeEach(async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   await changeLanguage('en');
-  useAppStore.setState({ ...initial, chats: {}, accountsUser: null }, true);
+  useAppStore.setState({ ...initial, chats: {}, accountsUser: null, settings: { ...initial.settings, assistantEnabled: true } }, true);
   useAppStore.getState().addDocument({ id: 'doc', items: createDefaultItems() });
   Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: vi.fn() });
   answers = { ai_model_has_key: () => false, ai_model_ask: () => ({ text: 'OK', truncated: false }) };

@@ -6,6 +6,7 @@ import { PdfViewer } from '@/components/viewers/PdfViewer';
 import { SubSheetTabBar } from '@/components/grid/SubSheetTabBar';
 import { ResourcePicker } from '@/components/library/ResourcePicker';
 import { useAppStore } from '@/state/appStore';
+import { defaultSettings } from '@/utils/settings';
 import { createDefaultItems } from '@/data/defaultBudget';
 import { createDefaultOfferte } from '@/state/slices/offerteSlice';
 import { getBuiltInTemplates } from '@/services/offerte/templateService';
@@ -25,7 +26,7 @@ function button(name: string) {
 
 beforeEach(async () => {
   await changeLanguage('en');
-  useAppStore.setState({ documents: [], activeDocumentId: '', subSheets: [], resourceLibrary: [], resourcePickerOpen: false });
+  useAppStore.setState({ documents: [], activeDocumentId: '', subSheets: [], resourceLibrary: [], resourcePickerOpen: false, settings: { ...defaultSettings, assistantEnabled: true } });
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({ setTransform: vi.fn(), clearRect: vi.fn() } as unknown as CanvasRenderingContext2D);
 });
 afterEach(async () => { if (root) await act(async () => root!.unmount()); root = undefined; container?.remove(); vi.restoreAllMocks(); });

@@ -22,14 +22,14 @@ Open **Voorkeuren** onderaan de navigatie links, via **Bestand › Voorkeuren**,
 **Uiterlijk**
 
 - **Thema**: **Systeem** volgt de licht- of donkerinstelling van je computer. Je kunt ook kiezen voor **Licht**, **Donker**, **Blueprint**, **Hoog contrast donker** of **Hoog contrast licht**.
-- **Chatknop rechtsonder tonen**: zet dit uit als je de assistent niet gebruikt. Hij blijft bereikbaar via **Prompt & Begroot** (zie [De calculatieassistent](help:assistant)).
+- **Chatknop rechtsonder tonen**: een knop die de assistent over je werk heen opent. Je ziet deze keuze alleen als **Prompt & Begroot** aan staat onder **Bestand › Extensies** (zie [De calculatieassistent](help:assistant)).
 
 **Bedrijf**
 
 - Je eigen bedrijf: naam, adres, postcode, plaats, telefoon en e-mail. Elke nieuwe begroting start met deze gegevens. Rapporten en uitwisselbestanden, zoals een GAEB-aanbieding, gebruiken ze.
 - **Wijzigingen in Projectgegevens onthouden voor nieuwe begrotingen** (staat standaard aan): pas je je bedrijf aan in een begroting, dan wordt dat ook het bedrijf hier. Zet het uit als je soms een begroting maakt voor een ander bedrijf.
 
-**AI-model**
+**AI-model** (alleen als **Prompt & Begroot** aan staat)
 
 - Koppel Claude, OpenAI of een lokaal model aan de assistent, in het bureaubladprogramma (zie [De calculatieassistent](help:assistant)).
 

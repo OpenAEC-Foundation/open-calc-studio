@@ -37,7 +37,8 @@ The same workspace opens catalogue-price updates and source-revision comparisons
 
 ### Prompt & Estimate
 
-Choose **Prompt & Estimate** to keep the estimating assistant beside the grid.
+Off by default: switch it on under **File › Extensions**. **Prompt & Estimate** then
+keeps the estimating assistant beside the grid.
 Review a financial proposal before applying it. Free questions need an AI model of
 your own, set in the desktop app under **Preferences › AI model**. The screenshot shows the interface without sending a prompt.
 

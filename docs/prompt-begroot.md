@@ -1,6 +1,7 @@
 # Prompt & Begroot
 
-Open een begroting en kies onderaan **Prompt & Begroot**. Links staat de
+Prompt & Begroot staat standaard uit. Zet het aan bij **Bestand › Extensies**,
+open een begroting en kies links **Prompt & Begroot**. Links staat de
 calculatieassistent, rechts de gewone bewerkbare begroting. De assistent krijgt
 de actuele posten, aantallen, tarieven en totalen mee als context.
 

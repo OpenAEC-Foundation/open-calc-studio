@@ -2,15 +2,24 @@
 title: The estimating assistant
 section: review
 order: 20
-keywords: assistant, chat, ai, ask a question, prompt, proposal, apply, undo, artificial intelligence, claude, openai, chatgpt, ollama, local model, api key
+keywords: switch on, extension, assistant, chat, ai, ask a question, prompt, proposal, apply, undo, artificial intelligence, claude, openai, chatgpt, ollama, local model, api key
 ---
 
 Use this page when you want to ask the assistant about the open estimate, or have it propose new estimate lines that you check before they go in.
 
+## Switching the assistant on
+
+The assistant is off by default, and then shows nowhere in the program.
+
+1. Open **File › Extensions**.
+2. Switch on **Prompt & Estimate**. The program remembers this on this computer.
+
+Switch it off again and it disappears from the screen. The AI model you connected is kept. It is not available on a phone, or in an estimate that is open inside another website.
+
 ## Where you find it
 
-- The chat button at the bottom right opens the **OpenAEC estimating assistant** as a panel over your work. You can hide that button under **Preferences › Appearance**.
 - **Prompt & Estimate** in the navigation on the left puts the assistant on the left and the estimate on the right, so you can watch the effect of every change.
+- The chat button at the bottom right opens the **OpenAEC estimating assistant** as a panel over your work. You switch that button on under **Preferences › Appearance**.
 
 The assistant always works in the estimate that is open. **Clear conversation** (the bin at the top) starts a new conversation.
 

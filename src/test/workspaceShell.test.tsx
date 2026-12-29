@@ -3,6 +3,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { changeLanguage } from '@/i18n/config';
 import { useAppStore } from '@/state/appStore';
+import { defaultSettings } from '@/utils/settings';
 import { WorkspaceNavigation } from '@/components/layout/WorkspaceNavigation';
 import { WorkspaceHeader } from '@/components/layout/WorkspaceHeader';
 import { SubSheetTabBar } from '@/components/grid/SubSheetTabBar';
@@ -23,7 +24,7 @@ async function click(name: string) { await act(async () => button(name).click())
 beforeEach(async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   await changeLanguage('en');
-  useAppStore.setState({ documents: [], activeDocumentId: '', subSheets: [], activeSubSheetId: null, activeContentTab: 'grid' });
+  useAppStore.setState({ documents: [], activeDocumentId: '', subSheets: [], activeSubSheetId: null, activeContentTab: 'grid', settings: { ...defaultSettings } });
   useAppStore.getState().addDocument({ id: 'workspace-test', fileName: 'Test estimate', items: createDefaultItems(), schedule: { ...createDefaultSchedule(), projectName: 'Office renovation', projectNumber: 'P-42' } });
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
   saveFile.mockClear();
@@ -47,6 +48,7 @@ describe('desktop workspace navigation', () => {
     expect(button('Spreadsheets')).toHaveAttribute('aria-current', 'page');
   });
   it('opens the assistant, drawing and reporting workspaces on the same document', async () => {
+    useAppStore.getState().updateSettings({ assistantEnabled: true });
     await renderShell();
     for (const [label, tab] of [['Prompt & Estimate', 'promptBudget'], ['PDF & measurements', 'pdf'], ['3D & quantities', 'viewer3d'], ['Reports', 'rapport']]) {
       await click(label);

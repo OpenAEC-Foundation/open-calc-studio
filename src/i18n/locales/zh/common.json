@@ -1346,6 +1346,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "估算旁的助手：回答问题，并提出由您先核对的条目。在桌面应用中，您可以连接自己的 AI 模型。",
       "builtin-bc3-importer": "导入西班牙 FIEBDC-3 预算和价格手册（.bc3）：章节、带计量的清单项，以及人工、机械和材料组价。",
       "builtin-onlv-importer": "导入奥地利 ÖNORM A 2063 工程量清单（.onlv），包括分组、清单项、工程量和人工/其他价格，以及标准文本目录（.onlb）。",
       "builtin-bascalc-importer": "从 BasCalc/BasData Excel 文件（.xls、.xlsx）导入预算，包括直接费、取费和公司资料。",
@@ -1406,6 +1407,7 @@
       "unit": "单位"
     },
     "extensionNames": {
+      "builtin-assistant": "提示与预算",
       "builtin-inschrijfstaat-importer": "RAW 投标报价表导入器"
     },
     "shell": {

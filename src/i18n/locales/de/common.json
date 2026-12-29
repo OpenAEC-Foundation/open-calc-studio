@@ -1308,6 +1308,7 @@
       "taxSingle": "{{name}}:"
     },
     "extensions": {
+      "builtin-assistant": "Ein Assistent neben Ihrer Kalkulation: beantwortet Fragen und schlägt Zeilen vor, die Sie zuerst prüfen. In der Desktop-App können Sie ein eigenes KI-Modell verbinden.",
       "builtin-bc3-importer": "Spanische FIEBDC-3-Kalkulationen und Preisbücher (.bc3) importieren: Titel, Positionen mit Aufmaßen sowie Lohn-, Geräte- und Materialaufgliederungen.",
       "builtin-onlv-importer": "Österreichische ÖNORM-A-2063-Leistungsverzeichnisse (.onlv) importieren, einschließlich Gruppen, Positionen, Mengen und Lohn-/Sonstige-Preisen, sowie Standardtextkataloge (.onlb).",
       "builtin-bascalc-importer": "Kalkulationen aus BasCalc-/BasData-Excel-Dateien (.xls, .xlsx) importieren, einschließlich Einzelkosten, Zuschlägen und Firmendaten.",
@@ -1368,6 +1369,7 @@
       "unit": "Einheit"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt & Kalkulation",
       "builtin-inschrijfstaat-importer": "RAW-Angebotsverzeichnis-Importer"
     },
     "proposal": {

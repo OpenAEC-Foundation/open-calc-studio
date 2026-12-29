@@ -1346,6 +1346,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Trợ lý bên cạnh dự toán: trả lời câu hỏi và đề xuất các dòng để bạn kiểm tra trước. Trong ứng dụng máy tính, bạn có thể kết nối mô hình AI của riêng mình.",
       "builtin-bc3-importer": "Nhập dự toán và sổ giá FIEBDC-3 của Tây Ban Nha (.bc3): chương, mục kèm phép đo và cấu thành nhân công, máy thi công và vật liệu.",
       "builtin-onlv-importer": "Nhập bảng khối lượng ÖNORM A 2063 của Áo (.onlv), gồm nhóm, mục, khối lượng và giá nhân công/giá khác, cùng danh mục văn bản tiêu chuẩn (.onlb).",
       "builtin-bascalc-importer": "Nhập dự toán từ tệp Excel BasCalc/BasData (.xls, .xlsx), gồm chi phí trực tiếp, chi phí cộng thêm và thông tin công ty.",
@@ -1406,6 +1407,7 @@
       "unit": "Đơn vị"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt & Dự toán",
       "builtin-inschrijfstaat-importer": "Trình nhập bảng khối lượng dự thầu RAW"
     },
     "shell": {

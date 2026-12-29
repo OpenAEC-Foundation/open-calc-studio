@@ -3,6 +3,7 @@ import { toHostCoords } from '@/lib/hostRoot';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
+import { useAssistantOn } from '@/hooks/useOwnAssistant';
 import { useAppStore } from '@/state/appStore';
 import { askDeleteSheet } from './deleteSheet';
 import './SubSheetEditor.css';
@@ -29,6 +30,7 @@ export function SubSheetTabBar({ sheetsOnly = false }: { sheetsOnly?: boolean })
   const subSheets = useAppStore((s) => s.subSheets);
   const activeSubSheetId = useAppStore((s) => s.activeSubSheetId);
   const activeContentTab = useAppStore((s) => s.activeContentTab);
+  const assistantOn = useAssistantOn();
   const setActiveContentTab = useAppStore((s) => s.setActiveContentTab);
   const setActiveSubSheet = useAppStore((s) => s.setActiveSubSheet);
   const addSubSheet = useAppStore((s) => s.addSubSheet);
@@ -91,7 +93,7 @@ export function SubSheetTabBar({ sheetsOnly = false }: { sheetsOnly?: boolean })
       </button>
       {!sheetsOnly && <>
       <button className={`subsheet-tab subsheet-tab-main${activeContentTab === 'wizard' ? ' active' : ''}`} onClick={() => goTo('wizard')}>{t('wizardUI.shortTitle')}</button>
-      <button className={`subsheet-tab subsheet-tab-main${activeContentTab === 'promptBudget' ? ' active' : ''}`} onClick={() => goTo('promptBudget')}>{uiText('prompt.title', 'Prompt & Estimate')}</button>
+      {assistantOn && <button className={`subsheet-tab subsheet-tab-main${activeContentTab === 'promptBudget' ? ' active' : ''}`} onClick={() => goTo('promptBudget')}>{uiText('prompt.title', 'Prompt & Estimate')}</button>}
       <button
         className={`subsheet-tab subsheet-tab-main${activeContentTab === 'urenstaart' ? ' active' : ''}`}
         onClick={() => goTo('urenstaart')}

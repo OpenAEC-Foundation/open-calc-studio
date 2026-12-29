@@ -2,15 +2,24 @@
 title: De calculatieassistent
 section: review
 order: 20
-keywords: assistent, chat, ai, vraag stellen, prompt, voorstel, toepassen, ongedaan maken, kunstmatige intelligentie, claude, openai, chatgpt, ollama, lokaal model, api-sleutel
+keywords: assistent, aanzetten, extensie, chat, ai, vraag stellen, prompt, voorstel, toepassen, ongedaan maken, kunstmatige intelligentie, claude, openai, chatgpt, ollama, lokaal model, api-sleutel
 ---
 
 Deze pagina is voor als je de assistent iets wilt vragen over de geopende begroting, of hem regels wilt laten voorstellen die je eerst controleert voordat ze erin komen.
 
+## De assistent aanzetten
+
+De assistent staat standaard uit. Je ziet hem dan nergens in het programma.
+
+1. Open **Bestand › Extensies**.
+2. Zet **Prompt & Begroot** aan. Het programma onthoudt dat op deze computer.
+
+Zet je hem weer uit, dan verdwijnt hij van het scherm. Je gekoppelde AI-model blijft bewaard. Op een telefoon, en in een begroting die binnen een andere website open staat, is hij er niet.
+
 ## Waar je hem vindt
 
-- De chatknop rechtsonder opent de **OpenAEC calculatieassistent** als paneel over je werk. Die knop kun je uitzetten onder **Voorkeuren › Uiterlijk**.
 - **Prompt & Begroot** in de navigatie links zet de assistent links en de begroting rechts, zodat je het effect van elke wijziging meteen ziet.
+- De chatknop rechtsonder opent de **OpenAEC calculatieassistent** als paneel over je werk. Die knop zet je aan onder **Voorkeuren › Uiterlijk**.
 
 De assistent werkt altijd in de begroting die open staat. Met **Gesprek wissen** (de prullenbak bovenaan) begin je een nieuw gesprek.
 

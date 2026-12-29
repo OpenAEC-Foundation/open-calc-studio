@@ -1346,6 +1346,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "見積の横に表示されるアシスタントです。質問に答え、事前に確認できる明細を提案します。デスクトップ版では独自の AI モデルを接続できます。",
       "builtin-bc3-importer": "スペインの FIEBDC-3 積算と単価表（.bc3）をインポートします：章、計測付き項目、労務・機械・材料の内訳構成。",
       "builtin-onlv-importer": "オーストリアの ÖNORM A 2063 数量明細書（.onlv）をグループ、項目、数量、労務費／その他の価格を含めてインポートし、標準テキストカタログ（.onlb）も取り込みます。",
       "builtin-bascalc-importer": "BasCalc/BasData の Excel ファイル（.xls、.xlsx）から直接工事費、諸経費、会社情報を含む積算をインポートします。",
@@ -1406,6 +1407,7 @@
       "unit": "単位"
     },
     "extensionNames": {
+      "builtin-assistant": "プロンプト & 積算",
       "builtin-inschrijfstaat-importer": "RAW 入札内訳書インポーター"
     },
     "shell": {

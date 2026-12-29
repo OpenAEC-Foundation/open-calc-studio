@@ -1350,6 +1350,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Asystent obok kosztorysu: odpowiada na pytania i proponuje pozycje, które najpierw sprawdzasz. W aplikacji na komputer możesz podłączyć własny model AI.",
       "builtin-bc3-importer": "Importuj hiszpańskie kosztorysy i cenniki FIEBDC-3 (.bc3): działy, pozycje z obmiarami oraz składy robocizny, sprzętu i materiałów.",
       "builtin-onlv-importer": "Importuj austriackie przedmiary ÖNORM A 2063 (.onlv), w tym grupy, pozycje, ilości oraz ceny robocizny/pozostałe, a także katalogi tekstów standardowych (.onlb).",
       "builtin-bascalc-importer": "Importuj kosztorysy z plików Excel BasCalc/BasData (.xls, .xlsx), w tym koszty bezpośrednie, narzuty i dane firmy.",
@@ -1410,6 +1411,7 @@
       "unit": "Jednostka"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt i kosztorys",
       "builtin-inschrijfstaat-importer": "Importer kosztorysów ofertowych RAW"
     },
     "shell": {

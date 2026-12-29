@@ -1346,6 +1346,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Msaidizi kando ya makadirio yako: hujibu maswali na kupendekeza mistari unayoikagua kwanza. Katika programu ya kompyuta unaweza kuunganisha modeli yako ya AI.",
       "builtin-bc3-importer": "Ingiza makadirio na vitabu vya bei vya FIEBDC-3 vya Uhispania (.bc3): sura, vipengele vyenye vipimo na miundo ya wafanyakazi, mitambo na vifaa.",
       "builtin-onlv-importer": "Ingiza orodha za viasi za ÖNORM A 2063 za Austria (.onlv), pamoja na makundi, vipengele, viasi na bei za wafanyakazi/nyingine, na katalogi za maandishi ya kawaida (.onlb).",
       "builtin-bascalc-importer": "Ingiza makadirio kutoka faili za Excel za BasCalc/BasData (.xls, .xlsx), pamoja na gharama za moja kwa moja, nyongeza na taarifa za kampuni.",
@@ -1406,6 +1407,7 @@
       "unit": "Kipimo"
     },
     "extensionNames": {
+      "builtin-assistant": "Agizo na Makadirio",
       "builtin-inschrijfstaat-importer": "Kiingizaji cha jedwali la zabuni la RAW"
     },
     "shell": {

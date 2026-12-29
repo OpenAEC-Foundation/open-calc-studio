@@ -1346,6 +1346,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Asisten di samping estimasi Anda: menjawab pertanyaan dan mengusulkan baris yang Anda periksa dulu. Di aplikasi desktop Anda dapat menghubungkan model AI sendiri.",
       "builtin-bc3-importer": "Impor anggaran dan buku harga Spanyol FIEBDC-3 (.bc3): bab, pos dengan pengukuran, serta komposisi upah, peralatan, dan bahan.",
       "builtin-onlv-importer": "Impor daftar kuantitas Austria ÖNORM A 2063 (.onlv), termasuk grup, pos, volume, dan harga upah/lainnya, serta katalog teks standar (.onlb).",
       "builtin-bascalc-importer": "Impor anggaran dari berkas Excel BasCalc/BasData (.xls, .xlsx), termasuk biaya langsung, biaya tambahan, dan data perusahaan.",
@@ -1406,6 +1407,7 @@
       "unit": "Satuan"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt & Anggaran",
       "builtin-inschrijfstaat-importer": "Pengimpor daftar penawaran RAW"
     },
     "shell": {

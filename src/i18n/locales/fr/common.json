@@ -1346,6 +1346,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Un assistant à côté de votre devis : il répond aux questions et propose des lignes que vous vérifiez d’abord. Dans l’application de bureau, vous pouvez connecter votre propre modèle d’IA.",
       "builtin-bc3-importer": "Importez des devis et des bases de prix espagnols FIEBDC-3 (.bc3) : lots, ouvrages avec métrés et décompositions en main-d'œuvre, matériel et matériaux.",
       "builtin-onlv-importer": "Importez des bordereaux de prestations autrichiens ÖNORM A 2063 (.onlv), y compris groupes, ouvrages, quantités et prix de main-d'œuvre/autres, ainsi que des catalogues de textes standard (.onlb).",
       "builtin-bascalc-importer": "Importez des devis à partir de fichiers Excel BasCalc/BasData (.xls, .xlsx), y compris coûts directs, majorations et coordonnées de l'entreprise.",
@@ -1406,6 +1407,7 @@
       "unit": "Unité"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt & Devis",
       "builtin-inschrijfstaat-importer": "Importateur de bordereaux de prix RAW"
     },
     "shell": {

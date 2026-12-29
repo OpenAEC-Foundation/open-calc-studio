@@ -1266,6 +1266,7 @@
       "taxSingle": "{{name}}:"
     },
     "extensions": {
+      "builtin-assistant": "Un asistente junto al presupuesto: responde preguntas y propone líneas que usted revisa primero. En la aplicación de escritorio puede conectar su propio modelo de IA.",
       "builtin-bc3-importer": "Importa presupuestos y bases de precios españoles FIEBDC-3 (.bc3): capítulos, partidas con mediciones y descomposiciones de mano de obra, maquinaria y materiales.",
       "builtin-onlv-importer": "Importa estados de mediciones austriacos ÖNORM A 2063 (.onlv), incluidos grupos, partidas, mediciones y precios de mano de obra/otros, y catálogos de textos normalizados (.onlb).",
       "builtin-bascalc-importer": "Importa presupuestos desde archivos Excel de BasCalc/BasData (.xls, .xlsx), incluidos costes directos, recargos y datos de la empresa.",
@@ -1326,6 +1327,7 @@
       "unit": "Unidad"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt y presupuesto",
       "builtin-inschrijfstaat-importer": "Importador de estados de mediciones RAW"
     },
     "shell": {

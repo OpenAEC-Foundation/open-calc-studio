@@ -5,7 +5,7 @@ import { useState, useEffect, useId, useRef } from "react";
 import { CompanyFields } from "@/components/common/CompanyFields";
 import { AiModelSettings, aiModelDraft, formComplete, saveAiModel } from "./AiModelSettings";
 import { ownModelAvailable } from "@/services/assistant/ownModel";
-import { useOwnAssistant } from "@/hooks/useOwnAssistant";
+import { useAssistantOn } from "@/hooks/useOwnAssistant";
 import { companyDefaultsOf, type CompanyDefaults } from "@/services/company/companyDetails";
 import { useTranslation } from "react-i18next";
 import i18next from "i18next";
@@ -93,7 +93,7 @@ export default function SettingsDialog({ open, tab, onClose, theme, onThemeChang
   const savedChatBubble = useAppStore((s) => s.settings.showChatBubble === true);
   const savedSumBar = useAppStore((s) => s.settings.showSumBar === true);
   const savedNumberFormat = useAppStore((s) => s.settings.numberFormat ?? 'auto');
-  const [activeTab, setActiveTab] = useState("general");
+  const [chosenTab, setActiveTab] = useState("general");
   const [draftReportLang, setDraftReportLang] = useState(() => normalizeReportLang(savedReportLocale));
   const [draftTheme, setDraftTheme] = useState(themeChoice(theme));
   const [draftChatBubble, setDraftChatBubble] = useState(savedChatBubble);
@@ -105,7 +105,10 @@ export default function SettingsDialog({ open, tab, onClose, theme, onThemeChang
   const savedRemember = useAppStore((s) => s.settings.companyRemember !== false);
   const [draftRemember, setDraftRemember] = useState(savedRemember);
   const originalTheme = useRef(theme);
-  const ownAssistant = useOwnAssistant();
+  // Without the extension Prompt & Estimate (#307) there is nothing to set here.
+  const ownAssistant = useAssistantOn();
+  // The AI model tab goes away with the extension, also when it was the last one open.
+  const activeTab = chosenTab === "aiModel" && !ownAssistant ? "general" : chosenTab;
   const savedAiModel = useAppStore((s) => s.settings.aiModel);
   const [draftAi, setDraftAi] = useState(() => aiModelDraft(savedAiModel));
   const [aiError, setAiError] = useState("");
@@ -255,6 +258,7 @@ export default function SettingsDialog({ open, tab, onClose, theme, onThemeChang
                 <input type="checkbox" name="showSumBar" checked={draftSumBar} onChange={(e) => setDraftSumBar(e.target.checked)} />
                 <span className="settings-label">{t("appearance.sumBar")}</span>
               </label>
+              {ownAssistant && <>
               <h3>{t("appearance.assistant")}</h3>
               <label className="settings-row settings-check">
                 <input type="checkbox" name="showChatBubble" checked={draftChatBubble} onChange={(e) => setDraftChatBubble(e.target.checked)} />
@@ -263,6 +267,7 @@ export default function SettingsDialog({ open, tab, onClose, theme, onThemeChang
               <p style={{ fontSize: 11, marginTop: 4, color: "var(--theme-dialog-content-secondary)" }}>
                 {t("appearance.chatBubbleHelp")}
               </p>
+              </>}
             </div>
           )}
           {activeTab === "company" && (

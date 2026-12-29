@@ -1348,6 +1348,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Un asistent lângă deviz: răspunde la întrebări și propune rânduri pe care le verificați mai întâi. În aplicația desktop puteți conecta propriul model AI.",
       "builtin-bc3-importer": "Importă devize și cataloage de prețuri spaniole FIEBDC-3 (.bc3): capitole, articole cu măsurători și compoziții de manoperă, utilaje și materiale.",
       "builtin-onlv-importer": "Importă liste de cantități austriece ÖNORM A 2063 (.onlv), inclusiv grupe, articole, cantități și prețuri de manoperă/alte prețuri, precum și cataloage de texte standard (.onlb).",
       "builtin-bascalc-importer": "Importă devize din fișiere Excel BasCalc/BasData (.xls, .xlsx), inclusiv cheltuieli directe, adaosuri și datele companiei.",
@@ -1408,6 +1409,7 @@
       "unit": "Unitate de măsură"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt și deviz",
       "builtin-inschrijfstaat-importer": "Importator liste de ofertare RAW"
     },
     "shell": {
