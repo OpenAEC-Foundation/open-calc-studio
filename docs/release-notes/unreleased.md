@@ -79,6 +79,10 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   worden gemarkeerd. Vergeten sluithaakjes worden bij Enter aangevuld
   (`=SUM(A1:A3` wordt `=SUM(A1:A3)`). Een nieuw blad heet in de taal van het
   programma, bijvoorbeeld "Sheet 2" of "Hoja 2".
+- **SUM met losse cellen**: `=SUM(A1+A2)`, `=SUM(A1;A2)` en `=SUM(A1:A3;B1)`
+  geven nu een getal. Voorheen kende een rekenblad alleen één bereik en bleef de
+  formule in de cel staan. `=SUM(10,20)` kan één getal zijn of twee; gebruik
+  daar een puntkomma.
 - **Ondertekening onder het Resumen** (#161, idee van Juan): het Spaanse
   Resumen eindigt nu met plaats en datum ("En Madrid, a 22 de diciembre de
   2026") en een vak om te tekenen voor wie de begroting opstelde. In
