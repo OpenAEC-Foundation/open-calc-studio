@@ -3,6 +3,7 @@ import type { NewRowKind } from "@/commands/rowFields";
 import { selectedGridItems } from '@/services/grid/selectedItems';
 import { getColumnsForView } from '@/components/grid/gridConstants';
 import { copyCellRange, pasteCells } from '@/components/grid/gridCellActions';
+import { freeVariantName } from '@/services/grid/variantNames';
 import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { MEASUREMENT_VIEWS } from '@/components/grid/MeasurementLinesBlock';
 import { canHaveMeasurementLines } from '@/services/measurement/measurementLines';
@@ -14,11 +15,11 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import Modal from "../common/Modal";
 import { ProjectInfoSettings } from "../report/ProjectInfoSettings";
-import RibbonButton from "./RibbonButton";
+import RibbonButton, { RibbonCaret } from "./RibbonButton";
 import RibbonGroup from "./RibbonGroup";
 import RibbonButtonStack from "./RibbonButtonStack";
 import { helpProps } from "./ribbonCommands";
-import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, percentIcon, libraryIcon, quantityIcon, resourceTypeIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon, tutorialsIcon } from "./icons";
+import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, percentIcon, libraryIcon, quantityIcon, resourceTypeIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon, costRecipeIcon, tutorialsIcon } from "./icons";
 import { requestHelp, TUTORIALS_TOPIC } from "@/help/helpNavigation";
 import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { addRowAtCursor, placeAtCursor, runCommand } from "@/commands/buttons";
@@ -51,10 +52,9 @@ export default function HomeTab() {
 
   // Maak in één klik een optieset (variant-groep) met twee opties aan.
   const handleCreateOptieSet = () => {
-    const n = (schedule.branches ?? []).filter(b => b.parentId === 'main').length + 1;
     // Names follow the UI language (they used to be Dutch in every language).
     void runCommand('variant.addOptionSet', {
-      name: t('home.optionSetName', { n }),
+      name: freeVariantName(schedule.branches ?? [], (n) => t('home.optionSetName', { n })),
       options: ['A', 'B'].map((letter) => t('home.optionName', { letter })),
     }, t('home.optionSet'));
   };
@@ -279,7 +279,7 @@ export default function HomeTab() {
             const parent = activeItem && ['chapter', 'begrotingspost', 'bewakingspost'].includes(activeItem.rowType) ? activeItem.id : activeItem?.parentId ?? null;
             useAppStore.getState().openResourcePicker(parent);
           }} />
-          <RibbonButton helpId="home.costRecipe" icon={optionSetIcon} label={t('home.costRecipe')} title={t('home.costRecipeTitle')}
+          <RibbonButton helpId="home.costRecipe" icon={costRecipeIcon} label={t('home.costRecipe')} title={t('home.costRecipeTitle')}
             onClick={() => void runCommand('view.openDialog', { dialog: 'costRecipe' })} />
           <RibbonButton helpId="home.pricesPct"
             icon={percentIcon}
@@ -301,7 +301,7 @@ export default function HomeTab() {
                 aria-expanded={showUndoList}
                 disabled={!canUndo()}
                 onClick={(e) => { setUndoPos(posBelow(e.currentTarget as HTMLElement)); setShowUndoList((v) => !v); setShowCollapseList(false); }}
-              >▾</button>
+              ><RibbonCaret /></button>
               {showUndoList && undoPos && createPortal(
                 <div className="ribbon-undo-dropdown" ref={undoMenuRef} role="menu" tabIndex={-1} aria-label={t('home.undoUpTo')} onKeyDown={onUndoMenuKeyDown} style={{ position: 'fixed', top: undoPos.top, left: undoPos.left }}>
                   <div className="ribbon-undo-dropdown-header" aria-hidden="true">{t('home.undoUpTo')}</div>

@@ -56,7 +56,7 @@
   border: 1px solid var(--theme-accent);
   border-radius: 6px;
   background: transparent;
-  color: var(--theme-accent);
+  color: var(--theme-accent-tint);
   font: inherit;
   font-size: 13px;
   cursor: default;
@@ -116,7 +116,7 @@
 .help-nav-item:hover { background: var(--theme-hover); }
 .help-nav-item.active {
   background: var(--theme-hover);
-  color: var(--theme-accent);
+  color: var(--theme-accent-tint);
   font-weight: 600;
 }
 
@@ -150,7 +150,7 @@
 }
 .help-article a,
 .help-topic-link {
-  color: var(--theme-accent);
+  color: var(--theme-accent-tint);
   text-decoration: underline;
 }
 .help-topic-link {
@@ -212,7 +212,7 @@
 .help-result-title { font-weight: 600; }
 .help-result-meta { color: var(--theme-text-secondary); font-size: 12px; white-space: nowrap; }
 .help-result-snippet { grid-column: 1 / -1; color: var(--theme-text-secondary); font-size: 12.5px; }
-.help-result-action { grid-column: 1 / -1; color: var(--theme-accent); font-size: 12px; }
+.help-result-action { grid-column: 1 / -1; color: var(--theme-accent-tint); font-size: 12px; }
 
 /* Narrow windows: the contents list moves above the topic. */
 @media (max-width: 820px) {
@@ -267,7 +267,7 @@
   border: 1px solid var(--theme-accent);
   border-radius: 6px;
   background: transparent;
-  color: var(--theme-accent);
+  color: var(--theme-accent-tint);
   font: inherit;
   font-size: 13px;
   cursor: default;

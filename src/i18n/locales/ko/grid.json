@@ -162,6 +162,7 @@
     "cannotHide": "이 열은 구조 정보를 담고 있어 숨길 수 없습니다",
     "showHide": "열 표시 / 숨기기",
     "showAll": "모든 열 표시",
+    "resetWidths": "기본 열 너비로 되돌리기",
     "explain": "{{name}} 열 설명"
   },
   "findReplace": {

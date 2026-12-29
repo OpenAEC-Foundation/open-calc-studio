@@ -17,7 +17,6 @@ export const WORKSPACE_VIEWS: readonly { tab: ContentTab; key: string; label: st
   { tab: 'wizard', key: 'wizard', label: 'Guided estimate', path: 'M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6', group: 'estimate' },
   { tab: 'promptBudget', key: 'prompt', label: 'Prompt & Estimate', path: 'M4 4h16v12H9l-5 4zM8 8h8M8 12h5', group: 'estimate' },
   { tab: 'pdf', key: 'pdf', label: 'PDF & measurements', path: 'M4 3h11l5 5v13H4zM14 3v6h6M7 14h10M7 14v3M12 14v2M17 14v3', group: 'sources' },
-  { tab: 'cad', key: 'cad', label: 'DXF drawings', path: 'M3 4h18v16H3zM7 16l4-7 3 5 2-3 2 5M7 8h3', group: 'sources' },
   { tab: 'viewer3d', key: 'model', label: '3D & quantities', path: 'm12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10', group: 'sources' },
   { tab: 'spreadsheet', key: 'sheets', label: 'Spreadsheets', path: 'M3 4h18v16H3zM3 9h18M3 14h18M9 4v16M15 9v11', group: 'sources' },
   { tab: 'ifc', key: 'ifc', label: 'IFC data', path: 'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5', group: 'sources' },

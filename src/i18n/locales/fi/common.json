@@ -857,47 +857,6 @@
       "entry_one": "{{file}} · {{label}} ({{count}} elementti)",
       "entry_other": "{{file}} · {{label}} ({{count}} elementtiä)"
     },
-    "dxf": {
-      "add": "Avaa DXF",
-      "addConfirm": "Lisää",
-      "asLine": "Uusi mittarivi",
-      "asQuantity": "Nimikkeen määrä (korvaa sen)",
-      "blockLabel": "lohko {{block}} tasolla {{layer}}",
-      "close": "Sulje piirustus",
-      "count": "Lukumäärä",
-      "drawing": "DXF-piirustus",
-      "empty": "Piirustuksen mallitilasta ei löytynyt viivoja, muotoja tai lohkoja.",
-      "fit": "Näytä koko piirustus",
-      "how": "Lisää muodossa",
-      "layerLabel": "taso {{layer}}",
-      "layers": "Tasot",
-      "measureHint": "Napsauta pisteitä piirustuksessa. Pisteet kiinnittyvät piirustukseen.",
-      "measuredLabel": "mitattu käsin",
-      "noResult": "Mitään ei ole vielä valittu tai mitattu.",
-      "pieces": "kpl",
-      "pointsHint": "{{count}} pistettä. Paina Enter tai napsauta Viimeistele mittaus.",
-      "replaceLines": "Nimikkeellä on mittarivejä. Korvataanko ne tällä määrällä?",
-      "result": "Valinta",
-      "select": "Valitse",
-      "selectBlock": "Valitse kaikki lohkot {{block}} tältä tasolta",
-      "selectHint": "Napsauta tasoa tai lohkoa luettelossa tai muotoja piirustuksessa (Ctrl+napsautus lisää). Vedä siirtääksesi, rullaa zoomataksesi.",
-      "selectLayer": "Valitse kaikki tältä tasolta",
-      "selectionLabel": "valinta",
-      "showLayer": "Näytä taso {{layer}}",
-      "skipped": "{{count}} elementtiä ilman pituutta tai pinta-alaa (esim. tekstit ja rasterit) jätettiin pois.",
-      "start": "Avaa DXF-piirustus mitataksesi pituuksia, pinta-aloja ja määriä tai ottaaksesi summat tasoittain.",
-      "toRow": "Lisää nimikkeeseen…",
-      "tooComplex": "Piirustuksessa on liikaa elementtejä avattavaksi täällä.",
-      "tooLarge": "Piirustus on yli 20 Mt.",
-      "undo": "Lisää DXF-määrä",
-      "unit": "Piirustuksen yksikkö",
-      "unitNeeded": "Valitse piirustuksen yksikkö saadaksesi metrit.",
-      "unitUnknown": "Valitse…",
-      "units": "yksikköä",
-      "unreadable": "Tiedostoa ei voitu lukea DXF-piirustuksena.",
-      "what": "Määrä",
-      "wrongType": "Valitse DXF-tiedosto. Tallenna DWG-tiedostot ensin DXF-muotoon CAD-ohjelmassa."
-    },
     "pdf": {
       "shape": {
         "polygon": "Monikulmio (napsauta jokainen kulma)",
@@ -1186,7 +1145,8 @@
       "ifcxNotKept": "Ei tallennettu: tämän .ifcx-tiedoston muiden ohjelmien tiedot katoaisivat. Valitse Tallenna nimellä ja .ifcCalc.",
       "ifcxIncomplete": "Tämä IFCX-tiedosto on puutteellinen: siinä on osia kustannusarviosta, mutta ei itse arviota.",
       "ifcxClash": "Ei tallennettu: joku muu muutti samaa kohtaa tässä tiedostossa sen avaamisen jälkeen: {{places}}. Tallenna oma versiosi toisella nimellä.",
-      "ifcxMerged": "Joku muu muutti myös tiedostoa {{name}}. Sekä hänen että sinun muutoksesi on tallennettu; avaa tiedosto uudelleen nähdäksesi hänen muutoksensa."
+      "ifcxMerged": "Joku muu muutti myös tiedostoa {{name}}. Sekä hänen että sinun muutoksesi on tallennettu; avaa tiedosto uudelleen nähdäksesi hänen muutoksensa.",
+      "ifcxMergedShown": "Joku muu muutti myös tiedostoa {{name}}. Sekä hänen että sinun muutoksesi on tallennettu, ja näet nyt hänen muutoksensa näytöllä."
     },
     "summary": {
       "siteCosts": "Työmaakustannukset",
@@ -1463,7 +1423,6 @@
       "execution": "Toteutus",
       "model": "3D ja määrät",
       "pdf": "PDF ja mittaukset",
-      "cad": "DXF-piirustukset",
       "sheets": "Taulukkolaskenta",
       "ifc": "IFC-tiedot",
       "quotation": "Tarjous",
@@ -1640,41 +1599,6 @@
     }
   },
   "review": {
-    "offers": {
-      "title": "Vertaa tarjouksia",
-      "intro": "Lisää aliurakoitsijoiden tai toimittajien tarjouksia (BC3, Excel, CSV tai muu laskelma). Rivit yhdistetään koodilla, ja jokainen tarjous hinnoitellaan laskelman määrillä.",
-      "add": "Lisää tarjous…",
-      "reading": "Luetaan tarjousta…",
-      "mappingIntro": "Yhdistä vähintään koodi ja yksikköhinta.",
-      "mappingRequired": "Yhdistä ensin koodisarake",
-      "noLines": "Tiedostosta {{file}} ei löytynyt hinnoiteltuja rivejä koodilla.",
-      "readFailed": "Tarjousta ei voitu lukea: {{error}}",
-      "downloadExcel": "Lataa Excel",
-      "downloadCsv": "Lataa CSV",
-      "downloadFailed": "Taulukkoa ei voitu tallentaa: {{error}}",
-      "empty": "Ei vielä tarjouksia.",
-      "choose": "Valitse",
-      "chosen": "Valittu",
-      "remove": "Poista tarjous {{name}}",
-      "total": "Yhteensä",
-      "notPriced": "Ilman hintaa: {{count}}",
-      "lowest": "Edullisin täydellinen tarjous",
-      "status": {
-        "missing": "Ilman hintaa",
-        "unit": "Eri yksikkö",
-        "ambiguous": "Koodi ei ole yksilöllinen"
-      },
-      "columns": {
-        "item": "Nimike",
-        "chapter": "Luku",
-        "code": "Koodi",
-        "unit": "Yksikkö",
-        "quantity": "Määrä",
-        "offeredQuantity": "Tarjottu määrä",
-        "unitPrice": "Yksikköhinta",
-        "amount": "Summa laskelman määrällä"
-      }
-    },
     "title": "Tarkistuskeskus",
     "badge": "{{count}} tarkistushuomiota",
     "summary": "{{count}} huomiota {{affected}} / {{rows}} kustannusarviorivillä",
@@ -1780,5 +1704,11 @@
     "undo": "Määräluettelo: desimaalit"
   },
   "downloadExtract": "Lataa ote (OpenAEC IFCX)",
-  "downloadExtractHint": "Vain hinnoitellut nimikkeet ja niiden välittömät kustannukset muita ohjelmia varten. Tallenna koko projekti .ifcx-muodossa."
+  "downloadExtractHint": "Vain hinnoitellut nimikkeet ja niiden välittömät kustannukset muita ohjelmia varten. Tallenna koko projekti .ifcx-muodossa.",
+  "updateNotice": {
+    "button": "Päivitä versioon {{version}}",
+    "title": "Versio {{version}} on saatavilla",
+    "body": "Käytössäsi on versio {{current}}. Lataa uusi versio ja asenna se tämän päälle. Kustannusarviosi pysyvät paikoillaan.",
+    "installer": "Jos käytät OpenAEC Installeria, voit päivittää myös siellä."
+  }
 }

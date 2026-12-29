@@ -424,11 +424,6 @@ export interface CostSchedule {
    */
   measurementDecimals?: number;
   /**
-   * Offers from subcontractors or suppliers, compared with the estimate in the
-   * review centre (#161). See `services/review/offerComparison.ts`.
-   */
-  offers?: EstimateOffer[];
-  /**
    * Hoogte van de rapportkoptekst in mm (= positie van de accentlijn vanaf
    * de bovenrand). Het logo schaalt mee. undefined = automatisch
    * (10 mm met logo, 8 mm zonder).
@@ -459,25 +454,6 @@ export interface ReportSignatures {
   approvedBy: string;
   /** Handtekening van de opdrachtgever; de naam is de opdrachtgever van het project. */
   client: boolean;
-}
-
-/** One priced line of an offer, as read from the offer file (#161). */
-export interface OfferLine {
-  code: string;
-  /** Chapter codes from the top, joined with "/"; tells apart items with the same code. */
-  path: string;
-  unit: string;
-  quantity: number | null;
-  /** Unit price; null when the offer gives none. */
-  price: number | null;
-}
-
-/** An offer from a subcontractor or supplier (#161). `chosen`: the offer picked for the work. */
-export interface EstimateOffer {
-  id: string;
-  name: string;
-  chosen?: boolean;
-  lines: OfferLine[];
 }
 
 /** Budget variant branch — forms a tree via parentId */
@@ -643,7 +619,7 @@ export interface DocumentTab {
   context?: Omit<DocumentData, 'items' | 'schedule'>;
   /** @internal The IFCX file this document came from; saving keeps everything in it that Calc does not know (#235). */
   ifcxSource?: IfcxSource;
-  /** @internal Opened from IFCX without a path to save to (browser): the download is `.ifcx` again. */
+  /** @internal The format of the file it came from, for the browser, which has no path: IFCX, or `false` for `.ifcCalc`. None for a new estimate, which becomes `.ifcx`. */
   openedAsIfcx?: boolean;
   /** @internal `createdAt` of the opened project file, written back on save (knownbug 110). */
   createdAt?: string;

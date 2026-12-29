@@ -1,9 +1,13 @@
 # Open Calc Studio — releasehistorie en voorbereiding
 
-Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
+Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
 
 ## Nog niet uitgebracht
 
+- **Melding van een nieuwe versie** (#331): staat er een nieuwere versie klaar, dan
+  zie je dat rechtsboven in de titelbalk en één keer in een venster. **Download** opent
+  de downloadpagina. Calc installeert zelf niets. Niet in de webversie en niet bij Snap
+  of Flatpak, want die werken vanzelf bij.
 - **Een rekenblad verwijderen** (#271): het rechtermuisknopmenu op de tab van een
   blad gaat naar boven open. **Verwijderen** viel onder de rand van het venster.
   De vraag vooraf noemt de regels die hun hoeveelheid uit het blad halen; die
@@ -16,6 +20,20 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   Backspace opent de cel leeg, en een afgekapte tekst lees je helemaal als je
   hem aanwijst. Nieuwe toetsen: Ctrl+D voert een waarde door naar beneden,
   Alt+pijl omhoog of omlaag verplaatst regels.
+- **Meteen typen in een nieuwe begroting:** na de knop **+** gaat wat je typt naar de
+  tabel. Voorheen bleef de knop actief en maakte Enter nog een begroting.
+- **Een nieuwe begroting wordt een `.ifcx`** (#235): dat stelt Calc voor bij **Opslaan** en
+  **Opslaan als**. Een begroting die al een `.ifcCalc` is, blijft dat. In de desktop-app
+  en in Chrome en Edge kun je zelf kiezen; andere browsers downloaden een `.ifcx`. Dubbelklikken op een `.ifcx` opent Calc. Opslaan in SuperCloud verandert niet.
+- **Opslaan als op de website:** in Chrome en Edge kies je nu zelf de map, de naam en het
+  bestandstype, `.ifcx` of `.ifcCalc`. Andere browsers downloaden het bestand, zoals
+  voorheen.
+- **Kolombreedtes blijven staan:** Calc onthoudt hoe breed je de kolommen maakte. Klik met
+  rechts op een kolomkop en kies **Standaardbreedtes herstellen** om ze terug te zetten.
+- **Melding tijdens importeren:** bij elk bestand zie je nu ook via Importeren dat Calc het bestand leest, net als bij Openen.
+- **BC3-bestand controleren** is overzichtelijker: het totaal in het bestand, het
+  berekende totaal en het verschil staan groot naast elkaar, met daaronder de
+  hoofdstukken en posten.
 - **Eigen recept van een post** (#233): klik met rechts op een post met regels en
   kies **Bewaren als recept…**. Per regel kies je of hij het aantal van de post
   volgt of vast blijft. Zet je het recept in een begroting, dan rekenen de regels
@@ -32,8 +50,8 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   nieuwe begroting mee. Projectgegevens en koppelingen gaan niet mee.
 - **Met twee mensen in hetzelfde `.ifcx`-bestand** (#250): sloeg een collega het
   bestand op terwijl jij het open had, dan blijven bij Opslaan die
-  wijzigingen en die van jou allebei staan. Calc meldt dat; open het bestand opnieuw
-  om die van je collega te zien. Veranderden jullie allebei hetzelfde, dan slaat Calc
+  wijzigingen en die van jou allebei staan. Die van je collega zie je meteen op je
+  scherm, met een melding welke regels anders zijn. Ongedaan maken begint dan opnieuw. Veranderden jullie allebei hetzelfde, dan slaat Calc
   niets op, noemt het de regels en kun je jouw versie onder een andere naam bewaren.
   Ook `save_budget` in de MCP-server werkt zo.
 - **Meten op PDF-tekeningen** (#161, idee en eerste versie van Juan): punten van een
@@ -59,18 +77,16 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   in de variantenboom zet **Opnemen** naast een optie die optie definitief. Haar
   rijen gaan naar main, de andere opties van dezelfde set verdwijnen met hun rijen.
   Eén stap terug met Ctrl+Z. De boom is ook compacter, zodat de knoppen in het paneel passen.
-- **Offertes vergelijken** (#161, idee en eerste versie van Juan): in het
-  controlecentrum zet **Offertes vergelijken** offertes van onderaannemers of
-  leveranciers (BC3, Excel, CSV of een ander begrotingsbestand) naast de
-  begroting. Regels worden op code gekoppeld en elke offerte wordt geprijsd op de
-  hoeveelheden van de begroting. Je kunt één offerte als gekozen markeren en de
-  tabel downloaden als Excel of CSV. De offertes worden met het project opgeslagen.
 - **Formules typen in het rekenblad zoals in Excel** (#161, idee van Juan):
   sleep tijdens het typen van een formule over cellen en het bereik (`A1:C3`)
   komt in de formule, op de plek van de cursor; de cellen van een bereik
   worden gemarkeerd. Vergeten sluithaakjes worden bij Enter aangevuld
   (`=SUM(A1:A3` wordt `=SUM(A1:A3)`). Een nieuw blad heet in de taal van het
   programma, bijvoorbeeld "Sheet 2" of "Hoja 2".
+- **SUM met losse cellen**: `=SUM(A1+A2)`, `=SUM(A1;A2)` en `=SUM(A1:A3;B1)`
+  geven nu een getal. Voorheen kende een rekenblad alleen één bereik en bleef de
+  formule in de cel staan. `=SUM(10,20)` kan één getal zijn of twee; gebruik
+  daar een puntkomma.
 - **Ondertekening onder het Resumen** (#161, idee van Juan): het Spaanse
   Resumen eindigt nu met plaats en datum ("En Madrid, a 22 de diciembre de
   2026") en een vak om te tekenen voor wie de begroting opstelde. In
@@ -85,12 +101,6 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   IFC-hoeveelheid of een cel van een werkblad: de regel toont de bron, klikken
   opent hem, en het getal volgt als de bron verandert. "Koppeling weghalen" laat
   het getal staan.
-- **Meten op een DXF-tekening** (#161, idee en eerste versie van Juan): de nieuwe
-  weergave **DXF-tekeningen** opent een DXF en toont per laag de totale lengte,
-  het oppervlak van gesloten vormen en het aantal blokken. Klik een laag of blok,
-  klik vormen aan of meet met de hand een lengte, oppervlak of aantal, en zet de
-  uitkomst in een post als meetregel of als hoeveelheid. DWG eerst als DXF opslaan
-  in het CAD-programma; de tekening zelf blijft alleen open tot je de app sluit.
 - **BC3-bestand eerst controleren** (#161): bij het importeren van een
   FIEBDC-3-bestand (.bc3) toont de app eerst wat erin staat: aantal hoofdstukken,
   posten, regels en meetregels, de opslagen, de meldingen, en het totaal van het
@@ -165,9 +175,25 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   van de Nederlandse percentages. Nederland, Spanje en Mexico blijven zoals ze waren.
   Kies je in een bestaande begroting een ander land, dan gaan de opslagen mee zolang
   je er niets aan hebt gewijzigd; Ctrl+Z zet alles in één keer terug.
+- **Bij welke optieset hoort een optie** (#325): de lijstjes bij **Variant:** en
+  **Toewijzen aan variant** tonen "Optieset 6 › Optie A". Een nieuwe optieset
+  krijgt ook na verwijderen geen naam die al bestaat.
 - **Afdrukken:** tekens als `<` en `"` in Nr., Verrekenbaar en Tariefgroep komen als
   gewone tekst op papier.
 - **Desktop:** de app start zonder script van de website.
+- **Uitvoering:** tussen de totaalregels onder de tabel schemeren de posten niet meer door.
+- **Keuzelijsten:** het pijltje loopt niet meer door de gekozen tekst, zoals bij de termijn boven de
+  Termijnstaat.
+- **Rustiger lint:** wat aan staat, heeft een dunne lijn en een zwaarder woord
+  in plaats van een oranje vlak. Past het lint niet in het venster, dan worden
+  grote knoppen klein en komen ze onder elkaar, in dezelfde volgorde. De
+  hover-tekst noemt nu ook de sneltoets, en een knop met een lijst heeft een
+  pijltje.
+
+## 2026.52.1
+
+- **Linux:** de AppImage opent weer op computers met een nieuw stuurprogramma voor
+  het beeld. Daar bleef het venster leeg.
 
 ## 2026.52.0
 

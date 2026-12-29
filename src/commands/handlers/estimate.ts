@@ -7,6 +7,7 @@ import { markupBlocks } from '@/services/calculation/markupBlocks';
 import { hasContractInfo, readContractInfo } from '@/services/contract/contractInfo';
 import { planIncorporation } from '@/services/grid/branchIncorporation';
 import { estimateTotals } from '@/services/grid/estimateTotals';
+import { freeVariantName } from '@/services/grid/variantNames';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { MEASUREMENT_DECIMALS, measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import { chooseProjectCountry, planCountryChange, projectCountryOf } from '@/services/project/projectCountry';
@@ -260,8 +261,10 @@ export const estimateHandlers: Handlers = {
   },
   'variant.addOptionSet': ({ name, options }: { name: string; options: string[] }) => {
     if (!store().schedule.branchesEnabled) store().toggleBranchesEnabled();
-    const id = store().addBranch(name.trim(), 'main');
-    return { id, optionIds: options.map(option => store().addBranch(option.trim(), id)) };
+    const wanted = name.trim();
+    const free = freeVariantName(store().schedule.branches ?? [], n => `${wanted} (${n})`, wanted);
+    const id = store().addBranch(free, 'main');
+    return { id, name: free, optionIds: options.map(option => store().addBranch(option.trim(), id)) };
   },
   'variant.rename': ({ id, name }: { id: string; name: string }) => {
     notMain(id, 'renamed');

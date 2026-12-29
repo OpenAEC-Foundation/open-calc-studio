@@ -7,7 +7,7 @@
 
 ## 1. Bestandsformaat (.ifcCalc)
 
-Open Calc Studio slaat projecten op als `.ifcCalc` (JSON). Het formaat is gebaseerd op het `ProjectFile` type. Bij opslaan met de extensie `.ifcx` wordt hetzelfde complete project als IFCX geschreven; zie 4.2.
+`.ifcCalc` (JSON) is het eigen formaat van Open Calc Studio; een nieuwe begroting wordt standaard een `.ifcx`. Het formaat is gebaseerd op het `ProjectFile` type. Bij opslaan met de extensie `.ifcx` wordt hetzelfde complete project als IFCX geschreven; zie 4.2.
 
 ### 1.1 ProjectFile (root)
 
