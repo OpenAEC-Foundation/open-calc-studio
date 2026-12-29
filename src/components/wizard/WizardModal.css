@@ -30,7 +30,7 @@
   text-align: left;
 }
 .wizard-card:hover {
-  border-color: var(--theme-accent, #D97706);
+  border-color: var(--theme-accent, #F08C0A);
   background: var(--theme-hover);
 }
 .wizard-card-icon {
@@ -83,7 +83,7 @@
 }
 .wizard-param-input:focus {
   outline: none;
-  border-color: var(--theme-accent, #D97706);
+  border-color: var(--theme-accent, #F08C0A);
 }
 
 /* Actions */
@@ -111,9 +111,9 @@
   background: var(--theme-hover);
 }
 .wizard-btn-primary {
-  background: var(--theme-accent, #D97706);
+  background: var(--theme-accent, #F08C0A);
   color: var(--theme-accent-text);
-  border-color: var(--theme-accent, #D97706);
+  border-color: var(--theme-accent, #F08C0A);
 }
 .wizard-btn-primary:hover {
   opacity: 0.9;

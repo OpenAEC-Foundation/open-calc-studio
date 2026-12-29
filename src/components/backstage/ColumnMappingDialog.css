@@ -135,9 +135,9 @@
 .cmd-btn:hover { background: var(--theme-hover); color: var(--theme-text); border-color: var(--theme-accent); }
 
 .cmd-btn-primary {
-  background: var(--theme-accent, #D97706);
-  border-color: var(--theme-accent, #D97706);
+  background: var(--theme-accent, #F08C0A);
+  border-color: var(--theme-accent, #F08C0A);
   color: var(--theme-accent-text);
 }
-.cmd-btn-primary:hover { background: var(--theme-accent-hover, #EA580C); color: var(--theme-accent-text); }
+.cmd-btn-primary:hover { background: var(--theme-accent-hover, #FF9F1C); color: var(--theme-accent-text); }
 .cmd-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }

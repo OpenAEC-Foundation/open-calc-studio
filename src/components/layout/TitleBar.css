@@ -22,7 +22,7 @@
   right: 0;
   bottom: -2px;
   height: 2px;
-  background: linear-gradient(90deg, #D97706 0%, #F59E0B 40%, #EA580C 100%);
+  background: linear-gradient(90deg, #F08C0A 0%, #FF9F1C 40%, #FF9F1C 100%);
   pointer-events: none;
 }
 
@@ -165,7 +165,7 @@
 }
 .send-feedback-btn:hover,
 .titlebar-text-btn:hover {
-  color: var(--theme-accent);
+  color: var(--theme-accent-tint);
 }
 
 /* macOS: space for traffic light buttons on the left */
@@ -188,7 +188,7 @@
   border: 1px solid var(--theme-accent);
   border-radius: 11px;
   background: transparent;
-  color: var(--theme-accent);
+  color: var(--theme-accent-tint);
   font-size: 11px;
   font-weight: 600;
   font-family: var(--oa-font-body);
@@ -225,7 +225,7 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #D97706 0%, #F59E0B 60%, #EA580C 100%);
+  background: linear-gradient(135deg, #F08C0A 0%, #FF9F1C 60%, #FF9F1C 100%);
   color: #fff;
   font-size: 9px;
   font-weight: 700;

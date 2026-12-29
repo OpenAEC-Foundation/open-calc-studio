@@ -157,7 +157,7 @@
   width: 24px;
   height: 24px;
   border: 3px solid var(--theme-border);
-  border-top-color: var(--theme-accent, #D97706);
+  border-top-color: var(--theme-accent, #F08C0A);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -195,7 +195,7 @@
   user-select: none;
 }
 .report-toolbar-check input[type='checkbox'] {
-  accent-color: var(--theme-accent, #d97706);
+  accent-color: var(--theme-accent, #B45309);
   margin: 0;
 }
 /* Which term the report "Stand van het werk" is about; a long term name must not push the zoom away. */

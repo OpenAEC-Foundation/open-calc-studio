@@ -21,7 +21,7 @@
 .welcome-link {
   display: inline-block;
   font-size: 12px;
-  color: #D97706;
+  color: #B45309;
   text-decoration: none;
   font-weight: 500;
 }
@@ -57,9 +57,9 @@
   font-family: var(--oa-font-mono);
   font-size: 11px;
   font-weight: 600;
-  color: #D97706;
+  color: #B45309;
   text-decoration: none;
-  background: rgba(217, 119, 6, 0.08);
+  background: rgba(240, 140, 10, 0.08);
   padding: 1px 6px;
   border-radius: 3px;
 }
@@ -115,12 +115,12 @@
 .welcome-release-body code {
   font-family: var(--oa-font-mono);
   font-size: 10.5px;
-  background: var(--theme-hover, rgba(217, 119, 6, 0.10));
+  background: var(--theme-hover, rgba(240, 140, 10, 0.10));
   border-radius: 3px;
   padding: 0 3px;
 }
 .welcome-release-body a {
-  color: #D97706;
+  color: #B45309;
   text-decoration: none;
 }
 .welcome-release-body a:hover {

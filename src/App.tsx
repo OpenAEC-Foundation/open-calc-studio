@@ -671,7 +671,7 @@ function App() {
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1, gap: 12 }}>
                 <span style={{ color: 'var(--theme-text-muted)', fontSize: 14 }}>{t('app.spreadsheetEmpty')}</span>
                 <button
-                  style={{ padding: '8px 20px', background: '#d97706', color: 'white', border: 'none', borderRadius: 6, cursor: 'pointer', fontSize: 13 }}
+                  style={{ padding: '8px 20px', background: '#F08C0A', color: '#1C1917', border: 'none', borderRadius: 6, cursor: 'pointer', fontSize: 13 }}
                   onClick={() => {
                     const id = useAppStore.getState().addSubSheet();
                     useAppStore.getState().setActiveContentTab('spreadsheet');
