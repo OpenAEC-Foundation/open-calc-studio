@@ -20,7 +20,7 @@ export function dxfLayers(shapes: readonly DxfShape[]): DxfLayer[] {
 }
 
 /** A table: the units stand in its head, so the rows are names and numbers only. */
-export function DxfLayers({ layers, hidden, chosen, metersPerUnit, formatNumber, skipped, onToggle, onSelect }: {
+export function DxfLayers({ layers, hidden, chosen, metersPerUnit, formatNumber, onToggle, onSelect }: {
   layers: readonly DxfLayer[];
   hidden: ReadonlySet<string>;
   /** Ids of the shapes that are selected. */
@@ -28,8 +28,6 @@ export function DxfLayers({ layers, hidden, chosen, metersPerUnit, formatNumber,
   /** Null when the drawing unit is not known: then only the numbers of shapes show. */
   metersPerUnit: number | null;
   formatNumber: (value: number, digits: number) => string;
-  /** Elements of the file that are not shown. */
-  skipped: number;
   onToggle: (layer: string) => void;
   /** Without it the names cannot be clicked (second screen). */
   onSelect?: (shapes: DxfShape[], add: boolean) => void;
@@ -63,6 +61,5 @@ export function DxfLayers({ layers, hidden, chosen, metersPerUnit, formatNumber,
         </tbody>;
       })}
     </table>
-    {skipped > 0 && <p>{uiText('dxf.skipped', '{{count}} elements without length or area (such as text and hatches) were left out.', { count: skipped })}</p>}
   </div>;
 }

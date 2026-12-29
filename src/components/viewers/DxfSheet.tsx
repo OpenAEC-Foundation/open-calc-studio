@@ -6,7 +6,6 @@ import { memo, type Ref } from 'react';
 import type { DxfShape } from '@/services/measurement/dxfPlan';
 import type { PdfPageRotation, PdfPoint, SavedPdfMeasurement } from '@/types/pdfWorkspace';
 import { COUNT_MARK_FONT_PIXELS, countMarkRadius } from './countMarks';
-import './DxfSheet.css';
 
 const n = (value: number) => Math.round(value * 1000) / 1000;
 /** A loose point becomes a line without length: with a round cap that is a dot. */

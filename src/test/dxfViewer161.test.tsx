@@ -81,6 +81,10 @@ it('opens a drawing into the estimate, with the unit of the file as its scale', 
   expect([...node.querySelectorAll('.dxf-layers tbody tr')].find(tr => tr.textContent!.includes('WALLS'))!.textContent).toBe('WALLS27.00');
   expect(node.querySelector('.dxf-size')!.textContent).toBe('3.10 × 4.10 m');
   expect([...node.querySelectorAll('button')].some(b => b.getAttribute('aria-label') === tr('pdf.calibrate'))).toBe(false);
+  // What was left out is said once, and can be closed.
+  expect(node.querySelector('.dxf-notice')!.textContent).toContain('were left out');
+  await act(async () => node.querySelector<HTMLButtonElement>('.dxf-notice button')!.click());
+  expect(node.textContent).not.toContain('were left out');
   expect(getDocument).not.toHaveBeenCalled();
 });
 

@@ -28,7 +28,7 @@
 .dxf-unit select.dxf-unit-missing { border-color: #b45309; }
 
 /* Layers, under the measurements in the list on the right. */
-.pdf-ws-list--layers { width: 320px; }
+.pdf-ws-list--layers { width: 340px; }
 .pdf-ws-list--layers .pdf-ws-rows { flex: 0 1 auto; max-height: 45%; }
 .dxf-layers { flex: 1; min-height: 0; overflow: auto; border-top: 1px solid var(--theme-border); }
 .dxf-layers table { width: 100%; border-collapse: collapse; table-layout: fixed; }
@@ -42,8 +42,8 @@
 .dxf-layers input { display: block; margin: 0; }
 .dxf-layers tbody th { padding: 0; font-weight: 400; text-align: start; }
 .dxf-layers tbody button {
-  display: block; width: 100%; height: 26px; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit;
-  text-align: start; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  display: block; width: 100%; min-height: 26px; padding: 4px 6px; border: 0; background: none; color: inherit; font: inherit;
+  text-align: start; cursor: pointer; overflow-wrap: anywhere; /* a long name goes on below, never cut off */
 }
 .dxf-layers tbody button:disabled { cursor: default; }
 .dxf-layers tbody button[aria-pressed="true"] { font-weight: 600; }
@@ -51,7 +51,9 @@
 .dxf-layers .dxf-layer-block { color: var(--theme-text-secondary); }
 .dxf-layers .dxf-layer-block button { padding-inline-start: 18px; }
 .dxf-layer--hidden { color: var(--theme-text-faint); }
-.dxf-layers p { margin: 0; padding: 10px; color: var(--theme-text-secondary); }
+
+/* What was left out of a drawing: information, not an error. */
+.dxf-notice { border-color: var(--theme-border); background: var(--theme-surface); color: var(--theme-text); }
 
 @container pdf-ws (max-width: 700px) {
   .pdf-ws-list--layers { width: auto; max-height: 260px; }

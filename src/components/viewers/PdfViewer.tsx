@@ -27,6 +27,7 @@ import { drawCountMarks, isOnCountMark, removeCountMark } from './countMarks';
 import { nextRotation, pointFromRotatedPage, rotatedPageSize } from './pdfPageRotation';
 import { rectanglePoints, removeVertex, snapToVertex } from '@/services/measurement/polygonGeometry';
 import './PdfViewer.css';
+import './DxfSheet.css'; // after PdfViewer.css: it changes some of it for a DXF
 
 const EMPTY = emptyPdfWorkspace();
 /** The drawing (document + source) and target the viewer last showed. Leaving the PDF tab
@@ -126,6 +127,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
   const [points, setPoints] = useState<PdfPoint[]>([]);
   const [linkingId, setLinkingId] = useState<string | null>(null);
   const [error, setError] = useState('');
+  const [leftOut, setLeftOut] = useState<{ sourceId: string; count: number } | null>(null); // said once, when a DXF is opened
   const [rendered, setRendered] = useState(0);
   const [rendering, setRendering] = useState(false);
   const [fitWidth, setFitWidth] = useState(true); // zoom follows the width of the drawing area
@@ -363,7 +365,8 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
   async function openDxf(file: File) {
     try {
       setError('');
-      const { source: added } = await createDxfSource(file);
+      const { source: added, plan: read } = await createDxfSource(file), count = Object.values(read.skipped).reduce((sum, found) => sum + found, 0);
+      setLeftOut(count ? { sourceId: added.id, count } : null);
       changeWorkspace(w => ({ ...w, activeSourceId: added.id, sources: w.sources.some(s => s.id === added.id) ? w.sources : [...w.sources, added] }));
     } catch (e) { setError(errorText(e)); }
   }
@@ -579,6 +582,11 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
   const countHint = points.length
     ? uiText('pdf.marks.counted', 'Counted: {{marks}}. Press Enter or double-click the last item to finish.', { marks: points.length })
     : uiText('pdf.marks.hint', 'Click each item you want to count.');
+  useEffect(() => {
+    if (!leftOut) return;
+    const timer = setTimeout(() => setLeftOut(null), 10_000);
+    return () => clearTimeout(timer);
+  }, [leftOut]);
   const dxfHint = scale ? uiText('dxf.selectHint', 'Click a layer or block in the list, or click shapes in the drawing (Ctrl+click adds). Drag to pan, scroll to zoom.') : uiText('dxf.unitNeeded', 'Choose the drawing unit to get metres.');
   const stepHint = !source
     ? isDxf ? uiText('dxf.start', 'Open a DXF drawing to measure lengths, areas and counts, or to take totals per layer.') : uiText("pdf.start", "Start by adding a PDF drawing.")
@@ -710,6 +718,10 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
           <span className="pdf-ws-alert-text">{error}</span>
           {iconButton(uiText("pdf.dismiss", "Dismiss"), <Icon>{ICONS.close}</Icon>, () => setError(''), false, 'oa-icon-button--small')}
         </div>}
+        {!error && leftOut && leftOut.sourceId === source?.id && <div role="status" className={`pdf-ws-alert dxf-notice${hintText ? ' pdf-ws-alert--above-bar' : ''}`}>
+          <span className="pdf-ws-alert-text">{uiText('dxf.skipped', '{{count}} elements without length or area (such as text and hatches) were left out.', { count: leftOut.count })}</span>
+          {iconButton(uiText("pdf.dismiss", "Dismiss"), <Icon>{ICONS.close}</Icon>, () => setLeftOut(null), false, 'oa-icon-button--small')}
+        </div>}
         <div ref={stage} className={`pdf-ws-scroll${frame ? ' dxf-surface' : ''}`} tabIndex={-1}>
           {!source && <div className="pdf-ws-empty">
             <Icon className="pdf-ws-empty-icon">{isDxf ? ICONS.plan : ICONS.file}</Icon>
@@ -796,7 +808,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
             {!readOnly && iconButton(uiText("remove", "Remove"), <Icon>{ICONS.remove}</Icon>, () => confirmThen(uiText("pdf.removeConfirm", "Remove measurement? A linked individual quantity keeps its last known value; a linked total changes."), () => putMeasurement(m.id, null, `${uiText('remove', 'Remove')}: ${m.label}`)), false, 'oa-icon-button--small pdf-ws-row-remove')}
           </li>)}
         </ul>
-        {plan && <DxfLayers layers={layers} hidden={hidden} chosen={selected} metersPerUnit={metersPerUnit} formatNumber={formatNumber} skipped={Object.values(plan.skipped).reduce((sum, count) => sum + count, 0)}
+        {plan && <DxfLayers layers={layers} hidden={hidden} chosen={selected} metersPerUnit={metersPerUnit} formatNumber={formatNumber}
           onToggle={toggleLayer} onSelect={readOnly ? undefined : select} />}
       </aside>}
       {!readOnly && removing && workspace.sources.some(s => s.id === removing.sourceId) && (() => {
