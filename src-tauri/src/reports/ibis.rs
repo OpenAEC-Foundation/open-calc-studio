@@ -12,7 +12,7 @@
 //! The staart (footer) cascade reuses the same item-driven computation as bouw1.rs:
 //! percentages and amounts come from the live staart_* CostItems, never hardcoded.
 
-use super::{CostItem, ReportRequest};
+use super::{CostItem, NumberFormat, ReportRequest};
 
 static IBIS_TEMPLATE: &str = include_str!("../../../tenants/bouw1/templates/ibis.typ");
 // Logos are user-supplied via CompanyInfo.logoLeft/logoRight (PNG base64).
@@ -295,7 +295,9 @@ fn build_ibis_totalen(request: &ReportRequest) -> Option<IbisTotalen> {
         .filter(|i| i.row_type.starts_with("staart_"))
         .collect();
     if staart_items.is_empty() {
-        return None;
+        // Zonder staart: alleen de regels van het meer- en minderwerk, als die er zijn.
+        let rows: Vec<IbisTotalenRow> = request.contract_change_lines_after(f64::INFINITY).into_iter().map(|line| change_row(nf, line)).collect();
+        return if rows.is_empty() { None } else { Some(IbisTotalen { rows }) };
     }
 
     // Grondslag per opslag zoals in de app (computeStaartItemBreakdowns) en
@@ -500,7 +502,23 @@ fn build_ibis_totalen(request: &ReportRequest) -> Option<IbisTotalen> {
         is_bold: true,
     });
 
+    // Meer- en minderwerk met akkoord, met de aanneemsom erna (#46).
+    rows.extend(request.contract_change_lines().into_iter().map(|line| change_row(nf, line)));
+
     Some(IbisTotalen { rows })
+}
+
+/// Een regel van het meer- en minderwerk in de staart.
+fn change_row(nf: &NumberFormat, (label, value, strong): (String, f64, bool)) -> IbisTotalenRow {
+    IbisTotalenRow {
+        symbol: if strong { "*".into() } else { String::new() },
+        label,
+        percentage: String::new(),
+        bedrag: String::new(),
+        post: if strong { String::new() } else { nf.currency(value) },
+        totaal: if strong { nf.currency(value) } else { String::new() },
+        is_bold: strong,
+    }
 }
 
 /// Strip trailing colon and whitespace from a staart label for the cascade.

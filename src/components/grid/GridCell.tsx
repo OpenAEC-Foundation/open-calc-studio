@@ -1,6 +1,7 @@
+import { droppedRows } from '@/services/execution/droppedRows';
 import { isDirectModel, priceAddsToRate, priceIsHourlyRate, regelHourlyRate, regelParts } from '@/services/calculation/regelParts';
 import React from 'react';
-import { useTranslation } from 'react-i18next';
+import type { CellView } from './useCellView';
 import type { CostItem } from '@/types/costModel';
 import type { GridColumn } from '@/types/costModel';
 import { isContainerRowType } from '@/types/costModel';
@@ -8,6 +9,7 @@ import { formatNumber, formatCurrency } from '@/utils/formatting';
 import { isHoursColumn, valueColumnKey, isCellEditable } from './gridConstants';
 import { useAppStore, type AppStore } from '@/state/appStore';
 import { followsPostQuantity } from '@/services/measurement/measurementLines';
+import { perUnitPostIds } from '@/services/calculation/perUnitQuantity';
 import { formatUnit } from '@/i18n/formatUnit';
 import { resolvePdfQuantity } from '@/services/pdf/pdfWorkspace';
 import { getScopedPostHours } from '@/services/grid/postHours';
@@ -18,7 +20,14 @@ import { missingHoursPerUnit } from '@/services/calculation/hourLine';
 import { uiText } from '@/i18n/uiText';
 import { resourceTypeLabel } from './resourceTypeLabel';
 import { regelKostenEd } from '@/services/grid/cellValue';
+import { ExtraWorkIcon } from '@/components/execution/ExtraWorkIcon';
 import { formatPerUnit, formatPerUnitPlain, hasNormDivisor, normDivisor, perUnitNorm } from '@/services/grid/perUnit';
+
+/** Past de tekst niet in de cel, dan staat hij bij aanwijzen helemaal in beeld (#278). */
+function showCutOffText({ currentTarget: el }: React.MouseEvent<HTMLElement>) {
+  if (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight) el.title = el.textContent ?? '';
+  else el.removeAttribute('title');
+}
 
 // Eén opzoektabel per items-lijst, gedeeld door alle cellen (geen find per cel).
 const itemIndex = new WeakMap<CostItem[], Map<string, CostItem>>();
@@ -85,7 +94,7 @@ function valueFromOtherRows(state: AppStore, item: CostItem, key: string, isChap
     case 'branch': return schedule.branches?.find((b) => b.id === (item.branchId ?? 'main'))?.name;
     // Rekenregel die het aantal van zijn post volgt (#165).
     case 'quantity': return item.rowType === 'regel' && !!item.parentId
-      && followsPostQuantity(item, itemById(items).get(item.parentId));
+      && followsPostQuantity(item, itemById(items).get(item.parentId), perUnitPostIds(items).has(item.parentId));
     default: return undefined;
   }
 }
@@ -102,18 +111,16 @@ interface Props {
   hasChildren?: boolean;
   isChapterFooter?: boolean;
   resourceTotals?: Record<string, number>;
+  /** Taal, weergave, valuta en uurlonen, gedeeld door alle cellen (`useCellView`). */
+  cellView: CellView;
   /** Cel-niveau wijzigingsmarkering: deze cel is gewijzigd sinds bijhouden aan staat. */
   isChangedCell?: boolean;
   onToggleCollapse?: () => void;
 }
 
-export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, rowIndex, isActive, isCellSelected, hideTotal, hasChildren, isChapterFooter, resourceTotals, isChangedCell, onToggleCollapse }) => {
-  const { t } = useTranslation('grid');
-  const gridView = useAppStore((s) => s.gridView);
+export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, rowIndex, isActive, isCellSelected, hideTotal, hasChildren, isChapterFooter, resourceTotals, cellView, isChangedCell, onToggleCollapse }) => {
+  const { t, gridView, currency, tarieven: eigenTarieven } = cellView;
   const fromOtherRows = useAppStore((s) => valueFromOtherRows(s, item, column.key, isChapterFooter));
-  // Bedragen met het aantal decimalen van de begrotingsvaluta (JPY 0, EUR 2).
-  const currency = useAppStore((s) => s.schedule.currency);
-  const eigenTarieven = useAppStore((s) => s.schedule.tarieven);
   const pdfWorkspace = useAppStore((s) =>
     (isHoursColumn(column.key) || column.key === 'quantity') && item.quantityLink?.source === 'pdf'
       ? s.schedule.pdfWorkspace : undefined);
@@ -474,10 +481,16 @@ ${t('common:tooltip.priceAddsToRate')}`;
   // regels) — cursief + eigen kleur, zodat ze niet als dubbele invoer lezen.
   const isDerivedSum = (isBgr || isBwk) && (column.type === 'computed' || isPostHoursCell) && !isChapterFooter;
 
+  // Extra or omitted work (#46): the row of a variation order says so before its code, or before its name where the view has no codes of its own.
+  const isOrderMark = column.key === (gridView === 'wpcalc' ? 'description' : 'code') && !isChapterFooter;
+  const order = useAppStore(s => (isOrderMark ? s.schedule.execution?.variations?.find(candidate => (candidate.chapterId ?? candidate.droppedId) === item.id) : undefined));
+  const isDropped = useAppStore(s => droppedRows(s.schedule.execution?.variations, s.items).has(item.id));
+  const orderText = order && `${t(order.droppedId ? 'common:execution.lessWork' : 'common:execution.moreWork')} ${t(order.approvedOn ? 'common:execution.orderAgreed' : 'common:execution.orderPending', { number: order.number })}`;
+
   return (
     <div
-      className={`grid-cell${isActive ? ' active' : ''}${isCellSelected ? ' cell-selected' : ''}${alignClass}${isChapterBold ? ' bold' : ''}${column.key === 'rowType' ? ' type-cell' : ''}${isWitregel && isDescCol ? ' witregel-desc' : ''}${editable ? ' editable-value' : ''}${isDescCol ? ' col-description' : ''}${isDerivedSum ? ' derived-sum' : ''}${isChangedCell ? ' changed-cell' : ''}${colWidth === 0 ? ' is-hidden' : ''}`}
-      title={cellTooltip || undefined}
+      className={`grid-cell${isActive ? ' active' : ''}${isCellSelected ? ' cell-selected' : ''}${alignClass}${isChapterBold ? ' bold' : ''}${column.key === 'rowType' ? ' type-cell' : ''}${isWitregel && isDescCol ? ' witregel-desc' : ''}${editable ? ' editable-value' : ''}${isDescCol ? ' col-description' : ''}${isDerivedSum ? ' derived-sum' : ''}${isChangedCell ? ' changed-cell' : ''}${colWidth === 0 ? ' is-hidden' : ''}${isDropped ? ' is-dropped' : ''}`}
+      title={cellTooltip || (isDropped && isDescCol ? t('common:execution.variationDrops') : undefined)}
       data-col={column.key}
       style={{
         width: colWidth,
@@ -510,6 +523,13 @@ ${t('common:tooltip.priceAddsToRate')}`;
         ) : (
           <span className="grid-collapse-spacer" aria-hidden="true" />
         )
+      )}
+      {order && (
+        <button type="button" className="grid-extra-work" title={orderText} aria-label={orderText}
+          onMouseDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()}
+          onClick={event => { event.stopPropagation(); useAppStore.getState().setActiveContentTab('uitvoering'); }}>
+          <ExtraWorkIcon less={!!order.droppedId} />
+        </button>
       )}
       {showExcelIcon && (
         <svg className="grid-excel-link-icon" width="10" height="10" viewBox="0 0 16 16" fill="currentColor">
@@ -544,7 +564,7 @@ ${t('common:tooltip.priceAddsToRate')}`;
       {(isWitregel || item.rowType === 'tekstregel') && isDescCol ? (
         // Wit- en tekstregels: terugloop — de rij groeit mee (getRowHeight).
         // Opmaak geldt voor de hele regel (zie tabblad Tekstopmaak).
-        <span style={{
+        <span onMouseEnter={showCutOffText} style={{
           whiteSpace: 'pre-wrap',
           overflow: 'hidden',
           wordBreak: 'break-word',
@@ -557,7 +577,7 @@ ${t('common:tooltip.priceAddsToRate')}`;
           fontSize: item.textSize ? `${item.textSize}px` : undefined,
         }}>{getValue()}</span>
       ) : (
-        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{getValue()}</span>
+        <span onMouseEnter={cellTooltip ? undefined : showCutOffText} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{getValue()}</span>
       )}
       {/* Btw-tarief-markering: klein label achter de omschrijving zodat
           zichtbaar is welke onderdelen laag/hoog belast zijn (rechtermuisknop

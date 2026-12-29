@@ -9,8 +9,7 @@ import { childElement, childElements, parseLiteXml, textContent, type XElement }
 import { a2063TextLines, a2063Unit } from './onlvImporter';
 import type { ImportResult } from './types';
 import type { CostItem, CostUnit } from '@/types/costModel';
-import { createDefaultItems } from '@/data/defaultBudget';
-import { planCountryChange } from '@/services/project/countryPlan';
+import { importedTail, NO_MARKUPS } from '@/services/project/importedTail';
 
 const value = (el: XElement | null, name: string): string => textContent(childElement(el, name)).trim();
 const number = (raw: string): number | null => {
@@ -127,17 +126,13 @@ export function importGaeb(xml: string, fileName?: string): ImportResult {
   // De staart van een nieuwe begroting, zodat er opslagen in te vullen zijn (#197). Opslagen
   // op 0 %: een bestek zegt niets over jouw opslagen, en die komen in de X84-eenheidsprijzen.
   // Btw volgens Duitsland (GAEB is de Duitse standaard); de valuta blijft die van het bestand.
-  const staart = createDefaultItems().map(item =>
-    item.staartPercentage !== null && item.rowType !== 'staart_btw' && item.rowType !== 'staart_btw_laag'
-      ? { ...item, staartPercentage: 0, quantity: 0 } : item);
-  const german = planCountryChange({ currency }, staart, 'DE', undefined);
   return {
     schedule: {
       name, projectName: name, currency, country: 'DE',
-      uitvoeringskosten: 0, algemeneKosten: 0, winstRisico: 0,
+      ...NO_MARKUPS,
       ...(gaebSource ? { gaebSource } : {}),
     },
-    items: [...builder.items, ...(german.items ?? staart)],
+    items: [...builder.items, ...importedTail('DE')],
     warnings, format: 'gaeb',
   };
 }

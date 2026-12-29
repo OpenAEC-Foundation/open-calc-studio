@@ -9,11 +9,12 @@ import { useAppStore } from '@/state/appStore';
 import { CostGrid } from '@/components/grid/CostGrid';
 import { getIfcSession, subscribeIfc, ifcRevision, ifcCommand, loadIfcModel } from '@/services/ifc/ifcLiteWorkspace';
 import { aggregateTakeoff } from '@/services/ifc/ifcTakeoff';
+import { EMPTY_IFC_LINKS, filterIfcElements, indexIfcLinks, type IfcElementFilter } from '@/services/ifc/elementFilter';
 import './ThreeDViewer.css';
 import { getNumberLocale } from '@/utils/formatting';
 
 export function ThreeDViewer() {
-  useTranslation(); // opnieuw tekenen bij een taal- of notatiewissel (#65)
+  const { t } = useTranslation(); // opnieuw tekenen bij een taal- of notatiewissel (#65)
   const docId=useAppStore(s=>s.activeDocumentId);
   const targetId=useAppStore(s=>s.activeItemId);
   const items=useAppStore(s=>s.items);
@@ -24,7 +25,24 @@ export function ThreeDViewer() {
   const input=useRef<HTMLInputElement>(null);
   const [error,setError]=useState(''); const [loading,setLoading]=useState(false);
   const [key,setKey]=useState('__count__'); const width=useAppStore(s=>s.ifcSplitPercent); const setWidth=useAppStore(s=>s.setIfcSplitPercent);
-  const selected=session?.selected??[];
+  const model=session?.model;
+  const takeoff=useAppStore(s=>s.schedule.ifcTakeoff);
+  // Which rows already use which elements (#161): shown in the list and usable as a filter.
+  const links=useMemo(()=>model?indexIfcLinks(model,items,takeoff):EMPTY_IFC_LINKS,[model,items,takeoff]);
+  const modelKey=`${docId}:${model?.id??''}`;
+  const [filter,setFilter]=useState<{modelKey:string}&Required<IfcElementFilter>>();
+  // Only the elements that pass the list filter stay visible in 3D.
+  const visibleIds=useMemo(()=>{
+    if(!model||filter?.modelKey!==modelKey||(!filter.search.trim()&&!filter.type&&!filter.link))return null;
+    return new Set(filterIfcElements(model.elements,filter.search,filter,links).map(element=>element.expressId));
+  },[model,modelKey,filter,links]);
+  // Selected elements hidden by the filter are not measured or applied.
+  const selection=session?.selected??[];
+  const selected=visibleIds?selection.filter(id=>visibleIds.has(id)):selection;
+  const isolated=session?.isolated??false;
+  const revealItem=useAppStore(s=>s.revealItem);
+  /** Jump to a linked row in the estimate beside the model (opens collapsed parents). */
+  const openItem=(itemId:string)=>{if(!revealItem(itemId))setError(t('ifc.rowHidden'));};
   const elementIndex = useMemo(() => new Map(session?.model.elements.map(element => [element.expressId, element]) ?? []), [session?.model.elements]);
   const first=elementIndex.get(selected[0]);
   const options=first?.quantities.filter(q=>selected.every(id=>elementIndex.get(id)?.quantities.some(v=>v.key===q.key&&v.kind===q.kind)))??[];
@@ -59,17 +77,17 @@ export function ThreeDViewer() {
     for(const m of session?.meshes??[]){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(m.positions,3));g.setAttribute('normal',new THREE.BufferAttribute(m.normals,3));g.setIndex(new THREE.BufferAttribute(m.indices,1));const material=new THREE.MeshStandardMaterial({color:new THREE.Color(m.color[0],m.color[1],m.color[2]),opacity:m.color[3],transparent:m.color[3]<1,side:THREE.DoubleSide,roughness:.8});const mesh=new THREE.Mesh(g,material);if(m.origin)mesh.position.fromArray(m.origin);mesh.userData.expressId=m.expressId;r.group.add(mesh);}
     r.fit();r.controls.dispatchEvent({type:'change'});
   },[docId,session?.meshes]);
-  useEffect(()=>{const r=rendererState.current;if(!r)return;const selectedSet=new Set(selected);for(const o of r.group.children){const m=o as THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial>;const isSelected=selectedSet.has(m.userData.expressId);m.material.emissive.set(isSelected?0x006699:0x000000);m.visible=!session?.isolated||isSelected;}r.controls.dispatchEvent({type:'change'});},[revision,docId]);
+  useEffect(()=>{const r=rendererState.current;if(!r)return;const selectedSet=new Set(selected);for(const o of r.group.children){const m=o as THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial>;const id=m.userData.expressId;const isSelected=selectedSet.has(id);m.material.emissive.set(isSelected?0x006699:0x000000);m.visible=(!visibleIds||visibleIds.has(id))&&(!isolated||isSelected);}r.controls.dispatchEvent({type:'change'});},[revision,docId,visibleIds,isolated]);
   useEffect(()=>{rendererState.current?.fit();},[session?.cameraRevision]);
   return <div className="ifc-workspace">
-    <header><strong>{uiText("ifc.title", "3D & Estimate · IFC-Lite")}</strong><button disabled={loading} onClick={()=>input.current?.click()}>{uiText("ifc.open", "Open IFC")}</button><input ref={input} type="file" accept=".ifc" hidden onChange={e=>{const file=e.target.files?.[0];if(file)void load(file);e.target.value='';}}/><button onClick={()=>run('fit')} disabled={!session}>{uiText("ifc.fit", "Fit all")}</button><button onClick={()=>run('isolate',{enabled:!session?.isolated})} disabled={!selected.length}>{uiText("ifc.isolate", "Isolate selection")}</button><label>{uiText("ifc.split", "Split")}<input type="range" min="30" max="70" value={width} onChange={e=>setWidth(Number(e.target.value))}/></label></header>
+    <header><strong>{uiText("ifc.title", "3D & Estimate · IFC-Lite")}</strong><button disabled={loading} onClick={()=>input.current?.click()}>{uiText("ifc.open", "Open IFC")}</button><input ref={input} type="file" accept=".ifc" hidden onChange={e=>{const file=e.target.files?.[0];if(file)void load(file);e.target.value='';}}/><button onClick={()=>run('fit')} disabled={!session}>{uiText("ifc.fit", "Fit all")}</button><button onClick={()=>run('isolate',{enabled:!isolated})} disabled={!isolated&&!selected.length}>{uiText("ifc.isolate", "Isolate selection")}</button><label>{uiText("ifc.split", "Split")}<input type="range" min="30" max="70" value={width} onChange={e=>setWidth(Number(e.target.value))}/></label></header>
     {error&&<div role="alert" className="ifc-error">{error}</div>}
     <div className="ifc-columns">
       <section className="ifc-model" style={{width:`${width}%`}} aria-label={uiText("ifc.model", "IFC model")} onDragOver={e=>{e.preventDefault();e.stopPropagation();}} onDrop={e=>{e.preventDefault();e.stopPropagation();const file=e.dataTransfer.files[0];if(file)void load(file);}}>
         <div className="ifc-canvas" ref={mount}/>
         {(!session||loading)&&<div className="ifc-status" role="status">{loading?uiText("ifc.loading", "IFC-Lite is loading geometry and quantities…"):uiText("ifc.drop", "Open or drop an IFC file. Click an element; Ctrl/⌘-click to select several.")}</div>}
-        {session && <IfcElementBrowser key={`${docId}:${session.model.id}`} model={session.model} selected={selected} run={run} />}
-        <div className="ifc-takeoff"><select aria-label={uiText("ifc.quantity", "IFC quantity")} value={metric} onChange={e=>setKey(e.target.value)}><option value="__count__">{uiText("ifc.count", "Element count")}</option>{options.map(q=><option key={q.key} value={q.key}>{q.label} ({q.unit})</option>)}</select><strong>{total?`${total.value.toLocaleString(`${getNumberLocale()}-u-nu-latn`,{maximumFractionDigits:4})} ${total.unit}`:uiText("ifc.select", "Select elements")}</strong><button disabled={!total||!eligible} onClick={()=>run('takeoff',{quantityKey:metric,itemId:targetId})}>{uiText("ifc.takeoff", "Apply to selected item")}</button><small>{eligible?`${target?.nr} ${target?.description}`:uiText("ifc.target", "Select an estimate item or calculation line on the right.")} {uiText("ifc.quantityHelp", "Quantities come from IFC quantity sets; check gross/net values.")}</small></div>
+        {model && <IfcElementBrowser key={modelKey} model={model} selected={selection} run={run} links={links} onOpenItem={openItem} onFilterChange={next=>setFilter({...next,modelKey})} />}
+        <div className="ifc-takeoff"><select aria-label={uiText("ifc.quantity", "IFC quantity")} value={metric} onChange={e=>setKey(e.target.value)}><option value="__count__">{uiText("ifc.count", "Element count")}</option>{options.map(q=><option key={q.key} value={q.key}>{q.label} ({q.unit})</option>)}</select><strong>{total?`${total.value.toLocaleString(`${getNumberLocale()}-u-nu-latn`,{maximumFractionDigits:4})} ${total.unit}`:uiText("ifc.select", "Select elements")}</strong><button disabled={!total||!eligible} onClick={()=>run('takeoff',{quantityKey:metric,itemId:targetId,elementIds:selected})}>{uiText("ifc.takeoff", "Apply to selected item")}</button><small>{eligible?`${target?.nr} ${target?.description}`:uiText("ifc.target", "Select an estimate item or calculation line on the right.")} {uiText("ifc.quantityHelp", "Quantities come from IFC quantity sets; check gross/net values.")}</small></div>
       </section>
       <section className="ifc-budget" aria-label={uiText("ifc.budgetLabel", "Estimate beside IFC")}><CostGrid/></section>
     </div>

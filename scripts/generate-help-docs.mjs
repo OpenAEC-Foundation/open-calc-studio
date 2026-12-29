@@ -13,7 +13,7 @@ import { pathToFileURL } from 'node:url';
 const ROOT = join(import.meta.dirname, '..');
 
 /** Same order as HELP_SECTIONS in src/help/sections.ts (the test compares them). */
-export const SECTION_ORDER = ['start', 'estimate', 'files', 'reports', 'models', 'review', 'workspace', 'reference'];
+export const SECTION_ORDER = ['start', 'estimate', 'execution', 'files', 'reports', 'models', 'review', 'workspace', 'reference'];
 
 export const GUIDES = {
   en: {

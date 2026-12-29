@@ -201,8 +201,6 @@ export function parseLiteXml(input: string): XElement {
 
 // ── Hulpfuncties op de boom ─────────────────────────────────────────────────
 
-export const isElement = (node: XElement | string): node is XElement => typeof node !== 'string';
-
 /** Directe kind-elementen met deze naam. */
 export function childElements(el: XElement | null | undefined, name: string): XElement[] {
   const out: XElement[] = [];

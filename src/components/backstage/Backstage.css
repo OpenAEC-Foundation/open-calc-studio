@@ -200,7 +200,7 @@
 .cloud-row:first-of-type { border-top: none; }
 .cloud-row:hover { background: var(--theme-hover); }
 .cloud-row.is-folder { font-weight: 600; }
-.cloud-row.just-uploaded { background: rgba(217, 119, 6, 0.12); }
+.cloud-row.just-uploaded { background: rgba(240, 140, 10, 0.12); }
 .cloud-row .cloud-icon { flex-shrink: 0; display: flex; align-items: center; }
 .cloud-row .cloud-name {
   flex: 1;
@@ -215,7 +215,7 @@
   border-radius: 6px;
   border: 1px solid var(--theme-accent);
   background: transparent;
-  color: var(--theme-accent);
+  color: var(--theme-accent-tint);
   font-size: 11px;
   font-weight: 600;
   flex-shrink: 0;

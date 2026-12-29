@@ -6,6 +6,7 @@
 import { uiText } from '@/i18n/uiText';
 import { showError } from '@/services/file/nativeFileService';
 import { useAppStore } from '@/state/appStore';
+import { sheetRemovalStep } from '@/state/slices/spreadsheetHistorySlice';
 import type { CostItem } from '@/types/costModel';
 import { execute } from './execute';
 import type { NewRowKind } from './rowFields';
@@ -30,15 +31,19 @@ function openSheet(): string | null {
   return activeContentTab === 'spreadsheet' ? activeSubSheetId : null;
 }
 
-/** Undo, as the title bar and Ctrl+Z do: in the open spreadsheet, otherwise in the estimate. */
+/** Undo, as the title bar and Ctrl+Z do: a spreadsheet that was just removed, the open one, otherwise the estimate. */
 export function undoHere(): void {
-  const sheet = openSheet(), { spreadsheetUndo, undoStack } = useAppStore.getState();
+  const removed = sheetRemovalStep(useAppStore.getState(), 'spreadsheetUndo');
+  const sheet = removed ?? openSheet(), { spreadsheetUndo, undoStack } = useAppStore.getState();
   if (!sheet) { if (undoStack.length) void runCommand('edit.undo'); }
   else if (spreadsheetUndo.some(step => step.sheetId === sheet)) void runCommand('sheet.undo', { id: sheet });
+  // With no spreadsheet open, the one that came back is the one to look at.
+  const { activeContentTab, activeSubSheetId, setActiveSubSheet } = useAppStore.getState();
+  if (removed && activeContentTab === 'spreadsheet' && !activeSubSheetId) setActiveSubSheet(removed);
 }
 
 export function redoHere(): void {
-  const sheet = openSheet(), { spreadsheetRedo, redoStack } = useAppStore.getState();
+  const sheet = sheetRemovalStep(useAppStore.getState(), 'spreadsheetRedo') ?? openSheet(), { spreadsheetRedo, redoStack } = useAppStore.getState();
   if (!sheet) { if (redoStack.length) void runCommand('edit.redo'); }
   else if (spreadsheetRedo.some(step => step.sheetId === sheet)) void runCommand('sheet.redo', { id: sheet });
 }
@@ -55,11 +60,12 @@ const HOLDS_RESOURCES: readonly CostItem['rowType'][] = ['begrotingspost', 'bewa
  */
 export function placeAtCursor(kind: NewRowKind, itemId: string | null): Place | null {
   const { items } = useAppStore.getState();
-  const byId = new Map(items.map(item => [item.id, item]));
-  const active = itemId ? byId.get(itemId) : undefined;
+  // The ribbon asks this at every cell move: look up the few rows above, not a map of all of them.
+  const rowOf = (id: string | null) => id ? items.find(item => item.id === id) : undefined;
+  const active = rowOf(itemId);
   /** The row itself and those it is in, from the inside out. */
   const path: CostItem[] = [];
-  for (let at = active; at && !path.includes(at); at = at.parentId ? byId.get(at.parentId) : undefined) path.push(at);
+  for (let at = active; at && !path.includes(at); at = rowOf(at.parentId)) path.push(at);
 
   const rows: NewRow[] = [{ kind }];
   const after = (row: CostItem): Place => ({ rows, ...(row.parentId ? { parentId: row.parentId } : {}), afterId: row.id });

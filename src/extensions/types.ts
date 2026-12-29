@@ -3,6 +3,8 @@
  * Modeled after Open 2D Studio's extension architecture.
  */
 
+import type { Bc3ReviewData } from '@/services/importers/types';
+
 // ── Categories & Permissions ──
 
 export type ExtensionCategory =
@@ -122,6 +124,8 @@ export interface ImportResult {
   warningCodes?: { code: string; params?: Record<string, string | number> }[];
   /** Formaat-aanduiding ('bc3', …); bepaalt de vertaalsleutels van `warningCodes`. */
   format?: string;
+  /** Alleen bij FIEBDC-3: bedragen uit het bestand voor het controlevenster vóór de import (#161). */
+  bc3Review?: Bc3ReviewData;
 }
 
 // ── UI Registration Types ──
