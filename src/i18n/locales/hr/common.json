@@ -1088,6 +1088,7 @@
       "ifcxNoEstimate": "U ovoj datoteci još nema troškovnika. Ono što izradite sprema se u nju, a sve što je već u datoteci ostaje.",
       "ifcxNotKept": "Nije spremljeno: podaci drugog softvera u ovoj .ifcx datoteci bili bi izgubljeni. Upotrijebite Spremi kao i odaberite .ifcCalc.",
       "ifcxIncomplete": "Ova IFCX datoteka nije potpuna: sadrži dijelove troškovnika, ali ne i sam troškovnik.",
+      "ifcxTooComplex": "Ova IFCX datoteka je previše složena za otvaranje: njezini se dijelovi previše puta pozivaju jedni na druge.",
       "ifcxClash": "Nije spremljeno: netko drugi promijenio je isto u ovoj datoteci nakon što ste je otvorili: {{places}}. Spremite svoju verziju pod drugim imenom.",
       "ifcxMerged": "Netko drugi također je promijenio {{name}}. Njegove i vaše promjene su spremljene; ponovno otvorite datoteku da vidite njegove.",
       "ifcxMergedShown": "Netko drugi također je promijenio {{name}}. Njegove i vaše promjene su spremljene, a njegove sada vidite na zaslonu."
