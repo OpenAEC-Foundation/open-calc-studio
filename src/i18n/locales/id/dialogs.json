@@ -179,5 +179,16 @@
     "noLines": "Item ini tidak memiliki baris atau harga untuk disimpan.",
     "notStored": "Tidak disimpan: peramban ini tidak dapat menyimpan resep.",
     "replaces": "Sudah ada resep sendiri dengan nama ini. Menyimpan akan menggantikannya."
+  },
+  "resourcePrices": {
+    "filter": "Saring menurut kode atau uraian",
+    "lines": "Baris",
+    "totalQuantity": "Jumlah total",
+    "newPrice": "Harga baru",
+    "changing": "Baris yang berubah: {{n}}",
+    "variants": "Hanya baris dari varian yang dipilih yang berubah. Baris yang juga dipakai varian lain ikut berubah di sana.",
+    "skipped": "Baris yang diubah: {{changed}}. Dibiarkan karena berubah saat jendela ini terbuka: {{skipped}}.",
+    "allPrices": "Semua harga",
+    "wages": "Juga upah per jam"
   }
 }

@@ -47,13 +47,6 @@
     "expandAll": "Expandir tudo",
     "collapseMeasurementLines": "Recolher as linhas de medição",
     "expandMeasurementLines": "Mostrar as linhas de medição",
-    "pricesPct": "Preços %",
-    "pricesPctTitle": "Aumentar ou reduzir todos os preços (preço/recurso, materiais, mão de obra) numa percentagem",
-    "pricesHistory": "Preços {{pct}}%",
-    "priceDialogTitle": "Ajustar os preços",
-    "percentage": "Percentagem",
-    "percentageHelp": "Todos os preços (preço/recurso, materiais, mão de obra) são aumentados nesta percentagem. Negativo = redução (p. ex. -5). As percentagens de majoração mantêm-se inalteradas; a anulação está sempre disponível.",
-    "apply": "Aplicar",
     "changesGroup": "Alterações",
     "trackChanges": "Registar",
     "trackChangesOnTitle": "O registo de alterações está ativo — as linhas alteradas são realçadas. Clique para desativar.",
@@ -88,7 +81,9 @@
     "resourceType": "Tipo de custo",
     "resourceTypeTitle": "Mostrar ou ocultar a coluna Tipo de custo",
     "costRecipe": "Receita de custo",
-    "costRecipeTitle": "Calcula o custo de um elemento construtivo a partir das suas dimensões e coloca-o no orçamento"
+    "costRecipeTitle": "Calcula o custo de um elemento construtivo a partir das suas dimensões e coloca-o no orçamento",
+    "resourcePrices": "Preços por recurso",
+    "resourcePricesTitle": "Alterar o preço de um recurso uma só vez para todo o orçamento"
   },
   "budget": {
     "deleteRow": "Eliminar",

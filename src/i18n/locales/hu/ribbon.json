@@ -47,13 +47,6 @@
     "expandAll": "Mind kibontása",
     "collapseMeasurementLines": "Felmérési sorok összecsukása",
     "expandMeasurementLines": "Felmérési sorok megjelenítése",
-    "pricesPct": "Árak %",
-    "pricesPctTitle": "Minden ár (erőforrásár, anyag, munkadíj) növelése vagy csökkentése százalékkal",
-    "pricesHistory": "Árak {{pct}}%",
-    "priceDialogTitle": "Árak módosítása",
-    "percentage": "Százalék",
-    "percentageHelp": "Minden ár (erőforrásár, anyag, munkadíj) ennyi százalékkal nő. Negatív = csökkentés (pl. -5). A felárszázalékok nem változnak; a visszavonás mindig elérhető.",
-    "apply": "Alkalmaz",
     "changesGroup": "Módosítások",
     "trackChanges": "Követés",
     "trackChangesOnTitle": "A módosításkövetés be van kapcsolva — a módosított sorok kiemelve látszanak. Kattintson a kikapcsoláshoz.",
@@ -88,7 +81,9 @@
     "resourceType": "Fajta",
     "resourceTypeTitle": "A Fajta oszlop megjelenítése vagy elrejtése",
     "costRecipe": "Költségrecept",
-    "costRecipeTitle": "Egy épületelem költségének kiszámítása a méreteiből és elhelyezése a költségvetésben"
+    "costRecipeTitle": "Egy épületelem költségének kiszámítása a méreteiből és elhelyezése a költségvetésben",
+    "resourcePrices": "Árak erőforrásonként",
+    "resourcePricesTitle": "Egy erőforrás árának módosítása egyszerre az egész költségvetésben"
   },
   "budget": {
     "deleteRow": "Törlés",

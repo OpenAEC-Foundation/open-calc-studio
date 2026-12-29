@@ -179,5 +179,16 @@
     "noLines": "Denne posten har ingen linjer eller pris å lagre.",
     "notStored": "Ikke lagret: denne nettleseren kan ikke oppbevare oppskriften.",
     "replaces": "Det finnes allerede en egen oppskrift med dette navnet. Lagring erstatter den."
+  },
+  "resourcePrices": {
+    "filter": "Filtrer på kode eller beskrivelse",
+    "lines": "Linjer",
+    "totalQuantity": "Samlet mengde",
+    "newPrice": "Ny pris",
+    "changing": "Linjer som endres: {{n}}",
+    "variants": "Bare linjene i den valgte varianten endres. Linjer som andre varianter også bruker, endres der også.",
+    "skipped": "Endrede linjer: {{changed}}. Uendret, fordi de ble endret mens dette vinduet var åpent: {{skipped}}.",
+    "allPrices": "Alle priser",
+    "wages": "Også timelønninger"
   }
 }

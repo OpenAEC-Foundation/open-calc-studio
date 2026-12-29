@@ -47,13 +47,6 @@
     "expandAll": "모두 펼치기",
     "collapseMeasurementLines": "물량 산출 행 접기",
     "expandMeasurementLines": "물량 산출 행 표시",
-    "pricesPct": "가격 %",
-    "pricesPctTitle": "모든 가격(자원 단가, 재료비, 노무비)을 일정 비율로 올리거나 내립니다",
-    "pricesHistory": "가격 {{pct}}%",
-    "priceDialogTitle": "가격 조정",
-    "percentage": "요율(%)",
-    "percentageHelp": "모든 가격(자원 단가, 재료비, 노무비)이 이 비율만큼 인상됩니다. 음수는 인하(예: -5). 간접비 요율은 변경되지 않으며 언제든 실행 취소할 수 있습니다.",
-    "apply": "적용",
     "changesGroup": "변경",
     "trackChanges": "추적",
     "trackChangesOnTitle": "변경 추적이 켜져 있습니다 — 변경된 행이 강조됩니다. 클릭하면 꺼집니다.",
@@ -88,7 +81,9 @@
     "resourceType": "비용 유형",
     "resourceTypeTitle": "비용 유형 열 표시 또는 숨기기",
     "costRecipe": "비용 레시피",
-    "costRecipeTitle": "한 건축 부위의 비용을 치수로 계산하여 내역서에 넣습니다"
+    "costRecipeTitle": "한 건축 부위의 비용을 치수로 계산하여 내역서에 넣습니다",
+    "resourcePrices": "자원 가격",
+    "resourcePricesTitle": "자원의 가격을 견적 전체에서 한 번에 변경합니다"
   },
   "budget": {
     "deleteRow": "삭제",

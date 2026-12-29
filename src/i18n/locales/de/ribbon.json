@@ -49,13 +49,6 @@
     "expandAll": "Alle ausklappen",
     "collapseMeasurementLines": "Aufmaßzeilen einklappen",
     "expandMeasurementLines": "Aufmaßzeilen anzeigen",
-    "pricesPct": "Preise %",
-    "pricesPctTitle": "Alle Preise (Preis/Betriebsmittel, Material, Lohn) prozentual erhöhen oder senken",
-    "pricesHistory": "Preise {{pct}} %",
-    "priceDialogTitle": "Preise anpassen",
-    "percentage": "Prozentsatz",
-    "percentageHelp": "Alle Preise (Preis/Betriebsmittel, Material, Lohn) werden um diesen Prozentsatz erhöht. Negativ = Senkung (z. B. -5). Zuschlagsprozentsätze bleiben unverändert; Rückgängig ist jederzeit möglich.",
-    "apply": "Übernehmen",
     "changesGroup": "Änderungen",
     "trackChanges": "Verfolgen",
     "trackChangesOnTitle": "Änderungsverfolgung ist aktiv — geänderte Zeilen werden hervorgehoben. Zum Ausschalten klicken.",
@@ -88,7 +81,9 @@
     "resourceType": "Art",
     "resourceTypeTitle": "Spalte Art ein- oder ausblenden",
     "costRecipe": "Kostenrezept",
-    "costRecipeTitle": "Kosten eines Bauteils aus seinen Maßen berechnen und in die Kalkulation einfügen"
+    "costRecipeTitle": "Kosten eines Bauteils aus seinen Maßen berechnen und in die Kalkulation einfügen",
+    "resourcePrices": "Preise je Ressource",
+    "resourcePricesTitle": "Den Preis einer Ressource einmal für die ganze Kalkulation ändern"
   },
   "budget": {
     "deleteRow": "Löschen",

@@ -33,7 +33,7 @@ The bar now shows the scale, for example "Scale ≈ 1:100". Calibrate again if t
 2. Click the points on the drawing. For an area, click the corners in order around the shape.
 3. Click **Finish measurement** or press `Enter`. `Esc` cancels the points.
 
-The measurement appears in the list **PDF measurements** on the right, with its page and value. Lengths are in metres (m), areas in square metres (m²). Choose **Pan** to look around without placing points.
+The measurement appears in the list **PDF measurements** on the right, with its page and value. Lengths are in metres (m), areas in square metres (m²). Choose **Pan** to look around without placing points. Drag with the mouse to move the drawing, also while measuring.
 
 ## Counting items
 

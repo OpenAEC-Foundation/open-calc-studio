@@ -186,5 +186,16 @@
     "noLines": "Ova stavka nema redaka ni cijene za spremanje.",
     "notStored": "Nije spremljeno: ovaj preglednik ne može pohraniti recept.",
     "replaces": "Već postoji vlastiti recept s tim nazivom. Spremanje ga zamjenjuje."
+  },
+  "resourcePrices": {
+    "filter": "Filtriraj po šifri ili opisu",
+    "lines": "Redci",
+    "totalQuantity": "Ukupna količina",
+    "newPrice": "Nova cijena",
+    "changing": "Redci koji se mijenjaju: {{n}}",
+    "variants": "Mijenjaju se samo redci odabrane varijante. Redci zajednički s drugim varijantama mijenjaju se i ondje.",
+    "skipped": "Promijenjeni redci: {{changed}}. Ostavljeni kakvi su bili jer su se promijenili dok je ovaj prozor bio otvoren: {{skipped}}.",
+    "allPrices": "Sve cijene",
+    "wages": "I satnice"
   }
 }

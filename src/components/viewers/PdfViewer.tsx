@@ -436,8 +436,12 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
     setCursor(current => current?.snapped === hit?.snapped && current?.point.x === hit?.point.x && current?.point.y === hit?.point.y ? current : hit);
   }
   const finishCount = () => { if (placing && counting) complete(); };
-  /** A DXF drawing: dragging moves it with every tool, a click selects or places a point. */
-  function clickSheet(e: MouseEvent) {
+  /** Dragging moves the drawing with every tool; a click places a point, or selects a shape of a DXF. */
+  function pressPage(e: PointerEvent) {
+    // A finger already scrolls a PDF page by itself.
+    drag.current = e.button === 0 && stage.current && (frame || e.pointerType !== 'touch') ? { x: e.clientX, y: e.clientY, left: stage.current.scrollLeft, top: stage.current.scrollTop, moved: false } : null;
+  }
+  function clickOrSelect(e: MouseEvent) {
     if (drag.current?.moved) { drag.current = null; return; }
     if (tool !== 'pan') { clickPage(e); return; }
     const box = sheet.current?.getBoundingClientRect();
@@ -447,7 +451,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
     const shape = nearestShape(visible, pointFromRotatedPage(e.clientX, e.clientY, box, sheetSize, rotation), SELECT_PIXELS / zoom);
     if (shape || !add) select(shape ? [shape] : [], add);
   }
-  function moveOnSheet(e: PointerEvent) {
+  function movePage(e: PointerEvent) {
     const from = drag.current, el = stage.current;
     if (!from || !(e.buttons & 1) || !el) { hoverPage(e); return; }
     if (!from.moved && Math.hypot(e.clientX - from.x, e.clientY - from.y) <= DRAG_PIXELS) return;
@@ -693,12 +697,11 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
               measurements={measurements.filter(m => m.id !== editing?.id)} targetId={targetMeasurementId}
               placed={rectangle && points.length === 1 && cursor ? rectanglePoints(points[0], cursor.point) : rectangle && points.length === 2 ? rectanglePoints(points[0], points[1]) : points}
               placedKind={counting ? 'marks' : rectangle && (points.length === 2 || (points.length === 1 && cursor)) ? 'area' : 'line'} snapped={cursor?.snapped ? cursor.point : null}
-              onClick={clickSheet} onDoubleClick={finishCount} onPointerLeave={() => setCursor(null)} onPointerMove={moveOnSheet}
-              onPointerDown={e => { drag.current = e.button === 0 && stage.current ? { x: e.clientX, y: e.clientY, left: stage.current.scrollLeft, top: stage.current.scrollTop, moved: false } : null; }} />
+              onClick={clickOrSelect} onDoubleClick={finishCount} onPointerLeave={() => setCursor(null)} onPointerMove={movePage} onPointerDown={pressPage} />
             : <>
               <canvas ref={canvas} className="pdf-ws-canvas" />
               <canvas ref={overlay} className={`pdf-ws-overlay${tool === 'pan' || readOnly ? '' : ' pdf-ws-overlay--measuring'}`}
-                onClick={clickPage} onDoubleClick={finishCount} onPointerMove={hoverPage} onPointerLeave={() => setCursor(null)} />
+                onClick={clickOrSelect} onDoubleClick={finishCount} onPointerDown={pressPage} onPointerMove={movePage} onPointerLeave={() => setCursor(null)} />
             </>}
             {editing && editedMeasurement && paperSize && !rendering && <PdfPolygonEditor
               points={editing.points} closed={editedMeasurement.type === 'area'} marks={editedMeasurement.type === 'count'} width={paperSize.width} height={paperSize.height}

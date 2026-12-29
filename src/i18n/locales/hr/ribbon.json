@@ -47,13 +47,6 @@
     "expandAll": "Proširi sve",
     "collapseMeasurementLines": "Sažmi retke izmjere",
     "expandMeasurementLines": "Prikaži retke izmjere",
-    "pricesPct": "Cijene %",
-    "pricesPctTitle": "Povećaj ili smanji sve cijene (cijena/resurs, materijal, rad) za određeni postotak",
-    "pricesHistory": "Cijene {{pct}} %",
-    "priceDialogTitle": "Prilagodi cijene",
-    "percentage": "Postotak",
-    "percentageHelp": "Sve cijene (cijena/resurs, materijal, rad) povećavaju se za ovaj postotak. Negativna vrijednost = smanjenje (npr. -5). Postoci dodataka ostaju nepromijenjeni; poništavanje je uvijek dostupno.",
-    "apply": "Primijeni",
     "changesGroup": "Promjene",
     "trackChanges": "Praćenje",
     "trackChangesOnTitle": "Praćenje promjena je uključeno — promijenjeni redci su istaknuti. Kliknite za isključivanje.",
@@ -89,7 +82,9 @@
     "resourceType": "Vrsta troška",
     "resourceTypeTitle": "Prikaži ili sakrij stupac Vrsta troška",
     "costRecipe": "Troškovni recept",
-    "costRecipeTitle": "Izračunajte trošak jednog građevnog elementa iz njegovih dimenzija i stavite ga u troškovnik"
+    "costRecipeTitle": "Izračunajte trošak jednog građevnog elementa iz njegovih dimenzija i stavite ga u troškovnik",
+    "resourcePrices": "Cijene resursa",
+    "resourcePricesTitle": "Promijeni cijenu resursa jednom za cijeli troškovnik"
   },
   "budget": {
     "deleteRow": "Izbriši",

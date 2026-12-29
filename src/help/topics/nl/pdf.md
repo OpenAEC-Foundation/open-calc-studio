@@ -33,7 +33,7 @@ De balk toont nu de schaal, bijvoorbeeld "Schaal ≈ 1:100". Klopte het niet, ka
 2. Klik de punten aan op de tekening. Klik bij een oppervlakte de hoeken op volgorde rond de vorm.
 3. Klik op **Meting afronden** of druk op `Enter`. Met `Esc` gooi je de punten weg.
 
-De meting komt rechts in de lijst **PDF-metingen**, met de pagina en de waarde. Lengtes zijn in meters (m), oppervlaktes in vierkante meters (m²). Kies **Bekijken** om rond te kijken zonder punten te zetten.
+De meting komt rechts in de lijst **PDF-metingen**, met de pagina en de waarde. Lengtes zijn in meters (m), oppervlaktes in vierkante meters (m²). Kies **Bekijken** om rond te kijken zonder punten te zetten. Sleep met de muis om de tekening te verschuiven; dat kan ook tijdens het meten.
 
 ## Stuks tellen
 

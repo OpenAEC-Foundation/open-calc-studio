@@ -193,5 +193,16 @@
     "noLines": "Tato položka nemá žádné řádky ani cenu k uložení.",
     "notStored": "Neuloženo: tento prohlížeč nemůže recept uchovat.",
     "replaces": "Vlastní recept s tímto názvem už existuje. Uložením se nahradí."
+  },
+  "resourcePrices": {
+    "filter": "Filtrovat podle kódu nebo popisu",
+    "lines": "Řádky",
+    "totalQuantity": "Celkové množství",
+    "newPrice": "Nová cena",
+    "changing": "Řádky, které se změní: {{n}}",
+    "variants": "Změní se jen řádky zvolené varianty. Řádky společné s jinými variantami se změní i tam.",
+    "skipped": "Změněné řádky: {{changed}}. Ponechané beze změny, protože se změnily, když bylo toto okno otevřené: {{skipped}}.",
+    "allPrices": "Všechny ceny",
+    "wages": "Také hodinové mzdy"
   }
 }

@@ -47,13 +47,6 @@
     "expandAll": "Expandera alla",
     "collapseMeasurementLines": "Fäll ihop mängdrader",
     "expandMeasurementLines": "Visa mängdrader",
-    "pricesPct": "Priser %",
-    "pricesPctTitle": "Höj eller sänk alla priser (pris/resurs, material, arbetskostnad) med en procentsats",
-    "pricesHistory": "Priser {{pct}} %",
-    "priceDialogTitle": "Justera priser",
-    "percentage": "Procent",
-    "percentageHelp": "Alla priser (pris/resurs, material, arbetskostnad) höjs med den här procentsatsen. Negativt = sänkning (t.ex. -5). Påslagsprocenten ändras inte; ångra går alltid att göra.",
-    "apply": "Tillämpa",
     "changesGroup": "Ändringar",
     "trackChanges": "Spåra",
     "trackChangesOnTitle": "Spårning av ändringar är på — ändrade rader markeras. Klicka för att stänga av.",
@@ -88,7 +81,9 @@
     "resourceType": "Kostnadstyp",
     "resourceTypeTitle": "Visa eller dölj kolumnen Kostnadstyp",
     "costRecipe": "Kostnadsrecept",
-    "costRecipeTitle": "Räkna ut kostnaden för en byggdel utifrån dess mått och lägg in den i kalkylen"
+    "costRecipeTitle": "Räkna ut kostnaden för en byggdel utifrån dess mått och lägg in den i kalkylen",
+    "resourcePrices": "Priser per resurs",
+    "resourcePricesTitle": "Ändra priset på en resurs en gång för hela kalkylen"
   },
   "budget": {
     "deleteRow": "Ta bort",

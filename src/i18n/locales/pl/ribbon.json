@@ -47,13 +47,6 @@
     "expandAll": "Rozwiń wszystko",
     "collapseMeasurementLines": "Zwiń wiersze przedmiaru",
     "expandMeasurementLines": "Pokaż wiersze przedmiaru",
-    "pricesPct": "Ceny %",
-    "pricesPctTitle": "Zwiększ lub zmniejsz wszystkie ceny (cena/zasób, materiały, robocizna) o zadany procent",
-    "pricesHistory": "Ceny {{pct}}%",
-    "priceDialogTitle": "Korekta cen",
-    "percentage": "Procent",
-    "percentageHelp": "Wszystkie ceny (cena/zasób, materiały, robocizna) zostaną zwiększone o ten procent. Wartość ujemna = obniżka (np. -5). Procenty narzutów pozostają bez zmian; cofnięcie jest zawsze dostępne.",
-    "apply": "Zastosuj",
     "changesGroup": "Zmiany",
     "trackChanges": "Śledź",
     "trackChangesOnTitle": "Śledzenie zmian jest włączone — zmienione wiersze są wyróżnione. Kliknij, aby wyłączyć.",
@@ -90,7 +83,9 @@
     "resourceType": "Rodzaj",
     "resourceTypeTitle": "Pokaż lub ukryj kolumnę Rodzaj",
     "costRecipe": "Receptura kosztowa",
-    "costRecipeTitle": "Oblicz koszt jednego elementu budowlanego na podstawie jego wymiarów i wstaw go do kosztorysu"
+    "costRecipeTitle": "Oblicz koszt jednego elementu budowlanego na podstawie jego wymiarów i wstaw go do kosztorysu",
+    "resourcePrices": "Ceny zasobów",
+    "resourcePricesTitle": "Zmień cenę zasobu jeden raz dla całego kosztorysu"
   },
   "budget": {
     "deleteRow": "Usuń",

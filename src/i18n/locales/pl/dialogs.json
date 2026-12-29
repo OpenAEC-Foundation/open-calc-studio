@@ -193,5 +193,16 @@
     "noLines": "Ta pozycja nie ma wierszy ani ceny do zapisania.",
     "notStored": "Nie zapisano: ta przeglądarka nie może przechować receptury.",
     "replaces": "Istnieje już własna receptura o tej nazwie. Zapisanie ją zastąpi."
+  },
+  "resourcePrices": {
+    "filter": "Filtruj według kodu lub opisu",
+    "lines": "Wiersze",
+    "totalQuantity": "Ilość łącznie",
+    "newPrice": "Nowa cena",
+    "changing": "Zmieniane wiersze: {{n}}",
+    "variants": "Zmieniają się tylko wiersze wybranego wariantu. Wiersze wspólne z innymi wariantami zmieniają się także tam.",
+    "skipped": "Zmienione wiersze: {{changed}}. Pozostawione bez zmian, bo zmieniły się, gdy to okno było otwarte: {{skipped}}.",
+    "allPrices": "Wszystkie ceny",
+    "wages": "Także stawki godzinowe"
   }
 }
