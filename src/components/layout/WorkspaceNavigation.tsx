@@ -1,6 +1,7 @@
 import { useDeferredValue, useMemo, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
+import { useAssistantOn } from '@/hooks/useOwnAssistant';
 import { localStore } from '@/utils/browserStorage';
 import type { ContentTab } from '@/state/slices/uiSlice';
 import { uiText } from '@/i18n/uiText';
@@ -66,6 +67,7 @@ export function WorkspaceNavigation({ onStart, onSettings }: { onStart: () => vo
   const toggleLabel = collapsed ? uiText('shell.expandNav', 'Expand menu') : uiText('shell.collapseNav', 'Collapse menu');
   const active = useAppStore(s => s.activeContentTab);
   const hasDocument = useAppStore(s => s.documents.length > 0);
+  const assistantOn = useAssistantOn();
   // Alleen met icoontjes heeft een tooltip zin; open herhaalt hij de zichtbare tekst.
   const iconsOnly = collapsed || narrow;
   const tip = (label: string) => iconsOnly ? label : undefined;
@@ -86,7 +88,7 @@ export function WorkspaceNavigation({ onStart, onSettings }: { onStart: () => vo
     <div className="workspace-nav-sections">
       {(['estimate', 'sources'] as const).map(group => <section key={group}>
         <h2 className="oa-mono-label">{group === 'estimate' ? uiText('shell.workspace', 'Estimating') : uiText('shell.sources', 'Drawings & data')}</h2>
-        {WORKSPACE_VIEWS.filter(v => v.group === group).map(view => {
+        {WORKSPACE_VIEWS.filter(v => v.group === group && (assistantOn || v.tab !== 'promptBudget')).map(view => {
           const label = uiText(`shell.${view.key}`, view.label);
           return <button key={view.tab} data-help-id={`nav.${view.key}`} className="workspace-nav-item" disabled={!hasDocument} aria-label={label} title={tip(label)} aria-current={active === view.tab && hasDocument ? 'page' : undefined} onClick={() => navigate(view.tab)}>
             <WorkspaceIcon path={view.path} /><span>{label}</span>

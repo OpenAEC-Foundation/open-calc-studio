@@ -88,9 +88,6 @@ export const settingsIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0
 // Page orientation icons
 export const portraitIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="1.5" stroke-width="2"/><line x1="8" y1="6" x2="16" y2="6" stroke-width="1.5"/><line x1="8" y1="9" x2="16" y2="9" stroke-width="1.5"/><line x1="8" y1="12" x2="13" y2="12" stroke-width="1.5"/></svg>`;
 export const landscapeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1.5" stroke-width="2"/><line x1="6" y1="9" x2="18" y2="9" stroke-width="1.5"/><line x1="6" y1="12" x2="18" y2="12" stroke-width="1.5"/><line x1="6" y1="15" x2="13" y2="15" stroke-width="1.5"/></svg>`;
-export const pageSizeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1.5" stroke-width="2"/><text x="12" y="14" text-anchor="middle" font-size="7" font-weight="bold" fill="currentColor" stroke="none">A</text></svg>`;
-
-// Wizard icon (magic wand)
 
 // Grid view switcher icons
 export const viewStIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2"/><line x1="3" y1="9" x2="21" y2="9" stroke-width="2"/><line x1="9" y1="3" x2="9" y2="21" stroke-width="1.5"/><line x1="13" y1="3" x2="13" y2="21" stroke-width="1.5"/><line x1="17" y1="3" x2="17" y2="21" stroke-width="1.5"/></svg>`;
@@ -119,8 +116,8 @@ export const decimalUpIcon = `<svg aria-hidden="true" fill="none" stroke="curren
 export const decimalDownIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><text x="0" y="20" font-size="15" font-weight="bold" fill="currentColor" stroke="none">.0</text><path stroke-width="2" stroke-linecap="round" d="M15 8h8"/></svg>`;
 
 // ── Eigen iconen voor knoppen die er eerst een deelden ─────────
-/** Prijzen ± %. */
-export const percentIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3" stroke-width="2"/><circle cx="17" cy="17" r="3" stroke-width="2"/><path stroke-width="2" stroke-linecap="round" d="M19 5L5 19"/></svg>`;
+/** Prijzen per middel: een prijskaartje. */
+export const resourcePricesIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linejoin="round" d="M3.5 5v6.6a1.5 1.5 0 00.44 1.06l7.9 7.9a1.5 1.5 0 002.12 0l6.6-6.6a1.5 1.5 0 000-2.12l-7.9-7.9a1.5 1.5 0 00-1.06-.44H5A1.5 1.5 0 003.5 5z"/><circle cx="8.2" cy="8.2" r="1.4" stroke-width="1.8"/></svg>`;
 /** Prijsbibliotheek: open boek. */
 export const libraryIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C10.5 5 8.5 4.5 4 4.5v13c4.5 0 6.5.5 8 2 1.5-1.5 3.5-2 8-2v-13c-4.5 0-6.5.5-8 2zm0 0v13"/></svg>`;
 /** Kostenrecept: een bouwdeel (gemetselde wand) uit zijn maten. */

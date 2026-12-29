@@ -1,16 +1,11 @@
 {
   "title": "Ustawienia",
-  "resetToDefaults": "Przywróć domyślne",
-  "resetConfirm": "Czy na pewno chcesz przywrócić wszystkie ustawienia domyślne?",
   "tabs": {
     "general": "Ogólne",
     "appearance": "Wygląd",
-    "grid": "Tabela",
-    "files": "Pliki",
-    "shortcuts": "Skróty klawiszowe",
-    "plugins": "Wtyczki",
     "about": "O programie",
-    "company": "Firma"
+    "company": "Firma",
+    "aiModel": "Model AI"
   },
   "general": {
     "application": "Aplikacja",
@@ -19,25 +14,13 @@
     "reportLanguageAuto": "Taki sam jak interfejs",
     "reportLanguageHelp": "Język wydruków i raportów PDF. Przydatne, gdy język interfejsu różni się od języka Twojego zamawiającego.",
     "numberFormat": "Format liczb",
-    "numberFormatAuto": "Zgodnie z językiem aplikacji",
-    "startup": "Uruchamianie",
-    "restoreSession": "Przywróć sesję przy uruchomieniu",
-    "checkUpdates": "Sprawdzaj aktualizacje",
-    "author": "Autor",
-    "authorName": "Nazwa"
+    "numberFormatAuto": "Zgodnie z językiem aplikacji"
   },
   "appearance": {
     "theme": "Motyw",
     "system": "Systemowy",
-    "default": "Domyślny",
     "dark": "Ciemny",
     "light": "Jasny",
-    "blue": "Niebieski",
-    "amberNavy": "Bursztyn i granat",
-    "warmEmber": "Ciepły żar",
-    "highContrast": "Wysoki kontrast",
-    "font": "Czcionka",
-    "uiFontSize": "Rozmiar czcionki interfejsu",
     "assistant": "Asystent czatu",
     "chatBubble": "Pokaż przycisk czatu w prawym dolnym rogu",
     "chatBubbleHelp": "Po wyłączeniu asystent pozostaje dostępny w obszarze roboczym „Prompt & Estimate”.",
@@ -47,34 +30,40 @@
     "highContrastDark": "Wysoki kontrast, ciemny",
     "highContrastLight": "Wysoki kontrast, jasny"
   },
-  "grid": {
-    "general": "Tabela",
-    "showRowNumbers": "Pokaż numery wierszy",
-    "alternateRowColors": "Naprzemienne kolory wierszy"
-  },
-  "files": {
-    "autoSave": "Autozapis",
-    "autoSaveOption": "Autozapis",
-    "off": "Wyłączony",
-    "afterDelay": "Po upływie czasu",
-    "onFocusChange": "Przy zmianie fokusu",
-    "onWindowChange": "Przy zmianie okna",
-    "encoding": "Kodowanie",
-    "defaultEncoding": "Kodowanie domyślne",
-    "backup": "Kopia zapasowa",
-    "autoBackup": "Automatyczna kopia zapasowa"
-  },
-  "shortcuts": {
-    "placeholder": "Tutaj będzie można skonfigurować skróty klawiszowe"
-  },
-  "plugins": {
-    "placeholder": "Tutaj będzie można zarządzać wtyczkami"
-  },
   "about": {
     "appName": "Open Calc Studio",
     "version": "Wersja",
     "framework": "Framework",
     "license": "Licencja",
     "description": "Otwartoźródłowy program do kosztorysowania dla holenderskiego budownictwa. Zapis w formacie IFC."
+  },
+  "aiModel": {
+    "connection": "Połączenie",
+    "none": "Brak",
+    "local": "Model lokalny (Ollama)",
+    "other": "Inny adres (format OpenAI)",
+    "address": "Adres",
+    "model": "Nazwa modelu",
+    "key": "Klucz (API key)",
+    "keySaved": "Zapisany; wpisz, aby zastąpić",
+    "keyHelp": "Klucz pozostaje w magazynie haseł tego komputera, a nie w kosztorysach.",
+    "removeKey": "Usuń klucz",
+    "test": "Testuj połączenie",
+    "testOk": "{{model}} odpowiada. Połączenie działa.",
+    "desktopOnly": "Własny model AI można podłączyć w programie na komputer. Przeglądarka nie ma bezpiecznego miejsca na klucz.",
+    "noModel": "Nie podłączono modelu AI. Asystent odpowiada na kilka pytań na podstawie samego kosztorysu.",
+    "open": "Ustawienia modelu AI",
+    "sendsTo": "Każde pytanie trafia do {{name}} razem z kosztorysem i jego cenami.",
+    "staysLocal": "Pytania i kosztorys pozostają na tym komputerze.",
+    "priceCheck": "Sprawdź te ceny. Pochodzą z modelu AI, a nie z pytania ani z kosztorysu:",
+    "errAddress": "Ten adres jest niedozwolony. Użyj https:// albo http:// dla programu na tym komputerze.",
+    "errKey": "Brakuje klucza do {{name}} lub nie został przyjęty. Wpisz go w Preferencjach, w zakładce Model AI.",
+    "errKeyStore": "Magazyn haseł tego komputera zgłosił błąd: {{detail}}",
+    "errUnreachable": "Brak odpowiedzi z {{address}}. Sprawdź adres i połączenie. W przypadku modelu lokalnego sprawdź, czy Ollama działa.",
+    "errModel": "{{name}} nie zna modelu {{model}}. Sprawdź nazwę.",
+    "errQuota": "Środki w {{name}} się skończyły. Sprawdź swoje konto.",
+    "errBusy": "{{name}} jest zajęty lub odpowiada zbyt długo. Spróbuj ponownie za minutę.",
+    "errTooLarge": "Kosztorys jest za duży dla tego modelu. Wybierz model, który przyjmuje więcej tekstu.",
+    "errOther": "{{name}} zgłosił błąd: {{detail}}"
   }
 }

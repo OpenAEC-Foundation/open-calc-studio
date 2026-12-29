@@ -764,12 +764,6 @@ export function reachMilestone(data: ExecutionData, milestoneId: string, termId:
   };
 }
 
-/** The milestones reached in one term, in the order of the schedule. */
-export function milestonesOfTerm(milestones: readonly PaymentMilestone[], data: ExecutionData, termId: string | null): PaymentMilestone[] {
-  const ids = new Set(data.terms.find(term => term.id === termId)?.milestones ?? []);
-  return milestones.filter(milestone => ids.has(milestone.id));
-}
-
 /** Share of the contract sum that fell due up to and including a term: the milestones reached by then, 1 = all of it. */
 export function milestoneShare(milestones: readonly PaymentMilestone[], data: ExecutionData, termId: string | null): number {
   const index = data.terms.findIndex(term => term.id === termId);
@@ -876,27 +870,6 @@ export function previousShareOf(row: ExecutionRow | ExecutionAmounts): number | 
 export function progressOf(row: ExecutionRow | ExecutionAmounts): number | null {
   if ('kind' in row && row.kind === 'post' && row.budgetQuantity !== 0) return row.toDate / row.budgetQuantity;
   return row.budgetAmount !== 0 ? row.toDateAmount / row.budgetAmount : null;
-}
-
-/**
- * Value of the work carried out, at contract level: the share executed of the
- * direct costs, taken of the contract sum (which holds the markups).
- */
-export function valueOfWork(totals: ExecutionAmounts, contractSum: number): number {
-  return totals.budgetAmount !== 0 ? contractSum * totals.toDateAmount / totals.budgetAmount : 0;
-}
-
-/** What the chosen term adds to the value of the work, at contract level. */
-export function valueOfTerm(totals: ExecutionAmounts, contractSum: number): number {
-  return totals.budgetAmount !== 0 ? contractSum * totals.termAmount / totals.budgetAmount : 0;
-}
-
-/**
- * By what to multiply an amount of the statement (direct costs) to get it at
- * contract level: the contract sum holds the markups, spread evenly over the posts.
- */
-export function contractFactor(totals: ExecutionAmounts, contractSum: number): number {
-  return totals.budgetAmount !== 0 ? contractSum / totals.budgetAmount : 0;
 }
 
 /** A typed percentage ("40", "40%", "12,5 %") as a number of percents; null when unreadable. */

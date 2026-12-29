@@ -179,5 +179,16 @@
     "noLines": "This item has no lines or price to save.",
     "notStored": "Not saved: this browser cannot store the recipe.",
     "replaces": "You already have a recipe with this name. Saving replaces it."
+  },
+  "resourcePrices": {
+    "filter": "Filter by code or description",
+    "lines": "Lines",
+    "totalQuantity": "Total quantity",
+    "newPrice": "New price",
+    "changing": "Lines that change: {{n}}",
+    "variants": "Only the lines of the chosen variant change. Lines that other variants share change there too.",
+    "skipped": "Lines changed: {{changed}}. Left as they were, because they changed while this window was open: {{skipped}}.",
+    "allPrices": "All prices",
+    "wages": "Hourly wages too"
   }
 }

@@ -18,10 +18,12 @@ API op 9742 is een ander productoppervlak: zie [desktop API](api/README.md).
 | `POST /v1/tools/compare_cost_variants` | Bearer | varianten op volgorde van kosten, met de goedkoopste die voldoet |
 | `POST /mcp` | Bearer | stateless MCP Streamable HTTP met JSON-responses (`GET` en `DELETE`: 405) |
 
-Beide rekentools nemen `{ "project": <native-project-object> }` aan: de inhoud van
+`calculate_project` en `get_project_totals` nemen `{ "project": <native-project-object> }` aan: de inhoud van
 een `.ifcCalc`. `get_project_totals` neemt ook de inhoud van een `.ifcx` met een
 Calc-begroting erin. `calculate_project` weigert een `.ifcx` (`IFCX_TOTALS_ONLY`),
-omdat gegevens van andere software anders verloren gaan bij het bewaren. Ze lezen
+omdat gegevens van andere software anders verloren gaan bij het bewaren. Een
+`.ifcx` waarvan de onderdelen te vaak naar elkaar verwijzen, geeft
+`INPUT_TOO_COMPLEX`. Ze lezen
 geen serverpaden, benaderen geen desktop en bewaren geen bestanden. MCP biedt
 dezelfde tools; desktopmutaties en bestandsconversie horen bij de aparte
 stdio-server. Er is geen claim dat alle desktopfunctionaliteit via deze

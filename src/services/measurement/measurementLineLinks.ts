@@ -10,9 +10,10 @@
  */
 import type { MeasurementField, MeasurementLine, MeasurementLineLink, QuantityLink } from '@/types/costModel';
 
-/** Het vak waar een bron standaard in komt: een aantal (IFC) bij Aant., de rest bij Lengte. */
+/** Het vak waar een bron standaard in komt: een aantal (IFC, of stuks op een PDF) bij Aant., de rest bij Lengte. */
 export function defaultLinkField(link: QuantityLink): MeasurementField {
-  return link.source === 'ifc' && link.quantity === 'count' ? 'count' : 'length';
+  const counted = (link.source === 'ifc' && link.quantity === 'count') || (link.source === 'pdf' && link.kind === 'count');
+  return counted ? 'count' : 'length';
 }
 
 /** Of een regel een bron kan krijgen: geen tussentotaal en geen toeslagregel. */

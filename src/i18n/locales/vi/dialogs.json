@@ -179,5 +179,16 @@
     "noLines": "Hạng mục này không có dòng hoặc đơn giá nào để lưu.",
     "notStored": "Chưa lưu: trình duyệt này không thể lưu công thức.",
     "replaces": "Đã có công thức riêng với tên này. Lưu sẽ thay thế công thức đó."
+  },
+  "resourcePrices": {
+    "filter": "Lọc theo mã hoặc mô tả",
+    "lines": "Dòng",
+    "totalQuantity": "Tổng khối lượng",
+    "newPrice": "Giá mới",
+    "changing": "Số dòng sẽ thay đổi: {{n}}",
+    "variants": "Chỉ các dòng của phương án đã chọn thay đổi. Các dòng dùng chung với phương án khác cũng thay đổi ở đó.",
+    "skipped": "Số dòng đã thay đổi: {{changed}}. Giữ nguyên vì đã thay đổi trong khi cửa sổ này đang mở: {{skipped}}.",
+    "allPrices": "Tất cả giá",
+    "wages": "Cả tiền công theo giờ"
   }
 }

@@ -38,19 +38,19 @@ function loonCell(html: string): string {
 describe('Bouw 1-afdruk: tarieven (knownbug 288)', () => {
   it('rekent groep B tegen 43 bij een lege tarieventabel', () => {
     const sched = schedule({});
-    const html = buildBouw1Html(sched, regels(sched, 'B'), false);
+    const html = buildBouw1Html(sched, regels(sched, 'B'));
     expect(loonCell(html)).toMatch(/^430[.,]00$/);
   });
 
   it('rekent groep B tegen 43 als de tabel ontbreekt', () => {
     const sched = schedule(undefined);
-    const html = buildBouw1Html(sched, regels(sched, 'B'), false);
+    const html = buildBouw1Html(sched, regels(sched, 'B'));
     expect(loonCell(html)).toMatch(/^430[.,]00$/);
   });
 
   it('een groep die in een eigen tabel ontbreekt telt als tarief 0, net als de rekenkern', () => {
     const sched = schedule({ A: 50 });
-    const html = buildBouw1Html(sched, regels(sched, 'B'), false);
+    const html = buildBouw1Html(sched, regels(sched, 'B'));
     expect(loonCell(html)).toBe('');
   });
 });

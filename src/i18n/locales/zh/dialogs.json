@@ -179,5 +179,16 @@
     "noLines": "此项没有可保存的行或单价。",
     "notStored": "未保存：此浏览器无法存储配方。",
     "replaces": "已有同名的自定义配方。保存会将其替换。"
+  },
+  "resourcePrices": {
+    "filter": "按编码或说明筛选",
+    "lines": "行数",
+    "totalQuantity": "总数量",
+    "newPrice": "新价格",
+    "changing": "将更改的行：{{n}}",
+    "variants": "只更改所选方案的行。与其他方案共用的行在那些方案中也会更改。",
+    "skipped": "已更改的行：{{changed}}。因在此窗口打开期间发生变化而保持原样的行：{{skipped}}。",
+    "allPrices": "所有价格",
+    "wages": "包括时薪"
   }
 }

@@ -179,5 +179,16 @@
     "noLines": "Aquesta partida no té línies ni preu per desar.",
     "notStored": "No s'ha desat: aquest navegador no pot emmagatzemar la recepta.",
     "replaces": "Ja hi ha una recepta pròpia amb aquest nom. En desar, se substituirà."
+  },
+  "resourcePrices": {
+    "filter": "Filtra per codi o descripció",
+    "lines": "Línies",
+    "totalQuantity": "Quantitat total",
+    "newPrice": "Preu nou",
+    "changing": "Línies que canvien: {{n}}",
+    "variants": "Només canvien les línies de la variant triada. Les línies que comparteixen altres variants també hi canvien.",
+    "skipped": "Línies canviades: {{changed}}. Sense canvis, perquè s’han modificat mentre aquesta finestra era oberta: {{skipped}}.",
+    "allPrices": "Tots els preus",
+    "wages": "També els sous per hora"
   }
 }

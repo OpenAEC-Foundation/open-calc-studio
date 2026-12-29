@@ -2,7 +2,7 @@
 title: Meten op een PDF-tekening
 section: models
 order: 20
-keywords: pdf, tekening, plattegrond, meten, uittrekken, schaal, kalibreren, lengte, oppervlakte, vierkante meter, koppelen
+keywords: pdf, tekening, plattegrond, meten, uittrekken, schaal, kalibreren, lengte, oppervlakte, vierkante meter, tellen, aantal, stuks, koppelen
 ---
 
 Deze pagina is voor als je lengtes en oppervlaktes op een PDF-tekening wilt meten en die als hoeveelheden in de begroting wilt gebruiken.
@@ -34,6 +34,10 @@ De balk toont nu de schaal, bijvoorbeeld "Schaal ≈ 1:100". Klopte het niet, ka
 3. Klik op **Meting afronden** of druk op `Enter`. Met `Esc` gooi je de punten weg.
 
 De meting komt rechts in de lijst **PDF-metingen**, met de pagina en de waarde. Lengtes zijn in meters (m), oppervlaktes in vierkante meters (m²). Kies **Bekijken** om rond te kijken zonder punten te zetten.
+
+## Stuks tellen
+
+Met **Stuks** tel je deuren, stopcontacten of palen. Klik ze één voor één aan; elke klik zet een genummerde stip. Druk op `Enter` of dubbelklik op het laatste om af te ronden; met `Ctrl+Z` haal je de laatste stip weer weg. Je hebt er geen schaal voor nodig en opnieuw kalibreren verandert het aantal niet. Achteraf verplaats of verwijder je een stip met **Punten bewerken** in de lijst.
 
 ## Een meting koppelen aan de begroting
 

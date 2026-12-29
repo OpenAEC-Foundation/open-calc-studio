@@ -179,5 +179,16 @@
     "noLines": "Ennek a tételnek nincs menthető sora vagy ára.",
     "notStored": "Nincs elmentve: ez a böngésző nem tudja tárolni a receptet.",
     "replaces": "Már van saját recept ezzel a névvel. A mentés lecseréli."
+  },
+  "resourcePrices": {
+    "filter": "Szűrés kód vagy leírás szerint",
+    "lines": "Sorok",
+    "totalQuantity": "Teljes mennyiség",
+    "newPrice": "Új ár",
+    "changing": "Változó sorok: {{n}}",
+    "variants": "Csak a kiválasztott változat sorai módosulnak. A más változatokkal közös sorok ott is módosulnak.",
+    "skipped": "Módosított sorok: {{changed}}. Változatlanul maradtak, mert módosultak, amíg ez az ablak nyitva volt: {{skipped}}.",
+    "allPrices": "Minden ár",
+    "wages": "Az órabérek is"
   }
 }

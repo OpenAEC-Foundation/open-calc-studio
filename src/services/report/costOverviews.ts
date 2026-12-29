@@ -68,9 +68,18 @@ export interface ResourceTotal {
 }
 
 /**
+ * Wanneer regels hetzelfde middel zijn: soort, code, omschrijving, eenheid en
+ * prijs gelijk. De overzichten geven de prijs op centen, prijzen wijzigen
+ * (#292) de prijs zoals hij is opgeslagen. Zonder code én omschrijving is niet
+ * te zien of twee regels hetzelfde zijn; die blijven apart.
+ */
+export function resourceKey(kind: string, { id, code, description }: Pick<CostItem, 'id' | 'code' | 'description'>, unit: string, price: number | null): string {
+  return [kind, code, description, unit, price, code || description ? '' : id].join('\u0000');
+}
+
+/**
  * Alle middelen van de begroting. Gelijke middelen (soort, code, omschrijving,
- * eenheid en prijs) tellen op. Zonder code én omschrijving is niet te zien of
- * twee middelen hetzelfde zijn; die blijven apart. Opslagregels (medios
+ * eenheid en prijs, zie `resourceKey`) tellen op. Opslagregels (medios
  * auxiliares, costes indirectos) zijn geen middel en tellen niet mee.
  */
 export function resourceTotals(items: readonly CostItem[]): ResourceTotal[] {
@@ -82,7 +91,7 @@ export function resourceTotals(items: readonly CostItem[]): ResourceTotal[] {
       const price = toCents(exact);
       const unit = labourPart ? 'uur' : item.unit;
       const { code, description } = item;
-      const key = [group, code, description, unit, price, code || description ? '' : item.id].join('\u0000');
+      const key = resourceKey(group, item, unit, price);
       const total = totals.get(key) ?? { group, code, description, unit, price, quantity: 0, amount: 0 };
       total.quantity += quantity;
       total.amount += amount;

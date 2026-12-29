@@ -179,5 +179,16 @@
     "noLines": "Ce poste n'a ni ligne ni prix à enregistrer.",
     "notStored": "Non enregistrée : ce navigateur ne peut pas stocker la recette.",
     "replaces": "Une recette personnelle porte déjà ce nom. L'enregistrement la remplace."
+  },
+  "resourcePrices": {
+    "filter": "Filtrer par code ou description",
+    "lines": "Lignes",
+    "totalQuantity": "Quantité totale",
+    "newPrice": "Nouveau prix",
+    "changing": "Lignes à modifier : {{n}}",
+    "variants": "Seules les lignes de la variante choisie changent. Les lignes partagées avec d’autres variantes y changent aussi.",
+    "skipped": "Lignes modifiées : {{changed}}. Laissées telles quelles, car elles ont changé pendant que cette fenêtre était ouverte : {{skipped}}.",
+    "allPrices": "Tous les prix",
+    "wages": "Aussi les salaires horaires"
   }
 }

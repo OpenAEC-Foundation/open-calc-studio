@@ -29,6 +29,11 @@
                       "enum": [
                         "area"
                       ]
+                    },
+                    {
+                      "enum": [
+                        "count"
+                      ]
                     }
                   ]
                 },
@@ -121,7 +126,7 @@
     },
     "setPdfTool": {
       "group": "Ui",
-      "signature": "(tool: 'pan' | 'length' | 'area' | 'calibrate') => void",
+      "signature": "(tool: 'pan' | 'length' | 'area' | 'count' | 'calibrate') => void",
       "parameters": [
         {
           "name": "tool",
@@ -136,6 +141,11 @@
               {
                 "enum": [
                   "area"
+                ]
+              },
+              {
+                "enum": [
+                  "count"
                 ]
               },
               {
@@ -260,6 +270,11 @@
               {
                 "enum": [
                   "revisions"
+                ]
+              },
+              {
+                "enum": [
+                  "resourcePrices"
                 ]
               }
             ]
@@ -813,16 +828,6 @@
           }
         }
       ]
-    },
-    "toggleIncludeCover": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "toggleIncludeSummary": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
     },
     "toggleSplitView": {
       "group": "Ui",
@@ -1775,6 +1780,11 @@
                                     },
                                     {
                                       "enum": [
+                                        "count"
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
                                         "sum-length"
                                       ]
                                     },
@@ -1818,12 +1828,12 @@
                                     },
                                     {
                                       "enum": [
-                                        "volume"
+                                        "count"
                                       ]
                                     },
                                     {
                                       "enum": [
-                                        "count"
+                                        "volume"
                                       ]
                                     }
                                   ]
@@ -2113,6 +2123,11 @@
                                       },
                                       {
                                         "enum": [
+                                          "count"
+                                        ]
+                                      },
+                                      {
+                                        "enum": [
                                           "sum-length"
                                         ]
                                       },
@@ -2140,12 +2155,12 @@
                                       },
                                       {
                                         "enum": [
-                                          "volume"
+                                          "count"
                                         ]
                                       },
                                       {
                                         "enum": [
-                                          "count"
+                                          "volume"
                                         ]
                                       }
                                     ]
@@ -2475,6 +2490,11 @@
                                     "enum": [
                                       "area"
                                     ]
+                                  },
+                                  {
+                                    "enum": [
+                                      "count"
+                                    ]
                                   }
                                 ]
                               },
@@ -2656,12 +2676,12 @@
                                         },
                                         {
                                           "enum": [
-                                            "volume"
+                                            "count"
                                           ]
                                         },
                                         {
                                           "enum": [
-                                            "count"
+                                            "volume"
                                           ]
                                         }
                                       ]
@@ -3429,6 +3449,11 @@
                                         },
                                         {
                                           "enum": [
+                                            "count"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
                                             "sum-length"
                                           ]
                                         },
@@ -3456,12 +3481,12 @@
                                         },
                                         {
                                           "enum": [
-                                            "volume"
+                                            "count"
                                           ]
                                         },
                                         {
                                           "enum": [
-                                            "count"
+                                            "volume"
                                           ]
                                         }
                                       ]
@@ -5283,6 +5308,11 @@
                             },
                             {
                               "enum": [
+                                "count"
+                              ]
+                            },
+                            {
+                              "enum": [
                                 "sum-length"
                               ]
                             },
@@ -5326,12 +5356,12 @@
                             },
                             {
                               "enum": [
-                                "volume"
+                                "count"
                               ]
                             },
                             {
                               "enum": [
-                                "count"
+                                "volume"
                               ]
                             }
                           ]
@@ -5621,6 +5651,11 @@
                               },
                               {
                                 "enum": [
+                                  "count"
+                                ]
+                              },
+                              {
+                                "enum": [
                                   "sum-length"
                                 ]
                               },
@@ -5648,12 +5683,12 @@
                               },
                               {
                                 "enum": [
-                                  "volume"
+                                  "count"
                                 ]
                               },
                               {
                                 "enum": [
-                                  "count"
+                                  "volume"
                                 ]
                               }
                             ]
@@ -6157,6 +6192,11 @@
                       },
                       {
                         "enum": [
+                          "count"
+                        ]
+                      },
+                      {
+                        "enum": [
                           "sum-length"
                         ]
                       },
@@ -6200,12 +6240,12 @@
                       },
                       {
                         "enum": [
-                          "volume"
+                          "count"
                         ]
                       },
                       {
                         "enum": [
-                          "count"
+                          "volume"
                         ]
                       }
                     ]
@@ -6329,6 +6369,11 @@
                             },
                             {
                               "enum": [
+                                "count"
+                              ]
+                            },
+                            {
+                              "enum": [
                                 "sum-length"
                               ]
                             },
@@ -6372,12 +6417,12 @@
                             },
                             {
                               "enum": [
-                                "volume"
+                                "count"
                               ]
                             },
                             {
                               "enum": [
-                                "count"
+                                "volume"
                               ]
                             }
                           ]
@@ -6575,6 +6620,11 @@
                             },
                             {
                               "enum": [
+                                "count"
+                              ]
+                            },
+                            {
+                              "enum": [
                                 "sum-length"
                               ]
                             },
@@ -6602,12 +6652,12 @@
                             },
                             {
                               "enum": [
-                                "volume"
+                                "count"
                               ]
                             },
                             {
                               "enum": [
-                                "count"
+                                "volume"
                               ]
                             }
                           ]
@@ -6953,13 +7003,54 @@
     },
     "scaleAllPrices": {
       "group": "CostItems",
-      "signature": "(factor: number) => void",
+      "signature": "(factor: number, scope?: ScaleScope) => void",
       "parameters": [
         {
           "name": "factor",
           "optional": false,
           "schema": {
             "type": "number"
+          }
+        },
+        {
+          "name": "scope",
+          "optional": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "rowIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "keepPriceOf": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "keepWages": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              }
+            },
+            "required": [
+              "rowIds",
+              "keepPriceOf",
+              "keepWages"
+            ],
+            "additionalProperties": false
           }
         }
       ]
@@ -8218,6 +8309,11 @@
                             },
                             {
                               "enum": [
+                                "count"
+                              ]
+                            },
+                            {
+                              "enum": [
                                 "sum-length"
                               ]
                             },
@@ -8261,12 +8357,12 @@
                             },
                             {
                               "enum": [
-                                "volume"
+                                "count"
                               ]
                             },
                             {
                               "enum": [
-                                "count"
+                                "volume"
                               ]
                             }
                           ]
@@ -8556,6 +8652,11 @@
                               },
                               {
                                 "enum": [
+                                  "count"
+                                ]
+                              },
+                              {
+                                "enum": [
                                   "sum-length"
                                 ]
                               },
@@ -8583,12 +8684,12 @@
                               },
                               {
                                 "enum": [
-                                  "volume"
+                                  "count"
                                 ]
                               },
                               {
                                 "enum": [
-                                  "count"
+                                  "volume"
                                 ]
                               }
                             ]
@@ -9023,6 +9124,11 @@
                                             },
                                             {
                                               "enum": [
+                                                "count"
+                                              ]
+                                            },
+                                            {
+                                              "enum": [
                                                 "sum-length"
                                               ]
                                             },
@@ -9050,12 +9156,12 @@
                                             },
                                             {
                                               "enum": [
-                                                "volume"
+                                                "count"
                                               ]
                                             },
                                             {
                                               "enum": [
-                                                "count"
+                                                "volume"
                                               ]
                                             }
                                           ]
@@ -9574,6 +9680,26 @@
                     "type": "number"
                   }
                 ]
+              },
+              "markups": {
+                "type": "object",
+                "properties": {
+                  "uitvoeringskosten": {
+                    "type": "number"
+                  },
+                  "algemeneKosten": {
+                    "type": "number"
+                  },
+                  "winstRisico": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "uitvoeringskosten",
+                  "algemeneKosten",
+                  "winstRisico"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [],
@@ -11355,6 +11481,11 @@
                             },
                             {
                               "enum": [
+                                "count"
+                              ]
+                            },
+                            {
+                              "enum": [
                                 "sum-length"
                               ]
                             },
@@ -11398,12 +11529,12 @@
                             },
                             {
                               "enum": [
-                                "volume"
+                                "count"
                               ]
                             },
                             {
                               "enum": [
-                                "count"
+                                "volume"
                               ]
                             }
                           ]
@@ -11693,6 +11824,11 @@
                               },
                               {
                                 "enum": [
+                                  "count"
+                                ]
+                              },
+                              {
+                                "enum": [
                                   "sum-length"
                                 ]
                               },
@@ -11720,12 +11856,12 @@
                               },
                               {
                                 "enum": [
-                                  "volume"
+                                  "count"
                                 ]
                               },
                               {
                                 "enum": [
-                                  "count"
+                                  "volume"
                                 ]
                               }
                             ]
@@ -12806,6 +12942,11 @@
                             },
                             {
                               "enum": [
+                                "count"
+                              ]
+                            },
+                            {
+                              "enum": [
                                 "sum-length"
                               ]
                             },
@@ -12849,12 +12990,12 @@
                             },
                             {
                               "enum": [
-                                "volume"
+                                "count"
                               ]
                             },
                             {
                               "enum": [
-                                "count"
+                                "volume"
                               ]
                             }
                           ]
@@ -13144,6 +13285,11 @@
                               },
                               {
                                 "enum": [
+                                  "count"
+                                ]
+                              },
+                              {
+                                "enum": [
                                   "sum-length"
                                 ]
                               },
@@ -13171,12 +13317,12 @@
                               },
                               {
                                 "enum": [
-                                  "volume"
+                                  "count"
                                 ]
                               },
                               {
                                 "enum": [
-                                  "count"
+                                  "volume"
                                 ]
                               }
                             ]
@@ -16098,6 +16244,16 @@
         }
       ]
     },
+    "toggleIncludeCover": {
+      "group": "Offerte",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "toggleIncludeSummary": {
+      "group": "Offerte",
+      "signature": "() => void",
+      "parameters": []
+    },
     "setProjectInfo": {
       "group": "Offerte",
       "signature": "(updates: Partial<ProjectInfo>) => void",
@@ -17103,6 +17259,11 @@
                                 },
                                 {
                                   "enum": [
+                                    "count"
+                                  ]
+                                },
+                                {
+                                  "enum": [
                                     "sum-length"
                                   ]
                                 },
@@ -17146,12 +17307,12 @@
                                 },
                                 {
                                   "enum": [
-                                    "volume"
+                                    "count"
                                   ]
                                 },
                                 {
                                   "enum": [
-                                    "count"
+                                    "volume"
                                   ]
                                 }
                               ]
@@ -17441,6 +17602,11 @@
                                   },
                                   {
                                     "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
                                       "sum-length"
                                     ]
                                   },
@@ -17468,12 +17634,12 @@
                                   },
                                   {
                                     "enum": [
-                                      "volume"
+                                      "count"
                                     ]
                                   },
                                   {
                                     "enum": [
-                                      "count"
+                                      "volume"
                                     ]
                                   }
                                 ]
@@ -18594,6 +18760,11 @@
                                         },
                                         {
                                           "enum": [
+                                            "count"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
                                             "sum-length"
                                           ]
                                         },
@@ -18637,12 +18808,12 @@
                                         },
                                         {
                                           "enum": [
-                                            "volume"
+                                            "count"
                                           ]
                                         },
                                         {
                                           "enum": [
-                                            "count"
+                                            "volume"
                                           ]
                                         }
                                       ]
@@ -18932,6 +19103,11 @@
                                           },
                                           {
                                             "enum": [
+                                              "count"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
                                               "sum-length"
                                             ]
                                           },
@@ -18959,12 +19135,12 @@
                                           },
                                           {
                                             "enum": [
-                                              "volume"
+                                              "count"
                                             ]
                                           },
                                           {
                                             "enum": [
-                                              "count"
+                                              "volume"
                                             ]
                                           }
                                         ]
@@ -19294,6 +19470,11 @@
                                         "enum": [
                                           "area"
                                         ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
                                       }
                                     ]
                                   },
@@ -19475,12 +19656,12 @@
                                             },
                                             {
                                               "enum": [
-                                                "volume"
+                                                "count"
                                               ]
                                             },
                                             {
                                               "enum": [
-                                                "count"
+                                                "volume"
                                               ]
                                             }
                                           ]
@@ -20248,6 +20429,11 @@
                                             },
                                             {
                                               "enum": [
+                                                "count"
+                                              ]
+                                            },
+                                            {
+                                              "enum": [
                                                 "sum-length"
                                               ]
                                             },
@@ -20275,12 +20461,12 @@
                                             },
                                             {
                                               "enum": [
-                                                "volume"
+                                                "count"
                                               ]
                                             },
                                             {
                                               "enum": [
-                                                "count"
+                                                "volume"
                                               ]
                                             }
                                           ]
@@ -21952,6 +22138,11 @@
                                 },
                                 {
                                   "enum": [
+                                    "count"
+                                  ]
+                                },
+                                {
+                                  "enum": [
                                     "sum-length"
                                   ]
                                 },
@@ -21995,12 +22186,12 @@
                                 },
                                 {
                                   "enum": [
-                                    "volume"
+                                    "count"
                                   ]
                                 },
                                 {
                                   "enum": [
-                                    "count"
+                                    "volume"
                                   ]
                                 }
                               ]
@@ -22290,6 +22481,11 @@
                                   },
                                   {
                                     "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
                                       "sum-length"
                                     ]
                                   },
@@ -22317,12 +22513,12 @@
                                   },
                                   {
                                     "enum": [
-                                      "volume"
+                                      "count"
                                     ]
                                   },
                                   {
                                     "enum": [
-                                      "count"
+                                      "volume"
                                     ]
                                   }
                                 ]
@@ -23443,6 +23639,11 @@
                                         },
                                         {
                                           "enum": [
+                                            "count"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
                                             "sum-length"
                                           ]
                                         },
@@ -23486,12 +23687,12 @@
                                         },
                                         {
                                           "enum": [
-                                            "volume"
+                                            "count"
                                           ]
                                         },
                                         {
                                           "enum": [
-                                            "count"
+                                            "volume"
                                           ]
                                         }
                                       ]
@@ -23781,6 +23982,11 @@
                                           },
                                           {
                                             "enum": [
+                                              "count"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
                                               "sum-length"
                                             ]
                                           },
@@ -23808,12 +24014,12 @@
                                           },
                                           {
                                             "enum": [
-                                              "volume"
+                                              "count"
                                             ]
                                           },
                                           {
                                             "enum": [
-                                              "count"
+                                              "volume"
                                             ]
                                           }
                                         ]
@@ -24143,6 +24349,11 @@
                                         "enum": [
                                           "area"
                                         ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
                                       }
                                     ]
                                   },
@@ -24324,12 +24535,12 @@
                                             },
                                             {
                                               "enum": [
-                                                "volume"
+                                                "count"
                                               ]
                                             },
                                             {
                                               "enum": [
-                                                "count"
+                                                "volume"
                                               ]
                                             }
                                           ]
@@ -25097,6 +25308,11 @@
                                             },
                                             {
                                               "enum": [
+                                                "count"
+                                              ]
+                                            },
+                                            {
+                                              "enum": [
                                                 "sum-length"
                                               ]
                                             },
@@ -25124,12 +25340,12 @@
                                             },
                                             {
                                               "enum": [
-                                                "volume"
+                                                "count"
                                               ]
                                             },
                                             {
                                               "enum": [
-                                                "count"
+                                                "volume"
                                               ]
                                             }
                                           ]
@@ -29011,6 +29227,11 @@
                                           },
                                           {
                                             "enum": [
+                                              "count"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
                                               "sum-length"
                                             ]
                                           },
@@ -29054,12 +29275,12 @@
                                           },
                                           {
                                             "enum": [
-                                              "volume"
+                                              "count"
                                             ]
                                           },
                                           {
                                             "enum": [
-                                              "count"
+                                              "volume"
                                             ]
                                           }
                                         ]
@@ -29349,6 +29570,11 @@
                                             },
                                             {
                                               "enum": [
+                                                "count"
+                                              ]
+                                            },
+                                            {
+                                              "enum": [
                                                 "sum-length"
                                               ]
                                             },
@@ -29376,12 +29602,12 @@
                                             },
                                             {
                                               "enum": [
-                                                "volume"
+                                                "count"
                                               ]
                                             },
                                             {
                                               "enum": [
-                                                "count"
+                                                "volume"
                                               ]
                                             }
                                           ]
@@ -29711,6 +29937,11 @@
                                           "enum": [
                                             "area"
                                           ]
+                                        },
+                                        {
+                                          "enum": [
+                                            "count"
+                                          ]
                                         }
                                       ]
                                     },
@@ -29892,12 +30123,12 @@
                                               },
                                               {
                                                 "enum": [
-                                                  "volume"
+                                                  "count"
                                                 ]
                                               },
                                               {
                                                 "enum": [
-                                                  "count"
+                                                  "volume"
                                                 ]
                                               }
                                             ]
@@ -30665,6 +30896,11 @@
                                               },
                                               {
                                                 "enum": [
+                                                  "count"
+                                                ]
+                                              },
+                                              {
+                                                "enum": [
                                                   "sum-length"
                                                 ]
                                               },
@@ -30692,12 +30928,12 @@
                                               },
                                               {
                                                 "enum": [
-                                                  "volume"
+                                                  "count"
                                                 ]
                                               },
                                               {
                                                 "enum": [
-                                                  "count"
+                                                  "volume"
                                                 ]
                                               }
                                             ]
@@ -32289,6 +32525,11 @@
                                   },
                                   {
                                     "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
                                       "sum-length"
                                     ]
                                   },
@@ -32332,12 +32573,12 @@
                                   },
                                   {
                                     "enum": [
-                                      "volume"
+                                      "count"
                                     ]
                                   },
                                   {
                                     "enum": [
-                                      "count"
+                                      "volume"
                                     ]
                                   }
                                 ]
@@ -32627,6 +32868,11 @@
                                     },
                                     {
                                       "enum": [
+                                        "count"
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
                                         "sum-length"
                                       ]
                                     },
@@ -32654,12 +32900,12 @@
                                     },
                                     {
                                       "enum": [
-                                        "volume"
+                                        "count"
                                       ]
                                     },
                                     {
                                       "enum": [
-                                        "count"
+                                        "volume"
                                       ]
                                     }
                                   ]
@@ -34829,6 +35075,11 @@
                                 },
                                 {
                                   "enum": [
+                                    "count"
+                                  ]
+                                },
+                                {
+                                  "enum": [
                                     "sum-length"
                                   ]
                                 },
@@ -34872,12 +35123,12 @@
                                 },
                                 {
                                   "enum": [
-                                    "volume"
+                                    "count"
                                   ]
                                 },
                                 {
                                   "enum": [
-                                    "count"
+                                    "volume"
                                   ]
                                 }
                               ]
@@ -35167,6 +35418,11 @@
                                   },
                                   {
                                     "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
                                       "sum-length"
                                     ]
                                   },
@@ -35194,12 +35450,12 @@
                                   },
                                   {
                                     "enum": [
-                                      "volume"
+                                      "count"
                                     ]
                                   },
                                   {
                                     "enum": [
-                                      "count"
+                                      "volume"
                                     ]
                                   }
                                 ]
@@ -36320,6 +36576,11 @@
                                         },
                                         {
                                           "enum": [
+                                            "count"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
                                             "sum-length"
                                           ]
                                         },
@@ -36363,12 +36624,12 @@
                                         },
                                         {
                                           "enum": [
-                                            "volume"
+                                            "count"
                                           ]
                                         },
                                         {
                                           "enum": [
-                                            "count"
+                                            "volume"
                                           ]
                                         }
                                       ]
@@ -36658,6 +36919,11 @@
                                           },
                                           {
                                             "enum": [
+                                              "count"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
                                               "sum-length"
                                             ]
                                           },
@@ -36685,12 +36951,12 @@
                                           },
                                           {
                                             "enum": [
-                                              "volume"
+                                              "count"
                                             ]
                                           },
                                           {
                                             "enum": [
-                                              "count"
+                                              "volume"
                                             ]
                                           }
                                         ]
@@ -37020,6 +37286,11 @@
                                         "enum": [
                                           "area"
                                         ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
                                       }
                                     ]
                                   },
@@ -37201,12 +37472,12 @@
                                             },
                                             {
                                               "enum": [
-                                                "volume"
+                                                "count"
                                               ]
                                             },
                                             {
                                               "enum": [
-                                                "count"
+                                                "volume"
                                               ]
                                             }
                                           ]
@@ -37974,6 +38245,11 @@
                                             },
                                             {
                                               "enum": [
+                                                "count"
+                                              ]
+                                            },
+                                            {
+                                              "enum": [
                                                 "sum-length"
                                               ]
                                             },
@@ -38001,12 +38277,12 @@
                                             },
                                             {
                                               "enum": [
-                                                "volume"
+                                                "count"
                                               ]
                                             },
                                             {
                                               "enum": [
-                                                "count"
+                                                "volume"
                                               ]
                                             }
                                           ]
@@ -39747,6 +40023,11 @@
                                         },
                                         {
                                           "enum": [
+                                            "count"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
                                             "sum-length"
                                           ]
                                         },
@@ -39790,12 +40071,12 @@
                                         },
                                         {
                                           "enum": [
-                                            "volume"
+                                            "count"
                                           ]
                                         },
                                         {
                                           "enum": [
-                                            "count"
+                                            "volume"
                                           ]
                                         }
                                       ]
@@ -40085,6 +40366,11 @@
                                           },
                                           {
                                             "enum": [
+                                              "count"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
                                               "sum-length"
                                             ]
                                           },
@@ -40112,12 +40398,12 @@
                                           },
                                           {
                                             "enum": [
-                                              "volume"
+                                              "count"
                                             ]
                                           },
                                           {
                                             "enum": [
-                                              "count"
+                                              "volume"
                                             ]
                                           }
                                         ]
@@ -41185,6 +41471,11 @@
                                         },
                                         {
                                           "enum": [
+                                            "count"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
                                             "sum-length"
                                           ]
                                         },
@@ -41228,12 +41519,12 @@
                                         },
                                         {
                                           "enum": [
-                                            "volume"
+                                            "count"
                                           ]
                                         },
                                         {
                                           "enum": [
-                                            "count"
+                                            "volume"
                                           ]
                                         }
                                       ]
@@ -41523,6 +41814,11 @@
                                           },
                                           {
                                             "enum": [
+                                              "count"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
                                               "sum-length"
                                             ]
                                           },
@@ -41550,12 +41846,12 @@
                                           },
                                           {
                                             "enum": [
-                                              "volume"
+                                              "count"
                                             ]
                                           },
                                           {
                                             "enum": [
-                                              "count"
+                                              "volume"
                                             ]
                                           }
                                         ]
@@ -42748,6 +43044,11 @@
                                 },
                                 {
                                   "enum": [
+                                    "count"
+                                  ]
+                                },
+                                {
+                                  "enum": [
                                     "sum-length"
                                   ]
                                 },
@@ -42791,12 +43092,12 @@
                                 },
                                 {
                                   "enum": [
-                                    "volume"
+                                    "count"
                                   ]
                                 },
                                 {
                                   "enum": [
-                                    "count"
+                                    "volume"
                                   ]
                                 }
                               ]
@@ -43086,6 +43387,11 @@
                                   },
                                   {
                                     "enum": [
+                                      "count"
+                                    ]
+                                  },
+                                  {
+                                    "enum": [
                                       "sum-length"
                                     ]
                                   },
@@ -43113,12 +43419,12 @@
                                   },
                                   {
                                     "enum": [
-                                      "volume"
+                                      "count"
                                     ]
                                   },
                                   {
                                     "enum": [
-                                      "count"
+                                      "volume"
                                     ]
                                   }
                                 ]
@@ -44239,6 +44545,11 @@
                                         },
                                         {
                                           "enum": [
+                                            "count"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
                                             "sum-length"
                                           ]
                                         },
@@ -44282,12 +44593,12 @@
                                         },
                                         {
                                           "enum": [
-                                            "volume"
+                                            "count"
                                           ]
                                         },
                                         {
                                           "enum": [
-                                            "count"
+                                            "volume"
                                           ]
                                         }
                                       ]
@@ -44577,6 +44888,11 @@
                                           },
                                           {
                                             "enum": [
+                                              "count"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
                                               "sum-length"
                                             ]
                                           },
@@ -44604,12 +44920,12 @@
                                           },
                                           {
                                             "enum": [
-                                              "volume"
+                                              "count"
                                             ]
                                           },
                                           {
                                             "enum": [
-                                              "count"
+                                              "volume"
                                             ]
                                           }
                                         ]
@@ -44939,6 +45255,11 @@
                                         "enum": [
                                           "area"
                                         ]
+                                      },
+                                      {
+                                        "enum": [
+                                          "count"
+                                        ]
                                       }
                                     ]
                                   },
@@ -45120,12 +45441,12 @@
                                             },
                                             {
                                               "enum": [
-                                                "volume"
+                                                "count"
                                               ]
                                             },
                                             {
                                               "enum": [
-                                                "count"
+                                                "volume"
                                               ]
                                             }
                                           ]
@@ -45893,6 +46214,11 @@
                                             },
                                             {
                                               "enum": [
+                                                "count"
+                                              ]
+                                            },
+                                            {
+                                              "enum": [
                                                 "sum-length"
                                               ]
                                             },
@@ -45920,12 +46246,12 @@
                                             },
                                             {
                                               "enum": [
-                                                "volume"
+                                                "count"
                                               ]
                                             },
                                             {
                                               "enum": [
-                                                "count"
+                                                "volume"
                                               ]
                                             }
                                           ]
@@ -47666,6 +47992,11 @@
                                         },
                                         {
                                           "enum": [
+                                            "count"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
                                             "sum-length"
                                           ]
                                         },
@@ -47709,12 +48040,12 @@
                                         },
                                         {
                                           "enum": [
-                                            "volume"
+                                            "count"
                                           ]
                                         },
                                         {
                                           "enum": [
-                                            "count"
+                                            "volume"
                                           ]
                                         }
                                       ]
@@ -48004,6 +48335,11 @@
                                           },
                                           {
                                             "enum": [
+                                              "count"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
                                               "sum-length"
                                             ]
                                           },
@@ -48031,12 +48367,12 @@
                                           },
                                           {
                                             "enum": [
-                                              "volume"
+                                              "count"
                                             ]
                                           },
                                           {
                                             "enum": [
-                                              "count"
+                                              "volume"
                                             ]
                                           }
                                         ]
@@ -49104,6 +49440,11 @@
                                         },
                                         {
                                           "enum": [
+                                            "count"
+                                          ]
+                                        },
+                                        {
+                                          "enum": [
                                             "sum-length"
                                           ]
                                         },
@@ -49147,12 +49488,12 @@
                                         },
                                         {
                                           "enum": [
-                                            "volume"
+                                            "count"
                                           ]
                                         },
                                         {
                                           "enum": [
-                                            "count"
+                                            "volume"
                                           ]
                                         }
                                       ]
@@ -49442,6 +49783,11 @@
                                           },
                                           {
                                             "enum": [
+                                              "count"
+                                            ]
+                                          },
+                                          {
+                                            "enum": [
                                               "sum-length"
                                             ]
                                           },
@@ -49469,12 +49815,12 @@
                                           },
                                           {
                                             "enum": [
-                                              "volume"
+                                              "count"
                                             ]
                                           },
                                           {
                                             "enum": [
-                                              "count"
+                                              "volume"
                                             ]
                                           }
                                         ]

@@ -52,6 +52,8 @@ export const keywords = {
   'project.setCountry': ['region', 'locale', 'vat', 'nation'],
   'project.setLabourRates': ['wage', 'tariff', 'salary', 'pay', 'labor'],
   'project.scalePrices': ['increase', 'raise', 'decrease', 'inflation', 'index', 'discount', 'percent'],
+  'resourcePrice.list': ['material', 'labour', 'equipment', 'overview', 'unique'],
+  'resourcePrice.set': ['update', 'material', 'cost', 'everywhere', 'replace', 'bulk'],
   'project.recalculate': ['refresh', 'compute', 'update'],
   'hours.setTotal': ['labor', 'man hours', 'prorate', 'workload', 'time'],
   'hours.setGroupTotal': ['labor', 'man hours', 'prorate', 'time'],

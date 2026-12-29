@@ -1,16 +1,11 @@
 {
   "title": "Indstillinger",
-  "resetToDefaults": "Nulstil til standard",
-  "resetConfirm": "Er du sikker på, at du vil nulstille alle indstillinger?",
   "tabs": {
     "general": "Generelt",
     "appearance": "Udseende",
-    "grid": "Tabel",
-    "files": "Filer",
-    "shortcuts": "Genveje",
-    "plugins": "Plugins",
     "about": "Om",
-    "company": "Virksomhed"
+    "company": "Virksomhed",
+    "aiModel": "AI-model"
   },
   "general": {
     "application": "Program",
@@ -19,25 +14,13 @@
     "reportLanguageAuto": "Samme som brugerfladen",
     "reportLanguageHelp": "Sprog for udskrifter og PDF-rapporter. Praktisk, når brugerfladens sprog er et andet end din bygherres sprog.",
     "numberFormat": "Talformat",
-    "numberFormatAuto": "Følger appens sprog",
-    "startup": "Opstart",
-    "restoreSession": "Gendan session ved opstart",
-    "checkUpdates": "Søg efter opdateringer",
-    "author": "Forfatter",
-    "authorName": "Navn"
+    "numberFormatAuto": "Følger appens sprog"
   },
   "appearance": {
     "theme": "Tema",
     "system": "System",
-    "default": "Standard",
     "dark": "Mørkt",
     "light": "Lyst",
-    "blue": "Blåt",
-    "amberNavy": "Rav og marineblå",
-    "warmEmber": "Varm glød",
-    "highContrast": "Høj kontrast",
-    "font": "Skrifttype",
-    "uiFontSize": "Skriftstørrelse i brugerfladen",
     "assistant": "Chatassistent",
     "chatBubble": "Vis chatknappen nederst til højre",
     "chatBubbleHelp": "Når den er slået fra, er assistenten stadig tilgængelig i arbejdsområdet “Prompt & Estimate”.",
@@ -47,34 +30,40 @@
     "highContrastDark": "Høj kontrast, mørkt",
     "highContrastLight": "Høj kontrast, lyst"
   },
-  "grid": {
-    "general": "Tabel",
-    "showRowNumbers": "Vis linjenumre",
-    "alternateRowColors": "Skiftende linjefarver"
-  },
-  "files": {
-    "autoSave": "Automatisk lagring",
-    "autoSaveOption": "Gem automatisk",
-    "off": "Fra",
-    "afterDelay": "Efter forsinkelse",
-    "onFocusChange": "Ved fokusskift",
-    "onWindowChange": "Ved vinduesskift",
-    "encoding": "Tegnkodning",
-    "defaultEncoding": "Standardkodning",
-    "backup": "Sikkerhedskopi",
-    "autoBackup": "Automatisk sikkerhedskopi"
-  },
-  "shortcuts": {
-    "placeholder": "Genveje indstilles her"
-  },
-  "plugins": {
-    "placeholder": "Plugins administreres her"
-  },
   "about": {
     "appName": "Open Calc Studio",
     "version": "Version",
     "framework": "Framework",
     "license": "Licens",
     "description": "Open source-kalkulationssoftware til hollandsk byggeri. Lagring i IFC-format."
+  },
+  "aiModel": {
+    "connection": "Forbindelse",
+    "none": "Ingen",
+    "local": "Lokal model (Ollama)",
+    "other": "Anden adresse (OpenAI-format)",
+    "address": "Adresse",
+    "model": "Modelnavn",
+    "key": "Nøgle (API-nøgle)",
+    "keySaved": "Gemt; skriv for at erstatte",
+    "keyHelp": "Nøglen bliver i denne computers adgangskodelager, ikke i dine budgetter.",
+    "removeKey": "Fjern nøgle",
+    "test": "Test forbindelse",
+    "testOk": "{{model}} svarer. Forbindelsen virker.",
+    "desktopOnly": "Du kan forbinde din egen AI-model i skrivebordsprogrammet. En browser har ikke et sikkert sted til nøglen.",
+    "noModel": "Der er ikke forbundet en AI-model. Assistenten besvarer nogle få spørgsmål ud fra selve budgettet.",
+    "open": "Indstillinger for AI-model",
+    "sendsTo": "Hvert spørgsmål sendes til {{name}} sammen med budgettet og priserne.",
+    "staysLocal": "Dine spørgsmål og budgettet bliver på denne computer.",
+    "priceCheck": "Kontrollér disse priser. De kommer fra AI-modellen, ikke fra dit spørgsmål eller budgettet:",
+    "errAddress": "Denne adresse er ikke tilladt. Brug https://, eller http:// til et program på denne computer.",
+    "errKey": "Nøglen til {{name}} mangler eller accepteres ikke. Indtast den under AI-model i Indstillinger.",
+    "errKeyStore": "Denne computers adgangskodelager gav en fejl: {{detail}}",
+    "errUnreachable": "Intet svar fra {{address}}. Kontrollér adressen og din forbindelse. Ved en lokal model: kontrollér, at Ollama kører.",
+    "errModel": "{{name}} kender ikke modellen {{model}}. Kontrollér navnet.",
+    "errQuota": "Din saldo hos {{name}} er brugt op. Kontrollér din konto der.",
+    "errBusy": "{{name}} er optaget eller er for længe om at svare. Prøv igen om et minut.",
+    "errTooLarge": "Budgettet er for stort til denne model. Vælg en model, der kan tage mere tekst.",
+    "errOther": "{{name}} gav en fejl: {{detail}}"
   }
 }

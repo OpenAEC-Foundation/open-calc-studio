@@ -179,5 +179,16 @@
     "noLines": "Diese Position hat keine Zeilen und keinen Preis zum Speichern.",
     "notStored": "Nicht gespeichert: Dieser Browser kann das Rezept nicht ablegen.",
     "replaces": "Es gibt bereits ein eigenes Rezept mit diesem Namen. Beim Speichern wird es ersetzt."
+  },
+  "resourcePrices": {
+    "filter": "Nach Code oder Beschreibung filtern",
+    "lines": "Zeilen",
+    "totalQuantity": "Gesamtmenge",
+    "newPrice": "Neuer Preis",
+    "changing": "Zeilen, die sich ändern: {{n}}",
+    "variants": "Nur die Zeilen der gewählten Variante ändern sich. Zeilen, die andere Varianten mitbenutzen, ändern sich dort auch.",
+    "skipped": "Geänderte Zeilen: {{changed}}. Unverändert, weil sie sich änderten, während dieses Fenster offen war: {{skipped}}.",
+    "allPrices": "Alle Preise",
+    "wages": "Auch Stundenlöhne"
   }
 }

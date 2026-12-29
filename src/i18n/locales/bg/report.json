@@ -168,6 +168,7 @@
     "totalsTitle": "ОБЩИ СУМИ",
     "columnTotals": "Суми по колони:",
     "overheadSubcontract": "Общи разходи върху подизпълнението:",
+    "siteCosts": "Разходи за строителната площадка:",
     "generalOverhead": "Общофирмени разходи:",
     "guarantees": "Гаранции:",
     "preparation": "Подготовка на работите и управление на проекта",
@@ -197,17 +198,12 @@
   "footer": {
     "page": "Страница {{page}} / {{total}}",
     "pageOf": "Страница: {{page}} от {{total}}",
-    "pageBreak": "нова страница",
     "terms": "За всички наши оферти се прилагат нашите общи условия. Тези условия са приложени към настоящия документ.",
     "sampleBrand": "Bouw 1 - примерен фирмен стил на Open Calc Studio",
     "generatedBy": "Създадено с Open Calc Studio v{{version}}",
     "phone": "тел.",
     "email": "имейл",
     "fax": "факс"
-  },
-  "actions": {
-    "print": "Печат",
-    "close": "Затвори"
   },
   "offerte": {
     "title": "Оферта {{number}}",

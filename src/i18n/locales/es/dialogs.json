@@ -179,5 +179,16 @@
     "noLines": "Esta partida no tiene líneas ni precio que guardar.",
     "notStored": "No se ha guardado: este navegador no puede almacenar la receta.",
     "replaces": "Ya tienes una receta propia con este nombre. Al guardar, se sustituye."
+  },
+  "resourcePrices": {
+    "filter": "Filtrar por código o descripción",
+    "lines": "Líneas",
+    "totalQuantity": "Cantidad total",
+    "newPrice": "Precio nuevo",
+    "changing": "Líneas que cambian: {{n}}",
+    "variants": "Solo cambian las líneas de la variante elegida. Las líneas que comparten otras variantes también cambian allí.",
+    "skipped": "Líneas cambiadas: {{changed}}. Sin cambios, porque se modificaron mientras esta ventana estaba abierta: {{skipped}}.",
+    "allPrices": "Todos los precios",
+    "wages": "También los salarios por hora"
   }
 }

@@ -11,6 +11,7 @@ import {
   type RibbonCommandDef,
 } from '@/components/ribbon/ribbonCommands';
 import { WORKSPACE_VIEWS } from '@/components/layout/WorkspaceNavigation';
+import { useAppStore } from '@/state/appStore';
 import type { HelpCommand } from './types';
 import './commandHighlight.css';
 
@@ -55,6 +56,7 @@ export function listCommands(): HelpCommand[] {
   const nav = navLabel();
   commands.push({ id: 'nav.projects', label: uiText('shell.projects', 'Projects & files'), location: nav });
   for (const view of WORKSPACE_VIEWS) {
+    if (view.tab === 'promptBudget' && !useAppStore.getState().settings.assistantEnabled) continue;
     const section = view.group === 'sources' ? uiText('shell.sources', 'Drawings & data') : uiText('shell.workspace', 'Estimating');
     commands.push({ id: `nav.${view.key}`, label: uiText(`shell.${view.key}`, view.label), location: nav + SEPARATOR + section });
   }

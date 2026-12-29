@@ -1,16 +1,11 @@
 {
   "title": "Configuració",
-  "resetToDefaults": "Restableix els valors predeterminats",
-  "resetConfirm": "Segur que voleu restablir tota la configuració?",
   "tabs": {
     "general": "General",
     "appearance": "Aparença",
-    "grid": "Taula",
-    "files": "Fitxers",
-    "shortcuts": "Dreceres",
-    "plugins": "Connectors",
     "about": "Quant a",
-    "company": "Empresa"
+    "company": "Empresa",
+    "aiModel": "Model d'IA"
   },
   "general": {
     "application": "Aplicació",
@@ -19,25 +14,13 @@
     "reportLanguageAuto": "Igual que la interfície",
     "reportLanguageHelp": "Idioma de les impressions i dels informes en PDF. Útil quan l'idioma de la interfície no coincideix amb el del vostre client.",
     "numberFormat": "Format dels nombres",
-    "numberFormatAuto": "Segons l'idioma de l'aplicació",
-    "startup": "Inici",
-    "restoreSession": "Restaura la sessió en iniciar",
-    "checkUpdates": "Comprova si hi ha actualitzacions",
-    "author": "Autor",
-    "authorName": "Nom"
+    "numberFormatAuto": "Segons l'idioma de l'aplicació"
   },
   "appearance": {
     "theme": "Tema",
     "system": "Sistema",
-    "default": "Predeterminat",
     "dark": "Fosc",
     "light": "Clar",
-    "blue": "Blau",
-    "amberNavy": "Ambre i blau marí",
-    "warmEmber": "Brasa càlida",
-    "highContrast": "Contrast alt",
-    "font": "Lletra",
-    "uiFontSize": "Mida de la lletra de la interfície",
     "assistant": "Assistent de xat",
     "chatBubble": "Mostra el botó de xat a baix a la dreta",
     "chatBubbleHelp": "Si està desactivat, l'assistent continua disponible a l'espai de treball «Prompt & Estimate».",
@@ -47,34 +30,40 @@
     "highContrastDark": "Contrast alt fosc",
     "highContrastLight": "Contrast alt clar"
   },
-  "grid": {
-    "general": "Taula",
-    "showRowNumbers": "Mostra els números de fila",
-    "alternateRowColors": "Alterna els colors de les files"
-  },
-  "files": {
-    "autoSave": "Desament automàtic",
-    "autoSaveOption": "Desa automàticament",
-    "off": "Desactivat",
-    "afterDelay": "Després d'un interval",
-    "onFocusChange": "En canviar el focus",
-    "onWindowChange": "En canviar de finestra",
-    "encoding": "Codificació",
-    "defaultEncoding": "Codificació predeterminada",
-    "backup": "Còpia de seguretat",
-    "autoBackup": "Còpia de seguretat automàtica"
-  },
-  "shortcuts": {
-    "placeholder": "Aquí es configuraran les dreceres de teclat"
-  },
-  "plugins": {
-    "placeholder": "Aquí es gestionaran els connectors"
-  },
   "about": {
     "appName": "Open Calc Studio",
     "version": "Versió",
     "framework": "Framework",
     "license": "Llicència",
     "description": "Programari lliure de pressupostos per a la construcció neerlandesa. Emmagatzematge en format IFC."
+  },
+  "aiModel": {
+    "connection": "Connexió",
+    "none": "Cap",
+    "local": "Model local (Ollama)",
+    "other": "Una altra adreça (format OpenAI)",
+    "address": "Adreça",
+    "model": "Nom del model",
+    "key": "Clau (API key)",
+    "keySaved": "Desada; escriviu per substituir-la",
+    "keyHelp": "La clau es desa al magatzem de contrasenyes d'aquest ordinador, no als vostres pressupostos.",
+    "removeKey": "Suprimeix la clau",
+    "test": "Prova la connexió",
+    "testOk": "{{model}} respon. La connexió funciona.",
+    "desktopOnly": "Podeu connectar el vostre propi model d'IA al programa d'escriptori. Un navegador no té un lloc segur per a la clau.",
+    "noModel": "No hi ha cap model d'IA connectat. L'assistent respon algunes preguntes a partir del mateix pressupost.",
+    "open": "Configuració del model d'IA",
+    "sendsTo": "Cada pregunta s'envia a {{name}} juntament amb el pressupost i els seus preus.",
+    "staysLocal": "Les vostres preguntes i el pressupost es queden en aquest ordinador.",
+    "priceCheck": "Reviseu aquests preus. Provenen del model d'IA, no de la vostra pregunta ni del pressupost:",
+    "errAddress": "Aquesta adreça no està permesa. Feu servir https://, o http:// per a un programa d'aquest ordinador.",
+    "errKey": "Falta la clau de {{name}} o no s'accepta. Introduïu-la a Model d'IA, a Preferències.",
+    "errKeyStore": "El magatzem de contrasenyes d'aquest ordinador ha donat un error: {{detail}}",
+    "errUnreachable": "{{address}} no respon. Comproveu l'adreça i la connexió. Si és un model local, comproveu que Ollama estigui en marxa.",
+    "errModel": "{{name}} no coneix el model {{model}}. Comproveu el nom.",
+    "errQuota": "El vostre saldo a {{name}} s'ha exhaurit. Reviseu-hi el vostre compte.",
+    "errBusy": "{{name}} està ocupat o triga massa. Torneu-ho a provar d'aquí a un minut.",
+    "errTooLarge": "El pressupost és massa gran per a aquest model. Trieu-ne un que admeti més text.",
+    "errOther": "{{name}} ha donat un error: {{detail}}"
   }
 }
