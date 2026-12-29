@@ -1312,6 +1312,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "An assistant beside your estimate. It answers questions and proposes lines that you check first. In the desktop app you can connect an AI model of your own.",
       "builtin-bc3-importer": "Import Spanish FIEBDC-3 estimates and price books (.bc3): chapters, items with measurements and labour, equipment and material compositions.",
       "builtin-onlv-importer": "Import Austrian ÖNORM A 2063 bills of quantities (.onlv), including groups, items, quantities and labour/other prices, and standard-text catalogues (.onlb).",
       "builtin-bascalc-importer": "Import estimates from BasCalc/BasData Excel files (.xls, .xlsx), including direct costs, surcharges and company details.",
@@ -1372,6 +1373,7 @@
       "unit": "Unit"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt & Estimate",
       "builtin-inschrijfstaat-importer": "RAW bid schedule importer"
     },
     "shell": {

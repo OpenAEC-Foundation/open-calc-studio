@@ -5,6 +5,7 @@
  */
 import type { InstalledExtension, ExtensionManifest } from './types';
 import { useAppStore } from '../state/appStore';
+import { ASSISTANT_EXTENSION_ID } from './extensionLoader';
 import { runImportWorker } from '../services/importers/importWorkerClient';
 import type { ImportResult } from '../services/importers/types';
 import { importRsx } from '../services/importers/rsxImporter';
@@ -164,6 +165,28 @@ const rsxManifest: ExtensionManifest = {
   icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>',
 };
 
+// ── Prompt & Estimate ──
+
+const assistantManifest: ExtensionManifest = {
+  id: ASSISTANT_EXTENSION_ID,
+  name: 'Prompt & Estimate',
+  version: __APP_VERSION__,
+  minAppVersion: __APP_VERSION__,
+  author: 'Open Calc Studio',
+  description: 'An assistant beside your estimate. It answers questions and proposes lines that you check first. In the desktop app you can connect an AI model of your own.',
+  category: 'Utility',
+  main: 'builtin',
+  permissions: [],
+  tags: ['ai', 'assistant', 'prompt', 'chat', 'claude', 'openai', 'ollama'],
+  icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/></svg>',
+};
+
+/** The switch of Prompt & Estimate follows the setting; call it once the settings are loaded. */
+export function syncAssistantExtension(): void {
+  const store = useAppStore.getState();
+  store.setExtensionStatus(ASSISTANT_EXTENSION_ID, store.settings.assistantEnabled ? 'enabled' : 'disabled');
+}
+
 /**
  * Register built-in extensions on first startup.
  * Unlike user extensions (stored in IndexedDB), these are always available
@@ -171,6 +194,8 @@ const rsxManifest: ExtensionManifest = {
  */
 export function registerBuiltinExtensions(): void {
   const store = useAppStore.getState();
+
+  store.registerExtension({ id: ASSISTANT_EXTENSION_ID, manifest: assistantManifest, status: store.settings.assistantEnabled ? 'enabled' : 'disabled' });
 
   // BasCalc Importer
   const bascalcExt: InstalledExtension = {

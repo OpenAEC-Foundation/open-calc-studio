@@ -1289,6 +1289,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Asistent vedle rozpočtu: odpovídá na dotazy a navrhuje řádky, které nejprve zkontrolujete. V desktopové aplikaci můžete připojit vlastní model AI.",
       "builtin-bc3-importer": "Import španělských rozpočtů a ceníků FIEBDC-3 (.bc3): kapitoly, položky s výměrami a skladby mezd, strojů a materiálu.",
       "builtin-onlv-importer": "Import rakouských výkazů výměr ÖNORM A 2063 (.onlv) včetně skupin, položek, množství a cen mezd/ostatních, a katalogů standardních textů (.onlb).",
       "builtin-bascalc-importer": "Import rozpočtů ze souborů Excel BasCalc/BasData (.xls, .xlsx) včetně přímých nákladů, přirážek a údajů o firmě.",
@@ -1349,6 +1350,7 @@
       "unit": "Jednotka"
     },
     "extensionNames": {
+      "builtin-assistant": "Zadání a rozpočet",
       "builtin-inschrijfstaat-importer": "Importér nabídkových rozpočtů RAW"
     },
     "shell": {

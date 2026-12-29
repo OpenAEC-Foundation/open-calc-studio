@@ -2,7 +2,7 @@
 title: Preferences and project settings
 section: workspace
 order: 20
-keywords: settings, options, company, company details, address, postal code, language, dutch, english, theme, dark mode, colours, number format, comma, decimal point, country, currency, vat, tax, decimals
+keywords: settings, options, company, company details, address, postal code, language, dutch, english, theme, dark mode, colours, number format, comma, decimal point, country, currency, vat, tax, decimals, ai model, api key
 ---
 
 Use this page when you want to change the language, the colours or the way numbers look, or set the country, currency and VAT of an estimate.
@@ -22,12 +22,16 @@ Open **Preferences** at the bottom of the navigation on the left, through **File
 **Appearance**
 
 - **Theme**: **System** follows the light or dark setting of your computer. You can also choose **Light**, **Dark**, **Blueprint**, **High contrast dark** or **High contrast light**.
-- **Show the chat button at the bottom right**: switch this off if you do not use the assistant. It stays available in **Prompt & Estimate** (see [The estimating assistant](help:assistant)).
+- **Show the chat button at the bottom right**: a button that opens the assistant over your work. You see this choice only when **Prompt & Estimate** is switched on under **File › Extensions** (see [The estimating assistant](help:assistant)).
 
 **Company**
 
 - Your own company: name, address, postal code, city, phone and email. Every new estimate starts with these details. Reports and exchange files, such as a GAEB bid, use them.
 - **Remember changes made in Project details for new estimates** (on by default): when you change your company in an estimate, that becomes the company here too. Switch it off when you sometimes make an estimate for another company.
+
+**AI model** (only when **Prompt & Estimate** is switched on)
+
+- Connect Claude, OpenAI or a local model to the assistant, in the desktop program (see [The estimating assistant](help:assistant)).
 
 **About** shows the version number, which is useful when you report a problem.
 

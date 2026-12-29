@@ -1285,6 +1285,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "En assistent ved siden af kalkulationen: svarer på spørgsmål og foreslår linjer, som du først kontrollerer. I skrivebordsprogrammet kan du tilslutte din egen AI-model.",
       "builtin-bc3-importer": "Importér spanske FIEBDC-3-budgetter og prisbøger (.bc3): kapitler, poster med opmålinger samt sammensætninger af arbejdsløn, materiel og materialer.",
       "builtin-onlv-importer": "Importér østrigske ÖNORM A 2063-tilbudslister (.onlv), inkl. grupper, poster, mængder og løn-/øvrige priser, samt standardtekstkataloger (.onlb).",
       "builtin-bascalc-importer": "Importér budgetter fra BasCalc/BasData Excel-filer (.xls, .xlsx), inkl. direkte omkostninger, tillæg og virksomhedsoplysninger.",
@@ -1345,6 +1346,7 @@
       "unit": "Enhed"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt & Budget",
       "builtin-inschrijfstaat-importer": "Import af RAW-tilbudslister"
     },
     "shell": {

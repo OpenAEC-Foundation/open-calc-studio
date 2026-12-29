@@ -4,6 +4,16 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ## Nog niet uitgebracht
 
+- **Prompt & Begroot staat standaard uit** (#307): de assistent is een ingebouwde
+  extensie geworden. Zolang hij uit staat, zie je hem nergens. Gebruikte je hem al,
+  zet hem dan één keer aan bij **Bestand › Extensies › Prompt & Begroot**. Op een
+  telefoon en binnen een andere website is hij er niet meer.
+- **Eigen AI-model voor de assistent**: bij **Voorkeuren › AI-model** koppel je
+  in het bureaubladprogramma Claude, OpenAI, een lokaal model (Ollama) of een
+  ander adres in OpenAI-formaat, met een knop om de verbinding te testen. De
+  sleutel staat in de wachtwoordkluis van je computer, niet in de begroting.
+  **Prompt & Begroot** zegt vooraf waar je begroting heen gaat, en noemt prijzen
+  in een voorstel die van het model komen apart.
 - **Melding van een nieuwe versie** (#331): staat er een nieuwere versie klaar, dan
   zie je dat rechtsboven in de titelbalk en één keer in een venster. **Download** opent
   de downloadpagina. Calc installeert zelf niets. Niet in de webversie en niet bij Snap

@@ -1285,6 +1285,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "En assistent ved siden av kalkylen: svarer på spørsmål og foreslår linjer som du kontrollerer først. I skrivebordsprogrammet kan du koble til din egen AI-modell.",
       "builtin-bc3-importer": "Importer spanske FIEBDC-3-kalkyler og prisbøker (.bc3): kapitler, poster med oppmålinger og sammensetninger av arbeid, maskiner og materialer.",
       "builtin-onlv-importer": "Importer østerrikske ÖNORM A 2063-mengdebeskrivelser (.onlv), inkludert grupper, poster, mengder og lønns-/øvrige priser, samt standardtekstkataloger (.onlb).",
       "builtin-bascalc-importer": "Importer kalkyler fra BasCalc/BasData Excel-filer (.xls, .xlsx), inkludert direkte kostnader, påslag og firmaopplysninger.",
@@ -1345,6 +1346,7 @@
       "unit": "Enhet"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt og kalkyle",
       "builtin-inschrijfstaat-importer": "Import av RAW-tilbudsliste"
     },
     "shell": {

@@ -1285,6 +1285,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Um assistente ao lado do orçamento: responde a perguntas e propõe linhas que verifica primeiro. Na aplicação de computador pode ligar o seu próprio modelo de IA.",
       "builtin-bc3-importer": "Importar orçamentos e bases de preços espanhóis FIEBDC-3 (.bc3): capítulos, artigos com medições e composições de mão de obra, equipamento e materiais.",
       "builtin-onlv-importer": "Importar mapas de quantidades austríacos ÖNORM A 2063 (.onlv), incluindo grupos, artigos, quantidades e preços de mão de obra/outros, e catálogos de textos padrão (.onlb).",
       "builtin-bascalc-importer": "Importar orçamentos de ficheiros Excel BasCalc/BasData (.xls, .xlsx), incluindo custos diretos, majorações e dados da empresa.",
@@ -1345,6 +1346,7 @@
       "unit": "Unidade"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt e orçamento",
       "builtin-inschrijfstaat-importer": "Importador de mapas de quantidades RAW"
     },
     "shell": {

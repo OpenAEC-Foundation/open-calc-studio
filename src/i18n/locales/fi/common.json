@@ -1285,6 +1285,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Avustaja kustannusarvion rinnalla: vastaa kysymyksiin ja ehdottaa rivejä, jotka tarkistat ensin. Työpöytäsovelluksessa voit yhdistää oman tekoälymallin.",
       "builtin-bc3-importer": "Tuo espanjalaisia FIEBDC-3-kustannusarvioita ja hinnastoja (.bc3): luvut, nimikkeet mittauksineen sekä työ-, kalusto- ja materiaalikoostumukset.",
       "builtin-onlv-importer": "Tuo itävaltalaisia ÖNORM A 2063 -määräluetteloita (.onlv), mukaan lukien ryhmät, nimikkeet, määrät sekä työ- ja muut hinnat, ja vakiotekstiluetteloita (.onlb).",
       "builtin-bascalc-importer": "Tuo kustannusarvioita BasCalc/BasData Excel -tiedostoista (.xls, .xlsx), mukaan lukien välittömät kustannukset, lisät ja yritystiedot.",
@@ -1345,6 +1346,7 @@
       "unit": "Yksikkö"
     },
     "extensionNames": {
+      "builtin-assistant": "Kehote ja kustannusarvio",
       "builtin-inschrijfstaat-importer": "RAW-tarjousluettelon tuonti"
     },
     "shell": {

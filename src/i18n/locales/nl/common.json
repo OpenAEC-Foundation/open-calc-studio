@@ -1285,6 +1285,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Een assistent naast je begroting. Hij beantwoordt vragen en stelt regels voor die je eerst controleert. In het bureaubladprogramma kun je een eigen AI-model koppelen.",
       "builtin-bc3-importer": "Importeer Spaanse FIEBDC-3-begrotingen en prijzenboeken (.bc3): hoofdstukken, partida’s met metingen en decomposities met arbeid/materieel/materiaal.",
       "builtin-onlv-importer": "Importeer Oostenrijkse ÖNORM A 2063-bestanden: Leistungsverzeichnisse (.onlv) met Leistungsgruppen, posities, hoeveelheden en Lohn/Sonstiges-prijzen, en Leistungsbücher (.onlb) als catalogus van standaardteksten.",
       "builtin-bascalc-importer": "Importeer begrotingen uit BasCalc/BasData Excel-bestanden (.xls, .xlsx). Ondersteunt kostprijsblad, staartkosten en bedrijfsgegevens.",
@@ -1345,6 +1346,7 @@
       "unit": "Eenheid"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt & Begroot",
       "builtin-inschrijfstaat-importer": "Inschrijfstaat Importer"
     },
     "shell": {

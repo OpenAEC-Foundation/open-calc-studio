@@ -1285,6 +1285,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Keşfinizin yanında bir asistan: soruları yanıtlar ve önce sizin denetlediğiniz satırlar önerir. Masaüstü uygulamasında kendi yapay zekâ modelinizi bağlayabilirsiniz.",
       "builtin-bc3-importer": "İspanyol FIEBDC-3 keşiflerini ve fiyat kitaplarını (.bc3) içe aktarır: bölümler, ölçümlü pozlar ile işçilik, makine ve malzeme bileşimleri.",
       "builtin-onlv-importer": "Avusturya ÖNORM A 2063 metraj cetvellerini (.onlv) gruplar, pozlar, miktarlar ve işçilik/diğer fiyatlarla birlikte ve standart metin kataloglarını (.onlb) içe aktarır.",
       "builtin-bascalc-importer": "BasCalc/BasData Excel dosyalarından (.xls, .xlsx) keşifleri doğrudan giderler, genel giderler ve firma bilgileriyle birlikte içe aktarır.",
@@ -1345,6 +1346,7 @@
       "unit": "Birim"
     },
     "extensionNames": {
+      "builtin-assistant": "İstem ve keşif",
       "builtin-inschrijfstaat-importer": "RAW teklif cetveli içe aktarıcı"
     },
     "shell": {

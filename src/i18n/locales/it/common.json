@@ -1285,6 +1285,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Un assistente accanto al computo: risponde alle domande e propone righe che prima controlli. Nell’app desktop puoi collegare un tuo modello di IA.",
       "builtin-bc3-importer": "Importa computi e listini prezzi spagnoli FIEBDC-3 (.bc3): capitoli, voci con misurazioni e composizioni di manodopera, noli e materiali.",
       "builtin-onlv-importer": "Importa elenchi prestazioni austriaci ÖNORM A 2063 (.onlv), compresi gruppi, voci, quantità e prezzi di manodopera/altro, e cataloghi di testi standard (.onlb).",
       "builtin-bascalc-importer": "Importa computi da file Excel BasCalc/BasData (.xls, .xlsx), compresi costi diretti, maggiorazioni e dati aziendali.",
@@ -1345,6 +1346,7 @@
       "unit": "Unità"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt e computo",
       "builtin-inschrijfstaat-importer": "Importatore di liste delle categorie RAW"
     },
     "shell": {
