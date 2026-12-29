@@ -965,7 +965,6 @@
       "ownBc3NoCurrency": "Plik nie podaje waluty. Starsze pliki BC3 są często w pesetach: sprawdź ceny przed użyciem.",
       "selectAll": "Zaznacz wszystkie zmiany",
       "priceQuantity": "Cena za (liczba)",
-      "listType": "Co zawiera ta lista?",
       "ownBadPrices": "Zaimportowano bez ceny, ponieważ cena w pliku nie jest użyteczną liczbą ({{count}}): {{codes}}",
       "ownWithoutPrice": "Bez ceny: {{count}}.",
       "ownUnitsKept": "Jednostki zachowano tak jak w pliku; cena dotyczy tej jednostki: {{units}}.",

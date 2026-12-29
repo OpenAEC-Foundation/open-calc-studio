@@ -963,7 +963,6 @@
       "ownBc3NoCurrency": "Het bestand noemt geen valuta. Oudere BC3-bestanden zijn vaak in peseta's: controleer de prijzen voordat je ze gebruikt.",
       "selectAll": "Alle wijzigingen selecteren",
       "priceQuantity": "Prijs geldt per (aantal)",
-      "listType": "Wat staat er in deze lijst?",
       "ownBadPrices": "Zonder prijs geïmporteerd, omdat de prijs in het bestand geen bruikbaar getal is ({{count}}): {{codes}}",
       "ownWithoutPrice": "Zonder prijs: {{count}}.",
       "ownUnitsKept": "Eenheden overgenomen zoals ze in het bestand staan; de prijs geldt per die eenheid: {{units}}.",

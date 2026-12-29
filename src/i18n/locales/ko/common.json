@@ -963,7 +963,6 @@
       "ownBc3NoCurrency": "파일에 통화가 명시되어 있지 않습니다. 오래된 BC3 파일은 페세타인 경우가 많으니 사용 전에 단가를 확인하세요.",
       "selectAll": "모든 변경 선택",
       "priceQuantity": "가격 기준 수량(숫자)",
-      "listType": "이 목록에는 무엇이 있습니까?",
       "ownBadPrices": "파일의 가격이 사용할 수 있는 숫자가 아니어서 가격 없이 가져왔습니다({{count}}): {{codes}}",
       "ownWithoutPrice": "가격 없음: {{count}}.",
       "ownUnitsKept": "단위는 파일에 적힌 대로 유지했습니다. 가격은 해당 단위 기준입니다: {{units}}.",

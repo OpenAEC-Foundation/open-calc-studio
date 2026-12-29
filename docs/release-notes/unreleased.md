@@ -4,12 +4,12 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ## Nog niet uitgebracht
 
-- **Prijslijst van een leverancier goed inlezen** (#358): onder de kolommen kies je
-  wat er in de lijst staat (standaard materiaal). Een prijs per 100
-  wordt een prijs per stuk als je die kolom koppelt. Een prijs als "op aanvraag" houdt
-  de lijst niet meer tegen. Na het importeren zie je welke artikelen geen prijs hebben
-  en welke eenheden Calc niet kent. Prijzen bijwerken werkt nu ook bij een lijst zonder
-  valuta, en een dubbele artikelcode houdt zijn eigen prijs in een nieuwe lijst.
+- **Prijslijst van een leverancier goed inlezen** (#358): artikelen zonder soort in
+  het bestand komen binnen als materiaal. Een prijs per 100 wordt een prijs per stuk
+  als je die kolom koppelt. Een prijs als "op aanvraag" houdt de lijst niet meer
+  tegen. Na het importeren zie je welke artikelen geen prijs hebben en welke eenheden
+  Calc niet kent. Prijzen bijwerken werkt nu ook bij een lijst zonder valuta, en een
+  dubbele artikelcode houdt zijn eigen prijs in een nieuwe lijst.
 - **AI vindt opdrachten sneller** (#236): `calc_command_search` geeft de beste
   treffers eerst en begrijpt ook zoekwoorden als "surcharge" en "wage".
   Standaard komen hoogstens 20 opdrachten terug; zonder zoekterm alleen namen.

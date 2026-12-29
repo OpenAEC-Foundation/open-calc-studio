@@ -964,7 +964,6 @@
       "ownBc3NoCurrency": "Fișierul nu indică moneda. Fișierele BC3 mai vechi sunt adesea în pesete: verificați prețurile înainte de a le folosi.",
       "selectAll": "Selectează toate modificările",
       "priceQuantity": "Prețul este pentru (număr)",
-      "listType": "Ce conține această listă?",
       "ownBadPrices": "Importate fără preț, deoarece prețul din fișier nu este un număr utilizabil ({{count}}): {{codes}}",
       "ownWithoutPrice": "Fără preț: {{count}}.",
       "ownUnitsKept": "Unități păstrate ca în fișier; prețul este pentru acea unitate: {{units}}.",

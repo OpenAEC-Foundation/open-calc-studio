@@ -930,7 +930,6 @@
       "ownBc3NoCurrency": "Die Datei nennt keine Währung. Ältere BC3-Dateien sind oft in Peseten: Prüfen Sie die Preise, bevor Sie sie verwenden.",
       "selectAll": "Alle Änderungen auswählen",
       "priceQuantity": "Preis gilt je (Anzahl)",
-      "listType": "Was enthält diese Liste?",
       "ownBadPrices": "Ohne Preis importiert, weil der Preis in der Datei keine brauchbare Zahl ist ({{count}}): {{codes}}",
       "ownWithoutPrice": "Ohne Preis: {{count}}.",
       "ownUnitsKept": "Einheiten wie in der Datei übernommen; der Preis gilt je dieser Einheit: {{units}}.",

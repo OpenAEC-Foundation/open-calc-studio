@@ -7,14 +7,12 @@ import { recalledLibraryMapping } from '@/services/pricing/libraryColumnMappings
 import { useAppStore } from '@/state/appStore';
 import type { ResourceType } from '@/types/costModel';
 
-/** What the user chose for a price list: its columns, and what the file itself does not tell. */
+/** The columns the user chose for a price list, and what applies when the file does not tell. */
 export interface LibraryTableChoice {
   columnMapping: LibraryColumnMapping;
   resourceType?: ResourceType;
   currency?: string;
 }
-
-const TYPES: ResourceType[] = ['materiaal', 'arbeid', 'materieel', 'onderaannemer', 'overig'];
 
 /** Currency of a list that does not state one: the open estimate's, or the library's own on an update. */
 export const defaultListCurrency = (libraryCurrency?: string): string => libraryCurrency ?? useAppStore.getState().schedule.currency;
@@ -29,24 +27,13 @@ export async function askLibraryColumnMapping(data: TabularData, libraryCurrency
     vatBasis: i18n.t('common:workspace.pricing.vatBasis'),
     priceQuantity: uiText('pricing.priceQuantity', 'Price is per (number)'),
   };
-  // A supplier's list is material; what the file says about an article goes first.
-  let resourceType: ResourceType = 'materiaal';
   const columnMapping = await askColumnMapping<LibraryColumnField>(data, {
     fields: LIBRARY_COLUMN_FIELDS.map(field => ({ field, label: labels[field] ?? String(i18n.t(`dialogs:columnMapping.fields.${field}`)) })),
     initialMapping: recalledLibraryMapping(data.headers) ?? detectLibraryMapping(data.headers),
     requiredFields: ['code', 'description'],
     introduction: `${i18n.t('common:workspace.pricing.library')} — ${data.sourceName}`,
     requiredHint: `${i18n.t('dialogs:columnMapping.fields.code')} + ${i18n.t('dialogs:columnMapping.fields.description')}`,
-    extra: () => (
-      <div className="cmd-extra">
-        <label>
-          {uiText('pricing.listType', 'What is in this list?')}
-          <select defaultValue={resourceType} onChange={e => { resourceType = e.target.value as ResourceType; }}>
-            {TYPES.map(type => <option key={type} value={type}>{i18n.t(`dialogs:resourceTypes.${type}`)}</option>)}
-          </select>
-        </label>
-      </div>
-    ),
   });
-  return columnMapping && { columnMapping, resourceType, currency: defaultListCurrency(libraryCurrency) };
+  // A supplier's list is material; what the file says about an article goes first.
+  return columnMapping && { columnMapping, resourceType: 'materiaal', currency: defaultListCurrency(libraryCurrency) };
 }

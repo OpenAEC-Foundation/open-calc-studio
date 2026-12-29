@@ -963,7 +963,6 @@
       "ownBc3NoCurrency": "Faili haitaji sarafu yake. Faili za zamani za BC3 mara nyingi ziko kwa peseta: kagua bei kabla ya kuzitumia.",
       "selectAll": "Chagua mabadiliko yote",
       "priceQuantity": "Bei ni kwa (idadi)",
-      "listType": "Orodha hii ina nini?",
       "ownBadPrices": "Zimeingizwa bila bei, kwa sababu bei katika faili si nambari inayoweza kutumika ({{count}}): {{codes}}",
       "ownWithoutPrice": "Bila bei: {{count}}.",
       "ownUnitsKept": "Vipimo vimebaki kama vilivyo katika faili; bei ni kwa kipimo hicho: {{units}}.",
