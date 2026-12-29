@@ -1,10 +1,10 @@
 # Bestandsuitwisseling
 
-Begin met een kopie van het bronbestand. Open of importeer het bestand in Open Calc Studio, lees alle waarschuwingen en vergelijk hoofdstukken, posten, eenheden, hoeveelheden, tarieven, staart en eindtotaal met de bron. Bewaar de bewerkbare versie vervolgens als nieuw `.ifcCalc`-bestand. Een export voor een ander programma is een apart uitwisselbestand; houd het native hoofdbestand aan.
+Begin met een kopie van het bronbestand. Open of importeer het bestand in Open Calc Studio, lees alle waarschuwingen en vergelijk hoofdstukken, posten, eenheden, hoeveelheden, tarieven, staart en eindtotaal met de bron. Bewaar de bewerkbare versie vervolgens als nieuw `.ifcx`-bestand. Een export voor een ander programma is een apart uitwisselbestand; houd het native hoofdbestand aan.
 
 | Formaat | Herkomst | In de huidige app |
 | --- | --- | --- |
-| `.ifcCalc`, `.ocs` | Open Calc Studio | Openen en opslaan |
+| `.ifcx`, `.ifcCalc`, `.ocs` | Open Calc Studio | Openen en opslaan |
 | `.bc3` | Spanje, FIEBDC | Import en export |
 | `.onlv`, `.onlb` | Oostenrijk, ÖNORM A 2063 | Import; ONLV-export |
 | `.cuf`, `.rsx` | Nederland, CUF/RAW | Import en export |

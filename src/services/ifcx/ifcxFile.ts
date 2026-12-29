@@ -27,9 +27,12 @@ export function fileToWrite(path: string, json: string): FileToWrite {
     return ifcxSource ? saveInto(ifcxSource, project) : writeAnew(project);
   }
   if (!json.includes('"ifcxSource"')) return { content: json };
-  const { ifcxSource, ...project } = JSON.parse(json) as ProjectFile;
-  if (!ifcxSource) return { content: json };
-  return { content: hasForeignContent(ifcxSource.text) ? json : JSON.stringify(project, null, 2), ifcxSource };
+  const { ifcxSource: opened, ...project } = JSON.parse(json) as ProjectFile;
+  if (!opened) return { content: json };
+  // `onDisk` hoort bij het `.ifcx`-bestand waar dit uit komt, niet bij dit andere bestand.
+  const { onDisk, ...ifcxSource } = opened;
+  if (!hasForeignContent(ifcxSource.text)) return { content: JSON.stringify(project, null, 2), ifcxSource };
+  return { content: onDisk === undefined ? json : JSON.stringify({ ...project, ifcxSource }, null, 2), ifcxSource };
 }
 
 export const fileContentFor = (path: string, json: string): string => fileToWrite(path, json).content;
@@ -68,7 +71,7 @@ export function saveInto(source: IfcxSource, project: ProjectFile, complete?: 'u
   const plain = (doc: IfcxDocument) => JSON.parse(JSON.stringify(doc)) as IfcxDocument;
   const ours = plain(projectToIfcx(project, { opened: openedPaths(opened) }));
   const base = untimed(ours);
-  if (source.base === base) return { content: source.text, ifcxSource: source };
+  if (source.base === base) return { content: source.text, ifcxSource: { text: source.text, base } };
 
   const calc = isCalcIfcx(opened.data);
   const read = (doc: IfcxDocument) => plain(projectToIfcx(calcIfcxToProject(doc)!, { opened: openedPaths(doc) }));
