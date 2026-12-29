@@ -4,6 +4,12 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ## Nog niet uitgebracht
 
+- **AI vindt opdrachten sneller** (#236): `calc_command_search` geeft de beste
+  treffers eerst en begrijpt ook zoekwoorden als "surcharge" en "wage".
+  Standaard komen hoogstens 20 opdrachten terug; zonder zoekterm alleen namen.
+  `calc_command_list` blijft werken met het bestaande antwoordformaat en zoeken
+  op parameternamen. Grote zoekresultaten blijven onder de antwoordlimiet.
+
 - **Melding van een nieuwe versie** (#331): staat er een nieuwere versie klaar, dan
   zie je dat rechtsboven in de titelbalk en één keer in een venster. **Download** opent
   de downloadpagina. Calc installeert zelf niets. Niet in de webversie en niet bij Snap
