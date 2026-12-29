@@ -128,6 +128,7 @@ export function ChatPanel({ embedded = false }: { embedded?: boolean }) {
   // en de voorbeeldregel alleen als de lokale grammatica hem in deze taal begrijpt.
   const canConnectModel = ownModelAvailable();
   const savedModel = useAppStore(s => s.settings.aiModel);
+  const modelTipClosed = useAppStore(s => s.settings.modelTipClosed === true);
   const own = useMemo(() => (canConnectModel ? usableOwnModel(savedModel) : null), [canConnectModel, savedModel]);
   const accountAi = allowsExternalServices() && OPENAEC_ENABLED && !!accountsUser;
   const aiAvailable = !!own || accountAi;
@@ -327,10 +328,11 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
           ))}
         </div>
       )}
-      {/* Before the first question: who gets it, together with the estimate. */}
-      {(own || !accountAi) && <div className="chat-model-note">
-        {own ? ownModelPrivacy(own) : t(canConnectModel ? 'settings:aiModel.noModel' : 'settings:aiModel.desktopOnly')}
-        {canConnectModel && <>{' '}<button type="button" onClick={() => requestPreferences('aiModel')}>{t('settings:aiModel.open')}</button></>}
+      {/* Before the first question: who gets it, together with the estimate; that line always stays. Without a model it is only a tip, which can be closed. */}
+      {(own || (!accountAi && !modelTipClosed)) && <div className="chat-model-note">
+        <span>{own ? ownModelPrivacy(own) : t(canConnectModel ? 'settings:aiModel.noModel' : 'settings:aiModel.desktopOnly')}
+        {canConnectModel && <>{' '}<button type="button" onClick={() => requestPreferences('aiModel')}>{t('settings:aiModel.open')}</button></>}</span>
+        {!own && <button type="button" className="chat-model-note-close" onClick={() => useAppStore.getState().updateSettings({ modelTipClosed: true })} title={t('close')} aria-label={t('close')}><span aria-hidden="true">✕</span></button>}
       </div>}
       <div className="chat-input-area">
         <textarea

@@ -27,6 +27,8 @@ export interface AppSettings {
    * belongs to it. Off by default; while it is off nothing of it shows in the app.
    */
   assistantEnabled: boolean;
+  /** The tip in the assistant about connecting an AI model was closed with its ×; it stays away. */
+  modelTipClosed?: boolean;
   /** De ronde chatknop rechtsonder, standaard uit. Uit = alleen nog via de werkplek "Prompt & Begroot". */
   showChatBubble: boolean;
   recentFiles: string[];

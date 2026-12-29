@@ -65,6 +65,16 @@ describe('the assistant with an AI model of your own', () => {
     await vi.waitFor(() => expect(lastMessage().status).not.toBe('pending'));
   }
 
+  it('the tip about connecting a model closes for good; the line on who gets the estimate does not close', async () => {
+    await openChat();
+    await click('.chat-model-note-close');
+    expect(document.querySelector('.chat-model-note')).toBeNull();
+    expect(saved.set).toHaveBeenCalledWith('settings', expect.objectContaining({ modelTipClosed: true }));
+    await act(async () => connect(CLAUDE));
+    expect(find('.chat-model-note').textContent).toContain('Claude');
+    expect(document.querySelector('.chat-model-note-close')).toBeNull();
+  });
+
   it('sends the question and the estimate through the desktop side, without a key', async () => {
     connect(CLAUDE);
     await openChat();
@@ -128,7 +138,7 @@ describe('the assistant with an AI model of your own', () => {
     connect(CLAUDE);
     await openChat();
     expect(find('.chat-model-note').textContent).toContain('desktop program');
-    expect(find('.chat-model-note button')).toBeNull();
+    expect(find('.chat-model-note button:not(.chat-model-note-close)')).toBeNull();
     await ask('What is the total?');
     expect(invoke).not.toHaveBeenCalled();
     expect(lastMessage().status).toBe('done');
