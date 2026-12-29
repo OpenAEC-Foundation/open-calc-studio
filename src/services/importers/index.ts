@@ -12,7 +12,6 @@ export { importOnlv } from './onlvImporter';
 export { importGaeb } from './gaebImporter';
 export {
   parseCsv,
-  parseXlsxTabular,
   autoDetectMapping,
   buildFromMapping,
   summarizeCells,

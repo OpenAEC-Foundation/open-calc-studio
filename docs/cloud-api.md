@@ -98,7 +98,7 @@ De drie recept-tools staan beschreven in [kostenrecepten.md](kostenrecepten.md).
 
 Standaard: 2 MiB requestbody, 20.000 regels, maximaal 256 niveaus, twee
 gelijktijdige workerthreads van hoogstens 320 MB en 300 seconden per
-berekening. Zo blijft de dienst binnen 1 GB geheugen. Tot en met 2026.52.0 was
+berekening. Zo blijft de dienst binnen 1 GB geheugen. Tot en met 2026.52.1 was
 dat 5 MiB en vier tegelijk. Instellen kan met:
 
 | Variabele | Standaard |
@@ -111,7 +111,7 @@ dat 5 MiB en vier tegelijk. Instellen kan met:
 Een volle service retourneert direct 503 met `Retry-After: 1`; er is geen
 onbegrensde wachtrij. Een timeout termineert de worker. Ongeldige JSON geeft
 400, te grote input 413 en een timeout 504. Onvolledige of onjuiste invoer geeft
-422, met in `melding` welk veld het betreft (tot en met 2026.52.0 was dat 400;
+422, met in `melding` welk veld het betreft (tot en met 2026.52.1 was dat 400;
 de `error_code` is gelijk gebleven). REST-fouten bevatten `error_code`, `melding`, `remedie` en
 `request_id`. MCP-toolfouten hebben `isError: true` met dezelfde foutinhoud;
 protocolfouten volgen de MCP SDK.
@@ -128,7 +128,7 @@ voor `linux/amd64` en `linux/arm64` en test beide met een alleen-lezen
 bestandssysteem, 1 GB geheugen en 2 cpu. Op een releasetag pusht zij
 het geteste image naar
 `ghcr.io/openaec-foundation/open-calc-studio-api:<jaar.week.patch>`, één tag
-voor beide architecturen (vanaf de eerste release na 2026.52.0), en bewaart
+voor beide architecturen (vanaf de eerste release na 2026.52.1), en bewaart
 de registrydigest plus commit als releasebewijs. OCI-labels bevatten versie,
 commit, bron en licentie. Lokaal kan dit met `docker build -t ocs-api .`;
 zonder ingestelde digests stopt de container.

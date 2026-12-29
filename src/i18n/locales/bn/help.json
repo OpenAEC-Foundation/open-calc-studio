@@ -12,6 +12,7 @@
   "sections": {
     "start": "শুরু করা",
     "estimate": "প্রাক্কলন",
+    "execution": "বাস্তবায়ন",
     "files": "ফাইল ও বিনিময়",
     "reports": "রিপোর্ট",
     "models": "নকশা ও মডেল",

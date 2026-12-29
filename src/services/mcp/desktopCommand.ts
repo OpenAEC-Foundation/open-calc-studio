@@ -3,7 +3,8 @@ import { workspaceActions } from './workspaceActionCatalogue';
 import { useAppStore } from '@/state/appStore';
 import { migrateRemovedContentTab } from '@/types/workspaceLayout';
 import { effectiveTarieven } from '@/services/calculation/calculator';
-import { deserializeProject, serializeProject } from '@/services/file/fileService';
+import { deserializeProject } from '@/services/file/fileService';
+import { serializeActiveDocument } from '@/services/file/documentSnapshot';
 import { openProjectInStore, projectFromIfcx } from '@/services/file/openProject';
 import { libraryForFile, withActiveLibraries } from '@/services/pricing/priceLibraries';
 
@@ -133,7 +134,7 @@ export async function executeDesktopCommand(action: string, params: Record<strin
   if (action === 'getProject') {
     const fromIfcx = projectFromIfcx();
     if (fromIfcx) return JSON.parse(fromIfcx);
-    const p = JSON.parse(serializeProject(store.schedule, store.items, store.companyInfo, {sheets:store.subSheets,activeSheetId:store.activeSubSheetId}, store.offerte, store.snapshots));
+    const p = JSON.parse(serializeActiveDocument(store));
     p.resourceLibrary = libraryForFile(store.resourceLibrary);
     return p;
   }

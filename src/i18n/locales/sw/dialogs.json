@@ -15,6 +15,7 @@
       "ignore": "— puuza —",
       "code": "Msimbo",
       "nr": "Na.",
+      "note": "Dokezo",
       "description": "Maelezo",
       "unit": "Kipimo",
       "quantity": "Kiasi",
@@ -114,6 +115,27 @@
     },
     "plannerTitle": "Imesomwa kutoka Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Kagua faili ya BC3",
+    "chapters": "Sura",
+    "posts": "Vipengee",
+    "resources": "Mistari ya rasilimali",
+    "measurementLines": "Mistari ya vipimo",
+    "indirect": "Gharama zisizo za moja kwa moja",
+    "fileAmount": "Kwenye faili",
+    "calculatedAmount": "Imekokotolewa",
+    "difference": "Tofauti",
+    "basis": "Kiasi kwa {{currency}}, bila nyongeza na kodi. Kistari: faili haitoi kiasi au hakilinganishwi.",
+    "indirectNote": "Gharama zisizo za moja kwa moja za {{percent}}% zimeongezwa kwa kila kipengee kama mstari. Kiasi cha vipengee kwenye faili hakizijumuishi, kwa hiyo sura pekee zinalinganishwa.",
+    "warnings": "Maelezo ({{n}})",
+    "onlyDifferences": "Onyesha tofauti tu ({{n}})",
+    "row": "Sura au kipengee",
+    "noDifferences": "Hakuna tofauti.",
+    "previous": "Iliyotangulia",
+    "next": "Inayofuata",
+    "page": "Ukurasa {{page}} wa {{total}}",
+    "import": "Leta"
+  },
   "costRecipe": {
     "title": "Resipi ya gharama",
     "recipes": "Resipi",
@@ -142,5 +164,20 @@
     "insertVariants": "Weka matoleo kama matoleo ya makadirio",
     "undoInsert": "Resipi ya gharama: {{name}}",
     "undoInsertVariants": "Resipi ya gharama: {{name}}, matoleo {{count}}"
+  },
+  "saveRecipe": {
+    "title": "Hifadhi kama resipi",
+    "now": "Sasa, kwa {{quantity}}",
+    "inRecipe": "Kwenye resipi",
+    "follows": "Hufuata",
+    "fixed": "Isiyobadilika",
+    "frozen": "Mistari hii ya asilimia huhifadhiwa kama kiasi cha fedha, si asilimia: {{names}}.",
+    "noQuantity": "Kipengele hiki hakina kiasi. Kijaze kwanza; resipi inakihitaji kukokotoa kiasi kwa kila kipimo.",
+    "unknownUnit": "Resipi haitambui kipimo hiki: {{units}}. Chagua kwanza kipimo kutoka kwenye orodha.",
+    "saved": "Imehifadhiwa kwenye Resipi binafsi. Iingize kwa Resipi ya gharama.",
+    "ratio": "{{quantity}} kwa kila {{unit}}",
+    "noLines": "Kipengele hiki hakina mistari au bei ya kuhifadhi.",
+    "notStored": "Haijahifadhiwa: kivinjari hiki hakiwezi kutunza resipi.",
+    "replaces": "Tayari kuna resipi binafsi yenye jina hili. Kuhifadhi kutaibadilisha."
   }
 }

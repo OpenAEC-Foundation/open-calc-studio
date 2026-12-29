@@ -1,0 +1,272 @@
+{
+  "about": "Someone else saved the file between open and save (architecture/saving-and-merging.md). opened: the file as it was opened. current: what is there now. base and ours: what the tool would write right after opening, and what it writes now. separate: the attributes whose fields say something each by itself; none when it is not there. Either `result`, the file to save, or `clash`, the places the refusal names. Files are compared as JSON with every digit of a number. A port to another language runs the same cases.",
+  "cases": [
+    {
+      "name": "nothing changed here: the file stays theirs",
+      "opened": { "data": [{ "path": "a", "attributes": { "x": 1 } }] },
+      "current": { "data": [{ "path": "a", "attributes": { "x": 2 } }] },
+      "base": { "data": [{ "path": "a", "attributes": { "x": 1 } }] },
+      "ours": { "data": [{ "path": "a", "attributes": { "x": 1 } }] },
+      "result": { "data": [{ "path": "a", "attributes": { "x": 2 } }] }
+    },
+    {
+      "name": "each changed another object, and digits stay",
+      "opened": { "data": [{ "path": "a", "attributes": { "x": 1 } }, { "path": "b", "attributes": { "y": 1 } }] },
+      "current": { "data": [{ "path": "a", "attributes": { "x": 1 } }, { "path": "b", "attributes": { "y": 9007199254740993123 } }, { "path": "c" }] },
+      "base": { "data": [{ "path": "a", "attributes": { "x": 1 } }] },
+      "ours": { "data": [{ "path": "a", "attributes": { "x": 5 } }, { "path": "d", "attributes": { "z": 1 } }] },
+      "result": { "data": [{ "path": "a", "attributes": { "x": 5 } }, { "path": "b", "attributes": { "y": 9007199254740993123 } }, { "path": "c" }, { "path": "d", "attributes": { "z": 1 } }] }
+    },
+    {
+      "name": "each changed another field of one attribute",
+      "opened": { "data": [{ "path": "a", "attributes": { "t": { "name": "A", "days": 5 } } }] },
+      "current": { "data": [{ "path": "a", "attributes": { "t": { "name": "A", "days": 5, "cost": 10 } } }] },
+      "base": { "data": [{ "path": "a", "attributes": { "t": { "name": "A", "days": 5 } } }] },
+      "ours": { "data": [{ "path": "a", "attributes": { "t": { "name": "A", "days": 7 } } }] },
+      "separate": ["t"],
+      "result": { "data": [{ "path": "a", "attributes": { "t": { "name": "A", "days": 7, "cost": 10 } } }] }
+    },
+    {
+      "name": "both changed the same field",
+      "opened": { "data": [{ "path": "a", "attributes": { "t": { "days": 5 } } }] },
+      "current": { "data": [{ "path": "a", "attributes": { "t": { "days": 6 } } }] },
+      "base": { "data": [{ "path": "a", "attributes": { "t": { "days": 5 } } }] },
+      "ours": { "data": [{ "path": "a", "attributes": { "t": { "days": 7 } } }] },
+      "separate": ["t"],
+      "clash": ["a/t/days"]
+    },
+    {
+      "name": "both made the same change",
+      "opened": { "data": [{ "path": "a", "attributes": { "x": 5 } }] },
+      "current": { "data": [{ "path": "a", "attributes": { "x": 7.0 } }] },
+      "base": { "data": [{ "path": "a", "attributes": { "x": 5 } }] },
+      "ours": { "data": [{ "path": "a", "attributes": { "x": 7 } }] },
+      "result": { "data": [{ "path": "a", "attributes": { "x": 7 } }] }
+    },
+    {
+      "name": "the other only wrote it differently",
+      "opened": { "data": [{ "path": "a", "attributes": { "t": { "x": 1.50, "p": [0, 1e2] } } }] },
+      "current": { "data": [{ "path": "a", "attributes": { "t": { "p": [0.0, 100], "x": 1.5 } } }] },
+      "base": { "data": [{ "path": "a", "attributes": { "t": { "x": 1.5, "p": [0, 100] } } }] },
+      "ours": { "data": [{ "path": "a", "attributes": { "t": { "x": 2, "p": [1, 100] } } }] },
+      "result": { "data": [{ "path": "a", "attributes": { "t": { "p": [1, 100], "x": 2 } } }] }
+    },
+    {
+      "name": "a list is one place",
+      "opened": { "data": [{ "path": "a", "attributes": { "l": [1, 2] } }] },
+      "current": { "data": [{ "path": "a", "attributes": { "l": [1, 2, 3] } }] },
+      "base": { "data": [{ "path": "a", "attributes": { "l": [1, 2] } }] },
+      "ours": { "data": [{ "path": "a", "attributes": { "l": [0, 2] } }] },
+      "clash": ["a/l"]
+    },
+    {
+      "name": "the other changed it in a second node with the same path",
+      "opened": { "data": [{ "path": "a", "attributes": { "x": 1 } }] },
+      "current": { "data": [{ "path": "a", "attributes": { "x": 1 } }, { "path": "a", "attributes": { "x": 2 } }] },
+      "base": { "data": [{ "path": "a", "attributes": { "x": 1 } }] },
+      "ours": { "data": [{ "path": "a", "attributes": { "x": 3 } }] },
+      "clash": ["a/x"]
+    },
+    {
+      "name": "what the other took away stays away",
+      "opened": { "data": [{ "path": "a", "attributes": { "x": 1, "y": 1 } }, { "path": "b", "attributes": { "x": 1 } }] },
+      "current": { "data": [{ "path": "a", "attributes": { "x": 1 } }] },
+      "base": { "data": [{ "path": "a", "attributes": { "x": 1, "y": 1 } }, { "path": "b", "attributes": { "x": 1 } }] },
+      "ours": { "data": [{ "path": "a", "attributes": { "x": 2, "y": 1 } }, { "path": "b", "attributes": { "x": 1 } }] },
+      "result": { "data": [{ "path": "a", "attributes": { "x": 2 } }] }
+    },
+    {
+      "name": "the other took away what was changed here",
+      "opened": { "data": [{ "path": "a", "attributes": { "x": 1 } }, { "path": "b", "attributes": { "x": 1 } }] },
+      "current": { "data": [{ "path": "a", "attributes": {} }] },
+      "base": { "data": [{ "path": "a", "attributes": { "x": 1 } }, { "path": "b", "attributes": { "x": 1 } }] },
+      "ours": { "data": [{ "path": "a", "attributes": { "x": 2 } }, { "path": "b", "attributes": { "x": 2 } }] },
+      "clash": ["a/x", "b"]
+    },
+    {
+      "name": "taken away here, changed by the other",
+      "opened": { "data": [{ "path": "a", "attributes": { "x": 1 } }, { "path": "b", "attributes": { "x": 1 } }] },
+      "current": { "data": [{ "path": "a", "attributes": { "x": 2 } }, { "path": "b", "attributes": { "x": 1, "y": 1 } }] },
+      "base": { "data": [{ "path": "a", "attributes": { "x": 1 } }, { "path": "b", "attributes": { "x": 1 } }] },
+      "ours": { "data": [] },
+      "clash": ["a/x"]
+    },
+    {
+      "name": "removed here, a known field on the node itself changed elsewhere",
+      "opened": { "data": [{ "path": "a", "note": "old" }] },
+      "current": { "data": [{ "path": "a", "note": "new" }] },
+      "base": { "data": [{ "path": "a", "note": "old" }] },
+      "ours": { "data": [] },
+      "clash": ["a/note"]
+    },
+    {
+      "name": "a field on the node itself changed here, removed elsewhere",
+      "opened": { "data": [{ "path": "a", "note": "old" }] },
+      "current": { "data": [] },
+      "base": { "data": [{ "path": "a", "note": "old" }] },
+      "ours": { "data": [{ "path": "a", "note": "new" }] },
+      "clash": ["a"]
+    },
+    {
+      "name": "removing a node keeps an edited field the tool never saw",
+      "opened": { "data": [{ "path": "a", "note": "old", "attributes": { "x": 1 } }] },
+      "current": { "data": [{ "path": "a", "note": "new", "attributes": { "x": 1 } }] },
+      "base": { "data": [{ "path": "a", "attributes": { "x": 1 } }] },
+      "ours": { "data": [] },
+      "result": { "data": [{ "path": "a", "note": "new", "attributes": {} }] }
+    },
+    {
+      "name": "taken away here, the other wrote something of its own on it",
+      "opened": { "data": [{ "path": "b", "attributes": { "x": 1 } }] },
+      "current": { "data": [{ "path": "b", "attributes": { "x": 1, "y": 1 } }] },
+      "base": { "data": [{ "path": "b", "attributes": { "x": 1 } }] },
+      "ours": { "data": [] },
+      "result": { "data": [{ "path": "b", "attributes": { "y": 1 } }] }
+    },
+    {
+      "name": "a new link here to an object the other took away",
+      "opened": { "data": [{ "path": "a" }, { "path": "b" }] },
+      "current": { "data": [{ "path": "a" }] },
+      "base": { "data": [{ "path": "a", "children": {} }] },
+      "ours": { "data": [{ "path": "a", "children": { "b": "b" } }] },
+      "clash": ["a/b"]
+    },
+    {
+      "name": "a new link of the other to an object that was taken away here",
+      "opened": { "data": [{ "path": "a" }, { "path": "b", "attributes": { "x": 1 } }] },
+      "current": { "data": [{ "path": "a", "children": { "b": "b" } }, { "path": "b", "attributes": { "x": 1 } }] },
+      "base": { "data": [{ "path": "b", "attributes": { "x": 1 } }] },
+      "ours": { "data": [] },
+      "clash": ["a/b"]
+    },
+    {
+      "name": "both added an object with the same path",
+      "opened": { "data": [] },
+      "current": { "data": [{ "path": "n", "attributes": { "x": 1 } }] },
+      "base": { "data": [] },
+      "ours": { "data": [{ "path": "n", "attributes": { "x": 2 } }] },
+      "clash": ["n/x"]
+    },
+    {
+      "name": "both added an import in another place and a schema, and both wrote the header",
+      "opened": { "header": { "id": "f", "author": "A", "timestamp": "1" }, "imports": [{ "uri": "base" }], "schemas": {}, "data": [] },
+      "current": { "header": { "id": "f", "author": "B", "timestamp": "2" }, "imports": [{ "uri": "base" }, { "uri": "theirs" }], "schemas": { "t": { "v": 1 } }, "data": [] },
+      "base": { "header": { "id": "f", "author": "A", "timestamp": "1" }, "imports": [{ "uri": "base" }], "schemas": {}, "data": [] },
+      "ours": { "header": { "id": "f", "author": "C", "timestamp": "3" }, "imports": [{ "uri": "ours" }, { "uri": "base" }], "schemas": { "o": { "v": 1 } }, "data": [] },
+      "result": { "header": { "id": "f", "author": "C", "timestamp": "3" }, "imports": [{ "uri": "ours" }, { "uri": "base" }, { "uri": "theirs" }], "schemas": { "t": { "v": 1 }, "o": { "v": 1 } }, "data": [] }
+    },
+    {
+      "name": "the other hung something under an object that was taken away here",
+      "opened": { "data": [{ "path": "root", "children": { "f1": "f1" } }, { "path": "f1", "attributes": { "x": 1 } }] },
+      "current": { "data": [{ "path": "root", "children": { "f1": "f1" } }, { "path": "f1", "children": { "t1": "t1" }, "attributes": { "x": 1 } }, { "path": "t1", "attributes": { "x": 1 } }] },
+      "base": { "data": [{ "path": "root", "children": { "f1": "f1" } }, { "path": "f1", "attributes": { "x": 1 } }] },
+      "ours": { "data": [{ "path": "root", "children": {} }] },
+      "clash": ["f1/t1"]
+    },
+    {
+      "name": "both moved the same object to another place",
+      "opened": { "data": [{ "path": "a", "children": { "t": "t" } }, { "path": "b", "children": {} }, { "path": "c", "children": {} }, { "path": "t" }] },
+      "current": { "data": [{ "path": "a", "children": {} }, { "path": "b", "children": { "t": "t" } }, { "path": "c", "children": {} }, { "path": "t" }] },
+      "base": { "data": [{ "path": "a", "children": { "t": "t" } }, { "path": "b", "children": {} }, { "path": "c", "children": {} }, { "path": "t" }] },
+      "ours": { "data": [{ "path": "a", "children": {} }, { "path": "b", "children": {} }, { "path": "c", "children": { "t": "t" } }, { "path": "t" }] },
+      "clash": ["c/t"]
+    },
+    {
+      "name": "each moved an object into that of the other",
+      "opened": { "data": [{ "path": "r", "children": { "a": "a", "b": "b" } }, { "path": "a", "children": {} }, { "path": "b", "children": {} }] },
+      "current": { "data": [{ "path": "r", "children": { "b": "b" } }, { "path": "a", "children": {} }, { "path": "b", "children": { "a": "a" } }] },
+      "base": { "data": [{ "path": "r", "children": { "a": "a", "b": "b" } }, { "path": "a", "children": {} }, { "path": "b", "children": {} }] },
+      "ours": { "data": [{ "path": "r", "children": { "a": "a" } }, { "path": "a", "children": { "b": "b" } }, { "path": "b", "children": {} }] },
+      "clash": ["a/b"]
+    },
+    {
+      "name": "the tool of the other wrote a default that was already shown here",
+      "opened": { "data": [{ "path": "a", "attributes": { "t": { "days": 5 } } }] },
+      "current": { "data": [{ "path": "a", "attributes": { "t": { "days": 6, "colour": "none" } } }] },
+      "base": { "data": [{ "path": "a", "attributes": { "t": { "days": 5, "colour": "none" } } }] },
+      "ours": { "data": [{ "path": "a", "attributes": { "t": { "days": 5, "colour": "red" } } }] },
+      "separate": ["t"],
+      "result": { "data": [{ "path": "a", "attributes": { "t": { "days": 6, "colour": "red" } } }] }
+    },
+    {
+      "name": "both made the same change in a list",
+      "opened": { "data": [{ "path": "a", "attributes": { "l": [1, 2, 3], "x": 1 } }] },
+      "current": { "data": [{ "path": "a", "attributes": { "l": [2, 3, 4], "x": 1 } }] },
+      "base": { "data": [{ "path": "a", "attributes": { "l": [1, 2, 3], "x": 1 } }] },
+      "ours": { "data": [{ "path": "a", "attributes": { "l": [2, 3, 4], "x": 2 } }] },
+      "result": { "data": [{ "path": "a", "attributes": { "l": [2, 3, 4], "x": 2 } }] }
+    },
+    {
+      "name": "a default of the tool that is not in the file stays out of it",
+      "opened": { "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "current": { "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "base": { "data": [{ "path": "K1", "attributes": { "label": "K1", "example::width": 400 } }] },
+      "ours": { "data": [{ "path": "K1", "attributes": { "label": "Column 1", "example::width": 400 } }] },
+      "result": { "data": [{ "path": "K1", "attributes": { "label": "Column 1" } }] }
+    },
+    {
+      "name": "the same value stays when the file has it",
+      "opened": { "data": [{ "path": "K1", "attributes": { "label": "K1", "example::width": 400 } }] },
+      "current": { "data": [{ "path": "K1", "attributes": { "label": "K1", "example::width": 400 } }] },
+      "base": { "data": [{ "path": "K1", "attributes": { "label": "K1", "example::width": 400 } }] },
+      "ours": { "data": [{ "path": "K1", "attributes": { "label": "Column 1", "example::width": 400 } }] },
+      "result": { "data": [{ "path": "K1", "attributes": { "label": "Column 1", "example::width": 400 } }] }
+    },
+    {
+      "name": "both added an import at the end: which one counts is not decided",
+      "opened": { "imports": [{ "uri": "design" }], "data": [] },
+      "current": { "imports": [{ "uri": "design" }, { "uri": "structure" }], "data": [] },
+      "base": { "imports": [{ "uri": "design" }], "data": [] },
+      "ours": { "imports": [{ "uri": "design" }, { "uri": "decisions" }], "data": [] },
+      "clash": ["imports"]
+    },
+    {
+      "name": "the same the other way around",
+      "opened": { "imports": [{ "uri": "design" }], "data": [] },
+      "current": { "imports": [{ "uri": "design" }, { "uri": "decisions" }], "data": [] },
+      "base": { "imports": [{ "uri": "design" }], "data": [] },
+      "ours": { "imports": [{ "uri": "design" }, { "uri": "structure" }], "data": [] },
+      "clash": ["imports"]
+    },
+    {
+      "name": "an attribute is one place: 1 m became 2 m here and 1 mm there",
+      "opened": { "data": [{ "path": "K1", "attributes": { "example::size": { "value": 1, "unit": "m" } } }] },
+      "current": { "data": [{ "path": "K1", "attributes": { "example::size": { "value": 1, "unit": "mm" } } }] },
+      "base": { "data": [{ "path": "K1", "attributes": { "example::size": { "value": 1, "unit": "m" } } }] },
+      "ours": { "data": [{ "path": "K1", "attributes": { "example::size": { "value": 2, "unit": "m" } } }] },
+      "clash": ["K1/example::size"]
+    },
+    {
+      "name": "both added a node with the same path and another attribute",
+      "opened": { "data": [] },
+      "current": { "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "base": { "data": [] },
+      "ours": { "data": [{ "path": "K1", "attributes": { "example::width": 400 } }] },
+      "result": { "data": [{ "path": "K1", "attributes": { "label": "K1", "example::width": 400 } }] }
+    },
+    {
+      "name": "a default import that the user changed is written",
+      "opened": { "imports": [], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "current": { "imports": [], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "base": { "imports": [{ "uri": "design.ifcx" }], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "ours": { "imports": [{ "uri": "design.ifcx", "integrity": "v2" }], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "result": { "imports": [{ "uri": "design.ifcx", "integrity": "v2" }], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] }
+    },
+    {
+      "name": "the same while someone else changed something",
+      "opened": { "imports": [], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "current": { "imports": [], "data": [{ "path": "K1", "attributes": { "label": "Column 1" } }] },
+      "base": { "imports": [{ "uri": "design.ifcx" }], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "ours": { "imports": [{ "uri": "design.ifcx", "integrity": "v2" }], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "result": { "imports": [{ "uri": "design.ifcx", "integrity": "v2" }], "data": [{ "path": "K1", "attributes": { "label": "Column 1" } }] }
+    },
+    {
+      "name": "a default import that is untouched stays out",
+      "opened": { "imports": [], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "current": { "imports": [], "data": [{ "path": "K1", "attributes": { "label": "Column 1" } }] },
+      "base": { "imports": [{ "uri": "design.ifcx" }], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "ours": { "imports": [{ "uri": "design.ifcx" }], "data": [{ "path": "K1", "attributes": { "label": "K1" } }, { "path": "K2" }] },
+      "result": { "imports": [], "data": [{ "path": "K1", "attributes": { "label": "Column 1" } }, { "path": "K2" }] }
+    }
+  ]
+}

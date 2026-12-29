@@ -7,8 +7,10 @@ import { rowHandlers } from './rows';
 import { screenHandlers } from './screen';
 import { sheetHandlers } from './sheets';
 import { sourceHandlers } from './sources';
+import { templateHandlers } from './templates';
+import { termHandlers } from './terms';
 
 /** What each command does. src/test/commands.test.ts checks that these are the commands of the list. */
 export const handlers: Handlers = {
-  ...fileHandlers, ...rowHandlers, ...markupHandlers, ...estimateHandlers, ...sheetHandlers, ...priceHandlers, ...sourceHandlers, ...screenHandlers,
+  ...fileHandlers, ...templateHandlers, ...rowHandlers, ...markupHandlers, ...estimateHandlers, ...sheetHandlers, ...priceHandlers, ...sourceHandlers, ...screenHandlers, ...termHandlers,
 };

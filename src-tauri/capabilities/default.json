@@ -37,7 +37,9 @@
         { "path": "$APPDATA" },
         { "path": "$APPDATA/price-libraries.json" },
         { "path": "$APPDATA/price-libraries.json.bak" },
-        { "path": "$APPDATA/temp/**" }
+        { "path": "$APPDATA/temp/**" },
+        { "path": "$APPDATA/estimate-templates.json" },
+        { "path": "$APPDATA/estimate-templates.json.bak" }
       ]
     },
     "store:default",

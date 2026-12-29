@@ -1,3 +1,5 @@
+import { contractDocument } from '@/services/execution/contractChanges';
+import { contractChangeLines, projectDocumentWithChanges } from './contractChangeLines';
 import { printFontCss, printHtmlInPage } from './browserPrint';
 import type { CostItem, CostSchedule, CompanyInfo } from '@/types/costModel';
 import type { ReportView, PageOrientation, PageSize } from '@/state/slices/uiSlice';
@@ -11,11 +13,16 @@ import { formatReportDate } from '@/utils/localDate';
 import { buildMeasurementSheet } from '@/services/measurement/measurementSheet';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import { MEASUREMENT_SHEET_COLUMNS, MEASUREMENT_SHEET_CSS, measurementSheetRowsHtml } from './measurementSheetHtml';
+import { PROGRESS_REPORT_COLUMNS, PROGRESS_REPORT_CSS, progressReportRowsHtml } from './progressReportHtml';
+import { progressReportFor } from './progressReportRequest';
+import { PAYMENT_CERTIFICATE_COLUMNS, PAYMENT_CERTIFICATE_CSS, paymentCertificateRowsHtml, paymentCertificateSigningHtml } from './paymentCertificateHtml';
+import { paymentCertificateFor } from './paymentCertificateRequest';
 import { reportShowsSettlementMarks } from '@/services/project/settlementMarks';
-import { buildProjectDocument, isProjectDocumentView, PROJECT_DOCUMENT_CSS, projectDocumentRowsHtml } from '@/services/report/projectDocuments';
+import { buildProjectDocument, isProjectDocumentView, PROJECT_DOCUMENT_CSS, projectDocumentRowsHtml, projectDocumentSignaturesHtml } from '@/services/report/projectDocuments';
 
 function escapeHtml(text: string): string {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // A value from an opened file can be a number
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 /** Getalnotatie in de rapporttaal (twee decimalen). */
@@ -117,10 +124,16 @@ function getColumnsForView(view: ReportView, t: ReportContext['t'], showHoeveelh
     case 'cuadroPrecios2':
     case 'justificacionPrecios':
     case 'listadoRecursos':
+    case 'largestItems':
+    case 'chapterCosts':
       // Eigen kolommen per document (buildProjectDocument).
       return [];
     case 'afmetingenstaat':
       return MEASUREMENT_SHEET_COLUMNS.map(c => ({ key: c.key, label: t(c.labelKey), cssClass: c.cssClass }));
+    case 'standvanhetwerk':
+      return PROGRESS_REPORT_COLUMNS.map(c => ({ key: c.key, label: t(c.labelKey), cssClass: c.cssClass }));
+    case 'termijnstaat':
+      return PAYMENT_CERTIFICATE_COLUMNS.map(c => ({ key: c.key, label: t(c.labelKey), cssClass: c.cssClass }));
     case 'bouw1':
     case 'ibis':
     case 'directie':
@@ -145,6 +158,8 @@ function getViewTitle(view: ReportView, t: ReportContext['t']): string {
     case 'directie': return t('views.directie');
     case 'offerte': return t('views.offerte');
     case 'afmetingenstaat': return t('views.afmetingenstaat');
+    case 'standvanhetwerk': return t('views.standvanhetwerk');
+    case 'termijnstaat': return t('views.termijnstaat');
     case 'mediciones':
     case 'presupuestoMediciones':
     case 'presupuesto':
@@ -153,6 +168,8 @@ function getViewTitle(view: ReportView, t: ReportContext['t']): string {
     case 'cuadroPrecios2':
     case 'justificacionPrecios':
     case 'listadoRecursos':
+    case 'largestItems':
+    case 'chapterCosts':
       return t(`projectDocs.${view}`);
   }
 }
@@ -161,6 +178,10 @@ function getViewTitle(view: ReportView, t: ReportContext['t']): string {
 function filterItems(items: CostItem[], view: ReportView): CostItem[] {
   // De afmetingenstaat heeft eigen rijen (measurementSheetRowsHtml).
   if (view === 'afmetingenstaat' || isProjectDocumentView(view)) return [];
+  // So does the state of the work (progressReportRowsHtml).
+  if (view === 'standvanhetwerk') return [];
+  // And the payment certificate (paymentCertificateRowsHtml).
+  if (view === 'termijnstaat') return [];
   let filtered = items.filter(item => !item.rowType.startsWith('staart_') && item.rowType !== 'witregel');
 
   if (view === 'werkbeschrijving') {
@@ -188,13 +209,13 @@ function filterItems(items: CostItem[], view: ReportView): CostItem[] {
 function getCellValue(item: CostItem, key: string, ctx: ReportContext, fmt: ReportFormatters): string {
   const fmtCurrency = fmt.currency;
   switch (key) {
-    case 'nr': return item.nr ?? '';
+    case 'nr': return escapeHtml(item.nr ?? '');
     case 'code': return escapeHtml(item.code);
     case 'description': return escapeHtml(item.description);
     case 'quantity': return fmt.number(item.quantity);
     case 'unit': return escapeHtml(ctx.unit(item.unit));
     // V/N/… per regel — ook op posten (S-kolom in de besteksopmaak)
-    case 'verrekenbaar': return item.verrekenbaar ?? '';
+    case 'verrekenbaar': return escapeHtml(item.verrekenbaar ?? '');
     case 'normUnitPrice': return item.normUnitPrice != null ? fmtCurrency(item.normUnitPrice) : '';
     case 'unitPrice': return item.unitPrice ? fmtCurrency(item.unitPrice) : '';
     case 'total': return item.total === 0 ? '' : fmtCurrency(item.total);
@@ -232,24 +253,25 @@ function buildHtml(
   const fmtPercentage = fmt.percentage;
   // Alleen de gekozen variant, met totalen over die variant (zoals grid en
   // statusbalk); zonder gekozen variant blijven de regels ongewijzigd.
-  const variantItems = variantCalculatedItems(itemsIn, schedule);
+  const contractDoc = contractDocument(view, variantCalculatedItems(itemsIn, schedule), schedule);
+  const variantItems = contractDoc.items;
   // Bouw 1 view uses its own dedicated builder (always landscape).
   // IBIS-stijl en directiebegroting renderen als PDF via de Rust/Typst-
   // template; de browser-print (zonder Tauri) valt terug op de Bouw 1
   // HTML-builder als vangnet. Die krijgt alle regels en laat bij "alleen
   // hoofdstuktotalen" zelf rijen weg, zodat de bedragen per kolom kloppen.
   if (view === 'bouw1' || view === 'ibis' || view === 'directie') {
-    return buildBouw1Html(schedule, variantItems, includeActions, companyInfo, logoDataUrl, ctx, paperSize);
+    return buildBouw1Html(schedule, variantItems, includeActions, companyInfo, logoDataUrl, ctx, paperSize, contractDoc.changes);
   }
   // De afmetingenstaat negeert "alleen hoofdstuktotalen": hij gaat over de posten.
   // Net zo de Spaanse projectdocumenten (#161): die tonen altijd de partidas.
-  const items = view === 'afmetingenstaat' || isProjectDocumentView(view) ? variantItems : itemsForReport(schedule, variantItems);
+  const items = view === 'afmetingenstaat' || view === 'standvanhetwerk' || view === 'termijnstaat' || isProjectDocumentView(view) ? variantItems : itemsForReport(schedule, variantItems);
   const pageSizeCss = cssPageSize(paperSize, orientation);
   const title = getViewTitle(view, t);
   // Calculate content height per page for page-break visualization
   const pageHeightMm = paperMm(paperSize, orientation).height;
   const pageContentHeightMm = pageHeightMm - 35; // 15mm top + 20mm bottom margin
-  const projectDocument = isProjectDocumentView(view) ? buildProjectDocument(view, items, schedule, ctx) : null;
+  const projectDocument = isProjectDocumentView(view) ? projectDocumentWithChanges(buildProjectDocument(view, items, schedule, ctx), contractDoc.changes, ctx) : null;
   let columns = projectDocument
     ? projectDocument.columns.map(c => ({ key: c.key, label: c.label, cssClass: c.align === 'right' ? 'number' : c.key === 'description' ? 'desc' : c.key }))
     : getColumnsForView(view, t, showHoeveelheid);
@@ -367,8 +389,8 @@ function buildHtml(
         if (c.key === 'total') return `<td class="amount">${useSubtotalRows && !chapterTotalsOnly ? '' : (item.total === 0 ? '' : fmtCurrency(item.total))}</td>`;
         if (c.key === 'code') return `<td class="code">${escapeHtml(item.code)}</td>`;
         // Clean views: S/V leeg op hoofdstukregels (de posten dragen de V)
-        if (c.key === 'verrekenbaar') return `<td class="center">${cleanView ? '' : (item.verrekenbaar ?? '')}</td>`;
-        if (c.key === 'nr') return `<td class="nr">${item.nr ?? ''}</td>`;
+        if (c.key === 'verrekenbaar') return `<td class="center">${cleanView ? '' : escapeHtml(item.verrekenbaar ?? '')}</td>`;
+        if (c.key === 'nr') return `<td class="nr">${escapeHtml(item.nr ?? '')}</td>`;
         return '<td></td>';
       }).join('');
       tableRows += `<tr class="chapter-row depth-${item.depth}">${cells}</tr>`;
@@ -381,7 +403,7 @@ function buildHtml(
     } else {
       const cells = columns.map(c => {
         if (c.key === 'description') return `<td class="desc"${indentStyle}>${escapeHtml(item.description)}</td>`;
-        if (c.key === 'verrekenbaar') return `<td class="${c.cssClass}">${item.rowType === 'witregel' ? '' : verrOf(item)}</td>`;
+        if (c.key === 'verrekenbaar') return `<td class="${c.cssClass}">${item.rowType === 'witregel' ? '' : escapeHtml(verrOf(item))}</td>`;
         if ((c.key === 'total' || c.key === 'unitPrice') && hideLineAmounts) return `<td class="${c.cssClass}"></td>`;
         return `<td class="${c.cssClass}">${getCellValue(item, c.key, ctx, fmt)}</td>`;
       }).join('');
@@ -394,6 +416,9 @@ function buildHtml(
 
   if (projectDocument) tableRows = projectDocumentRowsHtml(projectDocument);
   if (view === 'afmetingenstaat') tableRows = measurementSheetRowsHtml(buildMeasurementSheet(items, measurementDecimalsOf(schedule)), ctx);
+  if (view === 'standvanhetwerk') tableRows = progressReportRowsHtml(progressReportFor(view, items, schedule), ctx);
+  const certificate = paymentCertificateFor(view, items, schedule);
+  if (view === 'termijnstaat') tableRows = paymentCertificateRowsHtml(certificate, ctx);
 
   // Staartkosten section (only for views with total column)
   if (hasTotalCol && hasStaart && breakdown) {
@@ -455,6 +480,13 @@ function buildHtml(
     </tr>`;
   }
 
+  // What was agreed since the contract, order by order, and what the sum is after it.
+  if (hasTotalCol) {
+    for (const line of contractChangeLines(contractDoc.changes, t)) {
+      tableRows += `<tr class="${line.strong ? 'total-row' : 'staart-row'}"><td colspan="${colCount - 1}" class="${line.strong ? 'total-label' : 'desc'}">${escapeHtml(line.label)}</td><td class="amount">${fmtCurrency(line.amount)}</td></tr>`;
+    }
+  }
+
   const actionsHtml = includeActions
     ? `<div class="print-actions">
   <button class="print-btn" onclick="window.print()">${escapeHtml(t('actions.print'))}</button>
@@ -476,16 +508,16 @@ ${printFontCss()}
   @bottom-right { content: ${cssPageCounter(t('footer.page'))}; font-family: 'Inter', sans-serif; font-size: 8pt; color: #A1A1AA; }
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', 'Segoe UI', sans-serif; font-size: 9pt; color: #36363E; line-height: 1.4; padding: 10mm; background: white; }
+body { font-family: 'Inter', 'Segoe UI', sans-serif; font-size: 9pt; color: #1C1917; line-height: 1.4; padding: 10mm; background: white; }
 .header { display: flex; justify-content: space-between; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid ${headerLineColor}; }
-.header-left h1 { font-family: 'Space Grotesk', sans-serif; font-size: 16pt; font-weight: 700; margin-bottom: 2px; color: #36363E; }
+.header-left h1 { font-family: 'Space Grotesk', sans-serif; font-size: 16pt; font-weight: 700; margin-bottom: 2px; color: #1C1917; }
 .header-left .subtitle { font-size: 10pt; color: #A1A1AA; font-weight: 500; }
 .header-right { text-align: right; font-size: 9pt; }
 .header-right .label { color: #A1A1AA; font-weight: 500; text-transform: uppercase; font-size: 7.5pt; letter-spacing: 0.3px; }
 .meta { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 2px 16px; margin-bottom: 12px; font-size: 9pt; }
 .meta .label { color: #A1A1AA; font-weight: 500; text-transform: uppercase; font-size: 7.5pt; letter-spacing: 0.3px; }
 table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
-thead th { background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%); border-top: 2px solid #D97706; border-bottom: 1px solid #D97706; border-left: none; border-right: none; padding: 5px 6px; text-align: left; vertical-align: bottom; font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.2px; color: #36363E; }
+thead th { background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%); border-top: 2px solid #D97706; border-bottom: 1px solid #D97706; border-left: none; border-right: none; padding: 5px 6px; text-align: left; vertical-align: bottom; font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.2px; color: #1C1917; }
 /* Koppen mogen omslaan, zodat smalle getalkolommen niet door een lange kop
    breder worden dan nodig (#161). */
 th.number, td.number, td.amount { text-align: right; font-variant-numeric: tabular-nums; }
@@ -494,9 +526,9 @@ th.code { width: 70px; }
 td.code { font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 8pt; color: #A1A1AA; }
 th.center, td.center { text-align: center; }
 tbody td { border-top: none; border-bottom: 1px solid #E7E5E4; border-left: none; border-right: none; padding: 3px 6px; }
-tr.even td { background: #FAFAF9; }
+tr.even td { background: #FAF4EA; }
 .chapter-row td { font-family: 'Space Grotesk', sans-serif; font-weight: 700; background: #F5F5F4; border-bottom: 1px solid #D97706; }
-.chapter-row.depth-0 td { font-size: 9.5pt; background: #FEF3C7; border-top: 2px solid #D97706; color: #36363E; }
+.chapter-row.depth-0 td { font-size: 9.5pt; background: #FEF3C7; border-top: 2px solid #D97706; color: #1C1917; }
 .chapter-row.depth-1 td { background: #FFFBEB; font-size: 9pt; }
 .chapter-row.depth-2 td { background: #F5F5F4; font-size: 8.5pt; font-weight: 600; }
 .tekstregel-row td { font-weight: 700; font-style: italic; }
@@ -504,14 +536,14 @@ tr.even td { background: #FAFAF9; }
 .spacer-row td { border: none; background: white; height: 10px; padding: 0; }
 .subtotal-row .total-label { text-align: right; padding-right: 12px; }
 .staart-row td { background: #FFFBEB; border-bottom: 1px solid #E7E5E4; border-top: none; border-left: none; border-right: none; font-style: italic; }
-.total-row td { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 10pt; border-top: 3px double #D97706; background: #FEF3C7; padding: 6px; color: #36363E; }
+.total-row td { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 10pt; border-top: 3px double #D97706; background: #FEF3C7; padding: 6px; color: #1C1917; }
 .total-row .total-label { text-align: right; padding-right: 12px; }
 .footer { margin-top: 20px; padding-top: 6px; border-top: 1px solid #E7E5E4; font-size: 8pt; color: #A1A1AA; display: flex; justify-content: space-between; }
 .print-actions { position: fixed; top: 12px; right: 12px; display: flex; gap: 8px; z-index: 1000; }
-.print-btn { padding: 8px 24px; background: #D97706; color: white; border: none; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 10pt; font-weight: 600; transition: background 0.15s ease; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-.print-btn:hover { background: #EA580C; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-.close-btn { padding: 8px 24px; background: transparent; color: #36363E; border: 1.5px solid #A8A29E; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 10pt; font-weight: 500; transition: all 0.15s ease; }
-.close-btn:hover { background: #F5F5F4; border-color: #36363E; }
+.print-btn { padding: 8px 24px; background: #F08C0A; color: #1C1917; border: none; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 10pt; font-weight: 600; transition: background 0.15s ease; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.print-btn:hover { background: #FF9F1C; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+.close-btn { padding: 8px 24px; background: transparent; color: #1C1917; border: 1.5px solid #A8A29E; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 10pt; font-weight: 500; transition: all 0.15s ease; }
+.close-btn:hover { background: #F5F5F4; border-color: #1C1917; }
 ${cleanView ? `
 /* Clean besteksopmaak (werkbeschrijving/hoofdaanneming): geen cellijnen of
    vullingen; hiërarchie via typografie en inspringing, zoals een klassiek
@@ -532,9 +564,11 @@ tr.even td { background: transparent; }
 .subtotal-row td:last-child::before { content: ''; position: absolute; top: -1.4px; right: -5mm; width: 5mm; border-top: 1.4px solid #1a1a1a; }
 .subtotal-row td:last-child::after { content: '+'; position: absolute; top: -13px; right: -5mm; font-size: 10px; font-weight: 700; color: #1a1a1a; }
 .subtotal-row .total-label { text-align: left; padding-left: 22px; }
-.total-row td { background: transparent; border-top: 1px solid #36363E; }
+.total-row td { background: transparent; border-top: 1px solid #1C1917; }
 ` : ''}
 ${view === 'afmetingenstaat' ? MEASUREMENT_SHEET_CSS : ''}
+${view === 'standvanhetwerk' ? PROGRESS_REPORT_CSS : ''}
+${view === 'termijnstaat' ? PROGRESS_REPORT_CSS + PAYMENT_CERTIFICATE_CSS : ''}
 ${projectDocument ? PROJECT_DOCUMENT_CSS : ''}
 /* Page break indicator (preview only) */
 .page-break-line { display: none; }
@@ -579,7 +613,7 @@ ${!includeActions ? `
 </head>
 <body>
 ${actionsHtml}
-${companyInfo?.logoRight ? `<img class="report-logo-right" src="${companyInfo.logoRight}" alt="">` : ''}
+${companyInfo?.logoRight ? `<img class="report-logo-right" src="${escapeHtml(companyInfo.logoRight)}" alt="">` : ''}
 <div class="header"${companyInfo?.logoRight ? ' style="margin-top:12mm"' : ''}>
   <div class="header-left">
     <h1>${escapeHtml(schedule.projectName || schedule.name || t('views.budget'))}</h1>
@@ -600,6 +634,8 @@ ${companyInfo?.logoRight ? `<img class="report-logo-right" src="${companyInfo.lo
   <thead><tr>${headers}</tr></thead>
   <tbody>${tableRows}</tbody>
 </table>
+${projectDocument ? projectDocumentSignaturesHtml(projectDocument) : ''}
+${paymentCertificateSigningHtml(certificate, ctx)}
 <div class="footer">
   <span>Open Calc Studio - ${escapeHtml(schedule.name || t('views.budget'))}</span>
   <span>${today}</span>

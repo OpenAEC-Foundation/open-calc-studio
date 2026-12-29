@@ -33,13 +33,17 @@ export function readContractInfo(raw: unknown): ContractInfo {
     contractSum: sum !== null && sum > 0 ? sum : null,
     retentionPercent: retention !== null ? Math.min(100, Math.max(0, retention)) : 0,
     advancePayment: advance !== null && advance > 0 ? advance : 0,
+    ...(text(r.signContractor) ? { signContractor: text(r.signContractor) } : {}),
+    ...(text(r.signClient) ? { signClient: text(r.signClient) } : {}),
+    ...(text(r.signPlace) ? { signPlace: text(r.signPlace) } : {}),
+    ...(r.signBoxes === true ? { signBoxes: true } : {}),
   };
 }
 
 /** True when the user entered any contract data. */
 export function hasContractInfo(raw: unknown): boolean {
   const c = readContractInfo(raw);
-  return !!(c.contractor.trim() || c.contractNumber.trim() || c.contractDate || c.contractSum !== null || c.retentionPercent || c.advancePayment);
+  return !!(c.contractor.trim() || c.contractNumber.trim() || c.contractDate || c.contractSum !== null || c.retentionPercent || c.advancePayment || c.signContractor?.trim() || c.signClient?.trim() || c.signPlace?.trim() || c.signBoxes);
 }
 
 /** Contract sum excl. VAT: the agreed amount, or else the estimate total. */
