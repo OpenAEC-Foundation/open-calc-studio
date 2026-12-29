@@ -44,14 +44,10 @@
     "description": "Enregistrement au format IFC (IfcCostSchedule/IfcCostItem). Développé avec Tauri, React et TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Outils open source pour le secteur de la construction.",
-    "website": "Site web",
-    "github": "GitHub",
     "copyright": "Licence MIT"
   },
   "importPanel": {
     "title": "Importer",
-    "fromFile": "Depuis un fichier (.ifcx)",
-    "fromFileDesc": "Ouvrir un devis précédemment enregistré.",
     "fromTemplate": "Depuis un fichier IFC",
     "fromTemplateDesc": "Importer un devis depuis un fichier IFC contenant un IfcCostSchedule, ou un planning depuis Open Planner Studio.",
     "cufDesc": "Fichier de calcul CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Modifié le"
   },
   "recentFiles": "Fichiers récents",
-  "noRecentFiles": "Aucun fichier récent",
-  "openRecent": "Ouverts récemment",
   "exportPanel": {
     "title": "Exporter",
-    "asPdf": "En PDF",
-    "asPdfDesc": "Exporter le devis sous forme de document PDF.",
-    "asImage": "En CSV",
     "asImageDesc": "Exporter le devis sous forme de bordereau de prix Excel.",
     "asHtml": "En IFC",
     "asHtmlDesc": "Exporter au format IFC (IfcCostSchedule).",

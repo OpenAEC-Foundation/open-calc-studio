@@ -92,6 +92,8 @@ describe('measurement line links', () => {
   it('chooses the count for an IFC count and the length otherwise', () => {
     expect(defaultLinkField({ source: 'ifc', fragmentId: 'f', quantity: 'count' })).toBe('count');
     expect(defaultLinkField({ source: 'ifc', fragmentId: 'f', quantity: 'volume' })).toBe('length');
+    expect(defaultLinkField({ source: 'pdf', measurementId: 'm', kind: 'count' })).toBe('count');
+    expect(defaultLinkField({ source: 'pdf', measurementId: 'm', kind: 'area' })).toBe('length');
     expect(defaultLinkField({ source: 'spreadsheet', sheetId: 's', cellRef: 'b4' })).toBe('length');
     expect(linkBadge({ source: 'spreadsheet', cellRef: 'b4' })).toBe('B4');
   });

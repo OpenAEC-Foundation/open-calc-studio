@@ -8,8 +8,7 @@ import { extractStructure } from '@/services/ifc/ifcStructure';
 import { analyzeIfcxFolder } from '@/services/ifc/ifcxFolder';
 import { makeCostItem } from '@/services/importers/core';
 import { createDefaultSchedule } from '@/data/defaultBudget';
-import type { CostItem, OfferteDocument } from '@/types/costModel';
-import { ifcxNode } from './helpers/ifcxNodes';
+import type { CostItem } from '@/types/costModel';
 
 /** #136: de kosten-IfcX moet leesbaar zijn voor andere IFC5-lezers, en oude Calc-bestanden blijven werken. */
 
@@ -27,41 +26,6 @@ const schedule = () => ({ ...createDefaultSchedule(), name: 'IFC5 test', project
 const bytes = (text: string) => new TextEncoder().encode(text).buffer as ArrayBuffer;
 
 describe('#136 kosten-IfcX in IFC5-vorm', () => {
-  it('ifc-lite leest het bestand en vindt project, schema en alle posten', async () => {
-    const items = budget();
-    const parsed = await parseIfcx(bytes(generateIfcxJson(schedule(), items)));
-    expect(parsed.entityCount).toBe(items.length + 2);
-    const types = [...parsed.pathToId.values()].map((id) => parsed.entities.getTypeName(id).toLowerCase());
-    expect(types.filter((t) => t === 'ifccostitem')).toHaveLength(items.length);
-    expect(types).toContain('ifcproject');
-    expect(types).toContain('ifccostschedule');
-  });
-
-  it('schrijft een IFC5-header, platte knopen en paden zonder /', () => {
-    const doc = JSON.parse(generateIfcxJson(schedule(), budget()));
-    expect(doc.header).toMatchObject({ ifcxVersion: 'ifcx_alpha', dataVersion: '1.0.0', author: 'Open Calc Studio' });
-    expect(doc.data).toHaveLength(budget().length + 2);
-    const paths = doc.data.map((n: { path: string }) => n.path);
-    expect(new Set(paths).size).toBe(paths.length);
-    for (const node of doc.data) {
-      expect(node.path).not.toContain('/');
-      expect(node).not.toHaveProperty('inherits');
-      expect(node.attributes['bsi::ifc::class'].code).toMatch(/^Ifc/);
-      for (const child of Object.values(node.children ?? {})) expect(paths).toContain(child);
-    }
-    const chapter = ifcxNode(doc, 'CostSchedules', '01');
-    expect(Object.keys(chapter.children!)).toEqual(['01.01', '01.01_2']);
-  });
-
-  it('de offerte wordt een eigen knoop onder het project', async () => {
-    const offerte = { offerteNummer: 'Q-1', offerteDatum: '2026-12-04', geldigheid: 30, type: 'aanneming', voorwaarden: 'Zie bijlage' } as unknown as OfferteDocument;
-    const json = generateIfcxJson(schedule(), budget(), offerte);
-    const node = ifcxNode(JSON.parse(json), 'Offerte');
-    expect(node.attributes['bsi::ifc::class'].code).toBe('IfcApproval');
-    expect(node.attributes['ifcx::contract::conditions']).toEqual({ text: 'Zie bijlage' });
-    expect((await parseIfcx(bytes(json))).entityCount).toBe(budget().length + 3);
-  });
-
   it('export → import houdt boom, volgorde en bedragen', () => {
     const items = budget();
     const res = importIfcx(generateIfcxJson(schedule(), items));

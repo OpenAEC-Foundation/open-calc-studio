@@ -64,8 +64,13 @@ try {
   ] });
   await writeFile(ifcxPath, shared);
   const ifcx = await call('open_budget', { filePath: ifcxPath });
-  assert.equal(ifcx.itemCount, 1);
-  assert.equal(ifcx.grandTotal, 250);
+  // One item, plus markups at 0 %, tax and rounding: the file has none (completeTail). Without tax the total is that of the file.
+  const ifcxRows = (await call('get_items')).items;
+  assert.equal(ifcxRows.filter(i => !i.rowType.startsWith('staart_')).length, 1);
+  assert.ok(ifcx.itemCount > 1);
+  assert.equal(ifcxRows.find(i => i.rowType === 'begrotingspost').total, 250);
+  const { breakdown } = await call('get_staart');
+  assert.equal(breakdown.aanneemsomAfgerond - breakdown.btwAmount, 250);
   const importedItem = (await call('get_items')).items[0];
   assert.equal(importedItem.id, '/estimates/p');
   assert.equal(importedItem.unit, 'm³');

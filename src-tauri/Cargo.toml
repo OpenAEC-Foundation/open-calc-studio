@@ -52,7 +52,6 @@ tokio = { version = "1", features = ["rt", "net", "sync", "macros", "rt-multi-th
 tokio-tungstenite = "0.26"
 futures-util = "0.3"
 axum = "0.7"
-tower = "0.4"
 openaec-layout = { path = "../libs/openaec-reports/rust/crates/openaec-layout" }
 openaec-core = { path = "../libs/openaec-reports/rust/crates/openaec-core" }
 typst-as-lib = "0.15.4"

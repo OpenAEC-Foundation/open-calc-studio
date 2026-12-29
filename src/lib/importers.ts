@@ -25,7 +25,7 @@ export async function importBudget(data: ArrayBuffer, fileName: string): Promise
       (['calc', 'mdb'].includes(extension ?? '') && text().trimStart().startsWith('{'))) {
     const { deserializeProject } = await import('../services/file/fileService');
     const project = deserializeProject(text());
-    return { schedule: project.schedule, items: project.items, companyInfo: project.companyInfo, warnings: [], format: 'ocs' };
+    return { schedule: project.schedule, items: project.items, companyInfo: project.companyInfo, warnings: [], format: 'ocs', ownEstimate: true };
   }
   switch (extension) {
     case 'xpwe': case 'xc4': case 'xml': {

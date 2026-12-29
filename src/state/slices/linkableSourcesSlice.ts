@@ -7,9 +7,9 @@ import type { StateCreator } from 'zustand';
 export interface PdfMeasurement {
   id: string;
   label: string;         // user-friendly: "Wand N - pagina 2"
-  type: 'length' | 'area';
+  type: 'length' | 'area' | 'count';
   page: number;
-  value: number;         // length in m or area in m²
+  value: number;         // length in m, area in m² or number of marks
 }
 
 export interface IfcQuantity {

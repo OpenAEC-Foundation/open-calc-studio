@@ -44,14 +44,10 @@
     "description": "Mentés IFC formátumban (IfcCostSchedule/IfcCostItem). Tauri, React és TypeScript alapokon.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Nyílt forráskódú eszközök az építőipar számára.",
-    "website": "Weboldal",
-    "github": "GitHub",
     "copyright": "MIT licenc"
   },
   "importPanel": {
     "title": "Importálás",
-    "fromFile": "Fájlból (.ifcx)",
-    "fromFileDesc": "Korábban mentett költségvetés megnyitása.",
     "fromTemplate": "IFC-fájlból",
     "fromTemplateDesc": "Költségvetés importálása IfcCostSchedule-t tartalmazó IFC-fájlból, vagy ütemterv importálása az Open Planner Studio alkalmazásból.",
     "cufDesc": "CUF kalkulációs fájl 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Módosítva"
   },
   "recentFiles": "Legutóbbi fájlok",
-  "noRecentFiles": "Nincsenek legutóbbi fájlok",
-  "openRecent": "Legutóbb megnyitva",
   "exportPanel": {
     "title": "Exportálás",
-    "asPdf": "PDF-ként",
-    "asPdfDesc": "A költségvetés exportálása PDF-dokumentumként.",
-    "asImage": "CSV-ként",
     "asImageDesc": "A költségvetés exportálása ajánlati költségvetésként, Excel-fájlba.",
     "asHtml": "IFC-ként",
     "asHtmlDesc": "Exportálás IFC formátumba (IfcCostSchedule).",

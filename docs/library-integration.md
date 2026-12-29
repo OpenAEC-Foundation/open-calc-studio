@@ -17,7 +17,7 @@ npm run pack:lib
 Installeer in je eigen project (pas het pad aan):
 
 ```sh
-npm install /pad/naar/open-calc-studio/release-embed/openaec-open-calc-studio-2026.44.0.tgz react react-dom
+npm install /pad/naar/open-calc-studio/release-embed/openaec-open-calc-studio-<versie>.tgz react react-dom
 ```
 
 Publiceren op npm is niet nodig.

@@ -168,6 +168,7 @@
     "totalsTitle": "TOTALS",
     "columnTotals": "Total de columnes:",
     "overheadSubcontract": "Despeses generals sobre subcontractes:",
+    "siteCosts": "Despeses d'obra:",
     "generalOverhead": "Despeses generals:",
     "guarantees": "Garanties:",
     "preparation": "Preparació dels treballs i gestió del projecte",
@@ -197,17 +198,12 @@
   "footer": {
     "page": "Pàgina {{page}} / {{total}}",
     "pageOf": "Pàgina: {{page}} de {{total}}",
-    "pageBreak": "salt de pàgina",
     "terms": "Totes les nostres ofertes es regeixen per les nostres condicions generals, que s'adjunten a aquest document.",
     "sampleBrand": "Bouw 1 - estil corporatiu d'exemple d'Open Calc Studio",
     "generatedBy": "Generat amb Open Calc Studio v{{version}}",
     "phone": "tel.",
     "email": "correu",
     "fax": "fax"
-  },
-  "actions": {
-    "print": "Imprimeix",
-    "close": "Tanca"
   },
   "offerte": {
     "title": "Oferta {{number}}",

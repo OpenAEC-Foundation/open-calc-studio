@@ -34,7 +34,6 @@
   "zoom": "Zumiranje",
   "version": "Open Calc Studio",
   "section": "Odjeljak {{number}}",
-  "contentPlaceholder": "Sadržaj ovdje",
   "sendFeedback": "Pošalji povratnu informaciju",
   "explorer": "Struktura",
   "properties": "Svojstva",
@@ -48,7 +47,6 @@
   "budgetPost": "Troškovnička stavka",
   "monitorPost": "Kontrolna stavka",
   "calculationRule": "Kalkulacijski redak",
-  "textLine": "Tekstualni redak",
   "blankLine": "Prazan redak",
   "newChapter": "Novo poglavlje",
   "newBudgetPost": "Nova troškovnička stavka",
@@ -66,7 +64,6 @@
   "quantity": "Količina",
   "quantities": "Količine",
   "theme": "Tema",
-  "companyDetails": "Postavke troškovnika",
   "reports": "Izvještaji",
   "portrait": "Uspravno",
   "landscape": "Položeno",
@@ -81,13 +78,11 @@
   "phone": "Telefon",
   "fax": "Faks",
   "email": "E-pošta",
-  "companySubtitle": "Unesite podatke o tvrtki za korištenje u izvještajima i dokumentima.",
   "details": "Podaci",
   "projectName": "Naziv projekta",
   "project": "Projekt",
   "projectNumber": "Broj projekta",
   "client": "Naručitelj",
-  "clientPlaceholder": "Naručitelj",
   "selectedItem": "Odabrana stavka",
   "noDescription": "(bez opisa)",
   "code": "Šifra",
@@ -115,8 +110,6 @@
   "costPrice": "Cijena koštanja",
   "costPriceDirect": "Cijena koštanja (izravni troškovi)",
   "surcharges": "Dodaci (režijski troškovi)",
-  "subtotal1": "Međuzbroj 1",
-  "subtotal2": "Međuzbroj 2",
   "rounding": "Zaokruživanje",
   "contractSumExclVat": "Ugovorena cijena bez {{taxName, tax:PDV}}-a",
   "lines": "{{count}} redaka",
@@ -125,11 +118,7 @@
   "downloadIfc": "Preuzmi .ifc",
   "sheetNotFound": "List nije pronađen",
   "addNewSubsheet": "Dodaj novi podlist",
-  "reportPreview": "Pregled izvještaja",
-  "unsavedChanges": "\"{{name}}\" ima nespremljene promjene. Ipak zatvoriti?",
-  "cannotLoadBudget": "Nije moguće učitati zadani troškovnik",
   "type": "Vrsta",
-  "unsavedChangesClose": "Imate nespremljene promjene. Sigurno želite zatvoriti?",
   "unsavedChangesPrompt": "Želite li spremiti promjene u \"{{name}}\"?",
   "dontSave": "Ne spremaj",
   "accounts": {
@@ -137,16 +126,13 @@
     "signingIn": "Prijava u tijeku…",
     "signInFailed": "Prijava nije uspjela",
     "signOut": "Odjava",
-    "cloud": "OpenAEC Cloud",
     "saveToCloud": "Spremi u OpenAEC Cloud",
     "fileName": "Naziv datoteke",
     "openPortal": "Otvori OpenAEC portal",
     "openFromCloud": "Otvori",
-    "deleteFile": "Izbriši",
     "refresh": "Osvježi",
     "storage": "Pohrana",
     "notSignedIn": "Najprije se prijavite putem OpenAEC-a (gumb gore desno)",
-    "uploaded": "Troškovnik je spremljen u OpenAEC Cloud",
     "noFiles": "U oblaku još nema troškovnika",
     "hiddenFiles_one": "{{count}} druga datoteka (nije troškovnik) skrivena",
     "hiddenFiles_other": "{{count}} drugih datoteka (nisu troškovnici) skriveno"
@@ -157,11 +143,8 @@
     "indirectCostsHint": "Troškovi gradilišta kao postotak izravnih troškova, kao redak u svakoj stavci.",
     "indirectCostsApply": "Primijeni {{pct}} % na sve stavke ({{count}} se razlikuje)",
     "tabData": "Podaci",
-    "tabHours": "Sati",
     "tabTail": "Dodaci",
     "tabHoursTail": "Sati i dodaci",
-    "tabReport": "Izvještaj",
-    "hoursOverview": "Pregled sati",
     "headerType": "Vrsta",
     "headerHours": "Sati",
     "headerRate": "Tarifa",
@@ -173,11 +156,7 @@
     "colLabor": "Rad",
     "colMaterial": "Materijal",
     "colEquipment": "Oprema",
-    "colProvision": "Predviđeno",
-    "colSubcontract": "Podizv.",
     "colAmount": "Iznos",
-    "colSubtotal": "Međuzbroj",
-    "colTotal": "Ukupno",
     "hoursHint": "Promijenite sate: stavke troškovnika proporcionalno se preračunavaju.",
     "noGroup": "bez skupine",
     "laborHours": "Radni sati",
@@ -474,11 +453,12 @@
     "currencyShowAll": "Prikaži sve valute",
     "currencyExchangeWarning": "Ovaj troškovnik uvezen je iz {{format}} u valuti {{currency}}. S drugom valutom više se ne može izvesti natrag u tu datoteku.",
     "country": "Država",
+    "countryMarkupsHelp": "Dodaci koje niste mijenjali također slijede državu.",
     "countryHelp": "Određuje knjižnicu cijena, valutu i {{taxName, tax:PDV}} ovog troškovnika. Svaku od tih postavki i dalje možete naknadno zasebno promijeniti.",
     "countryNone": "Nije postavljeno",
     "countrySearch": "Upišite državu",
     "countryNoMatch": "Nije pronađena nijedna država",
-    "countryNoTax": "Za {{country}} nije poznata nacionalna stopa {{taxName, tax:PDV}}-a: retci {{taxName, tax:PDV}}-a ostaju nepromijenjeni. Knjižnica cijena i valuta ipak prate državu.",
+    "countryNoTax": "Za {{country}} nije poznata nacionalna stopa {{taxName, tax:PDV}}-a. Sami unesite postotak.",
     "yourCompany": "Vaša tvrtka",
     "companyStreet": "Adresa",
     "companyPostalCode": "Poštanski broj",
@@ -632,9 +612,6 @@
     "notLocked": "Još nije zaključano"
   },
   "reportLogo": {
-    "title": "Logotip izvještaja",
-    "standard": "Standardni",
-    "custom": "Vlastiti logotip (učitaj)",
     "left": "Logotip lijevo",
     "right": "Logotip desno",
     "choose": "Odaberi logotip",
@@ -657,7 +634,6 @@
     "placeholderPending": "Možete postaviti još jedno pitanje ({{count}} u tijeku)…",
     "noAnswer": "Nije primljen odgovor.",
     "clear": "Očisti razgovor",
-    "notApplied": "⚠️ Promjene nisu automatski primijenjene — trenutačno je aktivan drugi dokument. Vratite se natrag i ponovite uputu.",
     "unknownError": "nepoznata pogreška",
     "errNotSignedIn": "⚠️ Niste (više) prijavljeni u OpenAEC. Prijavite se ponovno gumbom gore desno pa pokušajte opet.\n\n_Detalj: {{detail}}_",
     "errNoCredits": "⚠️ Vaš OpenAEC AI kredit (tokeni) je potrošen. Kupite dodatne tokene na OpenAEC portalu i pokušajte ponovno.",
@@ -673,26 +649,6 @@
     "localHelp": "Odgovaram na pitanja izravno iz otvorenog troškovnika. Pokušajte na primjer:\n- „{{q1}}”\n- „{{q2}}”\n- „Koliko košta po m²?”",
     "localHelpAddLine": "Možete dodati i redak, na primjer: „{{example}}”. Prijedlog se najprije prikazuje na provjeru.",
     "localHours": "Ovaj troškovnik ukupno sadrži **{{hours}} radnih sati**."
-  },
-  "pdfViewer": {
-    "openPdf": "📁 Otvori PDF",
-    "pan": "✋ Pomicanje",
-    "length": "Duljina",
-    "area": "Površina",
-    "scaleLabel": "Mjerilo (mm/pt):",
-    "page": "Stranica {{page}} / {{total}}",
-    "clearMeasurements": "Očisti mjerenja",
-    "emptyPrefix": "Kliknite",
-    "emptySuffix": "za učitavanje datoteke.",
-    "measurements": "Mjerenja:",
-    "measurementRow": "#{{index}} — stranica {{page}}",
-    "measurementLabel": "{{type}} #{{index}} - stranica {{page}}"
-  },
-  "viewer3d": {
-    "loadFailed": "Učitavanje IFC-a nije uspjelo: {{message}}",
-    "openIfc": "📁 Otvori IFC...",
-    "dropHint": "ili povucite .ifc datoteku",
-    "loading": "Učitavanje IFC-a..."
   },
   "releaseNotes": {
     "title": "Što je novo",
@@ -849,7 +805,6 @@
         "action": "Nepoznata IFC radnja: {{action}}"
       },
       "history": "Primjena IFC količine",
-      "tab": "3D i troškovnik",
       "unavailable": "3D prikaz nije dostupan: {{error}}",
       "selected": "{{count}} odabrano",
       "entry": "{{file}} · {{label}} ({{count}} elemenata)",
@@ -878,6 +833,12 @@
         "editValue": "{{label}}: {{value}}. Povucite točku da je pomaknete.",
         "keysHint": "Enter: spremi · Del: ukloni točku · Esc: odustani"
       },
+      "marks": {
+        "tool": "Broj",
+        "hint": "Kliknite svaki element koji želite prebrojiti.",
+        "counted": "Prebrojano: {{marks}}. Za kraj pritisnite Enter ili dvaput kliknite zadnji element.",
+        "addHint": "Kliknite na crtež gdje ide nova oznaka."
+      },
       "twoPoints": "Odaberite točno dvije točke na poznatoj udaljenosti.",
       "distancePrompt": "Stvarna udaljenost između ovih točaka, u metrima:",
       "positiveDistance": "Unesite pozitivnu udaljenost.",
@@ -886,23 +847,18 @@
       "start": "Započnite dodavanjem PDF nacrta.",
       "opening": "Otvaranje nacrta.",
       "calibrationHint": "Najprije kalibrirajte ovu stranicu pomoću dviju točaka i poznate udaljenosti. Možete i izravno uvesti mjerenja iz Open PDF-a.",
-      "measureHint": "Odaberite Duljina ili Površina i kliknite mjerne točke na nacrtu.",
+      "measureHint": "Odaberite Duljina, Površina ili Broj i kliknite na crtež.",
       "title": "PDF mjerenja",
-      "drawing": "1. Nacrt",
       "add": "Dodaj PDF",
       "source": "PDF izvor",
       "choose": "Odaberite PDF",
       "import": "Uvezi mjerenja iz Open PDF-a",
-      "scale": "2. Mjerilo",
-      "choosePoints": "Odaberite dvije točke",
       "uncalibrated": "Još nije kalibrirano",
       "measure": "3. Mjerenje",
       "pan": "Pomicanje",
       "finish": "Završi mjerenje",
       "previous": "Prethodna stranica",
       "next": "Sljedeća stranica",
-      "saved": "PDF i mjerenja spremaju se zajedno s troškovnikom (Ctrl+S).",
-      "externalScale": "Mjerenja iz Open PDF-a zadržavaju vlastito mjerilo i prenose se kao količine.",
       "empty": "Dodajte PDF za mjerenje ili povežite spremljena mjerenja iz Open PDF Studija.",
       "calibratePage": "Najprije kalibrirajte ovu stranicu.",
       "removeConfirm": "Ukloniti mjerenje? Povezana pojedinačna količina zadržava zadnju poznatu vrijednost; povezani zbroj se mijenja.",
@@ -945,7 +901,6 @@
         "hash": "Izvoz mjerenja pripada drugoj reviziji PDF-a.",
         "unverified": "Ovaj izvoz nema PDF hash. Izričito potvrdite nacrt i reviziju prije uvoza."
       },
-      "tab": "PDF i mjerenja",
       "importConfirm": "Uvesti {{count}} mjerenja za {{file}}? Provjerite odgovaraju li nacrt i revizija. Prethodna mjerenja iz Open PDF-a za ovaj izvor bit će zamijenjena; postojeći ID-ovi mjerenja ostaju povezani.",
       "pointsChosen": "Odabrane točke: {{count}}. Kliknite „Završi mjerenje” kada je oblik dovršen.",
       "scaleValue": "{{value}} mm po PDF točki",
@@ -961,7 +916,6 @@
       "enter": "Unesi cijenu",
       "source": "Izvor:",
       "conversion": "Ova izvorna jedinica zahtijeva ručnu pretvorbu; dodavanje je onemogućeno.",
-      "selectParent": "Odaberite troškovničku stavku prije dodavanja resursa.",
       "title": "Cijene",
       "library": "Knjižnica cijena",
       "country": "Država",
@@ -1064,6 +1018,9 @@
       "ownArticleRemoveConfirm": "Ukloniti „{{name}}“ s ovog računala? Retci u troškovnicima zadržavaju svoju cijenu."
     },
     "import": {
+      "tailMarkups": "Ova datoteka nema dodataka na troškove. Dodani su s 0 %.",
+      "tailTax": "{{taxName, tax:PDV}}: dodano {{rate}} %. Postavite na 0 ako ga cijene već sadrže.",
+      "tailTaxUnknown": "{{taxName, tax:PDV}}: 0 %. Za ovu zemlju nije poznata opća stopa.",
       "gaebBase": "Najprije otvorite odgovarajući GAEB X83 popis radova.",
       "gaebHelp": "Uvezite njemački popis radova; X84 cijene zahtijevaju odgovarajuću X83 datoteku.",
       "xmlHelp": "Talijanski i češki troškovnici, uz zadržavanje izvorne datoteke za izvoz.",
@@ -1084,8 +1041,6 @@
       "gaebX84Help": "Cijenjena ponuda na GAEB X83 popisu radova, s njegovim brojevima stavki i strukturom.",
       "gaebBidderTitle": "Ponuditelj GAEB ponude",
       "gaebBidderIntro": "GAEB ponuda navodi tvrtku koja je podnosi. Ti se podaci spremaju zajedno s podacima vaše tvrtke.",
-      "gaebPostalCode": "Poštanski broj",
-      "gaebCity": "Grad",
       "gaebExport": "Izvezi ponudu",
       "gaebBidderCheck": "Ponuda se podnosi u ime:",
       "gaebBidderChange": "Promijeni",
@@ -1154,7 +1109,6 @@
       "ifcxSchemaConflict": "Ova datoteka navodi dvije verzije sheme: {{used}} i {{other}}. Calc koristi {{used}}.",
       "commandFailed": "Nije uspjelo: {{why}}",
       "ifcxSchemaNewer": "Ova datoteka koristi noviju verziju sheme od ove verzije Calca. Možda nećete vidjeti sav sadržaj.",
-      "noImporter": "Nije pronađen uvoznik za .{{extension}} datoteke",
       "openFailed": "Datoteku nije moguće otvoriti: {{error}}",
       "reading": "Učitavanje {{name}}…",
       "ifcxNoEstimate": "U ovoj datoteci još nema troškovnika. Ono što izradite sprema se u nju, a sve što je već u datoteci ostaje.",
@@ -1164,13 +1118,9 @@
       "ifcxMerged": "Netko drugi također je promijenio {{name}}. Njegove i vaše promjene su spremljene; ponovno otvorite datoteku da vidite njegove.",
       "ifcxMergedShown": "Netko drugi također je promijenio {{name}}. Njegove i vaše promjene su spremljene, a njegove sada vidite na zaslonu."
     },
-    "summary": {
-      "siteCosts": "Troškovi gradilišta",
-      "overheads": "Opći troškovi",
-      "profitRisk": "Dobit i rizik"
-    },
     "defaults": {
       "subcontractOverhead": "Opći troškovi na podizvođenje:",
+      "siteCosts": "Troškovi gradilišta:",
       "generalOverhead": "Opći troškovi poslovanja:",
       "guarantees": "Jamstva:",
       "preparation": "Priprema rada i vođenje projekta",
@@ -1367,6 +1317,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Pomoćnik uz troškovnik: odgovara na pitanja i predlaže stavke koje najprije provjerite. U aplikaciji za računalo možete povezati vlastiti AI model.",
       "builtin-bc3-importer": "Uvoz španjolskih FIEBDC-3 troškovnika i cjenika (.bc3): poglavlja, stavke s mjerenjima te sastavi rada, opreme i materijala.",
       "builtin-onlv-importer": "Uvoz austrijskih ÖNORM A 2063 popisa radova (.onlv), uključujući skupine, stavke, količine i cijene rada/ostalo, te kataloga standardnih tekstova (.onlb).",
       "builtin-bascalc-importer": "Uvoz troškovnika iz BasCalc/BasData Excel datoteka (.xls, .xlsx), uključujući izravne troškove, dodatke i podatke o tvrtki.",
@@ -1427,6 +1378,7 @@
       "unit": "Jedinica mjere"
     },
     "extensionNames": {
+      "builtin-assistant": "Upit i troškovnik",
       "builtin-inschrijfstaat-importer": "Uvoznik RAW ponudbenih troškovnika"
     },
     "shell": {
@@ -1677,9 +1629,6 @@
       "source": "Izvor",
       "difference": "Razlika"
     }
-  },
-  "shell": {
-    "review": "Centar za provjeru"
   },
   "structureTree": {
     "chapters": "Poglavlja",

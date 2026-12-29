@@ -179,5 +179,16 @@
     "noLines": "Deze post heeft geen regels of prijs om te bewaren.",
     "notStored": "Niet bewaard: deze browser kan het recept niet opslaan.",
     "replaces": "Je hebt al een recept met deze naam. Opslaan vervangt het."
+  },
+  "resourcePrices": {
+    "filter": "Filter op code of omschrijving",
+    "lines": "Regels",
+    "totalQuantity": "Totale hoeveelheid",
+    "newPrice": "Nieuwe prijs",
+    "changing": "Regels die veranderen: {{n}}",
+    "variants": "Alleen de regels van de gekozen variant veranderen. Regels die andere varianten ook gebruiken, veranderen daar mee.",
+    "skipped": "Regels gewijzigd: {{changed}}. Blijven staan, omdat ze veranderden terwijl dit venster open was: {{skipped}}.",
+    "allPrices": "Alle prijzen",
+    "wages": "Ook uurlonen"
   }
 }

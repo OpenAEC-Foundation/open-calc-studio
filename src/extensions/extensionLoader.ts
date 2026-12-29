@@ -110,6 +110,9 @@ function executeExtensionCode(mainCode: string): ExtensionPlugin {
   return plugin as ExtensionPlugin;
 }
 
+/** Prompt & Estimate (#307): off by default, and the only built-in extension that remembers its switch. */
+export const ASSISTANT_EXTENSION_ID = 'builtin-assistant';
+
 /**
  * Enable an extension by loading and running its code.
  */
@@ -121,6 +124,7 @@ export async function enableExtension(id: string): Promise<void> {
   // 'enabled' zetten — de DB-route hieronder zou met "not found in storage"
   // falen en de toggle permanent op error zetten.
   if (id.startsWith('builtin-')) {
+    if (id === ASSISTANT_EXTENSION_ID) store.updateSettings({ assistantEnabled: true });
     store.setExtensionStatus(id, 'enabled');
     return;
   }
@@ -171,6 +175,11 @@ export async function disableExtension(id: string): Promise<void> {
   }
 
   useAppStore.getState().setExtensionStatus(id, 'disabled');
+  // The only built-in extension whose choice is kept: it lives in the settings.
+  if (id === ASSISTANT_EXTENSION_ID) {
+    useAppStore.getState().updateSettings({ assistantEnabled: false });
+    return;
+  }
 
   // Persist disabled state
   const stored = await getExtensionFromDb(id);

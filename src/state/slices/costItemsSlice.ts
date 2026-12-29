@@ -126,7 +126,7 @@ export interface CostItemsSlice {
    * factor — bv. 1.10 voor +10%. Staart-percentages blijven ongemoeid; de
    * totalen worden herrekend.
    */
-  scaleAllPrices: (factor: number) => void;
+  scaleAllPrices: (factor: number, scope?: ScaleScope) => void;
   recalculate: () => void;
   /**
    * Proportionally rescale `normQuantity` of all `regel` items with the given
@@ -330,6 +330,47 @@ function applyFieldUpdate(item: any, field: string, value: ItemFieldValue, s: an
 
 export interface ItemPatch { id: string; field: string; value: ItemFieldValue }
 
+/** Wat `scaledPrices` overslaat. Lijsten, geen Sets: zo blijft de actie als JSON aan te roepen (desktopActions.json). */
+export interface ScaleScope {
+  /** Alleen deze rijen; de tarieven van de groepen gelden altijd voor de hele begroting. */
+  rowIds: readonly string[];
+  /** Van deze rijen blijft de prijs staan; alleen het loon schaalt mee. */
+  keepPriceOf: readonly string[];
+  /** Uurlonen en tarieven blijven staan. */
+  keepWages: boolean;
+}
+
+/** Alle prijzen en uurlonen maal `factor`; percentages blijven. Alleen rekenen, de store verandert niet. */
+export function scaledPrices(
+  { items, schedule }: { items: CostItem[]; schedule: CostSchedule }, factor: number, scope?: ScaleScope,
+): { items: CostItem[]; tarieven: ReturnType<typeof effectiveTarieven> } {
+  const schaal = (v: number | null): number | null => (v == null ? null : v * factor);
+  // Arbeid op een regel met tariefgroep wordt bij elke bewerking opnieuw
+  // norm ÷ capaciteit × tarief. Alleen laborPrice schalen werd dus bij de
+  // volgende bewerking teruggedraaid: schaal de tarieven mee (knownbug 8).
+  // Ook zonder eigen tarieven (nieuwe begroting) rekent elke bewerking met de
+  // standaardtarieven, dus die worden dan geschaald en vastgelegd. Op centen.
+  const wages = !scope?.keepWages;
+  const inScope = scope && new Set(scope.rowIds);
+  const keepPriceOf = new Set(scope?.keepPriceOf);
+  const tarieven = Object.fromEntries(
+    Object.entries(effectiveTarieven(schedule)).map(([k, v]) => [k, wages ? Math.round(v * factor * 100) / 100 : v]),
+  ) as ReturnType<typeof effectiveTarieven>;
+  return { tarieven, items: recalculateItems(items.map((item) => {
+    if (item.rowType.startsWith('staart_')) return item; // percentages, geen prijzen
+    if (inScope && !inScope.has(item.id)) return item;
+    if (item.normUnitPrice == null && item.materialPrice == null && item.laborPrice == null && item.labourRate == null) return item;
+    return {
+      ...item,
+      ...(keepPriceOf.has(item.id) ? {} : { normUnitPrice: schaal(item.normUnitPrice), materialPrice: schaal(item.materialPrice) }),
+      ...(wages ? { laborPrice: schaal(item.laborPrice) } : {}),
+      // Een eigen uurloon schaalt mee, op centen zoals de tarieven;
+      // anders draait de volgende herberekening het loon terug.
+      ...(wages && item.labourRate != null ? { labourRate: Math.round(item.labourRate * factor * 100) / 100 } : {}),
+    };
+  }), tarieven, schedule?.priceRounding, schedule?.measurementDecimals) };
+}
+
 /**
  * De rijen na deze wijzigingen, in één keer doorgerekend; `null` als geen rij veranderde.
  * De store en de opdrachten (src/commands) wijzigen rijen zo volgens dezelfde regels.
@@ -365,6 +406,66 @@ export function patchedItems(
     s.schedule?.priceRounding,
     s.schedule?.measurementDecimals,
   ), null, historyUser, historyNow, (item) => postHasReferences(item) && !edited.has(item.id));
+}
+
+/**
+ * De rijen met deze meetregels op een post, doorgerekend; `null` als de rij geen post is.
+ * Zonder store, zodat de rekendienst dezelfde regels volgt (#273).
+ */
+export function itemsWithMeasurementLines(
+  s: { items: CostItem[]; schedule: CostSchedule }, id: string, lines: MeasurementLine[] | null, columns?: MeasurementColumn[],
+): CostItem[] | null {
+  const post = s.items.find((i) => i.id === id);
+  if (!post || (post.rowType !== 'begrotingspost' && post.rowType !== 'bewakingspost')) return null;
+  // Vakken met een verwijzing (#45) meteen doorrekenen, zodat de hoeveelheid,
+  // de historie en de middelen de goede waarde krijgen.
+  const decimals = measurementDecimalsOf(s.schedule);
+  // Nieuwe eigen kolommen eerst op de post: verwijzingen ernaar rekenen dan mee.
+  const withColumns = (item: CostItem): CostItem => {
+    if (columns === undefined) return item;
+    if (columns.length > 0) return { ...item, measurementColumns: columns };
+    const { measurementColumns: _gone, ...rest } = item;
+    return rest;
+  };
+  const itemsForRefs = columns === undefined ? s.items : s.items.map((i) => (i.id === id ? withColumns(i) : i));
+  if (lines?.length) lines = resolveLinesForPost(itemsForRefs, id, lines, decimals);
+  if (!lines || lines.length === 0) {
+    return s.items.map((item) => {
+      if (item.id !== id) return item;
+      const { measurementLines: _dropped, measurementColumns: _columns, ...rest } = item;
+      return rest;
+    });
+  }
+  const newLines = lines;
+  const historyUser = getCachedOsUsername();
+  const historyNow = Date.now();
+  const oldQty = post.quantity;
+  const newQty = measurementSum(newLines, decimals);
+  const changed = !sameQuantity(oldQty, newQty);
+  // Middelen volgen alleen een echt aantal: vanaf leeg of 0 zou elk middel
+  // met aantal 0 of leeg (bv. een 0%-regel uit BC3) ineens meetellen.
+  // Een post met vaste verhoudingen (#233): die regels zet de herberekening, de andere staan vast.
+  // Alleen de eigen prijs met indirecte kosten volgt ook dan (followItemQuantity).
+  const scaleResources = changed && oldQty != null && oldQty !== 0 && !perUnitPostIds(s.items).has(id);
+  return withReferenceHistory(s.items, recalculateItems(
+    followItemQuantity(s.items, s.items.map((item): CostItem => {
+      if (item.id === id) {
+        const updated: CostItem = { ...withColumns(item), measurementLines: newLines, quantity: newQty, excelLink: null, quantityLink: null, quantityOrigin: undefined };
+        if (changed) updated.history = appendHistory(item, 'quantity', item.quantity, newQty, historyUser, historyNow);
+        return updated;
+      }
+      // Middelen die het aantal van de post volgden, volgen het nieuwe.
+      // Dat is dezelfde afspraak als bij de BC3-export: een regel met het
+      // aantal van de post geldt per eenheid van de post (rendement).
+      if (scaleResources && item.parentId === id && item.rowType === 'regel' && sameQuantity(item.quantity, oldQty)) {
+        return { ...item, quantity: newQty };
+      }
+      return item;
+    }), new Set([id])),
+    effectiveTarieven(s.schedule),
+    s.schedule?.priceRounding,
+    s.schedule?.measurementDecimals,
+  ), id, historyUser, historyNow);
 }
 
 // De rijenlijst wordt per wijziging tientallen keren gevraagd (lint, paneel,
@@ -690,64 +791,9 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
   },
 
   setMeasurementLines: (id, lines, columns) => {
-    const state = get() as any;
-    const post = state.items.find((i: CostItem) => i.id === id) as CostItem | undefined;
-    if (!post || (post.rowType !== 'begrotingspost' && post.rowType !== 'bewakingspost')) return;
-    // Vakken met een verwijzing (#45) meteen doorrekenen, zodat de hoeveelheid,
-    // de historie en de middelen de goede waarde krijgen.
-    const decimals = measurementDecimalsOf(state.schedule);
-    // Nieuwe eigen kolommen eerst op de post: verwijzingen ernaar rekenen dan mee.
-    const withColumns = (item: CostItem): CostItem => {
-      if (columns === undefined) return item;
-      if (columns.length > 0) return { ...item, measurementColumns: columns };
-      const { measurementColumns: _gone, ...rest } = item;
-      return rest;
-    };
-    const itemsForRefs = columns === undefined ? state.items : state.items.map((i: CostItem) => (i.id === id ? withColumns(i) : i));
-    if (lines?.length) lines = resolveLinesForPost(itemsForRefs, id, lines, decimals);
-    const historyUser = getCachedOsUsername();
-    const historyNow = Date.now();
-    if (!lines || lines.length === 0) {
-      set((s: any) => ({
-        items: s.items.map((item: CostItem) => {
-          if (item.id !== id) return item;
-          const { measurementLines: _dropped, measurementColumns: _columns, ...rest } = item;
-          return rest;
-        }),
-      }));
-      markModified();
-      return;
-    }
-    const oldQty = post.quantity;
-    const newQty = measurementSum(lines, decimals);
-    const changed = !sameQuantity(oldQty, newQty);
-    // Middelen volgen alleen een echt aantal: vanaf leeg of 0 zou elk middel
-    // met aantal 0 of leeg (bv. een 0%-regel uit BC3) ineens meetellen.
-    // Een post met vaste verhoudingen (#233): die regels zet de herberekening, de andere staan vast.
-    // Alleen de eigen prijs met indirecte kosten volgt ook dan (followItemQuantity).
-    const scaleResources = changed && oldQty != null && oldQty !== 0 && !perUnitPostIds(state.items).has(id);
-    const edited = new Set([id]);
-    set((s: any) => ({
-      items: withReferenceHistory(s.items, recalculateItems(
-        followItemQuantity(s.items, s.items.map((item: any) => {
-          if (item.id === id) {
-            const updated = { ...withColumns(item), measurementLines: lines, quantity: newQty, excelLink: null, quantityLink: null, quantityOrigin: undefined };
-            if (changed) updated.history = appendHistory(item, 'quantity', item.quantity, newQty, historyUser, historyNow);
-            return updated;
-          }
-          // Middelen die het aantal van de post volgden, volgen het nieuwe.
-          // Dat is dezelfde afspraak als bij de BC3-export: een regel met het
-          // aantal van de post geldt per eenheid van de post (rendement).
-          if (scaleResources && item.parentId === id && item.rowType === 'regel' && sameQuantity(item.quantity, oldQty)) {
-            return { ...item, quantity: newQty };
-          }
-          return item;
-        }), edited),
-        effectiveTarieven(s.schedule),
-        s.schedule?.priceRounding,
-        s.schedule?.measurementDecimals,
-      ), id, historyUser, historyNow),
-    }));
+    const items = itemsWithMeasurementLines(get() as any, id, lines, columns);
+    if (!items) return;
+    set({ items });
     markModified();
   },
 
@@ -1114,39 +1160,11 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     keepSelectionAfterFold();
   },
 
-  scaleAllPrices: (factor) => {
+  scaleAllPrices: (factor, scope) => {
     const state = get() as any;
     if (!Number.isFinite(factor) || factor <= 0) return;
-    const schaal = (v: number | null): number | null => (v == null ? null : v * factor);
-    // Arbeid op een regel met tariefgroep wordt bij elke bewerking opnieuw
-    // norm ÷ capaciteit × tarief. Alleen laborPrice schalen werd dus bij de
-    // volgende bewerking teruggedraaid: schaal de tarieven mee (knownbug 8).
-    // Ook zonder eigen tarieven (nieuwe begroting) rekent elke bewerking met de
-    // standaardtarieven, dus die worden dan geschaald en vastgelegd. Op centen.
-    const tarieven = Object.fromEntries(
-      Object.entries(effectiveTarieven(state.schedule)).map(([k, v]) => [k, Math.round(v * factor * 100) / 100]),
-    );
-    set({
-      ...(state.schedule ? { schedule: { ...state.schedule, tarieven } } : {}),
-      items: recalculateItems(
-        state.items.map((item: CostItem) => {
-          if (item.rowType.startsWith('staart_')) return item; // percentages, geen prijzen
-          if (item.normUnitPrice == null && item.materialPrice == null && item.laborPrice == null && item.labourRate == null) return item;
-          return {
-            ...item,
-            normUnitPrice: schaal(item.normUnitPrice),
-            materialPrice: schaal(item.materialPrice),
-            laborPrice: schaal(item.laborPrice),
-            // Een eigen uurloon schaalt mee, op centen zoals de tarieven;
-            // anders draait de volgende herberekening het loon terug.
-            ...(item.labourRate != null ? { labourRate: Math.round(item.labourRate * factor * 100) / 100 } : {}),
-          };
-        }),
-        tarieven,
-        state.schedule?.priceRounding,
-        state.schedule?.measurementDecimals,
-      ),
-    });
+    const { items, tarieven } = scaledPrices(state, factor, scope);
+    set({ ...(state.schedule ? { schedule: { ...state.schedule, tarieven } } : {}), items });
     markModified();
   },
 

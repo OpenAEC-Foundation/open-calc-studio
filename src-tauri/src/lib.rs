@@ -1,4 +1,5 @@
 pub mod accounts;
+pub mod ai_model;
 pub mod api;
 pub mod local_key;
 pub mod reports;
@@ -226,7 +227,6 @@ pub fn run_return() -> Result<i32, tauri::Error> {
         reports::generate_ibis_report,
         reports::generate_ibis_preview,
         reports::generate_offerte_pdf,
-        reports::generate_offerte_preview,
         wpcalc_export::export_wpcalc,
         open_new_window,
         get_os_username,
@@ -237,7 +237,10 @@ pub fn run_return() -> Result<i32, tauri::Error> {
         accounts::accounts_sign_out,
         accounts::accounts_fetch,
         accounts::accounts_upload_file,
-        accounts::accounts_download_file
+        accounts::accounts_download_file,
+        ai_model::ai_model_ask,
+        ai_model::ai_model_has_key,
+        ai_model::ai_model_set_key
     ])
     .setup(move |app| {
       let key = started.clone();

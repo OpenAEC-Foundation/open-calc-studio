@@ -23,7 +23,7 @@ import { parseLocalIsoDate } from '@/utils/localDate';
 
 import { reportSignaturesOf, type ProjectDocumentView } from './projectDocumentViews';
 
-export { PROJECT_DOCUMENT_VIEWS, isProjectDocumentView, countryHasProjectDocuments, DEFAULT_REPORT_SIGNATURES, reportSignaturesOf, type ProjectDocumentView } from './projectDocumentViews';
+export { isProjectDocumentView, type ProjectDocumentView } from './projectDocumentViews';
 
 export interface ProjectDocumentColumn {
   key: string;

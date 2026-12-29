@@ -1,7 +1,10 @@
 import type { StateCreator } from 'zustand';
 import type { Branch, CostItem, ExecutionData } from '@/types/costModel';
+import type { PdfMeasurementStep } from '@/types/pdfWorkspace';
 import { effectiveTarieven } from '@/services/calculation/calculator';
+import type { MarkupMirror } from '@/services/project/countryMarkups';
 import { activeLibrariesOf, priceCountryOf } from '@/services/pricing/priceLibraries';
+import { swapPdfMeasurement } from '@/services/pdf/pdfWorkspace';
 
 interface HistoryEntry {
   /**
@@ -27,6 +30,8 @@ interface HistoryEntry {
   priceLibraries?: string[];
   /** Projectland vóór deze stap ('' = geen land); alleen gezet als de stap het land wijzigt (issue #115). */
   country?: string;
+  /** De drie opslagvelden van het schema vóór deze stap; alleen gezet als de stap de opslagen van een ander land zet. */
+  markups?: MarkupMirror;
   /**
    * Decimalen van de afmetingenstaat vóór deze stap; alleen gezet als de stap
    * ze wijzigt (#139). `null` = geen instelling (de standaard 3).
@@ -42,9 +47,16 @@ interface HistoryEntry {
   branchesEnabled?: boolean;
   /** Gekozen variant vóór deze stap; alleen gezet als de stap varianten wijzigt (#236). `null` = geen keuze, alles samen. */
   activeBranchId?: string | null;
+  /**
+   * Eén meting op een PDF-tekening vóór deze stap; alleen gezet als de stap die
+   * meting maakt, wijzigt of verwijdert (#293). Alleen die meting, zodat een
+   * tekening of meting van later blijft staan.
+   * @internal
+   */
+  pdfMeasurement?: PdfMeasurementStep;
 }
 
-type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'measurementDecimals' | 'branches' | 'branchesEnabled' | 'activeBranchId' | 'execution'>;
+type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'markups' | 'measurementDecimals' | 'branches' | 'branchesEnabled' | 'activeBranchId' | 'execution' | 'pdfMeasurement'>;
 
 /**
  * Zet valuta en land van de prijsbibliotheek terug en geeft de huidige terug
@@ -53,6 +65,11 @@ type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibr
 function swapScheduleExtra(state: any, entry: HistoryEntry): ScheduleExtra {
   const back: ScheduleExtra = {};
   const restore: ScheduleExtra = {};
+  const markups = entry.markups ?? {};
+  if (entry.markups) {
+    const { uitvoeringskosten, algemeneKosten, winstRisico } = state.schedule;
+    back.markups = { uitvoeringskosten, algemeneKosten, winstRisico };
+  }
   if (entry.currency !== undefined) { back.currency = state.schedule?.currency; restore.currency = entry.currency; }
   if (entry.priceCountry !== undefined) { back.priceCountry = priceCountryOf(state.schedule); restore.priceCountry = entry.priceCountry; }
   if (entry.priceLibraries !== undefined) { back.priceLibraries = activeLibrariesOf(state.schedule); restore.priceLibraries = [...entry.priceLibraries]; }
@@ -83,7 +100,11 @@ function swapScheduleExtra(state: any, entry: HistoryEntry): ScheduleExtra {
   // '' in de stap = geen land; in het schema staat dan niets.
   const country = entry.country !== undefined ? { country: entry.country || undefined } : {};
   if (entry.country !== undefined) back.country = typeof state.schedule?.country === 'string' ? state.schedule.country : '';
-  if (Object.keys(restore).length > 0 || entry.country !== undefined) state.setSchedule?.({ ...restore, ...execution, ...country });
+  const drawings = entry.pdfMeasurement ? swapPdfMeasurement(state.schedule?.pdfWorkspace, entry.pdfMeasurement) : null;
+  if (entry.pdfMeasurement) back.pdfMeasurement = drawings?.back ?? entry.pdfMeasurement;
+  if (Object.keys(restore).length > 0 || entry.country !== undefined || entry.markups || drawings) {
+    state.setSchedule?.({ ...restore, ...execution, ...country, ...markups, ...(drawings ? { pdfWorkspace: drawings.workspace } : {}) });
+  }
   return back;
 }
 
@@ -94,11 +115,13 @@ function definedExtra(extra: ScheduleExtra | undefined): ScheduleExtra {
   if (extra?.priceCountry !== undefined) out.priceCountry = extra.priceCountry;
   if (extra?.priceLibraries !== undefined) out.priceLibraries = [...extra.priceLibraries];
   if (extra?.country !== undefined) out.country = extra.country;
+  if (extra?.markups !== undefined) out.markups = { ...extra.markups };
   if (extra?.measurementDecimals !== undefined) out.measurementDecimals = extra.measurementDecimals;
   if (extra?.execution !== undefined) out.execution = extra.execution;
   if (extra?.branches !== undefined) out.branches = extra.branches ? [...extra.branches] : null;
   if (extra?.branchesEnabled !== undefined) out.branchesEnabled = extra.branchesEnabled;
   if (extra?.activeBranchId !== undefined) out.activeBranchId = extra.activeBranchId;
+  if (extra?.pdfMeasurement !== undefined) out.pdfMeasurement = extra.pdfMeasurement;
   return out;
 }
 
