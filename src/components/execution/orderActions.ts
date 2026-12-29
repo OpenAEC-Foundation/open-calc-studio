@@ -127,6 +127,30 @@ export function extraPostIn(chapterId: string, order?: VariationOrder): string {
   return postId;
 }
 
+/**
+ * A chapter of its own for an order, at the end of the estimate, with a first
+ * post in it. `data` holds the contract that the order comes on top of. One
+ * step to undo. Gives the id of the post.
+ */
+export function chapterForOrder(order: VariationOrder, data: ExecutionData): string {
+  const state = useAppStore.getState();
+  state.pushHistory(state.items, uiText('shell.execution', 'Execution'), undefined, { execution: state.schedule.execution ?? null });
+  const name = order.description.trim() || i18next.t('execution.moreWork');
+  const chapterId = state.addChapter(null, state.items.filter(item => item.parentId === null && item.rowType === 'chapter').pop()?.id);
+  const postId = state.addItem(chapterId);
+  state.updateItems([
+    { id: chapterId, field: 'code', value: order.number.trim() },
+    { id: chapterId, field: 'description', value: name },
+    { id: postId, field: 'description', value: name },
+  ]);
+  // Agreed already: that amount stands, and the estimate shows what it is made of. Otherwise the work sets the amount.
+  const { amount, worth: _worth, prices: _prices, extraOf: _of, extraQuantity: _extra, ...open } = order;
+  const rest = order.approvedOn && amount !== undefined ? { ...open, amount } : open;
+  state.setSchedule({ execution: setVariations(data, (data.variations ?? []).map(other => (other.id === order.id ? { ...rest, description: name, chapterId } : other))) });
+  state.updateDocument(state.activeDocumentId, { isModified: true });
+  return postId;
+}
+
 /** Extra work becomes a line like any other: the order goes, and the work is part of what the contract sum pays for. */
 export function makeContractWork(itemId: string) {
   const data = storedExecution();

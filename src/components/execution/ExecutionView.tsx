@@ -20,11 +20,10 @@ import { confirmThen } from '@/utils/confirmDialog';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
 import type { ExecutionData, ExecutionTerm, MeasurementLine, VariationOrder } from '@/types/costModel';
-import { uiText } from '@/i18n/uiText';
 import { FIRST_DAY, LAST_DAY, unfinishedDate } from './dateInput';
 import { historyKey, isSaveKey, moveInColumn, onChoiceKeys, stepHistory } from './entryKeys';
 import { MilestoneRows } from './MilestoneRows';
-import { commitExecution, storedExecution } from './orderActions';
+import { chapterForOrder, commitExecution, storedExecution } from './orderActions';
 import { TermPanel } from './TermPanel';
 import { ChapterName, Chevron, levelShare, percentText, PostName, Remaining, TermsTable } from './TermsTable';
 import { parseAmount } from './parseAmount';
@@ -596,22 +595,7 @@ export const ExecutionView: React.FC = () => {
     // Dropped work that is gone has no place there, and a term that can no longer change makes none.
     if (frozen || isLessWork(order)) return;
     const kept = storedExecution();
-    const data = kept.baseline ? kept : layContract(kept, items, todaySum, estimated, localIsoDate());
-    state.pushHistory(state.items, uiText('shell.execution', 'Execution'), undefined, { execution: state.schedule.execution ?? null });
-    const name = order.description.trim() || t('execution.moreWork');
-    const chapterId = state.addChapter(null, state.items.filter(item => item.parentId === null && item.rowType === 'chapter').pop()?.id);
-    const postId = state.addItem(chapterId);
-    state.updateItems([
-      { id: chapterId, field: 'code', value: order.number.trim() },
-      { id: chapterId, field: 'description', value: name },
-      { id: postId, field: 'description', value: name },
-    ]);
-    // Agreed already: that amount stands, and the estimate shows what it is made of. Otherwise the work sets the amount.
-    const { amount, worth: _worth, prices: _prices, extraOf: _of, extraQuantity: _extra, ...open } = order;
-    const rest = order.approvedOn && amount !== undefined ? { ...open, amount } : open;
-    state.setSchedule({ execution: setVariations(data, (data.variations ?? []).map(other => (other.id === order.id ? { ...rest, description: name, chapterId } : other))) });
-    state.updateDocument(state.activeDocumentId, { isModified: true });
-    state.revealItem(postId);
+    state.revealItem(chapterForOrder(order, kept.baseline ? kept : layContract(kept, items, todaySum, estimated, localIsoDate())));
   };
   const deleteTerm = () => {
     if (!term) return;
