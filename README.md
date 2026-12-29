@@ -58,6 +58,18 @@ using public sample data. [Screenshot sources](docs/screenshots/2026.45.0/README
 5. Save the project; a new one becomes an `.ifcx` file. In a standalone browser, saving downloads a copy;
    a hosted session saves through its site's storage contract.
 
+## Preparing 2026.53.0
+
+Preview quantity updates from Excel, measure DXF drawings, count items on PDFs
+and track progress by payment period. New estimates default to `.ifcx`.
+**Check VAT after importing tax-inclusive prices** to avoid counting tax twice.
+Read the [candidate notes](docs/release-notes/v2026.53.0.md) before testing.
+
+## New in 2026.52.1
+
+The AppImage uses the system display libraries to fix a blank window with
+recent Linux graphics drivers. [Linux fix](docs/release-notes/v2026.52.1.md).
+
 ## New in 2026.52.0
 
 Five tutorials in Help show how to make an estimate, measure, use the price
@@ -102,22 +114,21 @@ Actual browser UI, 15 December 2026.
 rate-group lines. Existing estimates with capacity other than 1 may show lower
 labour totals. [Calculation changes](docs/release-notes/v2026.46.0.md).
 
-The signed **2026.52.0** release is available for all three desktop platforms:
+The signed **2026.52.1** release is available for all three desktop platforms:
 
 | Platform | Packages | Verification |
 | --- | --- | --- |
-| Windows x64 | [EXE](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.0/Open.Calc.Studio_2026.52.0_x64-setup.exe), [MSI](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.0/Open.Calc.Studio_2026.52.0_x64_en-US.msi) | Authenticode; installed app, uninstaller and native DLL checked in CI |
-| macOS Intel + Apple Silicon | [Universal DMG](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.0/Open.Calc.Studio_2026.52.0_universal.dmg) | Developer ID, Apple notarization, Gatekeeper and stapled ticket |
-| Linux x64 | [AppImage](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.0/Open.Calc.Studio_2026.52.0_amd64.AppImage), [DEB](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.0/Open.Calc.Studio_2026.52.0_amd64.deb), [RPM](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.0/Open.Calc.Studio-2026.52.0-1.x86_64.rpm) | Detached OpenPGP signatures and the public key accompany the packages |
+| Windows x64 | [EXE](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.1/Open.Calc.Studio_2026.52.1_x64-setup.exe), [MSI](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.1/Open.Calc.Studio_2026.52.1_x64_en-US.msi) | Authenticode; installed app, uninstaller and native DLL checked in CI |
+| macOS Intel + Apple Silicon | [Universal DMG](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.1/Open.Calc.Studio_2026.52.1_universal.dmg) | Developer ID, Apple notarization, Gatekeeper and stapled ticket |
+| Linux x64 | [AppImage](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.1/Open.Calc.Studio_2026.52.1_amd64.AppImage), [DEB](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.1/Open.Calc.Studio_2026.52.1_amd64.deb), [RPM](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/download/v2026.52.1/Open.Calc.Studio-2026.52.1-1.x86_64.rpm) | Detached OpenPGP signatures and the public key accompany the packages |
 
-The [release page](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/tag/v2026.52.0)
+The [release page](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/tag/v2026.52.1)
 also includes checksums, updater signatures/manifest, the signed Windows DLL
 archive, and SDK, hosted-web and headless-API packages. Snap and updater
-metadata carry separate checksum files. The **Snap Store still has 2026.51.0**:
-this release has not been published there yet ([#109](https://github.com/OpenAEC-Foundation/open-calc-studio/issues/109)); the 2026.52.0 Snap archive is available on GitHub.
+metadata carry separate checksum files. The [Snap Store](https://snapcraft.io/open-calc-studio) also offers 2026.52.1 for amd64.
 The project remains in public testing.
 
-[Signature verification](docs/desktop-builds.md) · [macOS startup help](docs/macos-startup.md) · [Release notes](docs/release-notes/v2026.52.0.md)
+[Signature verification](docs/desktop-builds.md) · [macOS startup help](docs/macos-startup.md) · [Release notes](docs/release-notes/v2026.52.1.md)
 
 ## Run from source
 
@@ -169,23 +180,23 @@ an explanation of transferring planning data. See [release notes](docs/release-n
 
 ## Versions and delivery status
 
-The published release is **2026.52.0**, using `year.ISOweek.patch`.
+The published release is **2026.52.1**, using `year.ISOweek.patch`.
 [Published releases and installers](https://github.com/OpenAEC-Foundation/open-calc-studio/releases/latest)
 are listed separately from source changes. Product packages, Cargo and MCP
-share the version; MSI uses `26.52.0` to fit the Windows major-version limit.
+share the version. The published MSI uses `26.52.1` to fit the Windows major-version limit.
 The `.ifcCalc` **file format is 2.4.0**, with its own compatibility policy.
 
 Release CI runs the frontend and platform tests, builds the SDK and hosted/API
 archives, and verifies signed installers for Windows, macOS and Linux before
 creating a draft release. Publication follows review of those results.
-The release passed 4,026 frontend tests, six platform-isolation tests and native
+Version 2026.52.0 passed 4,026 frontend tests, six platform-isolation tests and native
 checks on all three OSes. [Verified artifacts and remaining blockers](docs/release-verification/2026.52.0.md).
 An SDK release archive does not assert publication to the npm registry.
 
 Real Android/iPhone acceptance, clean-machine installation and AWS deployment
 remain open. Standalone production account sign-in requires a registered account
 configuration. The DynLex work is a small research prototype, not a rewrite.
-[Release notes](docs/release-notes/v2026.52.0.md) · [Issue acceptance matrix](docs/issue-readiness.md).
+[Release notes](docs/release-notes/v2026.52.1.md) · [Issue acceptance matrix](docs/issue-readiness.md).
 
 | Distribution | Interface and boundary | Documentation |
 | --- | --- | --- |
@@ -238,7 +249,7 @@ npm run test:server
 
 Use `npm run pack:lib` for the npm archive. Use `npm run build:server` for a standalone Node.js service; it refuses to start without configured key digests. Web, SDK, API and native distributions include notices and build metadata. [Library integration](docs/library-integration.md) explains independent instances and compatibility. [File format](docs/ifccalc-formaat.md) and [model/API reference](docs/API.md) describe the data boundary.
 
-Prepare a calendar version with `node scripts/version.mjs next` or `node scripts/version.mjs set 2026.52.0`. The **Prepare calendar release** GitHub workflow creates a version PR. Release CI checks `v<version>` against all packages, runs mandatory type/tests, builds platform/API/embed artifacts and requires verified desktop signing. It publishes a draft release on successful tagged builds. It does not deploy AWS.
+Prepare a calendar version with `node scripts/version.mjs next` or `node scripts/version.mjs set 2026.53.0`. The **Prepare calendar release** GitHub workflow creates a version PR. Before tagging, run `node scripts/check-ifcx-schema.mjs --strict` and resolve any differences with the published shared schema. Release CI checks `v<version>` against all packages, runs mandatory type/tests, builds platform/API/embed artifacts and requires verified desktop signing. It publishes a draft release on successful tagged builds. It does not deploy AWS.
 
 ## Docker
 

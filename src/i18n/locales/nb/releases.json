@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Utførelse · Mengder fra Excel og måling på tegninger",
     "v0.13.0": "Østerriksk ÖNORM A 2063 (.onlv/.onlb) + BC3-rundtur bevist",
     "v0.12.1": "Tall og datoer i PDF-rapporter følger rapportspråket",
     "v0.12.0": "Rapporter og enheter på ditt eget språk",
@@ -27,6 +28,11 @@
     "v2026.52.0": "Øvelser, kostnadsoppskrifter og komplette IFCX-filer"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Ny visning «Utførelse»: fremdrift per betalingsperiode, tilleggs- og fradragsarbeid og avdragsoppgjør. Ny rapport «Bestillingsliste»: materialer per leverandør.",
+      "Se gjennom mengdeendringer fra Excel før du bruker dem. Tell objekter i PDF-filer og mål på DXF-tegninger.",
+      "Nye kalkyler lagres som standard i .ifcx. Kontroller merverdiavgiften etter import av priser inkludert avgift."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, det østerrikske utvekslingsformatet: importer mengdebeskrivelser (.onlv) som kalkyle og standard ytelsesbøker (.onlb, som LB-Hochbau og LB-Haustechnik fra BMWET) som katalog; eksporter som .onlv, gyldig mot de offisielle XML-skjemaene",
       "FIEBDC-3 (.bc3): rundturen på 22 filer er nå identisk felt for felt i 21; hver forskjell fra kildefilene er forklart i rapporten, med skjermbilder som bevis",

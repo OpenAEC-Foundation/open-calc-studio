@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Pelaksanaan · Kuantiti daripada Excel dan ukuran pada lukisan",
     "v0.13.0": "ÖNORM A 2063 Austria (.onlv/.onlb) + pusingan BC3 terbukti",
     "v0.12.1": "Nombor dan tarikh dalam laporan PDF mengikut bahasa laporan",
     "v0.12.0": "Laporan dan unit dalam bahasa anda sendiri",
@@ -27,6 +28,11 @@
     "v2026.52.0": "Latihan, resipi kos dan fail IFCX lengkap"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Paparan baharu \"Pelaksanaan\": kemajuan bagi setiap tempoh bayaran, kerja tambah dan kurang serta sijil bayaran. Laporan baharu \"Senarai pesanan\": bahan mengikut pembekal.",
+      "Semak perubahan kuantiti daripada Excel sebelum menerapkannya. Kira objek pada PDF dan ukur pada lukisan DXF.",
+      "Anggaran baharu disimpan dalam format .ifcx secara lalai. Semak cukai selepas mengimport harga termasuk cukai."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, format pertukaran Austria: import senarai kuantiti (.onlv) sebagai anggaran dan buku perkhidmatan standard (.onlb, seperti LB-Hochbau dan LB-Haustechnik daripada BMWET) sebagai katalog; eksport sebagai .onlv, sah terhadap skema XML rasmi",
       "FIEBDC-3 (.bc3): pusingan pada 22 fail kini serupa medan demi medan pada 21 daripadanya; setiap perbezaan dengan fail sumber dijelaskan dalam laporan, dengan tangkapan skrin sebagai bukti",

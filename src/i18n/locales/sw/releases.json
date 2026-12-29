@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Utekelezaji · Kiasi kutoka Excel na vipimo kwenye michoro",
     "v0.13.0": "ÖNORM A 2063 ya Austria (.onlv/.onlb) + safari ya kwenda na kurudi ya BC3 imethibitishwa",
     "v0.12.1": "Nambari na tarehe katika ripoti za PDF kwa lugha ya ripoti",
     "v0.12.0": "Ripoti na vipimo kwa lugha yako",
@@ -27,6 +28,11 @@
     "v2026.52.0": "Mazoezi, resipi za gharama na faili kamili za IFCX"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Mwonekano mpya \"Utekelezaji\": maendeleo kwa kila kipindi cha malipo, kazi za ziada na zilizoondolewa, na hati ya malipo. Ripoti mpya \"Orodha ya oda\": vifaa kwa kila msambazaji.",
+      "Kagua mabadiliko ya kiasi kutoka Excel kabla ya kuyatumia. Hesabu vitu kwenye PDF na upime kwenye michoro ya DXF.",
+      "Makadirio mapya huhifadhiwa kama .ifcx kwa chaguo-msingi. Kagua VAT baada ya kuingiza bei zinazojumuisha kodi."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, mfumo wa kubadilishana wa Austria: ingiza orodha za viwango (.onlv) kama makadirio na vitabu vya huduma vya kawaida (.onlb, kama LB-Hochbau na LB-Haustechnik kutoka BMWET) kama katalogi; hamisha kama .onlv, halali dhidi ya skima rasmi za XML",
       "FIEBDC-3 (.bc3): safari ya kwenda na kurudi kwenye faili 22 sasa inafanana sehemu kwa sehemu katika 21; kila tofauti na faili za asili imeelezwa katika ripoti, pamoja na picha za skrini kama ushahidi",

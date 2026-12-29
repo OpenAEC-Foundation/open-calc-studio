@@ -1,5 +1,6 @@
 {
   "names": {
+    "v2026.53.0": "Thi công · Khối lượng từ Excel và đo trên bản vẽ",
     "v0.13.0": "ÖNORM A 2063 của Áo (.onlv/.onlb) + vòng nhập-xuất BC3 đã được chứng minh",
     "v0.12.1": "Số và ngày trong báo cáo PDF theo ngôn ngữ báo cáo",
     "v0.12.0": "Báo cáo và đơn vị bằng ngôn ngữ của bạn",
@@ -27,6 +28,11 @@
     "v2026.52.0": "Bài tập, công thức chi phí và tệp IFCX đầy đủ"
   },
   "highlights": {
+    "v2026.53.0": [
+      "Chế độ xem mới \"Thi công\": tiến độ theo kỳ thanh toán, phát sinh tăng giảm và chứng chỉ thanh toán. Báo cáo mới \"Danh sách đặt hàng\": vật liệu theo nhà cung cấp.",
+      "Kiểm tra thay đổi khối lượng từ Excel trước khi áp dụng. Đếm đối tượng trong PDF và đo trên bản vẽ DXF.",
+      "Dự toán mới mặc định được lưu dưới dạng .ifcx. Kiểm tra thuế GTGT sau khi nhập giá đã bao gồm thuế."
+    ],
     "v0.13.0": [
       "ÖNORM A 2063, định dạng trao đổi của Áo: nhập bảng khối lượng (.onlv) làm dự toán và sổ dịch vụ tiêu chuẩn (.onlb, như LB-Hochbau và LB-Haustechnik của BMWET) làm danh mục; xuất ra .onlv, hợp lệ theo các lược đồ XML chính thức",
       "FIEBDC-3 (.bc3): vòng nhập-xuất trên 22 tệp nay giống hệt từng trường ở 21 tệp; mọi khác biệt so với tệp nguồn đều được giải thích trong báo cáo, kèm ảnh chụp màn hình làm bằng chứng",
