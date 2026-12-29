@@ -964,7 +964,6 @@
       "selectAll": "Markera alla ändringar",
       "priceQuantity": "Priset gäller per (antal)",
       "listType": "Vad innehåller den här listan?",
-      "listCurrency": "Prisernas valuta",
       "ownBadPrices": "Importerade utan pris, eftersom priset i filen inte är ett användbart tal ({{count}}): {{codes}}",
       "ownWithoutPrice": "Utan pris: {{count}}.",
       "ownUnitsKept": "Enheter behållna som i filen; priset gäller per den enheten: {{units}}.",

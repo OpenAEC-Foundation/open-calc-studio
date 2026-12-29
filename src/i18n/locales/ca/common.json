@@ -964,7 +964,6 @@
       "selectAll": "Selecciona tots els canvis",
       "priceQuantity": "Preu per (quantitat)",
       "listType": "Què conté aquesta llista?",
-      "listCurrency": "Moneda dels preus",
       "ownBadPrices": "Importats sense preu, perquè el preu del fitxer no és un nombre utilitzable ({{count}}): {{codes}}",
       "ownWithoutPrice": "Sense preu: {{count}}.",
       "ownUnitsKept": "Unitats conservades tal com són al fitxer; el preu és per aquesta unitat: {{units}}.",

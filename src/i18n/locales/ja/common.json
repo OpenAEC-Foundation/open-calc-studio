@@ -964,7 +964,6 @@
       "selectAll": "すべての変更を選択",
       "priceQuantity": "価格の対象数量（数）",
       "listType": "このリストの内容は？",
-      "listCurrency": "価格の通貨",
       "ownBadPrices": "ファイルの価格が使用できる数値ではないため、価格なしでインポートしました（{{count}}）：{{codes}}",
       "ownWithoutPrice": "価格なし：{{count}}。",
       "ownUnitsKept": "単位はファイルの表記のまま保持しました。価格はその単位あたりです：{{units}}。",

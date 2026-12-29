@@ -6,7 +6,6 @@ import { detectLibraryMapping, LIBRARY_COLUMN_FIELDS, type LibraryColumnField, t
 import { recalledLibraryMapping } from '@/services/pricing/libraryColumnMappings';
 import { useAppStore } from '@/state/appStore';
 import type { ResourceType } from '@/types/costModel';
-import { CURRENCY_CODES } from '@/utils/currencies';
 
 /** What the user chose for a price list: its columns, and what the file itself does not tell. */
 export interface LibraryTableChoice {
@@ -32,15 +31,13 @@ export async function askLibraryColumnMapping(data: TabularData, libraryCurrency
   };
   // A supplier's list is material; what the file says about an article goes first.
   let resourceType: ResourceType = 'materiaal';
-  let currency = defaultListCurrency(libraryCurrency);
-  const currencies = CURRENCY_CODES.includes(currency as never) ? CURRENCY_CODES : [currency, ...CURRENCY_CODES];
   const columnMapping = await askColumnMapping<LibraryColumnField>(data, {
     fields: LIBRARY_COLUMN_FIELDS.map(field => ({ field, label: labels[field] ?? String(i18n.t(`dialogs:columnMapping.fields.${field}`)) })),
     initialMapping: recalledLibraryMapping(data.headers) ?? detectLibraryMapping(data.headers),
     requiredFields: ['code', 'description'],
     introduction: `${i18n.t('common:workspace.pricing.library')} — ${data.sourceName}`,
     requiredHint: `${i18n.t('dialogs:columnMapping.fields.code')} + ${i18n.t('dialogs:columnMapping.fields.description')}`,
-    extra: mapping => (
+    extra: () => (
       <div className="cmd-extra">
         <label>
           {uiText('pricing.listType', 'What is in this list?')}
@@ -48,16 +45,8 @@ export async function askLibraryColumnMapping(data: TabularData, libraryCurrency
             {TYPES.map(type => <option key={type} value={type}>{i18n.t(`dialogs:resourceTypes.${type}`)}</option>)}
           </select>
         </label>
-        {!mapping.includes('currency') && (
-          <label>
-            {uiText('pricing.listCurrency', 'Currency of the prices')}
-            <select defaultValue={currency} onChange={e => { currency = e.target.value; }}>
-              {currencies.map(code => <option key={code} value={code}>{code}</option>)}
-            </select>
-          </label>
-        )}
       </div>
     ),
   });
-  return columnMapping && { columnMapping, resourceType, currency };
+  return columnMapping && { columnMapping, resourceType, currency: defaultListCurrency(libraryCurrency) };
 }

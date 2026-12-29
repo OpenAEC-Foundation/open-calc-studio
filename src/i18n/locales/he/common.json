@@ -966,7 +966,6 @@
       "selectAll": "בחירת כל השינויים",
       "priceQuantity": "המחיר הוא עבור (מספר)",
       "listType": "מה יש ברשימה הזו?",
-      "listCurrency": "מטבע המחירים",
       "ownBadPrices": "יובאו ללא מחיר, כי המחיר בקובץ אינו מספר שמיש ({{count}}): {{codes}}",
       "ownWithoutPrice": "ללא מחיר: {{count}}.",
       "ownUnitsKept": "היחידות נשמרו כפי שהן כתובות בקובץ; המחיר הוא לאותה יחידה: {{units}}.",

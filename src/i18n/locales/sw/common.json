@@ -964,7 +964,6 @@
       "selectAll": "Chagua mabadiliko yote",
       "priceQuantity": "Bei ni kwa (idadi)",
       "listType": "Orodha hii ina nini?",
-      "listCurrency": "Sarafu ya bei",
       "ownBadPrices": "Zimeingizwa bila bei, kwa sababu bei katika faili si nambari inayoweza kutumika ({{count}}): {{codes}}",
       "ownWithoutPrice": "Bila bei: {{count}}.",
       "ownUnitsKept": "Vipimo vimebaki kama vilivyo katika faili; bei ni kwa kipimo hicho: {{units}}.",

@@ -966,7 +966,6 @@
       "selectAll": "Vybrat všechny změny",
       "priceQuantity": "Cena platí za (počet)",
       "listType": "Co tento seznam obsahuje?",
-      "listCurrency": "Měna cen",
       "ownBadPrices": "Importováno bez ceny, protože cena v souboru není použitelné číslo ({{count}}): {{codes}}",
       "ownWithoutPrice": "Bez ceny: {{count}}.",
       "ownUnitsKept": "Jednotky ponechány tak, jak jsou v souboru; cena platí za tuto jednotku: {{units}}.",

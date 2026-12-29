@@ -965,7 +965,6 @@
       "selectAll": "Selectează toate modificările",
       "priceQuantity": "Prețul este pentru (număr)",
       "listType": "Ce conține această listă?",
-      "listCurrency": "Moneda prețurilor",
       "ownBadPrices": "Importate fără preț, deoarece prețul din fișier nu este un număr utilizabil ({{count}}): {{codes}}",
       "ownWithoutPrice": "Fără preț: {{count}}.",
       "ownUnitsKept": "Unități păstrate ca în fișier; prețul este pentru acea unitate: {{units}}.",

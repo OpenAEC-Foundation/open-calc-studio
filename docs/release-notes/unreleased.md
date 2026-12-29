@@ -13,7 +13,7 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   niet. Regels die al in een begroting staan, veranderen pas via **Prijsupdates
   beoordelen**.
 - **Prijslijst van een leverancier goed inlezen** (#358): onder de kolommen kies je
-  wat er in de lijst staat (standaard materiaal) en in welke valuta. Een prijs per 100
+  wat er in de lijst staat (standaard materiaal). Een prijs per 100
   wordt een prijs per stuk als je die kolom koppelt. Een prijs als "op aanvraag" houdt
   de lijst niet meer tegen. Na het importeren zie je welke artikelen geen prijs hebben
   en welke eenheden Calc niet kent. Prijzen bijwerken werkt nu ook bij een lijst zonder

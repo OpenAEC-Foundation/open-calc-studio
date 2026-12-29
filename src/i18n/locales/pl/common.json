@@ -966,7 +966,6 @@
       "selectAll": "Zaznacz wszystkie zmiany",
       "priceQuantity": "Cena za (liczba)",
       "listType": "Co zawiera ta lista?",
-      "listCurrency": "Waluta cen",
       "ownBadPrices": "Zaimportowano bez ceny, ponieważ cena w pliku nie jest użyteczną liczbą ({{count}}): {{codes}}",
       "ownWithoutPrice": "Bez ceny: {{count}}.",
       "ownUnitsKept": "Jednostki zachowano tak jak w pliku; cena dotyczy tej jednostki: {{units}}.",

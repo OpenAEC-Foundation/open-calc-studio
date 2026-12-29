@@ -968,7 +968,6 @@
       "selectAll": "تحديد كل التغييرات",
       "priceQuantity": "السعر لكل (عدد)",
       "listType": "ماذا تحتوي هذه القائمة؟",
-      "listCurrency": "عملة الأسعار",
       "ownBadPrices": "استُوردت دون سعر لأن السعر في الملف ليس رقمًا صالحًا ({{count}}): {{codes}}",
       "ownWithoutPrice": "دون سعر: {{count}}.",
       "ownUnitsKept": "أُبقيت الوحدات كما هي في الملف؛ السعر لكل وحدة منها: {{units}}.",
