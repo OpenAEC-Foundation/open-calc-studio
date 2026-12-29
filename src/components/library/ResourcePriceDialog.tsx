@@ -61,7 +61,7 @@ export function ResourcePriceDialog() {
   const [{ resources }, setList] = useState(readList);
   const [typed, setTyped] = useState<Record<string, string>>({});
   const [percent, setPercent] = useState('');
-  const [wages, setWages] = useState(true);
+  const [wages, setWages] = useState(false);
   const [filter, setFilter] = useState('');
   const [limit, setLimit] = useState(PAGE);
   const [message, setMessage] = useState('');
@@ -141,12 +141,8 @@ export function ResourcePriceDialog() {
   }
 
   const longList = resources.length > FILTER_FROM;
-  const outside = [
-    { label: t('grid:columns.labour'), lines: wageLines, follows: wages },
-    { label: t('dialogs:bc3Review.posts'), lines: pricedItems, follows: true },
-  ].filter(({ lines }) => lines > 0);
   // Zonder middelen kan een percentage nog wel over de lonen of prijzen op posten gaan.
-  if (!resources.length && !outside.length) {
+  if (!resources.length && !wageLines && !pricedItems) {
     return <Modal open onClose={closeDialog} title={t('ribbon:home.resourcePrices')} className="resource-price-dialog rp-empty" helpTopic="price-libraries">
       <p className="rp-none">{t('common:noResourcesFound')}</p>
       <div className="modal-footer"><button type="button" className="modal-btn modal-btn-primary" onClick={closeDialog}>{t('common:close')}</button></div>
@@ -191,15 +187,7 @@ export function ResourcePriceDialog() {
               <td className={typed[id]?.trim() ? 'num rp-change rp-own' : 'num rp-change'}>{priceChange(id, price)}</td>
             </tr>
           ))}</tbody>
-          <tfoot>{outside.map(({ label, lines, follows }) => (
-            <tr key={label} className="rp-outside">
-              <td className="rp-code" />
-              <td colSpan={2}>{label}</td>
-              <td className="num">{lines}</td>
-              <td colSpan={3} />
-              <td className="num rp-change">{follows && factor !== 1 && signedPercent((factor - 1) * 100)}</td>
-            </tr>
-          ))}<tr>
+          <tfoot><tr>
             <td className="rp-code" />
             <td colSpan={4}>{t('common:totalExclVat')}</td>
             <td className={preview.total === before ? 'num' : 'num rp-old'}>{formatMoneyKeepZero(before, currency)}</td>

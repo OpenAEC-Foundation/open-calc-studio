@@ -41,10 +41,10 @@ Dit kan ook via **Bestand › Importeren**, onder **Prijsbibliotheek**.
 
 1. Klik op het tabblad **Begroting** op **Prijzen per middel**.
 2. Typ het percentage bij **Alle prijzen**. De nieuwe prijzen staan meteen in de lijst. Een negatief getal verlaagt de prijzen, bijvoorbeeld -5.
-3. Pas zo nodig losse prijzen aan. Die worden vet en gaan niet meer met het percentage mee; maak het vak leeg om dat terug te draaien. Zet **Ook uurlonen** uit als de lonen gelijk moeten blijven.
+3. Pas zo nodig losse prijzen aan. Die worden vet en gaan niet meer met het percentage mee; maak het vak leeg om dat terug te draaien. Zet **Ook uurlonen** aan als de lonen ook mee moeten.
 4. Klik op **Toepassen**.
 
-Dit verandert alle prijzen in de begroting: prijs per middel, materiaal en arbeid. De staartpercentages blijven gelijk, en je kunt het ongedaan maken.
+Dit verandert de prijzen van alle middelen en de prijzen op posten. De staartpercentages blijven gelijk, en je kunt het ongedaan maken.
 
 ## De prijs van één middel overal wijzigen
 
