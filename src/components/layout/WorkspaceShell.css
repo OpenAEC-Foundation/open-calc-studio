@@ -203,7 +203,8 @@
   .workspace-open { margin-bottom: 6px; }
   .workspace-nav section + section { margin-top: 6px; }
   .workspace-nav h2 { margin-bottom: 2px; }
-  .workspace-nav-item, .workspace-nav.is-collapsed .workspace-nav-item { min-height: 24px; padding-block: 2px; }
+  /* 24px past bij 614px hoog; wat het venster hoger is, verdelen de veertien regels. */
+  .workspace-nav-item, .workspace-nav.is-collapsed .workspace-nav-item { min-height: clamp(24px, calc(24px + (100vh - 614px) / 14), 30px); padding-block: 2px; }
   .workspace-nav-footer { margin-top: 4px; padding-top: 4px; }
 }
 @media (forced-colors: active) {

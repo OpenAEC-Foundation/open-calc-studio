@@ -45,9 +45,15 @@ describe('material per supplier', () => {
       ['Supplier A', [['Folie', 2, 'ROL', 10]]], ['Supplier B', [['Folie', 3, 'ROL', 10]]], ['', [['Pakken', 4, 'PAK', null]]],
     ]);
     expect(cells(document(trial(), { supplier: 'b' }))).toEqual([['', 'Supplier B', '', ''], ['', 'Folies', '', ''], ['F1', 'Folie', '3,00', 'ROL']]);
-    expect(cells(document(trial(), { supplier: '' }))).toEqual([['', 'Leverancier onbekend', '', ''], ['', 'Pakken', '4,00', 'PAK']]);
+    expect(cells(document(trial(), { supplier: '' }))).toEqual([['Leverancier onbekend', '', ''], ['Pakken', '4,00', 'PAK']]);
     // A supplier of another estimate: all of them, never an empty list.
     expect(cells(document(trial(), { supplier: 'gone' }))).toEqual(cells(document(trial())));
+  });
+
+  it('has no code column without codes, and a unit column wide enough for its header', () => {
+    const doc = document(trial(), { supplier: '' });
+    expect(doc.columns.map((c) => c.key)).toEqual(['description', 'quantity', 'unit']);
+    expect(doc.columns[2]).toMatchObject({ label: 'Eenheid', widthMm: 15 });
   });
 
   it('has no price, amount or share anywhere without prices', () => {

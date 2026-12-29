@@ -203,11 +203,15 @@ interface DocContext {
   schedule: SignatureFields;
 }
 
+/** Width for a header that never breaks inside a word: "Eenheid" is wider than the "Ud." the column was made for. */
+const headerWidthMm = (label: string, minimum: number) =>
+  Math.max(minimum, Math.ceil(Math.max(...label.split(/\s+/).map((word) => word.length)) * 1.75 + 2.5));
+
 function baseColumns(ctx: ReportContext) {
   const { t } = ctx;
   return {
     code: { key: 'code', label: t('columns.code'), widthMm: 20, align: 'left' } as ProjectDocumentColumn,
-    unit: { key: 'unit', label: t('columns.unit'), widthMm: 11, align: 'left' } as ProjectDocumentColumn,
+    unit: { key: 'unit', label: t('columns.unit'), widthMm: headerWidthMm(t('columns.unit'), 11), align: 'left' } as ProjectDocumentColumn,
     description: { key: 'description', label: t('columns.description'), widthMm: 0, align: 'left' } as ProjectDocumentColumn,
   };
 }
@@ -604,6 +608,11 @@ function orderListDocument(doc: DocContext, { sources, supplier, prices }: Order
     rows.push(row('grandTotal', 0, t('projectDocs.chapterTotal', { name: t('columns.material') }), total));
     const unpriced = all.filter((line) => line.price === null).length;
     if (unpriced) rows.push(row('text', 0, t('projectDocs.unpricedCount', { number: unpriced })));
+  }
+  // No article with a code, as in an estimate without price lists: no empty column.
+  if (!all.some((line) => line.code)) {
+    columns.shift();
+    for (const { cells } of rows) cells.shift();
   }
   return emptyOr(doc, rows, columns, rows.length > 0);
 }
