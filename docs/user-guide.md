@@ -513,7 +513,7 @@ You can also do this through **File › Import**, under **Price library**.
 
 1. On the **Budget** tab, click **Resource prices**.
 2. Type the percentage at **All prices**. The new prices are in the list right away. A negative number lowers the prices, such as -5.
-3. Change single prices if you need to. Turn off **Hourly wages too** when the wages must stay the same.
+3. Change single prices if you need to. They turn bold and no longer follow the percentage; empty the field to undo that. Turn off **Hourly wages too** when the wages must stay the same.
 4. Click **Apply**.
 
 This changes all prices in the estimate: price per resource, material and labour. Markup percentages stay the same, and you can undo the change.

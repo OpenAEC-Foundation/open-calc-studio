@@ -33,6 +33,8 @@ const priceText = (price: number, digits: number): string => {
   return padded ? `${whole}${decimalSeparator()}${padded}` : whole;
 };
 
+const signedPercent = (value: number): string => `${value > 0 ? '+' : ''}${formatDecimals(value, 0, 1) || 0}%`;
+
 const readList = () => {
   const { items, schedule } = useAppStore.getState();
   return pricedResources(items, schedule);
@@ -106,6 +108,12 @@ export function ResourcePriceDialog() {
     return words.every((word) => text.includes(word));
   });
 
+  /** Hoeveel een prijs verandert, in procenten; leeg als hij gelijk blijft of er geen oude prijs is. */
+  const priceChange = (id: string, price: number | null): string => {
+    const next = typedPrice(newPrice(id, price));
+    return next === null || !price || next === price ? '' : signedPercent((next / price - 1) * 100);
+  };
+
   const canApply = (changes.length > 0 || preview.lines > 0) && !hasInvalid;
   async function apply() {
     const now = useAppStore.getState();
@@ -147,7 +155,7 @@ export function ResourcePriceDialog() {
           <thead><tr>
             <th className="rp-code">{t('common:code')}</th><th>{t('common:description')}</th><th>{t('common:unit')}</th>
             <th className="num">{t('dialogs:resourcePrices.lines')}</th><th className="num">{t('dialogs:resourcePrices.totalQuantity')}</th>
-            <th className="num">{t('common:price')}</th><th className="num">{t('dialogs:resourcePrices.newPrice')}</th>
+            <th className="num">{t('common:price')}</th><th className="num">{t('dialogs:resourcePrices.newPrice')}</th><th className="num">{t('common:review.columns.difference')}</th>
           </tr></thead>
           <tbody>{shown.slice(0, limit).map(({ id, code, description, unit, price, quantity, rowIds }, index) => (
             <tr key={id}>
@@ -158,11 +166,14 @@ export function ResourcePriceDialog() {
               <td className="num">{formatNumber(quantity)}</td>
               <td className={newPrice(id, price).trim() ? 'num rp-old' : 'num'}>{showPrice(price)}</td>
               <td className="num">
-                <input type="text" inputMode="decimal" className="rp-new-price" autoFocus={!longList && index === 0}
+                <input type="text" inputMode="decimal" className={typed[id]?.trim() ? 'rp-new-price rp-own' : 'rp-new-price'} autoFocus={!longList && index === 0}
                   aria-label={`${t('dialogs:resourcePrices.newPrice')}: ${description || code} (${showPrice(price)})`}
                   aria-invalid={invalid(id) || undefined} title={invalid(id) ? t('common:mobile.invalidNumber') : undefined}
-                  value={newPrice(id, price)} onChange={(e) => { const { value } = e.target; setTyped((old) => ({ ...old, [id]: value })); }} />
+                  placeholder={showPrice(price)} value={newPrice(id, price)} onChange={(e) => { const { value } = e.target; setTyped((old) => ({ ...old, [id]: value })); }}
+                  // Leeg gemaakt: de prijs volgt weer het percentage.
+                  onBlur={() => { if (typed[id] !== undefined && !typed[id].trim()) setTyped(({ [id]: _empty, ...rest }) => rest); }} />
               </td>
+              <td className={typed[id]?.trim() ? 'num rp-change rp-own' : 'num rp-change'}>{priceChange(id, price)}</td>
             </tr>
           ))}</tbody>
           <tfoot><tr>
@@ -170,6 +181,7 @@ export function ResourcePriceDialog() {
             <td colSpan={4}>{t('common:totalExclVat')}</td>
             <td className={preview.total === before ? 'num' : 'num rp-old'}>{formatMoneyKeepZero(before, currency)}</td>
             <td className="num rp-new-total">{preview.total !== before && formatMoneyKeepZero(preview.total, currency)}</td>
+            <td className="num rp-change">{preview.total !== before && before > 0 && signedPercent(difference / before * 100)}</td>
           </tr></tfoot>
         </table>
         {shown.length > limit && <button type="button" className="rp-more" onClick={() => setLimit((value) => value + PAGE)}>{uiText('revisions.more', 'Show more')}</button>}
@@ -178,7 +190,7 @@ export function ResourcePriceDialog() {
 
     <div className="modal-footer">
       <div className="rp-foot" role="status">
-        {preview.total !== before && <strong>{difference > 0 ? '+' : ''}{formatMoneyKeepZero(difference, currency)}{before > 0 && ` (${difference > 0 ? '+' : ''}${formatDecimals(difference / before * 100, 1)}%)`}</strong>}
+        {preview.total !== before && <strong>{difference > 0 ? '+' : ''}{formatMoneyKeepZero(difference, currency)}</strong>}
         {hasInvalid ? <span>{t('common:mobile.invalidNumber')}</span>
           : preview.lines > 0 && <span title={schedule.branchesEnabled ? t('dialogs:resourcePrices.variants') : undefined}>{t('dialogs:resourcePrices.changing', { n: preview.lines })}</span>}
       </div>

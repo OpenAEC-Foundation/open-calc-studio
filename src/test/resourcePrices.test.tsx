@@ -209,7 +209,7 @@ describe('the window', () => {
     expect(apply().disabled).toBe(true);
     await type('12');
     expect(document.querySelector('tfoot')!.textContent).toMatch(/50\.00.*60\.00/);
-    expect(document.querySelector('[role=status]')!.textContent).toMatch(/\+.*10\.00 \(\+20\.0%\).*Lines that change: 2/);
+    expect(document.querySelector('[role=status]')!.textContent).toMatch(/\+.*10\.00.*Lines that change: 2/);
     expect(prices('a', 'b')).toEqual([10, 10]);
     await act(async () => apply().click());
     expect(prices('a', 'b')).toEqual([12, 12]);
@@ -234,6 +234,15 @@ describe('the window', () => {
     expect(newPrices()).toEqual(['11.00', '1320.00']);
     expect(document.querySelector('tfoot')!.textContent).toMatch(/1,280\.00.*1,408\.00/);
     expect(document.querySelector('[role=status]')!.textContent).toContain('Lines that change: 3');
+    const change = () => [...document.querySelectorAll('tbody .rp-change')].map(({ textContent }) => textContent);
+    const own = () => document.querySelectorAll('tbody input.rp-own').length;
+    expect([change(), own()]).toEqual([['+10%', '+10%'], 0]);
+    await type('10.55');
+    expect([change(), own()]).toEqual([['+5.5%', '+10%'], 1]);
+    // Emptied and left: it follows the percentage again.
+    await type('');
+    await act(async () => { document.querySelector('input.rp-new-price')!.dispatchEvent(new FocusEvent('focusout', { bubbles: true })); });
+    expect([newPrices(), own()]).toEqual([['11.00', '1320.00'], 0]);
     await type('12');
     await act(async () => apply().click());
     expect(prices('a', 'b')).toEqual([12, 1320]);
