@@ -591,6 +591,8 @@
     "addMoreWork": "Добавить дополнительные работы",
     "variationDrops": "Что исключается",
     "variationAmountOnly": "только сумма",
+    "variationMoreOf": "Больше по позиции",
+    "variationOwnAmount": "отдельная сумма, без позиции",
     "milestonesNotWhole": "Вехи в сумме дают {{percent}}%, а не 100%. Продолжить?",
     "milestoneShare": "% от цены договора",
     "dropOf": "из {{quantity}}",

@@ -591,6 +591,8 @@
     "addMoreWork": "Додати додаткові роботи",
     "variationDrops": "Що виключається",
     "variationAmountOnly": "лише сума",
+    "variationMoreOf": "Більше за позицією",
+    "variationOwnAmount": "окрема сума, без позиції",
     "milestonesNotWhole": "Віхи разом становлять {{percent}}%, а не 100%. Продовжити?",
     "milestoneShare": "% від ціни договору",
     "dropOf": "з {{quantity}}",

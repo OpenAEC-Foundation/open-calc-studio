@@ -625,6 +625,8 @@
     "addMoreWork": "Meerwerk toevoegen",
     "variationDrops": "Vervalt",
     "variationAmountOnly": "korting, geen post",
+    "variationMoreOf": "Meer van",
+    "variationOwnAmount": "eigen bedrag, geen post",
     "milestonesNotWhole": "De mijlpalen zijn samen {{percent}}% in plaats van 100%. Doorgaan?",
     "milestoneShare": "% van de aanneemsom",
     "dropOf": "van {{quantity}}",

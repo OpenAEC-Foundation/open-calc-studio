@@ -591,6 +591,8 @@
     "addMoreWork": "Lägg till tilläggsarbete",
     "variationDrops": "Vad utgår",
     "variationAmountOnly": "endast ett belopp",
+    "variationMoreOf": "Mer av",
+    "variationOwnAmount": "eget belopp, ingen post",
     "milestonesNotWhole": "Milstolparna blir tillsammans {{percent}}% och inte 100%. Fortsätta?",
     "milestoneShare": "% av kontraktssumman",
     "dropOf": "av {{quantity}}",

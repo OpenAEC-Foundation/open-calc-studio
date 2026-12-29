@@ -1261,6 +1261,7 @@ select.rp-cell-input { padding: 0 2px; }
 .project-data .project-metrics-table td { font-variant-numeric: tabular-nums; }
 
 /* Contract section. */
+.contract-settings--dialog { padding: 14px; font-size: var(--oa-size-body); }
 .contract-settings__intro { margin: 0 0 10px; font-size: var(--oa-size-label); line-height: 1.4; color: var(--oa-text-secondary); }
 .contract-settings__grid {
   display: grid;

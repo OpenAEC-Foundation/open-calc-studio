@@ -3914,6 +3914,12 @@
                         },
                         "droppedOf": {
                           "type": "number"
+                        },
+                        "extraOf": {
+                          "type": "string"
+                        },
+                        "extraQuantity": {
+                          "type": "number"
                         }
                       },
                       "required": [
@@ -9588,6 +9594,12 @@
                               "type": "number"
                             },
                             "droppedOf": {
+                              "type": "number"
+                            },
+                            "extraOf": {
+                              "type": "string"
+                            },
+                            "extraQuantity": {
                               "type": "number"
                             }
                           },
@@ -20894,6 +20906,12 @@
                             },
                             "droppedOf": {
                               "type": "number"
+                            },
+                            "extraOf": {
+                              "type": "string"
+                            },
+                            "extraQuantity": {
+                              "type": "number"
                             }
                           },
                           "required": [
@@ -25772,6 +25790,12 @@
                               "type": "number"
                             },
                             "droppedOf": {
+                              "type": "number"
+                            },
+                            "extraOf": {
+                              "type": "string"
+                            },
+                            "extraQuantity": {
                               "type": "number"
                             }
                           },
@@ -31360,6 +31384,12 @@
                                 "type": "number"
                               },
                               "droppedOf": {
+                                "type": "number"
+                              },
+                              "extraOf": {
+                                "type": "string"
+                              },
+                              "extraQuantity": {
                                 "type": "number"
                               }
                             },
@@ -38709,6 +38739,12 @@
                               "type": "number"
                             },
                             "droppedOf": {
+                              "type": "number"
+                            },
+                            "extraOf": {
+                              "type": "string"
+                            },
+                            "extraQuantity": {
                               "type": "number"
                             }
                           },
@@ -46678,6 +46714,12 @@
                               "type": "number"
                             },
                             "droppedOf": {
+                              "type": "number"
+                            },
+                            "extraOf": {
+                              "type": "string"
+                            },
+                            "extraQuantity": {
                               "type": "number"
                             }
                           },

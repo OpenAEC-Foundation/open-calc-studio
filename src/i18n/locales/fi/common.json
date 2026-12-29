@@ -591,6 +591,8 @@
     "addMoreWork": "Lisää lisätyö",
     "variationDrops": "Mikä jää pois",
     "variationAmountOnly": "pelkkä summa",
+    "variationMoreOf": "Lisää nimikettä",
+    "variationOwnAmount": "oma summa, ei nimikettä",
     "milestonesNotWhole": "Välitavoitteet ovat yhteensä {{percent}}% eivätkä 100%. Jatketaanko?",
     "milestoneShare": "% urakkahinnasta",
     "dropOf": "/ {{quantity}}",

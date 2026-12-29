@@ -656,6 +656,8 @@
     "addMoreWork": "Add extra work",
     "variationDrops": "Dropped",
     "variationAmountOnly": "discount, no item",
+    "variationMoreOf": "More of",
+    "variationOwnAmount": "own amount, no item",
     "milestonesNotWhole": "The milestones add up to {{percent}}% instead of 100%. Continue?",
     "milestoneShare": "% of contract sum",
     "dropOf": "of {{quantity}}",

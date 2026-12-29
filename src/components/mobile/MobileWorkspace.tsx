@@ -187,10 +187,11 @@ function MobileSheets() {
  * Ingebouwd in een andere pagina blijven we van die pagina af. */
 type StatisticsWindow = Window & { OpenAECStatistics?: { open: () => void } };
 const statisticsReady = () => !!(window as StatisticsWindow).OpenAECStatistics && !!document.getElementById('analytics-settings');
-function useSiteStatistics(): { toggle: () => void; expanded: boolean } | null {
+function useSiteStatistics(): { toggle: () => void; expanded: boolean; label: string } | null {
   const embedded = isEmbedded();
   const [available, setAvailable] = useState(() => !embedded && statisticsReady());
   const [expanded, setExpanded] = useState(false);
+  const [label, setLabel] = useState('');
   useEffect(() => {
     // Zonder loader (desktop, eigen hosting, SuperCloud) komt de knop nooit.
     if (embedded || available || !document.getElementById('openaec-analytics-loader')) return;
@@ -207,15 +208,17 @@ function useSiteStatistics(): { toggle: () => void; expanded: boolean } | null {
     const root = document.documentElement;
     root.classList.add('ocs-mobile-workspace');
     const floating = document.getElementById('analytics-settings');
-    const sync = () => setExpanded(floating?.getAttribute('aria-expanded') === 'true');
+    // Naam en taal komen van het script: zo heet de knop altijd zoals het paneel hem noemt.
+    const sync = () => { setExpanded(floating?.getAttribute('aria-expanded') === 'true'); setLabel(floating?.textContent ?? ''); };
     const observer = floating ? new MutationObserver(sync) : null;
-    if (floating) observer!.observe(floating, { attributes: true, attributeFilter: ['aria-expanded'] });
+    if (floating) observer!.observe(floating, { attributes: true, attributeFilter: ['aria-expanded'], childList: true, characterData: true, subtree: true });
     sync();
     return () => { root.classList.remove('ocs-mobile-workspace'); observer?.disconnect(); };
   }, [available]);
   if (!available) return null;
   return {
     expanded,
+    label,
     // De verborgen knop van het script opent én sluit het paneel; open() kan alleen openen.
     toggle: () => { const floating = document.getElementById('analytics-settings'); if (floating) floating.click(); else (window as StatisticsWindow).OpenAECStatistics?.open(); },
   };
@@ -313,7 +316,7 @@ export function MobileWorkspace() {
 
   return <div className="mobile-workspace">
     <header className="mobile-header">
-      <div className="mobile-brand"><img src={appIcon} alt="" /><div><strong>Open Calc Studio <small>v{__APP_VERSION__}</small></strong><small>{t('mobile.subtitle')}</small></div>{/* Bewust Engels: het paneel van het gedeelde script is Engelstalig en verwijst naar "Statistics". */}{statistics && <button type="button" className="mobile-statistics" aria-controls="analytics-consent" aria-expanded={statistics.expanded} onClick={statistics.toggle}>Statistics</button>}</div>
+      <div className="mobile-brand"><img src={appIcon} alt="" /><div><strong>Open Calc Studio <small>v{__APP_VERSION__}</small></strong><small>{t('mobile.subtitle')}</small></div>{statistics && <button type="button" className="mobile-statistics" aria-controls="analytics-consent" aria-expanded={statistics.expanded} onClick={statistics.toggle}>{statistics.label}</button>}</div>
       {documents.length > 1 ? <select className="mobile-document-select" aria-label={t('mobile.document')} value={activeDocumentId} onChange={(e) => setActiveDocument(e.target.value)}>{documents.map((doc) => <option key={doc.id} value={doc.id}>{doc.fileName}{doc.isModified ? ' •' : ''}</option>)}</select> : <div className="mobile-document-name">{activeDoc?.fileName ?? t('noDocumentOpen')}{activeDoc?.isModified ? ' •' : ''}</div>}
       <div className="mobile-file-actions">
         <button type="button" disabled={!undoCount} onClick={() => void runCommand('edit.undo')}>{t('undo')}</button>

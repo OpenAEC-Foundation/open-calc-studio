@@ -591,6 +591,8 @@
     "addMoreWork": "Aggiungi lavori in più",
     "variationDrops": "Che cosa si stralcia",
     "variationAmountOnly": "solo un importo",
+    "variationMoreOf": "In più di",
+    "variationOwnAmount": "importo proprio, nessuna voce",
     "milestonesNotWhole": "Le milestone sommano a {{percent}}% e non a 100%. Continuare?",
     "milestoneShare": "% dell'importo contrattuale",
     "dropOf": "di {{quantity}}",

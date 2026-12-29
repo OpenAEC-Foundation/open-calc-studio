@@ -204,10 +204,11 @@ describe('extra work in the term table (issue #46)', () => {
     await act(async () => root.render(<ExecutionView />));
     await act(async () => [...host.querySelectorAll<HTMLButtonElement>('.exec-tablist .exec-tab')].pop()!.click());
     await act(async () => [...host.querySelectorAll<HTMLButtonElement>('.exec-orders-add .exec-add')].find(button => button.textContent === 'Meerwerk')!.click());
-    // The name, and the amount: nothing else to fill in, nothing to fold out.
+    // The name, and the amount: nothing else to fill in.
     const fields = [...host.querySelectorAll<HTMLInputElement>('tbody.exec-order input:not([type="checkbox"])')];
     expect(fields).toHaveLength(3);
-    expect(host.querySelector('tbody.exec-order .exec-item-more')).toBeNull();
+    // What folds out is the choice of a post there is more of; without one it is an amount of its own.
+    expect(host.querySelector<HTMLSelectElement>('tbody.exec-order .exec-variation-work')!.value).toBe('');
     await act(async () => { fields[1].focus(); });
     await act(async () => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(fields[1], 'Dakkapel'); fields[1].dispatchEvent(new Event('input', { bubbles: true })); });
     await act(async () => { fields[1].blur(); });

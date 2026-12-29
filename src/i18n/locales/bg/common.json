@@ -591,6 +591,8 @@
     "addMoreWork": "Добави допълнителни работи",
     "variationDrops": "Какво отпада",
     "variationAmountOnly": "само сума",
+    "variationMoreOf": "Повече от",
+    "variationOwnAmount": "собствена сума, без позиция",
     "milestonesNotWhole": "Ключовите събития са общо {{percent}}%, а не 100%. Да се продължи ли?",
     "milestoneShare": "% от договорната цена",
     "dropOf": "от {{quantity}}",

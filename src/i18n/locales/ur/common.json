@@ -591,6 +591,8 @@
     "addMoreWork": "اضافی کام شامل کریں",
     "variationDrops": "کیا خارج ہوتا ہے",
     "variationAmountOnly": "صرف رقم",
+    "variationMoreOf": "اس میں اضافہ",
+    "variationOwnAmount": "الگ رقم، کوئی آئٹم نہیں",
     "milestonesNotWhole": "سنگِ میل کا مجموعہ {{percent}}% ہے، 100% نہیں۔ جاری رکھیں؟",
     "milestoneShare": "معاہدے کی رقم کا %",
     "dropOf": "/ {{quantity}}",

@@ -591,6 +591,8 @@
     "addMoreWork": "கூடுதல் பணி சேர்",
     "variationDrops": "எது நீக்கப்படுகிறது",
     "variationAmountOnly": "தொகை மட்டும்",
+    "variationMoreOf": "இதில் கூடுதல்",
+    "variationOwnAmount": "தனித் தொகை, உருப்படி இல்லை",
     "milestonesNotWhole": "மைல்கற்களின் கூட்டுத்தொகை {{percent}}%, 100% அல்ல. தொடரவா?",
     "milestoneShare": "ஒப்பந்தத் தொகையில் %",
     "dropOf": "/ {{quantity}}",

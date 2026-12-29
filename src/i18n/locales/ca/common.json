@@ -591,6 +591,8 @@
     "addMoreWork": "Afegeix un addicional",
     "variationDrops": "Què se suprimeix",
     "variationAmountOnly": "només un import",
+    "variationMoreOf": "Més de",
+    "variationOwnAmount": "import propi, sense partida",
     "milestonesNotWhole": "Les fites sumen {{percent}}% i no 100%. Voleu continuar?",
     "milestoneShare": "% de l'import del contracte",
     "dropOf": "de {{quantity}}",

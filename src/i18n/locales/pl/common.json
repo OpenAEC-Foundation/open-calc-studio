@@ -593,6 +593,8 @@
     "addMoreWork": "Dodaj roboty dodatkowe",
     "variationDrops": "Co odpada",
     "variationAmountOnly": "tylko kwota",
+    "variationMoreOf": "Więcej z pozycji",
+    "variationOwnAmount": "własna kwota, bez pozycji",
     "milestonesNotWhole": "Kamienie milowe dają razem {{percent}}%, a nie 100%. Kontynuować?",
     "milestoneShare": "% wynagrodzenia umownego",
     "dropOf": "z {{quantity}}",

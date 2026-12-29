@@ -591,6 +591,8 @@
     "addMoreWork": "Pótmunka hozzáadása",
     "variationDrops": "Mi marad el",
     "variationAmountOnly": "csak összeg",
+    "variationMoreOf": "Több ebből",
+    "variationOwnAmount": "saját összeg, tétel nélkül",
     "milestonesNotWhole": "A mérföldkövek összesen {{percent}}%-ot tesznek ki, nem 100%-ot. Folytatja?",
     "milestoneShare": "% a vállalkozói díjból",
     "dropOf": "/ {{quantity}}",

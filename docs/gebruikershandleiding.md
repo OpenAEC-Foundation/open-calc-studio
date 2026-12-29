@@ -847,6 +847,12 @@ Bij de eerste termijn bewaart het programma de begroting als het contract. Wat e
 4. Vink **Akkoord** aan zodra de opdrachtgever akkoord is. De dag komt ernaast te staan; klik erop als het akkoord eerder was.
 5. Vul in de kolom **%** onder **Totaal gereed** in hoe ver het meerwerk is. Het begint op 0%.
 
+#### Meer van een post uit het contract
+
+Komt er meer bij van iets dat al in het contract staat, bijvoorbeeld 10 m² wand extra? Kies de post onder **Meer van** en vul in de kolom **Hoev.** in hoeveel erbij komt. Het bedrag volgt uit de prijs van het contract; spreek je een andere prijs af, typ die dan in het bedragveld. De begroting zelf verandert niet.
+
+Vul je bij de post meer in dan er begroot is, dan telt het meerdere als voortgang van dit meerwerk.
+
 #### Het bedrag uitwerken in de begroting
 
 Klik op het icoontje in het bedragveld: **Uitwerken in de begroting**. Het programma maakt er een hoofdstuk voor, waarin je het werk berekent zoals elk ander werk. Het bedrag rekent mee tot de opdrachtgever akkoord is; daarna staat het afgesproken bedrag vast. Met hetzelfde icoontje ga je er later weer naartoe.
@@ -907,7 +913,7 @@ Een regel die niet van toepassing is, blijft weg. Het paneel naast de tabel heef
 
 ### Aanneemsom, inhouding, voorschot en ondertekenen
 
-Die vul je één keer in voor het project: **Begroting › Projectgegevens**, kaart **Contract**. Met de knop **Ondertekening termijnstaat** in het paneel open je dezelfde kaart. Daar vul je in wie er tekent en waar. Vink **Vakken om te tekenen afdrukken** aan voor twee regels om te tekenen onder de termijnstaat.
+Die vul je één keer in voor het project: **Begroting › Projectgegevens**, kaart **Contract**. Met de knop **Ondertekening termijnstaat** in het paneel open je dezelfde gegevens. Daar vul je in wie er tekent en waar. Vink **Vakken om te tekenen afdrukken** aan voor twee regels om te tekenen onder de termijnstaat.
 
 De **inhouding** is het deel dat de opdrachtgever achterhoudt tot het werk klaar is. Het **voorschot** is geld dat hij vooraf heeft betaald: elke termijn gaat er een deel van af, tot het op is. Is 40% van het contractwerk gereed, dan is 40% van het voorschot verrekend. Meerwerk telt daarvoor niet mee. De inhouding aan het eind terugbetalen kan het programma nog niet.
 
