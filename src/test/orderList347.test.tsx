@@ -56,6 +56,11 @@ describe('material per supplier', () => {
     expect(doc.columns[2]).toMatchObject({ label: 'Eenheid', widthMm: 15 });
   });
 
+  it('has no supplier heading when no supplier is known', () => {
+    const items = estimate(line(null, 4, null, { code: '', description: 'Pakken', unit: 'PAK' as never }));
+    expect(cells(document(items))).toEqual([['Pakken', '4,00', 'PAK']]);
+  });
+
   it('has no price, amount or share anywhere without prices', () => {
     const doc = document(trial());
     expect(doc.columns.map((c) => c.key)).toEqual(['code', 'description', 'quantity', 'unit']);

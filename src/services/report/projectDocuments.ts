@@ -572,7 +572,10 @@ function orderListDocument(doc: DocContext, { sources, supplier, prices }: Order
       { key: 'percent', label: '%', widthMm: 14, align: 'right' },
     ] satisfies ProjectDocumentColumn[] : []),
   ];
-  const suppliers = chosenSuppliers(orderSuppliers(items, sources, prices, ctx.intlLocale), supplier);
+  const inEstimate = orderSuppliers(items, sources, prices, ctx.intlLocale);
+  const suppliers = chosenSuppliers(inEstimate, supplier);
+  // Nothing comes from a supplier's price list: then it is one list of material, without "Supplier unknown" above it.
+  const headings = inEstimate.some((entry) => entry.name);
   // Op papier telt alles op zoals het er staat: elk bedrag op centen, de totalen uit die bedragen.
   const sum = (lines: OrderLine[]) => toCents(lines.reduce((total, line) => total + toCents(line.amount), 0));
   const all = suppliers.flatMap((entry) => entry.lines);
@@ -584,7 +587,7 @@ function orderListDocument(doc: DocContext, { sources, supplier, prices }: Order
   const rows: ProjectDocumentRow[] = [];
   for (const { name: known, lines } of suppliers) {
     const name = known || t('projectDocs.supplierUnknown');
-    rows.push(row('chapter', 0, name));
+    if (headings) rows.push(row('chapter', 0, name));
     let category = '';
     for (const line of lines) {
       if (line.category !== category) {
