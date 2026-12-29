@@ -4,6 +4,7 @@
  * (`openaec-command`): an unknown command or parameter is an error that says what there is.
  */
 import source from './commands.json';
+import { rank } from './rank';
 
 export interface Schema {
   type?: string | string[]; enum?: unknown[]; description?: string;
@@ -11,15 +12,17 @@ export interface Schema {
   items?: Schema; minItems?: number; maxItems?: number;
   minimum?: number; maximum?: number; exclusiveMinimum?: number; minLength?: number; pattern?: string;
 }
-export interface Command { id: string; description: string; params: Schema; needsApp: boolean; changes: boolean; desktopOnly?: boolean }
+export interface Command { id: string; description: string; keywords: string[]; params: Schema; needsApp: boolean; changes: boolean; desktopOnly?: boolean }
 export type Params = Record<string, unknown>;
 
 export const commands = source.commands as unknown as Command[];
 /** Actions of the store without a command, with the reason. */
 export const leftOut: Record<string, string> = source.leftOut;
 
-/** A list for an assistant stops here; what does not fit comes without its parameters. */
-const LIST_CHARS = 30000;
+/** How many commands a search gives when nobody says how many. */
+const FOUND = 20;
+/** An answer for an assistant stays below 30000 characters; what does not fit comes without its parameters. */
+const LIST_CHARS = 29500;
 const UNSAFE = ['__proto__', 'constructor', 'prototype'];
 
 export function findCommand(id: string): Command {
@@ -102,6 +105,51 @@ function first(checks: (() => string | undefined)[]): string | undefined {
   return undefined;
 }
 
+/** The answer of a search. It is the same in every OpenAEC app. */
+export interface Found {
+  /** Without a search: only the name of every command. */
+  names?: string[];
+  /** With a search: the commands that match, best first, with their parameters. */
+  commands?: Partial<Command>[];
+  /** How many match, when there are more than asked for. */
+  total?: number;
+  /** When nothing matches: the groups there are. */
+  groups?: string[];
+  note?: string;
+}
+
+/** Find commands. All that comes back stays in the context of an assistant, so it never gets the whole list with parameters. */
+export function searchCommands(search?: string | null, max?: number | null, from: Command[] = commands): Found {
+  if (max !== undefined && max !== null && !(Number.isInteger(max) && max > 0)) throw new Error('max is a whole number from 1.');
+  if (!search?.trim()) return { names: from.map(({ id }) => id) };
+  // A whole name is always the first; the shared search gives words such as get and set too little weight for that.
+  const named = from.filter(({ id }) => id.toLowerCase() === search.trim().toLowerCase());
+  const found = [...named, ...rank(from, search).filter(command => !named.includes(command))];
+  if (!found.length) return { commands: [], groups: [...new Set(from.map(({ id }) => id.split('.')[0]))] };
+  const short = ({ id, description }: Command) => ({ id, description });
+  const wanted = found.slice(0, max ?? FOUND);
+  let used = 2, cut = false;
+  const listed: Partial<Command>[] = [];
+  for (const entry of wanted) {
+    const summary = short(entry), size = JSON.stringify(summary).length + 1;
+    if (used + size > LIST_CHARS) { cut = true; break; }
+    listed.push(summary);
+    used += size;
+  }
+  // Reserve the summaries first, so adding a large schema does not hide later matches.
+  for (let i = 0; i < listed.length; i++) {
+    const { keywords: _keywords, ...command } = wanted[i];
+    const extra = JSON.stringify(command).length - JSON.stringify(listed[i]).length;
+    if (used + extra <= LIST_CHARS) { listed[i] = command; used += extra; }
+    else cut = true;
+  }
+  return {
+    commands: listed, ...(found.length > listed.length ? { total: found.length } : {}),
+    ...(cut ? { note: 'Some are without their params, or omitted, because the answer would be too long; search for the name of one to get them.' } : {}),
+  };
+}
+
+/** Compatibility with the released calc_command_list response and parameter search. */
 /** What a search looks through in the parameters: names, descriptions and the values to choose from. */
 function wordsOf(schema: Schema): string {
   return [schema.description, ...(schema.enum ?? []), ...Object.entries(schema.properties ?? {}).flatMap(([name, value]) => [name, wordsOf(value)]),
@@ -112,7 +160,7 @@ function wordsOf(schema: Schema): string {
  * Commands with every word of `search` in their name, description or parameters, with their parameters; without `search`
  * all of them, without. Those with the words in their name come first, then those with them in their description.
  */
-export function searchCommands(search = '', from: Command[] = commands): { total: number; commands: Partial<Command>[]; note?: string } {
+export function listCommandsLegacy(search = '', from: Command[] = commands): { total: number; commands: Partial<Command>[]; note?: string } {
   const words = search.toLowerCase().split(/\s+/).filter(Boolean);
   const short = ({ id, description }: Command) => ({ id, description });
   if (!words.length) return { total: from.length, commands: from.map(short), note: 'Search for a name or a word to get the parameters.' };
@@ -129,7 +177,7 @@ export function searchCommands(search = '', from: Command[] = commands): { total
   let cut = false;
   const listed = found.map(command => {
     room -= JSON.stringify(command).length;
-    if (room > 0) return command;
+    if (room > 0) { const { keywords: _keywords, ...fields } = command; return fields; }
     cut = true;
     return short(command);
   });

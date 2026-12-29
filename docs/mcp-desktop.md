@@ -35,7 +35,7 @@ De oude tools zoals `open_budget` en `add_item` werken op het afzonderlijke docu
 
 ## De `calc_*`-tools van de SuperCloud-assistent
 
-De elf tools die de gehoste app als `window.__OPDS_APP__` aan de site aanbiedt
+De twaalf tools die de gehoste app als `window.__OPDS_APP__` aan de site aanbiedt
 (zie [SuperCloud](supercloud.md#de-assistent-van-de-site)) staan onder dezelfde
 namen ook in de desktop-MCP-server, naast de `app_*`-tools en de oudere tools
 zonder voorvoegsel. Die blijven ongewijzigd werken.
@@ -51,7 +51,8 @@ zonder voorvoegsel. Die blijven ongewijzigd werken.
 | `calc_undo` | Laatste wijziging in de actieve begroting ongedaan maken |
 | `calc_list_actions` | `app_list_actions`: groepen, namen met signatuur of de parameters van één actie |
 | `calc_action` | `app_action`: een actie uit `calc_list_actions` uitvoeren met benoemde parameters |
-| `calc_command_list` | Alle opdrachten van de app met hun vaste naam; met `search` ook de parameters. Werkt ook als de app dicht is |
+| `calc_command_search` | Opdrachten zoeken: met `search` de opdrachten die passen, de beste bovenaan en met hun parameters (hoogstens `max`, standaard 20); zonder `search` alleen alle namen. Werkt ook als de app dicht is |
+| `calc_command_list` | Compatibiliteit met bestaande assistenten: behoudt `total`, `commands`, beschrijvingen en zoeken op parameternamen. Nieuwe integraties gebruiken `calc_command_search` |
 | `calc_command_run` | Opdrachten uit die lijst achter elkaar uitvoeren (`commands`) |
 
 De parameters zijn die van `src/services/mcp/siteAppTools.json`, hetzelfde

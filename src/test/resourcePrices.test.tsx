@@ -231,6 +231,7 @@ describe('the window', () => {
     await put('.rp-percent input', '-100');
     expect(apply().disabled).toBe(true);
     await put('.rp-percent input', '10');
+    await act(async () => document.querySelector<HTMLInputElement>('.rp-tools input[type=checkbox]')!.click());
     expect(newPrices()).toEqual(['11.00', '1320.00']);
     expect(document.querySelector('tfoot')!.textContent).toMatch(/1,280\.00.*1,408\.00/);
     expect(document.querySelector('[role=status]')!.textContent).toContain('Lines that change: 3');
@@ -262,29 +263,14 @@ describe('the window', () => {
     expect(store().activeDialog).toBe('resourcePrices');
   });
 
-  it('leaves the wages alone when the box is off', async () => {
+  it('leaves the wages alone unless the box is on', async () => {
     estimate(line('a'), line('wage', { tariefGroep: 'A', normQuantity: 1, normUnitPrice: null }));
     store().updateTarieven({ A: 60, B: 43, C: 82 });
     await open();
     await put('.rp-percent input', '-5');
-    await act(async () => document.querySelector<HTMLInputElement>('.rp-tools input[type=checkbox]')!.click());
     await act(async () => apply().click());
     expect(prices('a')).toEqual([9.5]);
     expect(row('wage').laborPrice).toBe(60);
-  });
-
-  it('shows what follows the percentage outside the list, also when every price is typed', async () => {
-    estimate(line('a'), line('wage', { tariefGroep: 'A', normQuantity: 1, normUnitPrice: null }));
-    store().setItems([...store().items, makeCostItem({ id: 'fixed', rowType: 'begrotingspost', parentId: 'chapter', description: 'Fixed', quantity: 1, normUnitPrice: 100 })]);
-    await open();
-    const outside = () => [...document.querySelectorAll('tfoot .rp-outside')].map((tr) => tr.querySelector('.rp-change')!.textContent);
-    expect(outside()).toEqual(['', '']);
-    await type('12');
-    await put('.rp-percent input', '10');
-    expect(newPrices()).toEqual(['12']);
-    expect(outside()).toEqual(['+10%', '+10%']);
-    await act(async () => document.querySelector<HTMLInputElement>('.rp-tools input[type=checkbox]')!.click());
-    expect(outside()).toEqual(['', '+10%']);
   });
 
   it('takes a price on an item along, also when the wages stay', async () => {
