@@ -1141,7 +1141,8 @@
       "ifcxNotKept": "Ikke gemt: data fra anden software i denne .ifcx-fil ville gå tabt. Brug Gem som, og vælg .ifcCalc.",
       "ifcxIncomplete": "Denne IFCX-fil er ufuldstændig: Den indeholder dele af et overslag, men ikke selve overslaget.",
       "ifcxClash": "Ikke gemt: en anden ændrede det samme i denne fil, efter at du åbnede den: {{places}}. Gem din version under et andet navn.",
-      "ifcxMerged": "En anden har også ændret {{name}}. Både deres og dine ændringer er gemt; åbn filen igen for at se deres."
+      "ifcxMerged": "En anden har også ændret {{name}}. Både deres og dine ændringer er gemt; åbn filen igen for at se deres.",
+      "ifcxMergedShown": "En anden har også ændret {{name}}. Både deres og dine ændringer er gemt, og du ser nu deres på skærmen."
     },
     "summary": {
       "siteCosts": "Byggepladsomkostninger",

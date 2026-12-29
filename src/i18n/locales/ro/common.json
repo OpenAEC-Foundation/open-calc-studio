@@ -1142,7 +1142,8 @@
       "ifcxNotKept": "Nesalvat: s-ar pierde date ale altor programe din acest fișier .ifcx. Folosiți Salvare ca și alegeți .ifcCalc.",
       "ifcxIncomplete": "Acest fișier IFCX este incomplet: conține părți dintr-un deviz, dar nu și devizul propriu-zis.",
       "ifcxClash": "Nu s-a salvat: altcineva a modificat același lucru în acest fișier după ce l-ați deschis: {{places}}. Salvați versiunea dvs. cu alt nume.",
-      "ifcxMerged": "Altcineva a modificat și el {{name}}. Modificările sale și ale dvs. sunt salvate; deschideți din nou fișierul pentru a le vedea pe ale sale."
+      "ifcxMerged": "Altcineva a modificat și el {{name}}. Modificările sale și ale dvs. sunt salvate; deschideți din nou fișierul pentru a le vedea pe ale sale.",
+      "ifcxMergedShown": "Altcineva a modificat și el {{name}}. Modificările sale și ale dvs. sunt salvate, iar pe ale sale le vedeți acum pe ecran."
     },
     "summary": {
       "siteCosts": "Cheltuieli de șantier",

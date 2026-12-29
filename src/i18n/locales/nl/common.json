@@ -1141,7 +1141,8 @@
       "ifcxNotKept": "Niet opgeslagen: gegevens van andere software in dit .ifcx-bestand zouden verloren gaan. Gebruik Opslaan als en kies .ifcCalc.",
       "ifcxIncomplete": "Dit IFCX-bestand is onvolledig: er staan delen van een begroting in, maar niet de begroting zelf.",
       "ifcxClash": "Niet opgeslagen: iemand anders wijzigde hetzelfde in dit bestand nadat je het opende: {{places}}. Sla jouw versie op onder een andere naam.",
-      "ifcxMerged": "Iemand anders heeft {{name}} ook gewijzigd. Die wijzigingen en de jouwe zijn allebei opgeslagen; open het bestand opnieuw om die van de ander te zien."
+      "ifcxMerged": "Iemand anders heeft {{name}} ook gewijzigd. Die wijzigingen en de jouwe zijn allebei opgeslagen; open het bestand opnieuw om die van de ander te zien.",
+      "ifcxMergedShown": "Iemand anders heeft {{name}} ook gewijzigd. Die wijzigingen en de jouwe zijn allebei opgeslagen, en die van de ander zie je nu op je scherm."
     },
     "summary": {
       "siteCosts": "UKK",

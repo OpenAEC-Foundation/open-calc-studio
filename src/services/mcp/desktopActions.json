@@ -7329,6 +7329,19 @@
         }
       ]
     },
+    "resetColumnWidths": {
+      "group": "View",
+      "signature": "(gridView: string) => void",
+      "parameters": [
+        {
+          "name": "gridView",
+          "optional": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
     "pushHistory": {
       "group": "History",
       "signature": "(items: CostItem[], description: string, tarieven?: Record<string, number>, extra?: ScheduleExtra) => void",

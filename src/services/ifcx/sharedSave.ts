@@ -262,10 +262,12 @@ function fingerprint(text: string): string {
   return `${text.length}-${(hash >>> 0).toString(36)}`;
 }
 
-/** Wat er van de begroting in een bestand staat, zonder de tijd van opslaan. */
+/** Wat er van de begroting in een bestand staat, zonder de tijd van opslaan en zonder wat er open- of dichtgeklapt stond. */
 const estimateIn = (doc: IfcxDocument): string | null => {
   const project = calcIfcxToProject(doc);
-  return project && JSON.stringify(projectToIfcx({ ...project, createdAt: '-', modifiedAt: '-' }));
+  return project && JSON.stringify(projectToIfcx({ ...project, createdAt: '-', modifiedAt: '-',
+    schedule: { ...project.schedule, activeBranchId: undefined },
+    items: project.items.map((item) => ({ ...item, isCollapsed: false, measurementLinesCollapsed: undefined })) }));
 };
 
 /** `merged`: iemand anders wijzigde de begroting ook, en dat staat nu in het bestand maar nog niet op het scherm. */

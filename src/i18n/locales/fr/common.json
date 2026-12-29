@@ -1141,7 +1141,8 @@
       "ifcxNotKept": "Non enregistré : des données d’autres logiciels dans ce fichier .ifcx seraient perdues. Utilisez Enregistrer sous et choisissez .ifcCalc.",
       "ifcxIncomplete": "Ce fichier IFCX est incomplet : il contient des parties d’un devis, mais pas le devis lui-même.",
       "ifcxClash": "Non enregistré : quelqu'un d'autre a modifié la même chose dans ce fichier après son ouverture : {{places}}. Enregistrez votre version sous un autre nom.",
-      "ifcxMerged": "Quelqu'un d'autre a aussi modifié {{name}}. Ses modifications et les vôtres sont enregistrées ; rouvrez le fichier pour voir les siennes."
+      "ifcxMerged": "Quelqu'un d'autre a aussi modifié {{name}}. Ses modifications et les vôtres sont enregistrées ; rouvrez le fichier pour voir les siennes.",
+      "ifcxMergedShown": "Quelqu'un d'autre a aussi modifié {{name}}. Ses modifications et les vôtres sont enregistrées, et les siennes sont maintenant affichées à l'écran."
     },
     "summary": {
       "siteCosts": "Frais de chantier",
