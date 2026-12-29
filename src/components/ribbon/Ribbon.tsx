@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useLayoutEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import RibbonTab from "./RibbonTab";
 import HomeTab from "./HomeTab";
@@ -12,6 +12,27 @@ import { RIBBON_TABS, CONTEXT_TABS, EXPERIMENTAL_TABS, SHOW_RIBBON_TAB_EVENT, ex
 import { requestFind } from "@/components/grid/findRequest";
 import "./Ribbon.css";
 
+/**
+ * Pas het lint in de breedte: past het niet, dan krijgen de groepen van rechts
+ * naar links kleine knoppen onder elkaar (`data-compact`, zie Ribbon.css) tot
+ * het wel past, en daarna gaat de witruimte eraf (`data-tight`). Er verdwijnt
+ * niets; wat dan nog te breed is, schuif je opzij.
+ */
+export function fitRibbon(panel: HTMLElement): void {
+  const groups = [...panel.querySelectorAll<HTMLElement>('.ribbon-group')];
+  const row = panel.querySelector<HTMLElement>('.ribbon-groups');
+  for (const group of groups) delete group.dataset.compact;
+  delete row?.dataset.tight;
+  for (const group of groups.reverse()) {
+    if (panel.scrollWidth <= panel.clientWidth) return;
+    const parts = [...(group.querySelector('.ribbon-group-content')?.children ?? [])];
+    // Eén knop, of al een volle kolom van drie: klein maken levert niets op.
+    if (parts.length < 2 || parts.some((part) => part.matches('.ribbon-btn-stack') && part.childElementCount > 2)) continue;
+    group.dataset.compact = '';
+  }
+  if (row && panel.scrollWidth > panel.clientWidth) row.dataset.tight = '';
+}
+
 interface RibbonProps {
   onFileTabClick?: () => void;
 }
@@ -24,6 +45,9 @@ const BASE_TABS = (experimentalTabsHidden()
   : ALL_TABS
 ).filter((t) => !CONTEXT_TABS.includes(t));
 type TabId = RibbonTabId;
+
+/** Het tabblad dat wegschuift is een nieuwe kopie: die moet even smal zijn als wat er stond. */
+const fitPanel = (panel: HTMLDivElement | null) => { if (panel) fitRibbon(panel); };
 
 const findShortcut = () =>
   typeof navigator !== "undefined" && /Mac|iPhone|iPad/i.test(navigator.userAgent) ? "⌘F" : "Ctrl+F";
@@ -132,14 +156,18 @@ export default function Ribbon({ onFileTabClick }: RibbonProps) {
     setScrollable(s => (s.left === left && s.right === right ? s : { left, right }));
   }, [panelEl]);
 
-  useEffect(() => {
+  // Voor het tekenen, zodat je het lint niet ziet verspringen.
+  useLayoutEffect(() => {
     if (!panelEl) return;
-    updateScrollable();
-    const observer = new ResizeObserver(updateScrollable);
+    // Ook als de inhoud breder wordt (andere taal, een groep erbij): die wordt mee bekeken.
+    const fit = () => { fitRibbon(panelEl); updateScrollable(); };
+    fit();
+    const observer = new ResizeObserver(fit);
     observer.observe(panelEl);
     if (panelEl.firstElementChild) observer.observe(panelEl.firstElementChild);
     return () => observer.disconnect();
-  }, [panelEl, updateScrollable]);
+    // De taal erbij: korter wordende woorden veranderen de breedte van de inhoud niet.
+  }, [panelEl, updateScrollable, i18n.language]);
 
   const scrollRibbon = (direction: -1 | 1) => {
     panelEl?.scrollBy({ left: direction * panelEl.clientWidth * 0.75, behavior: 'smooth' });
@@ -222,6 +250,7 @@ export default function Ribbon({ onFileTabClick }: RibbonProps) {
           <div
             className={`ribbon-content-panel ribbon-panel-exit-${direction}`}
             key={`prev-${prevTab}`}
+            ref={fitPanel}
           >
             {renderContent(prevTab)}
           </div>

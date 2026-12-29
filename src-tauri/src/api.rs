@@ -23,7 +23,7 @@ use axum::{
 };
 use log::{error, info, warn};
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::{json, Map, Value};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use tauri::{AppHandle, Emitter};
@@ -48,6 +48,47 @@ pub struct ApiSnapshot {
     pub documents: Vec<Value>,
     pub active_document_id: Option<String>,
     pub staart_breakdown: Option<Value>,
+}
+
+impl ApiSnapshot {
+    /// Take over what the webview pushed. A field that is not there did not
+    /// change and stays as it is; `null` means that it has no value now.
+    pub fn apply(&mut self, changes: Map<String, Value>) {
+        for (field, value) in changes {
+            match field.as_str() {
+                "schedule" => self.schedule = value_or_none(value),
+                "items" => self.items = list(value),
+                "companyInfo" => self.company_info = value_or_none(value),
+                "subSheets" => self.sub_sheets = list(value),
+                "branches" => self.branches = list(value),
+                "branchesEnabled" => self.branches_enabled = value == Value::Bool(true),
+                "activeBranchId" => self.active_branch_id = text(value),
+                "resourceLibrary" => self.resource_library = list(value),
+                "documents" => self.documents = list(value),
+                "activeDocumentId" => self.active_document_id = text(value),
+                "staartBreakdown" => self.staart_breakdown = value_or_none(value),
+                _ => warn!("api_push_state: unknown field {field}"),
+            }
+        }
+    }
+}
+
+fn value_or_none(value: Value) -> Option<Value> {
+    Some(value).filter(|v| !v.is_null())
+}
+
+fn text(value: Value) -> Option<String> {
+    match value {
+        Value::String(text) => Some(text),
+        _ => None,
+    }
+}
+
+fn list(value: Value) -> Vec<Value> {
+    match value {
+        Value::Array(values) => values,
+        _ => Vec::new(),
+    }
 }
 
 pub type SharedSnapshot = Arc<Mutex<ApiSnapshot>>;
@@ -734,6 +775,33 @@ async fn post_command(State(state): State<AppState>, headers: HeaderMap, Json(da
 mod tests {
     use super::*;
     use std::io::{Read, Write};
+
+    #[test]
+    fn a_pushed_null_clears_a_field_and_a_missing_field_keeps_it() {
+        let mut snapshot = ApiSnapshot::default();
+        let mut push = |changes: Value| {
+            let Value::Object(changes) = changes else { panic!("not an object") };
+            snapshot.apply(changes);
+            (
+                snapshot.schedule.clone(),
+                snapshot.items.len(),
+                snapshot.active_branch_id.clone(),
+                snapshot.active_document_id.clone(),
+            )
+        };
+        let schedule = Some(json!({ "name": "A" }));
+        let id = |id: &str| Some(id.to_string());
+
+        let first = push(json!({
+            "schedule": { "name": "A" }, "items": [{ "id": "1" }], "activeBranchId": "v1", "activeDocumentId": "d1",
+        }));
+        assert_eq!(first, (schedule.clone(), 1, id("v1"), id("d1")));
+        // Not sent: everything stays.
+        assert_eq!(push(json!({})), first);
+        // Another document, with all variants shown: no active variant any more.
+        assert_eq!(push(json!({ "activeBranchId": null, "activeDocumentId": "d2" })), (schedule, 1, None, id("d2")));
+        assert_eq!(push(json!({ "schedule": null, "items": [], "activeDocumentId": null })), (None, 0, None, None));
+    }
 
     #[tokio::test]
     async fn a_request_without_the_key_or_for_another_host_is_refused() {

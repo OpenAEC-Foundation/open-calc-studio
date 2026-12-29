@@ -15,6 +15,7 @@
       "ignore": "— ignorieren —",
       "code": "Code",
       "nr": "Nr.",
+      "note": "Notiz",
       "description": "Beschreibung",
       "unit": "Einheit",
       "quantity": "Menge",
@@ -114,6 +115,27 @@
     },
     "plannerTitle": "Aus Open Planner Studio eingelesen"
   },
+  "bc3Review": {
+    "title": "BC3-Datei prüfen",
+    "chapters": "Kapitel",
+    "posts": "Positionen",
+    "resources": "Ressourcenzeilen",
+    "measurementLines": "Aufmaßzeilen",
+    "indirect": "Indirekte Kosten",
+    "fileAmount": "In der Datei",
+    "calculatedAmount": "Berechnet",
+    "difference": "Differenz",
+    "basis": "Beträge in {{currency}}, ohne Zuschläge und Steuer. Ein Strich: Die Datei nennt keinen Betrag oder er ist nicht vergleichbar.",
+    "indirectNote": "Die {{percent}} % indirekten Kosten wurden jeder Position als Zeile hinzugefügt. Die Positionsbeträge der Datei enthalten sie nicht; daher werden nur Kapitel verglichen.",
+    "warnings": "Hinweise ({{n}})",
+    "onlyDifferences": "Nur Differenzen zeigen ({{n}})",
+    "row": "Kapitel oder Position",
+    "noDifferences": "Keine Differenzen.",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "page": "Seite {{page}} von {{total}}",
+    "import": "Importieren"
+  },
   "costRecipe": {
     "title": "Kostenrezept",
     "recipes": "Rezepte",
@@ -142,5 +164,20 @@
     "insertVariants": "Varianten als Kalkulationsvarianten einfügen",
     "undoInsert": "Kostenrezept: {{name}}",
     "undoInsertVariants": "Kostenrezept: {{name}}, {{count}} Varianten"
+  },
+  "saveRecipe": {
+    "title": "Als Rezept speichern",
+    "now": "Jetzt, bei {{quantity}}",
+    "inRecipe": "Im Rezept",
+    "follows": "Rechnet mit",
+    "fixed": "Fest",
+    "frozen": "Diese Prozentzeilen werden als Betrag gespeichert, nicht als Prozentsatz: {{names}}.",
+    "noQuantity": "Diese Position hat keine Menge. Geben Sie zuerst eine ein; das Rezept braucht sie für die Menge je Einheit.",
+    "unknownUnit": "Ein Rezept kennt diese Einheit nicht: {{units}}. Wählen Sie zuerst eine Einheit aus der Liste.",
+    "saved": "Unter „Eigene Rezepte“ gespeichert. Fügen Sie es über „Kostenrezept“ ein.",
+    "ratio": "{{quantity}} pro {{unit}}",
+    "noLines": "Diese Position hat keine Zeilen und keinen Preis zum Speichern.",
+    "notStored": "Nicht gespeichert: Dieser Browser kann das Rezept nicht ablegen.",
+    "replaces": "Es gibt bereits ein eigenes Rezept mit diesem Namen. Beim Speichern wird es ersetzt."
   }
 }

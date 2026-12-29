@@ -19,6 +19,7 @@ import { uiText } from '../../i18n/uiText';
 import { decodeStepString } from '../ifc/ifcHelpers';
 import { parseStepFile, splitStepArgs, extractRef, extractRefs } from '../ifc/stepReader';
 import type { StepEntity } from '../ifc/stepReader';
+import { importedTail, NO_MARKUPS } from '@/services/project/importedTail';
 import { BudgetBuilder, matchUnit } from './core';
 import { milestoneText, numberText, scheduleNote } from './plannerNotes';
 import type { ImportResult, PlannerImportSummary, PlannerSummaryRow } from './types';
@@ -495,8 +496,11 @@ export function importPlannerIfc(content: string): ImportResult {
       projectName,
       description,
       author,
+      ...NO_MARKUPS,
     },
-    items: builder.items,
+    // Een planning heeft geen opslagen of btw: de staart van een nieuwe begroting, op 0 % (#330).
+    items: [...builder.items, ...importedTail(null)],
+    isNewEstimate: true,
     warnings,
     format: 'planner-ifc',
     plannerSummary: summarizeLines(builder.items),

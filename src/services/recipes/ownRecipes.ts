@@ -57,11 +57,14 @@ export function loadOwnRecipes(): CostRecipe[] {
 }
 
 function save(recipes: CostRecipe[]): CostRecipe[] {
-  storage()?.setItem(STORAGE_KEY, JSON.stringify(recipes));
+  const store = storage();
+  // Niet stil niets doen: dan staat er "bewaard" terwijl het recept weg is.
+  if (!store) throw new Error('This browser does not allow storage.');
+  store.setItem(STORAGE_KEY, JSON.stringify(recipes));
   return recipes;
 }
 
-/** Voegt een eigen recept toe; een recept met hetzelfde id wordt vervangen. */
+/** Voegt een eigen recept toe; een recept met hetzelfde id wordt vervangen. Gooit een fout als bewaren niet lukt. */
 export function saveOwnRecipe(recipe: CostRecipe): CostRecipe[] {
   return save([...loadOwnRecipes().filter((r) => r.id !== recipe.id), recipe]);
 }

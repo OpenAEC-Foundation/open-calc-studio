@@ -1,7 +1,7 @@
 import i18next from 'i18next';
 import { useAppStore } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
-import { countryHasProjectDocuments, isProjectDocumentView } from '@/services/report/projectDocumentViews';
+import { countryHasProjectDocuments } from '@/services/report/projectDocumentViews';
 
 /**
  * Every control of the ribbon that the help search can find (issue #148).
@@ -64,6 +64,7 @@ const changes = r('home.changesGroup');
 const project = r('home.projectGroup');
 const helpGroup = r('home.helpGroup');
 const reporting = r('rapportage.reporting');
+const execution: Text = () => uiText('shell.execution', 'Execution');
 const reportDisplay = r('rapportage.display');
 const sheets = r('spreadsheet.sheets');
 const sheetFormat = r('spreadsheet.format');
@@ -126,10 +127,13 @@ export const RIBBON_COMMANDS = {
   'reports.ibis': reports(reporting, r('rapportage.viewBouw2')),
   'reports.directie': reports(reporting, r('rapportage.viewDirectie')),
   'reports.afmetingenstaat': reports(reporting, r('rapportage.viewAfmetingenstaat')),
-  // Spaanse projectdocumenten (#161): alleen bij Spanje en Mexico.
+  'reports.standvanhetwerk': reports(execution, r('rapportage.viewStandVanHetWerk')),
+  'reports.termijnstaat': reports(execution, r('rapportage.viewTermijnstaat')),
+  // De overzichten (#291) zijn er in elk land, de Spaanse documenten (#161) alleen bij Spanje en Mexico.
   'reports.projectDocuments': reports(r('rapportage.projectGroup'), r('rapportage.projectDocuments'), {
-    keywords: words('rapportage.docPresupuestoMediciones', 'rapportage.docCuadroPrecios1', 'rapportage.docCuadroPrecios2'),
-    available: () => countryHasProjectDocuments(useAppStore.getState().schedule?.country) || isProjectDocumentView(useAppStore.getState().reportView),
+    keywords: () => words('rapportage.docListadoRecursos', 'rapportage.docLargestItems', 'rapportage.docChapterCosts',
+      ...(countryHasProjectDocuments(useAppStore.getState().schedule?.country)
+        ? ['rapportage.docPresupuestoMediciones', 'rapportage.docCuadroPrecios1', 'rapportage.docCuadroPrecios2'] : []))(),
   }),
   'reports.properties': reports(reportDisplay, r('rapportage.properties')),
   'reports.pageA4': reports(reportDisplay, literal('A4')),
@@ -197,6 +201,17 @@ export function ribbonCommand(id: string): RibbonCommandDef | undefined {
   return Object.prototype.hasOwnProperty.call(RIBBON_COMMANDS, id)
     ? (RIBBON_COMMANDS as Record<string, RibbonCommandDef>)[id]
     : undefined;
+}
+
+const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.userAgent);
+
+/** The shortcut of a command as the user reads it (`Ctrl+V`, or `⌘V` on a Mac), if it has one. */
+export function shortcutText(id: string): string | undefined {
+  const keys = ribbonCommand(id)?.shortcut;
+  if (!keys) return undefined;
+  const mac = isMac();
+  const names: Record<string, [string, string]> = { mod: ['Ctrl', '⌘'], Enter: ['Enter', '↩'] };
+  return keys.map((key) => names[key]?.[mac ? 1 : 0] ?? key).join(mac ? '' : '+');
 }
 
 /** Attributes for a ribbon control that is not a `RibbonButton`. */

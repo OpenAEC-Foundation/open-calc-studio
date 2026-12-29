@@ -933,6 +933,8 @@ function buildBc3Import(text: string): ImportResult {
    * de calculator onafgerond.
    */
   let computedTotal = 0;
+  /** Bedrag per hoofdstuk en post zoals het bestand het noemt, voor het controlevenster (#161). */
+  const sourceAmounts: Record<string, number | null> = {};
 
   /** Eén knoop: hoofdstuk (recursief) of begrotingspost met rekenregels. */
   const emit = (parentItem: CostItem | null, parentKey: string, c: Bc3Concept, ch: Bc3Child | null, path: number[], depth: number): void => {
@@ -945,6 +947,7 @@ function buildBc3Import(text: string): ImportResult {
         description: summaryOf(c),
         notes: c.text ?? '',
       });
+      sourceAmounts[chapter.id] = Math.abs(c.price) >= 0.005 ? c.price : null;
       addBranch(chapter, c, path, depth + 1);
       return;
     }
@@ -963,6 +966,7 @@ function buildBc3Import(text: string): ImportResult {
       notes: c.text ?? '',
     });
     attachMeasurementLines(post, measurementKey(path, parentKey, c.key, path[path.length - 1] ?? 1), qty);
+    sourceAmounts[post.id] = Math.abs(c.price) >= 0.005 ? roundHalfUp(c.price * qty, rounding.total) : null;
     if (c.children.length === 0) {
       bareWith(post, c, qty, depth);
       return;
@@ -1181,6 +1185,12 @@ function buildBc3Import(text: string): ImportResult {
     warnings: capped,
     warningCodes: cappedCodes,
     format: 'bc3',
+    bc3Review: {
+      sourceTotal: root && Math.abs(root.price) >= 0.005 ? root.price : null,
+      sourceAmounts,
+      indirectPercent: indirectCosts,
+      embeddedIndirect: ciPosts > 0,
+    },
   };
 }
 

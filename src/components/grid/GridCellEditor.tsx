@@ -131,7 +131,8 @@ export const GridCellEditor: React.FC<Props> = ({ item, colIndex, style, onCommi
   }, [problem]);
 
   // Begintekst van de editor: de getypte toets als je met typen begon.
-  const initialValue = editValue || storedValue;
+  const startsEmpty = useAppStore((s) => s.editStartsEmpty);
+  const initialValue = startsEmpty ? '' : editValue || storedValue;
 
   // Zelfde inspringing als GridCell (padding per diepte + chevron op
   // containerrijen), zodat de tekst tijdens het bewerken op zijn plek

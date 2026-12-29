@@ -10,6 +10,7 @@ import { useAppStore } from '@/state/appStore';
 import { useGridEditing } from '@/components/grid/useGridEditing';
 import { getColumnsForView } from '@/components/grid/gridConstants';
 import { GridCell } from '@/components/grid/GridCell';
+import { useCellView } from '@/components/grid/useCellView';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { priceAddsToRate, priceIsHourlyRate, regelParts } from '@/services/calculation/regelParts';
 import type { CostItem } from '@/types/costModel';
@@ -32,13 +33,15 @@ let line: string;
 let commit: (item: CostItem, col: number, value: string) => void = () => {};
 function EditHarness() { commit = useGridEditing().commitEdit; return null; }
 
+function Cell(props: Omit<React.ComponentProps<typeof GridCell>, 'cellView'>) { return <GridCell {...props} cellView={useCellView()} />; }
+
 /** Een cel van de regel: tekst en uitleg. */
 async function cellOf(key: string, id = line): Promise<{ text: string; title: string }> {
   const cellNode = document.createElement('div'); document.body.append(cellNode);
   const cellRoot = createRoot(cellNode);
   const column = columns()[colOf(key)];
   await act(async () => cellRoot.render(
-    <GridCell item={item(id)} column={column} colWidth={70} rowIndex={0} isActive={false} hideTotal={false} />,
+    <Cell item={item(id)} column={column} colWidth={70} rowIndex={0} isActive={false} hideTotal={false} />,
   ));
   const cell = cellNode.querySelector('[title]') ?? cellNode.firstElementChild!;
   const out = { text: cellNode.textContent ?? '', title: cell.getAttribute('title') ?? '' };

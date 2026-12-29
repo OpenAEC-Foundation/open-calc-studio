@@ -28,9 +28,20 @@ jobs:
         run: |
           if [ -n "$REQUESTED_VERSION" ]; then node scripts/version.mjs set "$REQUESTED_VERSION"; else node scripts/version.mjs next; fi
           node scripts/version.mjs check
+      # Tells the release PR what still has to go into the shared schema (#232). Never blocks.
+      - name: Compare with the shared IFCX schema
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo 'Synchronizes application, embed, MCP, Cargo and MSI versions. Review release notes and run the required checks before merging and tagging; this workflow does not publish a release.'
+            echo
+            node scripts/check-ifcx-schema.mjs
+          } > "$RUNNER_TEMP/release-pr.md"
+          cat "$RUNNER_TEMP/release-pr.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: peter-evans/create-pull-request@v7
         with:
           branch: codex/prepare-calendar-release
           commit-message: 'chore: synchronize calendar release version'
           title: 'chore: prepare next calendar release'
-          body: 'Synchronizes application, embed, MCP, Cargo and MSI versions. Review release notes and run the required checks before merging and tagging; this workflow does not publish a release.'
+          body-path: ${{ runner.temp }}/release-pr.md

@@ -12,7 +12,7 @@ Deze pagina is voor als je een scherm niet kunt vinden, het programma wilt inric
 Met de kolom links ga je naar elke hoofdweergave van de geopende begroting.
 
 - **Projecten & bestanden** bovenaan toont je recente bestanden; hier begin of open je een begroting.
-- Onder **Begroten**, in de volgorde van het werk: **Begroting** (de begroting zelf), **Uren & opslagen**, **Rapporten** en **Controlecentrum**, en daarna **Begeleid begroten** en **Prompt & Begroot**, twee manieren om een begroting op te zetten.
+- Onder **Begroten**, in de volgorde van het werk: **Begroting** (de begroting zelf), **Uren & opslagen**, **Rapporten**, **Controlecentrum** en **Uitvoering**, en daarna **Begeleid begroten** en **Prompt & Begroot**, twee manieren om een begroting op te zetten.
 - Onder **Tekeningen & gegevens**: **PDF & metingen**, **3D & hoeveelheden**, **Rekenbladen** en **IFC-gegevens**.
 - Onderaan: **Voorkeuren**, en **Menu inklappen** om de kolom tot icoontjes te verkleinen als je ruimte nodig hebt. In een smal venster staan er alleen icoontjes.
 
@@ -27,6 +27,10 @@ Een werkplek is een bewaarde indeling: welke weergave open staat, hoe breed de z
 | **Meten** | **PDF & metingen** |
 | **Begroten** | De begroting met het paneel **Eigenschappen** |
 | **Controleren** | De begroting met links het paneel **Structuur** en rechts **Eigenschappen** |
+
+Deze drie laten de begrotingstabel zoals jij hem hebt ingesteld: de indeling, de zoom en de verborgen kolommen blijven staan. Een eigen werkplek stelt die wel in.
+
+Het programma onthoudt ze ook vanzelf, samen met het rapport dat je het laatst koos. Het opent zoals je het achterliet, welke begroting je ook opent. Dit staat bij je eigen instellingen, niet in de begroting.
 
 Zo bewaar je je eigen indeling:
 

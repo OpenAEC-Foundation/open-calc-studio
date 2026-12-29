@@ -15,6 +15,7 @@
       "ignore": "— yok say —",
       "code": "Kod",
       "nr": "No",
+      "note": "Not",
       "description": "Açıklama",
       "unit": "Birim",
       "quantity": "Miktar",
@@ -114,6 +115,27 @@
     },
     "plannerTitle": "Open Planner Studio’dan içe aktarıldı"
   },
+  "bc3Review": {
+    "title": "BC3 dosyasını denetle",
+    "chapters": "Bölümler",
+    "posts": "Kalemler",
+    "resources": "Kaynak satırları",
+    "measurementLines": "Metraj satırları",
+    "indirect": "Dolaylı maliyetler",
+    "fileAmount": "Dosyada",
+    "calculatedAmount": "Hesaplanan",
+    "difference": "Fark",
+    "basis": "Tutarlar {{currency}} cinsinden, ek ücretler ve vergi hariç. Tire: dosya tutar vermiyor veya karşılaştırılamıyor.",
+    "indirectNote": "%{{percent}} dolaylı maliyet her kaleme satır olarak eklendi. Dosyadaki kalem tutarları bunu içermez; bu yüzden yalnızca bölümler karşılaştırılır.",
+    "warnings": "Bulgular ({{n}})",
+    "onlyDifferences": "Yalnızca farkları göster ({{n}})",
+    "row": "Bölüm veya kalem",
+    "noDifferences": "Fark yok.",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "page": "Sayfa {{page}} / {{total}}",
+    "import": "İçe aktar"
+  },
   "costRecipe": {
     "title": "Maliyet reçetesi",
     "recipes": "Reçeteler",
@@ -142,5 +164,20 @@
     "insertVariants": "Varyantları keşif varyantları olarak yerleştir",
     "undoInsert": "Maliyet reçetesi: {{name}}",
     "undoInsertVariants": "Maliyet reçetesi: {{name}}, {{count}} varyant"
+  },
+  "saveRecipe": {
+    "title": "Reçete olarak kaydet",
+    "now": "Şimdi, {{quantity}} için",
+    "inRecipe": "Reçetede",
+    "follows": "Orantılı",
+    "fixed": "Sabit",
+    "frozen": "Bu yüzde satırları yüzde olarak değil, tutar olarak kaydedilir: {{names}}.",
+    "noQuantity": "Bu kalemin miktarı yok. Önce miktarı girin; reçete, birim başına miktarı bununla hesaplar.",
+    "unknownUnit": "Reçete bu birimi tanımıyor: {{units}}. Önce listeden bir birim seçin.",
+    "saved": "Kendi reçeteleriniz altına kaydedildi. Maliyet reçetesi ile ekleyin.",
+    "ratio": "{{quantity}} {{unit}} başına",
+    "noLines": "Bu kalemde kaydedilecek satır veya fiyat yok.",
+    "notStored": "Kaydedilmedi: bu tarayıcı reçeteyi saklayamıyor.",
+    "replaces": "Bu adda bir reçeteniz zaten var. Kaydederseniz onun yerine geçer."
   }
 }

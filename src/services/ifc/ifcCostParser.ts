@@ -193,6 +193,8 @@ export function parseIfcCostFile(content: string): { schedule: CostSchedule; ite
       const vk = text('verrekenbaar');
       if (vk === 'V' || vk === 'A' || vk === 'N' || vk === 'F') item.verrekenbaar = vk;
       if (text('unit')) item.unit = text('unit') as CostUnit;
+      const perParent = own.get('quantityPerParent');
+      if (typeof perParent === 'number' && item.rowType === 'regel') item.quantityPerParent = perParent;
       const pct = own.get('staartPercentage');
       if (typeof pct === 'number' && item.rowType.startsWith('staart_')) item.staartPercentage = pct;
     }
@@ -274,12 +276,17 @@ export function parseIfcCostFile(content: string): { schedule: CostSchedule; ite
 
   // Calculate depths
   const items = Array.from(itemMap.values());
+  const childrenOf = new Map<string | null, CostItem[]>();
+  for (const item of items) {
+    const siblings = childrenOf.get(item.parentId);
+    if (siblings) siblings.push(item); else childrenOf.set(item.parentId, [item]);
+  }
   // Elke ouder (ook een begrotingspost met regels eronder) geeft diepte door, niet alleen een
   // hoofdstuk; `seen` voorkomt een eindeloze lus bij een kring in het bestand.
   const seen = new Set<string>();
   function setDepth(parentId: string | null, depth: number) {
-    for (const item of items) {
-      if (item.parentId === parentId && !seen.has(item.id)) {
+    for (const item of childrenOf.get(parentId) ?? []) {
+      if (!seen.has(item.id)) {
         seen.add(item.id);
         item.depth = depth;
         setDepth(item.id, depth + 1);

@@ -4,6 +4,26 @@
  * mee met de plak-offset, absolute delen ($A$1, $A1, A$1) blijven staan.
  */
 
+/**
+ * Sluit open haakjes van een formule af bij het vastleggen, zoals Excel en
+ * LibreOffice: "=SUM(A1:A3" wordt "=SUM(A1:A3)". Haakjes binnen tekst tussen
+ * aanhalingstekens tellen niet mee; een formule met te veel sluithaakjes of
+ * een open tekst blijft zoals hij is (#161).
+ */
+export function closeFormulaParentheses(value: string): string {
+  if (!value.startsWith('=')) return value;
+  let depth = 0;
+  let inString = false;
+  for (const ch of value) {
+    // Een "" binnen tekst wisselt twee keer, dus blijft tekst.
+    if (ch === '"') inString = !inString;
+    if (inString) continue;
+    if (ch === '(') depth++;
+    else if (ch === ')' && --depth < 0) return value;
+  }
+  return !inString && depth > 0 ? value.trimEnd() + ')'.repeat(depth) : value;
+}
+
 /** Kolomletters → 0-gebaseerde index (A=0, Z=25, AA=26, …). */
 export function colIndexFromLabel(label: string): number {
   let n = 0;

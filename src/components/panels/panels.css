@@ -20,7 +20,7 @@
 
 .prop-input:focus {
   border-color: var(--theme-focus-color);
-  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
+  box-shadow: 0 0 0 2px rgba(240, 140, 10, 0.2);
 }
 
 /* Valutakeuze met zoeken (CurrencyPicker): rijen zoals de ResourcePicker. De lijst
@@ -58,7 +58,7 @@
   border-top: 1px solid var(--theme-border);
 }
 .currency-picker-show-all {
-  color: var(--theme-accent);
+  color: var(--theme-accent-tint);
 }
 .currency-picker-option.selected {
   background: var(--theme-grid-active-bg);
@@ -79,14 +79,20 @@
   font-size: 11px;
   font-family: var(--oa-font-body);
   outline: none;
-  resize: none;
+  /* Notes can be long (a Presto-style item text, #161): drag the bottom edge
+     to make the field taller. It starts at the old height. */
+  display: block;
+  resize: vertical;
   height: 64px;
+  min-height: 64px;
+  max-height: 70vh;
+  line-height: 1.45;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .prop-textarea:focus {
   border-color: var(--theme-focus-color);
-  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
+  box-shadow: 0 0 0 2px rgba(240, 140, 10, 0.2);
 }
 
 .prop-value {
@@ -498,26 +504,38 @@
 }
 
 .resource-picker {
-  background: var(--theme-dialog-bg, #36363E);
+  background: var(--theme-dialog-bg, #1C1917);
   border: 1px solid var(--theme-dialog-border, #4a4a54);
   border-radius: 12px;
   box-shadow: var(--theme-dialog-shadow, 0 10px 15px -3px rgba(0, 0, 0, 0.1));
   width: 980px;
-  max-width: 94vw;
+  max-width: 98vw;
   height: 680px;
-  max-height: 88vh;
+  max-height: 96vh;
   display: flex;
   flex-direction: column;
   font-family: var(--oa-font-body);
+  /* Movable and resizable (#161): drag the title bar, or the bottom-right corner. */
+  resize: both;
+  overflow: hidden;
+  min-width: min(560px, 94vw);
+  min-height: min(360px, 88vh);
 }
 
 .resource-picker-header {
+  cursor: move;
+  touch-action: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
   border-bottom: 1px solid var(--theme-border);
+}
+
+.resource-picker-header button,
+.resource-picker-header a {
+  cursor: pointer;
 }
 
 .resource-picker-header h2 {
@@ -573,6 +591,23 @@
   overflow: hidden;
 }
 
+/* Divider between the sidebar and the list (#161): drag to change the sidebar width. */
+.resource-picker-splitter {
+  width: 5px;
+  margin-left: -3px;
+  flex: none;
+  position: relative;
+  z-index: 1;
+  cursor: col-resize;
+  touch-action: none;
+}
+.resource-picker-splitter:hover,
+.resource-picker-splitter:focus-visible,
+.resource-picker-splitter.dragging {
+  outline: none;
+  background: var(--theme-border);
+}
+
 /* ── Sidebar: price libraries, then categories ── */
 .resource-picker-side {
   width: 260px;
@@ -612,7 +647,7 @@
   padding: 0;
   background: none;
   border: none;
-  color: var(--theme-accent);
+  color: var(--theme-accent-tint);
   font-size: 11px;
   font-family: var(--oa-font-body);
   font-weight: 500;
@@ -962,7 +997,7 @@
 }
 .resource-picker-row.selected .rp-lib-badge { color: inherit; border-color: currentColor; }
 /* The type colours are unreadable on the orange selection: a light chip there. */
-.resource-picker-row.selected .rp-type-badge { background-color: rgba(255, 255, 255, 0.92) !important; color: #1f2937 !important; border-color: transparent !important; }
+.resource-picker-row.selected .rp-type-badge { background-color: rgba(255, 255, 255, 0.92) !important; color: #1C1917 !important; border-color: transparent !important; }
 
 .rp-type-badge {
   display: inline-block;
@@ -1051,7 +1086,7 @@
 .price-update-dialog button.rp-ghost-btn:hover { border-color: var(--theme-accent); color: var(--theme-text); background: var(--theme-hover); }
 .price-update-dialog button.resource-picker-close { padding: 4px; border: none; background: none; color: var(--theme-text-secondary); }
 .price-update-dialog button.resource-picker-close:hover { background: var(--theme-hover); color: var(--theme-text); }
-.price-update-dialog button.rp-link-btn { padding: 0; border: none; background: none; color: var(--theme-accent); }
+.price-update-dialog button.rp-link-btn { padding: 0; border: none; background: none; color: var(--theme-accent-tint); }
 .price-update-dialog button.resource-picker-add-btn { padding: 6px 20px; background: var(--theme-btn-primary-bg); color: var(--theme-btn-primary-text); border: 1.5px solid var(--theme-btn-primary-border); border-radius: 8px; font-weight: 500; }
 .price-update-dialog .rp-banner { margin: 0; }
 
@@ -1097,13 +1132,13 @@
 .price-update-dialog .pu-status { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; white-space: nowrap; border: 1px solid; }
 .price-update-dialog .pu-status.good { color: color-mix(in srgb, #10b981 55%, var(--theme-text)); border-color: color-mix(in srgb, #10b981 40%, transparent); background: color-mix(in srgb, #10b981 10%, transparent); }
 .price-update-dialog .pu-status.muted { color: var(--theme-text-secondary); border-color: var(--theme-border); }
-.price-update-dialog .pu-status.warn { color: var(--theme-accent); border-color: color-mix(in srgb, var(--theme-accent) 40%, transparent); background: color-mix(in srgb, var(--theme-accent) 10%, transparent); }
+.price-update-dialog .pu-status.warn { color: var(--theme-accent-tint); border-color: color-mix(in srgb, var(--theme-accent) 40%, transparent); background: color-mix(in srgb, var(--theme-accent) 10%, transparent); }
 .price-update-dialog .pu-more { margin: 8px 10px; }
 /* Where Add puts the resource: always visible, so Add is never a mystery. */
 .rp-add-target { color: var(--theme-text); font-weight: 500; }
 .rp-side-title-actions { display: inline-flex; align-items: center; gap: 6px; }
-.rp-add-library { width: 22px; height: 22px; color: var(--theme-accent); }
-.rp-add-library:hover { color: var(--theme-accent); background: color-mix(in srgb, var(--theme-accent) 12%, transparent); }
+.rp-add-library { width: 22px; height: 22px; color: var(--theme-accent-tint); }
+.rp-add-library:hover { color: var(--theme-accent-tint); background: color-mix(in srgb, var(--theme-accent) 12%, transparent); }
 
 /* ── Projectgegevens dialog (issue #46) ──
    Quiet, flat sections in the OpenAEC Blueprint tokens: hairline borders, no
@@ -1201,6 +1236,14 @@
   font-size: var(--oa-size-label);
   color: var(--oa-text-secondary);
 }
+.contract-settings__sub {
+  margin: 14px 0 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--oa-border);
+  font-size: var(--oa-size-label);
+  font-weight: var(--oa-weight-semibold);
+}
+.contract-settings__check { display: flex; align-items: center; gap: 6px; align-self: end; min-height: 26px; font-size: var(--oa-size-label); }
 @media (prefers-reduced-motion: reduce) {
   .pd-card__chevron { transition: none; }
 }

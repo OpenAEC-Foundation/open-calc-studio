@@ -48,6 +48,12 @@ export const reportNacalculatieIcon = `<svg aria-hidden="true" fill="none" strok
 /** Afmetingenstaat — document met een maatlat (meetregels per post). */
 export const reportAfmetingenstaatIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" stroke-width="2"/><path d="M8 8h8M8 11.5h5" stroke-width="2" stroke-linecap="round"/><path d="M7.5 17h9M7.5 17v-2M10.5 17v-1.2M13.5 17v-2M16.5 17v-1.2" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 
+/** Termijnstaat — a sheet with lines and a sum under a rule. */
+export const reportTermijnstaatIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" stroke-width="2"/><path d="M8 8h8M8 11.5h8" stroke-width="1.2" stroke-linecap="round" opacity=".45"/><path d="M8 14.5h8" stroke-width="1.2" stroke-linecap="round"/><path d="M11.5 17.5H16" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+/** Stand van het werk — a sheet with bars that are partly filled. */
+export const reportStandVanHetWerkIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" stroke-width="2"/><path d="M8 8.5h8M8 12h8M8 15.5h8" stroke-width="1.2" stroke-linecap="round" opacity=".45"/><path d="M8 8.5h6M8 12h3.5M8 15.5h1.5" stroke-width="2" stroke-linecap="round"/></svg>`;
+
 /** Bouw 1 — vaste uitvoerlay-out nummer 1. */
 export const reportBouw1Icon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" stroke-width="2"/><text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor" stroke="none">1</text></svg>`;
 
@@ -117,6 +123,8 @@ export const decimalDownIcon = `<svg aria-hidden="true" fill="none" stroke="curr
 export const percentIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3" stroke-width="2"/><circle cx="17" cy="17" r="3" stroke-width="2"/><path stroke-width="2" stroke-linecap="round" d="M19 5L5 19"/></svg>`;
 /** Prijsbibliotheek: open boek. */
 export const libraryIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C10.5 5 8.5 4.5 4 4.5v13c4.5 0 6.5.5 8 2 1.5-1.5 3.5-2 8-2v-13c-4.5 0-6.5.5-8 2zm0 0v13"/></svg>`;
+/** Kostenrecept: een bouwdeel (gemetselde wand) uit zijn maten. */
+export const costRecipeIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5" stroke-width="2"/><path stroke-width="2" d="M3 9.5h18M3 14.5h18M9 4.5v5M15 9.5v5M9 14.5v5"/></svg>`;
 /** Kolom Hoeveelheid tonen of verbergen. */
 export const quantityIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" d="M9.5 4l-2 16m9-16l-2 16M4.5 9h16m-17 6h16"/></svg>`;
 /** Kolom Soort: een label (soort van een regel). */

@@ -18,6 +18,15 @@ it('starts container dialogs under the mounted user directory', () => {
   expect(nativeDialogDefaultPath('/openaec/project/Estimate.pdf')).toBe('/openaec/project/Estimate.pdf');
   expect(nativeDialogDefaultPath('../config/Estimate.pdf')).toBe('/openaec/Estimate.pdf');
 });
+it('the desktop app starts without a script from a website', () => {
+  const html = readFileSync('index.html', 'utf8');
+  const source = /<script id="openaec-analytics-loader">([\s\S]*?)<\/script>/.exec(html)![1];
+  const added: unknown[] = [];
+  runInNewContext(source, { window: { __TAURI_INTERNALS__: {} }, document: { createElement: () => ({}), head: { appendChild: (node: unknown) => added.push(node) } } });
+  expect(added).toHaveLength(0);
+  // No other script tag may name a website either.
+  expect(html).not.toMatch(/<script[^>]*\ssrc=["']https?:/i);
+});
 it.each([true, false])('the startup analytics loader respects container=%s before creating any request', container => {
   const html = readFileSync('index.html', 'utf8');
   const source = /<script id="openaec-analytics-loader">([\s\S]*?)<\/script>/.exec(html)![1];
