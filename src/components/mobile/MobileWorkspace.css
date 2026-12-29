@@ -36,7 +36,7 @@
 .mobile-brand div { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .mobile-brand strong { font-size: 16px; }
 .mobile-brand small { color: var(--theme-text-secondary); font-size: 11px; }
-.mobile-statistics { flex: none; margin-left: auto; min-height: 44px; padding: 6px 10px; border: 1px solid var(--theme-border); border-radius: 8px; background: var(--theme-surface); color: var(--theme-text-secondary); font-size: 12px; }
+.mobile-workspace .mobile-statistics { flex: none; margin-left: auto; min-height: 44px; padding: 6px 10px; border: 1px solid var(--theme-border); border-radius: 8px; background: var(--theme-surface); color: var(--theme-text-secondary); font-size: 12px; }
 /* Zwevende knop van het gedeelde statistiekscript: in de mobiele kop vervangen. */
 .ocs-mobile-workspace #analytics-settings { display: none; }
 /* Het toestemmingspaneel opent onder de knop in de kop, niet over de navigatie

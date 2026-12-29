@@ -591,6 +591,8 @@
     "addMoreWork": "Dodaj višak radova",
     "variationDrops": "Što otpada",
     "variationAmountOnly": "samo iznos",
+    "variationMoreOf": "Više od",
+    "variationOwnAmount": "vlastiti iznos, bez stavke",
     "milestonesNotWhole": "Prekretnice zajedno iznose {{percent}}%, a ne 100%. Nastaviti?",
     "milestoneShare": "% ugovorene cijene",
     "dropOf": "od {{quantity}}",

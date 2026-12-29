@@ -15,7 +15,7 @@ import {
   updateTerm, visibleRows,
   type ExecutionChapterRow, type ExecutionPostRow, type ExecutionRow, type ExecutionStatement, type PostFilter,
 } from '@/services/execution/executionStatement';
-import { canRelayBaseline, contractDeviations, contractLevel, extraWorkIn, isLessWork, postsInChapters, postsOfOrder, rowsOfOrders, setVariations, withOrderNames, withoutDropped, withoutExtra, type ContractLevel } from '@/services/execution/variations';
+import { canRelayBaseline, contractDeviations, contractLevel, extraQuantities, extraWorkIn, isLessWork, postsInChapters, postsOfOrder, rowsOfOrders, setVariations, withOrderNames, withoutDropped, withoutExtra, type ContractLevel } from '@/services/execution/variations';
 import { confirmThen } from '@/utils/confirmDialog';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 import { measurementDecimalsOf } from '@/services/measurement/measurementLines';
@@ -591,7 +591,7 @@ export const ExecutionView: React.FC = () => {
    */
   const workOut = (order: VariationOrder) => {
     const state = useAppStore.getState();
-    const own = order.chapterId ?? order.droppedId;
+    const own = order.chapterId ?? order.droppedId ?? order.extraOf;
     if (own && state.items.some(item => item.id === own)) { state.revealItem(own); return; }
     // Dropped work that is gone has no place there, and a term that can no longer change makes none.
     if (frozen || isLessWork(order)) return;
@@ -607,7 +607,7 @@ export const ExecutionView: React.FC = () => {
       { id: postId, field: 'description', value: name },
     ]);
     // Agreed already: that amount stands, and the estimate shows what it is made of. Otherwise the work sets the amount.
-    const { amount, worth: _worth, prices: _prices, ...open } = order;
+    const { amount, worth: _worth, prices: _prices, extraOf: _of, extraQuantity: _extra, ...open } = order;
     const rest = order.approvedOn && amount !== undefined ? { ...open, amount } : open;
     state.setSchedule({ execution: setVariations(data, (data.variations ?? []).map(other => (other.id === order.id ? { ...rest, description: name, chapterId } : other))) });
     state.updateDocument(state.activeDocumentId, { isModified: true });
@@ -789,11 +789,12 @@ export const ExecutionView: React.FC = () => {
   const billed = certificate && execution.terms.slice(0, execution.terms.indexOf(term) + 1).some(candidate => termMilestones(execution, candidate.id))
     ? { before: certificate.previous, toDate: certificate.valueToDate } : { before, toDate: level.toDate };
   // The contract pays a post up to the quantity agreed; more of it is billed once it is extra work.
+  const agreedMore = extraQuantities((execution.variations ?? []).filter(order => level.counted.includes(order.id)));
   const beyond = frozen || milestoneBasis ? [] : todo.rows.filter(row => {
     if (row.kind !== 'post' || !row.inContract || marks.dropped.has(row.id) || row.budgetQuantity <= 0) return false;
     // With an order for more of it, up to what the estimate has now.
     const more = (execution.variations ?? []).some(order => order.chapterId === row.id && level.counted.includes(order.id));
-    return row.toDate - (more ? row.estimateQuantity ?? row.budgetQuantity : row.budgetQuantity) > 1e-6;
+    return row.toDate - (more ? row.estimateQuantity ?? row.budgetQuantity : row.budgetQuantity) - (agreedMore.get(row.id) ?? 0) > 1e-6;
   });
   const beyondNames = [...beyond.slice(0, 3).map(row => [row.code, row.description].filter(Boolean).join(' ')), ...(beyond.length > 3 ? ['…'] : [])].join(', ');
   const deviationCount = frozen ? 0 : contractDeviations(execution, statement).length;

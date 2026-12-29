@@ -592,6 +592,8 @@
     "addMoreWork": "ເພີ່ມວຽກເພີ່ມ",
     "variationDrops": "ວຽກທີ່ຕັດອອກ",
     "variationAmountOnly": "ຈຳນວນເງິນເທົ່ານັ້ນ",
+    "variationMoreOf": "ເພີ່ມຈາກ",
+    "variationOwnAmount": "ຈຳນວນເງິນແຍກ, ບໍ່ມີລາຍການ",
     "milestonesNotWhole": "ຫຼັກໝາຍລວມກັນແມ່ນ {{percent}}% ບໍ່ແມ່ນ 100%. ສືບຕໍ່ບໍ?",
     "milestoneShare": "% ຂອງມູນຄ່າສັນຍາ",
     "dropOf": "ຈາກ {{quantity}}",

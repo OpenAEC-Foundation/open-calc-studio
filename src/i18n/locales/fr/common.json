@@ -591,6 +591,8 @@
     "addMoreWork": "Ajouter des travaux en plus",
     "variationDrops": "Ce qui est supprimé",
     "variationAmountOnly": "montant seul",
+    "variationMoreOf": "En plus de",
+    "variationOwnAmount": "montant propre, sans poste",
     "milestonesNotWhole": "Les jalons totalisent {{percent}}% et non 100%. Continuer ?",
     "milestoneShare": "% du montant du marché",
     "dropOf": "sur {{quantity}}",

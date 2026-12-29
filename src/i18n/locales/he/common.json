@@ -593,6 +593,8 @@
     "addMoreWork": "הוספת תוספת",
     "variationDrops": "מה נגרע",
     "variationAmountOnly": "סכום בלבד",
+    "variationMoreOf": "עוד מתוך",
+    "variationOwnAmount": "סכום נפרד, ללא סעיף",
     "milestonesNotWhole": "סכום אבני הדרך הוא {{percent}}% ולא 100%. להמשיך?",
     "milestoneShare": "% מסכום החוזה",
     "dropOf": "מתוך {{quantity}}",

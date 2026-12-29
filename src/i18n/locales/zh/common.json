@@ -591,6 +591,8 @@
     "addMoreWork": "添加增加工程",
     "variationDrops": "取消的工程",
     "variationAmountOnly": "仅金额",
+    "variationMoreOf": "增加的项目",
+    "variationOwnAmount": "单独金额，无项目",
     "milestonesNotWhole": "里程碑合计为{{percent}}%，而不是100%。是否继续？",
     "milestoneShare": "占合同金额的%",
     "dropOf": "/ {{quantity}}",

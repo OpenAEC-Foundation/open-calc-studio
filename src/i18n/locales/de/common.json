@@ -591,6 +591,8 @@
     "addMoreWork": "Mehrleistung hinzufügen",
     "variationDrops": "Was entfällt",
     "variationAmountOnly": "nur ein Betrag",
+    "variationMoreOf": "Mehr von",
+    "variationOwnAmount": "eigener Betrag, keine Position",
     "milestonesNotWhole": "Die Meilensteine ergeben zusammen {{percent}}% statt 100%. Fortfahren?",
     "milestoneShare": "% der Auftragssumme",
     "dropOf": "von {{quantity}}",

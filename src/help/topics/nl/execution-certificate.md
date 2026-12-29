@@ -33,7 +33,7 @@ Een regel die niet van toepassing is, blijft weg. Het paneel naast de tabel heef
 
 ## Aanneemsom, inhouding, voorschot en ondertekenen
 
-Die vul je één keer in voor het project: **Begroting › Projectgegevens**, kaart **Contract**. Met de knop **Ondertekening termijnstaat** in het paneel open je dezelfde kaart. Daar vul je in wie er tekent en waar. Vink **Vakken om te tekenen afdrukken** aan voor twee regels om te tekenen onder de termijnstaat.
+Die vul je één keer in voor het project: **Begroting › Projectgegevens**, kaart **Contract**. Met de knop **Ondertekening termijnstaat** in het paneel open je dezelfde gegevens. Daar vul je in wie er tekent en waar. Vink **Vakken om te tekenen afdrukken** aan voor twee regels om te tekenen onder de termijnstaat.
 
 De **inhouding** is het deel dat de opdrachtgever achterhoudt tot het werk klaar is. Het **voorschot** is geld dat hij vooraf heeft betaald: elke termijn gaat er een deel van af, tot het op is. Is 40% van het contractwerk gereed, dan is 40% van het voorschot verrekend. Meerwerk telt daarvoor niet mee. De inhouding aan het eind terugbetalen kan het programma nog niet.
 

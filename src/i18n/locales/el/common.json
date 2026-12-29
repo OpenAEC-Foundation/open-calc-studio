@@ -591,6 +591,8 @@
     "addMoreWork": "Προσθήκη πρόσθετης εργασίας",
     "variationDrops": "Τι αφαιρείται",
     "variationAmountOnly": "μόνο ποσό",
+    "variationMoreOf": "Περισσότερο από",
+    "variationOwnAmount": "δικό του ποσό, χωρίς εργασία",
     "milestonesNotWhole": "Τα ορόσημα αθροίζουν σε {{percent}}% και όχι σε 100%. Συνέχεια;",
     "milestoneShare": "% του συμβατικού τιμήματος",
     "dropOf": "από {{quantity}}",

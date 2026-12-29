@@ -595,6 +595,8 @@
     "addMoreWork": "إضافة أعمال إضافية",
     "variationDrops": "ما الذي يُحذف",
     "variationAmountOnly": "مبلغ فقط",
+    "variationMoreOf": "المزيد من",
+    "variationOwnAmount": "مبلغ مستقل، بلا بند",
     "milestonesNotWhole": "مجموع المعالم الرئيسية {{percent}}% وليس 100%. متابعة؟",
     "milestoneShare": "% من قيمة العقد",
     "dropOf": "من {{quantity}}",

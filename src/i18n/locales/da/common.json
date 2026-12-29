@@ -591,6 +591,8 @@
     "addMoreWork": "Tilføj tillæg",
     "variationDrops": "Hvad udgår",
     "variationAmountOnly": "kun et beløb",
+    "variationMoreOf": "Mere af",
+    "variationOwnAmount": "eget beløb, ingen post",
     "milestonesNotWhole": "Milepælene udgør tilsammen {{percent}}% og ikke 100%. Fortsæt?",
     "milestoneShare": "% af entreprisesummen",
     "dropOf": "af {{quantity}}",

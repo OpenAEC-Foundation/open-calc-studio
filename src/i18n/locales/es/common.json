@@ -591,6 +591,8 @@
     "addMoreWork": "Añadir obra adicional",
     "variationDrops": "Qué se suprime",
     "variationAmountOnly": "solo un importe",
+    "variationMoreOf": "Más de",
+    "variationOwnAmount": "importe propio, sin partida",
     "milestonesNotWhole": "Los hitos suman {{percent}}% y no 100%. ¿Continuar?",
     "milestoneShare": "% del importe del contrato",
     "dropOf": "de {{quantity}}",
