@@ -79,8 +79,14 @@ describe('the price of a row', () => {
     await fill(field()!, '0,525');
     await press(field()!, 'Enter');
     expect(getOwnPrice('list:brick', 'EUR')?.price).toBe(0.525);
+    // On to the price below; after the last one back to the search field.
+    expect(field()!.getAttribute('aria-label')).toBe('Prijs van Sand');
+    expect(document.activeElement).toBe(field());
+    expect(row('Sand').getAttribute('aria-selected')).toBe('true');
+    for (let left = container.querySelectorAll('.resource-picker-row').length; field() && left > 0; left--) await press(field()!, 'Enter');
     expect(field()).toBeNull();
     expect(document.activeElement).toBe(search());
+    expect(listOwnPrices()).toHaveLength(1);
     expect(cell('Brick').querySelector('.rp-own-price')!.textContent).toBe('eigen prijs');
     expect(cell('Brick').title.replace(/\s/g, ' ')).toBe('Prijs in de bibliotheek: € 0,45');
     expect(isOpen()).toBe(true);

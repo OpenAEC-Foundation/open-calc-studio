@@ -34,7 +34,7 @@ Next to an own library you can rename it, load a **New version…** of the same 
 You can change the prices in the list, also in the English library and in your own price lists.
 
 1. In the price library window, click the price, or **Enter price** if there is none.
-2. Type your price and press `Enter`. `Esc` cancels.
+2. Type your price and press `Enter`; you go on to the price below. `Esc` cancels.
 
 Below the price you now see **own price**. Point at it to see the price of the library. To go back to the library price, click your price, empty the field and press `Enter`.
 

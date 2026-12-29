@@ -2,7 +2,7 @@ import { uiText } from '@/i18n/uiText';
 import React, { useState, useMemo, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
-import type { ResourceLibraryItem, ResourceType } from '@/types/costModel';
+import type { ResourceLibraryItem } from '@/types/costModel';
 import { formatCurrency, formatCurrencyKeepZero, formatMoneyKeepZero } from '@/utils/formatting';
 import { confirmDialog } from '@/utils/confirmDialog';
 import { formatUnit } from '@/i18n/formatUnit';
@@ -25,14 +25,6 @@ const LONG_LIST = 300;
 /** Height of a row in a long list, and how many rows to draw above and below what is in view. */
 const ROW_HEIGHT = 34;
 const EXTRA_ROWS = 15;
-
-const RESOURCE_TYPE_COLORS: Record<ResourceType, string> = {
-  arbeid: '#3b82f6',
-  materieel: '#f59e0b',
-  materiaal: '#10b981',
-  onderaannemer: '#8b5cf6',
-  overig: '#6b7280',
-};
 
 /** Place, size and sidebar width of the window, kept while the app runs (#161). */
 let lastOffset = { x: 0, y: 0 };
@@ -328,7 +320,13 @@ export const ResourcePicker: React.FC = () => {
   const finishPrice = (item: ResourceLibraryItem, change: OwnPriceChange, byEnter: boolean) => {
     if (editing.current?.id !== item.id) return;
     stopEditing();
-    if (byEnter) searchRef.current?.focus();
+    if (byEnter) {
+      // On to the price below, like in a spreadsheet; after the last one back to the search field.
+      const from = filtered.findIndex(i => i.id === item.id);
+      const below = filtered.findIndex((i, index) => index > from && i.unitSupported !== false);
+      if (below === -1) searchRef.current?.focus();
+      else { setSelectedIndex(below); editPrice(filtered[below]); }
+    }
     if (change.kind === 'none') return;
     setError('');
     const run = (async () => {
@@ -537,7 +535,6 @@ export const ResourcePicker: React.FC = () => {
                       <span
                         className="rp-type-badge"
                         title={t(`dialogs:resourceTypes.${item.resourceType}`)}
-                        style={{ backgroundColor: RESOURCE_TYPE_COLORS[item.resourceType] + '22', color: RESOURCE_TYPE_COLORS[item.resourceType], borderColor: RESOURCE_TYPE_COLORS[item.resourceType] + '44' }}
                       >
                         {t(`dialogs:resourceTypes.${item.resourceType}`)}
                       </span>

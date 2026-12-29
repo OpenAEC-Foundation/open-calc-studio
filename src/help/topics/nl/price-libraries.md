@@ -34,7 +34,7 @@ Naast een eigen bibliotheek kun je hem hernoemen, een **Nieuwe versie…** van d
 Je kunt de prijzen in de lijst aanpassen, ook in de Engelse bibliotheek en in je eigen prijslijsten.
 
 1. Klik in het venster van de prijsbibliotheek op de prijs, of op **Invullen** als er geen prijs is.
-2. Typ je prijs en druk op `Enter`. Met `Esc` annuleer je.
+2. Typ je prijs en druk op `Enter`; je gaat dan door naar de prijs eronder. Met `Esc` annuleer je.
 
 Onder de prijs staat nu **eigen prijs**. Wijs hem aan om de prijs uit de bibliotheek te zien. Wil je die terug, klik dan op je prijs, maak het vak leeg en druk op `Enter`.
 
