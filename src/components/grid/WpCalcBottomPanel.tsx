@@ -10,7 +10,8 @@ import { isMarkupRow, markupBlocks } from '@/services/calculation/markupBlocks';
 import { applyIndirectCosts, indirectCostsInfo } from '@/services/calculation/indirectCosts';
 import { hasCountryMarkups } from '@/services/project/countryMarkups';
 import { useVariantItems } from '@/hooks/useVariantItems';
-import { reducedRateUnavailable } from '@/services/project/projectCountry';
+import { projectCountryOf, reducedRateUnavailable } from '@/services/project/projectCountry';
+import { taxDefaultsOf } from '@/data/country-defaults';
 import { countryName } from '@/utils/countries';
 import type { CostItem } from '@/types/costModel';
 import { isDirectHourLine, isNormHourLine, normHours } from '@/services/calculation/labourHours';
@@ -453,6 +454,9 @@ function StaartFullScreen() {
   const noReducedRateText = noReducedRate
     ? t('grid:staart.noReducedRate', { country: countryName(noReducedRate.country, i18n.language), name: noReducedRate.name, rate: formatNumberForEdit(noReducedRate.rate) })
     : '';
+  // No standard tax rate known (the US, Canada, India, …): the row starts at 0 % and says so until it is filled in.
+  const country = projectCountryOf(schedule);
+  const unknownRateText = country && !taxDefaultsOf(country) ? t('projectInfo.countryNoTax', { country: countryName(country, i18n.language) }) : '';
   const updateItem = useAppStore((s) => s.updateItem);
   const pushHistory = useAppStore((s) => s.pushHistory);
   const moveMarkup = useAppStore((s) => s.moveMarkup);
@@ -848,7 +852,10 @@ function StaartFullScreen() {
         if (!r.markup) {
           return (
             <tr key={r.key} className="hm-in">
-              <td><Name text={plainLabel(item.description)} /></td>
+              <td>
+                <Name text={plainLabel(item.description)} />
+                {unknownRateText && !item.staartPercentage && <div className="hm-note">{unknownRateText}</div>}
+              </td>
               <td className="hm-num">{pctInput(item)}</td>
               <td className="hm-num hm-muted">{base(item)}</td>
               <td className="hm-num">{amount(item.total)}</td>

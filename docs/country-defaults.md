@@ -20,7 +20,7 @@ A new estimate starts with:
 2. else the country of this computer: its **time zone** (`Europe/Brussels` → Belgium; `timeZoneCountry.ts`, generated from the IANA time zone database by `scripts/generate-timezone-countries.mjs`), then the region of the preferred languages (`nl-BE`, `en-AU`);
 3. else no country, as before: EUR, 21% and 9%, and the library of the UI language.
 
-Nothing goes over the network. Opened files and imports keep their own schedule. In tests the guess is off (`src/test/setup.ts`); a test sets one with `setCountryDetector`.
+Nothing goes over the network. Opened files keep their own schedule. An import keeps what the file has, its currency included, and gets the markups (at 0%), tax and rounding it lacks: those of the country in the file, else of the country its format belongs to (GAEB: Germany, ÖNORM: Austria), else of the country above (`completeTail` in `importedTail.ts`). In tests the guess is off (`src/test/setup.ts`); a test sets one with `setCountryDetector`.
 
 ## Greyed-out low row
 
@@ -43,7 +43,7 @@ Some low rates have a narrow scope (Slovakia, Romania: social housing only; Hung
 
 ## Countries without tax defaults
 
-The US, Canada and India have no single national rate a construction estimate could start with: `tax` is `null` and `taxNote` says why. Choosing them, or a country not in the table, sets the currency and library but leaves the tax rows as they are; Project details says so.
+The US, Canada and India have no single national rate a construction estimate could start with: `tax` is `null` and `taxNote` says why. Choosing them, or a country not in the table, sets both tax rows to 0%, in an existing estimate as well as in a new one or an import: never the rate of another country. Project details and Hours & markups say that you fill in the rate yourself. A rate changed by hand is asked about first, like any other.
 
 ## Tax names
 
