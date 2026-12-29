@@ -6,12 +6,13 @@ import { confirmThen } from '@/utils/confirmDialog';
 import { formatDecimals, getNumberLocale } from '@/utils/formatting';
 import { localIsoDate, parseLocalIsoDate } from '@/utils/localDate';
 import { orderTermNumber, progressOf, type ExecutionRow, type ExecutionStatement } from '@/services/execution/executionStatement';
-import { agreeOrder, canRelayBaseline, contractDeviations, countsFrom, extraWorkIn, isLessWork, nextVariationNumber, openQuantity, orderAmount, postsOfOrder, sharedOnOrder, type ContractDeviation, type ContractLevel } from '@/services/execution/variations';
+import { agreeOrder, canRelayBaseline, contractDeviations, countsFrom, extraWorkIn, isLessWork, nextVariationNumber, openQuantity, orderAmount, postsOfOrder, sharedOnOrder, withOrderQuantity, type ContractDeviation, type ContractLevel } from '@/services/execution/variations';
 import type { ExecutionData, VariationOrder } from '@/types/costModel';
 import { AgreedDate } from './AgreedDate';
 import { ExtraWorkIcon } from './ExtraWorkIcon';
 import { Field } from './Field';
 import { MoreButton } from './MoreButton';
+import { extraPlace, extraPostIn, moreOfPost } from './orderActions';
 import { parseAmount } from './parseAmount';
 
 /**
@@ -176,16 +177,12 @@ export const VariationsList: React.FC<{
     } else change(order.id, { amount, ...(amount < 0 && !order.chapterId ? { less: true as const } : {}) });
     return true;
   };
-  /** How much of a post is dropped. An amount that was calculated goes with it; a typed one is the price agreed, and stays. */
+  /** How much of a post is dropped, or how much more of it there is (see `withOrderQuantity`). */
   const setQuantity = (order: VariationOrder, text: string): boolean => {
-    const row = statement.rows.find(candidate => candidate.id === order.droppedId);
-    const whole = order.droppedOf ?? (row?.kind === 'post' ? row.budgetQuantity : 0);
-    const quantity = text.trim() ? parseAmount(text) : order.approvedOn ? openQuantity(row) ?? null : undefined;
-    if (quantity === null || (quantity !== undefined && (quantity < 0 || quantity > whole))) return false;
-    const typed = agreeOrder(order, '', statement.rows, level.factor, orders).amount;
-    const { amount: _amount, droppedQuantity: _quantity, ...rest } = order;
-    const next: VariationOrder = { ...rest, ...(quantity !== undefined ? { droppedQuantity: quantity } : {}), ...(typed !== undefined ? { amount: typed } : {}) };
-    onVariations(orders.map(other => (other.id !== order.id ? other : next.approvedOn ? agreeOrder(next, next.approvedOn, statement.rows, level.factor, orders) : next)));
+    const quantity = text.trim() ? parseAmount(text) : undefined;
+    const next = quantity === null ? null : withOrderQuantity(order, quantity, statement.rows, level.factor, orders);
+    if (!next) return false;
+    onVariations(orders.map(other => (other.id === order.id ? next : other)));
     return true;
   };
   /** The posts of the contract there can be more of, with their chapters as headings. */
@@ -201,7 +198,7 @@ export const VariationsList: React.FC<{
     }
     return posts.length > 0 ? statement.rows.filter(row => used.has(row.id) || chapters.has(row.id)) : [];
   }, [statement.rows]);
-  /** The order with another post, or another quantity of it. An amount that was calculated goes along; a typed one is the price agreed, and stays. */
+  /** The order with another post, and how much more of it. An amount that was calculated goes along; a typed one is the price agreed, and stays. */
   const setExtra = (order: VariationOrder, extraOf: string, quantity: number | undefined, description = order.description) => {
     const typed = agreeOrder(order, '', statement.rows, level.factor, orders).amount;
     const { amount: _amount, extraOf: _of, extraQuantity: _quantity, ...rest } = order;
@@ -212,18 +209,20 @@ export const VariationsList: React.FC<{
   };
   const pickExtra = (order: VariationOrder, rowId: string) => {
     const row = statement.rows.find(candidate => candidate.id === rowId);
+    // In a chapter it is a post of its own, with everything that makes up its price.
+    if (row?.kind === 'chapter') {
+      // An amount that was calculated belongs to the post before; a typed one stays.
+      const { amount: _amount, ...open } = order;
+      const typed = agreeOrder(order, '', statement.rows, level.factor, orders).amount;
+      extraPostIn(row.id, { ...open, ...(typed !== undefined ? { amount: typed } : {}) });
+      return;
+    }
     // Nobody gave it a name of its own: it is called after its post.
     const before = statement.rows.find(candidate => candidate.id === order.extraOf)?.description ?? '';
     const named = row && (!order.description.trim() || order.description === before) ? row.description : order.description;
     // What the estimate has more of it already is where the quantity starts.
     const added = row?.kind === 'post' ? Math.round(((row.estimateQuantity ?? row.budgetQuantity) - row.budgetQuantity) * 1e6) / 1e6 : 0;
     setExtra(order, rowId, added > 0 ? added : undefined, named);
-  };
-  const setExtraQuantity = (order: VariationOrder, text: string): boolean => {
-    const quantity = text.trim() ? parseAmount(text) : undefined;
-    if (quantity === null || (quantity !== undefined && quantity < 0)) return false;
-    setExtra(order, order.extraOf!, quantity);
-    return true;
   };
   /** Ticked in a term that ended already: the day falls in that term, so the order counts where you are. */
   const agreeDay = () => {
@@ -264,7 +263,15 @@ export const VariationsList: React.FC<{
     seenRequest.current = request.id;
     if (frozen) return;
     fold(true);
-    if (request.kind === 'add') { add(false); return; }
+    if (request.kind === 'add') {
+      // Asked for on a row of the contract: more of that post, or a post in that chapter.
+      const place = request.rowId ? extraPlace(request.rowId) : null;
+      if (!place) { add(false); return; }
+      focusNext.current = 'new';
+      if (place === 'post') setOpenId(moreOfPost(request.rowId!));
+      else extraPostIn(request.rowId!);
+      return;
+    }
     const row = statement.rows.find(candidate => candidate.id === request.rowId);
     if (!row || taken.size > 0 && [...taken.values()].some(ids => ids.has(row.id))) return;
     const less = request.kind === 'drop';
@@ -501,7 +508,7 @@ export const VariationsList: React.FC<{
               ) : order.extraOf && row && !frozen ? (
                 <td className="exec-input">
                   <Field className="exec-quantity exec-order-quantity" value={order.extraQuantity === undefined ? '' : formatDecimals(order.extraQuantity, 0, 6) || '0'} label={`${t('execution.variationMoreOf')}, ${tr('columns.quantity')}: ${name}`}
-                    placeholder="0" onCommit={(text) => setExtraQuantity(order, text)} />
+                    placeholder="0" onCommit={(text) => setQuantity(order, text)} />
                 </td>
               ) : <td className="oa-number">{quantity ? formatDecimals(quantity, 0, 6) : ''}</td>}
               <td className="exec-unit" title={postQuantity !== null && row?.kind === 'post' ? t('execution.dropOf', { quantity: `${formatDecimals(postQuantity, 0, 6)} ${row.unit}`.trim() }) : undefined}>{(quantity || order.extraOf) && row?.kind === 'post' ? row.unit : ''}</td>
@@ -565,7 +572,7 @@ export const VariationsList: React.FC<{
                       <select className="oa-field oa-field--compact exec-variation-work" aria-label={`${t('execution.variationMoreOf')}: ${name}`} value={order.extraOf ?? ''} onChange={(e) => pickExtra(order, e.target.value)}>
                         <option value="">{t('execution.variationOwnAmount')}</option>
                         {order.extraOf && !extraRows.some(candidate => candidate.id === order.extraOf) && <option value={order.extraOf}>{t('execution.variationGone')}</option>}
-                        {extraRows.map(candidate => <option key={candidate.id} value={candidate.id} disabled={candidate.kind === 'chapter'}>{'\u2003'.repeat(candidate.depth) + rowName(candidate)}</option>)}
+                        {extraRows.map(candidate => <option key={candidate.id} value={candidate.id} disabled={candidate.kind === 'chapter' && extraPlace(candidate.id) === null}>{'\u2003'.repeat(candidate.depth) + rowName(candidate)}</option>)}
                       </select>
                     </label>
                   </div>

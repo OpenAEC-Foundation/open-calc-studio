@@ -567,6 +567,7 @@
     "variationGone": "প্রাক্কলনে আর নেই",
     "counts": "গণনায় আসে",
     "countsNotAgreed": "না, এখনও সম্মতি নেই",
+    "notAgreedYet": "এখনও সম্মতি নেই",
     "countsNoAmount": "না, অঙ্ক দেওয়া নেই",
     "countsIn": "{{term}}-এ",
     "countsFrom": "{{term}} থেকে, এখন {{percent}} সম্পন্ন",

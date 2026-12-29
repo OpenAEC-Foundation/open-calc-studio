@@ -567,6 +567,7 @@
     "variationGone": "ไม่อยู่ในประมาณการแล้ว",
     "counts": "นับรวม",
     "countsNotAgreed": "ไม่นับ ยังไม่ตกลง",
+    "notAgreedYet": "ยังไม่ตกลง",
     "countsNoAmount": "ไม่นับ ยังไม่มีจำนวนเงิน",
     "countsIn": "ใน{{term}}",
     "countsFrom": "ตั้งแต่{{term}} ขณะนี้เสร็จ {{percent}}",

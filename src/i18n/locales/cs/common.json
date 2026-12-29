@@ -569,6 +569,7 @@
     "variationGone": "už není v rozpočtu",
     "counts": "Počítá se",
     "countsNotAgreed": "ne, zatím neodsouhlaseno",
+    "notAgreedYet": "zatím neodsouhlaseno",
     "countsNoAmount": "ne, chybí částka",
     "countsIn": "ano, {{term}}",
     "countsFrom": "od: {{term}}, nyní {{percent}} hotovo",

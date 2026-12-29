@@ -567,6 +567,7 @@
     "variationGone": "見積に存在しなくなりました",
     "counts": "集計",
     "countsNotAgreed": "対象外（未合意）",
+    "notAgreedYet": "未合意",
     "countsNoAmount": "対象外（金額未入力）",
     "countsIn": "{{term}} で集計",
     "countsFrom": "{{term}} から、現在 {{percent}} 完了",

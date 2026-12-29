@@ -567,6 +567,7 @@
     "variationGone": "haipo tena katika makadirio",
     "counts": "Inahesabiwa",
     "countsNotAgreed": "hapana, bado haijakubaliwa",
+    "notAgreedYet": "bado haijakubaliwa",
     "countsNoAmount": "hapana, kiasi hakipo",
     "countsIn": "katika {{term}}",
     "countsFrom": "kuanzia {{term}}, sasa {{percent}} imekamilika",

@@ -569,6 +569,7 @@
     "variationGone": "כבר לא באומדן",
     "counts": "נספר",
     "countsNotAgreed": "לא, עדיין לא מוסכם",
+    "notAgreedYet": "עדיין לא מוסכם",
     "countsNoAmount": "לא, חסר סכום",
     "countsIn": "ב{{term}}",
     "countsFrom": "החל מ{{term}}, כעת {{percent}} בוצעו",

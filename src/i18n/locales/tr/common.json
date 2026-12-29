@@ -567,6 +567,7 @@
     "variationGone": "artık keşifte yok",
     "counts": "Sayılır",
     "countsNotAgreed": "hayır, henüz anlaşılmadı",
+    "notAgreedYet": "henüz anlaşılmadı",
     "countsNoAmount": "hayır, tutar eksik",
     "countsIn": "{{term}} içinde",
     "countsFrom": "{{term}} ve sonrası, şu an {{percent}} tamamlandı",

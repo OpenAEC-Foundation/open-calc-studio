@@ -567,6 +567,7 @@
     "variationGone": "tidak ada lagi dalam estimasi",
     "counts": "Dihitung",
     "countsNotAgreed": "tidak, belum disetujui",
+    "notAgreedYet": "belum disetujui",
     "countsNoAmount": "tidak, nilai belum diisi",
     "countsIn": "pada {{term}}",
     "countsFrom": "mulai {{term}}, kini {{percent}} selesai",

@@ -567,6 +567,7 @@
     "variationGone": "більше немає в кошторисі",
     "counts": "Враховується",
     "countsNotAgreed": "ні, ще не узгоджено",
+    "notAgreedYet": "ще не узгоджено",
     "countsNoAmount": "ні, не вказано суму",
     "countsIn": "так, {{term}}",
     "countsFrom": "починаючи з: {{term}}, зараз готово {{percent}}",

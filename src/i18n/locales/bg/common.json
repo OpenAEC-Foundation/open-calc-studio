@@ -567,6 +567,7 @@
     "variationGone": "вече не е в сметката",
     "counts": "Брои се",
     "countsNotAgreed": "не, още няма съгласуване",
+    "notAgreedYet": "още няма съгласуване",
     "countsNoAmount": "не, липсва сума",
     "countsIn": "да, {{term}}",
     "countsFrom": "от: {{term}}, сега {{percent}} готово",

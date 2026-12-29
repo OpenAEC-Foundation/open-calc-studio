@@ -567,6 +567,7 @@
     "variationGone": "δεν υπάρχει πλέον στον προϋπολογισμό",
     "counts": "Προσμετράται",
     "countsNotAgreed": "όχι, δεν έχει συμφωνηθεί ακόμη",
+    "notAgreedYet": "δεν έχει συμφωνηθεί ακόμη",
     "countsNoAmount": "όχι, λείπει το ποσό",
     "countsIn": "σε «{{term}}»",
     "countsFrom": "από «{{term}}», τώρα {{percent}} ολοκληρωμένο",

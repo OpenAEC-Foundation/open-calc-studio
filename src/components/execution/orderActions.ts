@@ -3,7 +3,7 @@ import { useAppStore } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
 import { confirmThen } from '@/utils/confirmDialog';
 import { intoContract, readExecution } from '@/services/execution/executionStatement';
-import { canRelayBaseline, nextVariationNumber, orderItemPatches, setVariations } from '@/services/execution/variations';
+import { canRelayBaseline, extraQuantities, nextVariationNumber, orderItemPatches, setVariations } from '@/services/execution/variations';
 import type { ExecutionData, VariationOrder } from '@/types/costModel';
 
 /** What the execution and the estimate share: storing the terms, and the work of the estimate that a variation order is about. */
@@ -62,6 +62,69 @@ export function orderForItem(itemId: string, less: boolean) {
     id: crypto.randomUUID(), number: nextVariationNumber(orders, i18next.t('execution.variationPrefix')), description: item.description, ...(less ? { less: true as const, droppedId: itemId } : { chapterId: itemId }),
   };
   commitExecution(setVariations(data, [...orders, order]));
+}
+
+/**
+ * Where extra work can be added to the contract: 'post' is more of that post,
+ * 'chapter' a post of its own in that chapter. Null for any other row, inside
+ * extra work, which is extra already, and in a chapter that is dropped.
+ */
+export function extraPlace(itemId: string): 'post' | 'chapter' | null {
+  const state = useAppStore.getState();
+  if (!state.schedule.execution?.baseline) return null;
+  const data = storedExecution();
+  if (data.baseline?.posts[itemId]) return 'post';
+  const byId = new Map(state.items.map(item => [item.id, item]));
+  if (byId.get(itemId)?.rowType !== 'chapter') return null;
+  const taken = new Set((data.variations ?? []).map(order => order.chapterId ?? order.droppedId));
+  const seen = new Set<string>();
+  for (let at = byId.get(itemId); at && !seen.has(at.id); at = at.parentId ? byId.get(at.parentId) : undefined) {
+    if (taken.has(at.id)) return null;
+    seen.add(at.id);
+  }
+  return 'chapter';
+}
+
+/**
+ * More of a post of the contract: an order that names it. How much more is
+ * filled in on its line. What the post was raised by already goes to that line,
+ * and the post back to the quantity of the contract, unless that quantity is
+ * measured or linked. Gives the id of the order.
+ */
+export function moreOfPost(itemId: string): string | null {
+  const data = storedExecution();
+  const item = useAppStore.getState().items.find(candidate => candidate.id === itemId);
+  if (!item) return null;
+  const orders = data.variations ?? [];
+  const agreed = data.baseline?.posts[itemId]?.quantity;
+  const raised = agreed === undefined ? 0 : Math.round(((item.quantity ?? 0) - agreed - (extraQuantities(orders).get(itemId) ?? 0)) * 1e6) / 1e6;
+  const order: VariationOrder = { id: crypto.randomUUID(), number: nextVariationNumber(orders, i18next.t('execution.variationPrefix')), description: item.description, extraOf: itemId, ...(raised > 0 ? { extraQuantity: raised } : {}) };
+  commitExecution(setVariations(data, [...orders, order]));
+  if (raised > 0 && !item.measurementLines?.length && !item.quantityLink && !item.excelLink) useAppStore.getState().updateItems([{ id: itemId, field: 'quantity', value: agreed! }]);
+  return order.id;
+}
+
+/**
+ * Extra work in a chapter: a post of its own at the end of it, and the order
+ * that holds it. An order that is there already gets the post, and keeps the
+ * amount it comes with. One step to undo. Gives the id of the post.
+ */
+export function extraPostIn(chapterId: string, order?: VariationOrder): string {
+  const state = useAppStore.getState();
+  const data = storedExecution();
+  const orders = data.variations ?? [];
+  const { extraOf: _of, extraQuantity: _quantity, ...own } = order ?? { id: crypto.randomUUID(), number: nextVariationNumber(orders, i18next.t('execution.variationPrefix')), description: '' };
+  state.pushHistory(state.items, uiText('shell.execution', 'Execution'), undefined, { execution: state.schedule.execution ?? null });
+  const siblings = state.items.filter(item => item.parentId === chapterId);
+  const postId = state.addItem(chapterId, siblings.length > 0 ? siblings.length - 1 : undefined);
+  const description = own.description.trim() || i18next.t('execution.moreWork');
+  // The rows of an estimate that was read from a file can be numbered with gaps.
+  const place = Math.max(-1, ...siblings.map(item => item.sortOrder)) + 1;
+  state.updateItems([{ id: postId, field: 'sortOrder', value: place }, { id: postId, field: 'code', value: own.number.trim() }, { id: postId, field: 'description', value: description }]);
+  const next: VariationOrder = { ...own, description, chapterId: postId };
+  state.setSchedule({ execution: setVariations(data, orders.some(other => other.id === next.id) ? orders.map(other => (other.id === next.id ? next : other)) : [...orders, next]) });
+  state.updateDocument(state.activeDocumentId, { isModified: true });
+  return postId;
 }
 
 /** Extra work becomes a line like any other: the order goes, and the work is part of what the contract sum pays for. */

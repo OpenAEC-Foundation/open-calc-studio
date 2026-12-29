@@ -19,9 +19,17 @@ With the first term the app keeps the estimate as the contract. What changes in 
 
 ### More of an item in the contract
 
-Is there more of something the contract already has, for example 10 m² of extra wall? Choose the item under **More of** and fill in how much is added in the **Qty** column. The amount follows from the contract price; if you agree another price, type it in the amount field. The estimate itself does not change.
+Is there more of something the contract already has, for example 10 m² of extra wall? Choose the item under **More of** and fill in how much is added in the **Qty** column. The amount follows from the contract price; if you agree another price, type it in the amount field. The item in the estimate keeps its own quantity; the extra work is a separate line under it.
+
+Once there is a term, you can also do this in the estimate: right-click the item, choose **Add extra work** and fill in the quantity on the line that appears under it. If you had raised the quantity of the item already, the excess goes to that line.
+
+The line is in direct costs and is not part of the chapter total. The contract sum after variations stands under the estimate.
 
 When you fill in more on the item than was estimated, the excess counts as progress of this extra work.
+
+### New work in a chapter
+
+Does the extra work belong to a chapter, but not to an item that is already there? Choose the chapter under **More of**, or right-click the chapter in the estimate and choose **Add extra work**. An item of its own appears at the end of that chapter, which you calculate like any other item.
 
 ### Work out the amount in the estimate
 
@@ -34,6 +42,8 @@ Is the work already in the estimate? Right-click the new row, in the estimate or
 1. Right-click the item or the chapter in the table and choose **Drop as omitted work**. A row appears with the name and the amount.
 2. For an item, fill in how much of it is dropped, for example 5 of the 10 m². If you fill in nothing, everything that is not done yet is dropped.
 3. Tick **Agreed** once the client has agreed.
+
+In the estimate the item stays as it is in the contract. Under it comes a line with what is taken off, for example -5 m². For an item you can fill in the quantity there too. The line is grey until the client agrees.
 
 A whole chapter is dropped at once. When only part of a chapter is dropped, make a row for each item: then the client sees exactly what goes. For a discount without an item, click **Omitted work**, leave **Dropped** on **discount, no item** and type the amount.
 

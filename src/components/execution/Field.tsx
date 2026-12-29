@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { entryRowsOf, historyKey, isSaveKey, moveToField, stepHistory } from './entryKeys';
 
@@ -16,7 +16,9 @@ export const Field: React.FC<{
   onCommit: (text: string) => boolean;
   className?: string;
   disabled?: boolean;
-}> = ({ value, label, placeholder, display, onCommit, className, disabled }) => {
+  /** In a list that only draws what is in view: text that is not stored yet is stored when the field scrolls away. */
+  keepText?: boolean;
+}> = ({ value, label, placeholder, display, onCommit, className, disabled, keepText }) => {
   const [text, setText] = useState(value);
   const [invalid, setInvalid] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -32,6 +34,9 @@ export const Field: React.FC<{
     else setInvalid(true);
     return stored;
   };
+  const pending = useRef<(() => void) | null>(null);
+  useLayoutEffect(() => { pending.current = keepText && text !== value ? () => { onCommit(text); } : null; });
+  useEffect(() => () => pending.current?.(), []);
   return (
     <input
       className={className ?? 'exec-quantity'}

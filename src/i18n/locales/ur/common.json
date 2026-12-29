@@ -567,6 +567,7 @@
     "variationGone": "اب تخمینے میں نہیں",
     "counts": "شمار ہوتا ہے",
     "countsNotAgreed": "نہیں، ابھی منظوری نہیں",
+    "notAgreedYet": "ابھی منظوری نہیں",
     "countsNoAmount": "نہیں، رقم درج نہیں",
     "countsIn": "{{term}} میں",
     "countsFrom": "{{term}} سے، ابھی {{percent}} مکمل",

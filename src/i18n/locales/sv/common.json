@@ -567,6 +567,7 @@
     "variationGone": "finns inte längre i kalkylen",
     "counts": "Räknas",
     "countsNotAgreed": "nej, inte överenskommet än",
+    "notAgreedYet": "inte överenskommet än",
     "countsNoAmount": "nej, belopp saknas",
     "countsIn": "i {{term}}",
     "countsFrom": "från {{term}}, nu {{percent}} färdigt",

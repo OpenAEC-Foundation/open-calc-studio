@@ -601,6 +601,7 @@
     "variationGone": "staat niet meer in de begroting",
     "counts": "Telt mee",
     "countsNotAgreed": "nee, nog geen akkoord",
+    "notAgreedYet": "nog geen akkoord",
     "countsNoAmount": "nee, bedrag ontbreekt",
     "countsIn": "in {{term}}",
     "countsFrom": "vanaf {{term}}, nu {{percent}} gereed",

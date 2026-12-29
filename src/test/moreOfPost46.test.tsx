@@ -99,7 +99,7 @@ describe('choosing the post on the row of the extra work (issue #46)', () => {
   it('the post gives the name, the quantity the amount; the estimate does not change', async () => {
     const before = JSON.stringify(store().items);
     expect([...select().options].map(option => [option.text.trim(), option.disabled])).toEqual([
-      ['eigen bedrag, geen post', false], ['21 BETONWERK', true], ['21.10 Wand', false], ['21.20 Vloer', false],
+      ['eigen bedrag, geen post', false], ['21 BETONWERK', false], ['21.10 Wand', false], ['21.20 Vloer', false],
     ]);
     await choose('a');
     await type('.exec-order-quantity', '10');
