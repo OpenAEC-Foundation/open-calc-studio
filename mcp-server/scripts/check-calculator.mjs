@@ -20,6 +20,23 @@ async function call(name, args = {}) {
 }
 try {
   await client.connect(transport);
+  // Discovery must work over the actual transport without a running desktop,
+  // including clients using the tool and response shape released before #337.
+  const toolNames = (await client.listTools()).tools.map(tool => tool.name);
+  assert.ok(toolNames.includes('calc_command_search'));
+  assert.ok(toolNames.includes('calc_command_list'));
+  const discovered = await call('calc_command_search');
+  assert.ok(discovered.names.length > 0);
+  const legacy = await call('calc_command_list');
+  assert.equal(legacy.total, discovered.names.length);
+  assert.equal(legacy.commands.length, discovered.names.length);
+  assert.ok(legacy.commands.every(command => typeof command.description === 'string'));
+  const ranked = await call('calc_command_search', { search: 'hourly wage', max: 3 });
+  assert.ok(ranked.commands.some(command => command.id === 'project.setLabourRates'));
+  const oldSearch = await call('calc_command_list', { search: 'report.savePdf' });
+  assert.equal(oldSearch.commands[0].id, 'report.savePdf');
+  assert.ok(oldSearch.commands[0].params);
+  console.log('Command discovery: ranked search and legacy clients work without the desktop');
   const sample = await readFile(new URL('../../public/data/voorbeeld.ifcCalc', import.meta.url), 'utf8');
   for (const variant of ['sample', 'hourly-rate', 'mixed-vat']) {
     const project = deserializeProject(sample);

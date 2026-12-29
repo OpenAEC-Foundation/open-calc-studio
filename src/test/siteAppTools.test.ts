@@ -122,16 +122,27 @@ describe('site app tools', () => {
 
 describe('the commands (#236)', () => {
   const desktop = createSiteAppTools({ desktop: true });
-  type List = { total: number; commands: { id: string; params?: object }[] };
+  type List = { names: string[]; commands: { id: string; params?: object }[] };
   const own = { ...handlers };
   afterEach(() => { Object.assign(handlers, own); });
   it('lists them, on the site without those that need the desktop', async () => {
     const needDesktop = commands.filter(command => command.desktopOnly).length;
     expect(needDesktop).toBeGreaterThan(0);
-    expect((await desktop.run('calc_command_list') as List).total).toBe(commands.length);
-    expect((await app.run('calc_command_list') as List).total).toBe(commands.length - needDesktop);
-    const found = await app.run('calc_command_list', { search: 'row.add' }) as List;
+    expect((await desktop.run('calc_command_search') as List).names).toHaveLength(commands.length);
+    expect((await app.run('calc_command_search') as List).names).toHaveLength(commands.length - needDesktop);
+    await expect(app.run('calc_command_search', { search: 'row', max: 0 })).rejects.toThrow();
+    const found = await app.run('calc_command_search', { search: 'row.add' }) as List;
     expect(found.commands[0]).toMatchObject({ id: 'row.add', params: { type: 'object' } });
+  });
+  it('keeps calc_command_list compatible and applies the same browser boundary', async () => {
+    const legacy = await desktop.run('calc_command_list') as { total: number; commands: { id: string; description: string }[] };
+    expect(legacy.total).toBe(commands.length);
+    expect(legacy.commands[0]).toHaveProperty('description');
+    const hosted = await app.run('calc_command_list') as typeof legacy;
+    expect(hosted.total).toBe(commands.filter(command => !command.desktopOnly).length);
+    expect(hosted.commands.some(command => command.id === 'report.savePdf')).toBe(false);
+    const found = await desktop.run('calc_command_list', { search: 'report.savePdf' }) as List;
+    expect(found.commands[0]).toMatchObject({ id: 'report.savePdf', params: { type: 'object' } });
   });
   it('runs them in order and refuses a wrong list before anything runs', async () => {
     const { results } = await app.run('calc_command_run', { commands: [{ command: 'file.new', params: { name: 'Aanbouw' } }, { command: 'row.list' }] }) as { results: unknown[] };
@@ -229,8 +240,10 @@ describe('desktop MCP server', () => {
     const tools: Record<string, (args: object) => Promise<{ content: { text: string }[]; isError?: boolean }>> = {};
     registerCalcTools({ tool: (name: string, _description: string, _shape: object, run: never) => { tools[name] = run; } } as never);
     vi.stubGlobal('fetch', async () => { throw new Error('fetch failed'); });
-    const list = await tools.calc_command_list({ search: 'report.savePdf' });
+    const list = await tools.calc_command_search({ search: 'report.savePdf' });
     expect(JSON.parse(list.content[0].text).commands[0].id).toBe('report.savePdf');
+    const oldList = await tools.calc_command_list({ search: 'report.savePdf' });
+    expect(JSON.parse(oldList.content[0].text)).toMatchObject({ total: 1, commands: [{ id: 'report.savePdf' }] });
     expect((await tools.calc_command_run({ commands: [{ command: 'row.list' }] })).isError).toBe(true);
   });
 });
