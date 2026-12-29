@@ -14,7 +14,7 @@ import { xmlRecordTable } from '@/services/importers/xmlRecordTable';
 import { parseAmount } from '@/services/importers/core';
 import { parseLibraryJson } from './libraryJson';
 import { isBuiltInCatalogueId } from './priceLibraries';
-import { getOwnLibrary, ownLibraryItems, type OwnLibrary, type OwnLibraryInfo, type OwnLibraryJson, type OwnLibraryOrigin } from './ownLibraries';
+import { getOwnLibrary, ownLibraryItems, ownLibraryJson, type OwnLibrary, type OwnLibraryInfo, type OwnLibraryJson, type OwnLibraryOrigin } from './ownLibraries';
 
 export const OWN_LIBRARY_FILE_TYPES = '.json,.csv,.tsv,.txt,.xlsx,.xls,.xml,.bmecat,.zsx,.bc3';
 
@@ -30,9 +30,16 @@ export interface PrepareOptions {
   columnMapping?: LibraryColumnMapping;
   /** The format the user chose (for example ZSX for a .xml file); overrides detection. */
   format?: OwnLibraryOrigin;
+  /** Type of the articles whose type the file does not tell. */
+  resourceType?: ResourceType;
+  /**
+   * Currency of the prices when the file does not state it, as the user chose
+   * or as in the open estimate. Without one a price update is never possible.
+   */
+  currency?: string;
 }
 
-export const LIBRARY_COLUMN_FIELDS = ['ignore', 'code', 'description', 'unit', 'unitPrice', 'type', 'category', 'priceDate', 'source', 'currency', 'vatBasis'] as const;
+export const LIBRARY_COLUMN_FIELDS = ['ignore', 'code', 'description', 'unit', 'unitPrice', 'priceQuantity', 'type', 'category', 'priceDate', 'source', 'currency', 'vatBasis'] as const;
 export type LibraryColumnField = typeof LIBRARY_COLUMN_FIELDS[number];
 export type LibraryColumnMapping = LibraryColumnField[];
 
@@ -151,10 +158,11 @@ function fromJson(content: string, fileName: string): Draft {
 }
 
 // Column headers on top of the generic table import (code, description, unit, price).
-const EXTRA_HEADERS: { field: 'code' | 'description' | 'unitPrice' | 'type' | 'category' | 'priceDate' | 'source' | 'currency' | 'vatBasis'; pattern: RegExp }[] = [
+const EXTRA_HEADERS: { field: 'code' | 'description' | 'unitPrice' | 'priceQuantity' | 'type' | 'category' | 'priceDate' | 'source' | 'currency' | 'vatBasis'; pattern: RegExp }[] = [
   { field: 'code', pattern: /^(id|itemcode|itemno|item|artikel|articlecode|articleno|articlenumber|artikelnummer|artnr|nummer|bestelnummer|bestelnr|sku)$/ },
-  { field: 'description', pattern: /^(name|title|itemname|resource)$/ },
+  { field: 'description', pattern: /^(name|title|itemname|resource|artikelomschrijving|productomschrijving)$/ },
   { field: 'unitPrice', pattern: /^(rate|unitrate|defaultunitprice|cost|unitcost|kosten|nettoprijs|netto|inkoopprijs)$/ },
+  { field: 'priceQuantity', pattern: /^(prijsper|prijsperaantal|aantalperprijs|priceper|pricequantity|pricebasis)$/ },
   { field: 'type', pattern: /^(type|resourcetype|soort|middelsoort|tipo)$/ },
   { field: 'category', pattern: /^(category|categorie|group|groep|chapter|hoofdstuk|categoria|section)$/ },
   { field: 'priceDate', pattern: /^(pricedate|prijsdatum|date|datum|peildatum)$/ },
@@ -198,6 +206,23 @@ function columnDecimals(texts: string[]): 'dot' | 'comma' | null {
   return dot && !comma ? 'dot' : comma && !dot ? 'comma' : null;
 }
 
+/**
+ * How many units the price is for: 100 in "100", "per 100" or "100 ST". A cell
+ * without a number (a supplier may write the unit there) means one. "1.000" is
+ * a thousand, unless every cell of the column has three decimals ("1.000",
+ * "100.000"): then a program wrote them.
+ */
+function priceQuantities(texts: string[]): number[] {
+  const numbers = texts.map(text => /\d[\d.,]*/.exec(text)?.[0].replace(/[.,]$/, '') ?? '');
+  const grouped = (n: string) => /^\d{1,3}([.,]\d{3})+$/.test(n);
+  const filled = numbers.filter(n => n !== '');
+  const threeDecimals = filled.length > 1 && filled.every(n => /^\d+[.,]\d{3}$/.test(n));
+  return numbers.map(n => {
+    const { value, invalid: bad } = parseAmount(grouped(n) && !threeDecimals ? n.replace(/[.,]/g, '') : n);
+    return !bad && value > 0 ? value : 1;
+  });
+}
+
 /** A price date as YYYY-MM-DD: as written, or from an Excel date cell (a day number since 1899-12-30). */
 function isoDate(text: string): string | null {
   if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
@@ -210,7 +235,7 @@ function isoDate(text: string): string | null {
 
 const normHeader = (h: string) => h.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[\s._/]+/g, '');
 
-function fromTable(data: TabularData, fileName: string, provided?: LibraryColumnMapping): Draft {
+function fromTable(data: TabularData, fileName: string, provided?: LibraryColumnMapping): { draft: Draft; warnings: string[] } {
   const mapping = provided ?? detectLibraryMapping(data.headers);
   if (mapping.length !== data.headers.length || mapping.some(f => !LIBRARY_COLUMN_FIELDS.includes(f))
     || new Set(mapping.filter(f => f !== 'ignore')).size !== mapping.filter(f => f !== 'ignore').length) {
@@ -221,6 +246,7 @@ function fromTable(data: TabularData, fileName: string, provided?: LibraryColumn
   const cDesc = column('description');
   const cUnit = column('unit');
   const cPrice = column('unitPrice');
+  const cPriceQuantity = column('priceQuantity');
   const cType = column('type');
   const cCat = column('category');
   const cDate = column('priceDate');
@@ -235,11 +261,15 @@ function fromTable(data: TabularData, fileName: string, provided?: LibraryColumn
     .map((row, i) => ({ row, line: i + 2 }))
     .filter(({ row }) => cell(row, cCode) !== '' || cell(row, cDesc) !== '');
   const decimals = columnDecimals(rows.map(({ row }) => cell(row, cPrice)));
+  const quantities = priceQuantities(rows.map(({ row }) => cell(row, cPriceQuantity)));
+  const badPrices: { code: string; line: number; price: string }[] = [];
   const resources = rows
-    .map(({ row, line }) => {
+    .map(({ row, line }, i) => {
       const priceText = cell(row, cPrice);
       const amount = parseAmount(decimals === 'dot' ? priceText.replace(/,/g, '') : decimals === 'comma' ? priceText.replace(/\./g, '') : priceText);
-      if (priceText !== '' && amount.invalid) throw invalid(uiText('pricing.ownRowPrice', 'row {{row}}: price “{{price}}” is not a number.', { row: line, price: priceText }));
+      // "On request" or a negative price is no price: the article comes in without one.
+      const bad = priceText !== '' && (amount.invalid || amount.value < 0);
+      if (bad) badPrices.push({ code: cell(row, cCode) || cell(row, cDesc), line, price: priceText });
       const type = TYPE_WORDS[cell(row, cType).toLowerCase()];
       const date = isoDate(cell(row, cDate));
       const code = cell(row, cCode);
@@ -251,24 +281,36 @@ function fromTable(data: TabularData, fileName: string, provided?: LibraryColumn
         unit,
         ...(type ? { resourceType: type } : {}),
         category: cell(row, cCat),
-        defaultUnitPrice: priceText === '' ? null : amount.value,
+        defaultUnitPrice: priceText === '' || bad ? null : perUnit(amount.value, quantities[i]),
         source: cell(row, cSource) || fileName,
         priceDate: date,
         ...(cell(row, cCurrency) ? { currency: cell(row, cCurrency).toUpperCase() } : {}),
         ...(cell(row, cVat) ? { vatBasis: cell(row, cVat).toLowerCase() } : {}),
       };
     });
+  // Not one price that can be read: that is the wrong column, not a list with exceptions.
+  const priced = rows.filter(({ row }) => cell(row, cPrice) !== '').length;
+  if (badPrices.length > 0 && badPrices.length === priced) {
+    throw invalid(uiText('pricing.ownRowPrice', 'row {{row}}: price “{{price}}” is not a number.', { row: badPrices[0].line, price: badPrices[0].price }));
+  }
+  const warnings = badPrices.length === 0 ? [] : [uiText('pricing.ownBadPrices', 'Imported without a price, because the price in the file is not a usable number ({{count}}): {{codes}}', {
+    count: badPrices.length, codes: badPrices.slice(0, 10).map(b => `${b.code} (${b.price})`).join(', ') + (badPrices.length > 10 ? ', …' : ''),
+  })];
   const name = baseName(fileName);
-  return { preferredId: name, name, version: 'unversioned', resources };
+  return { draft: { preferredId: name, name, version: 'unversioned', resources }, warnings };
 }
 
+/** A price for `quantity` units as a price for one, without the digits a division invents. */
+const perUnit = (price: number, quantity: number) => quantity === 1 ? price : Math.round(price / quantity * 1e6) / 1e6;
+
 /** BMEcat/DICO catalogue or ZSX price list: both give a list of resources. */
-function fromSupplierXml(result: { resources: ResourceLibraryItem[]; warnings: string[] }, fileName: string): { draft: Draft; warnings: string[] } {
+function fromSupplierXml(result: { resources: ResourceLibraryItem[]; warnings: string[]; currency?: string }, fileName: string): { draft: Draft; warnings: string[] } {
   const name = baseName(fileName);
   return {
     warnings: result.warnings,
     draft: {
       preferredId: name, name, version: 'unversioned',
+      ...(result.currency ? { currency: result.currency } : {}),
       resources: result.resources.map(r => ({
         id: r.code || contentId(r.description, r.unit), code: r.code, description: r.description, unit: r.unit,
         resourceType: r.resourceType, category: r.category, defaultUnitPrice: r.defaultUnitPrice, source: fileName,
@@ -376,7 +418,7 @@ export function prepareOwnLibrary(fileName: string, content: string | ArrayBuffe
     if (origin === 'table') {
       const table = readTextTable(fileName, content) ?? (ext === 'xml' || isExcel(fileName) ? null : xmlRecordTable(asText(), fileName));
       if (!table) throw invalid('Unsupported table format.');
-      draft = fromTable(table, fileName, options.columnMapping);
+      ({ draft, warnings } = fromTable(table, fileName, options.columnMapping));
     } else if (origin === 'bmecat') {
       const xml = asText();
       // Any XML that is not ZSX lands here; one without articles is most
@@ -404,23 +446,32 @@ export function prepareOwnLibrary(fileName: string, content: string | ArrayBuffe
  */
 export function prepareOwnLibraryFromTable(table: TabularData, fileName: string, options: PrepareOptions = {}): PreparedOwnLibrary {
   let draft: Draft;
+  let warnings: string[];
   try {
-    draft = fromTable(table, fileName, options.columnMapping);
+    ({ draft, warnings } = fromTable(table, fileName, options.columnMapping));
   } catch (e) {
     if (e instanceof OwnLibraryFileError) throw e;
     throw invalid(e instanceof Error ? e.message : String(e));
   }
-  return finishPrepared(draft, [], 'table', fileName, options);
+  return finishPrepared(draft, warnings, 'table', fileName, options);
 }
 
 function finishPrepared(draft: Draft, warnings: string[], origin: OwnLibraryOrigin, fileName: string, options: PrepareOptions): PreparedOwnLibrary {
   const target = options.updateId === undefined ? undefined : getOwnLibrary(options.updateId);
   if (options.updateId !== undefined && !target) throw new OwnLibraryFileError(uiText('pricing.ownNotFound', 'The own library to update is no longer on this computer.'));
-  const duplicates = suffixDuplicates(draft.resources);
   const { preferredId, ...rest } = draft;
+  const id = target?.id ?? ownCatalogueId(preferredId);
+  const previous = ownLibraryJson(id);
+  const duplicates = suffixDuplicates(draft.resources, previous?.resources ?? []);
+  // A BC3 or JSON file without a currency is not filled in: old BC3 prices are
+  // often in pesetas, and a JSON library is written by hand.
+  if (!rest.currency && (origin === 'table' || origin === 'zsx' || origin === 'bmecat')) {
+    const currency = options.currency ?? previous?.currency;
+    if (currency) rest.currency = currency;
+  }
   const json: OwnLibraryJson = {
     ...rest,
-    id: target?.id ?? ownCatalogueId(preferredId),
+    id,
     // An update keeps the name the user gave the library.
     name: target?.name ?? rest.name,
   };
@@ -428,6 +479,15 @@ function finishPrepared(draft: Draft, warnings: string[], origin: OwnLibraryOrig
   let items: ResourceLibraryItem[];
   try { items = parseLibraryJson(json); } catch (e) { throw invalid(e instanceof Error ? e.message : String(e)); }
   if (items.length === 0) throw new OwnLibraryFileError(uiText('pricing.ownEmpty', 'This file has no resources.'));
+
+  if (options.resourceType) {
+    // The type in the file or its category goes first.
+    for (const [i, item] of items.entries()) {
+      if (item.resourceType !== 'overig' || (json.resources[i] as { resourceType?: unknown }).resourceType) continue;
+      item.resourceType = options.resourceType;
+      (json.resources[i] as { resourceType?: ResourceType }).resourceType = options.resourceType;
+    }
+  }
 
   const replaces = target ?? getOwnLibrary(json.id);
   const library: OwnLibrary = {
@@ -447,26 +507,53 @@ function finishPrepared(draft: Draft, warnings: string[], origin: OwnLibraryOrig
  * Supplier lists repeat codes (sizes, packaging). Instead of refusing the
  * file, the second and later rows with an ID get `~2`, `~3`; the code shown
  * stays. Returns the repeated codes.
+ *
+ * In a newer version the rows may stand in another order. A code that is
+ * repeated in either version therefore keeps its ID by description and unit;
+ * a row that matches none gets a new ID. So a linked line never gets the
+ * price of another size: at worst it says its article is gone.
  */
-function suffixDuplicates(resources: unknown[]): string[] {
-  const seen = new Map<string, number>();
-  const repeated = new Set<string>();
-  for (const raw of resources) {
-    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
-    const r = raw as Record<string, unknown>;
-    const key = String(r.id ?? r.code ?? '');
-    if (key === '') continue;
-    const n = (seen.get(key) ?? 0) + 1;
-    seen.set(key, n);
-    if (n > 1) {
-      let id = `${key}~${n}`;
-      for (let k = n; seen.has(id); k++) id = `${key}~${k + 1}`;
-      seen.set(id, 1);
-      r.id = id;
-      repeated.add(String(r.code ?? key) || key);
+function suffixDuplicates(resources: unknown[], previous: unknown[]): string[] {
+  type Raw = Record<string, unknown>;
+  const isRaw = (raw: unknown): raw is Raw => !!raw && typeof raw === 'object' && !Array.isArray(raw);
+  const keyOf = (r: Raw) => String(r.id ?? r.code ?? '');
+  const contentOf = (r: Raw) => contentId(String(r.description ?? ''), String(r.unit ?? ''));
+  const groups = new Map<string, Raw[]>();
+  for (const r of resources.filter(isRaw)) {
+    const key = keyOf(r);
+    if (key !== '') groups.set(key, [...groups.get(key) ?? [], r]);
+  }
+  // The rows of the previous version, by the ID they had before a suffix.
+  const before = new Map<string, Raw[]>();
+  const used = new Set(groups.keys());
+  for (const r of previous.filter(isRaw)) {
+    const id = keyOf(r);
+    used.add(id);
+    const key = id.replace(/~\d+$/, '');
+    before.set(key, [...before.get(key) ?? [], r]);
+  }
+  const repeated: string[] = [];
+  for (const [key, rows] of groups) {
+    const old = before.get(key) ?? [];
+    if (rows.length > 1) repeated.push(String(rows[0].code ?? key) || key);
+    if (rows.length === 1 && old.length <= 1) continue;
+    const free = [...old];
+    const rest = rows.filter(r => {
+      const at = free.findIndex(o => contentOf(o) === contentOf(r));
+      if (at < 0) return true;
+      r.id = keyOf(free.splice(at, 1)[0]);
+      return false;
+    });
+    // The first row of a code that is new here keeps the code itself as its ID.
+    if (old.length === 0) rest.shift();
+    let n = 2;
+    for (const r of rest) {
+      while (used.has(`${key}~${n}`)) n++;
+      r.id = `${key}~${n}`;
+      used.add(r.id as string);
     }
   }
-  return [...repeated];
+  return repeated;
 }
 
 function droppedCodes(id: string, items: ResourceLibraryItem[]): string[] {

@@ -1,7 +1,7 @@
 import { uiText } from '../../i18n/uiText';
-import { parseXml, getText, children, normalizeUnit } from './xmlHelpers';
-import { parseAmount } from './core';
-import type { ResourceLibraryItem, ResourceType } from '@/types/costModel';
+import { parseXml, getText, children } from './xmlHelpers';
+import { matchUnit, parseAmount, REC20_UNITS } from './core';
+import type { CostUnit, ResourceLibraryItem, ResourceType } from '@/types/costModel';
 
 export interface ZsxImportResult {
   resources: ResourceLibraryItem[];
@@ -56,7 +56,9 @@ export function importZsx(xml: string): ZsxImportResult {
       '';
     const typeAttr = m.getAttribute('type') || getText(m, 'Type');
     const resourceType = mapType(typeAttr);
-    const unit = normalizeUnit(getText(m, 'Eenheid'));
+    // An unknown unit (ROL, PAK) stays as written, never pieces (#339).
+    const rawUnit = (getText(m, 'Eenheid') ?? '').trim();
+    const unit: CostUnit = !rawUnit ? 'st' : matchUnit(rawUnit) ?? REC20_UNITS[rawUnit.toUpperCase()] ?? rawUnit as CostUnit;
     // Geen of onleesbare prijs: leeg laten in plaats van € 0 (knownbug 98).
     const priceText = getText(m, 'Prijs');
     const parsed = priceText ? parseAmount(priceText) : null;

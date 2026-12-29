@@ -218,7 +218,7 @@ export const commands = [
   ['library.search', 'Find articles with their price in the libraries that this estimate uses. row.setArticle puts one in the estimate.', { search: optional(about(text, 'Words in the description, code or category.')), ...paged }],
   ['library.import', 'Keep a price list as your own library on this computer. Prices in the estimate stay; library.select lets the estimate use it. Give content for text, or dataBase64 for Excel and BC3.',
     { fileName: about(name, 'With the extension.'), content: optional(about(text, 'JSON, CSV, BMEcat, ZSX or other XML.')), dataBase64: optional(base64),
-      columnMapping: optional(about(list(oneOf('ignore', 'code', 'description', 'unit', 'price', 'resourceKind', 'category', 'priceDate', 'source', 'currency', 'vatBasis')), 'What each column holds.')),
+      columnMapping: optional(about(list(oneOf('ignore', 'code', 'description', 'unit', 'price', 'priceQuantity', 'resourceKind', 'category', 'priceDate', 'source', 'currency', 'vatBasis')), 'What each column holds. priceQuantity is how many units the price is for, such as 100.')),
       libraryId: optional(about(text, 'An own library to update, so that rows stay linked to it.')), replace: optional(about(yes, 'Needed to replace a library.')) }, changes],
   ['library.select', 'Choose the libraries for this estimate, in order; this replaces the choice there was. Or choose the country of the built-in one. Prices in the estimate stay.',
     { libraryIds: optional(about(list(text), 'Ids from library.list; "country" is the built-in library.')), priceCountry: optional(about(text, 'ISO code of two letters, or INT for the English library, which has no prices.')) }, changes],

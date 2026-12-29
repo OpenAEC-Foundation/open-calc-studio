@@ -139,14 +139,19 @@ One header row, then one row per resource. The app recognises the columns by the
 | Description | yes | `Description`, `Omschrijving`, `Name`, `Naam` | Name of the resource. |
 | Unit | no | `Unit`, `Eenheid` | One of the [supported units](#supported-units); any other unit is kept as written. Empty: `st` (piece). |
 | Price | no | `Price`, `Unit price`, `Rate`, `Cost`, `Prijs`, `Eenheidsprijs` | Price per unit. Empty: no price; the estimate asks for one. |
-| Type | no | `Type`, `Resource type`, `Soort` | `labour`, `material`, `equipment`, `subcontractor`, `other` (or the Dutch words). Otherwise the app guesses from the category. |
+| Price is per | no | `Price per`, `Prijs per` | How many units the price is for, for example 100. The price is divided by it. Empty: 1. |
+| Type | no | `Type`, `Resource type`, `Soort` | `labour`, `material`, `equipment`, `subcontractor`, `other` (or the Dutch words). Otherwise the app guesses from the category, else it uses the type you choose under the column preview. |
 | Category | no | `Category`, `Categorie`, `Group`, `Chapter`, `Section` | Group shown on the left of the library dialog. |
 | Price date | no | `Price date`, `Date`, `Prijsdatum`, `Peildatum` | Reference date as `YYYY-MM-DD`. |
 | Source | no | `Source`, `Bron` | Where the price comes from. Empty: the file name. |
 
 Example: [`docs/examples/own-price-list.csv`](examples/own-price-list.csv). Open it in Excel and save it as `.xlsx` to try the Excel import.
 
-A file without a code and a description column is refused with a message that lists the columns found, and a price that is not a number is refused with its row number. Nothing is imported then.
+A file without a code and a description column is refused with a message that lists the columns found, and so is one whose price column has no number at all; nothing is imported then. When only some prices are not a usable number ("on request", negative), those articles come in without a price and the message names them.
+
+A table, BMEcat or ZSX file without a currency gets the one you choose under the column preview, or the currency of the open estimate. Price updates need it.
+
+A code that is used more than once keeps its article ID by description and unit in a newer version, so the order of the rows does not matter.
 
 ## Column preview and MCP (2026.48.0)
 
@@ -154,7 +159,7 @@ For CSV/Excel, **Import library…** shows a column preview before saving.
 Choose the fields for each column; code and description are required. The app
 remembers a successful mapping for exactly the same headers (up to 20 layouts,
 without storing preview rows in that cache). Cancelling saves nothing.
-Supported fields are `code`, `description`, `unit`, `unitPrice`, `type`,
+Supported fields are `code`, `description`, `unit`, `unitPrice`, `priceQuantity`, `type`,
 `category`, `priceDate`, `source`, `currency` and `vatBasis`; use `ignore` for
 other columns. Resource types accept the native names and English names such
 as `labour`, `material`, `equipment`, `subcontractor` and `other`.
