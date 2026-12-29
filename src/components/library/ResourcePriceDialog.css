@@ -12,7 +12,7 @@
 .resource-price-dialog input[aria-invalid] { border-color: var(--theme-danger-color, #dc2626); }
 
 .resource-price-dialog .rp-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 20px; padding: 12px 0 8px; }
-.resource-price-dialog .rp-tools input[type="search"] { flex: 1 1 200px; max-width: 280px; margin-inline-end: auto; }
+.resource-price-dialog .rp-tools input[type="search"] { flex: 1 1 200px; }
 .resource-price-dialog .rp-tools label { display: inline-flex; align-items: center; gap: 6px; }
 .resource-price-dialog .rp-tools input[type="checkbox"] { margin: 0; accent-color: var(--theme-accent); }
 .resource-price-dialog .rp-percent input { width: 52px; text-align: end; }
@@ -23,7 +23,13 @@
   box-shadow: inset 0 -1px var(--theme-text-secondary); color: var(--theme-text-secondary); font-weight: 500; text-align: start; white-space: nowrap;
 }
 .resource-price-dialog td { height: 30px; padding: 2px 8px; border-bottom: 1px solid var(--theme-border); }
-.resource-price-dialog tr:last-child td { border-bottom: none; }
+.resource-price-dialog tbody tr:last-child td { border-bottom: none; }
+.resource-price-dialog tfoot td {
+  position: sticky; bottom: 0; height: 36px; border-bottom: none; background: var(--theme-dialog-bg);
+  box-shadow: inset 0 1px var(--theme-text-secondary); font-weight: 600; white-space: nowrap;
+}
+.resource-price-dialog tfoot .rp-old { font-weight: 400; }
+.resource-price-dialog tfoot td:last-child { padding-inline-end: 7px; }
 .resource-price-dialog :is(th, td):first-child { padding-inline-start: 0; }
 .resource-price-dialog :is(th, td):last-child { padding-inline-end: 0; }
 .resource-price-dialog th:last-child { padding-inline-end: 7px; }
@@ -36,9 +42,7 @@
 .resource-price-dialog .rp-more { margin: 8px 0; padding: 0; border: none; background: none; color: var(--theme-accent-tint); font: inherit; cursor: pointer; }
 
 .resource-price-dialog .rp-foot { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; color: var(--theme-text-secondary); font-size: 12px; text-align: start; }
-.resource-price-dialog .rp-total { color: var(--theme-text); font-size: 13px; font-variant-numeric: tabular-nums; }
-.resource-price-dialog .rp-arrow { display: inline-block; }
-.resource-price-dialog .rp-arrow:dir(rtl) { transform: scaleX(-1); }
+.resource-price-dialog .rp-foot strong { color: var(--theme-text); font-weight: 600; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 600px) {
   .resource-price-dialog .rp-code { display: none; }

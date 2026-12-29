@@ -208,7 +208,8 @@ describe('the window', () => {
     await type('abc');
     expect(apply().disabled).toBe(true);
     await type('12');
-    expect(document.querySelector('[role=status]')!.textContent).toMatch(/50\.00.*60\.00.*Lines that change: 2/);
+    expect(document.querySelector('tfoot')!.textContent).toMatch(/50\.00.*60\.00/);
+    expect(document.querySelector('[role=status]')!.textContent).toMatch(/\+.*10\.00 \(\+20\.0%\).*Lines that change: 2/);
     expect(prices('a', 'b')).toEqual([10, 10]);
     await act(async () => apply().click());
     expect(prices('a', 'b')).toEqual([12, 12]);
@@ -231,7 +232,8 @@ describe('the window', () => {
     expect(apply().disabled).toBe(true);
     await put('.rp-percent input', '10');
     expect(newPrices()).toEqual(['11.00', '1320.00']);
-    expect(document.querySelector('[role=status]')!.textContent).toMatch(/1,280\.00.*1,408\.00.*Lines that change: 3/);
+    expect(document.querySelector('tfoot')!.textContent).toMatch(/1,280\.00.*1,408\.00/);
+    expect(document.querySelector('[role=status]')!.textContent).toContain('Lines that change: 3');
     await type('12');
     await act(async () => apply().click());
     expect(prices('a', 'b')).toEqual([12, 1320]);

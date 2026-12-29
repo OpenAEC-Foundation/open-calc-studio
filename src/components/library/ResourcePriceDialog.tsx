@@ -16,7 +16,7 @@ import { currencyDigits, decimalSeparator, formatCurrencyKeepZero, formatDecimal
 import { parseNumericInput } from '@/utils/numericInput';
 import { Banner } from './Banner';
 
-/** Vanaf zoveel middelen staat er een filterveld. */
+/** Bij een langere lijst begint het typen in het filterveld, anders bij de eerste prijs. */
 const FILTER_FROM = 10;
 const PAGE = 100;
 
@@ -120,7 +120,7 @@ export function ResourcePriceDialog() {
     setMessage(t('dialogs:resourcePrices.skipped', { changed: patches.length, skipped: skippedRowIds.length }));
   }
 
-  const showFilter = resources.length > FILTER_FROM;
+  const longList = resources.length > FILTER_FROM;
   // Zonder middelen kan een percentage nog wel over de lonen of prijzen op posten gaan.
   const hasItemPrices = useMemo(() => variantItems(items, schedule).some(({ rowType, normUnitPrice }) =>
     rowType !== 'regel' && !rowType.startsWith('staart_') && !!normUnitPrice), [items, schedule]);
@@ -134,8 +134,8 @@ export function ResourcePriceDialog() {
     <div className="rp-body">
       {message && <Banner kind="warn" role="alert" onClose={() => setMessage('')}>{message}</Banner>}
       <div className="rp-tools">
-        {showFilter && <input type="search" autoFocus value={filter} aria-label={t('dialogs:resourcePrices.filter')} placeholder={t('dialogs:resourcePrices.filter')}
-          onChange={(e) => { setFilter(e.target.value); setLimit(PAGE); }} />}
+        <input type="search" autoFocus={longList} value={filter} aria-label={t('dialogs:resourcePrices.filter')} placeholder={t('dialogs:resourcePrices.filter')}
+          onChange={(e) => { setFilter(e.target.value); setLimit(PAGE); }} />
         <label className="rp-percent">{t('dialogs:resourcePrices.allPrices')}
           <input type="text" inputMode="decimal" placeholder="0" value={percent} aria-invalid={badPct || undefined} onChange={(e) => setPercent(e.target.value)} />%
         </label>
@@ -158,13 +158,19 @@ export function ResourcePriceDialog() {
               <td className="num">{formatNumber(quantity)}</td>
               <td className={newPrice(id, price).trim() ? 'num rp-old' : 'num'}>{showPrice(price)}</td>
               <td className="num">
-                <input type="text" inputMode="decimal" className="rp-new-price" autoFocus={!showFilter && index === 0}
+                <input type="text" inputMode="decimal" className="rp-new-price" autoFocus={!longList && index === 0}
                   aria-label={`${t('dialogs:resourcePrices.newPrice')}: ${description || code} (${showPrice(price)})`}
                   aria-invalid={invalid(id) || undefined} title={invalid(id) ? t('common:mobile.invalidNumber') : undefined}
                   value={newPrice(id, price)} onChange={(e) => { const { value } = e.target; setTyped((old) => ({ ...old, [id]: value })); }} />
               </td>
             </tr>
           ))}</tbody>
+          <tfoot><tr>
+            <td className="rp-code" />
+            <td colSpan={4}>{t('common:totalExclVat')}</td>
+            <td className={preview.total === before ? 'num' : 'num rp-old'}>{formatMoneyKeepZero(before, currency)}</td>
+            <td className="num rp-new-total">{preview.total !== before && formatMoneyKeepZero(preview.total, currency)}</td>
+          </tr></tfoot>
         </table>
         {shown.length > limit && <button type="button" className="rp-more" onClick={() => setLimit((value) => value + PAGE)}>{uiText('revisions.more', 'Show more')}</button>}
       </>}
@@ -172,10 +178,7 @@ export function ResourcePriceDialog() {
 
     <div className="modal-footer">
       <div className="rp-foot" role="status">
-        <span className="rp-total">{t('common:totalExclVat')}: {formatMoneyKeepZero(before, currency)}{preview.total !== before && <>
-          {' '}<span className="rp-arrow" aria-hidden="true">→</span>{' '}
-          <strong>{formatMoneyKeepZero(preview.total, currency)}</strong> ({difference > 0 ? '+' : ''}{formatMoneyKeepZero(difference, currency)})
-        </>}</span>
+        {preview.total !== before && <strong>{difference > 0 ? '+' : ''}{formatMoneyKeepZero(difference, currency)}{before > 0 && ` (${difference > 0 ? '+' : ''}${formatDecimals(difference / before * 100, 1)}%)`}</strong>}
         {hasInvalid ? <span>{t('common:mobile.invalidNumber')}</span>
           : preview.lines > 0 && <span title={schedule.branchesEnabled ? t('dialogs:resourcePrices.variants') : undefined}>{t('dialogs:resourcePrices.changing', { n: preview.lines })}</span>}
       </div>
