@@ -24,7 +24,8 @@
       "equipmentPrice": "Jentera (harga/unit)",
       "unitPrice": "Harga seunit",
       "total": "Jumlah (amaun)"
-    }
+    },
+    "linkFirst": "pautkan dahulu: {{fields}}"
   },
   "quantityPicker": {
     "title": "Pautkan kuantiti",
@@ -190,5 +191,27 @@
     "skipped": "Baris yang diubah: {{changed}}. Dibiarkan kerana berubah semasa tetingkap ini terbuka: {{skipped}}.",
     "allPrices": "Semua harga",
     "wages": "Juga upah sejam"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Item tanpa kod, dibiarkan: {{number}}",
+    "ownLines": "Beberapa baris di bawahnya mengekalkan kuantiti sendiri",
+    "status": {
+      "duplicate": "Kod muncul lebih daripada sekali",
+      "otherUnit": "Unit lain",
+      "noQuantity": "Tiada kuantiti dalam fail",
+      "linked": "Kuantiti datang daripada baris ukuran atau pautan",
+      "notInList": "Tiada dalam fail",
+      "notInEstimate": "Tiada dalam anggaran"
+    }
+  },
+  "fillPrices": {
+    "filled": "Harga diisi: {{number}}",
+    "fileTotal": "Jumlah dalam fail",
+    "spread": "Agihkan tokokan pada harga unit",
+    "status": {
+      "noPrice": "Tiada harga dalam anggaran",
+      "otherQuantity": "Kuantiti lain (fail / anggaran)",
+      "formulaPrice": "Sel harga mengandungi formula; tidak diisi"
+    }
   }
 }

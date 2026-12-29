@@ -1063,6 +1063,8 @@ The panel is split into groups, and the group decides what happens with the file
 
 **Into the open estimate** adds to the estimate you have open. **GAEB offer (.x84)** puts bid prices into the open X83 bill of quantities, so open that one first. An imported X83 stays inside your estimate file; you need it for your own bid, see [Exporting files](#exporting-files).
 
+**Update quantities (Excel / CSV)** takes over new quantities for the items you already have; see **New quantities for an estimate** below.
+
 **Price library** keeps a price list on this computer for every estimate, without making an estimate: **Price list (Excel / CSV / JSON / BC3)**, **Price list (ZSX)** and **Price catalog (BMEcat/DICO)**. See [Price libraries](#price-libraries).
 
 Under **Other**, **Norms (NSX)** reads a norms file and reports how many norms it contains; the norms are not kept yet.
@@ -1090,6 +1092,17 @@ Markups or tax that are in the file stay as they are. The currency of the file s
 ### Import notices
 
 When something could not be read exactly, the **Import notices** window lists what happened, for example cent differences after rounding in a BC3 file, or parts of the file that could not be taken over. Read it before you continue: the estimate is imported, but these points need a check. **Copy** puts the list on the clipboard.
+
+### New quantities for an estimate
+
+When a drawing program or a colleague gives you a list with new quantities, choose **Update quantities (Excel / CSV)**. Link the **Code** and the **Quantity** column. Items are matched by code only; the order of the rows does not matter.
+
+A window then lists every change with the old and the new quantity, and the total before and after. Nothing changes until you click **Apply**, and one undo takes everything back.
+
+- Only the quantity changes. Prices, descriptions and markups stay. Lines below an item that had the same quantity as the item go along.
+- A code that occurs more than once, another unit, or a row without a quantity is shown and left alone. A 0 in the file is a quantity and is taken over.
+- Items that are not in the file stay as they are, and rows that are not in the estimate are not added.
+- An item whose quantity comes from measurement lines or a link is left alone.
 
 ### Very large files
 
@@ -1145,8 +1158,10 @@ Use **File › Export** when someone else needs your estimate in their own progr
 | Option | What it is for |
 | --- | --- |
 | **As IFC** | The estimate as an IFC cost schedule (IfcCostSchedule), for BIM software |
-| **Export tender schedule (.xlsx)** | An Excel workbook with the priced schedule, to send or to edit in Excel |
+| **Export estimate (.xlsx)** | The estimate in the report language, with formulas, to send or to edit in Excel |
+| **Export tender schedule (.xlsx)** | The Dutch tender schedule in the fixed layout of WpCalc and BasCalc, always in Dutch |
 | **CUF-XML** | The Dutch calculation exchange format, read by Ibis, Kraan, ArchiCalc and WpCalc. The recommended choice for exchange in the Netherlands |
+| **Fill in the client's Excel file** | Your unit prices in the Excel bill of quantities you were sent, such as a French DPGF |
 | **FIEBDC-3 (.bc3)** | The Spanish exchange format, with chapters, partidas and decompositions |
 | **GAEB bid (.x84)** | A priced bid for a German tender: your unit prices on the GAEB X83 bill of quantities you were sent |
 | **ÖNORM A 2063 (.onlv)** | The Austrian exchange format, with Leistungsgruppen, sub-groups and positions |
@@ -1167,6 +1182,16 @@ A German tender comes as a GAEB X83 file. Import it with **File › Import › G
 
 When the estimate was imported from an XPWE or XC4 file, an extra option **Back to XPWE** or **Back to XC4** appears. It writes the supported changes back into the source file.
 
+### Prices in the client's Excel file
+
+When a client sends a bill of quantities in Excel and wants it back with prices, import it with **File › Import › Excel / CSV**, price the items, and then choose **File › Export › Fill in the client's Excel file**. Choose the original .xlsx file and check which columns hold the description and the unit price.
+
+- Only the unit price cells are filled in, and the amount cells without a formula. Layout, formulas, other sheets and everything else stay as they are. Excel works out the formulas again when it opens the file.
+- Rows are matched by code and description. When it is not certain which item belongs to a row, the row stays empty and is listed.
+- **Spread the markups over the unit prices** puts your markups and rounding in the prices. Without it the file holds the prices without markups.
+- The window lists rows and items without a match, items without a price and quantities that differ, and shows the total of the file next to the total of your estimate. Prices are rounded to cents, so these can differ slightly.
+- The prices go into the sheet with the most rows. When the file has several sheets with prices, fill in the others yourself.
+
 ### Export a file
 
 1. Click **File**, then **Export**.
@@ -1177,7 +1202,9 @@ When a format cannot hold everything in your estimate, a message after the expor
 
 > No exchange format holds every detail of an estimate. Keep your own estimate file as the original and export again after changes.
 
-The **Reports** tab also has **Excel Export** and **IFC Export** buttons, which write the same tender schedule and IFC file.
+The **Reports** tab also has **Excel Export** and **IFC Export** buttons, which write the same files. For the **Tender schedule** report, Excel Export gives the Dutch tender schedule, for **Progress** that overview, and for the other reports the estimate in the report language.
+
+In the Excel file of the estimate, quantity × price, subtotals and totals are formulas, with separate rows for the total without tax, the tax and the total with tax. Your markups are rows of their own too; check whether your client may see them.
 
 ## Price sources and updates
 

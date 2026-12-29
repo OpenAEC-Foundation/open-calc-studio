@@ -28,6 +28,8 @@ The panel is split into groups, and the group decides what happens with the file
 
 **Into the open estimate** adds to the estimate you have open. **GAEB offer (.x84)** puts bid prices into the open X83 bill of quantities, so open that one first. An imported X83 stays inside your estimate file; you need it for your own bid, see [Exporting files](help:export).
 
+**Update quantities (Excel / CSV)** takes over new quantities for the items you already have; see **New quantities for an estimate** below.
+
 **Price library** keeps a price list on this computer for every estimate, without making an estimate: **Price list (Excel / CSV / JSON / BC3)**, **Price list (ZSX)** and **Price catalog (BMEcat/DICO)**. See [Price libraries](help:price-libraries).
 
 Under **Other**, **Norms (NSX)** reads a norms file and reports how many norms it contains; the norms are not kept yet.
@@ -55,6 +57,17 @@ Markups or tax that are in the file stay as they are. The currency of the file s
 ## Import notices
 
 When something could not be read exactly, the **Import notices** window lists what happened, for example cent differences after rounding in a BC3 file, or parts of the file that could not be taken over. Read it before you continue: the estimate is imported, but these points need a check. **Copy** puts the list on the clipboard.
+
+## New quantities for an estimate
+
+When a drawing program or a colleague gives you a list with new quantities, choose **Update quantities (Excel / CSV)**. Link the **Code** and the **Quantity** column. Items are matched by code only; the order of the rows does not matter.
+
+A window then lists every change with the old and the new quantity, and the total before and after. Nothing changes until you click **Apply**, and one undo takes everything back.
+
+- Only the quantity changes. Prices, descriptions and markups stay. Lines below an item that had the same quantity as the item go along.
+- A code that occurs more than once, another unit, or a row without a quantity is shown and left alone. A 0 in the file is a quantity and is taken over.
+- Items that are not in the file stay as they are, and rows that are not in the estimate are not added.
+- An item whose quantity comes from measurement lines or a link is left alone.
 
 ## Very large files
 

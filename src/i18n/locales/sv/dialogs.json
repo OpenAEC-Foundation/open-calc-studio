@@ -24,7 +24,8 @@
       "equipmentPrice": "Maskiner (pris/enh.)",
       "unitPrice": "Enhetspris",
       "total": "Totalt (belopp)"
-    }
+    },
+    "linkFirst": "koppla först: {{fields}}"
   },
   "quantityPicker": {
     "title": "Koppla mängd",
@@ -190,5 +191,27 @@
     "skipped": "Ändrade rader: {{changed}}. Lämnade som de var, eftersom de ändrades medan fönstret var öppet: {{skipped}}.",
     "allPrices": "Alla priser",
     "wages": "Även timlöner"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Poster utan kod, lämnas orörda: {{number}}",
+    "ownLines": "Vissa rader under posten behåller sin egen mängd",
+    "status": {
+      "duplicate": "Koden förekommer flera gånger",
+      "otherUnit": "Annan enhet",
+      "noQuantity": "Ingen mängd i filen",
+      "linked": "Mängden kommer från mätrader eller en länk",
+      "notInList": "Finns inte i filen",
+      "notInEstimate": "Finns inte i kalkylen"
+    }
+  },
+  "fillPrices": {
+    "filled": "Ifyllda priser: {{number}}",
+    "fileTotal": "Summa i filen",
+    "spread": "Fördela påslagen på enhetspriserna",
+    "status": {
+      "noPrice": "Inget pris i kalkylen",
+      "otherQuantity": "Annan mängd (fil / kalkyl)",
+      "formulaPrice": "Priscellen innehåller en formel; inte ifylld"
+    }
   }
 }

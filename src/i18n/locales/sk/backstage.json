@@ -82,7 +82,9 @@
     "groupLibraryHint": "Uloží sa v tomto počítači, takže ju môže použiť každý rozpočet. Nevytvára rozpočet.",
     "groupOther": "Ostatné",
     "libraryTableTitle": "Cenník (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Vlastný cenník alebo cenník dodávateľa, s náhľadom stĺpcov (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Vlastný cenník alebo cenník dodávateľa, s náhľadom stĺpcov (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Aktualizovať množstvá (Excel / CSV)",
+    "quantitiesDesc": "Prevezmite nové množstvá podľa kódu do otvoreného rozpočtu. Najprv ich skontrolujete."
   },
   "cloudPanel": {
     "size": "Veľkosť",
@@ -91,7 +93,7 @@
   "recentFiles": "Posledné súbory",
   "exportPanel": {
     "title": "Export",
-    "asImageDesc": "Exportovať ponukový rozpočet ako súbor Excel.",
+    "asImageDesc": "Holandský ponukový rozpočet v pevnom usporiadaní pre WpCalc a BasCalc. Vždy v holandčine.",
     "asHtml": "Ako IFC",
     "asHtmlDesc": "Export do formátu IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Experimentálne — iba základná štruktúra",
     "rsxDesc": "CROW GWW — obmedzené",
     "exportFailed": "Export zlyhal: {{error}}",
-    "wpcalcExportFailed": "Export WPCalc zlyhal: {{error}}"
+    "wpcalcExportFailed": "Export WPCalc zlyhal: {{error}}",
+    "estimateExcel": "Exportovať rozpočet (.xlsx)",
+    "estimateExcelDesc": "Rozpočet v jazyku zostáv, so vzorcami pre sumy a súčty.",
+    "fillExcel": "Vyplniť excelový súbor zákazníka",
+    "fillExcelDesc": "Vložte jednotkové ceny tohto rozpočtu do prijatého výkazu výmer (.xlsx). Zvyšok súboru ostane bez zmeny."
   }
 }

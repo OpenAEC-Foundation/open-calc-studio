@@ -82,7 +82,9 @@
     "groupLibraryHint": "Tallennetaan tälle tietokoneelle, jotta jokainen kustannusarvio voi käyttää sitä. Ei luo kustannusarviota.",
     "groupOther": "Muut",
     "libraryTableTitle": "Hinnasto (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Oma tai toimittajan hinnasto, sarakkeiden esikatselulla (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Oma tai toimittajan hinnasto, sarakkeiden esikatselulla (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Päivitä määrät (Excel / CSV)",
+    "quantitiesDesc": "Tuo uudet määrät koodin mukaan avoimeen kustannusarvioon. Tarkistat ne ensin."
   },
   "cloudPanel": {
     "size": "Koko",
@@ -91,7 +93,7 @@
   "recentFiles": "Viimeisimmät tiedostot",
   "exportPanel": {
     "title": "Vienti",
-    "asImageDesc": "Vie kustannusarvio tarjousluettelona Excel-muodossa.",
+    "asImageDesc": "Alankomaalainen tarjousluettelo kiinteässä muodossa WpCalcille ja BasCalcille. Aina hollanniksi.",
     "asHtml": "IFC-muodossa",
     "asHtmlDesc": "Vie IFC-muotoon (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Kokeellinen — vain perusrakenne",
     "rsxDesc": "CROW GWW — rajoitettu",
     "exportFailed": "Vienti epäonnistui: {{error}}",
-    "wpcalcExportFailed": "WPCalc-vienti epäonnistui: {{error}}"
+    "wpcalcExportFailed": "WPCalc-vienti epäonnistui: {{error}}",
+    "estimateExcel": "Vie kustannusarvio (.xlsx)",
+    "estimateExcelDesc": "Kustannusarvio raporttien kielellä, summat ja yhteissummat kaavoina.",
+    "fillExcel": "Täytä asiakkaan Excel-tiedosto",
+    "fillExcelDesc": "Lisää tämän kustannusarvion yksikköhinnat saamaasi määräluetteloon (.xlsx). Muu osa tiedostosta säilyy ennallaan."
   }
 }

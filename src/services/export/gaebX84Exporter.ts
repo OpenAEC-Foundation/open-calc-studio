@@ -29,7 +29,7 @@ import { uiText } from '../../i18n/uiText';
 import type { CompanyInfo, CostItem, CostSchedule } from '@/types/costModel';
 import { buildXml, type XmlNode } from '@/services/exporters/xmlBuilder';
 import { childElement, childElements, parseLiteXml, textContent, type XElement } from '@/services/importers/liteXml';
-import { getStaartBreakdown } from '@/services/calculation/calculator';
+import { markupFactor } from '@/services/calculation/markupFactor';
 import { gaebCode } from '@/services/importers/gaebImporter';
 import { companyPostal, splitPostalCity } from '@/services/company/companyDetails';
 
@@ -166,9 +166,7 @@ export function exportGaebX84(input: GaebX84Input): GaebX84Result {
 
   const warnings: string[] = [];
   // Opslagen naar rato in de eenheidsprijzen (zonder btw).
-  const staart = getStaartBreakdown(items);
-  const net = staart.aanneemsom + staart.afronding;
-  const factor = staart.kostprijs > 0 && Math.abs(net - staart.kostprijs) > 0.005 ? net / staart.kostprijs : 1;
+  const factor = markupFactor(items);
   if (factor !== 1) {
     warnings.push(uiText('diagnostics.gaebX84.markups', 'Markups and rounding ({{p0}}%) are spread over the unit prices; a GAEB bid has unit prices only.', { p0: ((factor - 1) * 100).toFixed(2) }));
   }

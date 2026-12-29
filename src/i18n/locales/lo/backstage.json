@@ -82,7 +82,9 @@
     "groupLibraryHint": "ເກັບໄວ້ໃນຄອມພິວເຕີນີ້ ເພື່ອໃຫ້ທຸກງົບປະມານໃຊ້ໄດ້. ບໍ່ສ້າງງົບປະມານ.",
     "groupOther": "ອື່ນໆ",
     "libraryTableTitle": "ຕາຕະລາງລາຄາ (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "ຕາຕະລາງລາຄາຂອງທ່ານເອງ ຫຼື ຂອງຜູ້ສະໜອງ, ພ້ອມຕົວຢ່າງຖັນ (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "ຕາຕະລາງລາຄາຂອງທ່ານເອງ ຫຼື ຂອງຜູ້ສະໜອງ, ພ້ອມຕົວຢ່າງຖັນ (.xlsx/.csv/.json/.bc3)",
+    "quantities": "ອັບເດດປະລິມານ (Excel / CSV)",
+    "quantitiesDesc": "ນຳປະລິມານໃໝ່ຕາມລະຫັດເຂົ້າໃນການປະເມີນລາຄາທີ່ເປີດຢູ່. ທ່ານກວດກ່ອນ."
   },
   "cloudPanel": {
     "size": "ຂະໜາດ",
@@ -91,7 +93,7 @@
   "recentFiles": "ໄຟລ໌ຫຼ້າສຸດ",
   "exportPanel": {
     "title": "ສົ່ງອອກ",
-    "asImageDesc": "ສົ່ງອອກງົບປະມານເປັນໃບປະມູນ Excel.",
+    "asImageDesc": "ໃບປະມູນແບບໂຮນລັງໃນຮູບແບບຄົງທີ່, ສຳລັບ WpCalc ແລະ BasCalc. ເປັນພາສາໂຮນລັງສະເໝີ.",
     "asHtml": "ເປັນ IFC",
     "asHtmlDesc": "ສົ່ງອອກເປັນຮູບແບບ IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "ຢູ່ໃນຂັ້ນທົດລອງ — ສະເພາະໂຄງສ້າງພື້ນຖານເທົ່ານັ້ນ",
     "rsxDesc": "CROW GWW — ແບບຈຳກັດ",
     "exportFailed": "ການສົ່ງອອກຫຼົ້ມເຫຼວ: {{error}}",
-    "wpcalcExportFailed": "ການສົ່ງອອກ WPCalc ຫຼົ້ມເຫຼວ: {{error}}"
+    "wpcalcExportFailed": "ການສົ່ງອອກ WPCalc ຫຼົ້ມເຫຼວ: {{error}}",
+    "estimateExcel": "ສົ່ງອອກງົບປະມານ (.xlsx)",
+    "estimateExcelDesc": "ງົບປະມານໃນພາສາຂອງລາຍງານ, ມີສູດສຳລັບຈຳນວນເງິນ ແລະ ຍອດລວມ.",
+    "fillExcel": "ຕື່ມໄຟລ໌ Excel ຂອງລູກຄ້າ",
+    "fillExcelDesc": "ໃສ່ລາຄາຕໍ່ໜ່ວຍຂອງການປະເມີນລາຄານີ້ໃນບັນຊີປະລິມານທີ່ໄດ້ຮັບ (.xlsx). ສ່ວນອື່ນຂອງໄຟລ໌ຄົງເດີມ."
   }
 }

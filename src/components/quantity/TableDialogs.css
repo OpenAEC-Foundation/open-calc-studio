@@ -1,0 +1,7 @@
+/* Preview windows with a table: update quantities (#355) and prices into an Excel file (#356). */
+.td-line { margin: 2px 0; }
+.td-table { width: 100%; }
+.td-table .td-num { text-align: end; font-variant-numeric: tabular-nums; }
+.td-table .td-status { white-space: normal; }
+.td-note { color: var(--theme-text-secondary); font-size: 11px; }
+.td-option { display: flex; align-items: center; gap: 8px; margin: 6px 0; }

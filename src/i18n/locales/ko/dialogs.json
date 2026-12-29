@@ -24,7 +24,8 @@
       "equipmentPrice": "장비비 (단가)",
       "unitPrice": "단가",
       "total": "합계 (금액)"
-    }
+    },
+    "linkFirst": "먼저 연결: {{fields}}"
   },
   "quantityPicker": {
     "title": "수량 연결",
@@ -190,5 +191,27 @@
     "skipped": "변경된 행: {{changed}}. 이 창이 열려 있는 동안 변경되어 그대로 둔 행: {{skipped}}.",
     "allPrices": "모든 가격",
     "wages": "시급도 포함"
+  },
+  "quantityUpdate": {
+    "withoutCode": "코드가 없는 항목(변경 없음): {{number}}",
+    "ownLines": "아래 일부 행은 자체 수량을 유지합니다",
+    "status": {
+      "duplicate": "코드가 두 번 이상 있음",
+      "otherUnit": "다른 단위",
+      "noQuantity": "파일에 수량 없음",
+      "linked": "수량은 산출 행 또는 링크에서 가져옴",
+      "notInList": "파일에 없음",
+      "notInEstimate": "견적에 없음"
+    }
+  },
+  "fillPrices": {
+    "filled": "입력된 단가: {{number}}",
+    "fileTotal": "파일의 합계",
+    "spread": "할증을 단가에 배분",
+    "status": {
+      "noPrice": "견적에 단가 없음",
+      "otherQuantity": "다른 수량(파일 / 견적)",
+      "formulaPrice": "단가 셀에 수식이 있어 입력하지 않음"
+    }
   }
 }

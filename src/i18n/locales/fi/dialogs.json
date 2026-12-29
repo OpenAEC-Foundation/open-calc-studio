@@ -24,7 +24,8 @@
       "equipmentPrice": "Kalusto (hinta/yks.)",
       "unitPrice": "Yksikköhinta",
       "total": "Yhteensä (summa)"
-    }
+    },
+    "linkFirst": "liitä ensin: {{fields}}"
   },
   "quantityPicker": {
     "title": "Linkitä määrä",
@@ -190,5 +191,27 @@
     "skipped": "Muutetut rivit: {{changed}}. Ennallaan, koska ne muuttuivat tämän ikkunan ollessa auki: {{skipped}}.",
     "allPrices": "Kaikki hinnat",
     "wages": "Myös tuntipalkat"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Nimikkeet ilman koodia, jätetään ennalleen: {{number}}",
+    "ownLines": "Jotkin alla olevat rivit säilyttävät oman määränsä",
+    "status": {
+      "duplicate": "Koodi esiintyy useammin kuin kerran",
+      "otherUnit": "Eri yksikkö",
+      "noQuantity": "Tiedostossa ei ole määrää",
+      "linked": "Määrä tulee mittausriveistä tai linkistä",
+      "notInList": "Ei tiedostossa",
+      "notInEstimate": "Ei kustannusarviossa"
+    }
+  },
+  "fillPrices": {
+    "filled": "Täytetyt hinnat: {{number}}",
+    "fileTotal": "Summa tiedostossa",
+    "spread": "Jaa lisät yksikköhinnoille",
+    "status": {
+      "noPrice": "Ei hintaa kustannusarviossa",
+      "otherQuantity": "Eri määrä (tiedosto / kustannusarvio)",
+      "formulaPrice": "Hintasolussa on kaava; ei täytetty"
+    }
   }
 }

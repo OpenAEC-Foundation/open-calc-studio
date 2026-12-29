@@ -82,7 +82,9 @@
     "groupLibraryHint": "Se guarda en este equipo para que cualquier presupuesto pueda usarla. No crea un presupuesto.",
     "groupOther": "Otros",
     "libraryTableTitle": "Lista de precios (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Lista de precios propia o de un proveedor, con vista previa de columnas (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Lista de precios propia o de un proveedor, con vista previa de columnas (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Actualizar cantidades (Excel / CSV)",
+    "quantitiesDesc": "Incorpore nuevas cantidades por código al presupuesto abierto. Primero las revisa."
   },
   "cloudPanel": {
     "size": "Tamaño",
@@ -91,7 +93,7 @@
   "recentFiles": "Archivos recientes",
   "exportPanel": {
     "title": "Exportar",
-    "asImageDesc": "Exportar el presupuesto como estado de mediciones y presupuesto en Excel.",
+    "asImageDesc": "El estado de licitación neerlandés con su formato fijo, para WpCalc y BasCalc. Siempre en neerlandés.",
     "asHtml": "Como IFC",
     "asHtmlDesc": "Exportar al formato IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Experimental — solo la estructura básica",
     "rsxDesc": "CROW GWW — limitado",
     "exportFailed": "Error en la exportación: {{error}}",
-    "wpcalcExportFailed": "Error al exportar a WPCalc: {{error}}"
+    "wpcalcExportFailed": "Error al exportar a WPCalc: {{error}}",
+    "estimateExcel": "Exportar presupuesto (.xlsx)",
+    "estimateExcelDesc": "El presupuesto en el idioma de los informes, con fórmulas para los importes y totales.",
+    "fillExcel": "Rellenar el archivo Excel del cliente",
+    "fillExcelDesc": "Ponga los precios unitarios de este presupuesto en las mediciones recibidas (.xlsx). El resto del archivo queda igual."
   }
 }

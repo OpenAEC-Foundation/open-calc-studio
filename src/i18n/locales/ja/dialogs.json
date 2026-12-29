@@ -24,7 +24,8 @@
       "equipmentPrice": "機械経費（単価）",
       "unitPrice": "単価",
       "total": "合計（金額）"
-    }
+    },
+    "linkFirst": "先にリンク: {{fields}}"
   },
   "quantityPicker": {
     "title": "数量をリンク",
@@ -190,5 +191,27 @@
     "skipped": "変更した行：{{changed}}。このウィンドウを開いている間に変更されたため、そのまま残した行：{{skipped}}。",
     "allPrices": "すべての価格",
     "wages": "時給も含める"
+  },
+  "quantityUpdate": {
+    "withoutCode": "コードのない項目(変更なし): {{number}}",
+    "ownLines": "下の一部の行は独自の数量のままです",
+    "status": {
+      "duplicate": "コードが重複しています",
+      "otherUnit": "単位が異なります",
+      "noQuantity": "ファイルに数量がありません",
+      "linked": "数量は拾い行またはリンクによるものです",
+      "notInList": "ファイルにありません",
+      "notInEstimate": "見積にありません"
+    }
+  },
+  "fillPrices": {
+    "filled": "入力した単価: {{number}}",
+    "fileTotal": "ファイル内の合計",
+    "spread": "割増を単価に配分する",
+    "status": {
+      "noPrice": "見積に単価がありません",
+      "otherQuantity": "数量が異なります(ファイル / 見積)",
+      "formulaPrice": "単価セルに数式があるため入力しません"
+    }
   }
 }

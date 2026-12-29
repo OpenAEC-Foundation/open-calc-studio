@@ -74,6 +74,8 @@ export interface TabularData {
    * is and never recalculated (#88).
    */
   formulaCells?: Record<number, number[]>;
+  /** Excel only: where the table stands in the file, counted from 0; `rows` has the sheet row of each table row (#356). */
+  source?: { sheet: string; column: number; rows: number[] };
 }
 
 export interface TabularCellIssue {

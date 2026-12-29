@@ -24,7 +24,8 @@
       "equipmentPrice": "Equipamentos (preço/un)",
       "unitPrice": "Preço unitário",
       "total": "Total (valor)"
-    }
+    },
+    "linkFirst": "associe primeiro: {{fields}}"
   },
   "quantityPicker": {
     "title": "Ligar a quantidade",
@@ -190,5 +191,27 @@
     "skipped": "Linhas alteradas: {{changed}}. Mantidas como estavam, porque mudaram enquanto esta janela estava aberta: {{skipped}}.",
     "allPrices": "Todos os preços",
     "wages": "Também os salários por hora"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Itens sem código, não alterados: {{number}}",
+    "ownLines": "Algumas linhas abaixo mantêm a sua própria quantidade",
+    "status": {
+      "duplicate": "O código aparece mais de uma vez",
+      "otherUnit": "Outra unidade",
+      "noQuantity": "Sem quantidade no ficheiro",
+      "linked": "A quantidade vem de linhas de medição ou de uma ligação",
+      "notInList": "Não está no ficheiro",
+      "notInEstimate": "Não está no orçamento"
+    }
+  },
+  "fillPrices": {
+    "filled": "Preços preenchidos: {{number}}",
+    "fileTotal": "Total no ficheiro",
+    "spread": "Distribuir os acréscimos pelos preços unitários",
+    "status": {
+      "noPrice": "Sem preço no orçamento",
+      "otherQuantity": "Outra quantidade (ficheiro / orçamento)",
+      "formulaPrice": "A célula do preço contém uma fórmula; não preenchida"
+    }
   }
 }

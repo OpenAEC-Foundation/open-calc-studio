@@ -82,7 +82,9 @@
     "groupLibraryHint": "Disimpan di komputer ini sehingga setiap anggaran dapat memakainya. Tidak membuat anggaran.",
     "groupOther": "Lainnya",
     "libraryTableTitle": "Daftar harga (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Daftar harga Anda sendiri atau dari pemasok, dengan pratinjau kolom (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Daftar harga Anda sendiri atau dari pemasok, dengan pratinjau kolom (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Perbarui volume (Excel / CSV)",
+    "quantitiesDesc": "Ambil volume baru menurut kode ke anggaran yang terbuka. Anda memeriksanya dahulu."
   },
   "cloudPanel": {
     "size": "Ukuran",
@@ -91,7 +93,7 @@
   "recentFiles": "Berkas terbaru",
   "exportPanel": {
     "title": "Ekspor",
-    "asImageDesc": "Ekspor anggaran sebagai daftar penawaran Excel.",
+    "asImageDesc": "Daftar penawaran Belanda dengan tata letak tetap, untuk WpCalc dan BasCalc. Selalu dalam bahasa Belanda.",
     "asHtml": "Sebagai IFC",
     "asHtmlDesc": "Ekspor ke format IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Eksperimental — hanya struktur dasar",
     "rsxDesc": "CROW GWW — terbatas",
     "exportFailed": "Ekspor gagal: {{error}}",
-    "wpcalcExportFailed": "Ekspor WPCalc gagal: {{error}}"
+    "wpcalcExportFailed": "Ekspor WPCalc gagal: {{error}}",
+    "estimateExcel": "Ekspor anggaran (.xlsx)",
+    "estimateExcelDesc": "Anggaran dalam bahasa laporan, dengan rumus untuk jumlah dan total.",
+    "fillExcel": "Isi berkas Excel klien",
+    "fillExcelDesc": "Masukkan harga satuan anggaran ini ke daftar volume yang diterima (.xlsx). Bagian lain berkas tetap sama."
   }
 }

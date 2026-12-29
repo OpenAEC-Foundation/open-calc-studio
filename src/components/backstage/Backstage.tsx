@@ -32,6 +32,8 @@ import { applyGaebX84 } from '../../services/importers/gaebImporter';
 import ExtensionManagerPanel from "./ExtensionManagerPanel";
 import { CloudPanel } from "./CloudPanel";
 import ColumnMappingDialog from "./ColumnMappingDialog";
+import { updateQuantitiesFromFile } from "@/components/quantity/QuantityUpdateDialog";
+import { fillPricesIntoFile } from "@/components/quantity/fillPricesIntoFile";
 import { openTemplates, saveAsTemplate } from "../templates/TemplatesDialog";
 import { showImportWarnings } from "../common/ImportWarningsDialog";
 import { confirmBc3Import } from "../common/Bc3ReviewDialog";
@@ -687,6 +689,16 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     onClose();
   };
 
+  const handleExportEstimateExcel = async () => {
+    try {
+      await (await import('@/services/export/estimateExcelExporter')).saveEstimateExcel(schedule, items);
+    } catch (err: any) {
+      console.error('[Export] Excel failed:', err);
+      alert(t('exportPanel.exportFailed', { error: isLoadFailure(err) ? loadFailureText(err) : err?.message || err }));
+    }
+    onClose();
+  };
+
   const handleExportInschrijfstaat = async () => {
     try {
       const blob = await exportInschrijfstaatAsync(schedule, exportItems, companyInfo);
@@ -1089,6 +1101,13 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
                       <span>{uiText("import.offerHelp", "Apply bid prices to the open X83 bill of quantities.")}</span>
                     </div>
                   </button>
+                  <button className="bs-panel-option" data-import="quantities" onClick={() => { onClose(); void updateQuantitiesFromFile(); }}>
+                    <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.import }} />
+                    <div className="bs-panel-option-text">
+                      <strong>{t("importPanel.quantities")}</strong>
+                      <span>{t("importPanel.quantitiesDesc")}</span>
+                    </div>
+                  </button>
                 </div>
               </section>
               <section className="bs-panel-group" data-import-group="library" aria-labelledby="bs-import-library">
@@ -1160,11 +1179,25 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
                   <span>{t("exportPanel.asHtmlDesc")}</span>
                 </div>
               </button>
+              <button className="bs-panel-option" data-export="estimate-excel" onClick={() => void handleExportEstimateExcel()}>
+                <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.export }} />
+                <div className="bs-panel-option-text">
+                  <strong>{t("exportPanel.estimateExcel")}</strong>
+                  <span>{t("exportPanel.estimateExcelDesc")}</span>
+                </div>
+              </button>
               <button className="bs-panel-option" onClick={handleExportInschrijfstaat}>
                 <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.export }} />
                 <div className="bs-panel-option-text">
                   <strong>{t("exportInschrijfstaat")}</strong>
                   <span>{t("exportPanel.asImageDesc")}</span>
+                </div>
+              </button>
+              <button className="bs-panel-option" data-export="fill-excel" onClick={() => { onClose(); void fillPricesIntoFile(); }}>
+                <div className="bs-panel-option-icon" dangerouslySetInnerHTML={{ __html: ICONS.export }} />
+                <div className="bs-panel-option-text">
+                  <strong>{t("exportPanel.fillExcel")}</strong>
+                  <span>{t("exportPanel.fillExcelDesc")}</span>
                 </div>
               </button>
               {schedule.budgetExchange && (

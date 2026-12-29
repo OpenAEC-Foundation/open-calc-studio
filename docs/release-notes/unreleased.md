@@ -8,6 +8,17 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   tabel is nu een stuk en geen uur. Franse koppen en eenheden (ml, j, forf.)
   worden herkend. Een eenheid die Calc niet kent, zoals kWc, blijft staan en komt
   in de importmeldingen in plaats van stil "st" te worden.
+- **De begroting in Excel, in de rapporttaal** (#354): **Export begroting (.xlsx)**
+  geeft koppen, eenheden en totalen in de rapporttaal, met formules en aparte regels
+  voor totaal zonder btw, btw en totaal met btw. De Nederlandse inschrijfstaat blijft
+  een eigen export. **Excel Export** op Rapportage volgt het gekozen rapport.
+- **Nieuwe hoeveelheden uit Excel of CSV** (#355): **Hoeveelheden bijwerken** zoekt
+  posten op code en laat eerst elke wijziging zien. Dubbele codes, andere eenheden en
+  lege cellen blijven ongemoeid. Eén keer ongedaan maken draait alles terug. Ook als
+  opdracht: `quantity.previewUpdate` en `quantity.applyUpdate`.
+- **Prijzen terug in het Excel-bestand van de opdrachtgever** (#356): Calc vult alleen
+  de eenheidsprijzen in, en bedragen zonder formule. De rest van het bestand blijft
+  zoals het is. Je kiest of de opslagen in de prijzen zitten.
 - **AI vindt opdrachten sneller** (#236): `calc_command_search` geeft de beste
   treffers eerst en begrijpt ook zoekwoorden als "surcharge" en "wage".
   Standaard komen hoogstens 20 opdrachten terug; zonder zoekterm alleen namen.

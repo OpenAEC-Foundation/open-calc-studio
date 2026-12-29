@@ -28,6 +28,8 @@ Het paneel is in groepen verdeeld, en de groep bepaalt wat er met het bestand ge
 
 **In de open begroting** voegt toe aan de begroting die je open hebt. **GAEB-aanbieding (.x84)** zet biedprijzen in het geopende X83-bestek, dus open dat eerst. Een geïmporteerde X83 blijft in je begrotingsbestand; die heb je nodig voor je eigen aanbieding, zie [Bestanden exporteren](help:export).
 
+**Hoeveelheden bijwerken (Excel / CSV)** neemt nieuwe hoeveelheden over voor posten die je al hebt; zie **Nieuwe hoeveelheden voor een begroting** hieronder.
+
 **Prijsbibliotheek** bewaart een prijslijst op deze computer voor elke begroting, zonder een begroting te maken: **Prijslijst (Excel / CSV / JSON / BC3)**, **Prijslijst (ZSX)** en **Prijscatalogus (BMEcat/DICO)**. Zie [Prijsbibliotheken](help:price-libraries).
 
 Onder **Overig** leest **Normen (NSX)** een normenbestand in en meldt hoeveel normen erin staan; de normen worden nog niet bewaard.
@@ -55,6 +57,17 @@ Staan er wel opslagen of btw in het bestand, dan blijven die zoals ze zijn. Ook 
 ## Importmeldingen
 
 Kon iets niet precies worden ingelezen, dan zie je in het venster **Importmeldingen** wat er is gebeurd, bijvoorbeeld centverschillen door afronding in een BC3-bestand, of delen van het bestand die niet konden worden overgenomen. Lees ze voordat je verdergaat: de begroting is ingelezen, maar deze punten moet je nalopen. **Kopiëren** zet de lijst op het klembord.
+
+## Nieuwe hoeveelheden voor een begroting
+
+Krijg je uit een tekenprogramma of van een collega een lijst met nieuwe hoeveelheden, kies dan **Hoeveelheden bijwerken (Excel / CSV)**. Koppel de kolommen **Code** en **Hoeveelheid**. Posten worden alleen op code gezocht; de volgorde van de rijen maakt niet uit.
+
+Daarna toont een venster elke wijziging met de oude en de nieuwe hoeveelheid, en het totaal ervoor en erna. Er verandert niets tot je op **Toepassen** klikt, en één keer ongedaan maken draait alles terug.
+
+- Alleen de hoeveelheid verandert. Prijzen, omschrijvingen en opslagen blijven staan. Regels onder een post die dezelfde hoeveelheid hadden als de post gaan mee.
+- Een code die meer dan eens voorkomt, een andere eenheid of een rij zonder hoeveelheid wordt getoond en blijft ongemoeid. Een 0 in het bestand is een hoeveelheid en wordt overgenomen.
+- Posten die niet in het bestand staan blijven zoals ze zijn, en rijen die niet in de begroting staan worden niet toegevoegd.
+- Een post waarvan de hoeveelheid uit meetregels of een koppeling komt, blijft ongemoeid.
 
 ## Heel grote bestanden
 

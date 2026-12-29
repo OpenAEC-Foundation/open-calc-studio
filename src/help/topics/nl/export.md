@@ -12,8 +12,10 @@ Met **Bestand › Exporteren** geef je je begroting door aan iemand die met een 
 | Keuze | Waarvoor |
 | --- | --- |
 | **Als IFC** | De begroting als IFC-kostenbegroting (IfcCostSchedule), voor BIM-software |
-| **Export Inschrijfstaat (.xlsx)** | Een Excel-werkmap met de geprijsde staat, om te versturen of in Excel te bewerken |
+| **Export begroting (.xlsx)** | De begroting in de rapporttaal, met formules, om te versturen of in Excel te bewerken |
+| **Export Inschrijfstaat (.xlsx)** | De Nederlandse inschrijfstaat in de vaste indeling van WpCalc en BasCalc, altijd in het Nederlands |
 | **CUF-XML** | Het Nederlandse uitwisselformaat voor calculaties, te lezen door Ibis, Kraan, ArchiCalc en WpCalc. De aanbevolen keuze voor uitwisseling in Nederland |
+| **Excel-bestand van de opdrachtgever invullen** | Jouw eenheidsprijzen in de Excel-inschrijfstaat die je kreeg, zoals een Franse DPGF |
 | **FIEBDC-3 (.bc3)** | Het Spaanse uitwisselformaat, met hoofdstukken, partida's en decomposities |
 | **GAEB-aanbieding (.x84)** | Een geprijsde aanbieding voor een Duitse aanbesteding: jouw eenheidsprijzen op het GAEB X83-bestek dat je kreeg |
 | **ÖNORM A 2063 (.onlv)** | Het Oostenrijkse uitwisselformaat, met Leistungsgruppen, subgroepen en posities |
@@ -34,6 +36,16 @@ Een Duitse aanbesteding komt als GAEB X83-bestand. Importeer het via **Bestand �
 
 Is de begroting ingelezen uit een XPWE- of XC4-bestand, dan verschijnt er een extra keuze **Terug naar XPWE** of **Terug naar XC4**. Die schrijft de ondersteunde wijzigingen terug in het bronbestand.
 
+## Prijzen in het Excel-bestand van de opdrachtgever
+
+Stuurt een opdrachtgever een inschrijfstaat in Excel die je met prijzen terug moet sturen, importeer die dan via **Bestand › Importeren › Excel / CSV**, prijs de posten en kies daarna **Bestand › Exporteren › Excel-bestand van de opdrachtgever invullen**. Kies het originele .xlsx-bestand en controleer welke kolommen de omschrijving en de eenheidsprijs bevatten.
+
+- Alleen de cellen met de eenheidsprijs worden ingevuld, en de bedragcellen zonder formule. Opmaak, formules, andere bladen en al het andere blijven zoals ze zijn. Excel rekent de formules opnieuw uit bij het openen.
+- Rijen worden op code en omschrijving gezocht. Is niet zeker welke post bij een rij hoort, dan blijft de rij leeg en staat die in de lijst.
+- **Opslagen verdelen over de eenheidsprijzen** verwerkt je opslagen en afronding in de prijzen. Zonder die keuze staan de prijzen zonder opslagen in het bestand.
+- Het venster noemt rijen en posten die niet bij elkaar gevonden zijn, posten zonder prijs en afwijkende hoeveelheden, en toont het totaal van het bestand naast dat van je begroting. Prijzen worden op centen afgerond, dus die kunnen iets verschillen.
+- De prijzen komen in het blad met de meeste rijen. Heeft het bestand meer bladen met prijzen, vul de andere dan zelf in.
+
 ## Een bestand exporteren
 
 1. Klik op **Bestand** en dan op **Exporteren**.
@@ -44,4 +56,6 @@ Kan een formaat niet alles uit je begroting bevatten, dan meldt het programma na
 
 > Geen enkel uitwisselformaat bevat elk detail van een begroting. Houd je eigen begrotingsbestand als origineel aan en exporteer opnieuw na wijzigingen.
 
-Het tabblad **Rapportage** heeft ook de knoppen **Excel Export** en **IFC Export**, die dezelfde inschrijfstaat en hetzelfde IFC-bestand wegschrijven.
+Het tabblad **Rapportage** heeft ook de knoppen **Excel Export** en **IFC Export**, die hetzelfde wegschrijven. Bij het rapport **Inschrijfstaat** geeft Excel Export de Nederlandse inschrijfstaat, bij **Stand van het werk** dat overzicht, en bij de andere rapporten de begroting in de rapporttaal.
+
+In het Excel-bestand van de begroting staan hoeveelheid × prijs, subtotalen en totalen als formules, met aparte regels voor het totaal zonder btw, de btw en het totaal met btw. Ook je opslagen staan er als eigen regels in; kijk of je opdrachtgever die mag zien.
