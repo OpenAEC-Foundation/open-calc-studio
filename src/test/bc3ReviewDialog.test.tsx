@@ -43,7 +43,7 @@ describe('BC3 review before import (#161)', () => {
     const summary = dialog()!.querySelector('.bc3-review-summary')!;
     expect(summary).toHaveTextContent(/Chapters\s*1/);
     expect(summary).toHaveTextContent(/Items\s*1/);
-    expect(dialog()!.querySelector('.bc3-review-totals')).toHaveTextContent(/20[.,]00.*24[.,]00.*4[.,]00/);
+    expect(dialog()!.querySelector('.bc3-review-totals')).toHaveTextContent(/20[.,]00.*24[.,]00.*\+\D*4[.,]00/);
     // Only the chapter differs (file 20, calculated 24); the item matches (2 x 12 = 24) and shows after unticking the filter.
     const table = () => dialog()!.querySelector('.bc3-review-table tbody')!;
     expect(table()).toHaveTextContent('Test chapter');

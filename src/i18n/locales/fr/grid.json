@@ -162,6 +162,7 @@
     "cannotHide": "Cette colonne porte des informations de structure et ne peut pas être masquée",
     "showHide": "Afficher / masquer des colonnes",
     "showAll": "Afficher toutes les colonnes",
+    "resetWidths": "Rétablir les largeurs par défaut",
     "explain": "Explication de la colonne {{name}}"
   },
   "findReplace": {

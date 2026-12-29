@@ -4,6 +4,7 @@ import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { formatCurrency, formatNumber } from "../../utils/formatting";
 import { useMoney } from "@/hooks/useMoney";
 import { estimateTotals } from '@/services/grid/estimateTotals';
+import { variantPath } from '@/services/grid/variantNames';
 import { contractSummary } from '@/services/execution/contractChanges';
 import { getColumnsForView } from "../grid/gridConstants";
 import { summarizeCellSelection, needsResourceTotals } from "../../services/grid/cellValue";
@@ -220,6 +221,7 @@ export default function StatusBar() {
   const branchesEnabled = schedule.branchesEnabled ?? false;
   const branches = schedule.branches ?? [];
   const activeBranchId = schedule.activeBranchId;
+  const activeBranch = branches.find(b => b.id === activeBranchId);
 
   return (
     <div className="status-bar">
@@ -246,13 +248,15 @@ export default function StatusBar() {
           <div className="status-item">
             <span className="status-item-label"><span aria-hidden="true">🌿 </span>{t('statusBar.variant')}</span>
             <select
+              className="status-variant-select"
               aria-label={t('statusBar.variant')}
+              title={activeBranch && variantPath(branches, activeBranch)}
               style={{ fontSize: 11, padding: '1px 4px', border: '1px solid var(--theme-border)', borderRadius: 3, background: 'var(--theme-surface)', color: 'var(--theme-text)' }}
               value={activeBranchId ?? ''}
               onChange={(e) => setActiveBranch(e.target.value || undefined)}
             >
               <option value="">{t('statusBar.allVariants')}</option>
-              {branches.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
+              {branches.map(b => { const name = variantPath(branches, b); return <option key={b.id} value={b.id} title={name}>{name}</option>; })}
             </select>
           </div>
         )}
