@@ -225,7 +225,9 @@
     "status": {
       "noPrice": "Brak ceny w kosztorysie",
       "otherQuantity": "Inna ilość (plik / kosztorys)",
-      "formulaPrice": "Komórka ceny zawiera formułę; nie wpisano"
+      "formulaPrice": "Komórka ceny zawiera formułę; nie wpisano",
+      "otherDescription": "Ten sam kod, inny opis; nie wpisano",
+      "otherUnit": "Inna jednostka; nie wpisano"
     }
   }
 }

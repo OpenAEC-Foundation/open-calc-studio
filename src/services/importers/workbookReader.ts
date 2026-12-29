@@ -20,8 +20,9 @@ export function parseXlsxTabular(buf: ArrayBuffer | Uint8Array, sourceName = 'Ex
   // Kies het tabblad met de meeste rijen — dat is doorgaans de databladzijde.
   // Lege rijen vallen weg, maar we onthouden het echte rijnummer van elke rij
   // zodat een cel zonder bruikbare waarde met zijn adres gemeld kan worden (#88).
-  let best: { name: string; rows: unknown[][]; sheetRows: number[] } | null = null;
-  for (const name of wb.SheetNames) {
+  // Een verborgen blad (een lijst met keuzes) telt alleen als er niets anders is.
+  const sheets: { name: string; rows: unknown[][]; sheetRows: number[]; hidden: boolean }[] = [];
+  for (const [index, name] of wb.SheetNames.entries()) {
     const ws = wb.Sheets[name];
     const start = XLSX.utils.decode_range(ws['!ref'] || 'A1').s;
     // defval: een lege cel wordt '' in plaats van een gat in de array, zodat
@@ -34,9 +35,17 @@ export function parseXlsxTabular(buf: ArrayBuffer | Uint8Array, sourceName = 'Ex
       rows.push(r as unknown[]);
       sheetRows.push(start.r + i);
     });
-    if (!best || rows.length > best.rows.length) best = { name, rows, sheetRows };
+    if (rows.length > 0) sheets.push({ name, rows, sheetRows, hidden: !!wb.Workbook?.Sheets?.[index]?.Hidden });
   }
-  if (!best || best.rows.length === 0) return { headers: [], rows: [], sourceName };
+  if (sheets.length === 0) return { headers: [], rows: [], sourceName };
+  const best = sheets.reduce((a, b) => (a.hidden !== b.hidden ? (a.hidden ? b : a) : b.rows.length > a.rows.length ? b : a));
+  const others = sheets.filter((sheet) => sheet !== best && !sheet.hidden).map((sheet) => tableOf(wb.Sheets[sheet.name], sheet, sourceName, uncalculated))
+    .filter((table) => table.rows.length > 0 && table.headers.filter(Boolean).length >= 2);
+  return { ...tableOf(wb.Sheets[best.name], best, sourceName, uncalculated), ...(others.length ? { otherSheets: others } : {}) };
+}
+
+/** De tabel op één tabblad: kop, rijen en de cellen zonder bruikbare waarde. */
+function tableOf(ws: XLSX.WorkSheet, best: { name: string; rows: unknown[][]; sheetRows: number[] }, sourceName: string, uncalculated: boolean): TabularData {
   const toStr = (v: unknown) => (v == null ? '' : String(v).trim());
   // Een titelregel ("Begroting nieuwbouw") boven de kop is geen kopregel: de
   // kop is de eerste rij met minstens twee gevulde cellen (knownbug 81). Een
@@ -50,7 +59,6 @@ export function parseXlsxTabular(buf: ArrayBuffer | Uint8Array, sourceName = 'Ex
   const headers = best.rows[headerIndex].map(toStr);
   const rows = best.rows.slice(headerIndex + 1).map((r) => r.map(toStr));
 
-  const ws = wb.Sheets[best.name];
   const range = XLSX.utils.decode_range(ws['!ref'] || 'A1');
   const cellIssues: TabularCellIssue[] = [];
   // Per kolom bewaren we een beperkt aantal cellen; de rest tellen we alleen,

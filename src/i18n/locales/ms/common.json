@@ -1340,7 +1340,8 @@
         "summary": "Jadual kerja dibaca daripada CSV. Tugas: {{tasks}}. Bab: {{chapters}}, butiran: {{posts}}. CSV daripada perisian perancangan tiada sumber, jam atau kadar; buka fail jadual kerja itu sendiri (.ifc) untuk mendapatkannya.",
         "noTasks": "Tiada tugas ditemui dalam CSV ini.",
         "unreadableDurations": "Tugas dengan tempoh yang tidak dapat dibaca: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Baris jumlah ditinggalkan, kerana Calc menjumlahkan item sendiri: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Pembantu di sebelah anggaran anda: menjawab soalan dan mencadangkan baris yang anda semak dahulu. Dalam aplikasi desktop anda boleh menyambungkan model AI sendiri.",

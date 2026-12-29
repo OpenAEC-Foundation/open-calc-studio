@@ -1340,7 +1340,8 @@
         "summary": "Tidsplanen er lest inn fra CSV. Aktiviteter: {{tasks}}. Kapitler: {{chapters}}, poster: {{posts}}. En CSV fra planleggingsprogrammet har ingen ressurser, timer eller timepriser; åpne selve tidsplanfilen (.ifc) for å få dem med.",
         "noTasks": "Fant ingen aktiviteter i denne CSV-filen.",
         "unreadableDurations": "Aktiviteter med en varighet som ikke kunne leses: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Rader med en total er utelatt, fordi Calc selv legger sammen postene: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "En assistent ved siden av kalkylen: svarer på spørsmål og foreslår linjer som du kontrollerer først. I skrivebordsprogrammet kan du koble til din egen AI-modell.",

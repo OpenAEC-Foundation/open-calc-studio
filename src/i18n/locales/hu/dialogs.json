@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Nincs ár a költségvetésben",
       "otherQuantity": "Más mennyiség (fájl / költségvetés)",
-      "formulaPrice": "Az árcella képletet tartalmaz; nincs kitöltve"
+      "formulaPrice": "Az árcella képletet tartalmaz; nincs kitöltve",
+      "otherDescription": "Azonos kód, más leírás; nincs kitöltve",
+      "otherUnit": "Más egység; nincs kitöltve"
     }
   }
 }

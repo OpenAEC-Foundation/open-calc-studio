@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Tiada harga dalam anggaran",
       "otherQuantity": "Kuantiti lain (fail / anggaran)",
-      "formulaPrice": "Sel harga mengandungi formula; tidak diisi"
+      "formulaPrice": "Sel harga mengandungi formula; tidak diisi",
+      "otherDescription": "Kod sama, keterangan lain; tidak diisi",
+      "otherUnit": "Unit lain; tidak diisi"
     }
   }
 }

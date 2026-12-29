@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Hakuna bei kwenye makadirio",
       "otherQuantity": "Kiasi kingine (faili / makadirio)",
-      "formulaPrice": "Kisanduku cha bei kina fomula; hakijajazwa"
+      "formulaPrice": "Kisanduku cha bei kina fomula; hakijajazwa",
+      "otherDescription": "Msimbo ule ule, maelezo mengine; hakijajazwa",
+      "otherUnit": "Kipimo kingine; hakijajazwa"
     }
   }
 }

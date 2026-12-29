@@ -36,7 +36,7 @@ Under **Other**, **Norms (NSX)** reads a norms file and reports how many norms i
 
 ## Link the columns of a table
 
-With **Excel / CSV** the **Link columns** window shows the first rows of the file. Above each column, choose the estimate field it belongs to, such as **Code**, **Description**, **Unit**, **Quantity** or **Unit price**. Columns on **— ignore —** are skipped. A **Description** column is required.
+With **Excel / CSV** the **Link columns** window shows the first rows of the file. Above each column, choose the estimate field it belongs to, such as **Code**, **Description**, **Unit**, **Quantity** or **Unit price**. Columns on **— ignore —** are skipped. A **Description** column is required. When an Excel file has several sheets with a table, choose the **Sheet** above the columns; one sheet is imported at a time. Rows that only hold a total are left out.
 
 The window also says how many numbers are results of Excel formulas (taken as last saved in Excel, not recalculated) and how many cells have no usable value (they arrive empty).
 

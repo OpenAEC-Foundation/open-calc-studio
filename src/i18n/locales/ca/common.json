@@ -1340,7 +1340,8 @@
         "summary": "Planificació llegida des de CSV. Tasques: {{tasks}}. Capítols: {{chapters}}, partides: {{posts}}. Un CSV del programa de planificació no té recursos, hores ni tarifes; obriu el fitxer de planificació mateix (.ifc) per obtenir-los.",
         "noTasks": "No s'ha trobat cap tasca en aquest CSV.",
         "unreadableDurations": "Tasques amb una durada que no s'ha pogut llegir: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "S'han omès les files de total, perquè Calc suma les partides ell mateix: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Un assistent al costat del pressupost: respon preguntes i proposa línies que primer reviseu. A l’aplicació d’escriptori podeu connectar un model d’IA propi.",

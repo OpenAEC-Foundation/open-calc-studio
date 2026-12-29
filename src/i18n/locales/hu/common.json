@@ -1340,7 +1340,8 @@
         "summary": "Ütemterv beolvasva CSV-ből. Feladatok: {{tasks}}. Fejezetek: {{chapters}}, tételek: {{posts}}. Az ütemező programból származó CSV nem tartalmaz erőforrásokat, órákat és díjakat; ezekhez nyissa meg magát az ütemtervfájlt (.ifc).",
         "noTasks": "Ebben a CSV-ben nem található feladat.",
         "unreadableDurations": "Feladatok, amelyek időtartama nem olvasható: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Az összesítő sorok kimaradtak, mert a Calc maga adja össze a tételeket: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Asszisztens a költségvetés mellett: válaszol a kérdésekre, és sorokat javasol, amelyeket előbb ellenőriz. Az asztali alkalmazásban saját AI-modellt is csatlakoztathat.",

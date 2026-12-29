@@ -44,6 +44,8 @@ Calc herkent eenheden in het Nederlands, Frans, Spaans, Duits en Engels. Een een
 
 Lijkt de tabel op een prijslijst, met codes en prijzen maar zonder hoeveelheden, dan biedt het venster **Importeer als prijsbibliotheek** aan.
 
+Heeft een Excel-bestand meer bladen met een tabel, kies dan het **Blad** boven de kolommen; er wordt één blad tegelijk geïmporteerd. Regels met alleen een totaal worden overgeslagen.
+
 ## Opslagen en btw na het importeren
 
 Veel bestanden bevatten alleen kosten, geen opslagen of btw. Calc zet die regels er dan zelf bij en zegt dat in **Importmeldingen**:

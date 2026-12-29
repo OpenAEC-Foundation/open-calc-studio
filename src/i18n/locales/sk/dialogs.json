@@ -225,7 +225,9 @@
     "status": {
       "noPrice": "V rozpočte nie je cena",
       "otherQuantity": "Iné množstvo (súbor / rozpočet)",
-      "formulaPrice": "Bunka ceny obsahuje vzorec; nevyplnené"
+      "formulaPrice": "Bunka ceny obsahuje vzorec; nevyplnené",
+      "otherDescription": "Rovnaký kód, iný popis; nevyplnené",
+      "otherUnit": "Iná jednotka; nevyplnené"
     }
   }
 }

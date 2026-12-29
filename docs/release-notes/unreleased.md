@@ -33,6 +33,9 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 - **Prijzen terug in het Excel-bestand van de opdrachtgever** (#356): Calc vult alleen
   de eenheidsprijzen in, en bedragen zonder formule. De rest van het bestand blijft
   zoals het is. Je kiest of de opslagen in de prijzen zitten.
+- **Excel-bestanden met meer bladen en totaalregels** (#353, #356): boven de kolommen
+  kies je het blad. Regels zoals "Sous-total" en "TVA 20 %" worden geen posten meer.
+  Bij het invullen van prijzen blijft een rij leeg als de omschrijving of eenheid afwijkt.
 - **AI vindt opdrachten sneller** (#236): `calc_command_search` geeft de beste
   treffers eerst en begrijpt ook zoekwoorden als "surcharge" en "wage".
   Standaard komen hoogstens 20 opdrachten terug; zonder zoekterm alleen namen.

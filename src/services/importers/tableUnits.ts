@@ -28,18 +28,23 @@ const plain = (text: string): string => text.trim().toLowerCase().normalize('NFD
 const DUTCH_HEADERS = /^(omschr|benaming|eenh|hoev|hvh|aantal|arbeid|loon|materiaal|materieel|bedrag|totaal|subtotaal|prijs)/;
 /** The same for French, Spanish, Catalan, Portuguese and Italian tables, where "u" is a piece. */
 const ROMANCE_HEADERS = /^(designac|designation|libelle|unites?$|unita|unid|quantite|quantita|quantid|qte|fourniture|pose$|prix|montant|materiel$|materiaux|resumen|descripc|concepto|medicion|cantidad|precio|preco|preu|prezzo|importe?$|descrizione)/;
-/** Units that settle it when the headings do not. */
+/** True when a heading of the table is French, Spanish, Catalan, Portuguese or Italian. */
+export const hasRomanceHeading = (headers: string[]): boolean => headers.some((header) => ROMANCE_HEADERS.test(plain(header)));
+
+/** Units that point one way when the headings do not. */
 const DUTCH_UNITS = new Set(['uur', 'uren', 'st', 'stk', 'stuk', 'stuks', 'dgn', 'dag', 'dagen', 'wk', 'weken', 'mnd', 'maand', 'pst']);
 const ROMANCE_UNITS = new Set(['ml', 'j', 'jour', 'jours', 'forf', 'forfait', 'fft', 'ens', 'ensemble', 'ud', 'uds', 'h', 'dia', 'pa']);
 
-/** Is "u" an hour (Dutch) or a piece in this table? `sure` is false when only the language of the app decided. */
+/** Is "u" an hour (Dutch) or a piece in this table? `sure` is false unless the headings say so: other units and the language of the app only make it likely. */
 export function readBareU(headers: string[], units: Iterable<string>): { unit: CostUnit; sure: boolean } {
   const count = (values: Iterable<string>, test: (value: string) => boolean) => [...new Set([...values].map(plain))].filter(test).length;
-  const headings = count(headers, (h) => DUTCH_HEADERS.test(h)) - count(headers, (h) => ROMANCE_HEADERS.test(h));
-  if (headings !== 0) return { unit: headings > 0 ? 'uur' : 'st', sure: true };
+  // A bilingual heading, "Omschrijving / Désignation", counts for both.
+  const words = headers.flatMap((header) => header.split(/[/|()]/));
+  const dutch = count(words, (h) => DUTCH_HEADERS.test(h)), romance = count(words, (h) => ROMANCE_HEADERS.test(h));
+  if (dutch !== romance) return { unit: dutch > romance ? 'uur' : 'st', sure: dutch === 0 || romance === 0 };
   const written = [...units].map((unit) => unit.replace(/\.$/, ''));
   const others = count(written, (u) => DUTCH_UNITS.has(u)) - count(written, (u) => ROMANCE_UNITS.has(u));
-  if (others !== 0) return { unit: others > 0 ? 'uur' : 'st', sure: true };
+  if (others !== 0) return { unit: others > 0 ? 'uur' : 'st', sure: false };
   // Without an interface (SDK, tests) the storage language, Dutch, applies.
   return { unit: (i18next.language ?? 'nl').startsWith('nl') ? 'uur' : 'st', sure: false };
 }

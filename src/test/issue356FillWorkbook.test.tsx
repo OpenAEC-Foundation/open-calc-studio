@@ -127,3 +127,46 @@ describe('prices in the Excel file of the client (#356)', () => {
     click.mockRestore();
   });
 });
+
+describe('what the check of #356 found', () => {
+  it('leaves a row empty when the code is there with another description or unit', () => {
+    const items = recalculateItems([post('1.1', 'Câble 6 mm²', 10, 1.5), { ...post('1.2', 'Onduleur <50 kW>', 2, 500), unit: 'kg' }, post('1.3', 'Câble', 80, 2)]);
+    const table = parseXlsxTabular(dpgf());
+    const result = fillWorkbook(dpgf(), table, ['code', 'description', 'unit', 'quantity', 'unitPrice', 'total'], items.map((i) => (i.code === '1.3' ? { ...i, unit: 'm' as const } : i)), { spreadMarkups: false });
+    expect(result.issues.map((issue) => [issue.status, issue.code])).toEqual([['otherDescription', '1.1'], ['otherUnit', '1.2']]);
+    const ws = lot(result.bytes);
+    expect([ws.F5?.v || 0, ws.F6?.v, ws.F7.v]).toEqual([0, undefined, 2]);
+  });
+
+  it('does not swap prices between rows with the same code', () => {
+    const file = dpgf((ws) => { ws.B6 = { t: 's', v: '1.1' }; });
+    const items = recalculateItems([post('1.1', 'Onduleur', 2, 9000), post('1.1', 'Module', 10, 100)]);
+    expect(fill(file, items).filled).toBe(0);
+  });
+
+  it('keeps four decimals below 1', () => {
+    const items = recalculateItems([post('1.1', 'Module 500 Wc', 10, 0.0349)]);
+    expect(lot(fill(dpgf(), items).bytes).F5.v).toBe(0.0349);
+  });
+
+  it('spreads the markups over a list without quantities, and names its rows without a match', () => {
+    const file = dpgf((ws) => { for (const row of [5, 6, 7]) delete ws[`E${row}`]; });
+    const items = recalculateItems([{ ...post('1.1', 'Module 500 Wc', 0, 100), quantity: null }, markup(10)]);
+    const result = fillWorkbook(file, parseXlsxTabular(file), ['code', 'description', 'unit', 'quantity', 'unitPrice', 'total'], items, { spreadMarkups: true });
+    expect(lot(result.bytes).F5.v).toBe(110);
+    expect(result.issues.map((issue) => issue.code)).toEqual(['1.2', '1.3']);
+  });
+
+  it('fills the sheet that was chosen, and never prefers a hidden one', () => {
+    const table = (lotName: string, n: number) => XLSX.utils.aoa_to_sheet([['N°', 'Désignation', 'U', 'Quantité', 'P.U. HT', 'Total HT'], ...Array.from({ length: n }, (_, i) => [`${i + 1}`, `${lotName} ${i + 1}`, 'u', 1, null, null])]);
+    const wb = XLSX.utils.book_new();
+    for (const [name, n] of [['Lot 1', 3], ['Lot 2', 2], ['Listes', 9]] as const) XLSX.utils.book_append_sheet(wb, table(name, n), name);
+    XLSX.utils.book_set_sheet_visibility(wb, 'Listes', 1);
+    const file = new Uint8Array(XLSX.write(wb, { bookType: 'xlsx', type: 'array' }) as ArrayBuffer);
+    const first = parseXlsxTabular(file);
+    expect([first.source?.sheet, first.otherSheets?.map((sheet) => sheet.source?.sheet)]).toEqual(['Lot 1', ['Lot 2']]);
+    const result = fillWorkbook(file, first.otherSheets![0], ['code', 'description', 'unit', 'quantity', 'unitPrice', 'total'], recalculateItems([post('1', 'Lot 2 1', 1, 70)]), { spreadMarkups: false });
+    const sheets = XLSX.read(result.bytes, { type: 'array' }).Sheets;
+    expect([sheets['Lot 2'].E2.v, sheets['Lot 1'].E2]).toEqual([70, undefined]);
+  });
+});

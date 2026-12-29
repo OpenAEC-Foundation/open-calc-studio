@@ -1108,7 +1108,7 @@ Under **Other**, **Norms (NSX)** reads a norms file and reports how many norms i
 
 ### Link the columns of a table
 
-With **Excel / CSV** the **Link columns** window shows the first rows of the file. Above each column, choose the estimate field it belongs to, such as **Code**, **Description**, **Unit**, **Quantity** or **Unit price**. Columns on **— ignore —** are skipped. A **Description** column is required.
+With **Excel / CSV** the **Link columns** window shows the first rows of the file. Above each column, choose the estimate field it belongs to, such as **Code**, **Description**, **Unit**, **Quantity** or **Unit price**. Columns on **— ignore —** are skipped. A **Description** column is required. When an Excel file has several sheets with a table, choose the **Sheet** above the columns; one sheet is imported at a time. Rows that only hold a total are left out.
 
 The window also says how many numbers are results of Excel formulas (taken as last saved in Excel, not recalculated) and how many cells have no usable value (they arrive empty).
 
@@ -1224,10 +1224,11 @@ When the estimate was imported from an XPWE or XC4 file, an extra option **Back 
 When a client sends a bill of quantities in Excel and wants it back with prices, import it with **File › Import › Excel / CSV**, price the items, and then choose **File › Export › Fill in the client's Excel file**. Choose the original .xlsx file and check which columns hold the description and the unit price.
 
 - Only the unit price cells are filled in, and the amount cells without a formula. Layout, formulas, other sheets and everything else stay as they are. Excel works out the formulas again when it opens the file.
-- Rows are matched by code and description. When it is not certain which item belongs to a row, the row stays empty and is listed.
+- Rows are matched by code and description. A row stays empty and is listed when it is not certain which item belongs to it, for example with the same code but another description, or with another unit.
 - **Spread the markups over the unit prices** puts your markups and rounding in the prices. Without it the file holds the prices without markups.
-- The window lists rows and items without a match, items without a price and quantities that differ, and shows the total of the file next to the total of your estimate. Prices are rounded to cents, so these can differ slightly.
-- The prices go into the sheet with the most rows. When the file has several sheets with prices, fill in the others yourself.
+- The window lists rows and items without a match, items without a price and quantities that differ, and shows the total of the file next to the total of your estimate. Prices are rounded to cents (below 1, to four decimals), so these can differ slightly.
+- A file with several sheets, such as one per lot, is filled in one sheet at a time: choose the **Sheet** above the columns, save, and choose the saved file for the next one.
+- Excel shows the new amounts after you click **Enable editing**. Open and save the file in Excel before you send it, so that your client sees them too.
 
 ### Export a file
 
@@ -1239,7 +1240,7 @@ When a format cannot hold everything in your estimate, a message after the expor
 
 > No exchange format holds every detail of an estimate. Keep your own estimate file as the original and export again after changes.
 
-The **Reports** tab also has **Excel Export** and **IFC Export** buttons, which write the same files. For the **Tender schedule** report, Excel Export gives the Dutch tender schedule, for **Progress** that overview, and for the other reports the estimate in the report language.
+The **Reports** tab also has **Excel Export** and **IFC Export** buttons, which write the same files. For the **Tender schedule** report in Dutch, Excel Export gives the Dutch tender schedule, for **Progress** that overview, and for the other reports the estimate in the report language.
 
 In the Excel file of the estimate, quantity × price, subtotals and totals are formulas, with separate rows for the total without tax, the tax and the total with tax. Your markups are rows of their own too; check whether your client may see them.
 

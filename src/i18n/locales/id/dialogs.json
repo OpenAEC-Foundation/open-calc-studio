@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Tidak ada harga di anggaran",
       "otherQuantity": "Volume lain (berkas / anggaran)",
-      "formulaPrice": "Sel harga berisi rumus; tidak diisi"
+      "formulaPrice": "Sel harga berisi rumus; tidak diisi",
+      "otherDescription": "Kode sama, uraian lain; tidak diisi",
+      "otherUnit": "Satuan lain; tidak diisi"
     }
   }
 }

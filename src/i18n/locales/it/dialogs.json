@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Nessun prezzo nel preventivo",
       "otherQuantity": "Altra quantità (file / preventivo)",
-      "formulaPrice": "La cella del prezzo contiene una formula; non compilata"
+      "formulaPrice": "La cella del prezzo contiene una formula; non compilata",
+      "otherDescription": "Stesso codice, altra descrizione; non compilato",
+      "otherUnit": "Altra unità; non compilato"
     }
   }
 }

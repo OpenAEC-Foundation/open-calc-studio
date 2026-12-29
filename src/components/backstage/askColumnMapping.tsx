@@ -18,16 +18,21 @@ export class ImportCancelledError extends Error {
  * startscherm de gebruiker de kolommen kan laten controleren (#40).
  * Resolvet met de gekozen mapping, of `null` bij annuleren.
  */
-export function askColumnMapping<F extends string = TargetField>(data: TabularData, options: MappingOptions<F> = {}): Promise<F[] | null> {
+export async function askColumnMapping<F extends string = TargetField>(data: TabularData, options: MappingOptions<F> = {}): Promise<F[] | null> {
+  return (await askTableMapping(data, options))?.mapping ?? null;
+}
+
+/** The same, with the table of the sheet that was chosen (`chooseSheet`). */
+export function askTableMapping<F extends string = TargetField>(data: TabularData, options: MappingOptions<F> = {}): Promise<{ mapping: F[]; table: TabularData } | null> {
   return new Promise((resolve) => {
     const el = document.createElement('div');
     getPortalTarget().appendChild(el);
     const root = createRoot(el);
     let done = false;
-    const finish = (mapping: F[] | null) => {
+    const finish = (result: { mapping: F[]; table: TabularData } | null) => {
       if (done) return; // sluiten na bevestigen mag niet nog eens annuleren
       done = true;
-      resolve(mapping);
+      resolve(result);
       // Na de huidige render opruimen; unmount tijdens een event-handler waarschuwt React.
       queueMicrotask(() => { root.unmount(); el.remove(); });
     };
@@ -39,7 +44,7 @@ export function askColumnMapping<F extends string = TargetField>(data: TabularDa
           open={open}
           data={data}
           onClose={() => { setOpen(false); finish(null); }}
-          onConfirm={(mapping) => { setOpen(false); finish(mapping); }}
+          onConfirm={(mapping, table) => { setOpen(false); finish({ mapping, table }); }}
         />
       );
     }

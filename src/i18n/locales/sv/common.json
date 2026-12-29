@@ -1340,7 +1340,8 @@
         "summary": "Tidplanen är inläst från CSV. Aktiviteter: {{tasks}}. Kapitel: {{chapters}}, poster: {{posts}}. En CSV från Open Planner Studio har inga resurser, timmar eller timpriser; öppna själva tidplanefilen (.ifc) för att få med dem.",
         "noTasks": "Inga aktiviteter hittades i den här CSV-filen.",
         "unreadableDurations": "Aktiviteter med en varaktighet som inte kunde läsas: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Rader med en summa har utelämnats, eftersom Calc själv summerar posterna: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "En assistent bredvid kalkylen: svarar på frågor och föreslår rader som du kontrollerar först. I skrivbordsprogrammet kan du ansluta en egen AI-modell.",

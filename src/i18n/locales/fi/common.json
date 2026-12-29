@@ -1340,7 +1340,8 @@
         "summary": "Aikataulu luettu CSV-tiedostosta. Tehtäviä: {{tasks}}. Lukuja: {{chapters}}, nimikkeitä: {{posts}}. Aikatauluohjelman CSV-tiedostossa ei ole resursseja, tunteja eikä taksoja; avaa itse aikataulutiedosto (.ifc), niin saat ne mukaan.",
         "noTasks": "Tästä CSV-tiedostosta ei löytynyt tehtäviä.",
         "unreadableDurations": "Tehtäviä, joiden kestoa ei voitu lukea: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Summarivit jätettiin pois, koska Calc laskee nimikkeet itse yhteen: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Avustaja kustannusarvion rinnalla: vastaa kysymyksiin ja ehdottaa rivejä, jotka tarkistat ensin. Työpöytäsovelluksessa voit yhdistää oman tekoälymallin.",

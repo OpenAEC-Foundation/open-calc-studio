@@ -7,17 +7,20 @@
 import { CFB } from 'xlsx';
 import { markupFactor } from '@/services/calculation/markupFactor';
 import { parseAmount } from '@/services/importers/core';
-import type { TabularData } from '@/services/importers/genericTabularImporter';
+import { unusableRows, type TabularData } from '@/services/importers/genericTabularImporter';
 import { sameQuantity } from '@/services/measurement/measurementLines';
+import { unitComparer } from '@/services/quantity/quantityUpdate';
 import type { CostItem } from '@/types/costModel';
 
-export const PRICE_COLUMNS = ['ignore', 'code', 'description', 'quantity', 'unitPrice', 'total'] as const;
+export const PRICE_COLUMNS = ['ignore', 'code', 'description', 'unit', 'quantity', 'unitPrice', 'total'] as const;
 export type PriceColumn = (typeof PRICE_COLUMNS)[number];
 
 export type FillIssueStatus =
   | 'noPrice'        // the item has no price here; the cell stays empty
-  | 'notInEstimate'  // a row of the file with a quantity, and no (certain) item for it
+  | 'notInEstimate'  // a row of the file with a quantity or a unit, and no (certain) item for it
   | 'notInFile'
+  | 'otherDescription' // the code is there with another text, so it can be another item; not filled in
+  | 'otherUnit'        // not filled in: the price is for another unit
   | 'otherQuantity'  // priced; the client's quantity stays
   | 'formulaPrice';  // the price cell holds a formula, which stays
 export interface FillIssue { status: FillIssueStatus; code: string; description: string; quantity?: number | null; fileQuantity?: number | null }
@@ -31,6 +34,8 @@ export interface FillResult {
 }
 
 const cents = (value: number) => Math.round((value + Math.sign(value) * 1e-9) * 100) / 100;
+/** Prices are in cents; a price below 1, such as one per Wc, keeps four decimals. */
+const priceOf = (value: number) => (Math.abs(value) < 1 ? Math.round(value * 1e4 + Math.sign(value) * 1e-7) / 1e4 : cents(value));
 const plain = (text: string) => text.replace(/\s+/g, ' ').trim().toLowerCase();
 
 /** `items` are the calculated rows of the chosen variant. */
@@ -39,18 +44,20 @@ export function fillWorkbook(
 ): FillResult {
   const source = table.source;
   if (!source) throw Error('Prices can only be written into an .xlsx file.');
-  const [cCode, cDescription, cQuantity, cPrice, cTotal] = (['code', 'description', 'quantity', 'unitPrice', 'total'] as const).map((field) => mapping.indexOf(field));
+  const [cCode, cDescription, cUnit, cQuantity, cPrice, cTotal] = (['code', 'description', 'unit', 'quantity', 'unitPrice', 'total'] as const).map((field) => mapping.indexOf(field));
   if (cPrice < 0 || (cCode < 0 && cDescription < 0)) throw Error('Link the unit price, and the code or the description.');
   const cell = (row: string[], col: number) => (col >= 0 ? (row[col] ?? '').trim() : '');
 
+  const unusable = unusableRows(table, cQuantity);
   const rows = table.rows.map((row, index) => {
-    const raw = cell(row, cQuantity);
+    const raw = unusable.has(index) ? '' : cell(row, cQuantity);
     const amount = raw === '' ? null : parseAmount(raw);
-    return { sheetRow: source.rows[index] + 1, code: cell(row, cCode), description: cell(row, cDescription), quantity: amount && !amount.invalid ? amount.value : null };
+    return { sheetRow: source.rows[index] + 1, code: cell(row, cCode), description: cell(row, cDescription), unit: cell(row, cUnit), quantity: amount && !amount.invalid ? amount.value : null };
   }).filter((row) => row.code || row.description);
+  const sameUnit = unitComparer(table.headers, rows.map((row) => row.unit));
   const posts = items.filter((item) => item.rowType === 'begrotingspost');
 
-  // Code and description together first, then either alone. Equal keys go in order, but only when both sides
+  // Code and description together first, then the code where one side has no description, then the description where the row has no code. Equal keys go in order, but only when both sides
   // have as many of them: otherwise it is not certain which is which.
   const itemOf = new Map<(typeof rows)[number], CostItem>();
   const used = new Set<string>();
@@ -68,7 +75,14 @@ export function fillWorkbook(
     }
   };
   if (cCode >= 0 && cDescription >= 0) pair((entry) => (plain(entry.code) && plain(entry.description) ? `${plain(entry.code)}\n${plain(entry.description)}` : ''));
-  if (cCode >= 0) pair((entry) => plain(entry.code));
+  const otherText = new Map<(typeof rows)[number], CostItem>();
+  if (cCode >= 0) {
+    pair((entry) => plain(entry.code));
+    // The same code with another text can be another item: "1.2" is easily reused. A wrong price is worse than none.
+    for (const [row, item] of itemOf) {
+      if (row.description && item.description && plain(row.description) !== plain(item.description)) { itemOf.delete(row); otherText.set(row, item); }
+    }
+  }
   // A row with a code of its own is another item, however alike the text.
   if (cDescription >= 0) pair((entry) => (cCode < 0 || !entry.code ? plain(entry.description) : ''));
 
@@ -77,8 +91,11 @@ export function fillWorkbook(
   const updates = new Map<number, { price: number; amount: number | null; row: (typeof rows)[number] }>();
   for (const row of rows) {
     const item = itemOf.get(row);
-    if (!item) { if (row.quantity) issues.push({ status: 'notInEstimate', code: row.code, description: row.description, fileQuantity: row.quantity }); continue; }
-    const price = cents(item.unitPrice * factor);
+    const other = otherText.get(row);
+    if (other) { issues.push({ status: 'otherDescription', code: row.code, description: `${row.description} / ${other.description}` }); continue; }
+    if (!item) { if (row.quantity || row.unit) issues.push({ status: 'notInEstimate', code: row.code, description: row.description, fileQuantity: row.quantity }); continue; }
+    if (!sameUnit(row.unit, item.unit)) { issues.push({ status: 'otherUnit', code: item.code, description: `${item.description} (${row.unit} / ${item.unit})` }); continue; }
+    const price = priceOf(item.unitPrice * factor);
     if (!price) { issues.push({ status: 'noPrice', code: item.code, description: item.description }); continue; }
     if (row.quantity !== null && !sameQuantity(row.quantity, item.quantity)) {
       issues.push({ status: 'otherQuantity', code: item.code, description: item.description, quantity: item.quantity, fileQuantity: row.quantity });

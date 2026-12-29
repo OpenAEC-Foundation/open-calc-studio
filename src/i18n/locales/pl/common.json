@@ -1344,7 +1344,8 @@
         "summary": "Wczytano harmonogram z pliku CSV. Zadania: {{tasks}}. Działy: {{chapters}}, pozycje: {{posts}}. Plik CSV z programu do planowania nie zawiera zasobów, godzin ani stawek; aby je uzyskać, otwórz sam plik harmonogramu (.ifc).",
         "noTasks": "W tym pliku CSV nie znaleziono zadań.",
         "unreadableDurations": "Zadania z czasem trwania, którego nie udało się odczytać: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Wiersze z sumą pominięto, ponieważ Calc sam sumuje pozycje: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "Asystent obok kosztorysu: odpowiada na pytania i proponuje pozycje, które najpierw sprawdzasz. W aplikacji na komputer możesz podłączyć własny model AI.",

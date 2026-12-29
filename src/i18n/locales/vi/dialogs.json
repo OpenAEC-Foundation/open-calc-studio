@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Không có đơn giá trong dự toán",
       "otherQuantity": "Khối lượng khác (tệp / dự toán)",
-      "formulaPrice": "Ô đơn giá chứa công thức; không điền"
+      "formulaPrice": "Ô đơn giá chứa công thức; không điền",
+      "otherDescription": "Cùng mã, mô tả khác; không điền",
+      "otherUnit": "Đơn vị khác; không điền"
     }
   }
 }

@@ -218,7 +218,9 @@
     "status": {
       "noPrice": "Nema cijene u troškovniku",
       "otherQuantity": "Druga količina (datoteka / troškovnik)",
-      "formulaPrice": "Ćelija cijene sadrži formulu; nije upisano"
+      "formulaPrice": "Ćelija cijene sadrži formulu; nije upisano",
+      "otherDescription": "Ista šifra, drugi opis; nije upisano",
+      "otherUnit": "Druga jedinica; nije upisano"
     }
   }
 }

@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Kein Preis in der Kalkulation",
       "otherQuantity": "Andere Menge (Datei / Kalkulation)",
-      "formulaPrice": "Die Preiszelle enthält eine Formel; nicht eingetragen"
+      "formulaPrice": "Die Preiszelle enthält eine Formel; nicht eingetragen",
+      "otherDescription": "Gleicher Code, andere Beschreibung; nicht eingetragen",
+      "otherUnit": "Andere Einheit; nicht eingetragen"
     }
   }
 }

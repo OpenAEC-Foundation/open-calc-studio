@@ -1367,7 +1367,8 @@
         "summary": "Planning read from CSV. Tasks: {{tasks}}. Chapters: {{chapters}}, items: {{posts}}. A CSV from the planner has no resources, hours or rates; open the planning file itself (.ifc) to get those.",
         "noTasks": "No tasks were found in this CSV.",
         "unreadableDurations": "Tasks with a duration that could not be read: {{count}}."
-      }
+      },
+      "totalRowsLeftOut": "Rows with a total were left out, because Calc adds up the items itself: {{rows}}."
     },
     "extensions": {
       "builtin-assistant": "An assistant beside your estimate. It answers questions and proposes lines that you check first. In the desktop app you can connect an AI model of your own.",

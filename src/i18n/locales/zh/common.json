@@ -1340,7 +1340,8 @@
         "summary": "已从 CSV 读取进度计划。任务：{{tasks}}。章节：{{chapters}}，清单项：{{posts}}。来自 Open Planner Studio 的 CSV 不包含资源、工时或费率；如需这些信息，请直接打开进度计划文件（.ifc）。",
         "noTasks": "此 CSV 中未找到任务。",
         "unreadableDurations": "工期无法读取的任务：{{count}}。"
-      }
+      },
+      "totalRowsLeftOut": "合计行已略过，因为 Calc 会自行汇总各项：{{rows}}。"
     },
     "extensions": {
       "builtin-assistant": "估算旁的助手：回答问题，并提出由您先核对的条目。在桌面应用中，您可以连接自己的 AI 模型。",

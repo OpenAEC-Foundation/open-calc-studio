@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Ingen pris i kalkulationen",
       "otherQuantity": "Anden mængde (fil / kalkulation)",
-      "formulaPrice": "Priscellen indeholder en formel; ikke udfyldt"
+      "formulaPrice": "Priscellen indeholder en formel; ikke udfyldt",
+      "otherDescription": "Samme kode, anden beskrivelse; ikke udfyldt",
+      "otherUnit": "Anden enhed; ikke udfyldt"
     }
   }
 }

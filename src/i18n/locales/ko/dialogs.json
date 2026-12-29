@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "견적에 단가 없음",
       "otherQuantity": "다른 수량(파일 / 견적)",
-      "formulaPrice": "단가 셀에 수식이 있어 입력하지 않음"
+      "formulaPrice": "단가 셀에 수식이 있어 입력하지 않음",
+      "otherDescription": "코드는 같으나 설명이 다름, 입력하지 않음",
+      "otherUnit": "다른 단위, 입력하지 않음"
     }
   }
 }

@@ -95,3 +95,10 @@ describe('new quantities by code (#355)', () => {
     expect(quantity('1.1')).toBe(5);
   });
 });
+
+describe('what the check of #355 found', () => {
+  it('does not read a formula that was never calculated as 0', () => {
+    const { rows } = quantityRows({ headers: ['Code', 'Quantité'], rows: [['A', '0'], ['B', '0']], sourceName: '', cellIssues: [{ row: 0, col: 1, address: 'B2', kind: 'uncalculated' }] } as never, ['code', 'quantity']);
+    expect(rows.map((row) => row.quantity)).toEqual([null, 0]);
+  });
+});

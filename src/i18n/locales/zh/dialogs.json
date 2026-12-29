@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "预算中没有价格",
       "otherQuantity": "数量不同（文件 / 预算）",
-      "formulaPrice": "价格单元格含有公式；未填写"
+      "formulaPrice": "价格单元格含有公式；未填写",
+      "otherDescription": "编码相同但描述不同；未填写",
+      "otherUnit": "单位不同；未填写"
     }
   }
 }

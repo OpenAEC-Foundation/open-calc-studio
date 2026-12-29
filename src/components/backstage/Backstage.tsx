@@ -493,10 +493,10 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     }
   }, [mappingData, onClose, t]);
 
-  const handleMappingConfirm = useCallback((mapping: ColumnMapping) => {
+  const handleMappingConfirm = useCallback((mapping: ColumnMapping, table: TabularData) => {
     if (!mappingData) return;
     // De kolomdialoog heeft de formule-uitkomsten al getoond (#88).
-    openImported(buildFromMapping(mappingData, mapping, { formulaValuesReviewed: true }), mappingData.sourceName);
+    openImported(buildFromMapping(table, mapping, { formulaValuesReviewed: true }), table.sourceName);
     setMappingData(null);
     onClose();
   }, [mappingData, onClose, openImported]);
@@ -1295,6 +1295,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         data={mappingData}
         onClose={() => setMappingData(null)}
         onConfirm={handleMappingConfirm}
+        chooseSheet
         suggestion={priceListHint ? {
           text: uiText('pricing.looksLikePriceList', 'This looks like a price list: codes and prices, no quantities.'),
           action: uiText('pricing.importAsLibrary', 'Import as price library instead'),

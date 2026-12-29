@@ -211,7 +211,9 @@
     "status": {
       "noPrice": "Geen prijs in de begroting",
       "otherQuantity": "Andere hoeveelheid (bestand / begroting)",
-      "formulaPrice": "In de prijscel staat een formule; niet ingevuld"
+      "formulaPrice": "In de prijscel staat een formule; niet ingevuld",
+      "otherDescription": "Zelfde code, andere omschrijving; niet ingevuld",
+      "otherUnit": "Andere eenheid; niet ingevuld"
     }
   }
 }
