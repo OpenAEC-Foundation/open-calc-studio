@@ -34,7 +34,6 @@
   "zoom": "Zoom",
   "version": "Open Calc Studio",
   "section": "Sezione {{number}}",
-  "contentPlaceholder": "Contenuto qui",
   "sendFeedback": "Invia un feedback",
   "explorer": "Struttura",
   "properties": "Proprietà",
@@ -48,7 +47,6 @@
   "budgetPost": "Voce di computo",
   "monitorPost": "Voce di controllo",
   "calculationRule": "Riga di calcolo",
-  "textLine": "Riga di testo",
   "blankLine": "Riga vuota",
   "newChapter": "Nuovo capitolo",
   "newBudgetPost": "Nuova voce di computo",
@@ -66,7 +64,6 @@
   "quantity": "Quantità",
   "quantities": "Quantità",
   "theme": "Tema",
-  "companyDetails": "Impostazioni del computo",
   "reports": "Report",
   "portrait": "Verticale",
   "landscape": "Orizzontale",
@@ -81,13 +78,11 @@
   "phone": "Telefono",
   "fax": "Fax",
   "email": "E-mail",
-  "companySubtitle": "Inserisci i dati della tua azienda da usare nei report e nei documenti.",
   "details": "Dettagli",
   "projectName": "Nome del progetto",
   "project": "Progetto",
   "projectNumber": "Numero di progetto",
   "client": "Committente",
-  "clientPlaceholder": "Committente",
   "selectedItem": "Elemento selezionato",
   "noDescription": "(senza descrizione)",
   "code": "Codice",
@@ -115,8 +110,6 @@
   "costPrice": "Costo",
   "costPriceDirect": "Costo (costi diretti)",
   "surcharges": "Maggiorazioni (costi indiretti)",
-  "subtotal1": "Subtotale 1",
-  "subtotal2": "Subtotale 2",
   "rounding": "Arrotondamento",
   "contractSumExclVat": "Importo contrattuale {{taxName, tax:IVA}} esclusa",
   "lines": "{{count}} righe",
@@ -125,11 +118,7 @@
   "downloadIfc": "Scarica .ifc",
   "sheetNotFound": "Foglio non trovato",
   "addNewSubsheet": "Aggiungi un sottofoglio",
-  "reportPreview": "Anteprima del report",
-  "unsavedChanges": "«{{name}}» contiene modifiche non salvate. Chiudere comunque?",
-  "cannotLoadBudget": "Impossibile caricare il computo predefinito",
   "type": "Tipo",
-  "unsavedChangesClose": "Ci sono modifiche non salvate. Vuoi davvero chiudere?",
   "unsavedChangesPrompt": "Vuoi salvare le modifiche a «{{name}}»?",
   "dontSave": "Non salvare",
   "accounts": {
@@ -137,16 +126,13 @@
     "signingIn": "Accesso in corso…",
     "signInFailed": "Accesso non riuscito",
     "signOut": "Esci",
-    "cloud": "OpenAEC Cloud",
     "saveToCloud": "Salva su OpenAEC Cloud",
     "fileName": "Nome del file",
     "openPortal": "Apri il portale OpenAEC",
     "openFromCloud": "Apri",
-    "deleteFile": "Elimina",
     "refresh": "Aggiorna",
     "storage": "Spazio di archiviazione",
     "notSignedIn": "Accedi prima con OpenAEC (pulsante in alto a destra)",
-    "uploaded": "Computo salvato su OpenAEC Cloud",
     "noFiles": "Nessun computo nel cloud",
     "hiddenFiles_one": "{{count}} altro file (non un computo) nascosto",
     "hiddenFiles_other": "{{count}} altri file (non computi) nascosti"
@@ -157,11 +143,8 @@
     "indirectCostsHint": "Costi di cantiere come percentuale dei costi diretti, aggiunti come riga a ogni voce.",
     "indirectCostsApply": "Applica {{pct}} % a tutte le voci ({{count}} diverse)",
     "tabData": "Dati",
-    "tabHours": "Ore",
     "tabTail": "Maggiorazioni",
     "tabHoursTail": "Ore e maggiorazioni",
-    "tabReport": "Report",
-    "hoursOverview": "Riepilogo delle ore",
     "headerType": "Tipo",
     "headerHours": "Ore",
     "headerRate": "Tariffa",
@@ -173,11 +156,7 @@
     "colLabor": "Manodopera",
     "colMaterial": "Materiali",
     "colEquipment": "Noli",
-    "colProvision": "Somma a disp.",
-    "colSubcontract": "Subappalto",
     "colAmount": "Importo",
-    "colSubtotal": "Subtotale",
-    "colTotal": "Totale",
     "hoursHint": "Modifica le ore: le righe del preventivo si adeguano in proporzione.",
     "noGroup": "nessun gruppo",
     "laborHours": "Ore di manodopera",
@@ -474,11 +453,12 @@
     "currencyShowAll": "Mostra tutte le valute",
     "currencyExchangeWarning": "Questo preventivo è stato importato da {{format}} in {{currency}}. Con un'altra valuta non può più essere riesportato in quel file.",
     "country": "Paese",
+    "countryMarkupsHelp": "Anche le maggiorazioni non modificate seguono il paese.",
     "countryHelp": "Imposta la libreria prezzi, la valuta e l'{{taxName, tax:IVA}} di questo preventivo. Puoi comunque modificare ciascuno di essi in seguito.",
     "countryNone": "Non impostato",
     "countrySearch": "Digita un paese",
     "countryNoMatch": "Nessun paese trovato",
-    "countryNoTax": "Nessuna aliquota {{taxName, tax:IVA}} nazionale nota per {{country}}: le righe {{taxName, tax:IVA}} restano invariate. La libreria prezzi e la valuta seguono invece il paese.",
+    "countryNoTax": "Nessuna aliquota {{taxName, tax:IVA}} nazionale nota per {{country}}. Inserire la percentuale manualmente.",
     "yourCompany": "La tua azienda",
     "companyStreet": "Indirizzo",
     "companyPostalCode": "CAP",
@@ -632,9 +612,6 @@
     "notLocked": "Non ancora bloccato"
   },
   "reportLogo": {
-    "title": "Logo del report",
-    "standard": "Standard",
-    "custom": "Logo personalizzato (carica)",
     "left": "Logo a sinistra",
     "right": "Logo a destra",
     "choose": "Scegli il logo",
@@ -657,7 +634,6 @@
     "placeholderPending": "Puoi fare un'altra domanda ({{count}} in corso)…",
     "noAnswer": "Nessuna risposta ricevuta.",
     "clear": "Cancella la conversazione",
-    "notApplied": "⚠️ Modifiche non applicate automaticamente: è attivo un altro documento. Torna a quello giusto e ripeti l'istruzione.",
     "unknownError": "errore sconosciuto",
     "errNotSignedIn": "⚠️ Non sei (più) connesso a OpenAEC. Accedi di nuovo con il pulsante in alto a destra e riprova.\n\n_Dettaglio: {{detail}}_",
     "errNoCredits": "⚠️ Il tuo credito IA OpenAEC (token) è esaurito. Acquista altri token nel portale OpenAEC e riprova.",
@@ -673,26 +649,6 @@
     "localHelp": "Rispondo alle domande partendo dal computo aperto. Prova ad esempio:\n- «{{q1}}»\n- «{{q2}}»\n- «Quanto costa al m²?»",
     "localHelpAddLine": "Puoi anche aggiungere una riga, ad esempio: «{{example}}». La proposta appare prima per la verifica.",
     "localHours": "Questo computo contiene in totale **{{hours}} ore di manodopera**."
-  },
-  "pdfViewer": {
-    "openPdf": "📁 Apri PDF",
-    "pan": "✋ Sposta",
-    "length": "Lunghezza",
-    "area": "Area",
-    "scaleLabel": "Scala (mm/pt):",
-    "page": "Pagina {{page}} / {{total}}",
-    "clearMeasurements": "Cancella le misurazioni",
-    "emptyPrefix": "Fai clic su",
-    "emptySuffix": "per caricare un file.",
-    "measurements": "Misurazioni:",
-    "measurementRow": "n. {{index}} — pagina {{page}}",
-    "measurementLabel": "{{type}} n. {{index}} - pagina {{page}}"
-  },
-  "viewer3d": {
-    "loadFailed": "Caricamento IFC non riuscito: {{message}}",
-    "openIfc": "📁 Apri IFC…",
-    "dropHint": "oppure trascina un file .ifc",
-    "loading": "Caricamento dell'IFC…"
   },
   "releaseNotes": {
     "title": "Novità",
@@ -849,7 +805,6 @@
         "action": "Azione IFC sconosciuta: {{action}}"
       },
       "history": "Applica la quantità IFC",
-      "tab": "3D e computo",
       "unavailable": "Vista 3D non disponibile: {{error}}",
       "selected": "{{count}} selezionati",
       "entry": "{{file}} · {{label}} ({{count}} elementi)",
@@ -878,6 +833,12 @@
         "editValue": "{{label}}: {{value}}. Trascina un punto per spostarlo.",
         "keysHint": "Invio: salva · Canc: rimuovi punto · Esc: annulla"
       },
+      "marks": {
+        "tool": "Conteggio",
+        "hint": "Fai clic su ogni elemento da contare.",
+        "counted": "Contati: {{marks}}. Premi Invio o fai doppio clic sull'ultimo elemento per terminare.",
+        "addHint": "Fai clic sul disegno dove va il nuovo segno."
+      },
       "twoPoints": "Scegli esattamente due punti a una distanza nota.",
       "distancePrompt": "Distanza reale tra questi punti, in metri:",
       "positiveDistance": "Inserisci una distanza positiva.",
@@ -886,23 +847,18 @@
       "start": "Inizia aggiungendo un disegno PDF.",
       "opening": "Apertura del disegno.",
       "calibrationHint": "Calibra prima questa pagina usando due punti e una distanza nota. Puoi anche importare direttamente le misurazioni di Open PDF.",
-      "measureHint": "Scegli Lunghezza o Area e fai clic sui punti di misura nel disegno.",
+      "measureHint": "Scegli Lunghezza, Area o Conteggio e fai clic sul disegno.",
       "title": "Misurazioni PDF",
-      "drawing": "1. Disegno",
       "add": "Aggiungi PDF",
       "source": "Origine PDF",
       "choose": "Scegli un PDF",
       "import": "Importa le misurazioni di Open PDF",
-      "scale": "2. Scala",
-      "choosePoints": "Scegli due punti",
       "uncalibrated": "Non ancora calibrato",
       "measure": "3. Misura",
       "pan": "Sposta",
       "finish": "Termina la misurazione",
       "previous": "Pagina precedente",
       "next": "Pagina successiva",
-      "saved": "Il PDF e le misurazioni vengono salvati con il computo (Ctrl+S).",
-      "externalScale": "Le misurazioni di Open PDF mantengono la propria scala e vengono trasferite come quantità.",
       "empty": "Aggiungi un PDF da misurare oppure collega le misurazioni salvate da Open PDF Studio.",
       "calibratePage": "Calibra prima questa pagina.",
       "removeConfirm": "Rimuovere la misurazione? Una quantità singola collegata mantiene l'ultimo valore noto; un totale collegato cambia.",
@@ -945,7 +901,6 @@
         "hash": "L'esportazione delle misurazioni appartiene a una revisione diversa del PDF.",
         "unverified": "Questa esportazione non ha un hash PDF. Conferma esplicitamente disegno e revisione prima di importare."
       },
-      "tab": "PDF e misurazioni",
       "importConfirm": "Importare {{count}} misurazioni per {{file}}? Verifica che disegno e revisione corrispondano. Le precedenti misurazioni di Open PDF per questa origine verranno sostituite; gli ID di misurazione esistenti restano collegati.",
       "pointsChosen": "Punti selezionati: {{count}}. Fai clic su «Termina la misurazione» quando la forma è completa.",
       "scaleValue": "{{value}} mm per punto PDF",
@@ -961,7 +916,6 @@
       "enter": "Inserisci il prezzo",
       "source": "Fonte:",
       "conversion": "Questa unità di origine richiede una conversione manuale; l'aggiunta è disattivata.",
-      "selectParent": "Seleziona una voce di computo prima di aggiungere una risorsa.",
       "title": "Prezzi",
       "library": "Libreria prezzi",
       "country": "Paese",
@@ -1051,6 +1005,9 @@
       "vatBasis": "Base {{taxName, tax:IVA}}"
     },
     "import": {
+      "tailMarkups": "Questo file non contiene maggiorazioni. Sono state aggiunte allo 0 %.",
+      "tailTax": "{{taxName, tax:IVA}}: aggiunto il {{rate}} %. Impostare 0 se i prezzi la comprendono già.",
+      "tailTaxUnknown": "{{taxName, tax:IVA}}: 0 %. Per questo paese non è nota un’aliquota ordinaria.",
       "gaebBase": "Apri prima l'elenco prestazioni GAEB X83 corrispondente.",
       "gaebHelp": "Importa un elenco prestazioni tedesco; i prezzi X84 richiedono il file X83 corrispondente.",
       "xmlHelp": "Computi italiani e cechi, conservando il file di origine per l'esportazione.",
@@ -1071,8 +1028,6 @@
       "gaebX84Help": "Offerta con prezzi sull'elenco prestazioni GAEB X83, con i suoi numeri di voce e la sua struttura.",
       "gaebBidderTitle": "Offerente dell'offerta GAEB",
       "gaebBidderIntro": "Un'offerta GAEB indica l'azienda che la presenta. Questi dati vengono salvati insieme ai dati della tua azienda.",
-      "gaebPostalCode": "CAP",
-      "gaebCity": "Città",
       "gaebExport": "Esporta offerta",
       "gaebBidderCheck": "L'offerta viene presentata a nome di:",
       "gaebBidderChange": "Modifica",
@@ -1141,7 +1096,6 @@
       "ifcxSchemaConflict": "Questo file indica due versioni dello schema: {{used}} e {{other}}. Calc usa {{used}}.",
       "commandFailed": "Operazione non riuscita: {{why}}",
       "ifcxSchemaNewer": "Questo file usa una versione dello schema più recente di questa versione di Calc. Potresti non vedere tutto il contenuto.",
-      "noImporter": "Nessun importatore trovato per i file .{{extension}}",
       "openFailed": "Impossibile aprire il file: {{error}}",
       "reading": "Lettura di {{name}}…",
       "ifcxNoEstimate": "Questo file non contiene ancora un preventivo. Ciò che crei viene salvato qui e tutto ciò che è già presente rimane.",
@@ -1151,13 +1105,9 @@
       "ifcxMerged": "Anche qualcun altro ha modificato {{name}}. Le sue modifiche e le tue sono salvate; riapri il file per vedere le sue.",
       "ifcxMergedShown": "Anche qualcun altro ha modificato {{name}}. Le sue modifiche e le tue sono salvate, e ora vedi le sue sullo schermo."
     },
-    "summary": {
-      "siteCosts": "Costi di cantiere",
-      "overheads": "Spese generali",
-      "profitRisk": "Utile e rischio"
-    },
     "defaults": {
       "subcontractOverhead": "Spese generali sul subappalto:",
+      "siteCosts": "Spese di cantiere:",
       "generalOverhead": "Spese generali:",
       "guarantees": "Garanzie:",
       "preparation": "Preparazione dei lavori e gestione del progetto",
@@ -1353,6 +1303,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Un assistente accanto al computo: risponde alle domande e propone righe che prima controlli. Nell’app desktop puoi collegare un tuo modello di IA.",
       "builtin-bc3-importer": "Importa computi e listini prezzi spagnoli FIEBDC-3 (.bc3): capitoli, voci con misurazioni e composizioni di manodopera, noli e materiali.",
       "builtin-onlv-importer": "Importa elenchi prestazioni austriaci ÖNORM A 2063 (.onlv), compresi gruppi, voci, quantità e prezzi di manodopera/altro, e cataloghi di testi standard (.onlb).",
       "builtin-bascalc-importer": "Importa computi da file Excel BasCalc/BasData (.xls, .xlsx), compresi costi diretti, maggiorazioni e dati aziendali.",
@@ -1413,6 +1364,7 @@
       "unit": "Unità"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt e computo",
       "builtin-inschrijfstaat-importer": "Importatore di liste delle categorie RAW"
     },
     "shell": {
@@ -1663,9 +1615,6 @@
       "source": "Fonte",
       "difference": "Differenza"
     }
-  },
-  "shell": {
-    "review": "Centro di revisione"
   },
   "structureTree": {
     "chapters": "Capitoli",

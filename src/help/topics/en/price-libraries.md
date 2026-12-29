@@ -2,7 +2,7 @@
 title: Price libraries
 section: estimate
 order: 40
-keywords: resources, materials, prices, catalogue, supplier, price list, article, add resource, own library, increase prices, indexation, percentage
+keywords: resources, materials, prices, catalogue, supplier, price list, article, add resource, own library, increase prices, indexation, percentage, resource prices, change price everywhere
 ---
 
 A price library is a list of resources (labour, materials, equipment, subcontracting) with a unit and a price. Use it when you want to put a known resource into the estimate instead of typing it yourself, or when you want to use a supplier's price list.
@@ -44,11 +44,16 @@ You can also do this through **File › Import**, under **Price library**.
 
 ## Raise or lower all prices by a percentage
 
-1. On the **Budget** tab, click **Prices %**.
-2. Type the percentage. A negative number lowers the prices, for example -5.
-3. Click **Apply**.
+1. On the **Budget** tab, click **Resource prices**.
+2. Type the percentage at **All prices**. The new prices are in the list right away. A negative number lowers the prices, such as -5.
+3. Change single prices if you need to. They turn bold and no longer follow the percentage; empty the field to undo that. Turn on **Hourly wages too** when the wages must change too.
+4. Click **Apply**.
 
-This changes all prices in the estimate: price per resource, material and labour. Markup percentages stay the same, and you can undo the change.
+This changes the prices of all resources and the prices on items. Markup percentages stay the same, and you can undo the change.
+
+## Change the price of one resource everywhere
+
+Is the same resource in many items, click **Resource prices** on the **Budget** tab. Every resource is in the list once, those with the most lines first, with the number of lines, the total quantity and the price. Type a **New price**, look at the new total below the list and click **Apply**: all lines with that resource and that price change, and you can undo it in one step. Lines with the same code, description and unit but another price are a resource of their own. A price from a library becomes your own price, as when you type it in the grid. Of a line with a price and a wage only the price changes; the wage stays. Lines with only a wage are not in the list: change the rates of the groups in **Hours & markups**, and an own hourly wage on the line itself. A price on the estimate item itself is not in it either. With variants only the lines of the chosen variant change; a line that other variants share changes there too.
 
 ## Work out an element with a cost recipe
 

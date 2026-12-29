@@ -5,7 +5,6 @@ import { ChatPanel } from '@/components/chat/ChatPanel';
 import { useAppStore } from '@/state/appStore';
 import { createDefaultItems } from '@/data/defaultBudget';
 import { changeLanguage } from '@/i18n/config';
-import { localStore } from '@/utils/browserStorage';
 import type { ChatMessage } from '@/state/slices/chatSlice';
 
 // Knownbug 173: de chatgeschiedenis groeide onbeperkt, ging volledig mee naar de AI en
@@ -24,7 +23,7 @@ beforeEach(async () => {
 });
 afterEach(async () => {
   await act(async () => root.unmount()); node.remove();
-  localStore.removeItem('ocs-anthropic-key'); vi.unstubAllGlobals();
+  delete (window as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__;
 });
 
 describe('assistant chat history (knownbug 173)', () => {
@@ -36,20 +35,20 @@ describe('assistant chat history (knownbug 173)', () => {
   });
 
   it('sends a bounded history that starts with a user message', async () => {
-    localStore.setItem('ocs-anthropic-key', 'test-key');
-    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ content: [{ type: 'text', text: 'ok' }], stop_reason: 'end_turn' }), { status: 200 }));
-    vi.stubGlobal('fetch', fetchMock);
+    const invoke = vi.fn(async (_command: string, _args: { messages: { role: string; content: string }[] }) => ({ text: 'ok', truncated: false }));
+    Object.assign(window, { __TAURI_INTERNALS__: { invoke } });
+    useAppStore.setState(state => ({ settings: { ...state.settings, aiModel: { provider: 'anthropic', address: '', model: 'claude-opus-5-5' } } }));
     for (let i = 0; i < 101; i++) useAppStore.getState().appendChatMessage('chat-doc', msg(i));
     await act(async () => root.render(<ChatPanel embedded />));
     const area = node.querySelector<HTMLTextAreaElement>('.chat-input')!;
     const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!;
     await act(async () => { setter.call(area, 'Nog een vraag'); area.dispatchEvent(new Event('input', { bubbles: true })); });
     await act(async () => node.querySelector<HTMLButtonElement>('.chat-send')!.click());
-    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalled());
-    const body = JSON.parse(String((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body));
+    await vi.waitFor(() => expect(invoke).toHaveBeenCalled());
+    const body = invoke.mock.calls[0][1];
     expect(body.messages.length).toBeLessThanOrEqual(21);
     expect(body.messages[0].role).toBe('user');
-    expect(body.messages.at(-1)).toEqual({ role: 'user', content: 'Nog een vraag' });
+    expect(body.messages.slice(-1)[0]).toEqual({ role: 'user', content: 'Nog een vraag' });
   });
 
   it('can clear the conversation of the open estimate', async () => {

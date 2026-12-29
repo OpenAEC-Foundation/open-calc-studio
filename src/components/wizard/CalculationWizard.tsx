@@ -12,8 +12,6 @@ import { reviewBudget } from '@/services/review/budgetReview';
 import { getNumberLocale } from '@/utils/formatting';
 import { useMoney } from '@/hooks/useMoney';
 
-export const parseWizardNumber = parseLocaleNumber;
-
 function NumberField({ label, value, change, invalidDraft, setDraft, fieldId, readOnly }: {
   label: string; value: number | null; change: (value: number | null) => void;
   invalidDraft?: string; setDraft: (id: string, value?: string) => void; fieldId: string; readOnly?: boolean;

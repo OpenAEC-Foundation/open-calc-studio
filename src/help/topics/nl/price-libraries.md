@@ -2,7 +2,7 @@
 title: Prijsbibliotheken
 section: estimate
 order: 40
-keywords: middelen, materialen, prijzen, catalogus, leverancier, prijslijst, artikel, middel toevoegen, eigen bibliotheek, prijzen verhogen, indexeren, percentage
+keywords: middelen, materialen, prijzen, catalogus, leverancier, prijslijst, artikel, middel toevoegen, eigen bibliotheek, prijzen verhogen, indexeren, percentage, prijzen per middel, prijs overal wijzigen
 ---
 
 Een prijsbibliotheek is een lijst met middelen (arbeid, materiaal, materieel, onderaanneming) met een eenheid en een prijs. Je gebruikt hem als je een bekend middel in de begroting wilt zetten in plaats van het zelf in te typen, of als je met de prijslijst van een leverancier wilt werken.
@@ -44,11 +44,16 @@ Dit kan ook via **Bestand › Importeren**, onder **Prijsbibliotheek**.
 
 ## Alle prijzen met een percentage verhogen of verlagen
 
-1. Klik op het tabblad **Begroting** op **Prijzen %**.
-2. Typ het percentage. Een negatief getal verlaagt de prijzen, bijvoorbeeld -5.
-3. Klik op **Toepassen**.
+1. Klik op het tabblad **Begroting** op **Prijzen per middel**.
+2. Typ het percentage bij **Alle prijzen**. De nieuwe prijzen staan meteen in de lijst. Een negatief getal verlaagt de prijzen, bijvoorbeeld -5.
+3. Pas zo nodig losse prijzen aan. Die worden vet en gaan niet meer met het percentage mee; maak het vak leeg om dat terug te draaien. Zet **Ook uurlonen** aan als de lonen ook mee moeten.
+4. Klik op **Toepassen**.
 
-Dit verandert alle prijzen in de begroting: prijs per middel, materiaal en arbeid. De staartpercentages blijven gelijk, en je kunt het ongedaan maken.
+Dit verandert de prijzen van alle middelen en de prijzen op posten. De staartpercentages blijven gelijk, en je kunt het ongedaan maken.
+
+## De prijs van één middel overal wijzigen
+
+Staat hetzelfde middel in veel posten, klik dan op het tabblad **Begroting** op **Prijzen per middel**. Elk middel staat één keer in de lijst, de middelen met de meeste regels bovenaan, met het aantal regels, de totale hoeveelheid en de prijs. Typ een **Nieuwe prijs**, bekijk het nieuwe totaal onder de lijst en klik op **Toepassen**: alle regels met dat middel en die prijs veranderen, en je maakt het in één stap ongedaan. Regels met dezelfde code, omschrijving en eenheid maar een andere prijs zijn een eigen middel. Een prijs uit een bibliotheek wordt je eigen prijs, net als bij typen in het raster. Bij een regel met een prijs én loon verandert alleen de prijs; het loon blijft staan. Regels met alleen loon staan er niet bij: de tarieven van de groepen wijzig je bij **Uren & opslagen**, een eigen uurloon op de regel zelf. Een prijs op de begrotingspost zelf staat er ook niet bij. Met varianten veranderen alleen de regels van de gekozen variant; een regel die andere varianten ook gebruiken, verandert daar mee.
 
 ## Een bouwdeel uitrekenen met een kostenrecept
 

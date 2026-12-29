@@ -3,13 +3,14 @@ import type { NewRowKind } from "@/commands/rowFields";
 import { selectedGridItems } from '@/services/grid/selectedItems';
 import { getColumnsForView } from '@/components/grid/gridConstants';
 import { copyCellRange, pasteCells } from '@/components/grid/gridCellActions';
+import { freeVariantName } from '@/services/grid/variantNames';
 import { copyItemsToExcel } from '@/services/clipboard/excelClipboard';
 import { MEASUREMENT_VIEWS } from '@/components/grid/MeasurementLinesBlock';
 import { canHaveMeasurementLines } from '@/services/measurement/measurementLines';
 import { uiText } from '@/i18n/uiText';
 import { getPortalTarget } from '@/lib/hostRoot';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
-import { useState, useEffect, useId, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import Modal from "../common/Modal";
@@ -18,7 +19,7 @@ import RibbonButton, { RibbonCaret } from "./RibbonButton";
 import RibbonGroup from "./RibbonGroup";
 import RibbonButtonStack from "./RibbonButtonStack";
 import { helpProps } from "./ribbonCommands";
-import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, percentIcon, libraryIcon, quantityIcon, resourceTypeIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon, costRecipeIcon, tutorialsIcon } from "./icons";
+import { clipboardIcon, cutIcon, copyIcon, undoIcon, redoIcon, addChapterIcon, addBegrotingspostIcon, addBewakingspostIcon, addRegelIcon, addTekstregelIcon, addWitregelIcon, addMeasurementLineIcon, deleteIcon, companyIcon, libraryIcon, quantityIcon, resourceTypeIcon, collapseIcon, viewSimpleIcon, viewStIcon, viewWpCalcIcon, exportIcon, trackChangesIcon, clearMarksIcon, rowHighlightIcon, cellHighlightIcon, branchIcon, optionSetIcon, costRecipeIcon, tutorialsIcon, resourcePricesIcon } from "./icons";
 import { requestHelp, TUTORIALS_TOPIC } from "@/help/helpNavigation";
 import { useAppStore, useAppStoreFields } from "../../state/appStore";
 import { addRowAtCursor, placeAtCursor, runCommand } from "@/commands/buttons";
@@ -51,10 +52,9 @@ export default function HomeTab() {
 
   // Maak in één klik een optieset (variant-groep) met twee opties aan.
   const handleCreateOptieSet = () => {
-    const n = (schedule.branches ?? []).filter(b => b.parentId === 'main').length + 1;
     // Names follow the UI language (they used to be Dutch in every language).
     void runCommand('variant.addOptionSet', {
-      name: t('home.optionSetName', { n }),
+      name: freeVariantName(schedule.branches ?? [], (n) => t('home.optionSetName', { n })),
       options: ['A', 'B'].map((letter) => t('home.optionName', { letter })),
     }, t('home.optionSet'));
   };
@@ -66,9 +66,6 @@ export default function HomeTab() {
   const [showCollapseList, setShowCollapseList] = useState(false);
   const [collapsePos, setCollapsePos] = useState<{ top: number; left: number } | null>(null);
   const collapseWrapRef = useRef<HTMLDivElement>(null);
-  const [showPriceDialog, setShowPriceDialog] = useState(false);
-  const [pricePct, setPricePct] = useState('10');
-  const pricePctId = useId();
 
   const posBelow = (el: HTMLElement | null) => {
     if (!el) return { top: 130, left: 200 };
@@ -76,12 +73,6 @@ export default function HomeTab() {
     return { top: r.bottom + 2, left: Math.max(4, Math.min(r.left, window.innerWidth - 250)) };
   };
 
-  const handleScalePrices = () => {
-    const pct = Number(pricePct.trim().replace(',', '.'));
-    if (!Number.isFinite(pct) || pct === 0 || pct <= -100) return;
-    void runCommand('project.scalePrices', { factor: 1 + pct / 100 }, t('home.pricesHistory', { pct: `${pct > 0 ? '+' : ''}${pct}` }));
-    setShowPriceDialog(false);
-  };
 
   useEffect(() => {
     if (!showCollapseList) return;
@@ -145,8 +136,6 @@ export default function HomeTab() {
     void copyItemsToExcel(selectedItems);
   };
   const canAddMonitor = !!placeAtCursor('controlItem', activeItemId);
-  const percentage = Number(pricePct.trim().replace(',', '.'));
-  const validPercentage = !!pricePct.trim() && Number.isFinite(percentage) && percentage !== 0 && percentage > -100;
 
   /** Een nieuwe rij waar de cursor staat; waar precies staat bij placeAtCursor. */
   const addRow = (kind: NewRowKind, label: string) => addRowAtCursor(kind, activeItemId, tCommon(label));
@@ -281,12 +270,8 @@ export default function HomeTab() {
           }} />
           <RibbonButton helpId="home.costRecipe" icon={costRecipeIcon} label={t('home.costRecipe')} title={t('home.costRecipeTitle')}
             onClick={() => void runCommand('view.openDialog', { dialog: 'costRecipe' })} />
-          <RibbonButton helpId="home.pricesPct"
-            icon={percentIcon}
-            label={t('home.pricesPct')}
-            title={t('home.pricesPctTitle')}
-            onClick={() => { setPricePct('10'); setShowPriceDialog(true); }}
-          />
+          <RibbonButton helpId="home.resourcePrices" icon={resourcePricesIcon} label={t('home.resourcePrices')} title={t('home.resourcePricesTitle')}
+            onClick={() => void runCommand('view.openDialog', { dialog: 'resourcePrices' })} />
         </RibbonGroup>
         <RibbonGroup label={t("home.history")}>
           <RibbonButtonStack>
@@ -496,30 +481,6 @@ export default function HomeTab() {
         <ProjectInfoSettings />
       </Modal>
 
-      <Modal open={showPriceDialog} onClose={() => setShowPriceDialog(false)} title={t('home.priceDialogTitle')} className="rapport-props-dialog">
-        <div className="rapport-props">
-          <label className="rapport-props-row" htmlFor={pricePctId} title={t('home.percentageHelp')}>
-            <span>
-              <strong>{t('home.percentage')}</strong>
-            </span>
-          </label>
-          <div className="price-scale-row">
-            <input
-              type="number"
-              id={pricePctId}
-              title={t('home.percentageHelp')}
-              step="0.1"
-              value={pricePct}
-              autoFocus
-              onChange={(e) => setPricePct(e.target.value)}
-              onKeyDown={(e) => { if (e.key === 'Enter') handleScalePrices(); }}
-              className="price-scale-input"
-            />
-            <span className="price-scale-pct">%</span>
-            <button className="cmd-btn cmd-btn-primary" title={t('home.percentageHelp')} disabled={!validPercentage} onClick={handleScalePrices}>{t('home.apply')}</button>
-          </div>
-        </div>
-      </Modal>
     </div>
   );
 }

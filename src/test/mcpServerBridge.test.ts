@@ -65,9 +65,17 @@ beforeEach(() => { received = []; refusal = null; });
 describe.skipIf(skip)('MCP server and the running app', () => {
   it('an import without an open budget gets a tab of its own', async () => {
     await call('import_excel_csv', { csvContent: 'description;quantity;unit price\nConcrete;2;10' });
-    expect(received.map((c) => c.action)).toEqual(['open_budget', 'set_items']);
-    expect(received[1].documentId).toBe(received[0].documentId);
+    // One message with the rows and the project fields (it was an empty tab, then the rows): the app
+    // needs the country and currency too, and the markups the import got.
+    expect(received.map((c) => c.action)).toEqual(['open_budget']);
     expect(received[0].documentId).toBeTruthy();
+    const { items, schedule } = received[0].data as { items: { rowType: string; description: string }[]; schedule: { currency: string } };
+    expect(items.map((i) => i.description)).toContain('Concrete');
+    expect(items.some((i) => i.rowType === 'staart_btw')).toBe(true);
+    expect(schedule.currency).toMatch(/^[A-Z]{3}$/);
+    // The next import adds rows to that same tab.
+    await call('import_excel_csv', { csvContent: 'description;quantity;unit price\nSteel;1;5' });
+    expect(received[1]).toMatchObject({ action: 'set_items', documentId: received[0].documentId });
   });
 
   it('names the opened budget in every change', async () => {

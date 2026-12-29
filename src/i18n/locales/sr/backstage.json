@@ -44,14 +44,10 @@
     "description": "Чување у IFC формату (IfcCostSchedule/IfcCostItem). Направљено уз Tauri, React и TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Алати отвореног кода за грађевинску индустрију.",
-    "website": "Веб-сајт",
-    "github": "GitHub",
     "copyright": "MIT лиценца"
   },
   "importPanel": {
     "title": "Увоз",
-    "fromFile": "Из датотеке (.ifcx)",
-    "fromFileDesc": "Отвара претходно сачуван предрачун.",
     "fromTemplate": "Из IFC датотеке",
     "fromTemplateDesc": "Увоз предрачуна из IFC датотеке са IfcCostSchedule или динамичког плана из Open Planner Studio.",
     "cufDesc": "CUF обрачунска датотека 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Измењено"
   },
   "recentFiles": "Недавне датотеке",
-  "noRecentFiles": "Нема недавних датотека",
-  "openRecent": "Недавно отворено",
   "exportPanel": {
     "title": "Извоз",
-    "asPdf": "Као PDF",
-    "asPdfDesc": "Извози предрачун као PDF документ.",
-    "asImage": "Као CSV",
     "asImageDesc": "Извози предрачун као ценовну спецификацију у Excel формату.",
     "asHtml": "Као IFC",
     "asHtmlDesc": "Извоз у IFC формат (IfcCostSchedule).",

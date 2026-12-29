@@ -1,16 +1,11 @@
 {
   "title": "Setări",
-  "resetToDefaults": "Resetare la valorile implicite",
-  "resetConfirm": "Sigur doriți să resetați toate setările?",
   "tabs": {
     "general": "General",
     "appearance": "Aspect",
-    "grid": "Tabel",
-    "files": "Fișiere",
-    "shortcuts": "Scurtături",
-    "plugins": "Pluginuri",
     "about": "Despre",
-    "company": "Companie"
+    "company": "Companie",
+    "aiModel": "Model IA"
   },
   "general": {
     "application": "Aplicație",
@@ -19,25 +14,13 @@
     "reportLanguageAuto": "La fel ca interfața",
     "reportLanguageHelp": "Limba documentelor tipărite și a rapoartelor PDF. Util atunci când limba interfeței diferă de limba beneficiarului.",
     "numberFormat": "Formatul numerelor",
-    "numberFormatAuto": "După limba aplicației",
-    "startup": "Pornire",
-    "restoreSession": "Restaurare sesiune la pornire",
-    "checkUpdates": "Verificare actualizări",
-    "author": "Autor",
-    "authorName": "Nume"
+    "numberFormatAuto": "După limba aplicației"
   },
   "appearance": {
     "theme": "Temă",
     "system": "Sistem",
-    "default": "Implicit",
     "dark": "Întunecat",
     "light": "Luminos",
-    "blue": "Albastru",
-    "amberNavy": "Chihlimbar-bleumarin",
-    "warmEmber": "Jar cald",
-    "highContrast": "Contrast ridicat",
-    "font": "Font",
-    "uiFontSize": "Dimensiunea fontului interfeței",
     "assistant": "Asistent de chat",
     "chatBubble": "Afișează butonul de chat în dreapta jos",
     "chatBubbleHelp": "Dezactivat, asistentul rămâne disponibil în spațiul de lucru „Prompt & Estimate”.",
@@ -47,34 +30,40 @@
     "highContrastDark": "Contrast ridicat întunecat",
     "highContrastLight": "Contrast ridicat luminos"
   },
-  "grid": {
-    "general": "Tabel",
-    "showRowNumbers": "Afișare numere de rând",
-    "alternateRowColors": "Culori alternante pentru rânduri"
-  },
-  "files": {
-    "autoSave": "Salvare automată",
-    "autoSaveOption": "Salvare automată",
-    "off": "Dezactivată",
-    "afterDelay": "După o întârziere",
-    "onFocusChange": "La schimbarea focalizării",
-    "onWindowChange": "La schimbarea ferestrei",
-    "encoding": "Codificare",
-    "defaultEncoding": "Codificare implicită",
-    "backup": "Copie de siguranță",
-    "autoBackup": "Copie de siguranță automată"
-  },
-  "shortcuts": {
-    "placeholder": "Scurtăturile vor fi configurate aici"
-  },
-  "plugins": {
-    "placeholder": "Pluginurile vor fi gestionate aici"
-  },
   "about": {
     "appName": "Open Calc Studio",
     "version": "Versiune",
     "framework": "Framework",
     "license": "Licență",
     "description": "Software de devize open source pentru construcțiile din Țările de Jos. Stocare în format IFC."
+  },
+  "aiModel": {
+    "connection": "Conexiune",
+    "none": "Niciuna",
+    "local": "Model local (Ollama)",
+    "other": "Altă adresă (format OpenAI)",
+    "address": "Adresă",
+    "model": "Numele modelului",
+    "key": "Cheie (API key)",
+    "keySaved": "Salvată; tastați pentru a o înlocui",
+    "keyHelp": "Cheia rămâne în seiful de parole al acestui computer, nu în devizele dvs.",
+    "removeKey": "Elimină cheia",
+    "test": "Testează conexiunea",
+    "testOk": "{{model}} răspunde. Conexiunea funcționează.",
+    "desktopOnly": "Puteți conecta propriul model IA în programul desktop. Un browser nu are un loc sigur pentru cheie.",
+    "noModel": "Nu este conectat niciun model IA. Asistentul răspunde la câteva întrebări din devizul însuși.",
+    "open": "Setări model IA",
+    "sendsTo": "Fiecare întrebare este trimisă la {{name}}, împreună cu devizul și prețurile sale.",
+    "staysLocal": "Întrebările dvs. și devizul rămân pe acest computer.",
+    "priceCheck": "Verificați aceste prețuri. Provin de la modelul IA, nu din întrebarea dvs. sau din deviz:",
+    "errAddress": "Această adresă nu este permisă. Folosiți https:// sau http:// pentru un program de pe acest computer.",
+    "errKey": "Cheia pentru {{name}} lipsește sau nu este acceptată. Introduceți-o la Model IA în Preferințe.",
+    "errKeyStore": "Seiful de parole al acestui computer a dat o eroare: {{detail}}",
+    "errUnreachable": "Niciun răspuns de la {{address}}. Verificați adresa și conexiunea. Pentru un model local, verificați dacă Ollama rulează.",
+    "errModel": "{{name}} nu cunoaște modelul {{model}}. Verificați numele.",
+    "errQuota": "Creditul dvs. la {{name}} s-a epuizat. Verificați contul de acolo.",
+    "errBusy": "{{name}} este ocupat sau durează prea mult. Încercați din nou peste un minut.",
+    "errTooLarge": "Devizul este prea mare pentru acest model. Alegeți un model care acceptă mai mult text.",
+    "errOther": "{{name}} a dat o eroare: {{detail}}"
   }
 }

@@ -186,5 +186,16 @@
     "noLines": "Acest articol nu are linii sau preț de salvat.",
     "notStored": "Nesalvată: acest browser nu poate păstra rețeta.",
     "replaces": "Există deja o rețetă proprie cu acest nume. Salvarea o înlocuiește."
+  },
+  "resourcePrices": {
+    "filter": "Filtrează după cod sau descriere",
+    "lines": "Linii",
+    "totalQuantity": "Cantitate totală",
+    "newPrice": "Preț nou",
+    "changing": "Linii care se modifică: {{n}}",
+    "variants": "Se modifică doar liniile variantei alese. Liniile folosite și de alte variante se modifică și acolo.",
+    "skipped": "Linii modificate: {{changed}}. Lăsate neschimbate, deoarece s-au modificat cât timp această fereastră era deschisă: {{skipped}}.",
+    "allPrices": "Toate prețurile",
+    "wages": "Și salariile orare"
   }
 }

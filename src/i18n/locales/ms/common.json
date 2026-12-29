@@ -34,7 +34,6 @@
   "zoom": "Zum",
   "version": "Open Calc Studio",
   "section": "Seksyen {{number}}",
-  "contentPlaceholder": "Kandungan di sini",
   "sendFeedback": "Hantar maklum balas",
   "explorer": "Struktur",
   "properties": "Sifat",
@@ -48,7 +47,6 @@
   "budgetPost": "Butiran anggaran",
   "monitorPost": "Butiran pemantauan",
   "calculationRule": "Baris pengiraan",
-  "textLine": "Baris teks",
   "blankLine": "Baris kosong",
   "newChapter": "Bab baharu",
   "newBudgetPost": "Butiran anggaran baharu",
@@ -66,7 +64,6 @@
   "quantity": "Kuantiti",
   "quantities": "Kuantiti",
   "theme": "Tema",
-  "companyDetails": "Tetapan anggaran",
   "reports": "Laporan",
   "portrait": "Menegak",
   "landscape": "Melintang",
@@ -81,13 +78,11 @@
   "phone": "Telefon",
   "fax": "Faks",
   "email": "E-mel",
-  "companySubtitle": "Masukkan maklumat syarikat anda untuk digunakan dalam laporan dan dokumen.",
   "details": "Maklumat",
   "projectName": "Nama projek",
   "project": "Projek",
   "projectNumber": "Nombor projek",
   "client": "Klien",
-  "clientPlaceholder": "Klien",
   "selectedItem": "Butiran dipilih",
   "noDescription": "(tiada huraian)",
   "code": "Kod",
@@ -115,8 +110,6 @@
   "costPrice": "Harga kos",
   "costPriceDirect": "Harga kos (kos langsung)",
   "surcharges": "Tambahan (kos overhed)",
-  "subtotal1": "Jumlah kecil 1",
-  "subtotal2": "Jumlah kecil 2",
   "rounding": "Pembundaran",
   "contractSumExclVat": "Jumlah kontrak tidak termasuk {{taxName, tax:SST}}",
   "lines": "{{count}} baris",
@@ -125,11 +118,7 @@
   "downloadIfc": "Muat turun .ifc",
   "sheetNotFound": "Helaian tidak ditemui",
   "addNewSubsheet": "Tambah subhelaian baharu",
-  "reportPreview": "Pratonton laporan",
-  "unsavedChanges": "\"{{name}}\" mempunyai perubahan yang belum disimpan. Tutup juga?",
-  "cannotLoadBudget": "Tidak dapat memuatkan anggaran lalai",
   "type": "Jenis",
-  "unsavedChangesClose": "Terdapat perubahan yang belum disimpan. Adakah anda pasti mahu menutup?",
   "unsavedChangesPrompt": "Adakah anda mahu menyimpan perubahan pada \"{{name}}\"?",
   "dontSave": "Jangan simpan",
   "accounts": {
@@ -137,16 +126,13 @@
     "signingIn": "Sedang log masuk…",
     "signInFailed": "Log masuk gagal",
     "signOut": "Log keluar",
-    "cloud": "OpenAEC Cloud",
     "saveToCloud": "Simpan ke OpenAEC Cloud",
     "fileName": "Nama fail",
     "openPortal": "Buka portal OpenAEC",
     "openFromCloud": "Buka",
-    "deleteFile": "Padam",
     "refresh": "Muat semula",
     "storage": "Storan",
     "notSignedIn": "Log masuk dahulu dengan OpenAEC (butang di kanan atas)",
-    "uploaded": "Anggaran disimpan ke OpenAEC Cloud",
     "noFiles": "Belum ada anggaran dalam awan",
     "hiddenFiles_one": "{{count}} fail lain (bukan anggaran) disembunyikan",
     "hiddenFiles_other": "{{count}} fail lain (bukan anggaran) disembunyikan"
@@ -157,11 +143,8 @@
     "indirectCostsHint": "Kos tapak sebagai peratusan kos langsung, sebagai baris dalam setiap item.",
     "indirectCostsApply": "Guna {{pct}} % pada semua item ({{count}} berbeza)",
     "tabData": "Data",
-    "tabHours": "Jam",
     "tabTail": "Tambahan",
     "tabHoursTail": "Jam & tambahan",
-    "tabReport": "Laporan",
-    "hoursOverview": "Gambaran jam",
     "headerType": "Jenis",
     "headerHours": "Jam",
     "headerRate": "Kadar",
@@ -173,11 +156,7 @@
     "colLabor": "Buruh",
     "colMaterial": "Bahan",
     "colEquipment": "Peralatan",
-    "colProvision": "Peruntukan",
-    "colSubcontract": "Subkon.",
     "colAmount": "Amaun",
-    "colSubtotal": "Jumlah kecil",
-    "colTotal": "Jumlah",
     "hoursHint": "Ubah jam: baris anggaran diselaraskan secara berkadar.",
     "noGroup": "tiada kumpulan",
     "laborHours": "Jam kerja",
@@ -474,11 +453,12 @@
     "currencyShowAll": "Tunjukkan semua mata wang",
     "currencyExchangeWarning": "Anggaran ini diimport daripada {{format}} dalam {{currency}}. Dengan mata wang lain, ia tidak lagi boleh dieksport semula ke fail itu.",
     "country": "Negara",
+    "countryMarkupsHelp": "Tokokan yang belum anda ubah juga mengikut negara.",
     "countryHelp": "Menetapkan pustaka harga, mata wang dan {{taxName, tax:SST}} anggaran ini. Anda masih boleh menukar setiap satunya kemudian.",
     "countryNone": "Tidak ditetapkan",
     "countrySearch": "Taip nama negara",
     "countryNoMatch": "Tiada negara ditemui",
-    "countryNoTax": "Tiada kadar {{taxName, tax:SST}} kebangsaan yang diketahui untuk {{country}}: baris {{taxName, tax:SST}} kekal seperti sedia ada. Pustaka harga dan mata wang tetap mengikut negara.",
+    "countryNoTax": "Tiada kadar {{taxName, tax:SST}} kebangsaan yang diketahui untuk {{country}}. Masukkan sendiri peratusannya.",
     "yourCompany": "Syarikat anda",
     "companyStreet": "Alamat",
     "companyPostalCode": "Poskod",
@@ -632,9 +612,6 @@
     "notLocked": "Belum dikunci"
   },
   "reportLogo": {
-    "title": "Logo laporan",
-    "standard": "Standard",
-    "custom": "Logo sendiri (muat naik)",
     "left": "Logo di kiri",
     "right": "Logo di kanan",
     "choose": "Pilih logo",
@@ -657,7 +634,6 @@
     "placeholderPending": "Anda boleh bertanya soalan lain ({{count}} sedang diproses)…",
     "noAnswer": "Tiada jawapan diterima.",
     "clear": "Kosongkan perbualan",
-    "notApplied": "⚠️ Perubahan tidak diterapkan secara automatik — dokumen lain sedang aktif. Kembali ke dokumen tersebut dan ulangi arahan.",
     "unknownError": "ralat tidak diketahui",
     "errNotSignedIn": "⚠️ Anda tidak (lagi) log masuk ke OpenAEC. Log masuk semula melalui butang di kanan atas dan cuba lagi.\n\n_Butiran: {{detail}}_",
     "errNoCredits": "⚠️ Kredit AI OpenAEC (token) anda telah habis. Belilah token tambahan di portal OpenAEC dan cuba lagi.",
@@ -673,26 +649,6 @@
     "localHelp": "Saya menjawab soalan terus daripada anggaran yang dibuka. Cuba contohnya:\n- \"{{q1}}\"\n- \"{{q2}}\"\n- \"Berapakah kos bagi setiap m²?\"",
     "localHelpAddLine": "Anda juga boleh menambah baris, contohnya: \"{{example}}\". Cadangan dipaparkan dahulu untuk disemak.",
     "localHours": "Anggaran ini mengandungi sejumlah **{{hours}} jam kerja**."
-  },
-  "pdfViewer": {
-    "openPdf": "📁 Buka PDF",
-    "pan": "✋ Alih",
-    "length": "Panjang",
-    "area": "Luas",
-    "scaleLabel": "Skala (mm/pt):",
-    "page": "Halaman {{page}} / {{total}}",
-    "clearMeasurements": "Kosongkan ukuran",
-    "emptyPrefix": "Klik",
-    "emptySuffix": "untuk memuatkan fail.",
-    "measurements": "Ukuran:",
-    "measurementRow": "#{{index}} — halaman {{page}}",
-    "measurementLabel": "{{type}} #{{index}} - halaman {{page}}"
-  },
-  "viewer3d": {
-    "loadFailed": "Gagal memuatkan IFC: {{message}}",
-    "openIfc": "📁 Buka IFC...",
-    "dropHint": "atau seret fail .ifc ke sini",
-    "loading": "Memuatkan IFC..."
   },
   "releaseNotes": {
     "title": "Apa yang baharu",
@@ -849,7 +805,6 @@
         "action": "Tindakan IFC tidak diketahui: {{action}}"
       },
       "history": "Guna kuantiti IFC",
-      "tab": "3D & Anggaran",
       "unavailable": "Paparan 3D tidak tersedia: {{error}}",
       "selected": "{{count}} dipilih",
       "entry": "{{file}} · {{label}} ({{count}} elemen)",
@@ -878,6 +833,12 @@
         "editValue": "{{label}}: {{value}}. Seret titik untuk mengalihkannya.",
         "keysHint": "Enter: simpan · Del: buang titik · Esc: batal"
       },
+      "marks": {
+        "tool": "Bilangan",
+        "hint": "Klik setiap item yang hendak dikira.",
+        "counted": "Dikira: {{marks}}. Tekan Enter atau klik dua kali item terakhir untuk selesai.",
+        "addHint": "Klik lukisan di tempat tanda baharu."
+      },
       "twoPoints": "Pilih tepat dua titik pada jarak yang diketahui.",
       "distancePrompt": "Jarak sebenar antara titik-titik ini, dalam meter:",
       "positiveDistance": "Masukkan jarak positif.",
@@ -886,23 +847,18 @@
       "start": "Mulakan dengan menambah lukisan PDF.",
       "opening": "Membuka lukisan.",
       "calibrationHint": "Tentukur halaman ini dahulu menggunakan dua titik dan jarak yang diketahui. Anda juga boleh mengimport ukuran Open PDF secara terus.",
-      "measureHint": "Pilih Panjang atau Luas dan klik titik ukuran pada lukisan.",
+      "measureHint": "Pilih Panjang, Luas atau Bilangan dan klik pada lukisan.",
       "title": "Ukuran PDF",
-      "drawing": "1. Lukisan",
       "add": "Tambah PDF",
       "source": "Sumber PDF",
       "choose": "Pilih PDF",
       "import": "Import ukuran Open PDF",
-      "scale": "2. Skala",
-      "choosePoints": "Pilih dua titik",
       "uncalibrated": "Belum ditentukur",
       "measure": "3. Ukur",
       "pan": "Alih",
       "finish": "Selesaikan ukuran",
       "previous": "Halaman sebelumnya",
       "next": "Halaman seterusnya",
-      "saved": "PDF dan ukuran disimpan bersama anggaran (Ctrl+S).",
-      "externalScale": "Ukuran Open PDF mengekalkan skalanya sendiri dan dipindahkan sebagai kuantiti.",
       "empty": "Tambah PDF untuk mengukur atau pautkan ukuran tersimpan daripada Open PDF Studio.",
       "calibratePage": "Tentukur halaman ini terlebih dahulu.",
       "removeConfirm": "Buang ukuran? Kuantiti individu yang terpaut mengekalkan nilai terakhir yang diketahui; jumlah yang terpaut akan berubah.",
@@ -945,7 +901,6 @@
         "hash": "Eksport ukuran ini milik revisi PDF yang berbeza.",
         "unverified": "Eksport ini tiada cincang PDF. Sahkan lukisan dan revisi secara jelas sebelum mengimport."
       },
-      "tab": "PDF & ukuran",
       "importConfirm": "Import {{count}} ukuran untuk {{file}}? Pastikan lukisan dan revisi sepadan. Ukuran Open PDF sebelumnya untuk sumber ini akan digantikan; ID ukuran sedia ada kekal terpaut.",
       "pointsChosen": "Titik dipilih: {{count}}. Klik “Selesaikan ukuran” apabila bentuk sudah lengkap.",
       "scaleValue": "{{value}} mm setiap titik PDF",
@@ -961,7 +916,6 @@
       "enter": "Masukkan harga",
       "source": "Sumber:",
       "conversion": "Unit sumber ini memerlukan penukaran manual; penambahannya dilumpuhkan.",
-      "selectParent": "Pilih butiran anggaran sebelum menambah sumber.",
       "title": "Harga",
       "library": "Pustaka harga",
       "country": "Negara",
@@ -1051,6 +1005,9 @@
       "vatBasis": "Asas {{taxName, tax:SST}}"
     },
     "import": {
+      "tailMarkups": "Fail ini tiada tokokan. Ia ditambah pada 0 %.",
+      "tailTax": "{{taxName, tax:SST}}: {{rate}} % ditambah. Tetapkan kepada 0 jika harga sudah merangkuminya.",
+      "tailTaxUnknown": "{{taxName, tax:SST}}: 0 %. Tiada kadar standard diketahui untuk negara ini.",
       "gaebBase": "Buka senarai kuantiti GAEB X83 yang sepadan terlebih dahulu.",
       "gaebHelp": "Import senarai kuantiti Jerman; harga X84 memerlukan fail X83 yang sepadan.",
       "xmlHelp": "Anggaran Itali dan Czech, dengan fail sumber dikekalkan untuk eksport.",
@@ -1071,8 +1028,6 @@
       "gaebX84Help": "Tawaran berharga pada senarai kuantiti GAEB X83, lengkap dengan nombor butiran dan strukturnya.",
       "gaebBidderTitle": "Pembida untuk tawaran GAEB",
       "gaebBidderIntro": "Tawaran GAEB menamakan syarikat yang mengemukakannya. Butiran ini disimpan bersama butiran syarikat anda.",
-      "gaebPostalCode": "Poskod",
-      "gaebCity": "Bandar",
       "gaebExport": "Eksport tawaran",
       "gaebBidderCheck": "Bida dikemukakan atas nama:",
       "gaebBidderChange": "Tukar",
@@ -1141,7 +1096,6 @@
       "ifcxSchemaConflict": "Fail ini menyatakan dua versi skema: {{used}} dan {{other}}. Calc menggunakan {{used}}.",
       "commandFailed": "Tidak berjaya: {{why}}",
       "ifcxSchemaNewer": "Fail ini menggunakan versi skema yang lebih baharu daripada versi Calc ini. Mungkin tidak semua kandungannya kelihatan.",
-      "noImporter": "Tiada pengimport ditemui untuk fail .{{extension}}",
       "openFailed": "Tidak dapat membuka fail: {{error}}",
       "reading": "Membaca {{name}}…",
       "ifcxNoEstimate": "Belum ada anggaran dalam fail ini. Apa yang anda buat disimpan di dalamnya, dan semua yang sudah ada dalam fail kekal.",
@@ -1151,13 +1105,9 @@
       "ifcxMerged": "Orang lain juga mengubah {{name}}. Perubahan mereka dan perubahan anda telah disimpan; buka semula fail untuk melihat perubahan mereka.",
       "ifcxMergedShown": "Orang lain juga mengubah {{name}}. Perubahan mereka dan perubahan anda telah disimpan, dan perubahan mereka kini dipaparkan pada skrin."
     },
-    "summary": {
-      "siteCosts": "Kos tapak",
-      "overheads": "Kos overhed",
-      "profitRisk": "Untung & risiko"
-    },
     "defaults": {
       "subcontractOverhead": "Overhed atas subkontrak:",
+      "siteCosts": "Kos tapak:",
       "generalOverhead": "Overhed am:",
       "guarantees": "Jaminan:",
       "preparation": "Penyediaan kerja & pengurusan projek",
@@ -1353,6 +1303,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Pembantu di sebelah anggaran anda: menjawab soalan dan mencadangkan baris yang anda semak dahulu. Dalam aplikasi desktop anda boleh menyambungkan model AI sendiri.",
       "builtin-bc3-importer": "Import anggaran dan buku harga FIEBDC-3 Sepanyol (.bc3): bab, butiran dengan ukuran serta komposisi buruh, peralatan dan bahan.",
       "builtin-onlv-importer": "Import senarai kuantiti ÖNORM A 2063 Austria (.onlv), termasuk kumpulan, butiran, kuantiti dan harga buruh/lain-lain, serta katalog teks standard (.onlb).",
       "builtin-bascalc-importer": "Import anggaran daripada fail Excel BasCalc/BasData (.xls, .xlsx), termasuk kos langsung, kos tambahan dan maklumat syarikat.",
@@ -1413,6 +1364,7 @@
       "unit": "Unit"
     },
     "extensionNames": {
+      "builtin-assistant": "Arahan & Anggaran",
       "builtin-inschrijfstaat-importer": "Pengimport senarai tender RAW"
     },
     "shell": {
@@ -1663,9 +1615,6 @@
       "source": "Sumber",
       "difference": "Perbezaan"
     }
-  },
-  "shell": {
-    "review": "Pusat semakan"
   },
   "structureTree": {
     "chapters": "Bab",

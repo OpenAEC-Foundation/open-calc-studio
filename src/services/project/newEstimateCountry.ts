@@ -4,7 +4,7 @@
 import { TIME_ZONE_COUNTRY } from '@/data/country-defaults/timeZoneCountry';
 import { COUNTRY_CODES } from '@/utils/countries';
 import { planCountryChange } from './countryPlan';
-import { countryMarkupPct, hasCountryMarkups, withCountryMarkups } from './countryMarkups';
+import { countryMarkupMirror, withCountryMarkups } from './countryMarkups';
 import type { CostItem, CostSchedule } from '@/types/costModel';
 
 export interface CountryEnvironment {
@@ -67,18 +67,12 @@ export function newEstimateCountry(lastCountry: string | undefined): string | nu
   return detector();
 }
 
-/** A new estimate's schedule and items with the defaults of `country` (currency, tax rows, library, and markups in ES/MX). */
+/** A new estimate's schedule and items with the defaults of `country` (currency, tax rows, library and markups). */
 export function withCountryDefaults<S extends CostSchedule>(schedule: S, items: CostItem[], country: string | null, language: string | undefined): { schedule: S; items: CostItem[] } {
   if (!country) return { schedule, items };
   const change = planCountryChange(schedule, items, country, language);
   const next = { ...schedule, ...change.patch };
   const taxed = change.items ?? items;
-  if (!hasCountryMarkups(country)) return { schedule: next, items: taxed };
   // Markups of the country (#161); the schedule's mirror fields follow the rows.
-  // The preset has no separate overhead on subcontracting: that is in its
-  // overhead row, which covers all cost columns.
-  return {
-    schedule: { ...next, uitvoeringskosten: countryMarkupPct(country, 'overhead'), algemeneKosten: 0, winstRisico: countryMarkupPct(country, 'profit') },
-    items: withCountryMarkups(taxed, country),
-  };
+  return { schedule: { ...next, ...countryMarkupMirror(country) }, items: withCountryMarkups(taxed, country) };
 }

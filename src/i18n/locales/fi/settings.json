@@ -1,16 +1,11 @@
 {
   "title": "Asetukset",
-  "resetToDefaults": "Palauta oletusarvot",
-  "resetConfirm": "Haluatko varmasti palauttaa kaikki asetukset?",
   "tabs": {
     "general": "Yleiset",
     "appearance": "Ulkoasu",
-    "grid": "Taulukko",
-    "files": "Tiedostot",
-    "shortcuts": "Pikanäppäimet",
-    "plugins": "Liitännäiset",
     "about": "Tietoja",
-    "company": "Yritys"
+    "company": "Yritys",
+    "aiModel": "Tekoälymalli"
   },
   "general": {
     "application": "Sovellus",
@@ -19,25 +14,13 @@
     "reportLanguageAuto": "Sama kuin käyttöliittymä",
     "reportLanguageHelp": "Tulosteiden ja PDF-raporttien kieli. Kätevä, kun käyttöliittymän kieli poikkeaa tilaajasi kielestä.",
     "numberFormat": "Lukumuoto",
-    "numberFormatAuto": "Sovelluksen kielen mukaan",
-    "startup": "Käynnistys",
-    "restoreSession": "Palauta istunto käynnistettäessä",
-    "checkUpdates": "Tarkista päivitykset",
-    "author": "Tekijä",
-    "authorName": "Nimi"
+    "numberFormatAuto": "Sovelluksen kielen mukaan"
   },
   "appearance": {
     "theme": "Teema",
     "system": "Järjestelmä",
-    "default": "Oletus",
     "dark": "Tumma",
     "light": "Vaalea",
-    "blue": "Sininen",
-    "amberNavy": "Meripihka-laivastonsininen",
-    "warmEmber": "Lämmin hiillos",
-    "highContrast": "Suuri kontrasti",
-    "font": "Fontti",
-    "uiFontSize": "Käyttöliittymän fonttikoko",
     "assistant": "Chat-avustaja",
     "chatBubble": "Näytä chat-painike oikeassa alakulmassa",
     "chatBubbleHelp": "Pois päältä ollessaan avustaja on edelleen käytettävissä työtilassa ”Prompt & Estimate”.",
@@ -47,34 +30,40 @@
     "highContrastDark": "Suuri kontrasti, tumma",
     "highContrastLight": "Suuri kontrasti, vaalea"
   },
-  "grid": {
-    "general": "Taulukko",
-    "showRowNumbers": "Näytä rivinumerot",
-    "alternateRowColors": "Vuorottele rivien värit"
-  },
-  "files": {
-    "autoSave": "Automaattinen tallennus",
-    "autoSaveOption": "Tallenna automaattisesti",
-    "off": "Pois",
-    "afterDelay": "Viiveen jälkeen",
-    "onFocusChange": "Kohdistuksen vaihtuessa",
-    "onWindowChange": "Ikkunan vaihtuessa",
-    "encoding": "Merkistö",
-    "defaultEncoding": "Oletusmerkistö",
-    "backup": "Varmuuskopio",
-    "autoBackup": "Automaattinen varmuuskopiointi"
-  },
-  "shortcuts": {
-    "placeholder": "Pikanäppäimet määritetään täällä"
-  },
-  "plugins": {
-    "placeholder": "Liitännäisiä hallitaan täällä"
-  },
   "about": {
     "appName": "Open Calc Studio",
     "version": "Versio",
     "framework": "Kehys",
     "license": "Lisenssi",
     "description": "Avoimen lähdekoodin kustannuslaskentaohjelmisto Alankomaiden rakennusalalle. Tallennus IFC-muodossa."
+  },
+  "aiModel": {
+    "connection": "Yhteys",
+    "none": "Ei mitään",
+    "local": "Paikallinen malli (Ollama)",
+    "other": "Muu osoite (OpenAI-muoto)",
+    "address": "Osoite",
+    "model": "Mallin nimi",
+    "key": "Avain (API-avain)",
+    "keySaved": "Tallennettu; korvaa kirjoittamalla",
+    "keyHelp": "Avain pysyy tämän tietokoneen salasanavarastossa, ei kustannusarvioissasi.",
+    "removeKey": "Poista avain",
+    "test": "Testaa yhteys",
+    "testOk": "{{model}} vastaa. Yhteys toimii.",
+    "desktopOnly": "Voit yhdistää oman tekoälymallin työpöytäohjelmassa. Selaimessa ei ole turvallista paikkaa avaimelle.",
+    "noModel": "Tekoälymallia ei ole yhdistetty. Avustaja vastaa muutamiin kysymyksiin itse kustannusarvion perusteella.",
+    "open": "Tekoälymallin asetukset",
+    "sendsTo": "Jokainen kysymys lähetetään palveluun {{name}} kustannusarvion ja sen hintojen kanssa.",
+    "staysLocal": "Kysymyksesi ja kustannusarvio pysyvät tällä tietokoneella.",
+    "priceCheck": "Tarkista nämä hinnat. Ne tulevat tekoälymallilta, eivät kysymyksestäsi tai kustannusarviosta:",
+    "errAddress": "Tämä osoite ei ole sallittu. Käytä https://-osoitetta tai http://-osoitetta tällä tietokoneella toimivalle ohjelmalle.",
+    "errKey": "Palvelun {{name}} avain puuttuu tai sitä ei hyväksytä. Anna se Asetusten kohdassa Tekoälymalli.",
+    "errKeyStore": "Tämän tietokoneen salasanavarasto antoi virheen: {{detail}}",
+    "errUnreachable": "{{address}} ei vastaa. Tarkista osoite ja yhteys. Jos malli on paikallinen, tarkista, että Ollama on käynnissä.",
+    "errModel": "{{name}} ei tunne mallia {{model}}. Tarkista nimi.",
+    "errQuota": "Saldosi palvelussa {{name}} on lopussa. Tarkista tilisi siellä.",
+    "errBusy": "{{name}} on ruuhkautunut tai vastaus kestää liian kauan. Yritä uudelleen minuutin kuluttua.",
+    "errTooLarge": "Kustannusarvio on liian suuri tälle mallille. Valitse malli, joka hyväksyy enemmän tekstiä.",
+    "errOther": "{{name}} antoi virheen: {{detail}}"
   }
 }

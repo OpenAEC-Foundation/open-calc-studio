@@ -39,7 +39,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 
 | Command | Parameters | What |
 |---|---|---|
-| `edit.undo` |  | Take the last change of the rows back. Labour rates, currency and variants go with it. Project text, drawings and spreadsheets do not (sheet.undo). |
+| `edit.undo` |  | Take the last change of the rows back. Labour rates, currency and variants go with it, and making, changing or removing one measurement on a drawing. Project text, a drawing itself, its scale, imported measurements and spreadsheets do not (sheet.undo). |
 | `edit.redo` |  | Do the change again that edit.undo took back. |
 | `edit.copy` | ids | Copy rows, with everything below them, for edit.paste. They go to the clipboard of the app, in place of what the person had there, not to the one of the computer. |
 | `edit.cut` | ids | Cut rows, with everything below them: edit.paste moves them, also to another estimate. They stay where they are until then. |
@@ -85,7 +85,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `project.summary` |  | Read the project data, labour rates, the amount per chapter, the direct costs, the markups and the total with and without VAT. With variants: of the one on the screen. |
 | `project.set` | values | Fill in the project data: name of the estimate, client, project number, author, currency and more. |
 | `project.setContract` | values | Fill in the contract, for settlement during construction. Amounts are without VAT. |
-| `project.setCountry` | country, replaceOwnValues?, replaceOwnCaptions? | Choose the country, with its currency, tax and price library; new estimates start with it too. Prices are not converted. Tax rates and captions that a person changed stay, unless asked otherwise. |
+| `project.setCountry` | country, replaceOwnValues?, replaceOwnCaptions? | Choose the country, with its currency, tax, markups and price library; new estimates start with it too. Prices are not converted. Tax rates and captions that a person changed stay, unless asked otherwise; markups that a person changed always stay. |
 | `project.setLabourRates` | labourRates | Set the hourly rates of rate groups. Groups you leave out keep their rate. |
 | `project.scalePrices` | factor | Multiply all prices and hourly rates, such as by 1.1 for 10 % more. Markup percentages stay. |
 | `project.recalculate` |  | Calculate everything again and read the new totals. |
@@ -123,7 +123,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `variant.list` |  | The variants of the estimate, which one is on the screen and whether variants are on. |
 | `variant.setEnabled` | on | Turn variants on or off. Off keeps them, and shows and counts all rows. |
 | `variant.add` | name, parentId? | Add a variant, on top of another one: it counts the rows of that one and its own (variant.assignRows). For this instead of that, make two variants and put each in its own. Returns the id. Variants have to be on. |
-| `variant.addOptionSet` | name, options | Add a choice in one step: a variant with this name, and on top of it a variant for every option. Turns variants on when they are off. Returns the ids. |
+| `variant.addOptionSet` | name, options | Add a choice in one step: a variant with this name, and on top of it a variant for every option. Turns variants on when they are off. When another variant already has the name it gets a number behind it. Returns the name and the ids. |
 | `variant.rename` | id, name | Rename a variant. |
 | `variant.remove` | id | Remove a variant and the variants on top of it. Their rows go to the variant below. |
 | `variant.incorporate` | id | Make an option final: its rows, and those of the choice it is in, go to the main variant, and the other options of that choice are removed with their rows. Not for a variant with options on top of it: add one of those. A variant directly on main leaves the other variants alone. |
@@ -194,6 +194,13 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `priceUpdate.apply` | proposalId, rowIds | Take over the new prices of a preview for these rows. |
 | `priceUpdate.discard` | proposalId | Drop a preview. |
 
+## resourcePrice
+
+| Command | Parameters | What |
+|---|---|---|
+| `resourcePrice.list` | search?, limit?, offset? | The resources with their price, every one once: rows of the same kind, code, description, unit and price count together, with the total quantity. With variants: only the one on the screen. Not in it: rows with only a wage and no price, percentages over the rows above, and the own price of an item. A wage next to the price is not part of it. |
+| `resourcePrice.set` | changes?, otherPricesFactor?, wages? | Give resources another price in all their rows at once. Only rows that still have the price of resourcePrice.list change; the id says which. A price from a library becomes a price of your own. |
+
 ## quantity
 
 | Command | Parameters | What |
@@ -212,8 +219,8 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `drawing.add` | fileName, dataBase64 | Add a PDF drawing to the estimate. Returns the id. |
 | `drawing.show` | id, page? | Show a drawing. |
 | `drawing.remove` | id | Remove a drawing. A row linked to one of its measurements keeps its quantity; a row linked to a sum is calculated again. |
-| `drawing.calibrate` | id, page, points, meters | Set the scale of a page: two points and the real distance between them. Measurements on that page are calculated again, except those of Open PDF Studio. |
-| `drawing.measure` | id, page, kind, points, name? | Measure a length (m) or an area (m²) on a page that has a scale. Returns the measurement with its id. |
+| `drawing.calibrate` | id, page, points, meters | Set the scale of a page: two points and the real distance between them. Measurements on that page are calculated again, except counts and those of Open PDF Studio. |
+| `drawing.measure` | id, page, kind, points, name? | Measure a length (m) or an area (m²) on a page that has a scale, or count things (st): one point for each, no scale needed. Returns the measurement with its id. |
 | `drawing.removeMeasurement` | id, measurementId | Remove a measurement. A row linked to it keeps its quantity; a row linked to a sum is calculated again. |
 | `drawing.importMeasurements` | id, export, allowUnverifiedSource? | Take over the measurements that Open PDF Studio exported for this drawing. They replace those of an earlier export. |
 | `drawing.compare` | fromId, toId | What changed in the scale and measurements between two versions of a drawing. |
