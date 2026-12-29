@@ -261,7 +261,11 @@
     "quantitiesTooltip": "Show or hide the quantity, unit and unit-price columns in this report",
     "subtotalsOnly": "Subtotals only",
     "subtotalsOnlyTooltip": "Hide the individual unit prices and amounts per row; quantities and the subtotals per paragraph remain visible",
-    "progressAtContract": "At contract sum level"
+    "progressAtContract": "At contract sum level",
+    "supplier": "Supplier",
+    "allSuppliers": "All suppliers",
+    "supplierUnknown": "Supplier unknown",
+    "showPrices": "Show prices"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -632,6 +636,7 @@
     "variationGone": "no longer in the estimate",
     "counts": "Counts",
     "countsNotAgreed": "no, not agreed yet",
+    "notAgreedYet": "not agreed yet",
     "countsNoAmount": "no, amount missing",
     "countsIn": "in {{term}}",
     "countsFrom": "from {{term}}, now {{percent}} complete",

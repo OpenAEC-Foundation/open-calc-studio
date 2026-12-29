@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Papar atau sembunyikan lajur kuantiti, unit dan harga seunit dalam laporan ini",
     "subtotalsOnly": "Jumlah kecil sahaja",
     "subtotalsOnlyTooltip": "Sembunyikan harga seunit dan amaun bagi setiap baris; kuantiti dan jumlah kecil bagi setiap seksyen kekal kelihatan",
-    "progressAtContract": "Pada paras jumlah kontrak"
+    "progressAtContract": "Pada paras jumlah kontrak",
+    "supplier": "Pembekal",
+    "allSuppliers": "Semua pembekal",
+    "supplierUnknown": "Pembekal tidak diketahui",
+    "showPrices": "Tunjukkan harga"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -567,6 +571,7 @@
     "variationGone": "tiada lagi dalam anggaran",
     "counts": "Dikira",
     "countsNotAgreed": "tidak, belum dipersetujui",
+    "notAgreedYet": "belum dipersetujui",
     "countsNoAmount": "tidak, tiada amaun",
     "countsIn": "dalam {{term}}",
     "countsFrom": "mulai {{term}}, kini {{percent}} siap",

@@ -370,6 +370,27 @@ export function agreeOrder(order: VariationOrder, date: string, rows: readonly E
   return agreed;
 }
 
+/**
+ * The order with another quantity of the post it is about: how much of it is
+ * dropped, or how much more there is of it. An amount that was calculated goes
+ * along; a typed one is the price agreed, and stays. Without a quantity an
+ * agreed order drops what is not done yet. Null when the quantity cannot be:
+ * below zero, or more than there is to drop.
+ */
+export function withOrderQuantity(order: VariationOrder, quantity: number | undefined, rows: readonly ExecutionRow[], factor: number, orders: readonly VariationOrder[] = []): VariationOrder | null {
+  const row = order.droppedId ? rows.find(candidate => candidate.id === order.droppedId) : undefined;
+  const size = quantity ?? (order.droppedId && order.approvedOn ? openQuantity(row) : undefined);
+  if (size !== undefined && size < 0) return null;
+  if (order.droppedId) {
+    if (size === undefined && order.approvedOn) return null;
+    if (size !== undefined && size > (order.droppedOf ?? (row?.kind === 'post' ? row.budgetQuantity : 0))) return null;
+  }
+  const typed = agreeOrder(order, '', rows, factor, orders).amount;
+  const { amount: _amount, droppedQuantity: _dropped, extraQuantity: _extra, ...rest } = order;
+  const next: VariationOrder = { ...rest, ...(size !== undefined ? { [order.droppedId ? 'droppedQuantity' : 'extraQuantity']: size } : {}), ...(typed !== undefined ? { amount: typed } : {}) };
+  return next.approvedOn ? agreeOrder(next, next.approvedOn, rows, factor, orders) : next;
+}
+
 /** Whether an order counts in a term: agreed, on or before the last day of its period (a term without one takes every agreed order). */
 export function orderCounts(order: VariationOrder, periodEnd: string | undefined): boolean {
   return !!order.approvedOn && (!periodEnd || order.approvedOn <= periodEnd);

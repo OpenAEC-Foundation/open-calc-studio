@@ -38,7 +38,7 @@ const ROW_KINDS = ['chapter', 'item', 'controlItem', 'resource', 'text', 'blankL
 const RATE_GROUPS = ['A', 'B', 'C'];
 const REPORTS = oneOf('bouw1', 'ibis', 'clientBudget', 'workDescription', 'mainContract', 'subcontract', 'tenderSchedule', 'postCalculation', 'measurementSheet',
   'mediciones', 'presupuestoMediciones', 'presupuesto', 'resumen', 'cuadroPrecios1', 'cuadroPrecios2', 'justificacionPrecios', 'listadoRecursos',
-  'largestItems', 'chapterCosts');
+  'orderList', 'largestItems', 'chapterCosts');
 const PAPER = oneOf('A4', 'A3', 'Letter', 'Tabloid'), ORIENTATION = oneOf('portrait', 'landscape');
 const REVIEWS = oneOf('all', 'price', 'source', 'unit');
 /** One page of a long answer. */
@@ -326,7 +326,7 @@ export const leftOut = {
   getVisibleItems: SAME + 'row.list', getGridRows: SAME + 'row.list', canUndo: 'edit.undo says when there is nothing', canRedo: 'edit.redo says when there is nothing',
   setSelectedSnapshot: 'no screen uses it', addProjectProperty: LATER, updateProjectProperty: LATER, removeProjectProperty: LATER, openReviewItem: SAME + 'row.show',
   toggleHoeveelheid: LATER, toggleSoort: LATER, setColumnHidden: LATER, toggleColumnHidden: LATER, showAllColumns: LATER, resetColumnWidths: LATER, setTheme: 'the theme that is kept is another one (App.tsx); the command comes when these are one', setReportMode: DEAD,
-  setReportTermId: EXECUTION, setReportProgressAtContract: EXECUTION,
+  setReportTermId: EXECUTION, setReportProgressAtContract: EXECUTION, setReportOrderSupplier: LATER, setReportOrderPrices: LATER,
   toggleSplitView: LATER, setSplitDocumentId: LATER, showQuantityOrigin: LATER, setReviewIssue: LATER, openResourcePicker: LATER, closeResourcePicker: LATER, setPdfPage: SAME + 'drawing.show',
   toggleIncludeCover: 'has no button', toggleIncludeSummary: 'has no button',
   accountsSignIn: LATER, accountsSignOut: LATER, cloudRefresh: FILES, cloudDownload: FILES, cloudUploadCurrent: FILES, cloudDelete: FILES,

@@ -196,7 +196,11 @@
     "quantitiesTooltip": "இந்த அறிக்கையில் அளவு, அலகு மற்றும் அலகு விலை நெடுவரிசைகளைக் காட்டு அல்லது மறை",
     "subtotalsOnly": "உபமொத்தங்கள் மட்டும்",
     "subtotalsOnlyTooltip": "ஒவ்வொரு வரிசையின் அலகு விலை மற்றும் தொகையை மறை; அளவுகளும் ஒவ்வொரு பத்தியின் உபமொத்தங்களும் தெரியும்",
-    "progressAtContract": "ஒப்பந்தத் தொகை அளவில்"
+    "progressAtContract": "ஒப்பந்தத் தொகை அளவில்",
+    "supplier": "வழங்குநர்",
+    "allSuppliers": "அனைத்து வழங்குநர்கள்",
+    "supplierUnknown": "வழங்குநர் தெரியவில்லை",
+    "showPrices": "விலைகளைக் காட்டு"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -567,6 +571,7 @@
     "variationGone": "மதிப்பீட்டில் இனி இல்லை",
     "counts": "கணக்கில் சேரும்",
     "countsNotAgreed": "இல்லை, இன்னும் ஒப்புதல் இல்லை",
+    "notAgreedYet": "இன்னும் ஒப்புதல் இல்லை",
     "countsNoAmount": "இல்லை, தொகை நிரப்பப்படவில்லை",
     "countsIn": "{{term}}-இல்",
     "countsFrom": "{{term}} முதல், இப்போது {{percent}} முடிந்தது",

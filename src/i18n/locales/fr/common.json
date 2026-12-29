@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Afficher ou masquer les colonnes quantité, unité et prix unitaire dans ce rapport",
     "subtotalsOnly": "Sous-totaux uniquement",
     "subtotalsOnlyTooltip": "Masque les prix unitaires et les montants de chaque ligne ; les quantités et les sous-totaux par paragraphe restent visibles",
-    "progressAtContract": "Au niveau du montant du marché"
+    "progressAtContract": "Au niveau du montant du marché",
+    "supplier": "Fournisseur",
+    "allSuppliers": "Tous les fournisseurs",
+    "supplierUnknown": "Fournisseur inconnu",
+    "showPrices": "Afficher les prix"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -567,6 +571,7 @@
     "variationGone": "ne figure plus dans l'estimation",
     "counts": "Pris en compte",
     "countsNotAgreed": "non, pas encore accepté",
+    "notAgreedYet": "pas encore accepté",
     "countsNoAmount": "non, montant manquant",
     "countsIn": "dans {{term}}",
     "countsFrom": "dès {{term}}, à ce jour {{percent}} réalisé",

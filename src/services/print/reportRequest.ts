@@ -17,6 +17,7 @@ import { getReportContext } from '@/i18n/reportI18n';
 import { buildProjectDocument, isProjectDocumentView, type ProjectDocument } from '@/services/report/projectDocuments';
 import type { ContractChanges } from '@/services/execution/contractChanges';
 import { projectDocumentWithChanges } from './contractChangeLines';
+import { orderListOptionsFor } from './orderListRequest';
 
 /**
  * De afmetingenstaat (#45) voor de PDF-request: alleen bij dat rapport, de
@@ -42,7 +43,7 @@ export async function projectDocumentFor(
 ): Promise<ProjectDocument | null> {
   if (!isProjectDocumentView(reportView)) return null;
   const ctx = await getReportContext(undefined, schedule.country ?? null);
-  return projectDocumentWithChanges(buildProjectDocument(reportView, items, schedule, ctx), changes, ctx);
+  return projectDocumentWithChanges(buildProjectDocument(reportView, items, schedule, ctx, orderListOptionsFor(reportView)), changes, ctx);
 }
 
 export function reportRequestSchedule(schedule: CostSchedule) {

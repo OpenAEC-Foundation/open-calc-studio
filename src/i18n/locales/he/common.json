@@ -198,7 +198,11 @@
     "quantitiesTooltip": "הצגה או הסתרה של עמודות הכמות, יחידת המידה ומחיר היחידה בדוח זה",
     "subtotalsOnly": "סכומי ביניים בלבד",
     "subtotalsOnlyTooltip": "הסתרת מחירי היחידה והסכומים בכל שורה; הכמויות וסכומי הביניים לכל סעיף נותרים גלויים",
-    "progressAtContract": "ברמת סכום החוזה"
+    "progressAtContract": "ברמת סכום החוזה",
+    "supplier": "ספק",
+    "allSuppliers": "כל הספקים",
+    "supplierUnknown": "ספק לא ידוע",
+    "showPrices": "הצגת מחירים"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -569,6 +573,7 @@
     "variationGone": "כבר לא באומדן",
     "counts": "נספר",
     "countsNotAgreed": "לא, עדיין לא מוסכם",
+    "notAgreedYet": "עדיין לא מוסכם",
     "countsNoAmount": "לא, חסר סכום",
     "countsIn": "ב{{term}}",
     "countsFrom": "החל מ{{term}}, כעת {{percent}} בוצעו",

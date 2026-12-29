@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Vis eller skjul kolonnene mengde, enhet og enhetspris i denne rapporten",
     "subtotalsOnly": "Bare delsummer",
     "subtotalsOnlyTooltip": "Skjul de enkelte enhetsprisene og beløpene per linje; mengder og delsummene per avsnitt forblir synlige",
-    "progressAtContract": "På kontraktssummens nivå"
+    "progressAtContract": "På kontraktssummens nivå",
+    "supplier": "Leverandør",
+    "allSuppliers": "Alle leverandører",
+    "supplierUnknown": "Ukjent leverandør",
+    "showPrices": "Vis priser"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -567,6 +571,7 @@
     "variationGone": "ikke lenger i kalkylen",
     "counts": "Teller med",
     "countsNotAgreed": "nei, ikke avtalt ennå",
+    "notAgreedYet": "ikke avtalt ennå",
     "countsNoAmount": "nei, beløp mangler",
     "countsIn": "i {{term}}",
     "countsFrom": "fra {{term}}, nå {{percent}} ferdig",

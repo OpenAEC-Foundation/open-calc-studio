@@ -11,7 +11,7 @@ export const REPORT = {
   tenderSchedule: 'inschrijfstaat', postCalculation: 'nacalculatie', measurementSheet: 'afmetingenstaat',
   mediciones: 'mediciones', presupuestoMediciones: 'presupuestoMediciones', presupuesto: 'presupuesto', resumen: 'resumen',
   cuadroPrecios1: 'cuadroPrecios1', cuadroPrecios2: 'cuadroPrecios2', justificacionPrecios: 'justificacionPrecios', listadoRecursos: 'listadoRecursos',
-  largestItems: 'largestItems', chapterCosts: 'chapterCosts',
+  orderList: 'orderList', largestItems: 'largestItems', chapterCosts: 'chapterCosts',
 } as const satisfies Record<string, ReportView>;
 type Report = keyof typeof REPORT;
 
@@ -59,7 +59,9 @@ export const screenHandlers: Handlers = {
     const reportView = report ? REPORT[report] : store().reportView;
     await checkPath(path, overwrite);
     const { outputPath } = await desktop<{ outputPath: string }>('export.pdf', { outputPath: path, reportView, pageSize, pageOrientation });
-    return { path: outputPath };
+    if (reportView !== 'orderList') return { path: outputPath };
+    const { reportOrderPrices, reportOrderSupplier } = store();
+    return { path: outputPath, note: `${reportOrderPrices ? 'With' : 'Without'} prices, for ${reportOrderSupplier === null ? 'all suppliers' : 'the supplier chosen on the screen'}.` };
   },
   'report.setPage': ({ pageSize, pageOrientation }: { pageSize?: PageSize; pageOrientation?: PageOrientation }) => {
     if (!pageSize && !pageOrientation) fail('give pageSize, pageOrientation or both.');

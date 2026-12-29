@@ -196,7 +196,11 @@
     "quantitiesTooltip": "이 보고서에서 수량, 단위, 단가 열을 표시하거나 숨깁니다",
     "subtotalsOnly": "소계만 표시",
     "subtotalsOnlyTooltip": "행별 단가와 금액을 숨깁니다. 수량과 절별 소계는 계속 표시됩니다",
-    "progressAtContract": "도급금액 기준"
+    "progressAtContract": "도급금액 기준",
+    "supplier": "공급업체",
+    "allSuppliers": "모든 공급업체",
+    "supplierUnknown": "공급업체 미상",
+    "showPrices": "가격 표시"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -567,6 +571,7 @@
     "variationGone": "견적에 더 이상 없음",
     "counts": "집계",
     "countsNotAgreed": "아니요, 합의 전",
+    "notAgreedYet": "합의 전",
     "countsNoAmount": "아니요, 금액 없음",
     "countsIn": "{{term}}에 집계",
     "countsFrom": "{{term}}부터, 현재 {{percent}} 완료",

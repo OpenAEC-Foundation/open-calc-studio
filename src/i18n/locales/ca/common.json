@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Mostra o amaga les columnes d'amidament, unitat i preu unitari en aquest informe",
     "subtotalsOnly": "Només subtotals",
     "subtotalsOnlyTooltip": "Amaga els preus unitaris i els imports de cada línia; els amidaments i els subtotals per apartat continuen visibles",
-    "progressAtContract": "A nivell de pressupost de contracta"
+    "progressAtContract": "A nivell de pressupost de contracta",
+    "supplier": "Proveïdor",
+    "allSuppliers": "Tots els proveïdors",
+    "supplierUnknown": "Proveïdor desconegut",
+    "showPrices": "Mostra els preus"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -567,6 +571,7 @@
     "variationGone": "ja no és al pressupost",
     "counts": "Compta?",
     "countsNotAgreed": "no, encara no aprovat",
+    "notAgreedYet": "encara no aprovat",
     "countsNoAmount": "no, falta l'import",
     "countsIn": "a {{term}}",
     "countsFrom": "des de {{term}}, ara {{percent}} executat",

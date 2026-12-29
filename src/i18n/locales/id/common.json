@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Tampilkan atau sembunyikan kolom volume, satuan, dan harga satuan pada laporan ini",
     "subtotalsOnly": "Hanya subtotal",
     "subtotalsOnlyTooltip": "Sembunyikan harga satuan dan jumlah per baris; volume dan subtotal per bagian tetap terlihat",
-    "progressAtContract": "Pada tingkat nilai kontrak"
+    "progressAtContract": "Pada tingkat nilai kontrak",
+    "supplier": "Pemasok",
+    "allSuppliers": "Semua pemasok",
+    "supplierUnknown": "Pemasok tidak diketahui",
+    "showPrices": "Tampilkan harga"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -567,6 +571,7 @@
     "variationGone": "tidak ada lagi dalam estimasi",
     "counts": "Dihitung",
     "countsNotAgreed": "tidak, belum disetujui",
+    "notAgreedYet": "belum disetujui",
     "countsNoAmount": "tidak, nilai belum diisi",
     "countsIn": "pada {{term}}",
     "countsFrom": "mulai {{term}}, kini {{percent}} selesai",

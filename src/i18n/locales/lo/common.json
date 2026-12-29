@@ -196,7 +196,11 @@
     "quantitiesTooltip": "ສະແດງ ຫຼື ເຊື່ອງ ຖັນຈຳນວນ, ຫົວໜ່ວຍ ແລະ ລາຄາຕໍ່ຫົວໜ່ວຍ ໃນບົດລາຍງານນີ້",
     "subtotalsOnly": "ສະເພາະຍອດລວມຍ່ອຍ",
     "subtotalsOnlyTooltip": "ເຊື່ອງລາຄາຕໍ່ຫົວໜ່ວຍ ແລະ ຈຳນວນເງິນແຕ່ລະແຖວ; ສ່ວນຈຳນວນ ແລະ ຍອດລວມຍ່ອຍແຕ່ລະໝວດຈະຍັງສະແດງຢູ່",
-    "progressAtContract": "ໃນລະດັບມູນຄ່າສັນຍາ"
+    "progressAtContract": "ໃນລະດັບມູນຄ່າສັນຍາ",
+    "supplier": "ຜູ້ສະໜອງ",
+    "allSuppliers": "ຜູ້ສະໜອງທັງໝົດ",
+    "supplierUnknown": "ບໍ່ຮູ້ຜູ້ສະໜອງ",
+    "showPrices": "ສະແດງລາຄາ"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -568,6 +572,7 @@
     "variationGone": "ບໍ່ມີໃນການຄາດຄະເນແລ້ວ",
     "counts": "ນັບ",
     "countsNotAgreed": "ບໍ່ນັບ, ຍັງບໍ່ໄດ້ຕົກລົງ",
+    "notAgreedYet": "ຍັງບໍ່ໄດ້ຕົກລົງ",
     "countsNoAmount": "ບໍ່ນັບ, ຍັງບໍ່ມີຈຳນວນເງິນ",
     "countsIn": "ໃນ{{term}}",
     "countsFrom": "ຕັ້ງແຕ່{{term}}, ຕອນນີ້ສຳເລັດ {{percent}}",

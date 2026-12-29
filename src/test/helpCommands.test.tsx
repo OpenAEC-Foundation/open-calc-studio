@@ -133,7 +133,7 @@ describe('listCommands', () => {
   it('finds the overviews in every country, the Spanish documents only in Spain and Mexico', () => {
     const keywords = () => listCommands().find((c) => c.id === 'reports.projectDocuments')!.keywords;
     useAppStore.getState().setSchedule({ country: 'NL' });
-    expect(keywords()).toEqual(['resource list', 'largest items', 'costs per chapter']);
+    expect(keywords()).toEqual(['resource list', 'order list', 'largest items', 'costs per chapter']);
     useAppStore.getState().setSchedule({ country: 'ES' });
     expect(keywords()).toContain('price list no. 1');
   });

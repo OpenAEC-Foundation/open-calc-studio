@@ -17,7 +17,7 @@ import { formatNumberForEdit } from '@/utils/formatting';
 import { confirmThen } from '@/utils/confirmDialog';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
 import { placeMenu } from '@/utils/placeMenu';
-import { makeContractWork, orderChoice, orderForItem } from '@/components/execution/orderActions';
+import { extraPlace, extraPostIn, makeContractWork, moreOfPost, orderChoice, orderForItem } from '@/components/execution/orderActions';
 
 interface Props {
   x: number;
@@ -28,9 +28,11 @@ interface Props {
   onExcelLink?: (item: import('@/types/costModel').CostItem) => void;
   onQuantityLink?: (item: import('@/types/costModel').CostItem) => void;
   onSaveRecipe?: (item: import('@/types/costModel').CostItem) => void;
+  /** Extra work got a line under the post: its quantity is the next thing to fill in. */
+  onOrderLine?: (orderId: string) => void;
 }
 
-export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClose, onExcelLink, onQuantityLink, onSaveRecipe }) => {
+export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClose, onExcelLink, onQuantityLink, onSaveRecipe, onOrderLine }) => {
   const { t, i18n } = useTranslation();
   const menuRef = useRef<HTMLDivElement>(null);
   const {
@@ -216,6 +218,14 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
 
   // Variation orders of the execution (#46): a row that came after the contract as extra work, or back to a line like any other; work of the contract dropped.
   const choice = hasMultipleSelected ? null : orderChoice(item.id);
+  // Extra work for a row of the contract: more of the post, on a line under it, or a post of its own in the chapter.
+  const place = hasMultipleSelected ? null : extraPlace(item.id);
+  const handleAddExtra = () => {
+    onClose();
+    if (place === 'chapter') { useAppStore.getState().revealItem(extraPostIn(item.id)); return; }
+    const orderId = moreOfPost(item.id);
+    if (orderId) onOrderLine?.(orderId);
+  };
 
   const menuItems = [
     { label: t('insertRowAbove'), action: handleInsertAbove, disabled: !canInsert },
@@ -254,8 +264,9 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
         : { label: t('grid:measurement.addLines'), action: handleAddMeasurementLines },
       ...(measurementClip() ? [{ label: t('grid:measurement.pasteLines'), action: handlePasteMeasurementLines }] : []),
     ] : []),
+    ...(choice || place ? [{ label: '-' }] : []),
+    ...(place && choice !== 'new' ? [{ label: t('execution.addMoreWork'), action: handleAddExtra }] : []),
     ...(choice ? [
-      { label: '-' },
       choice === 'new' || choice === 'contract'
         ? { label: t(choice === 'new' ? 'execution.rowAsExtra' : 'execution.dropRow'), action: () => { orderForItem(item.id, choice === 'contract'); onClose(); } }
         : { label: t('execution.makeContractWork'), action: () => { onClose(); makeContractWork(item.id); }, disabled: choice.locked, title: choice.locked ? t('execution.makeContractWorkLocked') : undefined },

@@ -66,7 +66,7 @@ describe('more project documents (#161)', () => {
     expect(PROJECT_DOCUMENT_VIEWS).toEqual([
       'mediciones', 'presupuestoMediciones', 'presupuesto', 'resumen',
       'cuadroPrecios1', 'cuadroPrecios2', 'justificacionPrecios', 'listadoRecursos',
-      'largestItems', 'chapterCosts',
+      'orderList', 'largestItems', 'chapterCosts',
     ]);
   });
 

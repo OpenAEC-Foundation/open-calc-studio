@@ -849,9 +849,17 @@ Bij de eerste termijn bewaart het programma de begroting als het contract. Wat e
 
 #### Meer van een post uit het contract
 
-Komt er meer bij van iets dat al in het contract staat, bijvoorbeeld 10 m² wand extra? Kies de post onder **Meer van** en vul in de kolom **Hoev.** in hoeveel erbij komt. Het bedrag volgt uit de prijs van het contract; spreek je een andere prijs af, typ die dan in het bedragveld. De begroting zelf verandert niet.
+Komt er meer bij van iets dat al in het contract staat, bijvoorbeeld 10 m² wand extra? Kies de post onder **Meer van** en vul in de kolom **Hoev.** in hoeveel erbij komt. Het bedrag volgt uit de prijs van het contract; spreek je een andere prijs af, typ die dan in het bedragveld. De post in de begroting houdt zijn eigen hoeveelheid; het meerwerk staat er als aparte regel onder.
+
+Zodra er een termijn is, kan het ook in de begroting: klik met rechts op de post, kies **Meerwerk toevoegen** en vul de hoeveelheid in op de regel die eronder komt. Had je de hoeveelheid van de post al verhoogd, dan gaat het meerdere naar die regel.
+
+De regel staat in directe kosten en telt niet mee in het totaal van het hoofdstuk. Onder de begroting staat de aanneemsom na wijzigingen.
 
 Vul je bij de post meer in dan er begroot is, dan telt het meerdere als voortgang van dit meerwerk.
+
+#### Nieuw werk in een hoofdstuk
+
+Hoort het extra werk bij een hoofdstuk, maar niet bij een post die er al is? Kies onder **Meer van** het hoofdstuk, of klik in de begroting met rechts op het hoofdstuk en kies **Meerwerk toevoegen**. Er komt dan een eigen post onder aan dat hoofdstuk, die je berekent zoals elke andere post.
 
 #### Het bedrag uitwerken in de begroting
 
@@ -864,6 +872,8 @@ Staat het werk al in de begroting? Klik met rechts op de nieuwe regel, in de beg
 1. Klik in de tabel met rechts op de post of het hoofdstuk en kies **Laat vervallen (minderwerk)**. Er komt een rij met de naam en het bedrag.
 2. Vul bij een post in hoeveel ervan vervalt, bijvoorbeeld 5 van de 10 m². Vul je niets in, dan vervalt alles wat nog niet gedaan is.
 3. Vink **Akkoord** aan zodra de opdrachtgever akkoord is.
+
+In de begroting blijft de post staan zoals hij in het contract zit. Eronder komt een regel met wat eraf gaat, bijvoorbeeld -5 m². Bij een post kun je de hoeveelheid ook daar invullen. Zolang er geen akkoord is, is de regel grijs.
 
 Een hoofdstuk vervalt in één keer. Vervalt er maar een deel van een hoofdstuk, maak dan per post een rij: dan ziet de opdrachtgever precies wat er weggaat. Voor een korting zonder post klik je op **Minderwerk**, laat je **Vervalt** op **korting, geen post** staan en typ je het bedrag.
 
@@ -1323,12 +1333,28 @@ In de groep **Project** opent de knop **Projectdocumenten** een lijst met overzi
 | Overzicht | Wat het toont |
 | --- | --- |
 | **Middelenlijst** | Alle middelen van de begroting bij elkaar, per soort (arbeid, materieel, materiaal, overig); gelijke middelen tellen op |
+| **Bestellijst** | Het materiaal per leverancier en materiaalsoort, om een offerte aan te vragen of te bestellen |
 | **Grootste posten** | De posten van groot naar klein, met bedrag, aandeel en opgeteld aandeel |
 | **Kosten per hoofdstuk** | Per hoofdstuk het bedrag en het aandeel, en het bedrag per m² |
 
-Elk overzicht telt op tot de directe kosten: het totaal van de begroting zonder opslagen en btw. Een prijs op de post zelf en opslagregels in een post (een percentage over de regels erboven) zijn geen middel; de middelenlijst zet die samen op één regel onderaan. Een verschil door afronding staat op de regel **Afronding**.
+De andere overzichten tellen elk op tot de directe kosten: het totaal van de begroting zonder opslagen en btw. Een prijs op de post zelf en opslagregels in een post (een percentage over de regels erboven) zijn geen middel; de middelenlijst zet die samen op één regel onderaan. Een verschil door afronding staat op de regel **Afronding**.
 
 Het bedrag per m² verschijnt als bij **Projectgegevens** het kengetal **BVO** (bruto vloeroppervlak) is ingevuld.
+
+#### Bestellijst per leverancier
+
+De bestellijst telt gelijke artikelen op, per leverancier apart. De leverancier is de naam van de eigen prijslijst waaruit je het artikel hebt toegevoegd. Materiaal uit de ingebouwde landenbibliotheek of uit een eigen recept, eigen artikelen en regels die je zelf hebt getypt staan onder **Leverancier onbekend**. Dat geldt ook voor een artikel waar je een andere code overheen hebt getypt.
+
+Op de lijst staat wat de kostensoort materiaal heeft of geen kostensoort, en alles uit een eigen prijslijst. Uren en onderaanneming staan er niet op. Is het contract vastgelegd, dan telt goedgekeurd meer- en minderwerk mee en meerwerk dat nog open staat niet.
+
+In de balk boven het rapport kies je:
+
+- **Leverancier**: alle leveranciers of één. De keuze verschijnt als de begroting materiaal van meer dan één leverancier heeft. Kies één leverancier voordat je de lijst verstuurt.
+- **Prijzen tonen**: de prijzen, de bedragen en het aandeel van elk artikel en elke materiaalsoort in het materiaal op de lijst. Zo zie je waar het meeste materiaalgeld zit. Standaard staan de prijzen uit.
+
+Een artikel zonder prijs blijft op de lijst staan. Met prijzen aan staat er **opvragen**, en onder het totaal zie je hoeveel artikelen niet zijn meegeteld. De hoeveelheden zijn die uit de begroting: ze worden niet afgerond op hele verpakkingen. Een prijs op de post zelf is geen artikel en staat er dus niet op. Ook een zelf getypte regel met alleen loon ontbreekt: vul de materiaalprijs in om hem op de lijst te krijgen.
+
+Bij het openen van een andere begroting staan beide keuzes weer op de standaard. **Excel Export** slaat bij dit rapport de hele begroting op, met prijzen; stuur een leverancier dus de PDF of de afdruk.
 
 #### Documenten voor Spanje en Mexico
 

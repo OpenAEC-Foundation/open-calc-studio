@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Visa eller dölj kolumnerna mängd, enhet och enhetspris i den här rapporten",
     "subtotalsOnly": "Endast delsummor",
     "subtotalsOnlyTooltip": "Dölj enskilda enhetspriser och belopp per rad; mängder och delsummorna per avsnitt förblir synliga",
-    "progressAtContract": "I nivå med entreprenadsumman"
+    "progressAtContract": "I nivå med entreprenadsumman",
+    "supplier": "Leverantör",
+    "allSuppliers": "Alla leverantörer",
+    "supplierUnknown": "Okänd leverantör",
+    "showPrices": "Visa priser"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -567,6 +571,7 @@
     "variationGone": "finns inte längre i kalkylen",
     "counts": "Räknas",
     "countsNotAgreed": "nej, inte överenskommet än",
+    "notAgreedYet": "inte överenskommet än",
     "countsNoAmount": "nej, belopp saknas",
     "countsIn": "i {{term}}",
     "countsFrom": "från {{term}}, nu {{percent}} färdigt",

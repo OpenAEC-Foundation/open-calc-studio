@@ -608,9 +608,17 @@ select.grid-cell-editor option {
   margin-right: 2px;
 }
 
-/* Dropped by an order the client agreed to: still there to read, and not to do. */
-.grid-cell.is-dropped { color: var(--oa-text-secondary); }
-.grid-cell.is-dropped.col-description { text-decoration: line-through; }
+/* Extra or omitted work under the row it is about: a line to read, with only its quantity to fill in. Grey until the client agrees. */
+.grid-order-line {
+  position: relative;
+  display: flex;
+  border-bottom: 1px solid var(--theme-grid-cell-border);
+  background: var(--theme-content-bg);
+}
+.grid-order-line.is-waiting .grid-cell { color: var(--oa-text-secondary); }
+.grid-order-name { overflow: hidden; text-overflow: ellipsis; }
+.grid-order-status { flex-shrink: 0; margin-inline-start: 8px; color: var(--oa-text-secondary); }
+.grid-order-line .grid-order-quantity { padding: 0; text-align: inherit; font-variant-numeric: tabular-nums; }
 .grid-extra-work {
   display: grid;
   place-items: center;

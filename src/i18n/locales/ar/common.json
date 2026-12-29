@@ -200,7 +200,11 @@
     "quantitiesTooltip": "إظهار أو إخفاء أعمدة الكمية ووحدة القياس وسعر الوحدة في هذا التقرير",
     "subtotalsOnly": "المجاميع الجزئية فقط",
     "subtotalsOnlyTooltip": "إخفاء أسعار الوحدات والمبالغ لكل صف؛ تبقى الكميات والمجاميع الجزئية لكل فقرة ظاهرة",
-    "progressAtContract": "على مستوى قيمة العقد"
+    "progressAtContract": "على مستوى قيمة العقد",
+    "supplier": "المورّد",
+    "allSuppliers": "كل المورّدين",
+    "supplierUnknown": "المورّد غير معروف",
+    "showPrices": "إظهار الأسعار"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -571,6 +575,7 @@
     "variationGone": "لم يعد في التقدير",
     "counts": "يُحتسب",
     "countsNotAgreed": "لا، لم تتم الموافقة بعد",
+    "notAgreedYet": "لم تتم الموافقة بعد",
     "countsNoAmount": "لا، المبلغ غير مُدخل",
     "countsIn": "في {{term}}",
     "countsFrom": "ابتداءً من {{term}}، المنجز الآن {{percent}}",

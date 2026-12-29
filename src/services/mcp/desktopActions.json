@@ -501,6 +501,11 @@
               },
               {
                 "enum": [
+                  "orderList"
+                ]
+              },
+              {
+                "enum": [
                   "largestItems"
                 ]
               },
@@ -540,6 +545,50 @@
       "parameters": [
         {
           "name": "atContract",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "setReportOrderSupplier": {
+      "group": "Ui",
+      "signature": "(id: string | null) => void",
+      "parameters": [
+        {
+          "name": "id",
+          "optional": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "setReportOrderPrices": {
+      "group": "Ui",
+      "signature": "(on: boolean) => void",
+      "parameters": [
+        {
+          "name": "on",
           "optional": false,
           "schema": {
             "anyOf": [

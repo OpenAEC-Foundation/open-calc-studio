@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Показати або приховати в цьому звіті стовпці обсягу, одиниці та одиничної ціни",
     "subtotalsOnly": "Лише підсумки",
     "subtotalsOnlyTooltip": "Приховати одиничні ціни та суми за рядками; обсяги та підсумки за параграфами залишаються видимими",
-    "progressAtContract": "На рівні договірної ціни"
+    "progressAtContract": "На рівні договірної ціни",
+    "supplier": "Постачальник",
+    "allSuppliers": "Усі постачальники",
+    "supplierUnknown": "Постачальник невідомий",
+    "showPrices": "Показати ціни"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -567,6 +571,7 @@
     "variationGone": "більше немає в кошторисі",
     "counts": "Враховується",
     "countsNotAgreed": "ні, ще не узгоджено",
+    "notAgreedYet": "ще не узгоджено",
     "countsNoAmount": "ні, не вказано суму",
     "countsIn": "так, {{term}}",
     "countsFrom": "починаючи з: {{term}}, зараз готово {{percent}}",

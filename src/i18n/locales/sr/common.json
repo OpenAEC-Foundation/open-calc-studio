@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Прикажи или сакриј колоне количине, јединице мере и јединичне цене у овом извештају",
     "subtotalsOnly": "Само међузбирови",
     "subtotalsOnlyTooltip": "Сакрива појединачне јединичне цене и износе по редовима; количине и међузбирови по параграфима остају видљиви",
-    "progressAtContract": "На нивоу уговорене цене"
+    "progressAtContract": "На нивоу уговорене цене",
+    "supplier": "Добављач",
+    "allSuppliers": "Сви добављачи",
+    "supplierUnknown": "Непознат добављач",
+    "showPrices": "Прикажи цене"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -567,6 +571,7 @@
     "variationGone": "више није у предмеру",
     "counts": "Рачуна се",
     "countsNotAgreed": "не, још није договорено",
+    "notAgreedYet": "још није договорено",
     "countsNoAmount": "не, недостаје износ",
     "countsIn": "да, {{term}}",
     "countsFrom": "од: {{term}}, сада {{percent}} готово",

@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Onyesha au ficha safu wima za kiasi, kipimo na bei ya kipimo katika ripoti hii",
     "subtotalsOnly": "Jumla ndogo pekee",
     "subtotalsOnlyTooltip": "Ficha bei za kipimo na kiasi cha fedha kwa kila safu; viasi na jumla ndogo za kila fungu zitaendelea kuonekana",
-    "progressAtContract": "Katika kiwango cha jumla ya mkataba"
+    "progressAtContract": "Katika kiwango cha jumla ya mkataba",
+    "supplier": "Msambazaji",
+    "allSuppliers": "Wasambazaji wote",
+    "supplierUnknown": "Msambazaji hajulikani",
+    "showPrices": "Onyesha bei"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -567,6 +571,7 @@
     "variationGone": "haipo tena katika makadirio",
     "counts": "Inahesabiwa",
     "countsNotAgreed": "hapana, bado haijakubaliwa",
+    "notAgreedYet": "bado haijakubaliwa",
     "countsNoAmount": "hapana, kiasi hakipo",
     "countsIn": "katika {{term}}",
     "countsFrom": "kuanzia {{term}}, sasa {{percent}} imekamilika",

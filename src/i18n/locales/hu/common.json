@@ -196,7 +196,11 @@
     "quantitiesTooltip": "A mennyiség, mértékegység és egységár oszlopok megjelenítése vagy elrejtése ebben a jelentésben",
     "subtotalsOnly": "Csak részösszegek",
     "subtotalsOnlyTooltip": "Elrejti a soronkénti egységárakat és összegeket; a mennyiségek és a szakaszonkénti részösszegek láthatók maradnak",
-    "progressAtContract": "A vállalási ár szintjén"
+    "progressAtContract": "A vállalási ár szintjén",
+    "supplier": "Szállító",
+    "allSuppliers": "Minden szállító",
+    "supplierUnknown": "Ismeretlen szállító",
+    "showPrices": "Árak megjelenítése"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -567,6 +571,7 @@
     "variationGone": "már nincs a költségvetésben",
     "counts": "Számít",
     "countsNotAgreed": "nem, még nincs elfogadva",
+    "notAgreedYet": "még nincs elfogadva",
     "countsNoAmount": "nem, hiányzik az összeg",
     "countsIn": "igen, {{term}}",
     "countsFrom": "ettől: {{term}}, most {{percent}} kész",

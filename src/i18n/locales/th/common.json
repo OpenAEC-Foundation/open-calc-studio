@@ -196,7 +196,11 @@
     "quantitiesTooltip": "แสดงหรือซ่อนคอลัมน์ปริมาณ หน่วย และราคาต่อหน่วยในรายงานนี้",
     "subtotalsOnly": "แสดงเฉพาะยอดรวมย่อย",
     "subtotalsOnlyTooltip": "ซ่อนราคาต่อหน่วยและจำนวนเงินรายแถว ปริมาณและยอดรวมย่อยต่อตอนยังคงแสดงอยู่",
-    "progressAtContract": "ในระดับราคาค่าจ้างเหมา"
+    "progressAtContract": "ในระดับราคาค่าจ้างเหมา",
+    "supplier": "ผู้จำหน่าย",
+    "allSuppliers": "ผู้จำหน่ายทั้งหมด",
+    "supplierUnknown": "ไม่ทราบผู้จำหน่าย",
+    "showPrices": "แสดงราคา"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -567,6 +571,7 @@
     "variationGone": "ไม่อยู่ในประมาณการแล้ว",
     "counts": "นับรวม",
     "countsNotAgreed": "ไม่นับ ยังไม่ตกลง",
+    "notAgreedYet": "ยังไม่ตกลง",
     "countsNoAmount": "ไม่นับ ยังไม่มีจำนวนเงิน",
     "countsIn": "ใน{{term}}",
     "countsFrom": "ตั้งแต่{{term}} ขณะนี้เสร็จ {{percent}}",

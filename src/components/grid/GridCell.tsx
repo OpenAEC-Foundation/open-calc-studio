@@ -1,4 +1,3 @@
-import { droppedRows } from '@/services/execution/droppedRows';
 import { isDirectModel, priceAddsToRate, priceIsHourlyRate, regelHourlyRate, regelParts } from '@/services/calculation/regelParts';
 import React from 'react';
 import type { CellView } from './useCellView';
@@ -489,16 +488,17 @@ ${t('common:tooltip.priceAddsToRate')}`;
   // regels) — cursief + eigen kleur, zodat ze niet als dubbele invoer lezen.
   const isDerivedSum = (isBgr || isBwk) && (column.type === 'computed' || isPostHoursCell) && !isChapterFooter;
 
-  // Extra or omitted work (#46): the row of a variation order says so before its code, or before its name where the view has no codes of its own.
+  // Extra work with a row of its own (#46) says so before its code, or before its name where the view has no codes of its own. Dropped work has a line under it (OrderLineRows).
   const isOrderMark = column.key === (gridView === 'wpcalc' ? 'description' : 'code') && !isChapterFooter;
-  const order = useAppStore(s => (isOrderMark ? s.schedule.execution?.variations?.find(candidate => (candidate.chapterId ?? candidate.droppedId) === item.id) : undefined));
-  const isDropped = useAppStore(s => droppedRows(s.schedule.execution?.variations, s.items).has(item.id));
-  const orderText = order && `${t(order.droppedId ? 'common:execution.lessWork' : 'common:execution.moreWork')} ${t(order.approvedOn ? 'common:execution.orderAgreed' : 'common:execution.orderPending', { number: order.number })}`;
+  const order = useAppStore(s => (isOrderMark ? s.schedule.execution?.variations?.find(candidate => candidate.chapterId === item.id) : undefined));
+  /** Extra work the client did not agree to yet says so after its name. */
+  const isWaiting = useAppStore(s => isDescCol && !isChapterFooter && !!s.schedule.execution?.variations?.some(candidate => candidate.chapterId === item.id && !candidate.approvedOn));
+  const orderText = order && `${t('common:execution.moreWork')} ${t(order.approvedOn ? 'common:execution.orderAgreed' : 'common:execution.orderPending', { number: order.number })}`;
 
   return (
     <div
-      className={`grid-cell${isActive ? ' active' : ''}${isCellSelected ? ' cell-selected' : ''}${alignClass}${isChapterBold ? ' bold' : ''}${column.key === 'rowType' ? ' type-cell' : ''}${isWitregel && isDescCol ? ' witregel-desc' : ''}${editable ? ' editable-value' : ''}${isDescCol ? ' col-description' : ''}${isDerivedSum ? ' derived-sum' : ''}${isChangedCell ? ' changed-cell' : ''}${colWidth === 0 ? ' is-hidden' : ''}${isDropped ? ' is-dropped' : ''}`}
-      title={cellTooltip || (isDropped && isDescCol ? t('common:execution.variationDrops') : undefined)}
+      className={`grid-cell${isActive ? ' active' : ''}${isCellSelected ? ' cell-selected' : ''}${alignClass}${isChapterBold ? ' bold' : ''}${column.key === 'rowType' ? ' type-cell' : ''}${isWitregel && isDescCol ? ' witregel-desc' : ''}${editable ? ' editable-value' : ''}${isDescCol ? ' col-description' : ''}${isDerivedSum ? ' derived-sum' : ''}${isChangedCell ? ' changed-cell' : ''}${colWidth === 0 ? ' is-hidden' : ''}`}
+      title={cellTooltip || undefined}
       data-col={column.key}
       style={{
         width: colWidth,
@@ -536,7 +536,7 @@ ${t('common:tooltip.priceAddsToRate')}`;
         <button type="button" className="grid-extra-work" title={orderText} aria-label={orderText}
           onMouseDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()}
           onClick={event => { event.stopPropagation(); useAppStore.getState().setActiveContentTab('uitvoering'); }}>
-          <ExtraWorkIcon less={!!order.droppedId} />
+          <ExtraWorkIcon />
         </button>
       )}
       {showExcelIcon && (
@@ -587,6 +587,7 @@ ${t('common:tooltip.priceAddsToRate')}`;
       ) : (
         <span onMouseEnter={cellTooltip ? undefined : showCutOffText} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{getValue()}</span>
       )}
+      {isWaiting && <span className="grid-order-status">{t('common:execution.notAgreedYet')}</span>}
       {/* Btw-tarief-markering: klein label achter de omschrijving zodat
           zichtbaar is welke onderdelen laag/hoog belast zijn (rechtermuisknop
           → Btw-tarief). Kinderen zonder eigen markering erven van hun ouder. */}

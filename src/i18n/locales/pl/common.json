@@ -198,7 +198,11 @@
     "quantitiesTooltip": "Pokaż lub ukryj kolumny ilości, jednostki i ceny jednostkowej w tym raporcie",
     "subtotalsOnly": "Tylko sumy częściowe",
     "subtotalsOnlyTooltip": "Ukrywa pojedyncze ceny jednostkowe i kwoty w wierszach; ilości oraz sumy częściowe paragrafów pozostają widoczne",
-    "progressAtContract": "Na poziomie ceny ofertowej"
+    "progressAtContract": "Na poziomie ceny ofertowej",
+    "supplier": "Dostawca",
+    "allSuppliers": "Wszyscy dostawcy",
+    "supplierUnknown": "Dostawca nieznany",
+    "showPrices": "Pokaż ceny"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -569,6 +573,7 @@
     "variationGone": "nie ma już w kosztorysie",
     "counts": "Liczy się",
     "countsNotAgreed": "nie, jeszcze nieuzgodnione",
+    "notAgreedYet": "jeszcze nieuzgodnione",
     "countsNoAmount": "nie, brak kwoty",
     "countsIn": "tak, {{term}}",
     "countsFrom": "od: {{term}}, teraz wykonano {{percent}}",

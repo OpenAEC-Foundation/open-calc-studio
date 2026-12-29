@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Mostrar u ocultar las columnas de medición, unidad y precio unitario en este informe",
     "subtotalsOnly": "Solo subtotales",
     "subtotalsOnlyTooltip": "Oculta los precios unitarios e importes de cada línea; las mediciones y los subtotales por apartado siguen visibles",
-    "progressAtContract": "A nivel de presupuesto de contrata"
+    "progressAtContract": "A nivel de presupuesto de contrata",
+    "supplier": "Proveedor",
+    "allSuppliers": "Todos los proveedores",
+    "supplierUnknown": "Proveedor desconocido",
+    "showPrices": "Mostrar precios"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
@@ -567,6 +571,7 @@
     "variationGone": "ya no está en el presupuesto",
     "counts": "¿Cuenta?",
     "countsNotAgreed": "no, aún sin aprobar",
+    "notAgreedYet": "aún sin aprobar",
     "countsNoAmount": "no, falta el importe",
     "countsIn": "en {{term}}",
     "countsFrom": "desde {{term}}, ahora {{percent}} ejecutado",
