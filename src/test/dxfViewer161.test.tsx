@@ -133,11 +133,14 @@ it('keeps chosen shapes as a length that follows the unit, up to the linked row'
 
 it('counts all blocks of one kind, with a mark on each that can be edited', async () => {
   await open();
-  await act(async () => node.querySelector<HTMLButtonElement>('.dxf-layer-block button')!.click());
+  expect(node.querySelector('.dxf-layer-block')).toBeNull(); // only doors on the layer: one row is enough
+  await click('DOORS');
   await save(tr('pdf.marks.tool'));
   expect(measured()[0]).toMatchObject({ label: 'DOOR · Count 1', value: 2 });
   expect(measured()[0].points).toHaveLength(2);
   expect(node.querySelector('.pdf-ws-row-edit')).toBeTruthy();
+  // On to the row it is for, without looking for the link button first.
+  expect(document.body.textContent).toContain(tr('pdf.linkTitle'));
 });
 
 it('a hidden layer cannot be chosen, Escape lets go and a drag chooses nothing', async () => {

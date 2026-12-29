@@ -401,6 +401,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
     putMeasurement(id, { id, label, type, page, points: marks ? measured.map(shapeCentre) : [], mmPerPoint: type === 'count' ? null : scale!, value: shapesValue(measured, type, metersPerUnit ?? 1),
       origin: 'open-calc-studio', ...(marks ? {} : { shapeIds: measured.map(shape => shape.id) }) }, label);
     setSelected(new Set()); setError('');
+    setLinkingId(id); // on to the row it is for; closing that window keeps the measurement
   }
   function complete() {
     if (!source || tool === 'pan') return;

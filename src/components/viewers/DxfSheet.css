@@ -1,9 +1,8 @@
 /* The page of a DXF drawing (#161). It lies on the same white paper as a PDF page. */
 .dxf-sheet { display: block; }
-/* The surface has the colour of the paper and room on all sides, so the drawing can be put anywhere. */
-.dxf-surface { container-type: size; padding: 0; background: #fff; scrollbar-width: none; scrollbar-gutter: auto; }
+/* Room on all sides, so the drawing can be put anywhere. */
+.dxf-surface { container-type: size; padding: 0; scrollbar-width: none; scrollbar-gutter: auto; }
 .dxf-surface::-webkit-scrollbar { display: none; }
-.dxf-surface .pdf-ws-paper { box-shadow: none; background: none; }
 .dxf-room { width: max-content; padding: 90cqh 90cqw; touch-action: none; cursor: grab; }
 .dxf-room:active { cursor: grabbing; }
 .dxf-room--measuring, .dxf-room--measuring:active { cursor: crosshair; }
@@ -39,6 +38,7 @@
 .dxf-layers thead th:first-child { padding-inline-start: 10px; color: var(--theme-text); font-weight: 600; text-align: start; }
 .dxf-layers td { padding: 0 6px; height: 26px; text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .dxf-layers td:first-child { padding-inline: 10px 0; text-align: start; }
+.dxf-layers td:last-child, .dxf-layers thead th:last-child { padding-inline-end: 12px; }
 .dxf-layers input { display: block; margin: 0; }
 .dxf-layers tbody th { padding: 0; font-weight: 400; text-align: start; }
 .dxf-layers tbody button {

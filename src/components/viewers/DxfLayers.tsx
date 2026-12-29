@@ -40,7 +40,7 @@ export function DxfLayers({ layers, hidden, chosen, metersPerUnit, formatNumber,
     aria-pressed={!off && shapes.every(shape => chosen.has(shape.id))} onClick={e => onSelect?.(shapes, e.ctrlKey || e.metaKey || e.shiftKey)}>{text}</button>;
   return <div className="dxf-layers">
     <table>
-      <colgroup><col style={{ width: 30 }} /><col /><col style={{ width: 44 }} />{metersPerUnit && <><col style={{ width: 66 }} /><col style={{ width: 66 }} /></>}</colgroup>
+      <colgroup><col style={{ width: 30 }} /><col /><col style={{ width: 44 }} />{metersPerUnit && <><col style={{ width: 68 }} /><col style={{ width: 72 }} /></>}</colgroup>
       <thead><tr>
         <th scope="col" colSpan={2}>{uiText('dxf.layers', 'Layers')}</th>
         <th scope="col">{formatUnit(pdfLinkUnit('count'))}</th>
@@ -54,7 +54,8 @@ export function DxfLayers({ layers, hidden, chosen, metersPerUnit, formatNumber,
             <th scope="row">{name(layer, uiText('dxf.selectLayer', 'Select everything on this layer'), shapes, off)}</th>
             {numbers(shapes)}
           </tr>
-          {!off && blocks.map(([block, found]) => <tr key={block} className="dxf-layer-block">
+          {/* A block that is all there is on its layer would only repeat that row. */}
+          {!off && blocks.filter(([, found]) => found.length < shapes.length).map(([block, found]) => <tr key={block} className="dxf-layer-block">
             <td /><th scope="row">{name(block, uiText('dxf.selectBlock', 'Select all {{block}} blocks on this layer', { block }), found, off)}</th>
             {numbers(found)}
           </tr>)}
