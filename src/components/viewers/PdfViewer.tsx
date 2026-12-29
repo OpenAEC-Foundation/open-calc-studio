@@ -68,6 +68,8 @@ function Icon({ children, className }: { children: ReactNode; className?: string
 }
 const ICONS = {
   file: <><path d="M4 1.5h5l3 3v10H4z" /><path d="M9 1.5v3h3" /></>,
+  /** A floor plan with a door, for DXF drawings. */
+  plan: <><path d="M1.5 2.5h13v11h-13z" /><path d="M1.5 8h4M9.5 8h5M9.5 8v5.5" /><path d="M5.5 8V4a4 4 0 0 1 4 4" /></>,
   add: <path d="M8 3v10M3 8h10" />,
   import: <path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" />,
   calibrate: <><path d="M1.5 11 11 1.5l3.5 3.5L5 14.5z" /><path d="M4.5 8l1.5 1.5M7 5.5l1.5 1.5M9.5 3l1.5 1.5" /></>,
@@ -610,7 +612,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
     <div className="pdf-ws-sr-only" role="status">{readOnly ? '' : stepHint}</div>
     <div className="pdf-ws-toolbar">
       <span className="pdf-ws-source" title={source?.fileName}>
-        <Icon>{ICONS.file}</Icon>
+        <Icon>{isDxf ? ICONS.plan : ICONS.file}</Icon>
         <select aria-label={sourceLabel} value={source?.id ?? ''} onChange={readOnly ? event => {
           const state = useAppStore.getState();
           state.setSchedule({ pdfWorkspace: { ...(state.schedule.pdfWorkspace ?? EMPTY), activeSourceId: event.target.value } });
@@ -683,7 +685,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
         </div>}
         <div ref={stage} className="pdf-ws-scroll" tabIndex={-1}>
           {!source && <div className="pdf-ws-empty">
-            <Icon className="pdf-ws-empty-icon">{ICONS.file}</Icon>
+            <Icon className="pdf-ws-empty-icon">{isDxf ? ICONS.plan : ICONS.file}</Icon>
             <p>{isDxf ? uiText('dxf.start', 'Open a DXF drawing to measure lengths, areas and counts, or to take totals per layer.') : uiText("pdf.empty", "Add a PDF to measure or link saved measurements from Open PDF Studio.")}</p>
             {!readOnly && <button type="button" className="oa-button oa-button--primary" onClick={() => pdfInput.current?.click()} disabled={!documentId}>
               <Icon>{ICONS.add}</Icon>{addLabel}
