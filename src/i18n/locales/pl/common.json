@@ -823,7 +823,6 @@
       "saveAs": "Zapisz jako pomiar:",
       "select": "Zaznacz",
       "selectBlock": "Zaznacz wszystkie bloki {{block}} na tej warstwie",
-      "selectHint": "Kliknij warstwę lub blok na liście albo kształty na rysunku (Ctrl+klik dodaje). Przeciągnij, aby przesunąć, kółkiem przybliżaj.",
       "selectLayer": "Zaznacz wszystko na tej warstwie",
       "showLayer": "Pokaż warstwę {{layer}}",
       "skipped": "Pominięto {{count}} elementów bez długości lub pola (np. teksty i kreskowania).",
@@ -831,8 +830,8 @@
       "title": "Pomiary DXF",
       "tooComplex": "Ten rysunek ma zbyt wiele elementów, aby go tu otworzyć.",
       "tooLarge": "Ten rysunek ma ponad 20 MB.",
-      "unit": "Jednostka rysunku",
-      "unitNeeded": "Wybierz jednostkę rysunku, aby uzyskać metry.",
+      "unit": "Narysowano w",
+      "unitNeeded": "Wybierz jednostkę, w której wykonano rysunek, zwykle milimetry. Wtedy zobaczysz jego wielkość.",
       "unitUnknown": "Wybierz…",
       "unreadable": "Nie udało się odczytać pliku jako rysunku DXF.",
       "wrongType": "Wybierz plik DXF. Najpierw zapisz pliki DWG jako DXF w programie CAD."

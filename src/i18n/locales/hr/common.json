@@ -821,7 +821,6 @@
       "saveAs": "Spremi kao mjerenje:",
       "select": "Odaberi",
       "selectBlock": "Odaberi sve blokove {{block}} na ovom sloju",
-      "selectHint": "Kliknite sloj ili blok na popisu, ili oblike na crtežu (Ctrl+klik dodaje). Povucite za pomicanje, kotačić za zumiranje.",
       "selectLayer": "Odaberi sve na ovom sloju",
       "showLayer": "Prikaži sloj {{layer}}",
       "skipped": "Izostavljeno je {{count}} elemenata bez duljine ili površine (npr. tekst i šrafure).",
@@ -829,8 +828,8 @@
       "title": "DXF mjerenja",
       "tooComplex": "Crtež ima previše elemenata da bi se ovdje otvorio.",
       "tooLarge": "Crtež je veći od 20 MB.",
-      "unit": "Jedinica crteža",
-      "unitNeeded": "Odaberite jedinicu crteža da biste dobili metre.",
+      "unit": "Nacrtano u",
+      "unitNeeded": "Odaberite u kojoj je jedinici nacrtano, obično u milimetrima. Tada vidite veličinu.",
       "unitUnknown": "Odaberi…",
       "unreadable": "Datoteka se nije mogla pročitati kao DXF crtež.",
       "wrongType": "Odaberite DXF datoteku. DWG datoteke najprije spremite kao DXF u CAD programu."

@@ -821,7 +821,6 @@
       "saveAs": "Simpan sebagai pengukuran:",
       "select": "Pilih",
       "selectBlock": "Pilih semua blok {{block}} di layer ini",
-      "selectHint": "Klik layer atau blok di daftar, atau bentuk di gambar (Ctrl+klik menambah). Seret untuk menggeser, gulir untuk zoom.",
       "selectLayer": "Pilih semua di layer ini",
       "showLayer": "Tampilkan layer {{layer}}",
       "skipped": "{{count}} elemen tanpa panjang atau luas (teks, arsiran) dilewati.",
@@ -829,8 +828,8 @@
       "title": "Pengukuran DXF",
       "tooComplex": "Gambar ini terlalu banyak elemen untuk dibuka di sini.",
       "tooLarge": "Gambar ini lebih dari 20 MB.",
-      "unit": "Satuan gambar",
-      "unitNeeded": "Pilih satuan gambar untuk mendapatkan meter.",
+      "unit": "Digambar dalam",
+      "unitNeeded": "Pilih satuan gambar ini, biasanya milimeter. Lalu Anda melihat ukurannya.",
       "unitUnknown": "Pilih…",
       "unreadable": "File tidak dapat dibaca sebagai gambar DXF.",
       "wrongType": "Pilih file DXF. Simpan file DWG sebagai DXF di program CAD Anda terlebih dahulu."

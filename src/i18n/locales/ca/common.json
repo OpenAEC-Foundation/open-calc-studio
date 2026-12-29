@@ -821,7 +821,6 @@
       "saveAs": "Desa com a amidament:",
       "select": "Selecciona",
       "selectBlock": "Selecciona tots els blocs {{block}} d’aquesta capa",
-      "selectHint": "Feu clic en una capa o bloc de la llista, o en formes del plànol (Ctrl+clic afegeix). Arrossegueu per moure, roda per ampliar.",
       "selectLayer": "Selecciona-ho tot en aquesta capa",
       "showLayer": "Mostra la capa {{layer}}",
       "skipped": "S'han omès {{count}} elements sense longitud ni superfície (textos, trames).",
@@ -829,8 +828,8 @@
       "title": "Amidaments en DXF",
       "tooComplex": "Aquest plànol té massa elements per obrir-lo aquí.",
       "tooLarge": "Aquest plànol supera els 20 MB.",
-      "unit": "Unitat del plànol",
-      "unitNeeded": "Trieu la unitat del plànol per obtenir metres.",
+      "unit": "Dibuixat en",
+      "unitNeeded": "Trieu en quina unitat està dibuixat, normalment mil·límetres. Aleshores en veureu la mida.",
       "unitUnknown": "Trieu…",
       "unreadable": "No s'ha pogut llegir aquest fitxer com a plànol DXF.",
       "wrongType": "Trieu un fitxer DXF. Deseu primer els DWG com a DXF al vostre programa CAD."

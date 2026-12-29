@@ -821,7 +821,6 @@
       "saveAs": "Salva come misurazione:",
       "select": "Seleziona",
       "selectBlock": "Seleziona tutti i blocchi {{block}} su questo layer",
-      "selectHint": "Fai clic su un layer o blocco nell’elenco, o su forme nel disegno (Ctrl+clic aggiunge). Trascina per spostare, rotella per lo zoom.",
       "selectLayer": "Seleziona tutto su questo layer",
       "showLayer": "Mostra layer {{layer}}",
       "skipped": "{{count}} elementi senza lunghezza o area (testi, retini) sono stati esclusi.",
@@ -829,8 +828,8 @@
       "title": "Misurazioni DXF",
       "tooComplex": "Questo disegno ha troppi elementi per essere aperto qui.",
       "tooLarge": "Questo disegno supera i 20 MB.",
-      "unit": "Unità del disegno",
-      "unitNeeded": "Scegli l'unità del disegno per ottenere metri.",
+      "unit": "Disegnato in",
+      "unitNeeded": "Scegliete in quale unità è disegnato, di solito millimetri. Poi ne vedete la dimensione.",
       "unitUnknown": "Scegli…",
       "unreadable": "Impossibile leggere questo file come disegno DXF.",
       "wrongType": "Scegli un file DXF. Salva prima i file DWG come DXF nel tuo programma CAD."

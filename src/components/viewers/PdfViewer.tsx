@@ -26,6 +26,7 @@ import { RemoveDrawingDialog } from './RemoveDrawingDialog';
 import { drawCountMarks, isOnCountMark, removeCountMark } from './countMarks';
 import { nextRotation, pointFromRotatedPage, rotatedPageSize } from './pdfPageRotation';
 import { rectanglePoints, removeVertex, snapToVertex } from '@/services/measurement/polygonGeometry';
+import i18next from '@/i18n/config';
 import './PdfViewer.css';
 import './DxfSheet.css'; // after PdfViewer.css: it changes some of it for a DXF
 
@@ -42,7 +43,11 @@ const MM_PER_PDF_POINT = 25.4 / 72; // a PDF point is 1/72 inch on paper
 const viewRotations = new Map<string, PdfPageRotation>();
 /** Layers of a DXF drawing that are switched off, per document and drawing; a view setting too. */
 const hiddenLayers = new Map<string, ReadonlySet<string>>();
-const DXF_UNITS = [{ meters: .001, label: 'mm' }, { meters: .01, label: 'cm' }, { meters: 1, label: 'm' }, { meters: .0254, label: 'inch' }, { meters: .3048, label: 'ft' }];
+const DXF_UNITS = [{ meters: .001, unit: 'millimeter' }, { meters: .01, unit: 'centimeter' }, { meters: 1, unit: 'meter' }, { meters: .0254, unit: 'inch' }, { meters: .3048, unit: 'foot' }];
+/** "millimeter" in the language of the app, in full: not everybody reads "mm" as a unit. */
+function unitName(unit: string) {
+  try { return new Intl.NumberFormat(i18next.language, { style: 'unit', unit, unitDisplay: 'long' }).formatToParts(1).filter(part => part.type === 'unit').map(part => part.value).join(' ').trim() || unit; } catch { return unit; }
+}
 /** A click this close (screen pixels) to a line of a DXF drawing selects it. */
 const SELECT_PIXELS = 6;
 /** Further than this (screen pixels) a press is a drag. */
@@ -588,7 +593,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
     const timer = setTimeout(() => setLeftOut(null), 10_000);
     return () => clearTimeout(timer);
   }, [leftOut]);
-  const dxfHint = scale ? uiText('dxf.selectHint', 'Click a layer or block in the list, or click shapes in the drawing (Ctrl+click adds). Drag to pan, scroll to zoom.') : uiText('dxf.unitNeeded', 'Choose the drawing unit to get metres.');
+  const dxfHint = scale ? '' : uiText('dxf.unitNeeded', 'Choose the unit it was drawn in, usually millimetres. Then you see its size.');
   const stepHint = !source
     ? isDxf ? uiText('dxf.start', 'Open a DXF drawing to measure lengths, areas and counts, or to take totals per layer.') : uiText("pdf.start", "Start by adding a PDF drawing.")
     : !opened
@@ -665,13 +670,13 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
         {/* Drawing scale as an estimator reads it (1:50); the exact factor stays in the tooltip.
             A PDF point is 1/72 inch on paper, so the ratio holds for a drawing printed at true size. */}
         {frame ? <label className="dxf-unit">
-          <span className="pdf-ws-label">{uiText('dxf.unit', 'Drawing unit')}</span>
-          <select aria-label={uiText('dxf.unit', 'Drawing unit')} title={uiText('dxf.unit', 'Drawing unit')} disabled={!plan} value={knownUnit?.meters ?? (metersPerUnit ? 'own' : '')}
+          <span className="pdf-ws-label">{uiText('dxf.unit', 'Drawn in')}</span>
+          <select aria-label={uiText('dxf.unit', 'Drawn in')} title={uiText('dxf.unit', 'Drawn in')} disabled={!plan} value={knownUnit?.meters ?? (metersPerUnit ? 'own' : '')}
             className={metersPerUnit ? undefined : 'dxf-unit-missing'}
             onChange={e => { if (e.target.value === 'calibrate') { startCalibration(); return; } const meters = Number(e.target.value); if (meters > 0) { setError(''); changeSource(s => calibratePage(s, 1, mmPerPointFor(frame, meters))); } }}>
             {!metersPerUnit && <option value="">{uiText('dxf.unitUnknown', 'Choose…')}</option>}
             {metersPerUnit && !knownUnit && <option value="own">{`1 = ${formatNumber(metersPerUnit, 5)} m`}</option>}
-            {DXF_UNITS.map(unit => <option key={unit.label} value={unit.meters}>{`1 = 1 ${unit.label}`}</option>)}
+            {DXF_UNITS.map(unit => <option key={unit.unit} value={unit.meters}>{unitName(unit.unit)}</option>)}
             {/* Rarely needed: a drawing that was not made at its real size. */}
             <option value="calibrate">{`${uiText("pdf.calibrate", "Calibrate")}…`}</option>
           </select>

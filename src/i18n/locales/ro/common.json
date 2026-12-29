@@ -822,7 +822,6 @@
       "saveAs": "Salvează ca măsurătoare:",
       "select": "Selectează",
       "selectBlock": "Selectează toate blocurile {{block}} de pe acest strat",
-      "selectHint": "Faceți clic pe un strat sau bloc din listă sau pe forme din desen (Ctrl+clic adaugă). Trageți pentru deplasare, rotița pentru zoom.",
       "selectLayer": "Selectează tot de pe acest strat",
       "showLayer": "Arată stratul {{layer}}",
       "skipped": "{{count}} elemente fără lungime sau suprafață (texte, hașuri) au fost omise.",
@@ -830,8 +829,8 @@
       "title": "Măsurători DXF",
       "tooComplex": "Acest desen are prea multe elemente pentru a fi deschis aici.",
       "tooLarge": "Acest desen depășește 20 MB.",
-      "unit": "Unitatea desenului",
-      "unitNeeded": "Alegeți unitatea desenului pentru a obține metri.",
+      "unit": "Desenat în",
+      "unitNeeded": "Alegeți unitatea în care este desenat, de obicei milimetri. Apoi vedeți dimensiunea.",
       "unitUnknown": "Alegeți…",
       "unreadable": "Fișierul nu a putut fi citit ca desen DXF.",
       "wrongType": "Alegeți un fișier DXF. Salvați mai întâi fișierele DWG ca DXF în programul CAD."

@@ -821,7 +821,6 @@
       "saveAs": "Tallenna mittauksena:",
       "select": "Valitse",
       "selectBlock": "Valitse kaikki lohkot {{block}} tältä tasolta",
-      "selectHint": "Napsauta tasoa tai lohkoa luettelossa tai muotoja piirustuksessa (Ctrl+napsautus lisää). Vedä siirtääksesi, rullaa zoomataksesi.",
       "selectLayer": "Valitse kaikki tältä tasolta",
       "showLayer": "Näytä taso {{layer}}",
       "skipped": "{{count}} elementtiä ilman pituutta tai pinta-alaa (esim. tekstit ja rasterit) jätettiin pois.",
@@ -829,8 +828,8 @@
       "title": "DXF-mittaukset",
       "tooComplex": "Piirustuksessa on liikaa elementtejä avattavaksi täällä.",
       "tooLarge": "Piirustus on yli 20 Mt.",
-      "unit": "Piirustuksen yksikkö",
-      "unitNeeded": "Valitse piirustuksen yksikkö saadaksesi metrit.",
+      "unit": "Piirretty yksikössä",
+      "unitNeeded": "Valitse yksikkö, jossa on piirretty, yleensä millimetri. Sitten näet koon.",
       "unitUnknown": "Valitse…",
       "unreadable": "Tiedostoa ei voitu lukea DXF-piirustuksena.",
       "wrongType": "Valitse DXF-tiedosto. Tallenna DWG-tiedostot ensin DXF-muotoon CAD-ohjelmassa."

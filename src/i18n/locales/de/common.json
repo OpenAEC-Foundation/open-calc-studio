@@ -1064,7 +1064,6 @@
       "saveAs": "Als Messung speichern:",
       "select": "Auswählen",
       "selectBlock": "Alle Blöcke {{block}} auf diesem Layer auswählen",
-      "selectHint": "Layer oder Block in der Liste anklicken oder Formen in der Zeichnung (Strg+Klick ergänzt). Ziehen zum Verschieben, Rad zum Zoomen.",
       "selectLayer": "Alles auf diesem Layer auswählen",
       "showLayer": "Layer {{layer}} zeigen",
       "skipped": "{{count}} Elemente ohne Länge oder Fläche (z. B. Text und Schraffuren) wurden ausgelassen.",
@@ -1072,8 +1071,8 @@
       "title": "DXF-Messungen",
       "tooComplex": "Diese Zeichnung hat zu viele Elemente, um sie hier zu öffnen.",
       "tooLarge": "Diese Zeichnung ist größer als 20 MB.",
-      "unit": "Zeichnungseinheit",
-      "unitNeeded": "Wählen Sie die Zeichnungseinheit, um Meter zu erhalten.",
+      "unit": "Gezeichnet in",
+      "unitNeeded": "Wählen Sie, in welcher Einheit gezeichnet wurde, meist Millimeter. Dann sehen Sie die Größe.",
       "unitUnknown": "Wählen…",
       "unreadable": "Diese Datei konnte nicht als DXF-Zeichnung gelesen werden.",
       "wrongType": "Wählen Sie eine DXF-Datei. DWG-Dateien zuerst im CAD-Programm als DXF speichern."

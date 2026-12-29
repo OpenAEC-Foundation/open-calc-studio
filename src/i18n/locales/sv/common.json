@@ -821,7 +821,6 @@
       "saveAs": "Spara som mätning:",
       "select": "Välj",
       "selectBlock": "Välj alla block {{block}} på detta lager",
-      "selectHint": "Klicka ett lager eller block i listan, eller former i ritningen (Ctrl+klick lägger till). Dra för att panorera, scrolla för att zooma.",
       "selectLayer": "Välj allt på detta lager",
       "showLayer": "Visa lager {{layer}}",
       "skipped": "{{count}} element utan längd eller area (t.ex. text och skraffering) utelämnades.",
@@ -829,8 +828,8 @@
       "title": "DXF-mätningar",
       "tooComplex": "Ritningen har för många element för att öppnas här.",
       "tooLarge": "Ritningen är större än 20 MB.",
-      "unit": "Ritningsenhet",
-      "unitNeeded": "Välj ritningsenheten för att få meter.",
+      "unit": "Ritad i",
+      "unitNeeded": "Välj vilken enhet den är ritad i, oftast millimeter. Då ser du storleken.",
       "unitUnknown": "Välj…",
       "unreadable": "Filen kunde inte läsas som DXF-ritning.",
       "wrongType": "Välj en DXF-fil. Spara först DWG-filer som DXF i ditt CAD-program."

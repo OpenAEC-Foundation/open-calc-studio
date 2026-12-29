@@ -821,7 +821,6 @@
       "saveAs": "保存为测量：",
       "select": "选择",
       "selectBlock": "选择此图层上的所有块 {{block}}",
-      "selectHint": "点击列表中的图层或块，或图纸中的图形（Ctrl+点击可添加）。拖动平移，滚轮缩放。",
       "selectLayer": "选择此图层上的全部内容",
       "showLayer": "显示图层 {{layer}}",
       "skipped": "已忽略 {{count}} 个没有长度或面积的元素（如文字和填充）。",
@@ -829,8 +828,8 @@
       "title": "DXF 测量",
       "tooComplex": "此图纸元素过多，无法在此打开。",
       "tooLarge": "此图纸超过 20 MB。",
-      "unit": "图纸单位",
-      "unitNeeded": "请选择图纸单位以得到米。",
+      "unit": "绘图单位",
+      "unitNeeded": "请选择绘图所用的单位，通常为毫米。随后会显示图纸的大小。",
       "unitUnknown": "选择…",
       "unreadable": "无法将此文件读取为 DXF 图纸。",
       "wrongType": "请选择 DXF 文件。请先在 CAD 程序中将 DWG 另存为 DXF。"

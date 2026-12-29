@@ -821,7 +821,6 @@
       "saveAs": "Lưu thành phép đo:",
       "select": "Chọn",
       "selectBlock": "Chọn tất cả khối {{block}} trên lớp này",
-      "selectHint": "Nhấp một lớp hoặc khối trong danh sách, hoặc hình trên bản vẽ (Ctrl+nhấp để thêm). Kéo để di chuyển, cuộn để phóng to.",
       "selectLayer": "Chọn mọi thứ trên lớp này",
       "showLayer": "Hiện lớp {{layer}}",
       "skipped": "Đã bỏ qua {{count}} phần tử không có chiều dài hoặc diện tích (chữ, mẫu tô).",
@@ -829,8 +828,8 @@
       "title": "Phép đo DXF",
       "tooComplex": "Bản vẽ có quá nhiều phần tử để mở ở đây.",
       "tooLarge": "Bản vẽ lớn hơn 20 MB.",
-      "unit": "Đơn vị bản vẽ",
-      "unitNeeded": "Chọn đơn vị bản vẽ để có mét.",
+      "unit": "Được vẽ theo",
+      "unitNeeded": "Chọn đơn vị dùng để vẽ, thường là milimét. Sau đó bạn sẽ thấy kích thước.",
       "unitUnknown": "Chọn…",
       "unreadable": "Không đọc được tệp dưới dạng bản vẽ DXF.",
       "wrongType": "Chọn tệp DXF. Hãy lưu tệp DWG thành DXF trong phần mềm CAD trước."

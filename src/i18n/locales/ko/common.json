@@ -821,7 +821,6 @@
       "saveAs": "측정으로 저장:",
       "select": "선택",
       "selectBlock": "이 레이어의 블록 {{block}} 모두 선택",
-      "selectHint": "목록의 레이어나 블록, 또는 도면의 도형을 클릭하세요(Ctrl+클릭으로 추가). 끌어서 이동, 휠로 확대/축소.",
       "selectLayer": "이 레이어 모두 선택",
       "showLayer": "레이어 {{layer}} 표시",
       "skipped": "길이나 면적이 없는 요소 {{count}}개(문자, 해치 등)는 제외되었습니다.",
@@ -829,8 +828,8 @@
       "title": "DXF 측정",
       "tooComplex": "이 도면은 요소가 너무 많아 여기서 열 수 없습니다.",
       "tooLarge": "이 도면은 20MB를 넘습니다.",
-      "unit": "도면 단위",
-      "unitNeeded": "미터로 보려면 도면 단위를 선택하세요.",
+      "unit": "작도 단위",
+      "unitNeeded": "도면을 그린 단위를 선택하세요(보통 밀리미터). 그러면 크기가 표시됩니다.",
       "unitUnknown": "선택…",
       "unreadable": "이 파일을 DXF 도면으로 읽을 수 없습니다.",
       "wrongType": "DXF 파일을 선택하세요. DWG 파일은 먼저 CAD 프로그램에서 DXF로 저장하세요."

@@ -821,7 +821,6 @@
       "saveAs": "Bewaar als meting:",
       "select": "Selecteren",
       "selectBlock": "Alle blokken {{block}} op deze laag selecteren",
-      "selectHint": "Klik een laag of blok in de lijst, of klik vormen in de tekening aan (Ctrl+klik voegt toe). Sleep om te schuiven, scroll om te zoomen.",
       "selectLayer": "Alles op deze laag selecteren",
       "showLayer": "Laag {{layer}} tonen",
       "skipped": "{{count}} elementen zonder lengte of oppervlak (zoals tekst en arceringen) zijn weggelaten.",
@@ -829,8 +828,8 @@
       "title": "DXF-metingen",
       "tooComplex": "Deze tekening heeft te veel elementen om hier te openen.",
       "tooLarge": "Deze tekening is groter dan 20 MB.",
-      "unit": "Tekeningeenheid",
-      "unitNeeded": "Kies de tekeningeenheid om meters te krijgen.",
+      "unit": "Getekend in",
+      "unitNeeded": "Kies waarin er getekend is, meestal millimeter. Daarna zie je hoe groot de tekening is.",
       "unitUnknown": "Kies…",
       "unreadable": "Dit bestand kon niet als DXF-tekening worden gelezen.",
       "wrongType": "Kies een DXF-bestand. Sla DWG-bestanden eerst op als DXF in je CAD-programma."

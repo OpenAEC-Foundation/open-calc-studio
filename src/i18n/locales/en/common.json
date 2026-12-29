@@ -848,7 +848,6 @@
       "saveAs": "Save as measurement:",
       "select": "Select",
       "selectBlock": "Select all {{block}} blocks on this layer",
-      "selectHint": "Click a layer or block in the list, or click shapes in the drawing (Ctrl+click adds). Drag to pan, scroll to zoom.",
       "selectLayer": "Select everything on this layer",
       "showLayer": "Show layer {{layer}}",
       "skipped": "{{count}} elements without length or area (such as text and hatches) were left out.",
@@ -856,8 +855,8 @@
       "title": "DXF measurements",
       "tooComplex": "This drawing has too many elements to open here.",
       "tooLarge": "This drawing is larger than 20 MB.",
-      "unit": "Drawing unit",
-      "unitNeeded": "Choose the drawing unit to get metres.",
+      "unit": "Drawn in",
+      "unitNeeded": "Choose the unit it was drawn in, usually millimetres. Then you see its size.",
       "unitUnknown": "Choose…",
       "unreadable": "This file could not be read as a DXF drawing.",
       "wrongType": "Choose a DXF file. DWG files must first be saved as DXF in your CAD program."

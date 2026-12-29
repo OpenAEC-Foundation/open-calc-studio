@@ -1382,7 +1382,7 @@ Use **Count** for doors, sockets or piles. Click them one by one; each click pla
 
 Open **DXF drawings** under **Drawings & data**. Everything works as on a PDF: **Count**, **Length** and **Area**, the list of measurements, editing points and linking. The drawing is stored inside the estimate too. Save a DWG as DXF in your CAD program first; a DXF can be at most 20 MB.
 
-- A DXF knows its own sizes, so you usually do not calibrate: only check that the **Drawing unit** in the bar is right, or choose it. Next to it is the size of the whole drawing; when that size is right, so is the unit. If the drawing was not made at its real size, choose **Calibrate…** at the end of that list.
+- A DXF knows its own sizes, so you usually do not calibrate: only check that the size of the whole drawing in the bar is right. If it is not, choose another unit at **Drawn in**, usually millimetres. If the drawing was not made at its real size, choose **Calibrate…** at the end of that list.
 - With **Select** you click shapes in the drawing, or a whole layer or all blocks of one kind in the list on the right. `Ctrl`+click adds. Under the drawing you save the selection as a measurement: the count, the length or the area. Then you choose the row it belongs to; **Cancel** keeps only the measurement.
 - The check box in front of a layer switches that layer off.
 - The drawing lies free on the screen: zoom with the scroll wheel and drag it where you want. **Show whole drawing** puts it back in the middle.

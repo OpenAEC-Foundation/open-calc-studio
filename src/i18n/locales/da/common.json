@@ -821,7 +821,6 @@
       "saveAs": "Gem som måling:",
       "select": "Vælg",
       "selectBlock": "Vælg alle blokke {{block}} på dette lag",
-      "selectHint": "Klik et lag eller en blok i listen, eller former i tegningen (Ctrl+klik tilføjer). Træk for at panorere, rul for at zoome.",
       "selectLayer": "Vælg alt på dette lag",
       "showLayer": "Vis lag {{layer}}",
       "skipped": "{{count}} elementer uden længde eller areal (fx tekst og skravering) blev udeladt.",
@@ -829,8 +828,8 @@
       "title": "DXF-målinger",
       "tooComplex": "Tegningen har for mange elementer til at blive åbnet her.",
       "tooLarge": "Tegningen er større end 20 MB.",
-      "unit": "Tegningsenhed",
-      "unitNeeded": "Vælg tegningsenheden for at få meter.",
+      "unit": "Tegnet i",
+      "unitNeeded": "Vælg, hvilken enhed der er tegnet i, som regel millimeter. Så ser du størrelsen.",
       "unitUnknown": "Vælg…",
       "unreadable": "Filen kunne ikke læses som DXF-tegning.",
       "wrongType": "Vælg en DXF-fil. Gem først DWG-filer som DXF i dit CAD-program."

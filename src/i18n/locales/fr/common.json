@@ -821,7 +821,6 @@
       "saveAs": "Enregistrer comme mesure :",
       "select": "Sélectionner",
       "selectBlock": "Sélectionner tous les blocs {{block}} de ce calque",
-      "selectHint": "Cliquez un calque ou un bloc dans la liste, ou des formes sur le plan (Ctrl+clic ajoute). Glissez pour déplacer, molette pour zoomer.",
       "selectLayer": "Tout sélectionner sur ce calque",
       "showLayer": "Afficher le calque {{layer}}",
       "skipped": "{{count}} éléments sans longueur ni surface (textes, hachures) ont été ignorés.",
@@ -829,8 +828,8 @@
       "title": "Mesures DXF",
       "tooComplex": "Ce plan contient trop d’éléments pour être ouvert ici.",
       "tooLarge": "Ce plan dépasse 20 Mo.",
-      "unit": "Unité du plan",
-      "unitNeeded": "Choisissez l'unité du plan pour obtenir des mètres.",
+      "unit": "Dessiné en",
+      "unitNeeded": "Choisissez l’unité du dessin, le plus souvent le millimètre. Vous voyez alors sa taille.",
       "unitUnknown": "Choisir…",
       "unreadable": "Ce fichier n'a pas pu être lu comme plan DXF.",
       "wrongType": "Choisissez un fichier DXF. Enregistrez d'abord les DWG en DXF dans votre logiciel CAO."

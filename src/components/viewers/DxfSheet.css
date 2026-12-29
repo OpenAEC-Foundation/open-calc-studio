@@ -3,6 +3,7 @@
 /* Room on all sides, so the drawing can be put anywhere. */
 .dxf-surface { container-type: size; padding: 0; scrollbar-width: none; scrollbar-gutter: auto; }
 .dxf-surface::-webkit-scrollbar { display: none; }
+.pdf-ws-stage:has(.dxf-surface) .pdf-ws-hint { position: absolute; z-index: 2; inset-inline: 0; inset-block-end: 0; } /* comes and goes without moving the drawing */
 .dxf-room { width: max-content; padding: 90cqh 90cqw; touch-action: none; cursor: grab; }
 .dxf-room:active { cursor: grabbing; }
 .dxf-room--measuring, .dxf-room--measuring:active { cursor: crosshair; }

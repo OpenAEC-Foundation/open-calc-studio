@@ -922,7 +922,6 @@
       "saveAs": "Guardar como medición:",
       "select": "Seleccionar",
       "selectBlock": "Seleccionar todos los bloques {{block}} de esta capa",
-      "selectHint": "Haga clic en una capa o bloque de la lista, o en formas del plano (Ctrl+clic añade). Arrastre para desplazar, use la rueda para ampliar.",
       "selectLayer": "Seleccionar todo en esta capa",
       "showLayer": "Mostrar capa {{layer}}",
       "skipped": "Se omitieron {{count}} elementos sin longitud ni área (como textos y sombreados).",
@@ -930,8 +929,8 @@
       "title": "Mediciones en DXF",
       "tooComplex": "Este plano tiene demasiados elementos para abrirlo aquí.",
       "tooLarge": "Este plano supera los 20 MB.",
-      "unit": "Unidad del plano",
-      "unitNeeded": "Elija la unidad del plano para obtener metros.",
+      "unit": "Dibujado en",
+      "unitNeeded": "Elija en qué unidad está dibujado, normalmente milímetros. Entonces verá el tamaño.",
       "unitUnknown": "Elegir…",
       "unreadable": "Este archivo no se pudo leer como plano DXF.",
       "wrongType": "Elija un archivo DXF. Guarde antes los archivos DWG como DXF en su programa CAD."

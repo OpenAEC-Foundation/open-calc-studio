@@ -821,7 +821,6 @@
       "saveAs": "Mentés mérésként:",
       "select": "Kijelölés",
       "selectBlock": "Minden {{block}} blokk kijelölése ezen a rétegen",
-      "selectHint": "Kattintson egy rétegre vagy blokkra a listában, vagy alakzatokra a rajzon (Ctrl+kattintás hozzáad). Húzással mozgat, görgővel nagyít.",
       "selectLayer": "Minden kijelölése ezen a rétegen",
       "showLayer": "{{layer}} réteg megjelenítése",
       "skipped": "{{count}} hossz vagy terület nélküli elem (szöveg, sraffozás) kimaradt.",
@@ -829,8 +828,8 @@
       "title": "DXF-mérések",
       "tooComplex": "A rajzban túl sok elem van ahhoz, hogy itt megnyíljon.",
       "tooLarge": "A rajz nagyobb 20 MB-nál.",
-      "unit": "Rajzegység",
-      "unitNeeded": "Válassza ki a rajzegységet, hogy métert kapjon.",
+      "unit": "Rajzolás egysége",
+      "unitNeeded": "Válassza ki, milyen egységben készült a rajz, általában milliméterben. Ezután látja a méretét.",
       "unitUnknown": "Válasszon…",
       "unreadable": "A fájl nem olvasható DXF-rajzként.",
       "wrongType": "Válasszon DXF-fájlt. A DWG-fájlokat előbb mentse DXF-ként a CAD-programban."

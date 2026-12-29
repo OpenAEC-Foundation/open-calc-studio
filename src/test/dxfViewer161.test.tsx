@@ -79,6 +79,8 @@ it('opens a drawing into the estimate, with the unit of the file as its scale', 
   expect(node.querySelector<HTMLSelectElement>(`select[aria-label="${tr('dxf.unit')}"]`)!.value).toBe('0.001');
   expect(node.querySelector('.pdf-ws-segmented')?.textContent).toBe(['dxf.select', 'pdf.marks.tool', 'pdf.length', 'pdf.area'].map(tr).join(''));
   expect([...node.querySelectorAll('.dxf-layers tbody tr')].find(tr => tr.textContent!.includes('WALLS'))!.textContent).toBe('WALLS27.00');
+  expect([...node.querySelectorAll<HTMLOptionElement>('.dxf-unit option')].map(option => option.text)).toEqual(['millimeter', 'centimeter', 'meter', 'inch', 'foot', 'Calibrate…']);
+  expect(node.querySelector('.pdf-ws-hint')).toBeNull(); // nothing to do yet, so no bar
   expect(node.querySelector('.dxf-size')!.textContent).toBe('3.10 × 4.10 m');
   expect([...node.querySelectorAll('button')].some(b => b.getAttribute('aria-label') === tr('pdf.calibrate'))).toBe(false);
   // What was left out is said once, and can be closed.

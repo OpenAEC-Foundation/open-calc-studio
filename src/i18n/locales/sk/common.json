@@ -823,7 +823,6 @@
       "saveAs": "Uložiť ako meranie:",
       "select": "Vybrať",
       "selectBlock": "Vybrať všetky bloky {{block}} v tejto vrstve",
-      "selectHint": "Kliknite na vrstvu alebo blok v zozname, alebo na tvary vo výkrese (Ctrl+klik pridá). Ťahaním posuniete, kolieskom priblížite.",
       "selectLayer": "Vybrať všetko v tejto vrstve",
       "showLayer": "Zobraziť vrstvu {{layer}}",
       "skipped": "Vynechaných {{count}} prvkov bez dĺžky či plochy (napr. texty a šrafy).",
@@ -831,8 +830,8 @@
       "title": "Merania DXF",
       "tooComplex": "Výkres má príliš veľa prvkov na otvorenie tu.",
       "tooLarge": "Výkres je väčší ako 20 MB.",
-      "unit": "Jednotka výkresu",
-      "unitNeeded": "Zvoľte jednotku výkresu, aby ste dostali metre.",
+      "unit": "Nakreslené v",
+      "unitNeeded": "Vyberte jednotku, v ktorej je výkres nakreslený, zvyčajne milimetre. Potom uvidíte jeho veľkosť.",
       "unitUnknown": "Zvoliť…",
       "unreadable": "Súbor sa nepodarilo prečítať ako výkres DXF.",
       "wrongType": "Zvoľte súbor DXF. Súbory DWG najprv uložte ako DXF v programe CAD."

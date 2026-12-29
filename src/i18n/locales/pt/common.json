@@ -821,7 +821,6 @@
       "saveAs": "Guardar como medição:",
       "select": "Selecionar",
       "selectBlock": "Selecionar todos os blocos {{block}} nesta camada",
-      "selectHint": "Clique numa camada ou bloco da lista, ou em formas do desenho (Ctrl+clique adiciona). Arraste para mover, roda para zoom.",
       "selectLayer": "Selecionar tudo nesta camada",
       "showLayer": "Mostrar camada {{layer}}",
       "skipped": "{{count}} elementos sem comprimento ou área (textos, tramas) foram omitidos.",
@@ -829,8 +828,8 @@
       "title": "Medições em DXF",
       "tooComplex": "Este desenho tem demasiados elementos para abrir aqui.",
       "tooLarge": "Este desenho tem mais de 20 MB.",
-      "unit": "Unidade do desenho",
-      "unitNeeded": "Escolha a unidade do desenho para obter metros.",
+      "unit": "Desenhado em",
+      "unitNeeded": "Escolha em que unidade foi desenhado, normalmente milímetros. Depois vê o tamanho.",
       "unitUnknown": "Escolher…",
       "unreadable": "Não foi possível ler este ficheiro como desenho DXF.",
       "wrongType": "Escolha um ficheiro DXF. Guarde primeiro os DWG como DXF no seu programa CAD."
