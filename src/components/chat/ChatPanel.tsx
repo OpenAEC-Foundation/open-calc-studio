@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next';
 import i18next from 'i18next';
 import { buildAssistantSystemPrompt } from '@/services/assistant/promptLanguage';
+import { localStore } from '@/utils/browserStorage';
 import { useAppStore } from '@/state/appStore';
 import { buildBudgetContext, ACTIE_PROTOCOL, hasUnclosedActionBlock, parseActies, parseLocalBudgetCommand, validateActies } from '@/services/assistant/assistantActions';
 import { stageAssistantProposal, summarizeAssistantProposal, applyAssistantProposal, discardAssistantProposal, canUndoAssistantProposal, undoAssistantProposal } from '@/services/assistant/assistantProposal';
@@ -97,6 +98,9 @@ function describeAiError(err: unknown): string {
   return i18next.t('chat.errGeneric', { statusSuffix: status ? ` (${status})` : '', detail });
 }
 
+/** The tip about connecting a model was closed on this computer; it stays away. */
+const MODEL_TIP_KEY = 'ocs-model-tip-closed';
+
 export function ChatPanel({ embedded = false }: { embedded?: boolean }) {
   const { t, i18n } = useTranslation();
   const [input, setInput] = useState('');
@@ -128,7 +132,7 @@ export function ChatPanel({ embedded = false }: { embedded?: boolean }) {
   // en de voorbeeldregel alleen als de lokale grammatica hem in deze taal begrijpt.
   const canConnectModel = ownModelAvailable();
   const savedModel = useAppStore(s => s.settings.aiModel);
-  const modelTipClosed = useAppStore(s => s.settings.modelTipClosed === true);
+  const [modelTipClosed, setModelTipClosed] = useState(() => localStore.getItem(MODEL_TIP_KEY) === '1');
   const own = useMemo(() => (canConnectModel ? usableOwnModel(savedModel) : null), [canConnectModel, savedModel]);
   const accountAi = allowsExternalServices() && OPENAEC_ENABLED && !!accountsUser;
   const aiAvailable = !!own || accountAi;
@@ -332,7 +336,7 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
       {(own || (!accountAi && !modelTipClosed)) && <div className="chat-model-note">
         <span>{own ? ownModelPrivacy(own) : t(canConnectModel ? 'settings:aiModel.noModel' : 'settings:aiModel.desktopOnly')}
         {canConnectModel && <>{' '}<button type="button" onClick={() => requestPreferences('aiModel')}>{t('settings:aiModel.open')}</button></>}</span>
-        {!own && <button type="button" className="chat-model-note-close" onClick={() => useAppStore.getState().updateSettings({ modelTipClosed: true })} title={t('close')} aria-label={t('close')}><span aria-hidden="true">✕</span></button>}
+        {!own && <button type="button" className="chat-model-note-close" onClick={() => { localStore.setItem(MODEL_TIP_KEY, '1'); setModelTipClosed(true); }} title={t('close')} aria-label={t('close')}><span aria-hidden="true">✕</span></button>}
       </div>}
       <div className="chat-input-area">
         <textarea

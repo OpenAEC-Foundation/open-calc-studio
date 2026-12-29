@@ -25,10 +25,10 @@ export interface AppSettings {
   /**
    * The built-in extension Prompt & Estimate (#307): the assistant and everything that
    * belongs to it. Off by default; while it is off nothing of it shows in the app.
+   * The person switches it on, not another program.
+   * @internal
    */
   assistantEnabled: boolean;
-  /** The tip in the assistant about connecting an AI model was closed with its ×; it stays away. */
-  modelTipClosed?: boolean;
   /** De ronde chatknop rechtsonder, standaard uit. Uit = alleen nog via de werkplek "Prompt & Begroot". */
   showChatBubble: boolean;
   recentFiles: string[];

@@ -41,6 +41,7 @@ beforeEach(async () => {
 });
 afterEach(async () => {
   await act(async () => root.unmount()); node.remove();
+  localStore.removeItem('ocs-model-tip-closed');
   delete desktop.__TAURI_INTERNALS__;
 });
 
@@ -68,8 +69,10 @@ describe('the assistant with an AI model of your own', () => {
   it('the tip about connecting a model closes for good; the line on who gets the estimate does not close', async () => {
     await openChat();
     await click('.chat-model-note-close');
+    await act(async () => root.unmount());
+    root = createRoot(node);
+    await openChat();
     expect(document.querySelector('.chat-model-note')).toBeNull();
-    expect(saved.set).toHaveBeenCalledWith('settings', expect.objectContaining({ modelTipClosed: true }));
     await act(async () => connect(CLAUDE));
     expect(find('.chat-model-note').textContent).toContain('Claude');
     expect(document.querySelector('.chat-model-note-close')).toBeNull();
@@ -266,6 +269,7 @@ describe('own model details', () => {
   it('cannot be set by another program: it decides where the estimate goes', () => {
     expect(JSON.stringify(desktopActions)).toContain('showChatBubble');
     expect(JSON.stringify(desktopActions)).not.toContain('aiModel');
+    expect(JSON.stringify(desktopActions)).not.toContain('assistantEnabled');
   });
 
   it('ignores incomplete settings', () => {
