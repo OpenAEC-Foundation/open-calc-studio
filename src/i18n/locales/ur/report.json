@@ -197,17 +197,12 @@
   "footer": {
     "page": "صفحہ {{page}} / {{total}}",
     "pageOf": "صفحہ: {{total}} میں سے {{page}}",
-    "pageBreak": "صفحہ بریک",
     "terms": "ہماری تمام پیشکشوں پر ہماری عمومی شرائط و ضوابط لاگو ہوتی ہیں۔ یہ شرائط اس دستاویز کے ساتھ منسلک ہیں۔",
     "sampleBrand": "Bouw 1 - Open Calc Studio کی نمونہ برانڈنگ",
     "generatedBy": "Open Calc Studio v{{version}} سے تیار کردہ",
     "phone": "فون",
     "email": "ای میل",
     "fax": "فیکس"
-  },
-  "actions": {
-    "print": "پرنٹ",
-    "close": "بند کریں"
   },
   "offerte": {
     "title": "قیمت کی پیشکش {{number}}",

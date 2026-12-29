@@ -16,5 +16,4 @@ These are unedited browser screenshots, not generated mockups. No customer data,
 account credentials or private projects were used. The sample estimate's displayed
 prices demonstrate the application and are not verified market-price data.
 
-Refresh these captures when the visible UI changes; keep older language-specific
-screenshots in their existing folders for historical documentation links.
+Refresh these captures when the visible UI changes.

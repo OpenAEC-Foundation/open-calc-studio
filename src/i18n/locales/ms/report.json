@@ -197,17 +197,12 @@
   "footer": {
     "page": "Halaman {{page}} / {{total}}",
     "pageOf": "Halaman: {{page}} daripada {{total}}",
-    "pageBreak": "pemisah halaman",
     "terms": "Terma dan syarat am kami terpakai bagi semua sebut harga kami. Terma dan syarat ini dilampirkan bersama dokumen ini.",
     "sampleBrand": "Bouw 1 - contoh gaya korporat Open Calc Studio",
     "generatedBy": "Dijana oleh Open Calc Studio v{{version}}",
     "phone": "tel.",
     "email": "e-mel",
     "fax": "faks"
-  },
-  "actions": {
-    "print": "Cetak",
-    "close": "Tutup"
   },
   "offerte": {
     "title": "Sebut harga {{number}}",

@@ -1,6 +1,6 @@
 # MCP-server
 
-De Model Context Protocol-server van Open Calc Studio laat een MCP-client een begroting openen, regels toevoegen en aanpassen, berekeningen uitvoeren en geselecteerde bestanden uitwisselen. De `app_*`-tools bedienen de draaiende desktopapp, inclusief PDF-metingen en IFC-Lite. `app_list_actions` geeft 222 store-acties plus bestands- en vieweropdrachten. Gebruik deze tools voor live bediening; de oudere tools zonder dit voorvoegsel werken op een afzonderlijk document in het MCP-proces. Daarnaast zijn de elf `calc_*`-tools van de SuperCloud-assistent (`calc_get_budget_summary`, `calc_get_items`, `calc_new_budget`, `calc_create_budget_structure`, `calc_preview`, `calc_apply`, `calc_undo`, `calc_list_actions`, `calc_action`, `calc_command_list`, `calc_command_run`) onder dezelfde namen beschikbaar; ze draaien in de desktopapp met dezelfde code als op de site, zonder de browserweigering voor export, herstel en tweede scherm. Zie de [complete MCP-handleiding](https://github.com/OpenAEC-Foundation/open-calc-studio/blob/main/docs/mcp-desktop.md) en de [`calc_*`-tools](https://github.com/OpenAEC-Foundation/open-calc-studio/blob/main/docs/mcp-desktop.md#de-calc_-tools-van-de-supercloud-assistent).
+De Model Context Protocol-server van Open Calc Studio laat een MCP-client een begroting openen, regels toevoegen en aanpassen, berekeningen uitvoeren en geselecteerde bestanden uitwisselen. De `app_*`-tools bedienen de draaiende desktopapp, inclusief PDF-metingen en IFC-Lite. `app_list_actions` geeft de store-acties plus bestands- en vieweropdrachten. Gebruik deze tools voor live bediening; de oudere tools zonder dit voorvoegsel werken op een afzonderlijk document in het MCP-proces. Daarnaast zijn de elf `calc_*`-tools van de SuperCloud-assistent (`calc_get_budget_summary`, `calc_get_items`, `calc_new_budget`, `calc_create_budget_structure`, `calc_preview`, `calc_apply`, `calc_undo`, `calc_list_actions`, `calc_action`, `calc_command_list`, `calc_command_run`) onder dezelfde namen beschikbaar; ze draaien in de desktopapp met dezelfde code als op de site, zonder de browserweigering voor export, herstel en tweede scherm. Zie de [complete MCP-handleiding](https://github.com/OpenAEC-Foundation/open-calc-studio/blob/main/docs/mcp-desktop.md) en de [`calc_*`-tools](https://github.com/OpenAEC-Foundation/open-calc-studio/blob/main/docs/mcp-desktop.md#de-calc_-tools-van-de-supercloud-assistent).
 
 ## Instellen
 
@@ -28,7 +28,7 @@ Zie de [desktop-MCP-handleiding](https://github.com/OpenAEC-Foundation/open-calc
 
 ## Huidige grenzen
 
-- GAEB-export is nog niet beschikbaar; import bewaart niet elk GAEB-veld.
+- GAEB-export is er alleen als X84-aanbieding (`export_gaeb_x84`); import bewaart niet elk GAEB-veld.
 - PDF-metingen en IFC-quantitysets zijn via `pdf.*` en `ifc.*` in `app_action` beschikbaar. Ze vereisen de draaiende desktopapp.
 - XPWE/XC4 import en export werken alleen in de app, nog niet via MCP. SIA 451/CRBX, DCF en OST/OSP worden niet ondersteund.
 - Een MCP-actie op een open desktopbegroting kan gevolgen hebben voor die sessie. Bewaar belangrijk werk voordat je externe automatisering gebruikt.

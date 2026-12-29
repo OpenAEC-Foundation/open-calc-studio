@@ -105,8 +105,6 @@ export function measurementMinWidth(columnCount: number = 0): number {
   const fields = 4 + columnCount;
   return DESCRIPTION_MIN + fields * FIELD_WIDTH + ADD_WIDTH + 2 * VALUE_WIDTH + ACTION_WIDTH + (fields + 4) * GAP + PAD_LEFT + PAD_RIGHT + BORDER;
 }
-/** Smalste breedte zonder eigen kolommen. */
-export const MEASUREMENT_MIN_WIDTH = measurementMinWidth(0);
 /**
  * Wat er rechts van de kolom Subtotaal nog komt (×-knop, afstand, rand),
  * min de binnenrand van een gridcel. Het tabelletje eindigt zoveel rechts

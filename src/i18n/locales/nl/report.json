@@ -197,17 +197,12 @@
   "footer": {
     "page": "Pagina {{page}} / {{total}}",
     "pageOf": "Pagina: {{page}} van {{total}}",
-    "pageBreak": "pagina-einde",
     "terms": "Op al onze offertes zijn de algemene voorwaarden van toepassing. Deze voorwaarden zijn bij dit document als bijlage bijgesloten.",
     "sampleBrand": "Bouw 1 - Open Calc Studio voorbeeld huisstijl",
     "generatedBy": "Gegenereerd door Open Calc Studio v{{version}}",
     "phone": "tel.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "actions": {
-    "print": "Afdrukken",
-    "close": "Sluiten"
   },
   "offerte": {
     "title": "Offerte {{number}}",

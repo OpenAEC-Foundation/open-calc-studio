@@ -2,8 +2,6 @@
   "tabs": {
     "file": "ໄຟລ໌",
     "home": "ແຜນງົບປະມານ",
-    "budget": "ແຜນງົບປະມານ",
-    "view": "ມຸມມອງ",
     "rapportage": "ບົດລາຍງານ",
     "offerte": "ໃບສະເໜີລາຄາ",
     "spreadsheet": "ຕາຕະລາງຄິດໄລ່",
@@ -29,8 +27,6 @@
     "blankLine": "ແຖວວ່າງ",
     "display": "ການສະແດງຜົນ",
     "quantity": "ຈຳນວນ",
-    "theme": "ຮູບລັກສະນະ",
-    "companyDetails": "ການຕັ້ງຄ່າງົບປະມານ",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "ແບບລຽບງ່າຍ",
@@ -97,34 +93,20 @@
     "costRecipeTitle": "ຄິດໄລ່ຕົ້ນທຶນຂອງອົງປະກອບອາຄານໜຶ່ງຈາກຂະໜາດຂອງມັນ ແລະ ໃສ່ໃນງົບປະມານ"
   },
   "budget": {
-    "rows": "ແຖວ",
-    "addRow": "ແຖວ",
-    "addChapter": "ໝວດ",
     "deleteRow": "ລຶບ",
-    "organize": "ຈັດລະບຽບ",
     "moveUp": "ຍ້າຍຂຶ້ນ",
-    "moveDown": "ຍ້າຍລົງ",
-    "indent": "ຫຍໍ້ໜ້າເຂົ້າ",
-    "outdent": "ຫຍໍ້ໜ້າອອກ"
+    "moveDown": "ຍ້າຍລົງ"
   },
   "rapportage": {
     "printing": "ການພິມ",
     "print": "ພິມ",
-    "preview": "ເບິ່ງຕົວຢ່າງ",
     "export": "ສົ່ງອອກ",
     "pdfExport": "ສົ່ງອອກ PDF",
     "excelExport": "ສົ່ງອອກ Excel",
     "ifcExport": "ສົ່ງອອກ IFC",
     "htmlExport": "ສົ່ງອອກ HTML",
-    "reports": "ບົດລາຍງານ",
-    "clientBudget": "ງົບປະມານລູກຄ້າ",
-    "internalBudget": "ພາຍໃນ",
-    "postCalc": "ຄິດໄລ່ຫຼັງສຳເລັດ",
-    "excelNotYet": "ຍັງບໍ່ທັນສາມາດສົ່ງອອກ Excel ໄດ້.",
-    "postCalcNotYet": "ຍັງບໍ່ທັນສາມາດຄິດໄລ່ຫຼັງສຳເລັດໄດ້.",
     "reporting": "ການສ້າງລາຍງານ",
     "display": "ການສະແດງຜົນ",
-    "quantities": "ຈຳນວນ",
     "portrait": "ລວງຕັ້ງ",
     "landscape": "ລວງນອນ",
     "pdfExportFailed": "ການສົ່ງອອກ PDF ບໍ່ສຳເລັດ",
@@ -196,16 +178,9 @@
     "propName": "ຊື່"
   },
   "view": {
-    "zoom": "ຂະຫຍາຍ/ຫຍໍ້",
     "zoomIn": "ຂະຫຍາຍເຂົ້າ",
     "zoomOut": "ຫຍໍ້ອອກ",
-    "panels": "ແຜງຄວບຄຸມ",
-    "structure": "ໂຄງສ້າງ",
-    "propertiesPanel": "ຄຸນລັກສະນະ",
-    "preferences": "ການຕັ້ງຄ່າທີ່ມັກ",
-    "settings": "ການຕັ້ງຄ່າ",
-    "theme": "ຮູບລັກສະນະ",
-    "highContrast": "ຄວາມຄົມຊັດສູງ"
+    "panels": "ແຜງຄວບຄຸມ"
   },
   "spreadsheet": {
     "sheets": "ແຜ່ນງານ",

@@ -197,17 +197,12 @@
   "footer": {
     "page": "Sivu {{page}} / {{total}}",
     "pageOf": "Sivu: {{page}} / {{total}}",
-    "pageBreak": "sivunvaihto",
     "terms": "Kaikkiin tarjouksiimme sovelletaan yleisiä sopimusehtojamme. Ehdot ovat tämän asiakirjan liitteenä.",
     "sampleBrand": "Bouw 1 - Open Calc Studio -esimerkkiulkoasu",
     "generatedBy": "Luotu ohjelmalla Open Calc Studio v{{version}}",
     "phone": "puh.",
     "email": "sähköposti",
     "fax": "faksi"
-  },
-  "actions": {
-    "print": "Tulosta",
-    "close": "Sulje"
   },
   "offerte": {
     "title": "Tarjous {{number}}",

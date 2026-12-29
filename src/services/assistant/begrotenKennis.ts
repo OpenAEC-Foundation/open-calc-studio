@@ -50,6 +50,3 @@ Vuistregels:
   antwoord het effect op het totaal als dat relevant is.
 `;
 }
-
-/** De vakkennis met euro-voorbeelden (standaardvaluta). */
-export const BEGROTEN_KENNIS = begrotenKennis('EUR');

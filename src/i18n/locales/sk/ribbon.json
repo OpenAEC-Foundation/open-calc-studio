@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Súbor",
     "home": "Rozpočet",
-    "budget": "Rozpočet",
-    "view": "Zobrazenie",
     "rapportage": "Zostavy",
     "offerte": "Ponuka",
     "spreadsheet": "Tabuľka",
@@ -29,8 +27,6 @@
     "blankLine": "Prázdny riadok",
     "display": "Zobrazenie",
     "quantity": "Množstvo",
-    "theme": "Motív",
-    "companyDetails": "Nastavenia rozpočtu",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Jednoduché",
@@ -97,34 +93,20 @@
     "costRecipeTitle": "Vypočíta náklady jedného stavebného prvku z jeho rozmerov a vloží ho do rozpočtu"
   },
   "budget": {
-    "rows": "Riadky",
-    "addRow": "Riadok",
-    "addChapter": "Kapitola",
     "deleteRow": "Odstrániť",
-    "organize": "Usporiadať",
     "moveUp": "Posunúť nahor",
-    "moveDown": "Posunúť nadol",
-    "indent": "Zväčšiť odsadenie",
-    "outdent": "Zmenšiť odsadenie"
+    "moveDown": "Posunúť nadol"
   },
   "rapportage": {
     "printing": "Tlač",
     "print": "Tlačiť",
-    "preview": "Náhľad",
     "export": "Export",
     "pdfExport": "Export PDF",
     "excelExport": "Export Excel",
     "ifcExport": "Export IFC",
     "htmlExport": "Export HTML",
-    "reports": "Zostavy",
-    "clientBudget": "Rozpočet pre investora",
-    "internalBudget": "Interný",
-    "postCalc": "Výsledná kalk.",
-    "excelNotYet": "Export do Excelu zatiaľ nie je k dispozícii.",
-    "postCalcNotYet": "Výsledná kalkulácia zatiaľ nie je k dispozícii.",
     "reporting": "Vytváranie zostáv",
     "display": "Zobrazenie",
-    "quantities": "Množstvá",
     "portrait": "Na výšku",
     "landscape": "Na šírku",
     "pdfExportFailed": "Export PDF zlyhal",
@@ -196,15 +178,8 @@
     "propName": "Meno"
   },
   "view": {
-    "zoom": "Priblíženie",
     "zoomIn": "Priblížiť",
-    "zoomOut": "Oddialiť",
-    "structure": "Štruktúra",
-    "propertiesPanel": "Vlastnosti",
-    "preferences": "Predvoľby",
-    "settings": "Nastavenia",
-    "theme": "Motív",
-    "highContrast": "Vysoký kontrast"
+    "zoomOut": "Oddialiť"
   },
   "spreadsheet": {
     "sheets": "Hárky",

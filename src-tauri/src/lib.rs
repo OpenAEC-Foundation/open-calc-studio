@@ -226,7 +226,6 @@ pub fn run_return() -> Result<i32, tauri::Error> {
         reports::generate_ibis_report,
         reports::generate_ibis_preview,
         reports::generate_offerte_pdf,
-        reports::generate_offerte_preview,
         wpcalc_export::export_wpcalc,
         open_new_window,
         get_os_username,

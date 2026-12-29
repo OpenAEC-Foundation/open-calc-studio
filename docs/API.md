@@ -727,13 +727,13 @@ Het Rust-backend (`src-tauri/src/reports/generator.rs`) genereert PDF-rapporten 
 - Optioneel voorblad en samenvattingspagina
 - Professionele opmaak met voettekst (bedrijfsgegevens + paginanummers)
 - Ondersteuning voor alle rapportviews
-- A3/A4 en landscape/portrait
+- A4, A3, Letter en Tabloid, en landscape/portrait
 
 ---
 
 ## 7. Zustand Store (Frontend State)
 
-De applicatiestaat wordt beheerd door een Zustand store met 15 slices.
+De applicatiestaat wordt beheerd door een Zustand store met 22 slices.
 
 Bron: `src/state/appStore.ts`
 
@@ -812,16 +812,13 @@ useAppStore.getState().recalculate();
 |-------|------|-------------|
 | `scrollTop` | `number` | Scrollpositie |
 | `viewportHeight` | `number` | Viewport hoogte |
-| `columnWidths` | `number[]` | Kolombreedtes (standaard grid) |
-| `wpcalcColumnWidths` | `number[]` | Kolombreedtes (WpCalc view) |
-| `inschrijfstaatColumnWidths` | `number[]` | Kolombreedtes (Inschrijfstaat view) |
+| `columnWidths` | `Record<string, number>` | Versleepte kolombreedtes, per weergave en kolomsleutel |
 
 | Actie | Signatuur | Omschrijving |
 |-------|-----------|-------------|
 | `setScrollTop` | `(v: number) => void` | Stel scrollpositie in |
 | `setViewportHeight` | `(v: number) => void` | Stel viewport hoogte in |
-| `setColumnWidth` | `(index, width) => void` | Wijzig kolombreedte |
-| `getActiveColumnWidths` | `() => number[]` | Breedtes voor huidige gridview |
+| `setColumnWidth` | `(column, width) => void` | Wijzig kolombreedte |
 
 ### 7.5 UiSlice
 

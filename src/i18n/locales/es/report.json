@@ -197,17 +197,12 @@
   "footer": {
     "page": "Página {{page}} / {{total}}",
     "pageOf": "Página: {{page}} de {{total}}",
-    "pageBreak": "salto de página",
     "terms": "Todas nuestras ofertas se rigen por nuestras condiciones generales, que se adjuntan a este documento.",
     "sampleBrand": "Bouw 1 - estilo corporativo de ejemplo de Open Calc Studio",
     "generatedBy": "Generado con Open Calc Studio v{{version}}",
     "phone": "tel.",
     "email": "correo",
     "fax": "fax"
-  },
-  "actions": {
-    "print": "Imprimir",
-    "close": "Cerrar"
   },
   "offerte": {
     "title": "Oferta {{number}}",

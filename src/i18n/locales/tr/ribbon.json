@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Dosya",
     "home": "Keşif",
-    "budget": "Keşif",
-    "view": "Görünüm",
     "rapportage": "Raporlar",
     "offerte": "Teklif",
     "spreadsheet": "Hesap tablosu",
@@ -29,8 +27,6 @@
     "blankLine": "Boş satır",
     "display": "Görünüm",
     "quantity": "Miktar",
-    "theme": "Tema",
-    "companyDetails": "Keşif ayarları",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Basit",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Bir yapı elemanının maliyetini ölçülerinden hesaplar ve keşfe yerleştirir"
   },
   "budget": {
-    "rows": "Satırlar",
-    "addRow": "Satır",
-    "addChapter": "Bölüm",
     "deleteRow": "Sil",
-    "organize": "Düzenle",
     "moveUp": "Yukarı taşı",
-    "moveDown": "Aşağı taşı",
-    "indent": "Girinti artır",
-    "outdent": "Girinti azalt"
+    "moveDown": "Aşağı taşı"
   },
   "rapportage": {
     "printing": "Yazdırma",
     "print": "Yazdır",
-    "preview": "Önizleme",
     "export": "Dışa aktar",
     "pdfExport": "PDF dışa aktar",
     "excelExport": "Excel dışa aktar",
     "ifcExport": "IFC dışa aktar",
     "htmlExport": "HTML dışa aktar",
-    "reports": "Raporlar",
-    "clientBudget": "İşveren keşfi",
-    "internalBudget": "Dahili",
-    "postCalc": "Sonuç hesabı",
-    "excelNotYet": "Excel dışa aktarma henüz kullanılamıyor.",
-    "postCalcNotYet": "Sonuç hesabı henüz kullanılamıyor.",
     "reporting": "Raporlama",
     "display": "Görünüm",
-    "quantities": "Miktarlar",
     "portrait": "Dikey",
     "landscape": "Yatay",
     "pdfExportFailed": "PDF dışa aktarma başarısız",
@@ -194,15 +176,8 @@
     "propName": "Ad"
   },
   "view": {
-    "zoom": "Yakınlaştırma",
     "zoomIn": "Yakınlaştır",
-    "zoomOut": "Uzaklaştır",
-    "structure": "Yapı",
-    "propertiesPanel": "Özellikler",
-    "preferences": "Tercihler",
-    "settings": "Ayarlar",
-    "theme": "Tema",
-    "highContrast": "Yüksek kontrast"
+    "zoomOut": "Uzaklaştır"
   },
   "spreadsheet": {
     "sheets": "Sayfalar",

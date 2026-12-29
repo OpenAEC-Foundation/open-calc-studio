@@ -197,17 +197,12 @@
   "footer": {
     "page": "{{page}} / {{total}} 페이지",
     "pageOf": "페이지: {{page}} / {{total}}",
-    "pageBreak": "페이지 나누기",
     "terms": "당사의 모든 견적에는 당사 일반 거래 조건이 적용됩니다. 해당 조건은 본 문서에 첨부되어 있습니다.",
     "sampleBrand": "Bouw 1 - Open Calc Studio 샘플 디자인",
     "generatedBy": "Open Calc Studio v{{version}}에서 생성",
     "phone": "전화",
     "email": "이메일",
     "fax": "팩스"
-  },
-  "actions": {
-    "print": "인쇄",
-    "close": "닫기"
   },
   "offerte": {
     "title": "견적서 {{number}}",
