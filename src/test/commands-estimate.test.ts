@@ -210,6 +210,13 @@ describe('variants and changes', () => {
     expect((await run('variant.list')).enabled).toBe(false);
   });
 
+  it('gives an option set a number behind its name when a variant already has that name (#325)', async () => {
+    const names = [];
+    for (const name of ['Roof', ' roof ', 'Roof', 'Roof 2027', 'main']) names.push((await run('variant.addOptionSet', { name, options: ['Tiles'] })).name);
+    expect(names).toEqual(['Roof', 'roof (2)', 'Roof (3)', 'Roof 2027', 'main (2)']);
+    expect((await run('variant.list')).variants.filter((v: { parentId: string }) => v.parentId === 'main').map((v: { name: string }) => v.name)).toEqual(names);
+  });
+
   it('adds, chooses and removes variants', async () => {
     const { chapterId } = wall();
     expect(await refused('variant.add', { name: 'Cheap' })).toContain('variant.setEnabled');

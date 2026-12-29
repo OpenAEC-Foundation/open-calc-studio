@@ -1352,7 +1352,7 @@ th.split-col-unit { text-align: center; }
 
 /* Variant assignment stays inside the scrollable context menu. */
 .grid-branch-assignment { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; font-size: 12px; }
-.grid-branch-assignment select { font: inherit; color: var(--theme-text); background: var(--theme-content-bg); padding: 4px; max-width: 100%; }
+.grid-branch-assignment select { font: inherit; color: var(--theme-text); background: var(--theme-content-bg); padding: 4px; /* Lange namen maken het menu niet breder. */ width: 0; min-width: 100%; text-overflow: ellipsis; }
 .grid-total-toggle { display: inline-flex; gap: 5px; align-items: center; border: 0; padding: 0; font: inherit; font-weight: inherit; color: inherit; background: none; cursor: pointer; white-space: nowrap; }
 .grid-total-toggle.is-collapsed svg { transform: rotate(-90deg); }
 .grid-total-amount { overflow: hidden; text-overflow: ellipsis; min-width: 0; margin-left: auto; }
