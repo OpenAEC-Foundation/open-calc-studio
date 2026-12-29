@@ -591,6 +591,8 @@
     "addMoreWork": "افزودن کار اضافه",
     "variationDrops": "چه چیزی حذف می‌شود",
     "variationAmountOnly": "فقط مبلغ",
+    "variationMoreOf": "بیشتر از",
+    "variationOwnAmount": "مبلغ مستقل، بدون ردیف",
     "milestonesNotWhole": "مجموع رویدادهای کلیدی {{percent}}% است، نه 100%. ادامه می‌دهید؟",
     "milestoneShare": "% از مبلغ قرارداد",
     "dropOf": "از {{quantity}}",

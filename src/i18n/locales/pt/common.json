@@ -591,6 +591,8 @@
     "addMoreWork": "Adicionar trabalhos a mais",
     "variationDrops": "O que é suprimido",
     "variationAmountOnly": "apenas um valor",
+    "variationMoreOf": "Mais de",
+    "variationOwnAmount": "valor próprio, sem artigo",
     "milestonesNotWhole": "Os marcos somam {{percent}}% e não 100%. Continuar?",
     "milestoneShare": "% do valor da empreitada",
     "dropOf": "de {{quantity}}",

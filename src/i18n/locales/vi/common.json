@@ -591,6 +591,8 @@
     "addMoreWork": "Thêm phát sinh tăng",
     "variationDrops": "Phần bị cắt bỏ",
     "variationAmountOnly": "chỉ một số tiền",
+    "variationMoreOf": "Thêm của",
+    "variationOwnAmount": "số tiền riêng, không có hạng mục",
     "milestonesNotWhole": "Các mốc cộng lại là {{percent}}%, không phải 100%. Tiếp tục?",
     "milestoneShare": "% giá trị hợp đồng",
     "dropOf": "trong {{quantity}}",

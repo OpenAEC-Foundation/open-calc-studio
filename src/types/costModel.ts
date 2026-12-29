@@ -937,6 +937,14 @@ export interface VariationOrder {
   droppedQuantity?: number;
   /** The quantity the post had the day the client agreed: what the dropped quantity is a part of. */
   droppedOf?: number;
+  /**
+   * Extra work: the post of the contract there is more of, at the price of the
+   * contract. The estimate stays as it is, as with less work. Never next to
+   * `chapterId` or `droppedId`.
+   */
+  extraOf?: string;
+  /** How much more of that post, in its unit; it sets the amount until a price is typed or the client agrees. */
+  extraQuantity?: number;
 }
 
 /** An order as it counted in a term, at contract level: the amount, and the value billed for it so far. */

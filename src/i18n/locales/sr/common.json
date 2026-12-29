@@ -591,6 +591,8 @@
     "addMoreWork": "Додај вишак радова",
     "variationDrops": "Шта отпада",
     "variationAmountOnly": "само износ",
+    "variationMoreOf": "Више од",
+    "variationOwnAmount": "сопствени износ, без ставке",
     "milestonesNotWhole": "Прекретнице заједно износе {{percent}}%, а не 100%. Наставити?",
     "milestoneShare": "% уговорене цене",
     "dropOf": "од {{quantity}}",

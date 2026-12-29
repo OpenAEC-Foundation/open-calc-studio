@@ -593,6 +593,8 @@
     "addMoreWork": "Přidat vícepráce",
     "variationDrops": "Co odpadá",
     "variationAmountOnly": "jen částka",
+    "variationMoreOf": "Více z položky",
+    "variationOwnAmount": "vlastní částka, bez položky",
     "milestonesNotWhole": "Milníky dávají dohromady {{percent}}%, ne 100%. Pokračovat?",
     "milestoneShare": "% ze smluvní ceny",
     "dropOf": "z {{quantity}}",

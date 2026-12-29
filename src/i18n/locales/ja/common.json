@@ -591,6 +591,8 @@
     "addMoreWork": "追加工事を追加",
     "variationDrops": "取りやめる工事",
     "variationAmountOnly": "金額のみ",
+    "variationMoreOf": "数量を増やす項目",
+    "variationOwnAmount": "個別の金額（項目なし）",
     "milestonesNotWhole": "マイルストーンの合計は100%ではなく{{percent}}%です。続行しますか？",
     "milestoneShare": "請負金額に対する%",
     "dropOf": "/ {{quantity}}",

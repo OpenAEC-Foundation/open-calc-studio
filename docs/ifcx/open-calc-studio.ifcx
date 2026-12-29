@@ -968,6 +968,14 @@
                         "dataType": "Real",
                         "optional": true
                       },
+                      "extraItem": {
+                        "dataType": "Reference",
+                        "optional": true
+                      },
+                      "extraQuantity": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
                       "agreedDirectUnitCosts": {
                         "dataType": "Array",
                         "arrayRestrictions": {

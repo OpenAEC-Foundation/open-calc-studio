@@ -815,6 +815,12 @@ With the first term the app keeps the estimate as the contract. What changes in 
 4. Tick **Agreed** once the client has agreed. The day appears next to it; click it if the client agreed earlier.
 5. In the column **%** under **Total complete**, fill in how far the extra work is. It starts at 0%.
 
+#### More of an item in the contract
+
+Is there more of something the contract already has, for example 10 m² of extra wall? Choose the item under **More of** and fill in how much is added in the **Qty** column. The amount follows from the contract price; if you agree another price, type it in the amount field. The estimate itself does not change.
+
+When you fill in more on the item than was estimated, the excess counts as progress of this extra work.
+
 #### Work out the amount in the estimate
 
 Click the icon in the amount field: **Work out in the estimate**. The app makes a chapter for it, where you calculate the work like any other. The amount follows until the client agrees; from then on the agreed amount stands. The same icon takes you back to it later.
@@ -875,7 +881,7 @@ A line that does not apply is left out. The panel next to the table has the same
 
 ### Contract sum, retention, advance and signing
 
-You fill these in once for the project: **Budget › Project details**, card **Contract**. The button **Signing the payment certificate** in the panel opens the same card. There you enter who signs and where. Tick **Print boxes to sign** for two lines to sign under the certificate.
+You fill these in once for the project: **Budget › Project details**, card **Contract**. The button **Signing the payment certificate** in the panel opens the same details. There you enter who signs and where. Tick **Print boxes to sign** for two lines to sign under the certificate.
 
 The **retention** is the part the client keeps back until the work is finished. The **advance** is money the client paid beforehand: every term takes off a part of it, until it is used up. When 40% of the contract work is done, 40% of the advance is settled. Extra work does not count for that. Paying back the retention at the end is not in the app yet.
 

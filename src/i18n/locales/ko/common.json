@@ -591,6 +591,8 @@
     "addMoreWork": "추가 공사 추가",
     "variationDrops": "빠지는 공사",
     "variationAmountOnly": "금액만",
+    "variationMoreOf": "추가할 항목",
+    "variationOwnAmount": "별도 금액, 항목 없음",
     "milestonesNotWhole": "마일스톤 합계가 100%가 아니라 {{percent}}%입니다. 계속할까요?",
     "milestoneShare": "계약 금액의 %",
     "dropOf": "/ {{quantity}}",
