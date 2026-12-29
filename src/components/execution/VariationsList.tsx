@@ -188,6 +188,43 @@ export const VariationsList: React.FC<{
     onVariations(orders.map(other => (other.id !== order.id ? other : next.approvedOn ? agreeOrder(next, next.approvedOn, statement.rows, level.factor, orders) : next)));
     return true;
   };
+  /** The posts of the contract there can be more of, with their chapters as headings. */
+  const extraRows = useMemo(() => {
+    const posts = statement.rows.filter(row => row.kind === 'post' && row.inContract === true && !row.removed);
+    const used = new Set(posts.map(row => row.id));
+    const above: ExecutionRow[] = [];
+    const chapters = new Set<string>();
+    for (const row of statement.rows) {
+      while (above.length > 0 && above[above.length - 1].depth >= row.depth) above.pop();
+      if (row.kind === 'chapter') above.push(row);
+      else if (used.has(row.id)) for (const chapter of above) chapters.add(chapter.id);
+    }
+    return posts.length > 0 ? statement.rows.filter(row => used.has(row.id) || chapters.has(row.id)) : [];
+  }, [statement.rows]);
+  /** The order with another post, or another quantity of it. An amount that was calculated goes along; a typed one is the price agreed, and stays. */
+  const setExtra = (order: VariationOrder, extraOf: string, quantity: number | undefined, description = order.description) => {
+    const typed = agreeOrder(order, '', statement.rows, level.factor, orders).amount;
+    const { amount: _amount, extraOf: _of, extraQuantity: _quantity, ...rest } = order;
+    // No post any more: the amount it came to stays, so nothing is lost.
+    const amount = typed ?? (extraOf || !order.extraOf ? undefined : Math.round(orderAmount(order, statement.rows, level.factor, orders) * 100) / 100 || undefined);
+    const next: VariationOrder = { ...rest, description, ...(extraOf ? { extraOf, ...(quantity !== undefined ? { extraQuantity: quantity } : {}) } : {}), ...(amount !== undefined ? { amount } : {}) };
+    onVariations(orders.map(other => (other.id !== order.id ? other : next.approvedOn ? agreeOrder(next, next.approvedOn, statement.rows, level.factor, orders) : next)));
+  };
+  const pickExtra = (order: VariationOrder, rowId: string) => {
+    const row = statement.rows.find(candidate => candidate.id === rowId);
+    // Nobody gave it a name of its own: it is called after its post.
+    const before = statement.rows.find(candidate => candidate.id === order.extraOf)?.description ?? '';
+    const named = row && (!order.description.trim() || order.description === before) ? row.description : order.description;
+    // What the estimate has more of it already is where the quantity starts.
+    const added = row?.kind === 'post' ? Math.round(((row.estimateQuantity ?? row.budgetQuantity) - row.budgetQuantity) * 1e6) / 1e6 : 0;
+    setExtra(order, rowId, added > 0 ? added : undefined, named);
+  };
+  const setExtraQuantity = (order: VariationOrder, text: string): boolean => {
+    const quantity = text.trim() ? parseAmount(text) : undefined;
+    if (quantity === null || (quantity !== undefined && quantity < 0)) return false;
+    setExtra(order, order.extraOf!, quantity);
+    return true;
+  };
   /** Ticked in a term that ended already: the day falls in that term, so the order counts where you are. */
   const agreeDay = () => {
     const today = localIsoDate();
@@ -215,7 +252,7 @@ export const VariationsList: React.FC<{
     const id = crypto.randomUUID();
     // Less work starts with what is dropped: that gives it its name and its amount.
     focusNext.current = less ? 'work' : 'new';
-    if (less) setOpenId(id);
+    if (less || extraRows.length > 0) setOpenId(id);
     // A new order shows, also when the others were folded away.
     if (!open) fold(true);
     onVariations([...orders, { id, number: nextVariationNumber(orders, t('execution.variationPrefix')), description: '', ...(less ? { less: true as const } : {}) }]);
@@ -390,7 +427,7 @@ export const VariationsList: React.FC<{
       {open && shown.map((order) => {
         const name = [order.number, order.description.trim()].filter(Boolean).join(' ') || `${heading} ${orders.indexOf(order) + 1}`;
         const less = isLessWork(order);
-        const own = order.chapterId ?? order.droppedId;
+        const own = order.chapterId ?? order.droppedId ?? order.extraOf;
         const row = statement.rows.find(candidate => candidate.id === own);
         // Work of the contract that is gone from the estimate still has a row here.
         const inEstimate = !!row && useAppStore.getState().items.some(item => item.id === row.id);
@@ -405,7 +442,7 @@ export const VariationsList: React.FC<{
         const amount = orderAmount(order, statement.rows, level.factor, orders);
         // The way to the estimate says what the work comes to there, when another amount was typed or agreed.
         const worked = row && order.amount !== undefined ? orderAmount({ ...order, amount: undefined }, statement.rows, level.factor, orders) : undefined;
-        const estimateText = [t(less ? 'execution.toEstimate' : 'execution.workOut'), worked !== undefined && Math.abs(worked - order.amount!) >= 0.005 && money(worked)].filter(Boolean).join(': ');
+        const estimateText = [t(less || order.extraOf ? 'execution.toEstimate' : 'execution.workOut'), worked !== undefined && Math.abs(worked - order.amount!) >= 0.005 && money(worked)].filter(Boolean).join(': ');
         const setAt = order.amount ?? Math.round(amount * 100) / 100;
         // In the term on screen: the amount it counts with there, and what of it is billed.
         const whole = termLevel.orderValues.find(candidate => candidate.id === order.id)?.amount ?? amount;
@@ -422,7 +459,9 @@ export const VariationsList: React.FC<{
         // What an order holds of the estimate: its posts, to fold out. More of a post of the contract follows that post.
         const held = less ? 0 : postsOfOrder(order, termRows).length;
         // Work in the estimate: the quantity of it this order is about.
-        const quantity = row?.kind !== 'post' ? undefined : less ? order.droppedQuantity ?? openQuantity(row) : row.inContract === false ? row.budgetQuantity : (row.estimateQuantity ?? row.budgetQuantity) - row.budgetQuantity;
+        const quantity = row?.kind !== 'post' ? undefined : order.extraOf ? order.extraQuantity : less ? order.droppedQuantity ?? openQuantity(row) : row.inContract === false ? row.budgetQuantity : (row.estimateQuantity ?? row.budgetQuantity) - row.budgetQuantity;
+        // Extra work that is no work of its own in the estimate can be more of a post of the contract.
+        const picks = !less && !frozen && !order.chapterId && (extraRows.length > 0 || !!order.extraOf);
         const typed = done !== null && !frozen && !less && whole > 0 && (sharedOnOrder(order, statement.rows) || held > 0);
         return (
           <tbody key={order.id} className={['exec-order', expanded && 'is-open', !order.approvedOn && 'is-waiting'].filter(Boolean).join(' ')} data-help-topic="execution-variations">
@@ -433,7 +472,7 @@ export const VariationsList: React.FC<{
               </td>
               <td className="exec-description exec-order-name">
                 <div>
-                  {(less ? frozen : held === 0) ? <span className="exec-order-space" /> : <MoreButton open={openId === order.id} name={name} onClick={() => setOpenId(openId === order.id ? null : order.id)} />}
+                  {(less ? frozen : held === 0 && !picks) ? <span className="exec-order-space" /> : <MoreButton open={openId === order.id} name={name} onClick={() => setOpenId(openId === order.id ? null : order.id)} />}
                   {/* Without a description the row says which of the two it is. */}
                   <Field className="exec-quantity exec-item-name" value={order.description} label={`${tr('columns.description')}: ${name}`} disabled={frozen}
                     placeholder={t(less ? 'execution.lessWork' : 'execution.moreWork')} onCommit={(text) => { change(order.id, { description: text.trim() }); return true; }} />
@@ -459,8 +498,13 @@ export const VariationsList: React.FC<{
                   <Field className="exec-quantity exec-order-quantity" value={order.droppedQuantity === undefined ? '' : formatDecimals(order.droppedQuantity, 0, 6) || '0'} label={`${workLabel}, ${tr('columns.quantity')}: ${name}`} disabled={frozen}
                     placeholder={formatDecimals(openQuantity(row) ?? 0, 0, 6) || '0'} onCommit={(text) => setQuantity(order, text)} />
                 </td>
+              ) : order.extraOf && row && !frozen ? (
+                <td className="exec-input">
+                  <Field className="exec-quantity exec-order-quantity" value={order.extraQuantity === undefined ? '' : formatDecimals(order.extraQuantity, 0, 6) || '0'} label={`${t('execution.variationMoreOf')}, ${tr('columns.quantity')}: ${name}`}
+                    placeholder="0" onCommit={(text) => setExtraQuantity(order, text)} />
+                </td>
               ) : <td className="oa-number">{quantity ? formatDecimals(quantity, 0, 6) : ''}</td>}
-              <td className="exec-unit" title={postQuantity !== null && row?.kind === 'post' ? t('execution.dropOf', { quantity: `${formatDecimals(postQuantity, 0, 6)} ${row.unit}`.trim() }) : undefined}>{quantity && row?.kind === 'post' ? row.unit : ''}</td>
+              <td className="exec-unit" title={postQuantity !== null && row?.kind === 'post' ? t('execution.dropOf', { quantity: `${formatDecimals(postQuantity, 0, 6)} ${row.unit}`.trim() }) : undefined}>{(quantity || order.extraOf) && row?.kind === 'post' ? row.unit : ''}</td>
               <td className="oa-number">{quantity ? money(Math.abs(amount / quantity)) : ''}</td>
               {/* Nothing typed: what the work in the estimate comes to. */}
               <td className="exec-input exec-order-amount">
@@ -511,6 +555,23 @@ export const VariationsList: React.FC<{
               )}
             </tr>
             {!less && held > 0 && openId === order.id && work(order)}
+            {picks && expanded && (
+              <tr className="exec-order-more">
+                <td />
+                <td colSpan={all - 1}>
+                  <div className="exec-item-details">
+                    <label className="exec-order-field">
+                      <span>{t('execution.variationMoreOf')}</span>
+                      <select className="oa-field oa-field--compact exec-variation-work" aria-label={`${t('execution.variationMoreOf')}: ${name}`} value={order.extraOf ?? ''} onChange={(e) => pickExtra(order, e.target.value)}>
+                        <option value="">{t('execution.variationOwnAmount')}</option>
+                        {order.extraOf && !extraRows.some(candidate => candidate.id === order.extraOf) && <option value={order.extraOf}>{t('execution.variationGone')}</option>}
+                        {extraRows.map(candidate => <option key={candidate.id} value={candidate.id} disabled={candidate.kind === 'chapter'}>{'\u2003'.repeat(candidate.depth) + rowName(candidate)}</option>)}
+                      </select>
+                    </label>
+                  </div>
+                </td>
+              </tr>
+            )}
             {less && expanded && (
               <tr className="exec-order-more">
                 <td />

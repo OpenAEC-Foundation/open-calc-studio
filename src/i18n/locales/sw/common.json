@@ -591,6 +591,8 @@
     "addMoreWork": "Ongeza kazi ya ziada",
     "variationDrops": "Kinachoondolewa",
     "variationAmountOnly": "kiasi tu",
+    "variationMoreOf": "Zaidi ya",
+    "variationOwnAmount": "kiasi chake, bila kipengele",
     "milestonesNotWhole": "Jumla ya hatua muhimu ni {{percent}}%, si 100%. Endelea?",
     "milestoneShare": "% ya bei ya mkataba",
     "dropOf": "kati ya {{quantity}}",

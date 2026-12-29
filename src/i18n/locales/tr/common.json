@@ -591,6 +591,8 @@
     "addMoreWork": "Ek iş ekle",
     "variationDrops": "Çıkarılan iş",
     "variationAmountOnly": "yalnızca tutar",
+    "variationMoreOf": "Artan kalem",
+    "variationOwnAmount": "ayrı tutar, kalem yok",
     "milestonesNotWhole": "Kilometre taşlarının toplamı %100 değil, %{{percent}}. Devam edilsin mi?",
     "milestoneShare": "Sözleşme bedelinin %’si",
     "dropOf": "/ {{quantity}}",

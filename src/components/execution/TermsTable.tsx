@@ -187,7 +187,7 @@ export function buildTermsBlocks(execution: ExecutionData, { statements, levels,
     const toDate = round(sum(billedPerTerm));
     const present = !!rowId && latestRows.has(rowId);
     const amount = counts ? now?.amount ?? order?.amount ?? 0
-      : order?.amount ?? (order && (order.chapterId ? latestRows.has(order.chapterId) : present) ? orderAmount(order, latest.rows, level.factor, orders) : kept?.amount ?? null);
+      : order?.amount ?? (order && (order.chapterId ?? order.extraOf ? latestRows.has((order.chapterId ?? order.extraOf)!) : present) ? orderAmount(order, latest.rows, level.factor, orders) : kept?.amount ?? null);
     // Billed on its own row, or gone with it: a figure only when the order billed something itself.
     const quiet = !counts || (drops && !schedules[schedules.length - 1]);
     return {

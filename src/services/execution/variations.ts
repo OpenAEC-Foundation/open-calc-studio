@@ -20,6 +20,11 @@
  * of it after the order (it was partly done, or dropped in part) is billed by
  * the progress of the row, and at once when the row is gone.
  *
+ * An order for more of a post of the contract names that post and how much more
+ * (`extraOf`): the price of the contract sets its amount, and the estimate
+ * stays as it is. What is done of the post past the quantity agreed is the
+ * progress of the order, until a share is filled in on the order itself.
+ *
  * The contract is laid down (with the first term that is locked)
  * to tell which posts changed since without an order: work added outside an
  * order spreads the contract sum over more work, and a higher price outside an
@@ -89,6 +94,10 @@ export function readVariations(raw: unknown): VariationOrder[] {
     if (order.droppedId && finite(e.droppedQuantity) && e.droppedQuantity >= 0) {
       order.droppedQuantity = e.droppedQuantity;
       if (order.approvedOn && finite(e.droppedOf) && e.droppedOf > 0) order.droppedOf = e.droppedOf;
+    }
+    if (typeof e.extraOf === 'string' && e.extraOf && !order.chapterId && !order.droppedId && !order.less) {
+      order.extraOf = e.extraOf;
+      if (finite(e.extraQuantity) && e.extraQuantity >= 0) order.extraQuantity = e.extraQuantity;
     }
     list.push(order);
   }
@@ -209,6 +218,8 @@ function orderWork(rows: readonly ExecutionRow[], orders: readonly VariationOrde
     const rowId = order.chapterId ?? order.droppedId;
     if (rowId && !byRow.has(rowId)) byRow.set(rowId, order);
   }
+  const more = new Map<string, VariationOrder[]>();
+  for (const order of orders) if (order.extraOf) more.set(order.extraOf, [...(more.get(order.extraOf) ?? []), order]);
   const work: OrderWork = { contract: { budget: 0, toDate: 0 }, of: new Map() };
   const above: { depth: number; order: VariationOrder | null }[] = [];
   for (const row of rows) {
@@ -221,6 +232,14 @@ function orderWork(rows: readonly ExecutionRow[], orders: readonly VariationOrde
       work.of.set(own.id, { budget: 0, toDate: 0, ...(row.kind === 'post' ? { quantity: row.budgetQuantity, done: row.toDate } : {}) });
     }
     if (row.kind === 'chapter') { above.push({ depth: row.depth, order }); continue; }
+    // More of this post, at the price of the contract: what is done past the quantity agreed fills the agreed orders, the first one first.
+    let past = Math.max(0, row.toDate - row.budgetQuantity);
+    for (const extra of more.get(row.id) ?? []) {
+      const quantity = extra.extraQuantity ?? 0;
+      const done = extra.approvedOn ? Math.min(past, quantity) : 0;
+      past -= done;
+      work.of.set(extra.id, { budget: quantity * row.unitPrice, toDate: done * row.unitPrice });
+    }
     // Extra work at the price it had the day the client agreed.
     const { contract, extra } = splitPost(row, order?.prices?.[row.id]);
     const count = (sums: Sums | undefined, part: Sums) => { if (sums) { sums.budget += part.budget; sums.toDate += part.toDate; } };
@@ -280,7 +299,7 @@ function amountOf(order: VariationOrder, work: OrderWork, factor: number): numbe
   if (order.amount !== undefined) return order.amount;
   const own = work.of.get(order.id);
   if (!own) return 0;
-  if (order.chapterId) return order.worth ?? own.budget * factor;
+  if (order.chapterId || order.extraOf) return order.worth ?? own.budget * factor;
   const worth = order.worth ?? own.budget * factor;
   const share = droppedShare(order, own);
   // More done than there was to do leaves nothing to drop; it is no extra work.
@@ -314,7 +333,7 @@ const cents = (value: number) => Math.round(value * 100) / 100;
  */
 export function agreeOrder(order: VariationOrder, date: string, rows: readonly ExecutionRow[], factor: number, orders: readonly VariationOrder[] = []): VariationOrder {
   const { approvedOn: day, worth, droppedOf, prices, direct, ...rest } = order;
-  const rowId = order.chapterId ?? order.droppedId;
+  const rowId = order.chapterId ?? order.droppedId ?? order.extraOf;
   const row = rowId ? rows.find(candidate => candidate.id === rowId) : undefined;
   const present = !!row;
   const left = order.droppedId ? openQuantity(row) : undefined;
@@ -337,7 +356,8 @@ export function agreeOrder(order: VariationOrder, date: string, rows: readonly E
   }
   // Extra work that has no price in the estimate yet has no amount to agree on: it goes on following the estimate.
   if (present && agreed.amount === undefined && (order.droppedId || proposed !== 0)) agreed.amount = proposed;
-  if (present && agreed.worth === undefined) {
+  // More of a post at the price of the contract: the amount says it all.
+  if (present && !order.extraOf && agreed.worth === undefined) {
     const own = orderWork(rows, orders.some(other => other.id === order.id) ? orders : [order, ...orders]).of.get(order.id);
     if (own && (order.droppedId || own.budget !== 0)) agreed.worth = own.budget * factor;
     if (own && order.chapterId && own.budget !== 0) {
@@ -498,7 +518,7 @@ export function contractLevel(data: ExecutionData, termId: string | null, statem
     variations += amount;
     const own = work.of.get(order.id);
     const value: OrderValue = { id: order.id, number: order.number, description: nameOfOrder(order, rows), amount, toDate: amount };
-    if (own) value.rowId = order.chapterId ?? order.droppedId;
+    if (own && !order.extraOf) value.rowId = order.chapterId ?? order.droppedId;
     if (order.droppedId) {
       const rest = restOf(order, own, amount);
       value.rest = rest;
@@ -521,9 +541,9 @@ export function contractLevel(data: ExecutionData, termId: string | null, statem
     // It starts at nothing, and never comes to more than was agreed. What the work was worth that day measures it,
     // so work that is added to the estimate later does not take back what was billed.
     // Nothing filled in on its posts yet, for they got their price only later: then what was filled in on the order itself stands.
-    const filledIn = isMore(order, rows) && orderShare(data, index, order.id) !== undefined;
+    const filledIn = (!!order.extraOf || isMore(order, rows)) && orderShare(data, index, order.id) !== undefined;
     const whole = order.direct ?? (order.worth && factor !== 0 ? order.worth / factor : own?.budget ?? 0);
-    if (own && whole !== 0 && (own.budget !== 0 || own.toDate !== 0) && !filledIn && (own.toDate !== 0 || orderBooked(data, index, order, rows))) {
+    if (own && whole !== 0 && (own.budget !== 0 || own.toDate !== 0) && !filledIn && (own.toDate !== 0 || (!!order.chapterId && orderBooked(data, index, order, rows)))) {
       // More taken back than was done leaves nothing done, not less than that.
       value.toDate = amount * Math.min(1, Math.max(0, own.toDate / whole));
     } else if (order.chapterId || amount > 0) value.toDate = amount * Math.min(1, Math.max(0, orderShare(data, index, order.id) ?? billedShare(data, index, order.id)));
@@ -803,6 +823,13 @@ export function rowsOfOrders(rows: readonly ExecutionRow[], orders: readonly Var
   return found;
 }
 
+/** How much more of each post the orders name (see `extraOf`). */
+export function extraQuantities(orders: readonly VariationOrder[]): Map<string, number> {
+  const found = new Map<string, number>();
+  for (const order of orders) if (order.extraOf) found.set(order.extraOf, (found.get(order.extraOf) ?? 0) + (order.extraQuantity ?? 0));
+  return found;
+}
+
 /** A post that is not as it was in the contract, and in no variation order. */
 export interface ContractDeviation {
   id: string;
@@ -828,6 +855,8 @@ export function contractDeviations(data: ExecutionData, statement: ExecutionStat
   if (!data.baseline) return [];
   const rowIds = new Set((data.variations ?? []).map(order => order.chapterId ?? order.droppedId).filter((id): id is string => !!id));
   const inOrders = new Set([...rowIds, ...postsInChapters(statement.rows, rowIds)]);
+  // More of a post an order names: up to that quantity the estimate may hold it too.
+  const more = extraQuantities(data.variations ?? []);
   const list: ContractDeviation[] = [];
   for (const row of statement.rows) {
     if (row.kind !== 'post' || row.inContract === undefined || inOrders.has(row.id)) continue;
@@ -835,6 +864,8 @@ export function contractDeviations(data: ExecutionData, statement: ExecutionStat
     if (!row.inContract) list.push({ ...own, before: null, after: row.budgetQuantity, gone: false, priceChanged: true });
     else if (row.removed) list.push({ ...own, before: row.budgetQuantity, after: 0, gone: true, priceChanged: false });
     else if (row.estimateQuantity !== undefined || row.estimatePrice !== undefined) {
+      const added = (row.estimateQuantity ?? row.budgetQuantity) - row.budgetQuantity;
+      if (row.estimatePrice === undefined && added > 0 && added <= (more.get(row.id) ?? 0) + 1e-6) continue;
       list.push({ ...own, before: row.budgetQuantity, after: row.estimateQuantity ?? row.budgetQuantity, gone: false, priceChanged: row.estimatePrice !== undefined });
     }
   }

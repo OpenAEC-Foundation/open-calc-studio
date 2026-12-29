@@ -17,6 +17,12 @@ Bij de eerste termijn bewaart het programma de begroting als het contract. Wat e
 4. Vink **Akkoord** aan zodra de opdrachtgever akkoord is. De dag komt ernaast te staan; klik erop als het akkoord eerder was.
 5. Vul in de kolom **%** onder **Totaal gereed** in hoe ver het meerwerk is. Het begint op 0%.
 
+### Meer van een post uit het contract
+
+Komt er meer bij van iets dat al in het contract staat, bijvoorbeeld 10 m² wand extra? Kies de post onder **Meer van** en vul in de kolom **Hoev.** in hoeveel erbij komt. Het bedrag volgt uit de prijs van het contract; spreek je een andere prijs af, typ die dan in het bedragveld. De begroting zelf verandert niet.
+
+Vul je bij de post meer in dan er begroot is, dan telt het meerdere als voortgang van dit meerwerk.
+
 ### Het bedrag uitwerken in de begroting
 
 Klik op het icoontje in het bedragveld: **Uitwerken in de begroting**. Het programma maakt er een hoofdstuk voor, waarin je het werk berekent zoals elk ander werk. Het bedrag rekent mee tot de opdrachtgever akkoord is; daarna staat het afgesproken bedrag vast. Met hetzelfde icoontje ga je er later weer naartoe.

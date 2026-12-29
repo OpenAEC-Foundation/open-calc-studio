@@ -33,7 +33,7 @@ A line that does not apply is left out. The panel next to the table has the same
 
 ## Contract sum, retention, advance and signing
 
-You fill these in once for the project: **Budget › Project details**, card **Contract**. The button **Signing the payment certificate** in the panel opens the same card. There you enter who signs and where. Tick **Print boxes to sign** for two lines to sign under the certificate.
+You fill these in once for the project: **Budget › Project details**, card **Contract**. The button **Signing the payment certificate** in the panel opens the same details. There you enter who signs and where. Tick **Print boxes to sign** for two lines to sign under the certificate.
 
 The **retention** is the part the client keeps back until the work is finished. The **advance** is money the client paid beforehand: every term takes off a part of it, until it is used up. When 40% of the contract work is done, 40% of the advance is settled. Extra work does not count for that. Paying back the retention at the end is not in the app yet.
 

@@ -591,6 +591,8 @@
     "addMoreWork": "เพิ่มงานเพิ่ม",
     "variationDrops": "งานที่ตัดออก",
     "variationAmountOnly": "ยอดเงินอย่างเดียว",
+    "variationMoreOf": "เพิ่มจาก",
+    "variationOwnAmount": "ยอดเงินแยก ไม่มีรายการ",
     "milestonesNotWhole": "หมุดหมายรวมกันได้ {{percent}}% ไม่ใช่ 100% ดำเนินการต่อหรือไม่",
     "milestoneShare": "% ของมูลค่าสัญญา",
     "dropOf": "จาก {{quantity}}",

@@ -591,6 +591,8 @@
     "addMoreWork": "বাড়তি কাজ যোগ করুন",
     "variationDrops": "কী বাদ যাচ্ছে",
     "variationAmountOnly": "শুধু একটি অঙ্ক",
+    "variationMoreOf": "এর অতিরিক্ত",
+    "variationOwnAmount": "নিজস্ব অঙ্ক, কোনো আইটেম নয়",
     "milestonesNotWhole": "মাইলফলকগুলোর যোগফল {{percent}}%, 100% নয়। চালিয়ে যাবেন?",
     "milestoneShare": "চুক্তিমূল্যের %",
     "dropOf": "/ {{quantity}}",

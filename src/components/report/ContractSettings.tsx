@@ -59,7 +59,7 @@ const NumberField: React.FC<{
 };
 
 export const ContractSettings: React.FC<{
-  /** Opened from the payment certificate, to say who signs it. */
+  /** A dialog of its own, opened from the payment certificate: then there is nothing to fold. */
   atSigning?: boolean;
 }> = ({ atSigning = false }) => {
   const { t } = useTranslation();
@@ -89,9 +89,8 @@ export const ContractSettings: React.FC<{
     </div>
   );
 
-  return (
-    // Collapsed until something is entered: most estimates have no contract (yet).
-    <ProjectDataCard id="contract" className="contract-settings" icon={contractIcon} title={t('contract.title')} summary={filledIn} defaultOpen={atSigning || hasContractInfo(schedule.contract)} remember={!atSigning}>
+  const fields = (
+    <>
       <p className="contract-settings__intro">{t('contract.intro')}</p>
       <div className="contract-settings__grid">
         {field('contract-contractor', t('contract.contractor'),
@@ -126,6 +125,13 @@ export const ContractSettings: React.FC<{
           {t('contract.signBoxes')}
         </label>
       </div>
+    </>
+  );
+  if (atSigning) return <div className="contract-settings contract-settings--dialog">{fields}</div>;
+  return (
+    // Collapsed until something is entered: most estimates have no contract (yet).
+    <ProjectDataCard id="contract" className="contract-settings" icon={contractIcon} title={t('contract.title')} summary={filledIn} defaultOpen={hasContractInfo(schedule.contract)}>
+      {fields}
     </ProjectDataCard>
   );
 };

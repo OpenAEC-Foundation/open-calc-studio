@@ -591,6 +591,8 @@
     "addMoreWork": "Tambah pekerjaan tambah",
     "variationDrops": "Yang ditiadakan",
     "variationAmountOnly": "hanya berupa nilai",
+    "variationMoreOf": "Tambahan dari",
+    "variationOwnAmount": "nilai sendiri, tanpa item",
     "milestonesNotWhole": "Jumlah tonggak {{percent}}%, bukan 100%. Lanjutkan?",
     "milestoneShare": "% dari nilai kontrak",
     "dropOf": "dari {{quantity}}",

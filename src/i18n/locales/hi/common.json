@@ -591,6 +591,8 @@
     "addMoreWork": "अतिरिक्त कार्य जोड़ें",
     "variationDrops": "क्या हटता है",
     "variationAmountOnly": "केवल राशि",
+    "variationMoreOf": "इसका अतिरिक्त",
+    "variationOwnAmount": "अलग राशि, कोई मद नहीं",
     "milestonesNotWhole": "माइलस्टोन का जोड़ {{percent}}% है, 100% नहीं। जारी रखें?",
     "milestoneShare": "अनुबंध राशि का %",
     "dropOf": "/ {{quantity}}",

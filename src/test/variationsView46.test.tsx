@@ -321,8 +321,9 @@ describe('variation orders in the execution view (issue #46)', () => {
   it('the panel leads to who signs the payment certificate', async () => {
     await act(async () => button('Ondertekening termijnstaat')!.click());
     await vi.waitFor(() => expect(document.querySelector('#contract-sign-contractor')).not.toBeNull());
-    expect(document.querySelector<HTMLDetailsElement>('details.contract-settings')!.open).toBe(true);
-    expect(document.querySelector('.project-data-dialog')!.textContent).toMatch(/^Projectgegevens/);
+    // The contract, and nothing to fold in it.
+    expect(document.querySelector('.project-data-dialog details')).toBeNull();
+    expect(document.querySelector('.project-data-dialog')!.textContent).toMatch(/^Contract/);
   });
 
   it('extra work whose chapter was deleted goes on as an amount', async () => {
