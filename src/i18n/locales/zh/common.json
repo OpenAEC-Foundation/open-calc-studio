@@ -1025,7 +1025,21 @@
       "date": "价格日期",
       "applied": "已应用来源价格",
       "category": "类别",
-      "vatBasis": "{{taxName, tax:增值税}}基础"
+      "vatBasis": "{{taxName, tax:增值税}}基础",
+      "ownPrice": "自定价格",
+      "ownPriceHint": "点击输入您自己的价格。留空则恢复为库中的价格。",
+      "ownPriceLibrary": "库中价格：{{price}}",
+      "ownPriceNoLibrary": "库中没有此资源的价格。",
+      "ownPriceInvalid": "请输入大于或等于 0 的数字。",
+      "ownPriceField": "{{name}} 的价格",
+      "ownPriceFailed": "无法将价格保存到此电脑：{{error}}",
+      "ownArticle": "自有资源",
+      "ownArticleAdd": "添加自有资源",
+      "ownArticles": "自有资源列表",
+      "ownArticleNeedsDescription": "请输入描述。",
+      "ownArticleRemove": "移除自有资源",
+      "ownArticleRemoveConfirm": "从此电脑移除“{{name}}”？估算中的行会保留其价格。",
+      "libraryValue": "库中：{{value}}"
     },
     "import": {
       "tailMarkups": "此文件中没有加价项，已按 0 % 添加。",

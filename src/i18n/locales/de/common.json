@@ -971,7 +971,21 @@
       "date": "Preisdatum",
       "applied": "Übernommener Quellpreis",
       "category": "Kategorie",
-      "vatBasis": "{{taxName, tax:MwSt.}}-Basis"
+      "vatBasis": "{{taxName, tax:MwSt.}}-Basis",
+      "ownPrice": "eigener Preis",
+      "ownPriceHint": "Klicken Sie, um Ihren eigenen Preis einzugeben. Lassen Sie das Feld leer, gilt wieder der Preis aus der Bibliothek.",
+      "ownPriceLibrary": "Preis in der Bibliothek: {{price}}",
+      "ownPriceNoLibrary": "Die Bibliothek hat keinen Preis für diese Ressource.",
+      "ownPriceInvalid": "Geben Sie eine Zahl ab 0 ein.",
+      "ownPriceField": "Preis von {{name}}",
+      "ownPriceFailed": "Der Preis konnte auf diesem Computer nicht gespeichert werden: {{error}}",
+      "ownArticle": "Eigene Ressource",
+      "ownArticleAdd": "Eigene Ressource hinzufügen",
+      "ownArticles": "Eigene Ressourcen",
+      "ownArticleNeedsDescription": "Geben Sie eine Beschreibung ein.",
+      "ownArticleRemove": "Eigene Ressource entfernen",
+      "ownArticleRemoveConfirm": "„{{name}}“ von diesem Computer entfernen? Zeilen in Kalkulationen behalten ihren Preis.",
+      "libraryValue": "In der Bibliothek: {{value}}"
     },
     "shell": {
       "navigation": "Arbeitsbereich-Navigation",

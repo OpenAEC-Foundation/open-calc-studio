@@ -1025,7 +1025,21 @@
       "date": "मूल्य दिनांक",
       "applied": "लागू स्रोत मूल्य",
       "category": "श्रेणी",
-      "vatBasis": "{{taxName, tax:वैट}} आधार"
+      "vatBasis": "{{taxName, tax:वैट}} आधार",
+      "ownPrice": "अपनी कीमत",
+      "ownPriceHint": "अपनी कीमत दर्ज करने के लिए क्लिक करें। लाइब्रेरी की कीमत पर लौटने के लिए इसे खाली छोड़ें।",
+      "ownPriceLibrary": "लाइब्रेरी की कीमत: {{price}}",
+      "ownPriceNoLibrary": "लाइब्रेरी में इस संसाधन की कोई कीमत नहीं है।",
+      "ownPriceInvalid": "0 या उससे बड़ी संख्या दर्ज करें।",
+      "ownPriceField": "{{name}} की कीमत",
+      "ownPriceFailed": "कीमत इस कंप्यूटर पर सहेजी नहीं जा सकी: {{error}}",
+      "ownArticle": "अपना संसाधन",
+      "ownArticleAdd": "अपना संसाधन जोड़ें",
+      "ownArticles": "अपने संसाधन",
+      "ownArticleNeedsDescription": "विवरण दर्ज करें।",
+      "ownArticleRemove": "अपना संसाधन हटाएँ",
+      "ownArticleRemoveConfirm": "“{{name}}” को इस कंप्यूटर से हटाएँ? अनुमानों की पंक्तियाँ अपनी कीमत रखती हैं।",
+      "libraryValue": "लाइब्रेरी में: {{value}}"
     },
     "import": {
       "tailMarkups": "इस फ़ाइल में कोई मार्कअप नहीं है। इन्हें 0 % पर जोड़ा गया है।",

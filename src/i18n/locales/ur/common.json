@@ -1025,7 +1025,21 @@
       "date": "قیمت کی تاریخ",
       "applied": "لاگو شدہ ماخذ قیمت",
       "category": "زمرہ",
-      "vatBasis": "ویلیو ایڈڈ {{taxName, tax:ٹیکس}} کی بنیاد"
+      "vatBasis": "ویلیو ایڈڈ {{taxName, tax:ٹیکس}} کی بنیاد",
+      "ownPrice": "اپنی قیمت",
+      "ownPriceHint": "اپنی قیمت درج کرنے کے لیے کلک کریں۔ لائبریری کی قیمت پر واپس جانے کے لیے اسے خالی چھوڑ دیں۔",
+      "ownPriceLibrary": "لائبریری کی قیمت: {{price}}",
+      "ownPriceNoLibrary": "لائبریری میں اس وسیلے کی کوئی قیمت نہیں۔",
+      "ownPriceInvalid": "0 یا اس سے بڑا عدد درج کریں۔",
+      "ownPriceField": "{{name}} کی قیمت",
+      "ownPriceFailed": "قیمت اس کمپیوٹر پر محفوظ نہیں ہو سکی: {{error}}",
+      "ownArticle": "اپنا وسیلہ",
+      "ownArticleAdd": "اپنا وسیلہ شامل کریں",
+      "ownArticles": "اپنے وسائل",
+      "ownArticleNeedsDescription": "تفصیل درج کریں۔",
+      "ownArticleRemove": "اپنا وسیلہ ہٹائیں",
+      "ownArticleRemoveConfirm": "“{{name}}” کو اس کمپیوٹر سے ہٹائیں؟ تخمینوں کی قطاریں اپنی قیمت برقرار رکھتی ہیں۔",
+      "libraryValue": "لائبریری میں: {{value}}"
     },
     "import": {
       "tailMarkups": "اس فائل میں اضافی چارجز نہیں ہیں۔ انہیں 0 % پر شامل کیا گیا ہے۔",

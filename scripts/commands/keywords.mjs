@@ -99,6 +99,8 @@ export const keywords = {
   'library.select': ['price list', 'catalogue', 'activate', 'switch'],
   'library.rename': ['price list', 'catalogue', 'title'],
   'library.remove': ['price list', 'catalogue', 'delete'],
+  'library.setPrice': ['custom', 'override', 'edit', 'cost', 'resource', 'catalogue'],
+  'library.addArticle': ['create', 'new', 'custom', 'material', 'resource', 'product'],
   'priceUpdate.preview': ['refresh', 'current prices', 'check', 'outdated', 'latest', 'difference'],
   'priceUpdate.apply': ['refresh', 'accept', 'confirm'],
   'priceUpdate.discard': ['cancel', 'reject'],

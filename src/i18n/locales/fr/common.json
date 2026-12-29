@@ -1025,7 +1025,21 @@
       "date": "Date du prix",
       "applied": "Prix source appliqué",
       "category": "Catégorie",
-      "vatBasis": "Base de {{taxName, tax:TVA}}"
+      "vatBasis": "Base de {{taxName, tax:TVA}}",
+      "ownPrice": "prix personnel",
+      "ownPriceHint": "Cliquez pour saisir votre propre prix. Laissez le champ vide pour revenir au prix de la bibliothèque.",
+      "ownPriceLibrary": "Prix de la bibliothèque : {{price}}",
+      "ownPriceNoLibrary": "La bibliothèque n'a pas de prix pour cette ressource.",
+      "ownPriceInvalid": "Saisissez un nombre supérieur ou égal à 0.",
+      "ownPriceField": "Prix de {{name}}",
+      "ownPriceFailed": "Le prix n'a pas pu être enregistré sur cet ordinateur : {{error}}",
+      "ownArticle": "Ressource personnelle",
+      "ownArticleAdd": "Ajouter une ressource personnelle",
+      "ownArticles": "Ressources personnelles",
+      "ownArticleNeedsDescription": "Saisissez une description.",
+      "ownArticleRemove": "Supprimer la ressource personnelle",
+      "ownArticleRemoveConfirm": "Supprimer « {{name}} » de cet ordinateur ? Les lignes des devis conservent leur prix.",
+      "libraryValue": "Dans la bibliothèque : {{value}}"
     },
     "import": {
       "tailMarkups": "Ce fichier ne contient pas de majorations. Elles sont ajoutées à 0 %.",

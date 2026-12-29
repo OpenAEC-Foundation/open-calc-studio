@@ -1025,7 +1025,21 @@
       "date": "দামের তারিখ",
       "applied": "প্রয়োগকৃত উৎস দাম",
       "category": "বিভাগ",
-      "vatBasis": "{{taxName, tax:ভ্যাট}}ের ভিত্তি"
+      "vatBasis": "{{taxName, tax:ভ্যাট}}ের ভিত্তি",
+      "ownPrice": "নিজের মূল্য",
+      "ownPriceHint": "নিজের মূল্য লিখতে ক্লিক করুন। লাইব্রেরির মূল্যে ফিরতে ঘরটি খালি রাখুন।",
+      "ownPriceLibrary": "লাইব্রেরির মূল্য: {{price}}",
+      "ownPriceNoLibrary": "এই রিসোর্সের জন্য লাইব্রেরিতে কোনো মূল্য নেই।",
+      "ownPriceInvalid": "0 বা তার বেশি একটি সংখ্যা লিখুন।",
+      "ownPriceField": "{{name}}-এর মূল্য",
+      "ownPriceFailed": "মূল্যটি এই কম্পিউটারে সংরক্ষণ করা যায়নি: {{error}}",
+      "ownArticle": "নিজের রিসোর্স",
+      "ownArticleAdd": "নিজের রিসোর্স যোগ করুন",
+      "ownArticles": "নিজের রিসোর্সসমূহ",
+      "ownArticleNeedsDescription": "একটি বিবরণ লিখুন।",
+      "ownArticleRemove": "নিজের রিসোর্স সরান",
+      "ownArticleRemoveConfirm": "এই কম্পিউটার থেকে “{{name}}” সরাবেন? এস্টিমেটের সারিগুলো তাদের মূল্য রাখবে।",
+      "libraryValue": "লাইব্রেরিতে: {{value}}"
     },
     "import": {
       "tailMarkups": "এই ফাইলে কোনো মার্কআপ নেই। সেগুলো 0 % হিসেবে যোগ করা হয়েছে।",

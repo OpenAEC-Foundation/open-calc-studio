@@ -1025,7 +1025,21 @@
       "date": "Дата ціни",
       "applied": "Застосована ціна з джерела",
       "category": "Категорія",
-      "vatBasis": "База {{taxName, tax:ПДВ}}"
+      "vatBasis": "База {{taxName, tax:ПДВ}}",
+      "ownPrice": "власна ціна",
+      "ownPriceHint": "Натисніть, щоб ввести власну ціну. Залиште поле порожнім, щоб повернути ціну з бібліотеки.",
+      "ownPriceLibrary": "Ціна в бібліотеці: {{price}}",
+      "ownPriceNoLibrary": "У бібліотеці немає ціни для цього ресурсу.",
+      "ownPriceInvalid": "Введіть число, не менше за 0.",
+      "ownPriceField": "Ціна: {{name}}",
+      "ownPriceFailed": "Не вдалося зберегти ціну на цьому комп’ютері: {{error}}",
+      "ownArticle": "Власний ресурс",
+      "ownArticleAdd": "Додати власний ресурс",
+      "ownArticles": "Власні ресурси",
+      "ownArticleNeedsDescription": "Введіть опис.",
+      "ownArticleRemove": "Видалити власний ресурс",
+      "ownArticleRemoveConfirm": "Видалити «{{name}}» з цього комп’ютера? Рядки в кошторисах збережуть свою ціну.",
+      "libraryValue": "У бібліотеці: {{value}}"
     },
     "import": {
       "tailMarkups": "У цьому файлі немає націнок. Їх додано зі значенням 0 %.",

@@ -5,6 +5,7 @@ import { setTaxCountryGetter } from '@/i18n/taxLabels';
 import { pdfQuantities } from '@/services/pdf/pdfWorkspace';
 import { libraryChoiceKeyOf, withActiveLibraries } from '@/services/pricing/priceLibraries';
 import { subscribeOwnLibraries } from '@/services/pricing/ownLibraries';
+import { subscribeOwnPrices, withOwnPrices } from '@/services/pricing/ownPrices';
 import { createCostScheduleSlice, type CostScheduleSlice } from './slices/costScheduleSlice';
 import { createCostItemsSlice, type CostItemsSlice } from './slices/costItemsSlice';
 import { createSelectionSlice, type SelectionSlice } from './slices/selectionSlice';
@@ -93,6 +94,8 @@ useAppStore.subscribe((state, previous) => {
   // or switching tabs. Imported and added loose resources stay.
   if (state.schedule !== previous.schedule && libraryChoiceKeyOf(state.schedule) !== libraryChoiceKeyOf(previous.schedule)) {
     rebuildResourceLibrary();
+  } else if (state.schedule.currency !== previous.schedule.currency) {
+    layOwnPrices();
   }
   // Eigenschappen open of dicht onthouden, ook als een werkplek het verandert.
   if (state.showPropertiesPanel !== previous.showPropertiesPanel) savePropertiesPanel(state.showPropertiesPanel);
@@ -105,6 +108,15 @@ function rebuildResourceLibrary(): void {
 
 // Own libraries load after start-up and change on import, update or removal.
 subscribeOwnLibraries(rebuildResourceLibrary);
+
+/** The own prices in the currency of the estimate, over the articles that are there already. */
+function layOwnPrices(): void {
+  const { resourceLibrary, schedule } = useAppStore.getState();
+  const next = withOwnPrices(resourceLibrary, schedule.currency);
+  if (next !== resourceLibrary) useAppStore.setState({ resourceLibrary: next });
+}
+layOwnPrices();
+subscribeOwnPrices(layOwnPrices);
 
 // Debug: expose store on window in dev mode
 if (import.meta.env.DEV) {

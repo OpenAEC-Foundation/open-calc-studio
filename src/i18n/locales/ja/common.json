@@ -1025,7 +1025,21 @@
       "date": "価格基準日",
       "applied": "適用済みの出典価格",
       "category": "カテゴリ",
-      "vatBasis": "付加価値税の基準{{taxName, tax:__optional__}}"
+      "vatBasis": "付加価値税の基準{{taxName, tax:__optional__}}",
+      "ownPrice": "独自の価格",
+      "ownPriceHint": "クリックして独自の価格を入力します。空欄にするとライブラリの価格に戻ります。",
+      "ownPriceLibrary": "ライブラリの価格：{{price}}",
+      "ownPriceNoLibrary": "このリソースの価格はライブラリにありません。",
+      "ownPriceInvalid": "0 以上の数値を入力してください。",
+      "ownPriceField": "{{name}} の価格",
+      "ownPriceFailed": "価格をこのコンピューターに保存できませんでした：{{error}}",
+      "ownArticle": "独自のリソース",
+      "ownArticleAdd": "独自のリソースを追加",
+      "ownArticles": "独自のリソース一覧",
+      "ownArticleNeedsDescription": "説明を入力してください。",
+      "ownArticleRemove": "独自のリソースを削除",
+      "ownArticleRemoveConfirm": "「{{name}}」をこのコンピューターから削除しますか？積算の行は価格を保持します。",
+      "libraryValue": "ライブラリでは: {{value}}"
     },
     "import": {
       "tailMarkups": "このファイルには諸経費の行がありません。0 % で追加しました。",

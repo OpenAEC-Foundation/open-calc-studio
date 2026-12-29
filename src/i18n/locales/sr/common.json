@@ -1025,7 +1025,21 @@
       "date": "Датум цене",
       "applied": "Примењена изворна цена",
       "category": "Категорија",
-      "vatBasis": "Основица {{taxName, tax:ПДВ}}-а"
+      "vatBasis": "Основица {{taxName, tax:ПДВ}}-а",
+      "ownPrice": "сопствена цена",
+      "ownPriceHint": "Кликните да унесете своју цену. Оставите поље празно да се врати цена из библиотеке.",
+      "ownPriceLibrary": "Цена у библиотеци: {{price}}",
+      "ownPriceNoLibrary": "Библиотека нема цену за овај ресурс.",
+      "ownPriceInvalid": "Унесите број 0 или већи.",
+      "ownPriceField": "Цена: {{name}}",
+      "ownPriceFailed": "Цену није било могуће сачувати на овом рачунару: {{error}}",
+      "ownArticle": "Сопствени ресурс",
+      "ownArticleAdd": "Додај сопствени ресурс",
+      "ownArticles": "Сопствени ресурси",
+      "ownArticleNeedsDescription": "Унесите опис.",
+      "ownArticleRemove": "Уклони сопствени ресурс",
+      "ownArticleRemoveConfirm": "Уклонити „{{name}}“ са овог рачунара? Редови у предрачунима задржавају своју цену.",
+      "libraryValue": "У библиотеци: {{value}}"
     },
     "import": {
       "tailMarkups": "Ова датотека нема додатака на трошкове. Додати су са 0 %.",

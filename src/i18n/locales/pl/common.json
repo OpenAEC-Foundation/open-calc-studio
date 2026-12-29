@@ -1027,7 +1027,21 @@
       "date": "Data ceny",
       "applied": "Zastosowana cena źródłowa",
       "category": "Kategoria",
-      "vatBasis": "Podstawa {{taxName, tax:VAT}}"
+      "vatBasis": "Podstawa {{taxName, tax:VAT}}",
+      "ownPrice": "własna cena",
+      "ownPriceHint": "Kliknij, aby wpisać własną cenę. Pozostaw pole puste, aby wrócić do ceny z biblioteki.",
+      "ownPriceLibrary": "Cena w bibliotece: {{price}}",
+      "ownPriceNoLibrary": "Biblioteka nie ma ceny dla tego zasobu.",
+      "ownPriceInvalid": "Wprowadź liczbę 0 lub większą.",
+      "ownPriceField": "Cena: {{name}}",
+      "ownPriceFailed": "Nie udało się zapisać ceny na tym komputerze: {{error}}",
+      "ownArticle": "Własny zasób",
+      "ownArticleAdd": "Dodaj własny zasób",
+      "ownArticles": "Własne zasoby",
+      "ownArticleNeedsDescription": "Wprowadź opis.",
+      "ownArticleRemove": "Usuń własny zasób",
+      "ownArticleRemoveConfirm": "Usunąć „{{name}}” z tego komputera? Wiersze w kosztorysach zachowają swoją cenę.",
+      "libraryValue": "W bibliotece: {{value}}"
     },
     "import": {
       "tailMarkups": "Ten plik nie zawiera narzutów. Dodano je ze stawką 0 %.",

@@ -19,7 +19,7 @@ Een regel die je uit een prijsbibliotheek hebt toegevoegd, onthoudt zijn bron. S
 4. Vink in de tabel de regels aan die je wilt bijwerken, of klik op **Alle wijzigingen selecteren**.
 5. Klik op **Geselecteerde prijzen toepassen**.
 
-**Geladen catalogus vergelijken** vergelijkt de begroting met de prijsbibliotheken die nu aan staan, bijvoorbeeld nadat je een nieuwe versie van je eigen prijslijst hebt ingelezen. **Catalogus JSON** leest een nieuwer catalogusbestand in met dezelfde catalogus- en artikelcodes.
+**Geladen catalogus vergelijken** vergelijkt de begroting met de prijsbibliotheken die nu aan staan, bijvoorbeeld nadat je een nieuwe versie van je eigen prijslijst hebt ingelezen of in de bibliotheek een eigen prijs hebt ingevuld. **Catalogus JSON** leest een nieuwer catalogusbestand in met dezelfde catalogus- en artikelcodes.
 
 Alleen regels met de status **Gewijzigd** kun je aanvinken. De andere statussen vertellen waarom een regel blijft zoals hij is:
 

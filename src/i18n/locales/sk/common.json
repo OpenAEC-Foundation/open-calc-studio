@@ -1027,7 +1027,21 @@
       "date": "Dátum ceny",
       "applied": "Použitá zdrojová cena",
       "category": "Kategória",
-      "vatBasis": "Základ {{taxName, tax:DPH}}"
+      "vatBasis": "Základ {{taxName, tax:DPH}}",
+      "ownPrice": "vlastná cena",
+      "ownPriceHint": "Kliknutím zadáte vlastnú cenu. Ak necháte pole prázdne, vráti sa cena z knižnice.",
+      "ownPriceLibrary": "Cena v knižnici: {{price}}",
+      "ownPriceNoLibrary": "Knižnica nemá pre tento zdroj cenu.",
+      "ownPriceInvalid": "Zadajte číslo 0 alebo vyššie.",
+      "ownPriceField": "Cena: {{name}}",
+      "ownPriceFailed": "Cenu sa nepodarilo uložiť na tento počítač: {{error}}",
+      "ownArticle": "Vlastný zdroj",
+      "ownArticleAdd": "Pridať vlastný zdroj",
+      "ownArticles": "Vlastné zdroje",
+      "ownArticleNeedsDescription": "Zadajte popis.",
+      "ownArticleRemove": "Odstrániť vlastný zdroj",
+      "ownArticleRemoveConfirm": "Odstrániť „{{name}}“ z tohto počítača? Riadky v rozpočtoch si ponechajú cenu.",
+      "libraryValue": "V knižnici: {{value}}"
     },
     "import": {
       "tailMarkups": "Tento súbor neobsahuje prirážky. Boli pridané s 0 %.",

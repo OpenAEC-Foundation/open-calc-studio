@@ -19,7 +19,7 @@ A line you added from a price library remembers its source. Select the line and 
 4. In the table, tick the rows you want to update, or click **Select all changes**.
 5. Click **Apply selected prices**.
 
-**Compare loaded catalogue** compares the estimate with the price libraries that are switched on now, for example after you loaded a new version of your own price list. **Catalogue JSON** reads a newer catalogue file with the same catalogue and article codes.
+**Compare loaded catalogue** compares the estimate with the price libraries that are switched on now, for example after you loaded a new version of your own price list or entered an own price in the library. **Catalogue JSON** reads a newer catalogue file with the same catalogue and article codes.
 
 Only rows with the status **Changed** can be ticked. The other statuses tell you why a row is left alone:
 

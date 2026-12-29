@@ -1025,7 +1025,21 @@
       "date": "Tarikh harga",
       "applied": "Harga sumber yang diterapkan",
       "category": "Kategori",
-      "vatBasis": "Asas {{taxName, tax:SST}}"
+      "vatBasis": "Asas {{taxName, tax:SST}}",
+      "ownPrice": "harga sendiri",
+      "ownPriceHint": "Klik untuk memasukkan harga anda sendiri. Biarkan kosong untuk kembali kepada harga pustaka.",
+      "ownPriceLibrary": "Harga pustaka: {{price}}",
+      "ownPriceNoLibrary": "Pustaka tiada harga untuk sumber ini.",
+      "ownPriceInvalid": "Masukkan nombor 0 atau lebih.",
+      "ownPriceField": "Harga {{name}}",
+      "ownPriceFailed": "Harga tidak dapat disimpan pada komputer ini: {{error}}",
+      "ownArticle": "Sumber sendiri",
+      "ownArticleAdd": "Tambah sumber sendiri",
+      "ownArticles": "Senarai sumber sendiri",
+      "ownArticleNeedsDescription": "Masukkan penerangan.",
+      "ownArticleRemove": "Alih keluar sumber sendiri",
+      "ownArticleRemoveConfirm": "Alih keluar “{{name}}” daripada komputer ini? Baris dalam anggaran mengekalkan harganya.",
+      "libraryValue": "Dalam pustaka: {{value}}"
     },
     "import": {
       "tailMarkups": "Fail ini tiada tokokan. Ia ditambah pada 0 %.",

@@ -1025,7 +1025,21 @@
       "date": "Data do preço",
       "applied": "Preço de origem aplicado",
       "category": "Categoria",
-      "vatBasis": "Base do {{taxName, tax:IVA}}"
+      "vatBasis": "Base do {{taxName, tax:IVA}}",
+      "ownPrice": "preço próprio",
+      "ownPriceHint": "Clique para introduzir o seu próprio preço. Deixe o campo vazio para voltar ao preço da biblioteca.",
+      "ownPriceLibrary": "Preço da biblioteca: {{price}}",
+      "ownPriceNoLibrary": "A biblioteca não tem preço para este recurso.",
+      "ownPriceInvalid": "Introduza um número igual ou superior a 0.",
+      "ownPriceField": "Preço de {{name}}",
+      "ownPriceFailed": "Não foi possível guardar o preço neste computador: {{error}}",
+      "ownArticle": "Recurso próprio",
+      "ownArticleAdd": "Adicionar recurso próprio",
+      "ownArticles": "Recursos próprios",
+      "ownArticleNeedsDescription": "Introduza uma descrição.",
+      "ownArticleRemove": "Remover recurso próprio",
+      "ownArticleRemoveConfirm": "Remover “{{name}}” deste computador? As linhas nos orçamentos mantêm o seu preço.",
+      "libraryValue": "Na biblioteca: {{value}}"
     },
     "import": {
       "tailMarkups": "Este ficheiro não tem encargos adicionais. Foram acrescentados a 0 %.",

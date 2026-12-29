@@ -1025,7 +1025,21 @@
       "date": "Data del preu",
       "applied": "Preu d'origen aplicat",
       "category": "Categoria",
-      "vatBasis": "Base de l’{{taxName, tax:IVA}}"
+      "vatBasis": "Base de l’{{taxName, tax:IVA}}",
+      "ownPrice": "preu propi",
+      "ownPriceHint": "Feu clic per introduir el vostre preu. Deixeu el camp buit per tornar al preu de la biblioteca.",
+      "ownPriceLibrary": "Preu de la biblioteca: {{price}}",
+      "ownPriceNoLibrary": "La biblioteca no té cap preu per a aquest recurs.",
+      "ownPriceInvalid": "Introduïu un nombre igual o superior a 0.",
+      "ownPriceField": "Preu de {{name}}",
+      "ownPriceFailed": "No s'ha pogut desar el preu en aquest ordinador: {{error}}",
+      "ownArticle": "Recurs propi",
+      "ownArticleAdd": "Afegeix un recurs propi",
+      "ownArticles": "Recursos propis",
+      "ownArticleNeedsDescription": "Introduïu una descripció.",
+      "ownArticleRemove": "Elimina el recurs propi",
+      "ownArticleRemoveConfirm": "Voleu eliminar «{{name}}» d'aquest ordinador? Les files dels pressupostos conserven el preu.",
+      "libraryValue": "A la biblioteca: {{value}}"
     },
     "import": {
       "tailMarkups": "Aquest fitxer no té recàrrecs. S’han afegit al 0 %.",

@@ -627,7 +627,7 @@ const fileCore = attribute<FileData>()('openaec::calc::document', {
 });
 
 const filePriceArticles = whole<FileData>()('openaec::calc::priceArticles', 'resourceLibrary',
-  list(object<ResourceLibraryItem>('resourceLibrary', {
+  list(object<Omit<ResourceLibraryItem, 'libraryPrice' | 'libraryDetails'>>('resourceLibrary', {
     id: required('id', text, ''),
     code: required('code', text, ''),
     description: required('description', text, ''),
@@ -643,7 +643,8 @@ const filePriceArticles = whole<FileData>()('openaec::calc::priceArticles', 'res
     referenceUnitPrice: optional('referencePrice', real),
     originalUnit: optional('originalUnit', text),
     unitSupported: optional('unitSupported', flag),
-  })));
+    // Een eigen prijs, soort of eenheid hoort bij de computer, niet bij het bestand.
+  }, ['libraryPrice', 'libraryDetails'])));
 
 export const DOCUMENT_ATTRIBUTES = [fileCore, filePriceArticles] as const;
 

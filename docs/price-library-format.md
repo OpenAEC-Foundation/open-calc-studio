@@ -121,6 +121,8 @@ Import a file with **Price library → Import library…** in the library dialog
 | Rename | *Rename*: only the name you see changes, not the catalogue ID. |
 | Remove | *Remove*: the library leaves this computer. Rows in estimates keep their prices; estimates that use the library say it is missing. |
 
+Users can also enter their own price for any article in the library dialog, and add own articles. An own price is kept on this computer per article ID and currency, apart from the library, so a new version of the library does not overwrite it as long as the article keeps its ID. Own articles are in an own library with the catalogue ID `own-articles`.
+
 Article IDs follow the same rule as for country libraries: `<catalogue ID>:<article id>`. For a JSON file the catalogue ID is its `id`, else its `name`; for a table, BMEcat or ZSX file it is the file name without extension. Articles in a BMEcat or ZSX file keep their code as article id, so a newer price list keeps the links. Give a JSON library a stable `id` if you will send newer versions.
 
 ### JSON

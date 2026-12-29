@@ -1,15 +1,19 @@
 import { useAppStore } from '@/state/appStore';
+import type { ResourceType } from '@/types/costModel';
+import { uiText } from '@/i18n/uiText';
 import { COUNTRY_CODES } from '@/utils/countries';
 import { loadOwnLibraries, listOwnLibraries, ownLibrariesLoaded, ownLibraryLoadError, getOwnLibrary, saveOwnLibrary, removeOwnLibrary, renameOwnLibrary } from './ownLibraries';
+import { addOwnArticle, clearOwnPrice, loadOwnPrices, OWN_ARTICLES_ID, ownPricesLoadError, setOwnPrice } from './ownPrices';
 import { prepareOwnLibraryFile, type LibraryColumnMapping } from './ownLibraryImport';
 import { activeLibrariesOf, ENGLISH_LIBRARY, libraryOfCountry, priceCountryOf, PRICE_LIBRARY_COUNTRIES, ownLibraryKey } from './priceLibraries';
-import { choosePriceCountry, setActiveLibraries, toggleLibrary } from './choosePriceCountry';
+import { activateOwnLibrary, choosePriceCountry, setActiveLibraries, toggleLibrary } from './choosePriceCountry';
 
 /** Same persistent library operations as the UI, exposed through app_command / calc_run_action. */
 export async function libraryCommand(action: string, params: Record<string, unknown>) {
   const allowed: Record<string, string[]> = {
     list: [], import: ['fileName', 'content', 'dataBase64', 'columnMapping', 'updateId', 'replace'],
     select: ['keys', 'country'], rename: ['id', 'name'], remove: ['id'],
+    setPrice: ['itemId', 'price'], addArticle: ['code', 'description', 'resourceType', 'unit', 'price'],
   };
   if (!Object.prototype.hasOwnProperty.call(allowed, action) || Object.keys(params).some(k => !allowed[action].includes(k))) throw Error('Unknown library action or parameter.');
   if (!ownLibrariesLoaded() || ownLibraryLoadError() !== null) await loadOwnLibraries();
@@ -43,6 +47,32 @@ export async function libraryCommand(action: string, params: Record<string, unkn
     if (params.country !== undefined) choosePriceCountry((params.country as string).toUpperCase());
     if (params.keys !== undefined) setActiveLibraries(params.keys as string[]);
     return { country: priceCountryOf(useAppStore.getState().schedule), active: activeLibrariesOf(useAppStore.getState().schedule) };
+  }
+  if (action === 'setPrice' || action === 'addArticle') {
+    if (!state.activeDocumentId) throw Error('Open an estimate first.');
+    const { price = null } = params, { currency } = state.schedule;
+    if (price !== null && (typeof price !== 'number' || !Number.isFinite(price) || price < 0)) throw Error('price must be a number of 0 or more, or null.');
+    await loadOwnPrices();
+    if (ownPricesLoadError() !== null) throw Error('Own price storage could not be read.');
+    if (action === 'setPrice') {
+      const { itemId } = params;
+      // Leaving the price out must not wipe it.
+      if (params.price === undefined) throw Error('price is required; null goes back to the library price.');
+      if (typeof itemId !== 'string' || !useAppStore.getState().resourceLibrary.some(item => item.id === itemId)) throw Error('Unknown article id in the libraries of this estimate.');
+      try {
+        await (price === null ? clearOwnPrice(itemId, currency) : setOwnPrice(itemId, currency, price));
+      } catch (e) {
+        throw Error(uiText('pricing.ownPriceFailed', 'The price could not be saved on this computer: {{error}}', { error: e instanceof Error ? e.message : String(e) }));
+      }
+      const article = useAppStore.getState().resourceLibrary.find(item => item.id === itemId);
+      return { itemId, price: article?.defaultUnitPrice ?? null, currency: article?.currency, libraryPrice: article?.libraryPrice?.price };
+    }
+    const { code = '', description, resourceType, unit } = params;
+    if (typeof code !== 'string' || typeof description !== 'string' || description.trim() === '' || typeof unit !== 'string' || unit.trim() === '') throw Error('description and unit are required; code is text.');
+    if (!['arbeid', 'materiaal', 'materieel', 'onderaannemer', 'overig'].includes(resourceType as string)) throw Error('Unknown resourceType.');
+    const itemId = await addOwnArticle({ code, description, resourceType: resourceType as ResourceType, unit, price }, currency);
+    activateOwnLibrary(OWN_ARTICLES_ID);
+    return { itemId };
   }
   if (typeof params.id !== 'string' || !getOwnLibrary(params.id)) throw Error('Unknown own library id.');
   if (action === 'rename') {

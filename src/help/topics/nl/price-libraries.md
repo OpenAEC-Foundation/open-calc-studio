@@ -2,7 +2,7 @@
 title: Prijsbibliotheken
 section: estimate
 order: 40
-keywords: middelen, materialen, prijzen, catalogus, leverancier, prijslijst, artikel, middel toevoegen, eigen bibliotheek, prijzen verhogen, indexeren, percentage, prijzen per middel, prijs overal wijzigen
+keywords: middelen, materialen, prijzen, catalogus, leverancier, prijslijst, artikel, middel toevoegen, eigen bibliotheek, eigen prijs, prijs aanpassen, eigen artikel, prijzen verhogen, indexeren, percentage, prijzen per middel, prijs overal wijzigen
 ---
 
 Een prijsbibliotheek is een lijst met middelen (arbeid, materiaal, materieel, onderaanneming) met een eenheid en een prijs. Je gebruikt hem als je een bekend middel in de begroting wilt zetten in plaats van het zelf in te typen, of als je met de prijslijst van een leverancier wilt werken.
@@ -12,13 +12,13 @@ Een prijsbibliotheek is een lijst met middelen (arbeid, materiaal, materieel, on
 1. Klik op de begrotingspost waar het middel onder hoort.
 2. Klik op het tabblad **Begroting** op **Prijsbibliotheek**.
 3. Typ een deel van de code, naam of categorie in het zoekvak, of kies links een categorie.
-4. Selecteer het middel en klik op **Toevoegen**, of dubbelklik erop. `Enter` voegt het geselecteerde middel toe; `Esc` sluit het venster.
+4. Selecteer het middel en klik op **Toevoegen**, of dubbelklik op de omschrijving. `Enter` voegt het geselecteerde middel toe; `Esc` sluit het venster.
 
 Het middel komt als rekenregel onder de post. Onderin het venster zie je bij **Wordt toegevoegd aan:** welke post dat wordt. Heb je geen post geselecteerd, dan komt er een nieuwe begrotingspost.
 
 Lange omschrijvingen: sleep de rand naast **Omschrijving** om de kolom breder te maken, of dubbelklik erop voor de langste tekst in beeld.
 
-Een middel zonder prijs toont **Invullen**. Het wordt zonder prijs toegevoegd, met een notitie dat je een gecontroleerde prijs moet invullen.
+Een middel zonder prijs toont **Invullen**. Klik erop om je eigen prijs in te vullen. Doe je dat niet, dan wordt het zonder prijs toegevoegd, met een notitie dat je een gecontroleerde prijs moet invullen.
 
 ## Welke bibliotheken je ziet
 
@@ -28,6 +28,32 @@ Links, onder **Prijsbibliotheken**, zet je bibliotheken aan of uit voor deze beg
 - Je eigen bibliotheken: prijslijsten die je hebt geïmporteerd. Ze worden op deze computer bewaard, zodat elke begroting ze kan gebruiken.
 
 Naast een eigen bibliotheek kun je hem hernoemen, een **Nieuwe versie…** van dezelfde lijst inlezen of hem **Verwijderen**. Regels die al in een begroting staan, houden hun prijs.
+
+## Je eigen prijs invullen
+
+Je kunt de prijzen in de lijst aanpassen, ook in de Engelse bibliotheek en in je eigen prijslijsten.
+
+1. Klik in het venster van de prijsbibliotheek op de prijs, of op **Invullen** als er geen prijs is.
+2. Typ je prijs en druk op `Enter`; je gaat dan door naar de prijs eronder. Met `Esc` annuleer je.
+
+Onder je eigen prijs staat een stippellijn. Wijs hem aan om de prijs uit de bibliotheek te zien. Wil je die terug, klik dan op je prijs, maak het vak leeg en druk op `Enter`.
+
+De soort en de eenheid pas je op dezelfde manier aan: klik erop in de lijst. De prijs blijft gelijk, dus kijk of hij klopt bij de nieuwe eenheid. Regels die al in een begroting staan, houden hun eenheid; **Prijsupdates beoordelen** laat hun prijs dan met rust.
+
+- Je eigen prijzen, soorten en eenheden worden op deze computer bewaard, voor al je begrotingen. Ze staan niet in het begrotingsbestand.
+- Een eigen prijs geldt voor één valuta. Een prijs in euro's zie je niet in een begroting in dollars.
+- Een nieuwe versie van de bibliotheek of prijslijst verandert je eigen prijs niet.
+- Regels die al in een begroting staan, veranderen niet vanzelf. Klik op **Prijsupdates beoordelen** om de nieuwe prijs daar over te nemen. Zie [Prijsbronnen en updates](help:price-sources).
+
+## Een eigen artikel toevoegen
+
+Staat een middel in geen enkele bibliotheek, voeg het dan zelf toe.
+
+1. Klik onderaan de lijst op **Eigen artikel**.
+2. Vul de omschrijving, het type en de eenheid in. De code en de prijs mag je leeg laten.
+3. Klik op **Opslaan**.
+
+Het komt in de bibliotheek **Eigen artikelen**, die voor deze begroting aan gaat. Het wordt op deze computer bewaard, dus je kunt het ook in andere begrotingen gebruiken: zet **Eigen artikelen** daar aan. Wil je er een verwijderen, selecteer het dan en klik onderin op **Eigen artikel verwijderen**. Regels in begrotingen houden hun prijs.
 
 ## Een eigen prijslijst importeren
 

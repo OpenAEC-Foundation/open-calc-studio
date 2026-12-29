@@ -1052,7 +1052,21 @@
       "date": "Price date",
       "applied": "Applied source price",
       "category": "Category",
-      "vatBasis": "{{taxName, tax:VAT}} basis"
+      "vatBasis": "{{taxName, tax:VAT}} basis",
+      "ownPrice": "own price",
+      "ownPriceHint": "Click to enter your own price. Leave it empty to go back to the library price.",
+      "ownPriceLibrary": "Library price: {{price}}",
+      "ownPriceNoLibrary": "The library has no price for this resource.",
+      "ownPriceInvalid": "Enter a number of 0 or more.",
+      "ownPriceField": "Price of {{name}}",
+      "ownPriceFailed": "The price could not be saved on this computer: {{error}}",
+      "ownArticle": "Own resource",
+      "ownArticleAdd": "Add own resource",
+      "ownArticles": "Own resources",
+      "ownArticleNeedsDescription": "Enter a description.",
+      "ownArticleRemove": "Remove own resource",
+      "ownArticleRemoveConfirm": "Remove “{{name}}” from this computer? Rows in estimates keep their price.",
+      "libraryValue": "In the library: {{value}}"
     },
     "import": {
       "tailMarkups": "This file has no markups. They are added at 0 %.",

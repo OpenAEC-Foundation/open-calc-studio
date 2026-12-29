@@ -1025,7 +1025,21 @@
       "date": "Datum cijene",
       "applied": "Primijenjena izvorna cijena",
       "category": "Kategorija",
-      "vatBasis": "Osnovica {{taxName, tax:PDV}}-a"
+      "vatBasis": "Osnovica {{taxName, tax:PDV}}-a",
+      "ownPrice": "vlastita cijena",
+      "ownPriceHint": "Kliknite za unos vlastite cijene. Ostavite polje prazno za povratak na cijenu iz biblioteke.",
+      "ownPriceLibrary": "Cijena u biblioteci: {{price}}",
+      "ownPriceNoLibrary": "Biblioteka nema cijenu za ovaj resurs.",
+      "ownPriceInvalid": "Unesite broj 0 ili veći.",
+      "ownPriceField": "Cijena: {{name}}",
+      "ownPriceFailed": "Cijenu nije bilo moguće spremiti na ovo računalo: {{error}}",
+      "ownArticle": "Vlastiti resurs",
+      "ownArticleAdd": "Dodaj vlastiti resurs",
+      "ownArticles": "Vlastiti resursi",
+      "ownArticleNeedsDescription": "Unesite opis.",
+      "ownArticleRemove": "Ukloni vlastiti resurs",
+      "ownArticleRemoveConfirm": "Ukloniti „{{name}}“ s ovog računala? Retci u troškovnicima zadržavaju svoju cijenu.",
+      "libraryValue": "U biblioteci: {{value}}"
     },
     "import": {
       "tailMarkups": "Ova datoteka nema dodataka na troškove. Dodani su s 0 %.",

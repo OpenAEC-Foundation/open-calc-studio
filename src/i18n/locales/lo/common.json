@@ -1026,7 +1026,21 @@
       "date": "ວັນທີລາຄາ",
       "applied": "ລາຄາແຫຼ່ງທີ່ນຳໃຊ້ແລ້ວ",
       "category": "ໝວດໝູ່",
-      "vatBasis": "ຖານ{{taxName, tax:ອາກອນ}}ມູນຄ່າເພີ່ມ"
+      "vatBasis": "ຖານ{{taxName, tax:ອາກອນ}}ມູນຄ່າເພີ່ມ",
+      "ownPrice": "ລາຄາຂອງຕົນເອງ",
+      "ownPriceHint": "ຄລິກເພື່ອປ້ອນລາຄາຂອງທ່ານເອງ. ປະໃຫ້ຫວ່າງເພື່ອກັບໄປໃຊ້ລາຄາຂອງຄັງ.",
+      "ownPriceLibrary": "ລາຄາໃນຄັງ: {{price}}",
+      "ownPriceNoLibrary": "ຄັງບໍ່ມີລາຄາສຳລັບຊັບພະຍາກອນນີ້.",
+      "ownPriceInvalid": "ປ້ອນຕົວເລກ 0 ຫຼື ຫຼາຍກວ່າ.",
+      "ownPriceField": "ລາຄາຂອງ {{name}}",
+      "ownPriceFailed": "ບັນທຶກລາຄາໃນຄອມພິວເຕີນີ້ບໍ່ໄດ້: {{error}}",
+      "ownArticle": "ຊັບພະຍາກອນຂອງຕົນເອງ",
+      "ownArticleAdd": "ເພີ່ມຊັບພະຍາກອນຂອງຕົນເອງ",
+      "ownArticles": "ລາຍການຊັບພະຍາກອນຂອງຕົນເອງ",
+      "ownArticleNeedsDescription": "ປ້ອນຄຳອະທິບາຍ.",
+      "ownArticleRemove": "ລຶບຊັບພະຍາກອນຂອງຕົນເອງ",
+      "ownArticleRemoveConfirm": "ລຶບ “{{name}}” ອອກຈາກຄອມພິວເຕີນີ້ບໍ? ແຖວໃນການປະເມີນຍັງຄົງລາຄາຂອງມັນ.",
+      "libraryValue": "ໃນຄັງ: {{value}}"
     },
     "import": {
       "tailMarkups": "ໄຟລ໌ນີ້ບໍ່ມີລາຍການບວກເພີ່ມ. ໄດ້ເພີ່ມໃຫ້ທີ່ 0 %.",

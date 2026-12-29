@@ -171,11 +171,11 @@ export function indexedDbBackend<T extends { id: string } = OwnLibrary>(name = I
 }
 
 /** Tests, and a last resort when nothing else is available: kept until the app closes. */
-export function memoryBackend(initial: unknown[] = []): OwnLibraryBackend & { stored: OwnLibrary[] } {
+export function memoryBackend<T extends { id: string } = OwnLibrary>(initial: unknown[] = []): RecordBackend<T> & { stored: T[] } {
   const backend = {
-    stored: structuredClone(initial) as OwnLibrary[],
+    stored: structuredClone(initial) as T[],
     async loadAll() { return { version: STORE_VERSION, libraries: structuredClone(backend.stored) }; },
-    async put(library: OwnLibrary) {
+    async put(library: T) {
       const at = backend.stored.findIndex(l => recordId(l) === library.id);
       const copy = structuredClone(library);
       if (at >= 0) backend.stored[at] = copy; else backend.stored.push(copy);
@@ -335,6 +335,25 @@ function persist(store: (to: OwnLibraryBackend) => Promise<void>, change: (curre
 /** Add an own library, or replace the one with the same ID (a newer version keeps its price links). */
 export function saveOwnLibrary(library: OwnLibrary): Promise<void> {
   return persist(to => to.put(library), current => [...current.filter(l => l.id !== library.id), library]);
+}
+
+/**
+ * Change one library, starting from what is stored now: a change that waited
+ * for its turn, or one in another window, is not lost. `undefined` when it is
+ * not there yet; null leaves everything as it is.
+ */
+export function changeOwnLibrary(id: string, change: (stored: OwnLibrary | undefined) => OwnLibrary | null): Promise<void> {
+  let next: OwnLibrary | null = null;
+  return persist(async to => {
+    const data = await to.loadAll();
+    const list = Array.isArray(data) ? data : (data as { libraries?: unknown } | null)?.libraries;
+    if (!Array.isArray(list)) throw Error('Unknown format.');
+    const stored: unknown = list.find(record => recordId(record) === id);
+    // A record of another app version is never written over.
+    if (stored !== undefined && !isOwnLibrary(stored)) throw Error('Unknown format.');
+    next = change(stored);
+    if (next) await to.put(next);
+  }, current => (next ? [...current.filter(l => l.id !== id), next] : current));
 }
 
 /** Change the name shown to the user. The catalogue ID, and so every price link, stays the same. */
