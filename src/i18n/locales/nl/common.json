@@ -815,6 +815,7 @@
       "add": "DXF openen",
       "drawing": "DXF-tekening",
       "empty": "In de modelruimte van deze tekening staan geen lijnen, vormen of blokken.",
+      "fit": "Hele tekening tonen",
       "layers": "Lagen",
       "result": "Selectie",
       "saveAs": "Bewaar als meting:",

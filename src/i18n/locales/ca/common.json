@@ -815,6 +815,7 @@
       "add": "Obre DXF",
       "drawing": "Plànol DXF",
       "empty": "No s'han trobat línies, formes ni blocs a l'espai model d'aquest plànol.",
+      "fit": "Mostra tot el plànol",
       "layers": "Capes",
       "result": "Selecció",
       "saveAs": "Desa com a amidament:",

@@ -43,10 +43,10 @@ Met **Stuks** tel je deuren, stopcontacten of palen. Klik ze één voor één aa
 
 Open **DXF-tekeningen** onder **Tekeningen & gegevens**. Alles werkt zoals bij een PDF: **Stuks**, **Lengte** en **Oppervlakte**, de lijst met metingen, punten bewerken en koppelen. De tekening wordt ook in de begroting bewaard. Een DWG sla je eerst in je CAD-programma op als DXF; een DXF mag maximaal 20 MB zijn.
 
-- Een DXF kent zijn eigen maten. Kalibreren hoeft daarom meestal niet: kijk alleen of de **Tekeningeenheid** in de balk klopt, of kies hem zelf.
+- Een DXF kent zijn eigen maten. Kalibreren hoeft daarom meestal niet: kijk alleen of de **Tekeningeenheid** in de balk klopt, of kies hem zelf. Ernaast staat hoe groot de hele tekening dan is; klopt die maat, dan klopt de eenheid. Is de tekening niet op ware grootte gemaakt, kies dan onderaan die lijst **Kalibreren…**.
 - Met **Selecteren** klik je vormen in de tekening aan, of een hele laag of alle blokken van één soort in de lijst rechts. `Ctrl`+klik voegt toe. Onder de tekening bewaar je de selectie als meting: het aantal, de lengte of de oppervlakte.
 - Met het vinkje voor een laag zet je die laag uit.
-- Zoom met het scrollwiel en sleep om de tekening te verschuiven.
+- De tekening ligt vrij op het scherm: zoom met het scrollwiel en sleep hem waar je wilt. **Hele tekening tonen** zet hem weer in het midden.
 
 ## Een meting koppelen aan de begroting
 

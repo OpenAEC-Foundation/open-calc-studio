@@ -815,6 +815,7 @@
       "add": "Buka DXF",
       "drawing": "Gambar DXF",
       "empty": "Tidak ada garis, bentuk, atau blok di ruang model gambar ini.",
+      "fit": "Tampilkan seluruh gambar",
       "layers": "Layer",
       "result": "Pilihan",
       "saveAs": "Simpan sebagai pengukuran:",

@@ -817,6 +817,7 @@
       "add": "Otvoriť DXF",
       "drawing": "Výkres DXF",
       "empty": "V modelovom priestore výkresu sa nenašli čiary, tvary ani bloky.",
+      "fit": "Zobraziť celý výkres",
       "layers": "Vrstvy",
       "result": "Výber",
       "saveAs": "Uložiť ako meranie:",

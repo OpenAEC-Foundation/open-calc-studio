@@ -17,7 +17,7 @@ import { DXF_MAX_ZOOM, nextZoomLevel, PDF_MAX_ZOOM } from './pdfZoomLevels';
 import { DxfSheet } from './DxfSheet';
 import { DxfLayers, dxfLayers } from './DxfLayers';
 import { createDxfSource, readDxfSource } from '@/services/pdf/dxfSource';
-import { dxfPageSize, MAX_SELECTION_MARKS, measurableShapes, metersPerUnitFor, mmPerPointFor, nearestShape, shapeCentre, shapesOnPage, shapesValue } from '@/services/measurement/dxfPage';
+import { dxfExtent, dxfPageSize, MAX_SELECTION_MARKS, measurableShapes, metersPerUnitFor, mmPerPointFor, nearestShape, shapeCentre, shapesOnPage, shapesValue } from '@/services/measurement/dxfPage';
 import type { DxfPlan, DxfShape } from '@/services/measurement/dxfPlan';
 import { runCommand } from '@/commands/buttons';
 import { AreaToolMenu, type AreaShape } from './AreaToolMenu';
@@ -82,6 +82,7 @@ const ICONS = {
   close: <path d="M4 4l8 8M12 4l-8 8" />,
   remove: <path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 9h5.6l.7-9" />,
   link: <><path d="M6.5 9.5l3-3" /><path d="M7.2 4.8l1.3-1.3a2.5 2.5 0 0 1 3.5 3.5l-1.3 1.3" /><path d="M8.8 11.2l-1.3 1.3a2.5 2.5 0 0 1-3.5-3.5l1.3-1.3" /></>,
+  fitAll: <path d="M1.5 5V1.5H5M11 1.5h3.5V5M14.5 11v3.5H11M5 14.5H1.5V11M5 5.5h6v5H5z" />,
   fitWidth: <path d="M1.5 3v10M14.5 3v10M4 8h8M6 6 4 8l2 2M10 6l2 2-2 2" />,
   rotate: <><path d="M13 8.5A5 5 0 1 1 11.5 4.5" /><path d="M12 1.5v3.5H8.5" /></>,
   snap: <><circle cx="8" cy="8" r="2.5" /><path d="M8 1.5v3M8 11v3.5M1.5 8h3M11 8h3.5" /></>,
@@ -160,6 +161,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
   const drawingPoints = useMemo(() => visible.flatMap(shape => shape.anchor ? [...shape.paths.flat(), shape.anchor] : shape.paths.flat()), [visible]);
   const layers = useMemo(() => dxfLayers(shapes), [shapes]);
   const chosen = useMemo(() => selected.size ? shapes.filter(shape => selected.has(shape.id)) : NO_SHAPES, [shapes, selected]);
+  const extent = useMemo(() => plan && dxfExtent(plan.shapes), [plan]);
   const metersPerUnit = frame && scale ? metersPerUnitFor(frame, scale) : null;
 
   function changeWorkspace(change: (w: PdfWorkspace) => PdfWorkspace) {
@@ -262,21 +264,40 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
   useEffect(() => {
     const el = stage.current;
     if (!fitWidth || !(pdf || (plan && sheetSize)) || !el) return;
-    let cancelled = false, baseWidth = 0;
+    let cancelled = false, baseWidth = 0, baseHeight = 0;
     const fit = () => {
       if (cancelled || !baseWidth) return;
       const style = getComputedStyle(el);
       const available = el.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
       if (available <= 0) return; // hidden or not laid out yet
-      const next = Math.max(MIN_ZOOM, Math.min(maxZoom, Math.floor(available / baseWidth * 1000) / 1000));
-      if (Math.abs(next - useAppStore.getState().pdfZoom) >= .001) setZoom(next);
+      // A DXF drawing lies free on its surface: all of it shows, with some room around it.
+      const wanted = sheetSize ? Math.min(el.clientWidth / baseWidth, el.clientHeight / baseHeight) * .94 : available / baseWidth;
+      const next = Math.max(MIN_ZOOM, Math.min(maxZoom, Math.floor(wanted * 1000) / 1000));
+      if (Math.abs(next - useAppStore.getState().pdfZoom) >= .001) setZoom(next); else if (sheetSize) centre();
     };
-    const start = (size: { width: number; height: number }) => { baseWidth = rotatedPageSize(size, rotation).width; fit(); };
+    const start = (size: { width: number; height: number }) => { ({ width: baseWidth, height: baseHeight } = rotatedPageSize(size, rotation)); fit(); };
     if (sheetSize) start(sheetSize); else pdf?.getPage(page).then(p => start(p.getViewport({ scale: 1 }))).catch(() => {});
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => fit());
     observer?.observe(el);
     return () => { cancelled = true; observer?.disconnect(); };
   }, [pdf, plan, sheetSize, page, fitWidth, rotation]);
+
+  /** Zoom a DXF drawing and keep the point under (x, y) on screen where it is. */
+  function zoomAround(x: number, y: number, next: number) {
+    const box = sheet.current?.getBoundingClientRect();
+    if (box?.width && box.height) wheelAt.current = { x, y, fx: (x - box.left) / box.width, fy: (y - box.top) / box.height };
+    setFitWidth(false); setZoom(next);
+  }
+  function stepZoom(level: number | null) {
+    if (level === null) return;
+    const box = frame ? stage.current?.getBoundingClientRect() : undefined;
+    if (box) zoomAround(box.left + box.width / 2, box.top + box.height / 2, level); else { setFitWidth(false); setZoom(level); }
+  }
+  /** The middle of a DXF drawing in the middle of the surface. */
+  function centre() {
+    const el = stage.current;
+    if (el) { el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; el.scrollTop = (el.scrollHeight - el.clientHeight) / 2; }
+  }
 
   // A DXF drawing zooms with the wheel, around the pointer, as in a CAD program.
   useEffect(() => {
@@ -286,10 +307,8 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
       const box = sheet.current?.getBoundingClientRect();
       if (!box?.width || !box.height || !event.deltaY) return;
       event.preventDefault();
-      wheelAt.current = { x: event.clientX, y: event.clientY, fx: (event.clientX - box.left) / box.width, fy: (event.clientY - box.top) / box.height };
-      setFitWidth(false);
       const lines = event.deltaMode === 1 ? event.deltaY * 33 : event.deltaY;
-      setZoom(Math.max(MIN_ZOOM, Math.min(DXF_MAX_ZOOM, useAppStore.getState().pdfZoom * 1.0015 ** -Math.max(-300, Math.min(300, lines)))));
+      zoomAround(event.clientX, event.clientY, Math.max(MIN_ZOOM, Math.min(DXF_MAX_ZOOM, useAppStore.getState().pdfZoom * 1.0015 ** -Math.max(-300, Math.min(300, lines)))));
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
@@ -297,10 +316,11 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
   useLayoutEffect(() => {
     const at = wheelAt.current, el = stage.current, box = sheet.current?.getBoundingClientRect();
     wheelAt.current = null;
+    if (frame && fitWidth) { centre(); return; }
     if (!at || !el || !box) return;
     el.scrollLeft += box.left + at.fx * box.width - at.x;
     el.scrollTop += box.top + at.fy * box.height - at.y;
-  }, [zoom]);
+  }, [zoom, fitWidth, plan, rotation]);
 
   useEffect(() => {
     const c = overlay.current;
@@ -425,7 +445,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
     stage.current?.focus({ preventScroll: true });
     // Points stay in PDF units of the unrotated page: the on-screen box of the (turned) page covers the whole page, whatever the zoom or pixel ratio.
     const hit = overlayPoint(e.clientX, e.clientY);
-    if (!hit) return;
+    if (!hit || (sheetSize && (hit.point.x < 0 || hit.point.y < 0 || hit.point.x > sheetSize.width || hit.point.y > sheetSize.height))) return; // next to the drawing
     if (counting && isOnCountMark(hit.point, points, zoom)) return;
     if (rectangle && points[0] && (points[0].x === hit.point.x || points[0].y === hit.point.y)) return; // no rectangle without width or height
     setPoints(p => [...p, hit.point]);
@@ -454,10 +474,11 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
     if (shape || !add) select(shape ? [shape] : [], add);
   }
   function movePage(e: PointerEvent) {
+    if (e.target instanceof Element && e.target.closest('.pdf-ws-polygon-editor')) return; // a point is being moved
     const from = drag.current, el = stage.current;
     if (!from || !(e.buttons & 1) || !el) { hoverPage(e); return; }
     if (!from.moved && Math.hypot(e.clientX - from.x, e.clientY - from.y) <= DRAG_PIXELS) return;
-    if (!from.moved) { from.moved = true; setCursor(null); e.currentTarget.setPointerCapture?.(e.pointerId); }
+    if (!from.moved) { from.moved = true; setCursor(null); if (frame) setFitWidth(false); e.currentTarget.setPointerCapture?.(e.pointerId); }
     el.scrollLeft = from.left - (e.clientX - from.x); el.scrollTop = from.top - (e.clientY - from.y);
   }
   function rotatePage() {
@@ -605,6 +626,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
   const shownPage = paperSize && shown ? rotatedPageSize(paperSize, rotation) : null;
   const addLabel = isDxf ? uiText('dxf.add', 'Open DXF') : uiText("pdf.add", "Add PDF");
   const sourceLabel = isDxf ? uiText('dxf.drawing', 'DXF drawing') : uiText("pdf.source", "PDF source");
+  const fitLabel = isDxf ? uiText('dxf.fit', 'Show whole drawing') : uiText("pdf.fitWidth", "Fit to width");
   const listTitle = isDxf ? uiText('dxf.title', 'DXF measurements') : uiText("pdf.title", "PDF measurements");
   const knownUnit = DXF_UNITS.find(unit => metersPerUnit && Math.abs(unit.meters / metersPerUnit - 1) < 1e-6);
 
@@ -636,19 +658,24 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
         {frame ? <label className="dxf-unit">
           <span className="pdf-ws-label">{uiText('dxf.unit', 'Drawing unit')}</span>
           <select aria-label={uiText('dxf.unit', 'Drawing unit')} title={uiText('dxf.unit', 'Drawing unit')} disabled={!plan} value={knownUnit?.meters ?? (metersPerUnit ? 'own' : '')}
-            onChange={e => { const meters = Number(e.target.value); if (meters > 0) { setError(''); changeSource(s => calibratePage(s, 1, mmPerPointFor(frame, meters))); } }}>
+            className={metersPerUnit ? undefined : 'dxf-unit-missing'}
+            onChange={e => { if (e.target.value === 'calibrate') { startCalibration(); return; } const meters = Number(e.target.value); if (meters > 0) { setError(''); changeSource(s => calibratePage(s, 1, mmPerPointFor(frame, meters))); } }}>
             {!metersPerUnit && <option value="">{uiText('dxf.unitUnknown', 'Choose…')}</option>}
-            {metersPerUnit && !knownUnit && <option value="own">{`= ${formatNumber(metersPerUnit, 5)} m`}</option>}
-            {DXF_UNITS.map(unit => <option key={unit.label} value={unit.meters}>{unit.label}</option>)}
+            {metersPerUnit && !knownUnit && <option value="own">{`1 = ${formatNumber(metersPerUnit, 5)} m`}</option>}
+            {DXF_UNITS.map(unit => <option key={unit.label} value={unit.meters}>{`1 = 1 ${unit.label}`}</option>)}
+            {/* Rarely needed: a drawing that was not made at its real size. */}
+            <option value="calibrate">{`${uiText("pdf.calibrate", "Calibrate")}…`}</option>
           </select>
+          {/* How large the drawing is with this unit: the quickest way to see whether it is right. */}
+          {metersPerUnit && extent && <span className="dxf-size" dir="ltr">{formatNumber(extent.width * metersPerUnit, 2)} × {formatNumber(extent.height * metersPerUnit, 2)} m</span>}
         </label> : <span className={`pdf-ws-chip ${scale ? 'pdf-ws-chip--ok' : 'pdf-ws-chip--warning'}`} title={scale ? uiText('pdf.scaleValue', '{{value}} mm per PDF point', { value: formatNumber(scale, 4) }) : undefined}>
           <span className="pdf-ws-chip-dot" aria-hidden="true" />
           {scale ? uiText('pdf.scaleRatio', 'Scale ≈ 1:{{ratio}}', { ratio: formatNumber(scale / MM_PER_PDF_POINT, 0) }) : uiText("pdf.uncalibrated", "Not calibrated yet")}
         </span>}
         {/* aria-label + title: below ~1100 px only the icon shows (the label is hidden by CSS). */}
-        <button type="button" className="oa-button pdf-ws-button" aria-pressed={tool === 'calibrate'} disabled={!opened} onClick={startCalibration} aria-label={uiText("pdf.calibrate", "Calibrate")} title={uiText("pdf.calibrate", "Calibrate")}>
+        {!frame && <button type="button" className="oa-button pdf-ws-button" aria-pressed={tool === 'calibrate'} disabled={!opened} onClick={startCalibration} aria-label={uiText("pdf.calibrate", "Calibrate")} title={uiText("pdf.calibrate", "Calibrate")}>
           <Icon>{ICONS.calibrate}</Icon><span className="pdf-ws-label">{uiText("pdf.calibrate", "Calibrate")}</span>
-        </button>
+        </button>}
         <span className="pdf-ws-separator" aria-hidden="true" />
         <span className="pdf-ws-segmented">
           {tools.map(v => v.id === 'area'
@@ -663,10 +690,10 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
       </>}
       <span className="pdf-ws-spacer" />
       {source && <><span className="pdf-ws-group">
-        <button type="button" className="oa-icon-button pdf-ws-icon-button" aria-label={uiText("pdf.zoomOut", "Zoom out")} title={uiText("pdf.zoomOut", "Zoom out")} disabled={zoomOutLevel === null} onClick={() => { if (zoomOutLevel === null) return; setFitWidth(false); setZoom(zoomOutLevel); }}>−</button>
+        <button type="button" className="oa-icon-button pdf-ws-icon-button" aria-label={uiText("pdf.zoomOut", "Zoom out")} title={uiText("pdf.zoomOut", "Zoom out")} disabled={zoomOutLevel === null} onClick={() => stepZoom(zoomOutLevel)}>−</button>
         <span className="pdf-ws-readout pdf-ws-readout--zoom">{Math.round(zoom * 100)}%</span>
-        <button type="button" className="oa-icon-button pdf-ws-icon-button" aria-label={uiText("pdf.zoomIn", "Zoom in")} title={uiText("pdf.zoomIn", "Zoom in")} disabled={zoomInLevel === null} onClick={() => { if (zoomInLevel === null) return; setFitWidth(false); setZoom(zoomInLevel); }}>+</button>
-        <button type="button" className="oa-icon-button pdf-ws-icon-button" aria-label={uiText("pdf.fitWidth", "Fit to width")} title={uiText("pdf.fitWidth", "Fit to width")} aria-pressed={fitWidth} onClick={() => setFitWidth(true)}><Icon>{ICONS.fitWidth}</Icon></button>
+        <button type="button" className="oa-icon-button pdf-ws-icon-button" aria-label={uiText("pdf.zoomIn", "Zoom in")} title={uiText("pdf.zoomIn", "Zoom in")} disabled={zoomInLevel === null} onClick={() => stepZoom(zoomInLevel)}>+</button>
+        <button type="button" className="oa-icon-button pdf-ws-icon-button" aria-label={fitLabel} title={fitLabel} aria-pressed={fitWidth} onClick={() => setFitWidth(true)}><Icon>{isDxf ? ICONS.fitAll : ICONS.fitWidth}</Icon></button>
         {iconButton(uiText('pdf.shape.rotate', 'Rotate page 90° clockwise'), <Icon>{ICONS.rotate}</Icon>, rotatePage, !opened)}
       </span>
       {!frame && <>      <span className="pdf-ws-separator" aria-hidden="true" />
@@ -683,7 +710,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
           <span className="pdf-ws-alert-text">{error}</span>
           {iconButton(uiText("pdf.dismiss", "Dismiss"), <Icon>{ICONS.close}</Icon>, () => setError(''), false, 'oa-icon-button--small')}
         </div>}
-        <div ref={stage} className="pdf-ws-scroll" tabIndex={-1}>
+        <div ref={stage} className={`pdf-ws-scroll${frame ? ' dxf-surface' : ''}`} tabIndex={-1}>
           {!source && <div className="pdf-ws-empty">
             <Icon className="pdf-ws-empty-icon">{isDxf ? ICONS.plan : ICONS.file}</Icon>
             <p>{isDxf ? uiText('dxf.start', 'Open a DXF drawing to measure lengths, areas and counts, or to take totals per layer.') : uiText("pdf.empty", "Add a PDF to measure or link saved measurements from Open PDF Studio.")}</p>
@@ -692,14 +719,15 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
             </button>}
           </div>}
           {/* The frame takes the size of the turned page; the paper inside is drawn unrotated and turned by CSS. */}
+          <div className={frame ? `dxf-room${!readOnly && tool !== 'pan' ? ' dxf-room--measuring' : ''}` : undefined}
+            {...(frame ? { onClick: clickOrSelect, onDoubleClick: finishCount, onPointerDown: pressPage, onPointerMove: movePage, onPointerLeave: () => setCursor(null) } : {})}>
           <div className="pdf-ws-page-frame" hidden={!source} style={shownPage ? { width: shownPage.width * zoom, height: shownPage.height * zoom } : undefined}>
           <div className={`pdf-ws-paper${shown ? '' : ' pdf-ws-paper--loading'}`} data-rotation={rotation || undefined}>
             {frame ? sheetSize && plan && <DxfSheet ref={sheet} label={source!.fileName} width={sheetSize.width} height={sheetSize.height} zoom={zoom} rotation={rotation}
-              measuring={!readOnly && tool !== 'pan'} shapes={shapes} visible={visible} chosen={chosen}
+              shapes={shapes} visible={visible} chosen={chosen}
               measurements={measurements.filter(m => m.id !== editing?.id)} targetId={targetMeasurementId}
               placed={rectangle && points.length === 1 && cursor ? rectanglePoints(points[0], cursor.point) : rectangle && points.length === 2 ? rectanglePoints(points[0], points[1]) : points}
-              placedKind={counting ? 'marks' : rectangle && (points.length === 2 || (points.length === 1 && cursor)) ? 'area' : 'line'} snapped={cursor?.snapped ? cursor.point : null}
-              onClick={clickOrSelect} onDoubleClick={finishCount} onPointerLeave={() => setCursor(null)} onPointerMove={movePage} onPointerDown={pressPage} />
+              placedKind={counting ? 'marks' : rectangle && (points.length === 2 || (points.length === 1 && cursor)) ? 'area' : 'line'} snapped={cursor?.snapped ? cursor.point : null} />
             : <>
               <canvas ref={canvas} className="pdf-ws-canvas" />
               <canvas ref={overlay} className={`pdf-ws-overlay${tool === 'pan' || readOnly ? '' : ' pdf-ws-overlay--measuring'}`}
@@ -710,6 +738,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
               zoom={zoom} rotation={rotation} snap={snap && editedMeasurement.type !== 'count'} snapVertices={frame ? [...snapVertices(editing.id), ...drawingPoints] : snapVertices(editing.id)} selected={editing.selected} adding={editing.adding}
               onSelect={selected => setEditing(current => current && { ...current, selected })}
               onChange={(next, selected) => setEditing(current => current && { ...current, points: next, selected })} />}
+          </div>
           </div>
           </div>
         </div>
@@ -738,7 +767,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
           </span>
         </div> : hintText && <div className="pdf-ws-hint" role="status">
           <span className="pdf-ws-hint-text" title={hintText}>{hintText}</span>
-          {tool === 'pan' && opened && !scale && <button type="button" className="oa-button oa-button--primary oa-button--compact" onClick={startCalibration}>
+          {tool === 'pan' && pdf && !scale && <button type="button" className="oa-button oa-button--primary oa-button--compact" onClick={startCalibration}>
             <Icon>{ICONS.calibrate}</Icon>{uiText("pdf.calibrate", "Calibrate")}
           </button>}
           {tool !== 'pan' && points.length > 0 && <span className="pdf-ws-hint-actions">
@@ -767,7 +796,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
             {!readOnly && iconButton(uiText("remove", "Remove"), <Icon>{ICONS.remove}</Icon>, () => confirmThen(uiText("pdf.removeConfirm", "Remove measurement? A linked individual quantity keeps its last known value; a linked total changes."), () => putMeasurement(m.id, null, `${uiText('remove', 'Remove')}: ${m.label}`)), false, 'oa-icon-button--small pdf-ws-row-remove')}
           </li>)}
         </ul>
-        {plan && <DxfLayers layers={layers} hidden={hidden} metersPerUnit={metersPerUnit} valueText={valueText} skipped={Object.values(plan.skipped).reduce((sum, count) => sum + count, 0)}
+        {plan && <DxfLayers layers={layers} hidden={hidden} chosen={selected} metersPerUnit={metersPerUnit} formatNumber={formatNumber} skipped={Object.values(plan.skipped).reduce((sum, count) => sum + count, 0)}
           onToggle={toggleLayer} onSelect={readOnly ? undefined : select} />}
       </aside>}
       {!readOnly && removing && workspace.sources.some(s => s.id === removing.sourceId) && (() => {

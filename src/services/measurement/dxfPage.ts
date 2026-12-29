@@ -13,17 +13,22 @@ export const MAX_SELECTION_MARKS = 500;
 
 /** The part of the drawing the page shows: everything in it, with a small margin. Stored with the drawing. */
 export function dxfFrame(shapes: readonly DxfShape[]): DxfFrame {
+  const extent = dxfExtent(shapes);
+  if (!extent) return { left: 0, top: 100, width: 100, height: 100 };
+  const { left, top, width, height } = extent, longest = Math.max(width, height) || 1;
+  // A single line still gets a page with some height.
+  const padX = Math.max(longest * 0.04, (longest * 0.1 - width) / 2), padY = Math.max(longest * 0.04, (longest * 0.1 - height) / 2);
+  return { left: left - padX, top: top + padY, width: width + 2 * padX, height: height + 2 * padY };
+}
+/** The exact size of what is drawn, or null when nothing is. */
+export function dxfExtent(shapes: readonly DxfShape[]): DxfFrame | null {
   let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
   const add = (p: PdfPoint) => { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); };
   for (const shape of shapes) {
     for (const path of shape.paths) for (const p of path) add(p);
     if (shape.anchor) add(shape.anchor);
   }
-  if (!Number.isFinite(minX)) return { left: 0, top: 100, width: 100, height: 100 };
-  const longest = Math.max(maxX - minX, maxY - minY) || 1;
-  // A single line still gets a page with some height.
-  const padX = Math.max(longest * 0.04, (longest * 0.1 - (maxX - minX)) / 2), padY = Math.max(longest * 0.04, (longest * 0.1 - (maxY - minY)) / 2);
-  return { left: minX - padX, top: maxY + padY, width: maxX - minX + 2 * padX, height: maxY - minY + 2 * padY };
+  return Number.isFinite(minX) ? { left: minX, top: maxY, width: maxX - minX, height: maxY - minY } : null;
 }
 
 /** Page points per drawing unit. */

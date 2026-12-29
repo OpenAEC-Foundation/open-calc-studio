@@ -815,6 +815,7 @@
       "add": "Abrir DXF",
       "drawing": "Desenho DXF",
       "empty": "Não foram encontradas linhas, formas ou blocos no espaço modelo deste desenho.",
+      "fit": "Mostrar desenho inteiro",
       "layers": "Camadas",
       "result": "Seleção",
       "saveAs": "Guardar como medição:",

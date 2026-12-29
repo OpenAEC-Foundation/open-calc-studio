@@ -2,7 +2,7 @@
  * The page of a DXF drawing (#161): what the two canvases are for a PDF page. Vectors, so it stays
  * sharp when zoomed in far. Measurements look the same as on a PDF.
  */
-import { memo, type MouseEventHandler, type PointerEventHandler, type Ref } from 'react';
+import { memo, type Ref } from 'react';
 import type { DxfShape } from '@/services/measurement/dxfPlan';
 import type { PdfPageRotation, PdfPoint, SavedPdfMeasurement } from '@/types/pdfWorkspace';
 import { COUNT_MARK_FONT_PIXELS, countMarkRadius } from './countMarks';
@@ -47,14 +47,13 @@ function Shape({ points, closed, zoom, color }: { points: readonly PdfPoint[]; c
   </g>;
 }
 
-export function DxfSheet({ ref, label, width, height, zoom, rotation, measuring, shapes, visible, chosen, measurements, targetId, placed, placedKind, snapped, ...events }: {
+export function DxfSheet({ ref, label, width, height, zoom, rotation, shapes, visible, chosen, measurements, targetId, placed, placedKind, snapped }: {
   ref: Ref<SVGSVGElement>;
   label: string;
   width: number;
   height: number;
   zoom: number;
   rotation: PdfPageRotation;
-  measuring: boolean;
   /** Everything in the drawing, for measurements made of whole shapes. */
   shapes: readonly DxfShape[];
   /** Without the layers that are switched off. */
@@ -67,11 +66,9 @@ export function DxfSheet({ ref, label, width, height, zoom, rotation, measuring,
   placedKind: 'marks' | 'line' | 'area';
   /** The point a click will snap to. */
   snapped: PdfPoint | null;
-  onClick: MouseEventHandler; onDoubleClick: MouseEventHandler;
-  onPointerDown: PointerEventHandler; onPointerMove: PointerEventHandler; onPointerLeave: PointerEventHandler;
 }) {
-  return <svg ref={ref} role="img" aria-label={label} className={`dxf-sheet${measuring ? ' dxf-sheet--measuring' : ''}`} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none"
-    style={{ width: width * zoom, height: height * zoom }} {...events}>
+  return <svg ref={ref} role="img" aria-label={label} className="dxf-sheet" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none"
+    style={{ width: width * zoom, height: height * zoom }}>
     <Drawing shapes={visible} />
     {chosen.length > 0 && <Chosen shapes={chosen} className="dxf-sheet-selected" />}
     {measurements.map(m => {

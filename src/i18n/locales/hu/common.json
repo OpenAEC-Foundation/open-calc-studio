@@ -815,6 +815,7 @@
       "add": "DXF megnyitása",
       "drawing": "DXF-rajz",
       "empty": "A rajz modellterében nincsenek vonalak, alakzatok vagy blokkok.",
+      "fit": "Teljes rajz",
       "layers": "Rétegek",
       "result": "Kijelölés",
       "saveAs": "Mentés mérésként:",

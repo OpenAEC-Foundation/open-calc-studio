@@ -916,6 +916,7 @@
       "add": "Abrir DXF",
       "drawing": "Plano DXF",
       "empty": "No se encontraron líneas, formas ni bloques en el espacio modelo de este plano.",
+      "fit": "Ver plano completo",
       "layers": "Capas",
       "result": "Selección",
       "saveAs": "Guardar como medición:",

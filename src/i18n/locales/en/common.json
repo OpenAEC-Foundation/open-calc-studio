@@ -842,6 +842,7 @@
       "add": "Open DXF",
       "drawing": "DXF drawing",
       "empty": "No lines, shapes or blocks were found in the model space of this drawing.",
+      "fit": "Show whole drawing",
       "layers": "Layers",
       "result": "Selection",
       "saveAs": "Save as measurement:",

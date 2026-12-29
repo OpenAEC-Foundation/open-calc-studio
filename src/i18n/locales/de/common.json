@@ -1058,6 +1058,7 @@
       "add": "DXF öffnen",
       "drawing": "DXF-Zeichnung",
       "empty": "Im Modellbereich dieser Zeichnung wurden keine Linien, Formen oder Blöcke gefunden.",
+      "fit": "Ganze Zeichnung zeigen",
       "layers": "Layer",
       "result": "Auswahl",
       "saveAs": "Als Messung speichern:",

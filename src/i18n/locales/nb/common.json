@@ -815,6 +815,7 @@
       "add": "Åpne DXF",
       "drawing": "DXF-tegning",
       "empty": "Fant ingen linjer, former eller blokker i modellrommet i tegningen.",
+      "fit": "Vis hele tegningen",
       "layers": "Lag",
       "result": "Utvalg",
       "saveAs": "Lagre som måling:",

@@ -815,6 +815,7 @@
       "add": "Ouvrir un DXF",
       "drawing": "Plan DXF",
       "empty": "Aucune ligne, forme ni bloc trouvé dans l'espace objet de ce plan.",
+      "fit": "Afficher tout le plan",
       "layers": "Calques",
       "result": "Sélection",
       "saveAs": "Enregistrer comme mesure :",

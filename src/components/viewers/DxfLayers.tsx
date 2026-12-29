@@ -1,8 +1,9 @@
 /** The layers of a DXF drawing (#161): switch them on and off, see the totals, and select everything on a layer or all blocks of one kind. */
+import { formatUnit } from '@/i18n/formatUnit';
 import { uiText } from '@/i18n/uiText';
 import { shapesValue } from '@/services/measurement/dxfPage';
 import type { DxfShape } from '@/services/measurement/dxfPlan';
-import type { PdfMeasurementType } from '@/types/pdfWorkspace';
+import { pdfLinkUnit } from '@/services/quantity/quantityOrigin';
 
 export interface DxfLayer { name: string; shapes: DxfShape[]; blocks: [string, DxfShape[]][] }
 
@@ -18,43 +19,50 @@ export function dxfLayers(shapes: readonly DxfShape[]): DxfLayer[] {
     .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
 }
 
-export function DxfLayers({ layers, hidden, metersPerUnit, valueText, skipped, onToggle, onSelect }: {
+/** A table: the units stand in its head, so the rows are names and numbers only. */
+export function DxfLayers({ layers, hidden, chosen, metersPerUnit, formatNumber, skipped, onToggle, onSelect }: {
   layers: readonly DxfLayer[];
   hidden: ReadonlySet<string>;
+  /** Ids of the shapes that are selected. */
+  chosen: ReadonlySet<string>;
   /** Null when the drawing unit is not known: then only the numbers of shapes show. */
   metersPerUnit: number | null;
-  valueText: (type: PdfMeasurementType, value: number) => string;
+  formatNumber: (value: number, digits: number) => string;
   /** Elements of the file that are not shown. */
   skipped: number;
   onToggle: (layer: string) => void;
-  /** Without it the names are not buttons that work (second screen). */
+  /** Without it the names cannot be clicked (second screen). */
   onSelect?: (shapes: DxfShape[], add: boolean) => void;
 }) {
-  return <>
-    <h2 className="pdf-ws-list-heading">{uiText('dxf.layers', 'Layers')}<span className="pdf-ws-count">{layers.length}</span></h2>
-    <ul className="dxf-layers">
-      {layers.map(({ name, shapes, blocks }) => {
-        const off = hidden.has(name), length = metersPerUnit ? shapesValue(shapes, 'length', metersPerUnit) : 0, area = metersPerUnit ? shapesValue(shapes, 'area', metersPerUnit) : 0;
-        return <li key={name} className={`dxf-layer${off ? ' dxf-layer--hidden' : ''}`}>
-          <div className="dxf-layer-head">
-            <input type="checkbox" checked={!off} aria-label={uiText('dxf.showLayer', 'Show layer {{layer}}', { layer: name })} onChange={() => onToggle(name)} />
-            <button type="button" disabled={off || !onSelect} title={uiText('dxf.selectLayer', 'Select everything on this layer')} onClick={e => onSelect?.(shapes, e.ctrlKey || e.metaKey || e.shiftKey)}>{name}</button>
-          </div>
-          <div className="dxf-layer-totals" dir="ltr">
-            <span>{valueText('count', shapes.length)}</span>
-            {length > 0 && <span>{valueText('length', length)}</span>}
-            {area > 0 && <span>{valueText('area', area)}</span>}
-          </div>
-          {blocks.length > 0 && <ul className="dxf-layer-blocks">
-            {blocks.map(([block, found]) => <li key={block}>
-              <button type="button" disabled={off || !onSelect} title={uiText('dxf.selectBlock', 'Select all {{block}} blocks on this layer', { block })} onClick={e => onSelect?.(found, e.ctrlKey || e.metaKey || e.shiftKey)}>
-                <span>{block}</span><span dir="ltr">{valueText('count', found.length)}</span>
-              </button>
-            </li>)}
-          </ul>}
-        </li>;
-      })}
-    </ul>
-    {skipped > 0 && <p className="pdf-ws-list-empty">{uiText('dxf.skipped', '{{count}} elements without length or area (such as text and hatches) were left out.', { count: skipped })}</p>}
+  const numbers = (shapes: DxfShape[]) => <>
+    <td>{formatNumber(shapes.length, 0)}</td>
+    {metersPerUnit && (['length', 'area'] as const).map(type => { const value = shapesValue(shapes, type, metersPerUnit); return <td key={type}>{value > 0 && formatNumber(value, 2)}</td>; })}
   </>;
+  const name = (text: string, title: string, shapes: DxfShape[], off: boolean) => <button type="button" disabled={off || !onSelect} title={`${text}\n${title}`}
+    aria-pressed={!off && shapes.every(shape => chosen.has(shape.id))} onClick={e => onSelect?.(shapes, e.ctrlKey || e.metaKey || e.shiftKey)}>{text}</button>;
+  return <div className="dxf-layers">
+    <table>
+      <colgroup><col style={{ width: 30 }} /><col /><col style={{ width: 44 }} />{metersPerUnit && <><col style={{ width: 66 }} /><col style={{ width: 66 }} /></>}</colgroup>
+      <thead><tr>
+        <th scope="col" colSpan={2}>{uiText('dxf.layers', 'Layers')}</th>
+        <th scope="col">{formatUnit(pdfLinkUnit('count'))}</th>
+        {metersPerUnit && <><th scope="col">{formatUnit(pdfLinkUnit('length'))}</th><th scope="col">{formatUnit(pdfLinkUnit('area'))}</th></>}
+      </tr></thead>
+      {layers.map(({ name: layer, shapes, blocks }) => {
+        const off = hidden.has(layer);
+        return <tbody key={layer} className={off ? 'dxf-layer--hidden' : undefined}>
+          <tr>
+            <td><input type="checkbox" checked={!off} aria-label={uiText('dxf.showLayer', 'Show layer {{layer}}', { layer })} onChange={() => onToggle(layer)} /></td>
+            <th scope="row">{name(layer, uiText('dxf.selectLayer', 'Select everything on this layer'), shapes, off)}</th>
+            {numbers(shapes)}
+          </tr>
+          {!off && blocks.map(([block, found]) => <tr key={block} className="dxf-layer-block">
+            <td /><th scope="row">{name(block, uiText('dxf.selectBlock', 'Select all {{block}} blocks on this layer', { block }), found, off)}</th>
+            {numbers(found)}
+          </tr>)}
+        </tbody>;
+      })}
+    </table>
+    {skipped > 0 && <p>{uiText('dxf.skipped', '{{count}} elements without length or area (such as text and hatches) were left out.', { count: skipped })}</p>}
+  </div>;
 }

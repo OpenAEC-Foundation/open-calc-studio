@@ -815,6 +815,7 @@
       "add": "DXF aç",
       "drawing": "DXF çizimi",
       "empty": "Bu çizimin model alanında çizgi, şekil veya blok bulunamadı.",
+      "fit": "Tüm çizimi göster",
       "layers": "Katmanlar",
       "result": "Seçim",
       "saveAs": "Ölçüm olarak kaydet:",

@@ -815,6 +815,7 @@
       "add": "Mở DXF",
       "drawing": "Bản vẽ DXF",
       "empty": "Không tìm thấy đường, hình hay khối nào trong không gian mô hình của bản vẽ.",
+      "fit": "Hiện toàn bộ bản vẽ",
       "layers": "Lớp",
       "result": "Lựa chọn",
       "saveAs": "Lưu thành phép đo:",

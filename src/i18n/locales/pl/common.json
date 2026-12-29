@@ -817,6 +817,7 @@
       "add": "Otwórz DXF",
       "drawing": "Rysunek DXF",
       "empty": "W przestrzeni modelu tego rysunku nie znaleziono linii, kształtów ani bloków.",
+      "fit": "Pokaż cały rysunek",
       "layers": "Warstwy",
       "result": "Zaznaczenie",
       "saveAs": "Zapisz jako pomiar:",

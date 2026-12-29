@@ -815,6 +815,7 @@
       "add": "Apri DXF",
       "drawing": "Disegno DXF",
       "empty": "Nello spazio modello di questo disegno non ci sono linee, forme o blocchi.",
+      "fit": "Mostra tutto il disegno",
       "layers": "Layer",
       "result": "Selezione",
       "saveAs": "Salva come misurazione:",

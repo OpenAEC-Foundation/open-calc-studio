@@ -816,6 +816,7 @@
       "add": "Deschide DXF",
       "drawing": "Desen DXF",
       "empty": "Nu s-au găsit linii, forme sau blocuri în spațiul model al acestui desen.",
+      "fit": "Arată tot desenul",
       "layers": "Straturi",
       "result": "Selecție",
       "saveAs": "Salvează ca măsurătoare:",

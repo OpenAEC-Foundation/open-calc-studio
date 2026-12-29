@@ -815,6 +815,7 @@
       "add": "Avaa DXF",
       "drawing": "DXF-piirustus",
       "empty": "Piirustuksen mallitilasta ei löytynyt viivoja, muotoja tai lohkoja.",
+      "fit": "Näytä koko piirustus",
       "layers": "Tasot",
       "result": "Valinta",
       "saveAs": "Tallenna mittauksena:",

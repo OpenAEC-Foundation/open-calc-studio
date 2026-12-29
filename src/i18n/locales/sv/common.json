@@ -815,6 +815,7 @@
       "add": "Öppna DXF",
       "drawing": "DXF-ritning",
       "empty": "Inga linjer, former eller block hittades i ritningens modellrymd.",
+      "fit": "Visa hela ritningen",
       "layers": "Lager",
       "result": "Urval",
       "saveAs": "Spara som mätning:",

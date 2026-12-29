@@ -78,7 +78,9 @@ it('opens a drawing into the estimate, with the unit of the file as its scale', 
   expect(source()).toMatchObject({ fileName: 'floor.dxf', dxf: { width: expect.any(Number) } });
   expect(node.querySelector<HTMLSelectElement>(`select[aria-label="${tr('dxf.unit')}"]`)!.value).toBe('0.001');
   expect(node.querySelector('.pdf-ws-segmented')?.textContent).toBe(['dxf.select', 'pdf.marks.tool', 'pdf.length', 'pdf.area'].map(tr).join(''));
-  expect(node.textContent).toContain('WALLS');
+  expect([...node.querySelectorAll('.dxf-layers tbody tr')].find(tr => tr.textContent!.includes('WALLS'))!.textContent).toBe('WALLS27.00');
+  expect(node.querySelector('.dxf-size')!.textContent).toBe('3.10 × 4.10 m');
+  expect([...node.querySelectorAll('button')].some(b => b.getAttribute('aria-label') === tr('pdf.calibrate'))).toBe(false);
   expect(getDocument).not.toHaveBeenCalled();
 });
 
@@ -127,7 +129,7 @@ it('keeps chosen shapes as a length that follows the unit, up to the linked row'
 
 it('counts all blocks of one kind, with a mark on each that can be edited', async () => {
   await open();
-  await act(async () => node.querySelector<HTMLButtonElement>('.dxf-layer-blocks button')!.click());
+  await act(async () => node.querySelector<HTMLButtonElement>('.dxf-layer-block button')!.click());
   await save(tr('pdf.marks.tool'));
   expect(measured()[0]).toMatchObject({ label: 'DOOR · Count 1', value: 2 });
   expect(measured()[0].points).toHaveLength(2);

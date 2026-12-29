@@ -815,6 +815,7 @@
       "add": "Buka DXF",
       "drawing": "Lukisan DXF",
       "empty": "Tiada garisan, bentuk atau blok dalam ruang model lukisan ini.",
+      "fit": "Tunjuk seluruh lukisan",
       "layers": "Lapisan",
       "result": "Pilihan",
       "saveAs": "Simpan sebagai ukuran:",
