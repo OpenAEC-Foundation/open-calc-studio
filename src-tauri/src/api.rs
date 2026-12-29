@@ -816,12 +816,17 @@ mod tests {
 
         let right = key.header();
         tokio::task::spawn_blocking(move || {
+            // A refused request is answered without reading its body, and then the system may reset the connection
+            // before the answer is read (seen on macOS). That says nothing about the answer, so ask again.
             let ask = |line: &str, host: &str, key: &str, body: &str| {
-                let mut stream = std::net::TcpStream::connect(("127.0.0.1", port)).unwrap();
-                write!(stream, "{line} HTTP/1.1\r\nHost: {host}\r\nAuthorization: {key}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len()).unwrap();
-                let mut answer = String::new();
-                stream.read_to_string(&mut answer).unwrap();
-                answer.split(' ').nth(1).unwrap().to_string()
+                (0..5).find_map(|_| {
+                    let mut stream = std::net::TcpStream::connect(("127.0.0.1", port)).unwrap();
+                    write!(stream, "{line} HTTP/1.1\r\nHost: {host}\r\nAuthorization: {key}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len()).ok()?;
+                    let mut answer = String::new();
+                    stream.read_to_string(&mut answer).ok()?;
+                    answer.split(' ').nth(1).map(str::to_string)
+                })
+                .expect("an answer within five requests")
             };
             let own = format!("127.0.0.1:{port}");
             assert_eq!(ask("POST /items", &own, &right, "{}"), "200");
