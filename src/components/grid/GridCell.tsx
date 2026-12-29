@@ -1,7 +1,7 @@
 import { droppedRows } from '@/services/execution/droppedRows';
 import { isDirectModel, priceAddsToRate, priceIsHourlyRate, regelHourlyRate, regelParts } from '@/services/calculation/regelParts';
 import React from 'react';
-import { useTranslation } from 'react-i18next';
+import type { CellView } from './useCellView';
 import type { CostItem } from '@/types/costModel';
 import type { GridColumn } from '@/types/costModel';
 import { isContainerRowType } from '@/types/costModel';
@@ -13,6 +13,7 @@ import { perUnitPostIds } from '@/services/calculation/perUnitQuantity';
 import { formatUnit } from '@/i18n/formatUnit';
 import { resolvePdfQuantity } from '@/services/pdf/pdfWorkspace';
 import { getScopedPostHours } from '@/services/grid/postHours';
+import { variantPath } from '@/services/grid/variantNames';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { isDirectHourLine, isNormHourLine, regelHours } from '@/services/calculation/labourHours';
 import { effectiveTarieven } from '@/services/calculation/calculator';
@@ -111,18 +112,21 @@ interface Props {
   hasChildren?: boolean;
   isChapterFooter?: boolean;
   resourceTotals?: Record<string, number>;
+  /** Taal, weergave, valuta en uurlonen, gedeeld door alle cellen (`useCellView`). */
+  cellView: CellView;
   /** Cel-niveau wijzigingsmarkering: deze cel is gewijzigd sinds bijhouden aan staat. */
   isChangedCell?: boolean;
   onToggleCollapse?: () => void;
 }
 
-export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, rowIndex, isActive, isCellSelected, hideTotal, hasChildren, isChapterFooter, resourceTotals, isChangedCell, onToggleCollapse }) => {
-  const { t } = useTranslation('grid');
-  const gridView = useAppStore((s) => s.gridView);
+export const GridCell: React.FC<Props> = React.memo(({ item, column, colWidth, rowIndex, isActive, isCellSelected, hideTotal, hasChildren, isChapterFooter, resourceTotals, cellView, isChangedCell, onToggleCollapse }) => {
+  const { t, gridView, currency, tarieven: eigenTarieven } = cellView;
   const fromOtherRows = useAppStore((s) => valueFromOtherRows(s, item, column.key, isChapterFooter));
-  // Bedragen met het aantal decimalen van de begrotingsvaluta (JPY 0, EUR 2).
-  const currency = useAppStore((s) => s.schedule.currency);
-  const eigenTarieven = useAppStore((s) => s.schedule.tarieven);
+  // De cel houdt de korte naam (de kolom is smal); bij aanwijzen staat de optieset erbij (#325).
+  const variantName = useAppStore((s) => {
+    const own = column.key === 'branch' ? s.schedule.branches?.find((b) => b.id === item.branchId) : undefined;
+    return own && own.id !== 'main' ? variantPath(s.schedule.branches!, own) : undefined;
+  });
   const pdfWorkspace = useAppStore((s) =>
     (isHoursColumn(column.key) || column.key === 'quantity') && item.quantityLink?.source === 'pdf'
       ? s.schedule.pdfWorkspace : undefined);
@@ -450,6 +454,8 @@ ${t('common:tooltip.priceAddsToRate')}`;
         if (isBgr) return t('common:tooltip.totalSumMonitorPosts', { result: fmtC(item.total) });
         if (rt === 'chapter') return t('common:tooltip.totalSumChildren', { result: fmtC(item.total) });
         return '';
+      case 'branch':
+        return variantName ?? column.tooltip ?? '';
       default:
         return column.tooltip ?? '';
     }

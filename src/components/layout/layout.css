@@ -297,7 +297,7 @@
 
 .file-tab-bar .file-tab.active {
   background: var(--theme-content-bg);
-  color: var(--theme-accent);
+  color: var(--theme-accent-tint);
   border: 1px solid var(--theme-border);
   border-bottom: 1px solid var(--theme-content-bg);
   font-weight: 500;
@@ -305,7 +305,7 @@
 
 .file-tab-bar .file-tab-modified {
   font-size: 8px;
-  color: var(--theme-accent);
+  color: var(--theme-accent-tint);
   flex-shrink: 0;
 }
 
@@ -395,7 +395,7 @@
   border-bottom: 1px solid var(--theme-border);
   cursor: grab;
   font-size: 11px;
-  color: var(--theme-accent);
+  color: var(--theme-accent-tint);
   font-family: inherit;
   user-select: none;
 }

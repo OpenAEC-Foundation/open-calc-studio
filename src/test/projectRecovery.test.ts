@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { useAppStore } from '@/state/appStore';
 import { captureRecovery, listRecovery, removeRecovery, restoreRecovery, writeRecovery } from '@/services/file/recovery';
+import { toSavePath } from '@/services/file/desktopFiles';
 import { documentChangedSince, serializeDocument } from '@/services/file/documentSnapshot';
 const initial = useAppStore.getState();
 beforeEach(async () => { useAppStore.setState(initial, true); for (const r of await listRecovery()) await removeRecovery(r.id); });
@@ -50,4 +51,15 @@ it('leaves an untouched sample out, but keeps other unmodified tabs and a sample
   expect(names()).toEqual(['Own', 'Open', 'Sample']); expect(captureRecovery('sample')!.activeIndex).toBe(2);
   s.updateDocument('sample', { isModified: false }); // saved: from now on somebody's own estimate
   expect(names()).toEqual(['Own', 'Open', 'Sample']);
+});
+it('keeps the format the file on disk has: Save as from .ifcx to .ifcCalc and back counts, not how it was opened (#235)', () => {
+  const s = useAppStore.getState();
+  s.addDocument({ fileName: 'Now ifcCalc', filePath: '/tmp/a.ifcCalc', openedAsIfcx: true, isModified: true });
+  s.addDocument({ fileName: 'Now ifcx', filePath: '/tmp/b.ifcx', openedAsIfcx: false });
+  s.addDocument({ fileName: 'Never saved' });
+  s.addDocument({ fileName: 'Downloaded', openedAsIfcx: false });
+  const record = captureRecovery('formats')!;
+  useAppStore.setState(initial, true);
+  restoreRecovery(record);
+  expect(useAppStore.getState().documents.map(toSavePath)).toEqual(['Now ifcCalc.ifcCalc', 'Now ifcx.ifcx', 'Never saved.ifcx', 'Downloaded.ifcCalc']);
 });

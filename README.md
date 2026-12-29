@@ -54,7 +54,7 @@ using public sample data. [Screenshot sources](docs/screenshots/2026.45.0/README
 2. Use **Projects & files** to open an estimate or the example project.
 3. Edit in **Estimate**, or choose **Guided estimate** for the five-step route.
 4. Use **Review center** to inspect sources, units and prices before delivery.
-5. Save a native `.ifcCalc` project. In a standalone browser, saving downloads a copy;
+5. Save the project; a new one becomes an `.ifcx` file. In a standalone browser, saving downloads a copy;
    a hosted session saves through its site's storage contract.
 
 ## New in 2026.52.0

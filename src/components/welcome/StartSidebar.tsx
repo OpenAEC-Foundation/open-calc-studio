@@ -1,5 +1,5 @@
 import { recentFileLabel } from '@/services/file/recentFiles';
-import appIcon from '../../assets/app-icon.svg';
+import appIcon from '../../assets/app-icon-192.png';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { useFileOperations } from '@/hooks/useFileOperations';

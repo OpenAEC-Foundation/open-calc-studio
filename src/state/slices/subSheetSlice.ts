@@ -486,19 +486,25 @@ export function recalcSheetCells(
 
 // Celverwijzing met optionele `$` (absoluut), niet midden in een woord of getal.
 const REF = String.raw`\$?[A-Z]+\$?\d+`;
-const SUM_RE = new RegExp(String.raw`\bSUM\((${REF}):(${REF})\)`, 'gi');
-const REF_RE = new RegExp(String.raw`(?<![A-Z0-9_$])(${REF})(?![A-Z0-9_])`, 'gi');
+// SOM is de Nederlandse naam (LibreOffice/Excel NL plakt "=SOM(...)").
+const SUM_CALL_RE = /(?<![A-Z0-9_$])(SUM|SOM)\(/i;
+const RANGE_ARG_RE = new RegExp(`^(${REF})\\s*:\\s*(${REF})$`, 'i');
+const REF_ARG_RE = new RegExp(`^${REF}$`, 'i');
+// Een woord of celverwijzing, een getal met zijn komma's en punten, of één teken.
+const SUM_TOKEN_RE = /[A-Z_$][A-Z0-9_$]*|\d+(?:[.,]\d+)*|[\s\S]/gi;
 // Plaatshouder voor een ingevulde waarde: geen cijfer, punt of komma, dus
 // normalizeDecimalsInExpression laat hem staan.
 const SLOT = String.fromCharCode(0xe000);
 const ALLOWED_RE = new RegExp(`^[\\d\\s+\\-*/().${SLOT}]+$`);
 const SLOT_RE = new RegExp(SLOT, 'g');
+const SLOT_OR_REF_RE = new RegExp(String.raw`${SLOT}|(?<![A-Z0-9_$])${REF}(?![A-Z0-9_])`, 'gi');
 
 /**
  * Evaluate a simple formula. Supports:
  * - Cell references: A1, AA12, $A$1 (de `$` verandert niets aan de waarde)
  * - Basic math: +, -, *, /
- * - SUM(A1:A10), ook omgekeerd (A10:A1) en over meerdere kolommen
+ * - SUM(A1:A10), ook omgekeerd (A10:A1) en over meerdere kolommen, en met
+ *   losse cellen, getallen en sommen: SUM(A1;B2), SUM(A1:A3;5), SUM(A1+A2)
  * - Parentheses
  * Verwijzingen gaan als getal mee, niet als ingevulde tekst: een negatieve
  * waarde (`10-A1` met A1=-5, knownbug 48) of een heel kleine (1e-7,
@@ -523,16 +529,21 @@ function evaluateFormula(
 
     let processed = expr.trim();
 
-    // NL-functienaam (LibreOffice/Excel NL plakt "=SOM(...)")
-    processed = processed.replace(/\bSOM\(/gi, 'SUM(');
+    // Elke SUM wordt een plaatshouder. Eerst alleen gemarkeerd: de waarden
+    // moeten in de volgorde van de plaatshouders in de formule staan.
+    const sums: CellRead[] = [];
+    for (;;) {
+      const call = SUM_CALL_RE.exec(processed);
+      if (!call) break;
+      const parsed = splitSumArguments(processed, call.index + call[0].length, call[1].toUpperCase() === 'SOM');
+      if (!parsed) return null;
+      sums.push(sumArguments(parsed.args, read, filledCells));
+      processed = processed.slice(0, call.index) + SLOT + processed.slice(parsed.end);
+    }
 
-    // Handle SUM(range)
-    processed = processed.replace(SUM_RE, (_match, start: string, end: string) =>
-      slot(sumRange(start, end, read, filledCells)),
-    );
-
-    // Replace cell references with a slot for their value
-    processed = processed.replace(REF_RE, (_match, ref: string) => slot(read(ref)));
+    // Replace sums and cell references with a slot for their value
+    let sum = 0;
+    processed = processed.replace(SLOT_OR_REF_RE, (match) => slot(match === SLOT ? sums[sum++] : read(match)));
     if (failed) return null;
 
     // Komma-decimalen en duizendtal-punten naar punt-notatie
@@ -553,6 +564,63 @@ function evaluateFormula(
   } catch {
     return null;
   }
+}
+
+/**
+ * De delen tussen de haakjes van een SUM die op `from` begint, en de plek na
+ * het sluithaakje. Een puntkomma scheidt altijd, een komma ook, behalve midden
+ * in een getal. `10,20` is in het Nederlands één getal en in het Engels twee:
+ * dat leest Calc alleen als een puntkomma of de naam SOM het duidelijk maakt.
+ * Anders null, zodat de cel de formule toont en geen verkeerd bedrag.
+ */
+function splitSumArguments(expr: string, from: number, dutch: boolean): { args: string[]; end: number } | null {
+  const args: string[] = [];
+  let arg = '';
+  let depth = 0;
+  let commaNumber = false;
+  let semicolon = false;
+  SUM_TOKEN_RE.lastIndex = from;
+  for (let m = SUM_TOKEN_RE.exec(expr); m; m = SUM_TOKEN_RE.exec(expr)) {
+    const token = m[0];
+    if (depth === 0 && (token === ';' || token === ',')) {
+      if (token === ';') semicolon = true;
+      args.push(arg);
+      arg = '';
+      continue;
+    }
+    if (depth === 0 && token === ')') {
+      if (commaNumber && !semicolon && !dutch) return null;
+      return { args: [...args, arg], end: m.index + 1 };
+    }
+    if (token === '(') depth++;
+    else if (token === ')') depth--;
+    else if (/^\d.*,/.test(token)) commaNumber = true;
+    arg += token;
+  }
+  return null;
+}
+
+/**
+ * De som van de delen, zoals Excel: een bereik of losse cel met tekst telt niet
+ * mee, tekst in een berekening (A1+A2) is een fout, en een leeg deel is 0.
+ * Alle delen worden gelezen, ook na een fout: de droge run zoekt zo de
+ * verwijzingen van de formule.
+ */
+function sumArguments(args: string[], read: CellReader, filledCells: FilledCells): CellRead {
+  if (args.length === 1 && args[0].trim() === '') return 'error';
+  let sum = 0;
+  let failed = false;
+  for (const raw of args) {
+    const arg = raw.trim();
+    if (arg === '') continue;
+    const range = RANGE_ARG_RE.exec(arg);
+    const value = range ? sumRange(range[1], range[2], read, filledCells)
+      : REF_ARG_RE.test(arg) ? read(arg)
+        : evaluateFormula(arg, read, filledCells) ?? 'error';
+    if (value === 'error') failed = true;
+    else if (typeof value === 'number') sum += value;
+  }
+  return failed ? 'error' : sum;
 }
 
 /** Een cel die in het blad staat; `col` is 0-gebaseerd. */

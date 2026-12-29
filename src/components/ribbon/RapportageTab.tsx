@@ -42,6 +42,7 @@ import { variantCalculatedItems } from "@/services/grid/variantTotals";
 import type { ReportView } from "../../state/slices/uiSlice";
 import type { RibbonCommandId } from "./ribbonCommands";
 import { reportShowsSettlementMarks } from "../../services/project/settlementMarks";
+import { isLoadFailure, loadFailureText } from "@/utils/loadFailure";
 import { countryHasProjectDocuments, isProjectDocumentView, projectDocumentViewsFor, type ProjectDocumentView } from "../../services/report/projectDocumentViews";
 import { useMenuKeyboard } from "../../hooks/useMenuKeyboard";
 
@@ -137,7 +138,7 @@ export default function RapportageTab() {
       a.click();
       URL.revokeObjectURL(url);
     } catch (err) {
-      alert(`${t("rapportage.excelExportFailed")}: ${err}`);
+      alert(`${t("rapportage.excelExportFailed")}: ${isLoadFailure(err) ? loadFailureText(err) : err}`);
     }
   };
 

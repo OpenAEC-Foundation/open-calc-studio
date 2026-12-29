@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as XLSX from 'xlsx';
 import { changeLanguage } from '@/i18n/config';
 import {
@@ -9,10 +9,11 @@ import {
   ownLibraryLoadError, removeOwnLibrary, renameOwnLibrary, saveOwnLibrary, setOwnLibraryBackend, subscribeOwnLibraries, tauriFileBackend,
   type OwnLibraryBackend,
 } from '@/services/pricing/ownLibraries';
-import { looksLikePriceList, OwnLibraryFileError, prepareOwnLibrary, prepareOwnLibraryFromTable, readOwnLibraryTable, type LibraryColumnMapping } from '@/services/pricing/ownLibraryImport';
+import { looksLikePriceList, OwnLibraryFileError, prepareOwnLibrary, prepareOwnLibraryFile, prepareOwnLibraryFromTable, readOwnLibraryTable, type LibraryColumnMapping } from '@/services/pricing/ownLibraryImport';
 import { parseCsv } from '@/services/importers/genericTabularImporter';
 import { builtInLibraryItems, PRICE_LIBRARY_COUNTRIES } from '@/services/pricing/priceLibraries';
 import { PRICE_LIBRARY_FILES } from '@/data/price-libraries';
+import { loadWorkbookReader } from '@/services/importers/loadWorkbookReader';
 
 // Issue #104: own price libraries, imported once and kept on this computer.
 
@@ -44,6 +45,9 @@ beforeEach(async () => {
   await loadOwnLibraries();
 });
 afterEach(() => setOwnLibraryBackend(memoryBackend()));
+
+// The Excel library is loaded on demand; the tests do not depend on how long that takes.
+beforeAll(() => loadWorkbookReader(), 60_000);
 
 describe('import a library file', () => {
   it('reads library JSON with the same article IDs as a built-in library', async () => {
@@ -78,20 +82,20 @@ describe('import a library file', () => {
     expect(items[1]).toMatchObject({ code: 'S-2', defaultUnitPrice: null });
   });
 
-  it('reads a price date from an Excel date cell', () => {
+  it('reads a price date from an Excel date cell', async () => {
     const sheet = XLSX.utils.aoa_to_sheet([['Code', 'Description', 'Price', 'Price date'], ['E-1', 'Excavator', 85, new Date(Date.UTC(2026, 2, 1))]], { cellDates: true });
     const book = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(book, sheet, 'Prices');
     const bytes = new Uint8Array(XLSX.write(book, { type: 'array', bookType: 'xlsx' }));
-    expect(prepareOwnLibrary('rates.xlsx', bytes).items[0].priceDate).toBe('2026-03-01');
+    expect((await prepareOwnLibraryFile('rates.xlsx', bytes)).items[0].priceDate).toBe('2026-03-01');
   });
 
-  it('reads an Excel price list', () => {
+  it('reads an Excel price list', async () => {
     const sheet = XLSX.utils.aoa_to_sheet([['Code', 'Description', 'Unit', 'Price'], ['E-1', 'Excavator', 'uur', 85]]);
     const book = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(book, sheet, 'Prices');
     const bytes = new Uint8Array(XLSX.write(book, { type: 'array', bookType: 'xlsx' }));
-    const { items } = prepareOwnLibrary('rates.xlsx', bytes);
+    const { items } = await prepareOwnLibraryFile('rates.xlsx', bytes);
     expect(items).toHaveLength(1);
     expect(items[0]).toMatchObject({ code: 'E-1', description: 'Excavator', unit: 'uur', defaultUnitPrice: 85 });
   });
@@ -146,13 +150,13 @@ describe('import a library file', () => {
   </Artikelen>
 </Artikelbestand>`;
 
-  it('reads any XML list of articles as a table, one row per repeating element', () => {
-    const table = readOwnLibraryTable('120_artikelen.xml', merchantXml);
+  it('reads any XML list of articles as a table, one row per repeating element', async () => {
+    const table = await readOwnLibraryTable('120_artikelen.xml', merchantXml);
     expect(table?.headers).toEqual(['nummer', 'Omschrijving', 'Eenheid', 'Prijs[1]', 'Prijs[1]/@soort', 'Prijs[2]', 'Prijs[2]/@soort', 'Naam']);
     expect(table?.rows[1]).toEqual(['100300', 'Gipsplaat 12,5 mm', 'm2', '6.10', 'bruto', '4.80', 'netto', 'Plaatmateriaal']);
     // ZSX, BMEcat and estimates are not read as such a table.
-    expect(readOwnLibraryTable('wholesaler.xml', bmecat)).toBeNull();
-    expect(readOwnLibraryTable('begroting.xml', '<CUF><Begroting><Post><Omschrijving>A</Omschrijving></Post><Post><Omschrijving>B</Omschrijving></Post></Begroting></CUF>')).toBeNull();
+    expect(await readOwnLibraryTable('wholesaler.xml', bmecat)).toBeNull();
+    expect(await readOwnLibraryTable('begroting.xml', '<CUF><Begroting><Post><Omschrijving>A</Omschrijving></Post><Post><Omschrijving>B</Omschrijving></Post></Begroting></CUF>')).toBeNull();
   });
 
   it('turns that table into a library with the columns the user picked', () => {

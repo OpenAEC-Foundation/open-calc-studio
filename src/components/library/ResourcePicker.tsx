@@ -1,5 +1,5 @@
 import { uiText } from '@/i18n/uiText';
-import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import type { ResourceLibraryItem, ResourceType } from '@/types/costModel';
@@ -13,6 +13,12 @@ import { resourceTarget } from '@/services/pricing/resourceTarget';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
 import { HelpLink } from '@/components/common/HelpLink';
 import '../panels/panels.css';
+
+/** From this many resources on, only the rows in view are drawn: an own library can have tens of thousands. */
+const LONG_LIST = 300;
+/** Height of a row in a long list, and how many rows to draw above and below what is in view. */
+const ROW_HEIGHT = 34;
+const EXTRA_ROWS = 15;
 
 const RESOURCE_TYPE_COLORS: Record<ResourceType, string> = {
   arbeid: '#3b82f6',
@@ -68,6 +74,17 @@ export const ResourcePicker: React.FC = () => {
   );
   const resetList = useCallback(() => { setSelectedCategory(null); setSelectedIndex(0); }, []);
   const listRef = useRef<HTMLDivElement>(null);
+  const rowsRef = useRef<HTMLDivElement>(null);
+  /** The rows in view, for a long list. */
+  const [inView, setInView] = useState({ first: 0, count: 30 });
+  const measureView = useCallback(() => {
+    const list = listRef.current, rows = rowsRef.current;
+    if (!list || !rows) return;
+    // In steps of five rows, so not every scroll event draws again.
+    const first = Math.max(0, Math.floor((list.scrollTop - rows.offsetTop + list.offsetTop) / ROW_HEIGHT / 5) * 5);
+    const count = Math.ceil((list.clientHeight || 900) / ROW_HEIGHT) + 5;
+    setInView(old => (old.first === first && old.count === count ? old : { first, count }));
+  }, []);
   const dialogRef = useRef<HTMLDivElement>(null);
   // Tab stays in the dialog, Escape closes it, focus returns to where it came from.
   useDialogFocus(dialogRef, resourcePickerOpen, closeResourcePicker);
@@ -177,13 +194,35 @@ export const ResourcePicker: React.FC = () => {
     }
   }, [filtered.length, selectedIndex]);
 
-  // Scroll selected item into view
+  // Scroll selected item into view. It is always drawn, also in a long list.
   useEffect(() => {
     if (listRef.current) {
       const row = listRef.current.querySelector(`[data-index="${selectedIndex}"]`);
       row?.scrollIntoView({ block: 'nearest' });
     }
   }, [selectedIndex]);
+
+  // Another list, or a list of another height: other rows are in view.
+  const longList = filtered.length > LONG_LIST;
+  useLayoutEffect(() => {
+    if (!resourcePickerOpen || !longList) return;
+    measureView();
+    if (!listRef.current || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measureView);
+    observer.observe(listRef.current);
+    return () => observer.disconnect();
+  }, [resourcePickerOpen, longList, filtered, measureView]);
+  const drawnRows = useMemo(() => {
+    if (!longList) return filtered.map((_, idx) => idx);
+    const end = Math.min(filtered.length, inView.first + inView.count + EXTRA_ROWS);
+    // A shorter list than before: the browser has not scrolled back yet.
+    const start = Math.max(0, Math.min(inView.first - EXTRA_ROWS, filtered.length - inView.count - EXTRA_ROWS));
+    const rows = Array.from({ length: Math.max(0, end - start) }, (_, i) => start + i);
+    // The selected row stays, also out of view: the search field points to it (aria-activedescendant).
+    if (selectedIndex < start) rows.unshift(selectedIndex);
+    else if (selectedIndex >= end && selectedIndex < filtered.length) rows.push(selectedIndex);
+    return rows;
+  }, [longList, filtered, inView, selectedIndex]);
 
   // Where a resource goes: the post of the selected row, else the last post.
   const target = useMemo(() => resourceTarget(items, resourcePickerParentId), [items, resourcePickerParentId]);
@@ -345,7 +384,7 @@ export const ResourcePicker: React.FC = () => {
               </div>
             )}
 
-            <div className="resource-picker-list" ref={listRef} id="resource-picker-listbox" role="listbox" aria-label={t('chooseResource')}>
+            <div className="resource-picker-list" ref={listRef} onScroll={longList ? measureView : undefined} id="resource-picker-listbox" role="listbox" aria-label={t('chooseResource')}>
               <div className="resource-picker-list-header" aria-hidden="true">
                 <span className="rp-col-code">{t('code')}</span>
                 <span className="rp-col-desc">{t('description')}</span>
@@ -356,7 +395,9 @@ export const ResourcePicker: React.FC = () => {
               {filtered.length === 0 && (
                 <div className="resource-picker-empty">{t('noResourcesFound')}</div>
               )}
-              {filtered.map((item, idx) => {
+              <div ref={rowsRef} role="presentation" style={longList ? { position: 'relative', height: filtered.length * ROW_HEIGHT } : undefined}>
+              {drawnRows.map(idx => {
+                const item = filtered[idx];
                 const library = showLibrary ? libraryOf(item) : undefined;
                 return (
                   <div
@@ -364,6 +405,9 @@ export const ResourcePicker: React.FC = () => {
                     id={`resource-picker-option-${idx}`}
                     role="option"
                     aria-selected={idx === selectedIndex}
+                    aria-setsize={longList ? filtered.length : undefined}
+                    aria-posinset={longList ? idx + 1 : undefined}
+                    style={longList ? { position: 'absolute', top: idx * ROW_HEIGHT, insetInline: 0, height: ROW_HEIGHT, boxSizing: 'border-box' } : undefined}
                     aria-disabled={item.unitSupported === false || undefined}
                     data-index={idx}
                     data-resource-id={item.id}
@@ -392,6 +436,7 @@ export const ResourcePicker: React.FC = () => {
                   </div>
                 );
               })}
+              </div>
             </div>
           </div>
         </div>

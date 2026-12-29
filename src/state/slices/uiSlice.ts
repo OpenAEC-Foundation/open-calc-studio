@@ -29,7 +29,7 @@ export function savePropertiesPanel(open: boolean): void {
 
 export type ThemeName = 'default' | 'light' | 'dark' | 'blue' | 'amber-navy' | 'warm-ember' | 'highContrast';
 export type DialogType = 'settings' | 'about' | 'company' | 'wizard' | 'costRecipe' | 'priceUpdates' | 'revisions' | null;
-export type ContentTab = 'wizard' | 'grid' | 'review' | 'promptBudget' | 'urenstaart' | 'rapport' | 'uitvoering' | 'ifc' | 'offerte' | 'spreadsheet' | 'viewer3d' | 'pdf' | 'cad';
+export type ContentTab = 'wizard' | 'grid' | 'review' | 'promptBudget' | 'urenstaart' | 'rapport' | 'uitvoering' | 'ifc' | 'offerte' | 'spreadsheet' | 'viewer3d' | 'pdf';
 
 const LAST_VIEW_KEY = 'ocs-last-view';
 /** Views that open fine on their own after a reload; drawings, models and sheets need their file, so those start on the estimate. */

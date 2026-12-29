@@ -1,7 +1,7 @@
 {
   "repository": "OpenAEC-Foundation/OpenAEC-Blueprint",
-  "commit": "83916c9633e1893f332904e2337f77833f0f757a",
-  "designVersion": "0.4.0",
+  "commit": "9a5597afb17d763e911784a92f49130515f1e82d",
+  "designVersion": "0.4.2",
   "license": "CC-BY-SA-4.0; fonts: OFL-1.1",
   "files": {
     "LICENSE": "b18be8239a52746e855b70199d77f181124300c2373ca7a49bf89ec77e1157d2",
@@ -32,8 +32,8 @@
     "fonts/SpaceGrotesk-Medium.ttf": "3183b7eb0b4241476360e2cd8e527868616cc16d3ce332c4376505989b772b44",
     "fonts/SpaceGrotesk-Medium.woff2": "f20a85be4c8a74ddad94d46fcce503666498855e5a87755d75cd728d801bbe58",
     "fonts/SpaceGrotesk-OFL.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
-    "openaec-components.css": "5e874850efc59600bfb78a419b6af523ef00fbd2422a90895c574122ace30040",
+    "openaec-components.css": "6ae0e7fdaf0b044211f2860ac772b28e6a78685a584236807659fd3ce9c0a694",
     "openaec-fonts.css": "f059ace7e2e8bc8e966b941fb58f2813c13e333e517c000310458a2f17a69eb9",
-    "openaec-tokens.css": "dde368310cb354a119594aaae212ef4b94854998d472da0b0cec1524bb8fd085"
+    "openaec-tokens.css": "773eb1996c075bb4568f6bc2de9609cd9c21ca7c3627098d6b24e4b7a0e244dd"
   }
 }

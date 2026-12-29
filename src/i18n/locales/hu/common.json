@@ -856,47 +856,6 @@
       "entry_one": "{{file}} · {{label}} ({{count}} elem)",
       "entry_other": "{{file}} · {{label}} ({{count}} elem)"
     },
-    "dxf": {
-      "add": "DXF megnyitása",
-      "addConfirm": "Hozzáadás",
-      "asLine": "Új felmérési sor",
-      "asQuantity": "A tétel mennyisége (felülírja)",
-      "blockLabel": "{{block}} blokk a(z) {{layer}} rétegen",
-      "close": "Rajz bezárása",
-      "count": "Darabszám",
-      "drawing": "DXF-rajz",
-      "empty": "A rajz modellterében nincsenek vonalak, alakzatok vagy blokkok.",
-      "fit": "Teljes rajz",
-      "how": "Hozzáadás mint",
-      "layerLabel": "{{layer}} réteg",
-      "layers": "Rétegek",
-      "measureHint": "Kattintson pontokra a rajzon. A pontok a rajzhoz illeszkednek.",
-      "measuredLabel": "kézzel mérve",
-      "noResult": "Még nincs kijelölés vagy mérés.",
-      "pieces": "db",
-      "pointsHint": "{{count}} pont. Nyomja meg az Entert vagy a Mérés befejezése gombot.",
-      "replaceLines": "A tételnek felmérési sorai vannak. Lecseréli őket erre a mennyiségre?",
-      "result": "Kijelölés",
-      "select": "Kijelölés",
-      "selectBlock": "Minden {{block}} blokk kijelölése ezen a rétegen",
-      "selectHint": "Kattintson egy rétegre vagy blokkra a listában, vagy alakzatokra a rajzon (Ctrl+kattintás hozzáad). Húzással mozgat, görgővel nagyít.",
-      "selectLayer": "Minden kijelölése ezen a rétegen",
-      "selectionLabel": "kijelölés",
-      "showLayer": "{{layer}} réteg megjelenítése",
-      "skipped": "{{count}} hossz vagy terület nélküli elem (szöveg, sraffozás) kimaradt.",
-      "start": "Nyisson meg egy DXF-rajzot hosszak, területek és darabszámok méréséhez, vagy rétegenkénti összegekhez.",
-      "toRow": "Hozzáadás tételhez…",
-      "tooComplex": "A rajzban túl sok elem van ahhoz, hogy itt megnyíljon.",
-      "tooLarge": "A rajz nagyobb 20 MB-nál.",
-      "undo": "DXF-mennyiség hozzáadása",
-      "unit": "Rajzegység",
-      "unitNeeded": "Válassza ki a rajzegységet, hogy métert kapjon.",
-      "unitUnknown": "Válasszon…",
-      "units": "egység",
-      "unreadable": "A fájl nem olvasható DXF-rajzként.",
-      "what": "Mennyiség",
-      "wrongType": "Válasszon DXF-fájlt. A DWG-fájlokat előbb mentse DXF-ként a CAD-programban."
-    },
     "pdf": {
       "shape": {
         "polygon": "Sokszög (kattintson minden sarokra)",
@@ -1182,7 +1141,8 @@
       "ifcxNotKept": "Nincs mentve: más szoftverek adatai elvesznének ebből az .ifcx fájlból. Használja a Mentés másként parancsot, és válassza az .ifcCalc formátumot.",
       "ifcxIncomplete": "Ez az IFCX fájl hiányos: egy költségvetés részeit tartalmazza, de magát a költségvetést nem.",
       "ifcxClash": "Nincs mentve: valaki más ugyanazt módosította ebben a fájlban, miután megnyitotta: {{places}}. Mentse a saját változatát más néven.",
-      "ifcxMerged": "Valaki más is módosította ezt: {{name}}. Az ő módosításai és az Önéi is mentve vannak; nyissa meg újra a fájlt, hogy lássa az övéit."
+      "ifcxMerged": "Valaki más is módosította ezt: {{name}}. Az ő módosításai és az Önéi is mentve vannak; nyissa meg újra a fájlt, hogy lássa az övéit.",
+      "ifcxMergedShown": "Valaki más is módosította ezt: {{name}}. Az ő módosításai és az Önéi is mentve vannak, és az övéi most már látszanak a képernyőn."
     },
     "summary": {
       "siteCosts": "Építéshelyi költségek",
@@ -1458,7 +1418,6 @@
       "execution": "Kivitelezés",
       "model": "3D és mennyiségek",
       "pdf": "PDF és mérések",
-      "cad": "DXF-rajzok",
       "sheets": "Táblázatok",
       "ifc": "IFC-adatok",
       "quotation": "Árajánlat",
@@ -1635,41 +1594,6 @@
     }
   },
   "review": {
-    "offers": {
-      "title": "Ajánlatok összehasonlítása",
-      "intro": "Adjon hozzá alvállalkozói vagy szállítói ajánlatokat (BC3, Excel, CSV vagy más költségvetés). A tételek kód alapján párosulnak, és minden ajánlat a költségvetés mennyiségein van beárazva.",
-      "add": "Ajánlat hozzáadása…",
-      "reading": "Ajánlat beolvasása…",
-      "mappingIntro": "Kapcsolja legalább a kódot és az egységárat.",
-      "mappingRequired": "Először a kód oszlopot kapcsolja",
-      "noLines": "A(z) {{file}} fájlban nincs kóddal és árral rendelkező sor.",
-      "readFailed": "Az ajánlat nem olvasható: {{error}}",
-      "downloadExcel": "Excel letöltése",
-      "downloadCsv": "CSV letöltése",
-      "downloadFailed": "A táblázat nem menthető: {{error}}",
-      "empty": "Még nincs ajánlat.",
-      "choose": "Kiválasztás",
-      "chosen": "Kiválasztva",
-      "remove": "{{name}} ajánlat eltávolítása",
-      "total": "Összesen",
-      "notPriced": "Ár nélkül: {{count}}",
-      "lowest": "Legalacsonyabb teljes ajánlat",
-      "status": {
-        "missing": "Ár nélkül",
-        "unit": "Más mértékegység",
-        "ambiguous": "A kód nem egyedi"
-      },
-      "columns": {
-        "item": "Tétel",
-        "chapter": "Fejezet",
-        "code": "Kód",
-        "unit": "Mértékegység",
-        "quantity": "Mennyiség",
-        "offeredQuantity": "Ajánlott mennyiség",
-        "unitPrice": "Egységár",
-        "amount": "Összeg a költségvetési mennyiségen"
-      }
-    },
     "title": "Ellenőrzőközpont",
     "badge": "{{count}} ellenőrzési probléma",
     "summary": "{{count}} probléma {{affected}} / {{rows}} költségvetési sorban",
@@ -1775,5 +1699,11 @@
     "undo": "Felmérési napló: tizedesjegyek"
   },
   "downloadExtract": "Kivonat letöltése (OpenAEC IFCX)",
-  "downloadExtractHint": "Csak az árazott tételek a közvetlen költségeikkel, más programok számára. A teljes projekthez mentse .ifcx formátumban."
+  "downloadExtractHint": "Csak az árazott tételek a közvetlen költségeikkel, más programok számára. A teljes projekthez mentse .ifcx formátumban.",
+  "updateNotice": {
+    "button": "Frissítés erre: {{version}}",
+    "title": "Elérhető a(z) {{version}} verzió",
+    "body": "Ön a(z) {{current}} verziót használja. Töltse le az új verziót, és telepítse erre rá. A költségvetései a helyükön maradnak.",
+    "installer": "Ha az OpenAEC Installert használja, ott is frissíthet."
+  }
 }

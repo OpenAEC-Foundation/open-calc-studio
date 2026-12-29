@@ -1,4 +1,4 @@
-import appIcon from '../../assets/app-icon.svg';
+import appIcon from '../../assets/app-icon-192.png';
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { redoHere, undoHere } from "@/commands/buttons";
@@ -9,6 +9,7 @@ import { allowsAccounts, allowsExternalServices } from "../../services/buildFlag
 import { whenWindowFitted } from "../../services/system/fitWindow";
 import { requestHelp } from "../../help/helpNavigation";
 import { contextTopicId } from "../../help/contextTopic";
+import { UpdateNotice } from "./UpdateNotice";
 import "./TitleBar.css";
 
 interface TitleBarProps {
@@ -226,6 +227,7 @@ function TitleBar({ onSettingsClick, onFeedbackClick }: TitleBarProps) {
             {accountsBusy ? t('accounts.signingIn') : t('accounts.signIn')}
           </button>
         ) : null}
+        <UpdateNotice />
         {/* Same as F1: help on the screen you are in. The button keeps focus out of the way, so the view decides the topic. */}
         <button className="titlebar-text-btn titlebar-help-btn" title={tHelp("helpOnThis")} onClick={() => requestHelp(contextTopicId(null))} tabIndex={-1}>
           {tHelp("menu")}

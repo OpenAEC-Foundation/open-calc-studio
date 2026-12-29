@@ -48,7 +48,7 @@ Het bedrag van de regel staat in de kolom **Totaal** en telt door in de post en 
 1. Druk op `Ctrl+S`, of klik op **Opslaan** boven het grid.
 2. Omdat de begroting nieuw is, vraagt het programma waar je hem wilt bewaren. Kies een map en een naam en bevestig.
 
-De begroting wordt opgeslagen als `.ifcCalc`-bestand. Zie [Opslaan, openen en herstellen](help:save-and-recover).
+Een nieuwe begroting wordt opgeslagen als `.ifcx`-bestand. Zie [Opslaan, openen en herstellen](help:save-and-recover).
 
 ## Hoe verder
 

@@ -140,6 +140,7 @@ export function quantitySourceOf(item: CostItem): 'manual' | 'measurementLines' 
 /** What goes unnoticed easily after filling in these fields of a row; `items` are the rows that count. */
 export function rowNote(item: CostItem, items: readonly CostItem[], fields: readonly string[]): string | undefined {
   if (item.rowType !== 'begrotingspost' && item.rowType !== 'bewakingspost') return undefined;
+  if (!fields.includes('price') && !fields.includes('quantity')) return undefined;
   const below = items.filter(row => row.parentId === item.id);
   const others = below.filter(row => row.rowType === 'regel' && !row.percentageBase && !hasQuantityPerParent(row) && !sameQuantity(row.quantity, item.quantity)).length;
   const notes = [

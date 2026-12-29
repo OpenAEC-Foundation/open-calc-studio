@@ -60,6 +60,20 @@ describe('the app opens the way it was left', () => {
     });
   });
 
+  it('brings back the column widths, and forgets them after a reset', async () => {
+    s().setGridView('st');
+    s().setColumnWidth({ key: 'unit', minWidth: 30 }, 90);
+    s().setColumnWidth({ key: 'unit', minWidth: 30 }, 123);
+    s().setGridView('simple');
+    s().setColumnWidth({ key: 'unit', minWidth: 30 }, 77);
+    await kept('columnWidths', { 'st:unit': 123, 'simple:unit': 77 });
+    await restart();
+    expect(s().columnWidths).toEqual({ 'st:unit': 123, 'simple:unit': 77 });
+    s().resetColumnWidths('st');
+    await kept('columnWidths', { 'simple:unit': 77 });
+    expect(sanitizeRememberedView({ columnWidths: { 'st:unit': 1, 'st:gone': 90, 'st:code': 'x' } }).columnWidths).toEqual({});
+  });
+
   it('keeps the settings of a host that stores them itself', async () => {
     const values = new Map<string, unknown>();
     const file = async () => { throw Error('no files'); };

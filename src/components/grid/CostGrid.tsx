@@ -12,6 +12,7 @@ import { useFindRequest } from './findRequest';
 import { useGridVirtualizer } from './useGridVirtualizer';
 import { useGridNavigation } from './useGridNavigation';
 import { useGridEditing } from './useGridEditing';
+import { useCellView } from './useCellView';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
 import { ROW_HEIGHT, columnFill, columnWidthKey, getColumnWidth, getColumnsForView, hiddenByQuantityToggle, isCellEditable, isColumnHidden, isHoursColumn } from './gridConstants';
@@ -90,6 +91,7 @@ export const CostGrid: React.FC = () => {
 
   const gridView = useAppStore((s) => s.gridView);
   const columnWidths = useAppStore((s) => s.columnWidths);
+  const cellView = useCellView();
 
   const branchesEnabled = useAppStore(s => s.schedule.branchesEnabled ?? false);
   // i18n.language in de deps: bij taalwissel opnieuw oplossen zodat
@@ -724,6 +726,7 @@ export const CostGrid: React.FC = () => {
                       ? resourceTotalsMap?.get(item.id.replace('footer:', ''))
                       : resourceTotalsMap?.get(item.id)
                   }
+                  cellView={cellView}
                   cellSelectionMinRow={cellSelBounds?.minRow}
                   cellSelectionMaxRow={cellSelBounds?.maxRow}
                   cellSelectionMinCol={cellSelBounds?.minCol}
