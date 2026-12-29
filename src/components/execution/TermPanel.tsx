@@ -9,17 +9,16 @@ import { formatDecimals, getNumberLocale } from '@/utils/formatting';
 import { parseLocalIsoDate } from '@/utils/localDate';
 import { termMilestones } from '@/services/execution/executionStatement';
 import type { PaymentCertificate } from '@/services/execution/paymentCertificate';
-import { paymentCertificateLines } from '@/services/print/paymentCertificateHtml';
+import { paymentCertificateLines, type PaymentCertificateLine } from '@/services/print/paymentCertificateHtml';
 import type { ExecutionData, ExecutionTerm } from '@/types/costModel';
 
 /**
- * What the client pays for one term (issue #46), next to its table. It reads
- * from top to bottom as the payment certificate: the term, whether its amounts
- * still move and the amount to pay, and the calculation that ends in it, with
- * the lines of the certificate in three groups (the contract, the work, what
- * is paid of it). Nothing in it folds. The buttons close it off, right under
- * the total; in a low window the rest scrolls above them. The milestones and
- * the variation orders are rows of the table.
+ * What the client pays for one term (issue #46), next to its table: the term
+ * and whether its amounts still move, the amount to pay with what it is made
+ * of, and where the contract stands after it. Every amount stands here once;
+ * the whole calculation is on the payment certificate, one click away. Nothing
+ * in it folds. The buttons close it off; in a low window the rest scrolls above
+ * them. The milestones and the variation orders are rows of the table.
  *
  * The panel stands where Properties is in the other views, folds to the same
  * bar, and stays the way you left it.
@@ -84,6 +83,7 @@ export const TermPanel: React.FC<{
     toggleRef.current?.focus();
   }, [open]);
   const headingId = useId();
+  const contractId = useId();
   const startResize = (e: React.MouseEvent<HTMLDivElement>) => {
     e.preventDefault();
     const box = e.currentTarget.parentElement!.getBoundingClientRect();
@@ -102,19 +102,27 @@ export const TermPanel: React.FC<{
     document.addEventListener('mousemove', move);
     document.addEventListener('mouseup', stop);
   };
-  // What is to pay stands on top; the calculation ends in the same amount.
+  // The lines of the certificate, so the panel and the paper say the same.
   const lines = paymentCertificateLines(certificate, { t: tr, intlLocale: getNumberLocale() });
-  const sumAfter = tr('certificate.contractSumAfter');
-  const withVat = certificate.vat !== 0;
   const payable = lines[lines.length - 1];
-  // The calculation in the order it is made: the contract (its sum, with the agreed changes), the work up to this term
-  // (less the earlier terms: this term), and what is paid of it (retention, advance and VAT: the amount to pay).
-  const contractEnd = Math.max(1, lines.findIndex(line => line.label === sumAfter) + 1);
-  const workEnd = lines.findIndex(line => line.strong) + 1;
-  const groups = [lines.slice(0, contractEnd), lines.slice(contractEnd, workEnd), lines.slice(workEnd)].filter(group => group.length > 0);
+  const termAt = lines.findIndex(line => line.strong);
+  // What the amount to pay is made of: this term, and what is held back, settled or added.
+  const madeOf = [lines[termAt], ...lines.slice(termAt + 1).filter(line => !line.strong)];
+  const sumAfterAt = lines.findIndex(line => line.label === tr('certificate.contractSumAfter'));
+  const orders = sumAfterAt >= 0;
+  // What is reached up to this term; the line of the earlier terms, right before this term, is on the certificate.
+  const toDate = lines.slice(orders ? sumAfterAt + 1 : 1, termAt - 1);
+  const row = (line: PaymentCertificateLine, at: number, hint?: string) => (
+    <div key={at} title={hint}><dt>{line.label}{line.share && <span>{line.share}</span>}</dt><dd>{money(line.amount)}</dd></div>
+  );
   // What the contract still holds after this term; more work than the contract has nothing left.
   const leftToBill = certificate.contractSumAfter - certificate.valueToDate;
   const overSum = leftToBill < -0.005;
+  const contractLines: PaymentCertificateLine[] = [
+    { label: orders ? t('execution.contractSumAfter') : lines[0].label, share: '', amount: certificate.contractSumAfter, strong: false },
+    // By milestones the client pays for something else than the work that is done: both are here then.
+    ...(byMilestones ? toDate : toDate.map(line => ({ ...line, label: t('execution.workDone') }))),
+  ];
   const name = tr('views.termijnstaat');
   // Whether the amounts still move, or the day the term was locked. On paper an open term says it in full (`certificate.provisional`).
   const lockedDay = parseLocalIsoDate(term.locked?.date);
@@ -139,26 +147,24 @@ export const TermPanel: React.FC<{
         <button ref={toggleRef} type="button" className="right-panel-close-btn" aria-expanded aria-label={t('collapse')} title={t('collapse')} onClick={() => openPanel(false)}><CollapseIcon /></button>
       </div>
       <div className="right-panel-body exec-panel-body">
-        <div className="exec-answer">
-          <p className="exec-panel-term"><strong>{title}</strong>{subtitle && <span title={subtitle}>{subtitle}</span>}</p>
-          <p className="exec-panel-status">{status}</p>
+        <section className="exec-answer" data-section="payment" aria-labelledby={headingId}>
+          <p className="exec-panel-term"><strong id={headingId}>{title}</strong>{!term.locked && <span className="exec-panel-status">{status}</span>}</p>
+          {subtitle && <p className="exec-panel-period">{subtitle}</p>}
+          {/* The day it was locked is a sentence, so it has a line of its own. */}
+          {term.locked && <p className="exec-panel-status">{status}</p>}
           <p className="exec-panel-pay"><span>{payable.label}</span><strong>{money(payable.amount)}</strong></p>
-          {withVat && <p className="exec-panel-excl exec-panel-net"><span>{tr('certificate.payableExcl')}</span><span>{money(certificate.payableExclVat)}</span></p>}
-          {certificate.contractSumAfter > 0 && (overSum
-            ? <p className="exec-panel-excl exec-over" role="status"><span>{t('execution.overSum')}</span><span>{money(-leftToBill)}</span></p>
-            : <p className="exec-panel-excl"><span>{t('execution.leftToBill')}</span><span>{money(Math.max(0, leftToBill))}</span></p>)}
-          {workShare !== null && <p className="exec-panel-excl"><span>{t('execution.workDone')}</span><span>{shareText(workShare)}</span></p>}
-        </div>
-        <section className="exec-panel-calculation" data-section="calculation" aria-labelledby={headingId}>
-          <h3 id={headingId} className="exec-panel-heading">{t('execution.calculation')}</h3>
-          {groups.map((group, index) => (
-            <dl key={index} className="exec-panel-lines">
-              {/* The sum after changes closes off its own lines, as the other results do. */}
-              {group.map((line, at) => (
-                <div key={at} className={line.strong || line.label === sumAfter ? 'exec-panel-strong' : undefined} title={index === 0 && line === lines[0] && estimated && !term.locked ? t('execution.noAgreedSum') : undefined}><dt>{line.label}{line.share && <span>{line.share}</span>}</dt><dd>{money(line.amount)}</dd></div>
-              ))}
-            </dl>
-          ))}
+          {/* One line would only say the same amount again. */}
+          {madeOf.length > 1 && <dl className="exec-panel-lines">{madeOf.map((line, at) => row(line, at))}</dl>}
+        </section>
+        <section className="exec-panel-contract" data-section="contract" aria-labelledby={contractId}>
+          <h3 id={contractId} className="exec-panel-heading">{t('contract.title')}</h3>
+          <dl className="exec-panel-lines">
+            {contractLines.map((line, at) => row(line, at, at === 0 && estimated && !term.locked ? t('execution.noAgreedSum') : undefined))}
+            {byMilestones && workShare !== null && <div><dt>{t('execution.workDone')}</dt><dd>{shareText(workShare)}</dd></div>}
+            {certificate.contractSumAfter > 0 && (overSum
+              ? <div className="exec-over" role="status"><dt>{t('execution.overSum')}</dt><dd>{money(-leftToBill)}</dd></div>
+              : <div><dt>{t('execution.leftToBill')}</dt><dd>{money(Math.max(0, leftToBill))}</dd></div>)}
+          </dl>
         </section>
         {/* Who signs is part of the contract data; the way there stands where it is needed. */}
         <button type="button" className="exec-panel-signing" onClick={() => setContractOpen(true)}>
