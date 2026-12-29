@@ -25,7 +25,8 @@
       "equipmentPrice": "Strojevi (cijena/jed.)",
       "unitPrice": "Jedinična cijena",
       "total": "Ukupno (iznos)"
-    }
+    },
+    "linkFirst": "najprije povežite: {{fields}}"
   },
   "quantityPicker": {
     "title": "Poveži količinu",
@@ -197,5 +198,27 @@
     "skipped": "Promijenjeni redci: {{changed}}. Ostavljeni kakvi su bili jer su se promijenili dok je ovaj prozor bio otvoren: {{skipped}}.",
     "allPrices": "Sve cijene",
     "wages": "I satnice"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Stavke bez šifre, ostaju nepromijenjene: {{number}}",
+    "ownLines": "Neki redci ispod zadržavaju vlastitu količinu",
+    "status": {
+      "duplicate": "Šifra se pojavljuje više puta",
+      "otherUnit": "Druga jedinica",
+      "noQuantity": "Nema količine u datoteci",
+      "linked": "Količina dolazi iz redaka izmjere ili poveznice",
+      "notInList": "Nije u datoteci",
+      "notInEstimate": "Nije u troškovniku"
+    }
+  },
+  "fillPrices": {
+    "filled": "Upisane cijene: {{number}}",
+    "fileTotal": "Ukupno u datoteci",
+    "spread": "Rasporedi dodatke na jedinične cijene",
+    "status": {
+      "noPrice": "Nema cijene u troškovniku",
+      "otherQuantity": "Druga količina (datoteka / troškovnik)",
+      "formulaPrice": "Ćelija cijene sadrži formulu; nije upisano"
+    }
   }
 }

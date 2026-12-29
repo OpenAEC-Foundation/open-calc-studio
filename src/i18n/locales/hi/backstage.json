@@ -82,7 +82,9 @@
     "groupLibraryHint": "इस कंप्यूटर पर रखी जाती है, ताकि हर अनुमान इसका उपयोग कर सके। कोई अनुमान नहीं बनाती।",
     "groupOther": "अन्य",
     "libraryTableTitle": "मूल्य सूची (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "आपकी अपनी या किसी आपूर्तिकर्ता की मूल्य सूची, कॉलम पूर्वावलोकन के साथ (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "आपकी अपनी या किसी आपूर्तिकर्ता की मूल्य सूची, कॉलम पूर्वावलोकन के साथ (.xlsx/.csv/.json/.bc3)",
+    "quantities": "मात्राएँ अपडेट करें (Excel / CSV)",
+    "quantitiesDesc": "कोड के अनुसार नई मात्राएँ खुले अनुमान में लाएँ। पहले आप उन्हें जाँचते हैं।"
   },
   "cloudPanel": {
     "size": "आकार",
@@ -91,7 +93,7 @@
   "recentFiles": "हाल की फ़ाइलें",
   "exportPanel": {
     "title": "निर्यात",
-    "asImageDesc": "अनुमान को Excel निविदा अनुसूची के रूप में निर्यात करें।",
+    "asImageDesc": "WpCalc और BasCalc के लिए निश्चित प्रारूप में डच निविदा अनुसूची। हमेशा डच में।",
     "asHtml": "IFC के रूप में",
     "asHtmlDesc": "IFC प्रारूप (IfcCostSchedule) में निर्यात करें।",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "प्रायोगिक — केवल मूल संरचना",
     "rsxDesc": "CROW GWW — सीमित",
     "exportFailed": "निर्यात विफल: {{error}}",
-    "wpcalcExportFailed": "WPCalc निर्यात विफल: {{error}}"
+    "wpcalcExportFailed": "WPCalc निर्यात विफल: {{error}}",
+    "estimateExcel": "अनुमान निर्यात करें (.xlsx)",
+    "estimateExcelDesc": "रिपोर्ट की भाषा में अनुमान, राशियों और योग के सूत्रों के साथ।",
+    "fillExcel": "ग्राहक की Excel फ़ाइल भरें",
+    "fillExcelDesc": "इस अनुमान की इकाई कीमतें प्राप्त मात्रा सूची (.xlsx) में डालें। बाकी फ़ाइल वैसी ही रहती है।"
   }
 }

@@ -26,7 +26,8 @@
       "equipmentPrice": "Stroje (cena/j.)",
       "unitPrice": "Jednotková cena",
       "total": "Spolu (suma)"
-    }
+    },
+    "linkFirst": "najprv prepojte: {{fields}}"
   },
   "quantityPicker": {
     "title": "Prepojiť množstvo",
@@ -204,5 +205,27 @@
     "skipped": "Zmenené riadky: {{changed}}. Ponechané bez zmeny, lebo sa zmenili, keď bolo toto okno otvorené: {{skipped}}.",
     "allPrices": "Všetky ceny",
     "wages": "Aj hodinové mzdy"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Položky bez kódu, ostávajú bez zmeny: {{number}}",
+    "ownLines": "Niektoré riadky pod položkou si ponechajú vlastné množstvo",
+    "status": {
+      "duplicate": "Kód sa vyskytuje viackrát",
+      "otherUnit": "Iná jednotka",
+      "noQuantity": "V súbore nie je množstvo",
+      "linked": "Množstvo pochádza z riadkov výmer alebo z prepojenia",
+      "notInList": "Nie je v súbore",
+      "notInEstimate": "Nie je v rozpočte"
+    }
+  },
+  "fillPrices": {
+    "filled": "Vyplnené ceny: {{number}}",
+    "fileTotal": "Spolu v súbore",
+    "spread": "Rozdeliť prirážky do jednotkových cien",
+    "status": {
+      "noPrice": "V rozpočte nie je cena",
+      "otherQuantity": "Iné množstvo (súbor / rozpočet)",
+      "formulaPrice": "Bunka ceny obsahuje vzorec; nevyplnené"
+    }
   }
 }

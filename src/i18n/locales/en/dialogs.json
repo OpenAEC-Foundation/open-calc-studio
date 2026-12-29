@@ -24,7 +24,8 @@
       "equipmentPrice": "Equipment (price/unit)",
       "unitPrice": "Unit price",
       "total": "Total (amount)"
-    }
+    },
+    "linkFirst": "link first: {{fields}}"
   },
   "quantityPicker": {
     "title": "Link quantity",
@@ -190,5 +191,27 @@
     "skipped": "Lines changed: {{changed}}. Left as they were, because they changed while this window was open: {{skipped}}.",
     "allPrices": "All prices",
     "wages": "Hourly wages too"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Items without a code, left alone: {{number}}",
+    "ownLines": "Some lines below it keep their own quantity",
+    "status": {
+      "duplicate": "Code occurs more than once",
+      "otherUnit": "Other unit",
+      "noQuantity": "No quantity in the file",
+      "linked": "Quantity comes from measurement lines or a link",
+      "notInList": "Not in the file",
+      "notInEstimate": "Not in the estimate"
+    }
+  },
+  "fillPrices": {
+    "filled": "Prices filled in: {{number}}",
+    "fileTotal": "Total in the file",
+    "spread": "Spread the markups over the unit prices",
+    "status": {
+      "noPrice": "No price in the estimate",
+      "otherQuantity": "Other quantity (file / estimate)",
+      "formulaPrice": "The price cell holds a formula; not filled in"
+    }
   }
 }

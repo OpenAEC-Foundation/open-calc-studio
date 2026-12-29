@@ -82,7 +82,9 @@
     "groupLibraryHint": "Wordt bewaard op deze computer, zodat elke begroting hem kan gebruiken. Maakt geen begroting.",
     "groupOther": "Overig",
     "libraryTableTitle": "Prijslijst (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Eigen prijslijst of die van een leverancier, met kolomvoorbeeld (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Eigen prijslijst of die van een leverancier, met kolomvoorbeeld (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Hoeveelheden bijwerken (Excel / CSV)",
+    "quantitiesDesc": "Neem nieuwe hoeveelheden op code over in de open begroting. Je controleert ze eerst."
   },
   "cloudPanel": {
     "size": "Grootte",
@@ -91,7 +93,7 @@
   "recentFiles": "Recente bestanden",
   "exportPanel": {
     "title": "Exporteren",
-    "asImageDesc": "Exporteer de begroting als inschrijfstaat in Excel.",
+    "asImageDesc": "De Nederlandse inschrijfstaat in de vaste indeling van WpCalc en BasCalc. Altijd in het Nederlands.",
     "asHtml": "Als IFC",
     "asHtmlDesc": "Exporteer naar IFC-formaat (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Experimenteel — alleen basisstructuur",
     "rsxDesc": "CROW GWW — beperkt",
     "exportFailed": "Export mislukt: {{error}}",
-    "wpcalcExportFailed": "WPCalc export mislukt: {{error}}"
+    "wpcalcExportFailed": "WPCalc export mislukt: {{error}}",
+    "estimateExcel": "Export begroting (.xlsx)",
+    "estimateExcelDesc": "De begroting in de rapporttaal, met formules voor de bedragen en totalen.",
+    "fillExcel": "Excel-bestand van de opdrachtgever invullen",
+    "fillExcelDesc": "Zet de eenheidsprijzen van deze begroting in de ontvangen inschrijfstaat (.xlsx). De rest van het bestand blijft zoals het is."
   }
 }

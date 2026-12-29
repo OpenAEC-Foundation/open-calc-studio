@@ -82,7 +82,9 @@
     "groupLibraryHint": "Được lưu trên máy tính này để mọi dự toán đều dùng được. Không tạo dự toán.",
     "groupOther": "Khác",
     "libraryTableTitle": "Bảng giá (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Bảng giá của bạn hoặc của nhà cung cấp, có xem trước cột (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Bảng giá của bạn hoặc của nhà cung cấp, có xem trước cột (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Cập nhật khối lượng (Excel / CSV)",
+    "quantitiesDesc": "Lấy khối lượng mới theo mã vào dự toán đang mở. Bạn kiểm tra trước."
   },
   "cloudPanel": {
     "size": "Kích thước",
@@ -91,7 +93,7 @@
   "recentFiles": "Tệp gần đây",
   "exportPanel": {
     "title": "Xuất",
-    "asImageDesc": "Xuất dự toán thành bảng khối lượng dự thầu Excel.",
+    "asImageDesc": "Bảng dự thầu Hà Lan với bố cục cố định, dùng cho WpCalc và BasCalc. Luôn bằng tiếng Hà Lan.",
     "asHtml": "Sang IFC",
     "asHtmlDesc": "Xuất sang định dạng IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Thử nghiệm — chỉ cấu trúc cơ bản",
     "rsxDesc": "CROW hạ tầng — hỗ trợ hạn chế",
     "exportFailed": "Xuất thất bại: {{error}}",
-    "wpcalcExportFailed": "Xuất WPCalc thất bại: {{error}}"
+    "wpcalcExportFailed": "Xuất WPCalc thất bại: {{error}}",
+    "estimateExcel": "Xuất dự toán (.xlsx)",
+    "estimateExcelDesc": "Dự toán bằng ngôn ngữ báo cáo, có công thức cho số tiền và tổng.",
+    "fillExcel": "Điền tệp Excel của khách hàng",
+    "fillExcelDesc": "Đưa đơn giá của dự toán này vào bảng khối lượng đã nhận (.xlsx). Phần còn lại của tệp giữ nguyên."
   }
 }

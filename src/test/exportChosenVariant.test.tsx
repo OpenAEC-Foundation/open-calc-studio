@@ -71,16 +71,16 @@ const sheetText = (bytes: Uint8Array) => {
 
 describe('exports follow the chosen variant', () => {
   // The order of the buttons, as in backstageButtonAudit.test.tsx.
-  it.each(['ifc', 'xlsx', 'cuf', 'bc3', 'onlv', 'tradxml', 'rsx'].map((format, index) => [format, index] as const))('File > Export: %s', async (format, index) => {
+  it.each(['ifc', 'excel', 'xlsx', 'cuf', 'bc3', 'onlv', 'tradxml', 'rsx'].map((format, index) => [format, index] as const))('File > Export: %s', async (format, index) => {
     await act(async () => root.render(<Backstage open onClose={() => {}} onOpenSettings={() => {}} />));
     const label = i18next.t('export', { ns: 'backstage' });
     const menu = [...node.querySelectorAll<HTMLButtonElement>('.backstage-item')].find(b => b.querySelector('.backstage-item-label')?.textContent === label);
     expect(menu, label).toBeTruthy();
     await act(async () => menu!.click());
-    const buttons = node.querySelectorAll<HTMLButtonElement>('.bs-panel-options button:not([data-export="gaeb-x84"])');
+    const buttons = node.querySelectorAll<HTMLButtonElement>('.bs-panel-options button:not([data-export="gaeb-x84"]):not([data-export="fill-excel"])');
     await act(async () => buttons[index].click());
     await vi.waitFor(() => expect(blobs).toHaveLength(1), { timeout: 10000 });
-    if (format === 'xlsx') expectOnlyMain(sheetText(new Uint8Array(await blobs[0].arrayBuffer())));
+    if (format === 'xlsx' || format === 'excel') expectOnlyMain(sheetText(new Uint8Array(await blobs[0].arrayBuffer())));
     else {
       const text = await blobs[0].text();
       // An IFC file has GUIDs and a time stamp, in which "3200" can appear by chance; it holds no totals.
@@ -99,11 +99,11 @@ describe('exports follow the chosen variant', () => {
     expect(await blobs[0].text()).not.toContain('AlleenInAlt');
   });
 
-  it.each(['bc3', 'inschrijfstaat', 'onlv', 'cuf', 'tradxml', 'rsx'])('file.export (assistant, MCP): %s', async format => {
+  it.each(['bc3', 'excel', 'inschrijfstaat', 'onlv', 'cuf', 'tradxml', 'rsx'])('file.export (assistant, MCP): %s', async format => {
     await fileCommand('export', { format, outputPath: 'C:/uit/bestand' });
     expect(tauri.writeFile).toHaveBeenCalledOnce();
     const bytes = tauri.writeFile.mock.calls[0][1] as Uint8Array;
-    expectOnlyMain(format === 'inschrijfstaat' ? sheetText(bytes) : new TextDecoder().decode(bytes));
+    expectOnlyMain(format === 'inschrijfstaat' || format === 'excel' ? sheetText(bytes) : new TextDecoder().decode(bytes));
   });
 
   it('.calc export', async () => {

@@ -80,6 +80,7 @@ export function parseXlsxTabular(buf: ArrayBuffer | Uint8Array, sourceName = 'Ex
   });
   return {
     headers, rows, sourceName,
+    source: { sheet: best.name, column: range.s.c, rows: best.sheetRows.slice(headerIndex + 1) },
     ...(cellIssues.length ? { cellIssues } : {}),
     ...(Object.keys(cellIssuesOverflow).length ? { cellIssuesOverflow } : {}),
     ...(Object.keys(formulaCells).length ? { formulaCells } : {}),

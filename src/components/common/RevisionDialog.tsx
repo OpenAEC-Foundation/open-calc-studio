@@ -8,7 +8,7 @@ import { uiText } from '@/i18n/uiText';
 export function RevisionDialog() {
   const schedule = useAppStore(s => s.schedule);
   const [kind, setKind] = useState<'ifc' | 'pdf'>('ifc');
-  const sources = kind === 'ifc' ? schedule.ifcTakeoff?.models ?? [] : schedule.pdfWorkspace?.sources ?? [];
+  const sources = kind === 'ifc' ? schedule.ifcTakeoff?.models ?? [] : schedule.pdfWorkspace?.sources.filter(source => !source.dxf) ?? [];
   const [previousId, setPrevious] = useState(''), [nextId, setNext] = useState('');
   const [plan, setPlan] = useState<RevisionPreview | null>(null), [selected, setSelected] = useState<string[]>([]);
   const [pdf, setPdf] = useState<{ rows: { id: string; label: string; before: number | null; after: number | null; status: string; verified: boolean }[] } | null>(null);

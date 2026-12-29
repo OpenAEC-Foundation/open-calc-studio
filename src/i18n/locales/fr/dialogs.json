@@ -24,7 +24,8 @@
       "equipmentPrice": "Matériel (prix/u)",
       "unitPrice": "Prix unitaire",
       "total": "Total (montant)"
-    }
+    },
+    "linkFirst": "associez d'abord : {{fields}}"
   },
   "quantityPicker": {
     "title": "Lier la quantité",
@@ -190,5 +191,27 @@
     "skipped": "Lignes modifiées : {{changed}}. Laissées telles quelles, car elles ont changé pendant que cette fenêtre était ouverte : {{skipped}}.",
     "allPrices": "Tous les prix",
     "wages": "Aussi les salaires horaires"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Postes sans code, laissés tels quels : {{number}}",
+    "ownLines": "Certaines lignes en dessous gardent leur propre quantité",
+    "status": {
+      "duplicate": "Code présent plusieurs fois",
+      "otherUnit": "Autre unité",
+      "noQuantity": "Pas de quantité dans le fichier",
+      "linked": "La quantité vient de lignes de métré ou d'un lien",
+      "notInList": "Absent du fichier",
+      "notInEstimate": "Absent du devis"
+    }
+  },
+  "fillPrices": {
+    "filled": "Prix renseignés : {{number}}",
+    "fileTotal": "Total dans le fichier",
+    "spread": "Répartir les majorations sur les prix unitaires",
+    "status": {
+      "noPrice": "Pas de prix dans le devis",
+      "otherQuantity": "Autre quantité (fichier / devis)",
+      "formulaPrice": "La cellule de prix contient une formule ; non renseignée"
+    }
   }
 }

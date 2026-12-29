@@ -82,7 +82,9 @@
     "groupLibraryHint": "Păstrată pe acest computer, ca orice deviz să o poată folosi. Nu creează un deviz.",
     "groupOther": "Altele",
     "libraryTableTitle": "Listă de prețuri (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Lista de prețuri proprie sau a unui furnizor, cu previzualizarea coloanelor (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Lista de prețuri proprie sau a unui furnizor, cu previzualizarea coloanelor (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Actualizează cantitățile (Excel / CSV)",
+    "quantitiesDesc": "Preia cantități noi după cod în devizul deschis. Le verificați mai întâi."
   },
   "cloudPanel": {
     "size": "Dimensiune",
@@ -91,7 +93,7 @@
   "recentFiles": "Fișiere recente",
   "exportPanel": {
     "title": "Export",
-    "asImageDesc": "Exportați devizul ca listă de ofertare Excel.",
+    "asImageDesc": "Lista de ofertare olandeză în format fix, pentru WpCalc și BasCalc. Întotdeauna în neerlandeză.",
     "asHtml": "Ca IFC",
     "asHtmlDesc": "Export în format IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Experimental — doar structura de bază",
     "rsxDesc": "CROW GWW — limitat",
     "exportFailed": "Exportul a eșuat: {{error}}",
-    "wpcalcExportFailed": "Exportul WPCalc a eșuat: {{error}}"
+    "wpcalcExportFailed": "Exportul WPCalc a eșuat: {{error}}",
+    "estimateExcel": "Export deviz (.xlsx)",
+    "estimateExcelDesc": "Devizul în limba rapoartelor, cu formule pentru sume și totaluri.",
+    "fillExcel": "Completează fișierul Excel al clientului",
+    "fillExcelDesc": "Pune prețurile unitare din acest deviz în lista de cantități primită (.xlsx). Restul fișierului rămâne neschimbat."
   }
 }

@@ -813,6 +813,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} elementti)",
       "entry_other": "{{file}} · {{label}} ({{count}} elementtiä)"
     },
+    "dxf": {
+      "add": "Avaa DXF",
+      "drawing": "DXF-piirustus",
+      "empty": "Piirustuksen mallitilasta ei löytynyt viivoja, muotoja tai lohkoja.",
+      "fit": "Näytä koko piirustus",
+      "layers": "Tasot",
+      "result": "Valinta",
+      "saveAs": "Tallenna mittauksena:",
+      "select": "Valitse",
+      "selectBlock": "Valitse kaikki lohkot {{block}} tältä tasolta",
+      "selectLayer": "Valitse kaikki tältä tasolta",
+      "showLayer": "Näytä taso {{layer}}",
+      "skipped": "{{count}} elementtiä ilman pituutta tai pinta-alaa (esim. tekstit ja rasterit) jätettiin pois.",
+      "start": "Avaa DXF-piirustus mitataksesi pituuksia, pinta-aloja ja määriä tai ottaaksesi summat tasoittain.",
+      "title": "DXF-mittaukset",
+      "tooComplex": "Piirustuksessa on liikaa elementtejä avattavaksi täällä.",
+      "tooLarge": "Piirustus on yli 20 Mt.",
+      "unit": "Piirretty yksikössä",
+      "unitNeeded": "Valitse yksikkö, jossa on piirretty, yleensä millimetri. Sitten näet koon.",
+      "unitUnknown": "Valitse…",
+      "unreadable": "Tiedostoa ei voitu lukea DXF-piirustuksena.",
+      "wrongType": "Valitse DXF-tiedosto. Tallenna DWG-tiedostot ensin DXF-muotoon CAD-ohjelmassa."
+    },
     "pdf": {
       "shape": {
         "polygon": "Monikulmio (napsauta jokainen kulma)",
@@ -1190,7 +1213,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} yksikkö ilman vastinetta säilytettiin sellaisenaan: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} yksikköä ilman vastinetta säilytettiin sellaisenaan: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} yksikköä ilman vastinetta säilytettiin sellaisenaan: {{examples}}.",
+        "uReadAsHours": "Yksikkö ”u” luettiin tunteina. Jos se tarkoittaa tässä tiedostossa kappaleita, vaihda näiden rivien yksikkö.",
+        "uReadAsPieces": "Yksikkö ”u” luettiin kappaleina. Jos se tarkoittaa tässä tiedostossa tunteja, vaihda näiden rivien yksikkö."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "<ARTICLE>/<PRODUCT>-elementtejä ei löytynyt. Onko tämä BMEcat/DICO-luettelo?",
@@ -1378,6 +1403,7 @@
       "execution": "Toteutus",
       "model": "3D ja määrät",
       "pdf": "PDF ja mittaukset",
+      "cad": "DXF-piirustukset",
       "sheets": "Taulukkolaskenta",
       "ifc": "IFC-tiedot",
       "quotation": "Tarjous",

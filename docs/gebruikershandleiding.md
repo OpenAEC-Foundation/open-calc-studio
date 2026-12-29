@@ -1075,6 +1075,8 @@ Het paneel is in groepen verdeeld, en de groep bepaalt wat er met het bestand ge
 
 **In de open begroting** voegt toe aan de begroting die je open hebt. **GAEB-aanbieding (.x84)** zet biedprijzen in het geopende X83-bestek, dus open dat eerst. Een geïmporteerde X83 blijft in je begrotingsbestand; die heb je nodig voor je eigen aanbieding, zie [Bestanden exporteren](#bestanden-exporteren).
 
+**Hoeveelheden bijwerken (Excel / CSV)** neemt nieuwe hoeveelheden over voor posten die je al hebt; zie **Nieuwe hoeveelheden voor een begroting** hieronder.
+
 **Prijsbibliotheek** bewaart een prijslijst op deze computer voor elke begroting, zonder een begroting te maken: **Prijslijst (Excel / CSV / JSON / BC3)**, **Prijslijst (ZSX)** en **Prijscatalogus (BMEcat/DICO)**. Zie [Prijsbibliotheken](#prijsbibliotheken).
 
 Onder **Overig** leest **Normen (NSX)** een normenbestand in en meldt hoeveel normen erin staan; de normen worden nog niet bewaard.
@@ -1084,6 +1086,8 @@ Onder **Overig** leest **Normen (NSX)** een normenbestand in en meldt hoeveel no
 Bij **Excel / CSV** toont het venster **Kolommen koppelen** de eerste regels van het bestand. Kies boven elke kolom bij welk begrotingsveld hij hoort, zoals **Code**, **Omschrijving**, **Eenheid**, **Hoeveelheid** of **Eenheidsprijs**. Kolommen op **— negeren —** worden overgeslagen. Een kolom **Omschrijving** is verplicht.
 
 Het venster meldt ook hoeveel getallen uitkomsten van Excel-formules zijn (overgenomen zoals Excel ze het laatst heeft opgeslagen, niet herberekend) en hoeveel cellen geen bruikbare waarde hebben (die komen leeg binnen).
+
+Calc herkent eenheden in het Nederlands, Frans, Spaans, Duits en Engels. Een eenheid die Calc niet kent, zoals kWc, blijft staan zoals in het bestand en staat in **Importmeldingen**. De eenheid **u** is een uur in een Nederlandse tabel en een stuk in een Franse of Spaanse; is dat aan de tabel niet te zien, dan zegt een melding hoe hij is gelezen.
 
 Lijkt de tabel op een prijslijst, met codes en prijzen maar zonder hoeveelheden, dan biedt het venster **Importeer als prijsbibliotheek** aan.
 
@@ -1100,6 +1104,17 @@ Staan er wel opslagen of btw in het bestand, dan blijven die zoals ze zijn. Ook 
 ### Importmeldingen
 
 Kon iets niet precies worden ingelezen, dan zie je in het venster **Importmeldingen** wat er is gebeurd, bijvoorbeeld centverschillen door afronding in een BC3-bestand, of delen van het bestand die niet konden worden overgenomen. Lees ze voordat je verdergaat: de begroting is ingelezen, maar deze punten moet je nalopen. **Kopiëren** zet de lijst op het klembord.
+
+### Nieuwe hoeveelheden voor een begroting
+
+Krijg je uit een tekenprogramma of van een collega een lijst met nieuwe hoeveelheden, kies dan **Hoeveelheden bijwerken (Excel / CSV)**. Koppel de kolommen **Code** en **Hoeveelheid**. Posten worden alleen op code gezocht; de volgorde van de rijen maakt niet uit.
+
+Daarna toont een venster elke wijziging met de oude en de nieuwe hoeveelheid, en het totaal ervoor en erna. Er verandert niets tot je op **Toepassen** klikt, en één keer ongedaan maken draait alles terug.
+
+- Alleen de hoeveelheid verandert. Prijzen, omschrijvingen en opslagen blijven staan. Regels onder een post die dezelfde hoeveelheid hadden als de post gaan mee.
+- Een code die meer dan eens voorkomt, een andere eenheid of een rij zonder hoeveelheid wordt getoond en blijft ongemoeid. Een 0 in het bestand is een hoeveelheid en wordt overgenomen.
+- Posten die niet in het bestand staan blijven zoals ze zijn, en rijen die niet in de begroting staan worden niet toegevoegd.
+- Een post waarvan de hoeveelheid uit meetregels of een koppeling komt, blijft ongemoeid.
 
 ### Heel grote bestanden
 
@@ -1155,8 +1170,10 @@ Met **Bestand › Exporteren** geef je je begroting door aan iemand die met een 
 | Keuze | Waarvoor |
 | --- | --- |
 | **Als IFC** | De begroting als IFC-kostenbegroting (IfcCostSchedule), voor BIM-software |
-| **Export Inschrijfstaat (.xlsx)** | Een Excel-werkmap met de geprijsde staat, om te versturen of in Excel te bewerken |
+| **Export begroting (.xlsx)** | De begroting in de rapporttaal, met formules, om te versturen of in Excel te bewerken |
+| **Export Inschrijfstaat (.xlsx)** | De Nederlandse inschrijfstaat in de vaste indeling van WpCalc en BasCalc, altijd in het Nederlands |
 | **CUF-XML** | Het Nederlandse uitwisselformaat voor calculaties, te lezen door Ibis, Kraan, ArchiCalc en WpCalc. De aanbevolen keuze voor uitwisseling in Nederland |
+| **Excel-bestand van de opdrachtgever invullen** | Jouw eenheidsprijzen in de Excel-inschrijfstaat die je kreeg, zoals een Franse DPGF |
 | **FIEBDC-3 (.bc3)** | Het Spaanse uitwisselformaat, met hoofdstukken, partida's en decomposities |
 | **GAEB-aanbieding (.x84)** | Een geprijsde aanbieding voor een Duitse aanbesteding: jouw eenheidsprijzen op het GAEB X83-bestek dat je kreeg |
 | **ÖNORM A 2063 (.onlv)** | Het Oostenrijkse uitwisselformaat, met Leistungsgruppen, subgroepen en posities |
@@ -1177,6 +1194,16 @@ Een Duitse aanbesteding komt als GAEB X83-bestand. Importeer het via **Bestand �
 
 Is de begroting ingelezen uit een XPWE- of XC4-bestand, dan verschijnt er een extra keuze **Terug naar XPWE** of **Terug naar XC4**. Die schrijft de ondersteunde wijzigingen terug in het bronbestand.
 
+### Prijzen in het Excel-bestand van de opdrachtgever
+
+Stuurt een opdrachtgever een inschrijfstaat in Excel die je met prijzen terug moet sturen, importeer die dan via **Bestand › Importeren › Excel / CSV**, prijs de posten en kies daarna **Bestand › Exporteren › Excel-bestand van de opdrachtgever invullen**. Kies het originele .xlsx-bestand en controleer welke kolommen de omschrijving en de eenheidsprijs bevatten.
+
+- Alleen de cellen met de eenheidsprijs worden ingevuld, en de bedragcellen zonder formule. Opmaak, formules, andere bladen en al het andere blijven zoals ze zijn. Excel rekent de formules opnieuw uit bij het openen.
+- Rijen worden op code en omschrijving gezocht. Is niet zeker welke post bij een rij hoort, dan blijft de rij leeg en staat die in de lijst.
+- **Opslagen verdelen over de eenheidsprijzen** verwerkt je opslagen en afronding in de prijzen. Zonder die keuze staan de prijzen zonder opslagen in het bestand.
+- Het venster noemt rijen en posten die niet bij elkaar gevonden zijn, posten zonder prijs en afwijkende hoeveelheden, en toont het totaal van het bestand naast dat van je begroting. Prijzen worden op centen afgerond, dus die kunnen iets verschillen.
+- De prijzen komen in het blad met de meeste rijen. Heeft het bestand meer bladen met prijzen, vul de andere dan zelf in.
+
 ### Een bestand exporteren
 
 1. Klik op **Bestand** en dan op **Exporteren**.
@@ -1187,7 +1214,9 @@ Kan een formaat niet alles uit je begroting bevatten, dan meldt het programma na
 
 > Geen enkel uitwisselformaat bevat elk detail van een begroting. Houd je eigen begrotingsbestand als origineel aan en exporteer opnieuw na wijzigingen.
 
-Het tabblad **Rapportage** heeft ook de knoppen **Excel Export** en **IFC Export**, die dezelfde inschrijfstaat en hetzelfde IFC-bestand wegschrijven.
+Het tabblad **Rapportage** heeft ook de knoppen **Excel Export** en **IFC Export**, die hetzelfde wegschrijven. Bij het rapport **Inschrijfstaat** geeft Excel Export de Nederlandse inschrijfstaat, bij **Stand van het werk** dat overzicht, en bij de andere rapporten de begroting in de rapporttaal.
+
+In het Excel-bestand van de begroting staan hoeveelheid × prijs, subtotalen en totalen als formules, met aparte regels voor het totaal zonder btw, de btw en het totaal met btw. Ook je opslagen staan er als eigen regels in; kijk of je opdrachtgever die mag zien.
 
 ## Prijsbronnen en updates
 
@@ -1384,11 +1413,20 @@ De balk toont nu de schaal, bijvoorbeeld "Schaal ≈ 1:100". Klopte het niet, ka
 2. Klik de punten aan op de tekening. Klik bij een oppervlakte de hoeken op volgorde rond de vorm.
 3. Klik op **Meting afronden** of druk op `Enter`. Met `Esc` gooi je de punten weg.
 
-De meting komt rechts in de lijst **PDF-metingen**, met de pagina en de waarde. Lengtes zijn in meters (m), oppervlaktes in vierkante meters (m²). Kies **Bekijken** om rond te kijken zonder punten te zetten.
+De meting komt rechts in de lijst **PDF-metingen**, met de pagina en de waarde. Lengtes zijn in meters (m), oppervlaktes in vierkante meters (m²). Kies **Bekijken** om rond te kijken zonder punten te zetten. Sleep met de muis om de tekening te verschuiven; dat kan ook tijdens het meten.
 
 ### Stuks tellen
 
 Met **Stuks** tel je deuren, stopcontacten of palen. Klik ze één voor één aan; elke klik zet een genummerde stip. Druk op `Enter` of dubbelklik op het laatste om af te ronden; met `Ctrl+Z` haal je de laatste stip weer weg. Je hebt er geen schaal voor nodig en opnieuw kalibreren verandert het aantal niet. Achteraf verplaats of verwijder je een stip met **Punten bewerken** in de lijst.
+
+### Meten op een DXF-tekening
+
+Open **DXF-tekeningen** onder **Tekeningen & gegevens**. Alles werkt zoals bij een PDF: **Stuks**, **Lengte** en **Oppervlakte**, de lijst met metingen, punten bewerken en koppelen. De tekening wordt ook in de begroting bewaard. Een DWG sla je eerst in je CAD-programma op als DXF; een DXF mag maximaal 20 MB zijn.
+
+- Een DXF kent zijn eigen maten. Kalibreren hoeft daarom meestal niet: kijk alleen of de maat van de hele tekening in de balk klopt. Klopt die niet, kies dan bij **Getekend in** een andere eenheid, meestal millimeter. Is de tekening niet op ware grootte gemaakt, kies dan onderaan die lijst **Kalibreren…**.
+- Met **Selecteren** klik je vormen in de tekening aan, of een hele laag of alle blokken van één soort in de lijst rechts. `Ctrl`+klik voegt toe. Onder de tekening bewaar je de selectie als meting: het aantal, de lengte of de oppervlakte. Daarna kies je meteen de regel waar hij bij hoort; met **Annuleren** blijft alleen de meting staan.
+- Met het vinkje voor een laag zet je die laag uit.
+- De tekening ligt vrij op het scherm: zoom met het scrollwiel en sleep hem waar je wilt. **Hele tekening tonen** zet hem weer in het midden.
 
 ### Een meting koppelen aan de begroting
 

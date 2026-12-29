@@ -82,7 +82,9 @@
     "groupLibraryHint": "اس کمپیوٹر پر محفوظ رہتی ہے، تاکہ ہر تخمینہ اسے استعمال کر سکے۔ کوئی تخمینہ نہیں بناتی۔",
     "groupOther": "دیگر",
     "libraryTableTitle": "نرخ نامہ (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "آپ کا اپنا یا کسی سپلائر کا نرخ نامہ، کالم پیش منظر کے ساتھ (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "آپ کا اپنا یا کسی سپلائر کا نرخ نامہ، کالم پیش منظر کے ساتھ (.xlsx/.csv/.json/.bc3)",
+    "quantities": "مقداریں تازہ کریں (Excel / CSV)",
+    "quantitiesDesc": "کوڈ کے مطابق نئی مقداریں کھلے تخمینے میں لائیں۔ پہلے آپ انہیں جانچتے ہیں۔"
   },
   "cloudPanel": {
     "size": "حجم",
@@ -91,7 +93,7 @@
   "recentFiles": "حالیہ فائلیں",
   "exportPanel": {
     "title": "برآمد",
-    "asImageDesc": "تخمینہ Excel ٹینڈر شیڈول کے طور پر برآمد کریں۔",
+    "asImageDesc": "WpCalc اور BasCalc کے لیے مقررہ ترتیب میں ڈچ ٹینڈر شیڈول۔ ہمیشہ ڈچ زبان میں۔",
     "asHtml": "بطور IFC",
     "asHtmlDesc": "IFC فارمیٹ میں برآمد (IfcCostSchedule)۔",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "تجرباتی — صرف بنیادی ڈھانچہ",
     "rsxDesc": "CROW GWW — محدود",
     "exportFailed": "برآمد ناکام: {{error}}",
-    "wpcalcExportFailed": "WPCalc برآمد ناکام: {{error}}"
+    "wpcalcExportFailed": "WPCalc برآمد ناکام: {{error}}",
+    "estimateExcel": "تخمینہ برآمد کریں (.xlsx)",
+    "estimateExcelDesc": "رپورٹ کی زبان میں تخمینہ، رقوم اور میزان کے فارمولوں کے ساتھ۔",
+    "fillExcel": "گاہک کی Excel فائل بھریں",
+    "fillExcelDesc": "اس تخمینے کی اکائی قیمتیں موصولہ مقداروں کی فہرست (.xlsx) میں ڈالیں۔ باقی فائل ویسی ہی رہتی ہے۔"
   }
 }

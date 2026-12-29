@@ -24,7 +24,8 @@
       "equipmentPrice": "Peralatan (harga/sat)",
       "unitPrice": "Harga satuan",
       "total": "Total (jumlah)"
-    }
+    },
+    "linkFirst": "tautkan dahulu: {{fields}}"
   },
   "quantityPicker": {
     "title": "Tautkan volume",
@@ -190,5 +191,27 @@
     "skipped": "Baris yang diubah: {{changed}}. Dibiarkan karena berubah saat jendela ini terbuka: {{skipped}}.",
     "allPrices": "Semua harga",
     "wages": "Juga upah per jam"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Item tanpa kode, dibiarkan: {{number}}",
+    "ownLines": "Beberapa baris di bawahnya mempertahankan volumenya sendiri",
+    "status": {
+      "duplicate": "Kode muncul lebih dari sekali",
+      "otherUnit": "Satuan lain",
+      "noQuantity": "Tidak ada volume di berkas",
+      "linked": "Volume berasal dari baris pengukuran atau tautan",
+      "notInList": "Tidak ada di berkas",
+      "notInEstimate": "Tidak ada di anggaran"
+    }
+  },
+  "fillPrices": {
+    "filled": "Harga terisi: {{number}}",
+    "fileTotal": "Total di berkas",
+    "spread": "Sebarkan markup ke harga satuan",
+    "status": {
+      "noPrice": "Tidak ada harga di anggaran",
+      "otherQuantity": "Volume lain (berkas / anggaran)",
+      "formulaPrice": "Sel harga berisi rumus; tidak diisi"
+    }
   }
 }

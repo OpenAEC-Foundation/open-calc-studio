@@ -840,6 +840,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} element)",
       "entry_other": "{{file}} · {{label}} ({{count}} elements)"
     },
+    "dxf": {
+      "add": "Open DXF",
+      "drawing": "DXF drawing",
+      "empty": "No lines, shapes or blocks were found in the model space of this drawing.",
+      "fit": "Show whole drawing",
+      "layers": "Layers",
+      "result": "Selection",
+      "saveAs": "Save as measurement:",
+      "select": "Select",
+      "selectBlock": "Select all {{block}} blocks on this layer",
+      "selectLayer": "Select everything on this layer",
+      "showLayer": "Show layer {{layer}}",
+      "skipped": "{{count}} elements without length or area (such as text and hatches) were left out.",
+      "start": "Open a DXF drawing to measure lengths, areas and counts, or to take totals per layer.",
+      "title": "DXF measurements",
+      "tooComplex": "This drawing has too many elements to open here.",
+      "tooLarge": "This drawing is larger than 20 MB.",
+      "unit": "Drawn in",
+      "unitNeeded": "Choose the unit it was drawn in, usually millimetres. Then you see its size.",
+      "unitUnknown": "Choose…",
+      "unreadable": "This file could not be read as a DXF drawing.",
+      "wrongType": "Choose a DXF file. DWG files must first be saved as DXF in your CAD program."
+    },
     "pdf": {
       "shape": {
         "polygon": "Polygon (click each corner)",
@@ -1217,7 +1240,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} unit without an equivalent here was kept unchanged: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} units without an equivalent here were kept unchanged: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} units without an equivalent here were kept unchanged: {{examples}}.",
+        "uReadAsHours": "The unit \"u\" was read as hours. If it means pieces in this file, change the unit of those rows.",
+        "uReadAsPieces": "The unit \"u\" was read as pieces. If it means hours in this file, change the unit of those rows."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "No <ARTICLE>/<PRODUCT> elements found. Is this a BMEcat/DICO catalogue?",
@@ -1405,6 +1430,7 @@
       "execution": "Execution",
       "model": "3D & quantities",
       "pdf": "PDF & measurements",
+      "cad": "DXF drawings",
       "sheets": "Spreadsheets",
       "ifc": "IFC data",
       "quotation": "Quotation",

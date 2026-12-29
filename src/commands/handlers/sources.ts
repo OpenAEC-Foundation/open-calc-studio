@@ -4,6 +4,7 @@ import { uiText } from '@/i18n/uiText';
 import { nextMeasurementNumber } from '@/services/pdf/pdfWorkspace';
 import { variantCalculatedItems, withVariantTotals } from '@/services/grid/variantTotals';
 import { getQuantityOrigin, pdfLinkUnit, type QuantityOrigin } from '@/services/quantity/quantityOrigin';
+import { applyQuantityUpdate, proposeQuantityUpdate } from '@/services/quantity/quantityUpdate';
 import { reviewBudget, type ReviewFilter } from '@/services/review/budgetReview';
 import type { ItemPatch } from '@/state/slices/costItemsSlice';
 import type { CostItem, QuantityLink } from '@/types/costModel';
@@ -131,6 +132,20 @@ export const sourceHandlers: Handlers = {
     };
   },
 
+  'quantity.previewUpdate': ({ rows: list, limit, offset }: { rows: { code: string; quantity: number; unit?: string }[]; limit?: number; offset?: number }) => {
+    if (!store().activeDocumentId) fail('no estimate is open. file.new opens one.');
+    const { proposalId, rows, withoutCode, beforeTotal, afterTotal } = proposeQuantityUpdate(list);
+    const { entries, ...page } = pageOf(rows.filter(entry => entry.status !== 'unchanged'), { limit, offset });
+    return {
+      proposalId, counts: count(rows), estimateTotal: { before: beforeTotal, after: afterTotal }, ...page,
+      rows: entries.map(({ itemId, code, description, before, after, status, unit, listUnit, ownLineQuantities }) =>
+        filled({ rowId: itemId, code, description, status, before, after, unit, listUnit, ownLineQuantities })),
+      ...(withoutCode ? { note: `${withoutCode} items have no code and are left alone.` } : {}),
+    };
+  },
+
+  'quantity.applyUpdate': ({ proposalId, rowIds }: { proposalId: string; rowIds: string[] }) => ({ changed: applyQuantityUpdate(proposalId, rowIds) }),
+
   'quantity.unlink': ({ rowId }: { rowId: string }) => {
     const item = rowWithQuantity(rowId);
     const links = (['quantityLink', 'excelLink'] as const).filter(field => item[field]);
@@ -155,13 +170,13 @@ export const sourceHandlers: Handlers = {
   },
 
   'drawing.show': ({ id, page = 1 }: { id: string; page?: number }) => {
-    const { fileName } = drawing(id);
+    const { fileName, dxf } = drawing(id);
     const { schedule, setSchedule, setActiveSubSheet, setActiveContentTab } = store();
     // The viewer goes to page 1 when it opens another drawing, unless this says otherwise.
     useAppStore.setState({ pdfTargetMeasurementId: null, pdfPage: page, pdfTargetPage: { sourceId: id, page } });
     setSchedule({ pdfWorkspace: { ...schedule.pdfWorkspace!, activeSourceId: id } });
     setActiveSubSheet(null);
-    setActiveContentTab('pdf');
+    setActiveContentTab(dxf ? 'cad' : 'pdf');
     return { id, fileName, page };
   },
 

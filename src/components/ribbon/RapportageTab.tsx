@@ -122,11 +122,16 @@ export default function RapportageTab() {
 
   const handleExcelExport = async () => {
     try {
-      // The report "Stand van het werk" has its own sheet; the other reports give the tender schedule.
+      // The file follows the chosen report: "Stand van het werk" and the Dutch tender schedule have
+      // a layout of their own; the other reports give the estimate in the report language (#354).
       if (reportView === 'standvanhetwerk') {
         const { saveProgressReportExcel } = await import('@/services/export/progressReportExporter');
         const result = await saveProgressReportExcel(schedule, items);
         if (!result.saved) alert(result.reason);
+        return;
+      }
+      if (reportView !== 'inschrijfstaat') {
+        await (await import('@/services/export/estimateExcelExporter')).saveEstimateExcel(schedule, items);
         return;
       }
       const { exportInschrijfstaatAsync } = await import('@/services/export/inschrijfstaatExporter');

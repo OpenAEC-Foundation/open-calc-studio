@@ -105,6 +105,19 @@ describe('placing marks', () => {
     expect(only().points).toHaveLength(2);
   });
 
+  it('dragging moves the drawing and places nothing, while a click still does', async () => {
+    await mount();
+    const paper = node.querySelectorAll('canvas')[1], scroll = node.querySelector('.pdf-ws-scroll')!;
+    const press = (type: string, x: number, y: number) => act(async () => { paper.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: y, buttons: 1, bubbles: true })); });
+    await click('pdf.marks.tool');
+    scroll.scrollLeft = 100; scroll.scrollTop = 100;
+    await press('pointerdown', 200, 200); await press('pointermove', 160, 170); await press('click', 160, 170);
+    expect([scroll.scrollLeft, scroll.scrollTop]).toEqual([140, 130]);
+    expect(numbers).toEqual([]);
+    await press('pointerdown', 200, 200); await press('pointermove', 202, 201); await press('click', 202, 201);
+    expect(numbers).toEqual(['1']);
+  });
+
   it('two items close together stay two, also with snapping on', async () => {
     await mount();
     await count([10, 10], [14, 10]);

@@ -82,7 +82,9 @@
     "groupLibraryHint": "Чува се на овом рачунару, па је сваки предрачун може користити. Не прави предрачун.",
     "groupOther": "Остало",
     "libraryTableTitle": "Ценовник (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Сопствени ценовник или ценовник добављача, са прегледом колона (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Сопствени ценовник или ценовник добављача, са прегледом колона (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Ажурирај количине (Excel / CSV)",
+    "quantitiesDesc": "Преузмите нове количине према шифри у отворени предрачун. Прво их проверавате."
   },
   "cloudPanel": {
     "size": "Величина",
@@ -91,7 +93,7 @@
   "recentFiles": "Недавне датотеке",
   "exportPanel": {
     "title": "Извоз",
-    "asImageDesc": "Извози предрачун као ценовну спецификацију у Excel формату.",
+    "asImageDesc": "Холандска ценовна спецификација у сталном облику, за WpCalc и BasCalc. Увек на холандском.",
     "asHtml": "Као IFC",
     "asHtmlDesc": "Извоз у IFC формат (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Експериментално — само основна структура",
     "rsxDesc": "CROW GWW — ограничено",
     "exportFailed": "Извоз није успео: {{error}}",
-    "wpcalcExportFailed": "WPCalc извоз није успео: {{error}}"
+    "wpcalcExportFailed": "WPCalc извоз није успео: {{error}}",
+    "estimateExcel": "Извоз предрачуна (.xlsx)",
+    "estimateExcelDesc": "Предрачун на језику извештаја, са формулама за износе и збирове.",
+    "fillExcel": "Попуни Excel датотеку наручиоца",
+    "fillExcelDesc": "Упишите јединичне цене овог предрачуна у примљени предмер (.xlsx). Остатак датотеке остаје исти."
   }
 }

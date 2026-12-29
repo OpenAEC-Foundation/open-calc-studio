@@ -82,7 +82,9 @@
     "groupLibraryHint": "Es desa en aquest ordinador perquè la pugui fer servir qualsevol pressupost. No crea cap pressupost.",
     "groupOther": "Altres",
     "libraryTableTitle": "Llista de preus (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Llista de preus pròpia o d'un proveïdor, amb previsualització de columnes (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Llista de preus pròpia o d'un proveïdor, amb previsualització de columnes (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Actualitza les quantitats (Excel / CSV)",
+    "quantitiesDesc": "Incorporeu quantitats noves per codi al pressupost obert. Primer les reviseu."
   },
   "cloudPanel": {
     "size": "Mida",
@@ -91,7 +93,7 @@
   "recentFiles": "Fitxers recents",
   "exportPanel": {
     "title": "Exporta",
-    "asImageDesc": "Exporteu el pressupost com a estat d'amidaments i pressupost en Excel.",
+    "asImageDesc": "L'estat de licitació neerlandès amb format fix, per a WpCalc i BasCalc. Sempre en neerlandès.",
     "asHtml": "Com a IFC",
     "asHtmlDesc": "Exporteu al format IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Experimental — només l'estructura bàsica",
     "rsxDesc": "CROW GWW — limitat",
     "exportFailed": "Ha fallat l'exportació: {{error}}",
-    "wpcalcExportFailed": "Ha fallat l'exportació a WPCalc: {{error}}"
+    "wpcalcExportFailed": "Ha fallat l'exportació a WPCalc: {{error}}",
+    "estimateExcel": "Exporta el pressupost (.xlsx)",
+    "estimateExcelDesc": "El pressupost en l'idioma dels informes, amb fórmules per als imports i els totals.",
+    "fillExcel": "Emplena el fitxer Excel del client",
+    "fillExcelDesc": "Poseu els preus unitaris d'aquest pressupost als amidaments rebuts (.xlsx). La resta del fitxer queda igual."
   }
 }

@@ -82,7 +82,9 @@
     "groupLibraryHint": "Conservée sur cet ordinateur pour que chaque devis puisse l'utiliser. Ne crée pas de devis.",
     "groupOther": "Autre",
     "libraryTableTitle": "Liste de prix (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Votre liste de prix ou celle d'un fournisseur, avec aperçu des colonnes (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Votre liste de prix ou celle d'un fournisseur, avec aperçu des colonnes (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Mettre à jour les quantités (Excel / CSV)",
+    "quantitiesDesc": "Reprendre de nouvelles quantités par code dans le devis ouvert. Vous les vérifiez d'abord."
   },
   "cloudPanel": {
     "size": "Taille",
@@ -91,7 +93,7 @@
   "recentFiles": "Fichiers récents",
   "exportPanel": {
     "title": "Exporter",
-    "asImageDesc": "Exporter le devis sous forme de bordereau de prix Excel.",
+    "asImageDesc": "Le bordereau néerlandais dans sa mise en page fixe, pour WpCalc et BasCalc. Toujours en néerlandais.",
     "asHtml": "En IFC",
     "asHtmlDesc": "Exporter au format IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Expérimental — structure de base uniquement",
     "rsxDesc": "CROW GWW — limité",
     "exportFailed": "Échec de l'export : {{error}}",
-    "wpcalcExportFailed": "Échec de l'export WPCalc : {{error}}"
+    "wpcalcExportFailed": "Échec de l'export WPCalc : {{error}}",
+    "estimateExcel": "Exporter le devis (.xlsx)",
+    "estimateExcelDesc": "Le devis dans la langue des rapports, avec des formules pour les montants et les totaux.",
+    "fillExcel": "Remplir le fichier Excel du client",
+    "fillExcelDesc": "Inscrire les prix unitaires de ce devis dans le bordereau reçu (.xlsx), par exemple un DPGF. Le reste du fichier ne change pas."
   }
 }

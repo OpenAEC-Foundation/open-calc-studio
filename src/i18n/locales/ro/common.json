@@ -814,6 +814,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} element)",
       "entry_other": "{{file}} · {{label}} ({{count}} elemente)"
     },
+    "dxf": {
+      "add": "Deschide DXF",
+      "drawing": "Desen DXF",
+      "empty": "Nu s-au găsit linii, forme sau blocuri în spațiul model al acestui desen.",
+      "fit": "Arată tot desenul",
+      "layers": "Straturi",
+      "result": "Selecție",
+      "saveAs": "Salvează ca măsurătoare:",
+      "select": "Selectează",
+      "selectBlock": "Selectează toate blocurile {{block}} de pe acest strat",
+      "selectLayer": "Selectează tot de pe acest strat",
+      "showLayer": "Arată stratul {{layer}}",
+      "skipped": "{{count}} elemente fără lungime sau suprafață (texte, hașuri) au fost omise.",
+      "start": "Deschideți un desen DXF pentru a măsura lungimi, suprafețe și numere, sau pentru totaluri pe strat.",
+      "title": "Măsurători DXF",
+      "tooComplex": "Acest desen are prea multe elemente pentru a fi deschis aici.",
+      "tooLarge": "Acest desen depășește 20 MB.",
+      "unit": "Desenat în",
+      "unitNeeded": "Alegeți unitatea în care este desenat, de obicei milimetri. Apoi vedeți dimensiunea.",
+      "unitUnknown": "Alegeți…",
+      "unreadable": "Fișierul nu a putut fi citit ca desen DXF.",
+      "wrongType": "Alegeți un fișier DXF. Salvați mai întâi fișierele DWG ca DXF în programul CAD."
+    },
     "pdf": {
       "shape": {
         "polygon": "Poligon (clic pe fiecare colț)",
@@ -1192,7 +1215,9 @@
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} unitate fără echivalent a fost păstrată neschimbată: {{examples}}.",
         "unknownUnitsKept_other": "{{count}} de unități fără echivalent au fost păstrate neschimbate: {{examples}}.",
-        "unknownUnitsKept_few": "{{count}} unități fără echivalent au fost păstrate neschimbate: {{examples}}."
+        "unknownUnitsKept_few": "{{count}} unități fără echivalent au fost păstrate neschimbate: {{examples}}.",
+        "uReadAsHours": "Unitatea „u” a fost citită ca ore. Dacă în acest fișier înseamnă bucăți, schimbați unitatea acelor rânduri.",
+        "uReadAsPieces": "Unitatea „u” a fost citită ca bucăți. Dacă în acest fișier înseamnă ore, schimbați unitatea acelor rânduri."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Nu s-au găsit elemente <ARTICLE>/<PRODUCT>. Este acesta un catalog BMEcat/DICO?",
@@ -1380,6 +1405,7 @@
       "execution": "Execuție",
       "model": "3D și cantități",
       "pdf": "PDF și măsurători",
+      "cad": "Desene DXF",
       "sheets": "Foi de calcul",
       "ifc": "Date IFC",
       "quotation": "Ofertă",

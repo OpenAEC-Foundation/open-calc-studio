@@ -50,8 +50,9 @@ export function resolveQuantityOrigin(link: QuantityLink, context: QuantityOrigi
     const sources = resolver.measurements(link);
     const value = resolver.resolve(link);
     if (value === null || !sources.length) return null;
+    const on = !sources[0].source.dxf ? 'PDF points' : sources[0].measurement.shapeIds ? 'DXF shapes' : 'DXF points';
     const origin: QuantityOrigin = { source: 'pdf', verified: sources.every(({ measurement }) => measurement.origin !== 'open-pdf-studio' || measurement.sourceVerified === true), label: summed ? `Σ ${kind}` : sources[0].measurement.label, sources: sources.map(({ source, measurement }) => ({ id: source.id, name: source.fileName, page: measurement.page, measurementId: measurement.id })),
-      formula: summed ? sources.map(({ measurement }) => measurement.value).join(' + ') : sources[0].measurement.origin === 'open-pdf-studio' ? `Open PDF Studio · #${sources[0].measurement.annotationId ?? sources[0].measurement.id}` : kind === 'count' ? 'count(PDF points)' : `${kind === 'area' ? 'polygonArea' : 'polylineLength'}(PDF points) × (${sources[0].measurement.mmPerPoint}/1000)${kind === 'area' ? '²' : ''}`, value, unit: pdfLinkUnit(link.kind) };
+      formula: summed ? sources.map(({ measurement }) => measurement.value).join(' + ') : sources[0].measurement.origin === 'open-pdf-studio' ? `Open PDF Studio · #${sources[0].measurement.annotationId ?? sources[0].measurement.id}` : kind === 'count' ? `count(${on})` : `${kind === 'area' ? 'polygonArea' : 'polylineLength'}(${on}) × (${sources[0].measurement.mmPerPoint}/1000)${kind === 'area' ? '²' : ''}`, value, unit: pdfLinkUnit(link.kind) };
     cache.set(cacheKey, origin); return origin;
   }
   const takeoff = context.schedule.ifcTakeoff;

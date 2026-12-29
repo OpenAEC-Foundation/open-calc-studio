@@ -24,7 +24,8 @@
       "equipmentPrice": "Materiel (pris/enh.)",
       "unitPrice": "Enhedspris",
       "total": "I alt (beløb)"
-    }
+    },
+    "linkFirst": "tilknyt først: {{fields}}"
   },
   "quantityPicker": {
     "title": "Forbind mængde",
@@ -190,5 +191,27 @@
     "skipped": "Ændrede linjer: {{changed}}. Uændrede, fordi de blev ændret, mens dette vindue var åbent: {{skipped}}.",
     "allPrices": "Alle priser",
     "wages": "Også timelønninger"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Poster uden kode, forbliver uændret: {{number}}",
+    "ownLines": "Nogle linjer under posten beholder deres egen mængde",
+    "status": {
+      "duplicate": "Koden forekommer flere gange",
+      "otherUnit": "Anden enhed",
+      "noQuantity": "Ingen mængde i filen",
+      "linked": "Mængden kommer fra opmålingslinjer eller et link",
+      "notInList": "Ikke i filen",
+      "notInEstimate": "Ikke i kalkulationen"
+    }
+  },
+  "fillPrices": {
+    "filled": "Udfyldte priser: {{number}}",
+    "fileTotal": "Total i filen",
+    "spread": "Fordel tillæggene på enhedspriserne",
+    "status": {
+      "noPrice": "Ingen pris i kalkulationen",
+      "otherQuantity": "Anden mængde (fil / kalkulation)",
+      "formulaPrice": "Priscellen indeholder en formel; ikke udfyldt"
+    }
   }
 }

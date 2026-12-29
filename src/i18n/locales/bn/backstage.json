@@ -82,7 +82,9 @@
     "groupLibraryHint": "এই কম্পিউটারে রাখা হয়, যাতে প্রতিটি প্রাক্কলন এটি ব্যবহার করতে পারে। কোনো প্রাক্কলন তৈরি করে না।",
     "groupOther": "অন্যান্য",
     "libraryTableTitle": "মূল্য তালিকা (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "আপনার নিজের বা সরবরাহকারীর মূল্য তালিকা, কলাম প্রিভিউসহ (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "আপনার নিজের বা সরবরাহকারীর মূল্য তালিকা, কলাম প্রিভিউসহ (.xlsx/.csv/.json/.bc3)",
+    "quantities": "পরিমাণ হালনাগাদ করুন (Excel / CSV)",
+    "quantitiesDesc": "কোড অনুযায়ী নতুন পরিমাণ খোলা প্রাক্কলনে নিন। আগে আপনি যাচাই করবেন।"
   },
   "cloudPanel": {
     "size": "আকার",
@@ -91,7 +93,7 @@
   "recentFiles": "সাম্প্রতিক ফাইল",
   "exportPanel": {
     "title": "রপ্তানি",
-    "asImageDesc": "প্রাক্কলনটি Excel দরপত্র তফসিল হিসেবে রপ্তানি করুন।",
+    "asImageDesc": "WpCalc ও BasCalc-এর জন্য নির্দিষ্ট বিন্যাসে ডাচ দরপত্র তফসিল। সবসময় ডাচ ভাষায়।",
     "asHtml": "IFC হিসেবে",
     "asHtmlDesc": "IFC ফরম্যাটে (IfcCostSchedule) রপ্তানি করুন।",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "পরীক্ষামূলক — শুধু মূল কাঠামো",
     "rsxDesc": "CROW GWW — সীমিত",
     "exportFailed": "রপ্তানি ব্যর্থ: {{error}}",
-    "wpcalcExportFailed": "WPCalc রপ্তানি ব্যর্থ: {{error}}"
+    "wpcalcExportFailed": "WPCalc রপ্তানি ব্যর্থ: {{error}}",
+    "estimateExcel": "প্রাক্কলন রপ্তানি (.xlsx)",
+    "estimateExcelDesc": "প্রতিবেদনের ভাষায় প্রাক্কলন, পরিমাণ ও মোটের সূত্রসহ।",
+    "fillExcel": "গ্রাহকের Excel ফাইল পূরণ করুন",
+    "fillExcelDesc": "এই প্রাক্কলনের একক দাম প্রাপ্ত পরিমাণ তালিকায় (.xlsx) বসান। ফাইলের বাকি অংশ অপরিবর্তিত থাকে।"
   }
 }

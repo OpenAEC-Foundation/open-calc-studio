@@ -82,7 +82,9 @@
     "groupLibraryHint": "Gemmes på denne computer, så alle budgetter kan bruge det. Opretter ikke et budget.",
     "groupOther": "Andet",
     "libraryTableTitle": "Prisliste (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Din egen eller en leverandørs prisliste, med kolonneforhåndsvisning (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Din egen eller en leverandørs prisliste, med kolonneforhåndsvisning (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Opdater mængder (Excel / CSV)",
+    "quantitiesDesc": "Overtag nye mængder efter kode i den åbne kalkulation. Du kontrollerer dem først."
   },
   "cloudPanel": {
     "size": "Størrelse",
@@ -91,7 +93,7 @@
   "recentFiles": "Seneste filer",
   "exportPanel": {
     "title": "Eksport",
-    "asImageDesc": "Eksportér budgettet som en tilbudsliste i Excel.",
+    "asImageDesc": "Den nederlandske tilbudsliste i fast opstilling til WpCalc og BasCalc. Altid på nederlandsk.",
     "asHtml": "Som IFC",
     "asHtmlDesc": "Eksportér til IFC-format (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Eksperimentelt — kun grundstruktur",
     "rsxDesc": "CROW GWW — begrænset",
     "exportFailed": "Eksporten mislykkedes: {{error}}",
-    "wpcalcExportFailed": "WPCalc-eksporten mislykkedes: {{error}}"
+    "wpcalcExportFailed": "WPCalc-eksporten mislykkedes: {{error}}",
+    "estimateExcel": "Eksportér budget (.xlsx)",
+    "estimateExcelDesc": "Budgettet på rapportsproget, med formler for beløb og totaler.",
+    "fillExcel": "Udfyld kundens Excel-fil",
+    "fillExcelDesc": "Sæt enhedspriserne fra denne kalkulation ind i den modtagne tilbudsliste (.xlsx). Resten af filen forbliver uændret."
   }
 }

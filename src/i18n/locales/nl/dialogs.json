@@ -24,7 +24,8 @@
       "equipmentPrice": "Materieel (prijs/eh)",
       "unitPrice": "Eenheidsprijs",
       "total": "Totaal (bedrag)"
-    }
+    },
+    "linkFirst": "koppel eerst: {{fields}}"
   },
   "quantityPicker": {
     "title": "Hoeveelheid linken",
@@ -190,5 +191,27 @@
     "skipped": "Regels gewijzigd: {{changed}}. Blijven staan, omdat ze veranderden terwijl dit venster open was: {{skipped}}.",
     "allPrices": "Alle prijzen",
     "wages": "Ook uurlonen"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Posten zonder code, blijven ongemoeid: {{number}}",
+    "ownLines": "Enkele regels eronder houden hun eigen hoeveelheid",
+    "status": {
+      "duplicate": "Code komt meer dan eens voor",
+      "otherUnit": "Andere eenheid",
+      "noQuantity": "Geen hoeveelheid in het bestand",
+      "linked": "Hoeveelheid komt uit meetregels of een koppeling",
+      "notInList": "Niet in het bestand",
+      "notInEstimate": "Niet in de begroting"
+    }
+  },
+  "fillPrices": {
+    "filled": "Ingevulde prijzen: {{number}}",
+    "fileTotal": "Totaal in het bestand",
+    "spread": "Opslagen verdelen over de eenheidsprijzen",
+    "status": {
+      "noPrice": "Geen prijs in de begroting",
+      "otherQuantity": "Andere hoeveelheid (bestand / begroting)",
+      "formulaPrice": "In de prijscel staat een formule; niet ingevuld"
+    }
   }
 }

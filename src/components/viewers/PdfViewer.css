@@ -99,8 +99,9 @@
 .pdf-ws-paper[data-rotation="180"] { transform: rotate(180deg) translate(-100%, -100%); }
 .pdf-ws-paper[data-rotation="270"] { transform: rotate(270deg) translateX(-100%); }
 .pdf-ws-canvas { display: block; }
-.pdf-ws-overlay { position: absolute; top: 0; left: 0; cursor: default; } /* exactly over the page canvas */
-.pdf-ws-overlay--measuring { cursor: crosshair; }
+.pdf-ws-overlay { position: absolute; top: 0; left: 0; cursor: grab; } /* exactly over the page canvas */
+.pdf-ws-overlay:active { cursor: grabbing; }
+.pdf-ws-overlay--measuring, .pdf-ws-overlay--measuring:active { cursor: crosshair; }
 
 .pdf-ws-empty {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;

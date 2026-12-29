@@ -82,7 +82,9 @@
     "groupLibraryHint": "Хранится на этом компьютере, поэтому её может использовать любая смета. Смету не создаёт.",
     "groupOther": "Другое",
     "libraryTableTitle": "Прайс-лист (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Собственный прайс-лист или прайс-лист поставщика, с предпросмотром столбцов (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Собственный прайс-лист или прайс-лист поставщика, с предпросмотром столбцов (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Обновить количества (Excel / CSV)",
+    "quantitiesDesc": "Перенести новые количества по коду в открытую смету. Сначала вы их проверяете."
   },
   "cloudPanel": {
     "size": "Размер",
@@ -91,7 +93,7 @@
   "recentFiles": "Недавние файлы",
   "exportPanel": {
     "title": "Экспорт",
-    "asImageDesc": "Экспортировать смету как ведомость цен в формате Excel.",
+    "asImageDesc": "Нидерландская ведомость цен в постоянном формате для WpCalc и BasCalc. Всегда на нидерландском.",
     "asHtml": "В IFC",
     "asHtmlDesc": "Экспорт в формат IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Экспериментально — только базовая структура",
     "rsxDesc": "CROW GWW — ограниченно",
     "exportFailed": "Сбой экспорта: {{error}}",
-    "wpcalcExportFailed": "Сбой экспорта WPCalc: {{error}}"
+    "wpcalcExportFailed": "Сбой экспорта WPCalc: {{error}}",
+    "estimateExcel": "Экспорт сметы (.xlsx)",
+    "estimateExcelDesc": "Смета на языке отчётов, с формулами для сумм и итогов.",
+    "fillExcel": "Заполнить Excel-файл заказчика",
+    "fillExcelDesc": "Внести единичные расценки этой сметы в полученную ведомость (.xlsx). Остальное в файле не меняется."
   }
 }

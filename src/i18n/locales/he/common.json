@@ -815,6 +815,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} רכיב)",
       "entry_other": "{{file}} · {{label}} ({{count}} רכיבים)"
     },
+    "dxf": {
+      "add": "פתיחת DXF",
+      "drawing": "שרטוט DXF",
+      "empty": "לא נמצאו קווים, צורות או בלוקים במרחב המודל של השרטוט.",
+      "fit": "הצגת כל השרטוט",
+      "layers": "שכבות",
+      "result": "בחירה",
+      "saveAs": "שמירה כמדידה:",
+      "select": "בחירה",
+      "selectBlock": "בחירת כל הבלוקים {{block}} בשכבה זו",
+      "selectLayer": "בחירת הכול בשכבה זו",
+      "showLayer": "הצגת שכבה {{layer}}",
+      "skipped": "הושמטו {{count}} רכיבים ללא אורך או שטח (טקסט, קווקוו).",
+      "start": "פתחו שרטוט DXF כדי למדוד אורכים, שטחים וכמויות, או לקחת סכומים לפי שכבה.",
+      "title": "מדידות DXF",
+      "tooComplex": "בשרטוט יש יותר מדי רכיבים כדי לפתוח אותו כאן.",
+      "tooLarge": "השרטוט גדול מ-20 MB.",
+      "unit": "שורטט ב",
+      "unitNeeded": "בחרו באיזו יחידה שורטט, בדרך כלל מילימטרים. לאחר מכן יוצג הגודל.",
+      "unitUnknown": "בחירה…",
+      "unreadable": "לא ניתן לקרוא את הקובץ כשרטוט DXF.",
+      "wrongType": "בחרו קובץ DXF. שמרו קודם קובצי DWG כ-DXF בתוכנת ה-CAD."
+    },
     "pdf": {
       "shape": {
         "polygon": "מצולע (לחצו על כל פינה)",
@@ -1194,7 +1217,9 @@
         "unknownUnitsKept_one": "{{count}} יחידה ללא מקבילה נשמרה ללא שינוי: {{examples}}.",
         "unknownUnitsKept_other": "{{count}} יחידות ללא מקבילה נשמרו ללא שינוי: {{examples}}.",
         "unknownUnitsKept_two": "שתי יחידות ללא מקבילה נשמרו ללא שינוי: {{examples}}.",
-        "unknownUnitsKept_many": "{{count}} יחידות ללא מקבילה נשמרו ללא שינוי: {{examples}}."
+        "unknownUnitsKept_many": "{{count}} יחידות ללא מקבילה נשמרו ללא שינוי: {{examples}}.",
+        "uReadAsHours": "היחידה \"u\" נקראה כשעות. אם בקובץ הזה הכוונה ליחידות, שנו את היחידה של השורות האלה.",
+        "uReadAsPieces": "היחידה \"u\" נקראה כיחידות. אם בקובץ הזה הכוונה לשעות, שנו את היחידה של השורות האלה."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "לא נמצאו רכיבי <ARTICLE>/<PRODUCT>. האם זהו קטלוג BMEcat/DICO?",
@@ -1382,6 +1407,7 @@
       "execution": "ביצוע",
       "model": "תלת-ממד וכמויות",
       "pdf": "PDF ומדידות",
+      "cad": "שרטוטי DXF",
       "sheets": "גיליונות אלקטרוניים",
       "ifc": "נתוני IFC",
       "quotation": "הצעת מחיר",
