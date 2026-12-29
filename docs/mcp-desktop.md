@@ -1,6 +1,6 @@
 # Desktopfuncties via één MCP-server
 
-De bestaande Open Calc Studio MCP-server bevat zowel bestandsbewerkingen zonder venster als bediening van de draaiende desktopapp. De nieuwe `app_*`-tools gebruiken de actuele desktopbegroting. De 211 JSON-aanroepbare store-acties worden uit de TypeScript-interfaces gegenereerd; daarnaast zijn er opdrachten voor bestanden, PDF-metingen, IFC-Lite en controlecentrum. Alleen drie interne uitbreidingshooks die JavaScript-functies als argument vereisen, zijn geen MCP-acties. Die hooks zijn geen gebruikerscommando's.
+De bestaande Open Calc Studio MCP-server bevat zowel bestandsbewerkingen zonder venster als bediening van de draaiende desktopapp. De nieuwe `app_*`-tools gebruiken de actuele desktopbegroting. De JSON-aanroepbare store-acties worden uit de TypeScript-interfaces gegenereerd; daarnaast zijn er opdrachten voor bestanden, PDF-metingen, IFC-Lite en controlecentrum. Alleen drie interne uitbreidingshooks die JavaScript-functies als argument vereisen, zijn geen MCP-acties. Die hooks zijn geen gebruikerscommando's.
 
 ## Controlecentrum
 
@@ -85,8 +85,9 @@ uitgave niet meer; er kunnen er wel bij komen.
 - Een opdracht lukt helemaal of verandert niets. Een onbekende parameter geeft een
   fout die zegt welke er wel zijn.
 - Mislukt er onderweg een, dan blijven de opdrachten ervoor staan; de fout zegt welke.
-- Een wijziging van regels is één stap ongedaan maken (`edit.undo`). Projectgegevens,
-  tekeningen en rekenbladen gaan niet mee terug; een rekenblad heeft `sheet.undo`.
+- Een wijziging van regels is één stap ongedaan maken (`edit.undo`), en een meting op
+  een tekening maken of verwijderen ook. Projectgegevens, de tekening zelf en
+  rekenbladen gaan niet mee terug; een rekenblad heeft `sheet.undo`.
 - Na 60 seconden begint er geen volgende opdracht meer; de fout zegt welke er zijn
   uitgevoerd.
 - Is een antwoord te lang, dan staat er dat de opdracht wel is uitgevoerd.
@@ -121,7 +122,7 @@ andere tools, die gewoon blijven werken.
 
 ## PDF-metingen
 
-Gebruik `app_open_pdf` met een absoluut bestandspad. Het resultaat bevat `sourceId`. Kalibreer met `pdf.calibrate`: `sourceId`, `page` (vanaf 1), twee `points` op PDF-viewport-schaal 1 en `distanceMeters`. Maak daarna met `pdf.measure` een `length` of `area`. `pdf.link` koppelt de teruggegeven `measurementId` aan een bestaande `itemId`. Herkalibreren werkt ook de gekoppelde begrotingshoeveelheid bij. `pdf.importMeasurements` neemt de export uit Open PDF Studio over.
+Gebruik `app_open_pdf` met een absoluut bestandspad. Het resultaat bevat `sourceId`. Kalibreer met `pdf.calibrate`: `sourceId`, `page` (vanaf 1), twee `points` op PDF-viewport-schaal 1 en `distanceMeters`. Maak daarna met `pdf.measure` een `length` of `area`. Met `count` tel je stuks: één punt per stuk, ook zonder kalibratie. `pdf.link` koppelt de teruggegeven `measurementId` aan een bestaande `itemId`. Herkalibreren werkt ook de gekoppelde begrotingshoeveelheid bij. `pdf.importMeasurements` neemt de export uit Open PDF Studio over.
 
 ## IFC en 3D-splitview
 
@@ -131,7 +132,7 @@ Zie [3D & Begroting](ifc-lite-splitview.md) voor de bediening met de muis en het
 
 ## Wat dit niet toevoegt
 
-De MCP-server maakt bestaande appfuncties bereikbaar. Niet-geïmplementeerde bestandsformaten worden hierdoor niet ondersteund: GAEB-export, SIA 451/CRBX, PriMus DCF/XPWE en OST/OSP ontbreken nog. WpCalc-export houdt zijn Windows/Access-driververeiste. IFC-hoeveelheden komen uit opgegeven quantitysets; ontbrekende hoeveelheden worden niet uit een omhullende doos geschat.
+De MCP-server maakt bestaande appfuncties bereikbaar. Niet-geïmplementeerde bestandsformaten worden hierdoor niet ondersteund: andere GAEB-exports dan de X84-aanbieding, SIA 451/CRBX, PriMus DCF en OST/OSP ontbreken nog. WpCalc-export houdt zijn Windows/Access-driververeiste. IFC-hoeveelheden komen uit opgegeven quantitysets; ontbrekende hoeveelheden worden niet uit een omhullende doos geschat.
 
 ## Ontwikkeling en controle
 

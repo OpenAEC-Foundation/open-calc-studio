@@ -31,12 +31,16 @@ De onderste tabel, **Staartkosten**, bouwt vanuit de directe kosten de prijs op.
 
 Typ een percentage in de kolom **%** en druk op `Enter`; alle totalen rekenen direct mee. Elke wijziging maak je ongedaan met `Ctrl+Z`.
 
+### Opslagen per land
+
+Een nieuwe begroting krijgt de opslagen van het gekozen land. De stappen hierboven zijn die van Nederland. Duitsland, Oostenrijk, Frankrijk, het Verenigd Koninkrijk, Ierland, Italië, Spanje en Mexico hebben eigen regels met de namen die daar gebruikelijk zijn. Andere landen krijgen bouwplaatskosten, algemene kosten, risico en winst. Staan ze op 0%, vul dan zelf je percentages in.
+
 ### Eigen opslagen: naam, volgorde en grondslag
 
 - **Naam:** klik op de naam van een opslag en typ een nieuwe. `Enter` bewaart, `Esc` zet de oude terug.
 - **Volgorde:** sleep een opslag aan het greepje (⋮⋮) voor de naam, of kies het greepje en gebruik de pijltjestoetsen. De opslagen rekenen van boven naar beneden, dus de volgorde kan de bedragen veranderen. Een opslag blijft in zijn eigen blok: boven of onder **Kostprijs**. Afronding en btw blijven onderaan.
 - **Grondslag:** het grijze bedrag in de kolom **Grondslag** is waarover de opslag rekent. Klik erop om te kiezen: alleen de kosten, of de kosten plus de opslagen erboven. De lijst toont bij elke keuze het bedrag. In Spanje rekenen algemene kosten en winst bijvoorbeeld allebei over de directe kosten. De opslag over onderaanneming rekent alleen over het onderaangenomen deel, tenzij je **Met opslagen erboven** kiest: dan komen de bedragen van de opslagen erboven erbij.
-- **Toevoegen:** klik op **+ Opslag op directe kosten** (die hoort dan bij de kostprijs) of **+ Opslag op kostprijs**, en typ de naam en het percentage. Heeft een begroting nog helemaal geen opslagen, zoals na sommige imports, klik dan op **+ Opslag toevoegen**: je krijgt er meteen regels voor btw en afronding bij.
+- **Toevoegen:** klik op **+ Opslag op directe kosten** (die hoort dan bij de kostprijs) of **+ Opslag op kostprijs**, en typ de naam en het percentage. Heeft een begroting helemaal geen opslagen meer, klik dan op **+ Opslag toevoegen**: je krijgt er meteen regels voor btw en afronding bij.
 - **Verwijderen:** wijs een opslag aan en klik op het **×** achter de naam.
 
 ### Afronden en een vast eindbedrag

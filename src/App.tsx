@@ -1,5 +1,5 @@
 import { confirmAndCloseWindow, resolveUnsavedDocuments, unsavedContent } from './services/file/closeDocuments';
-import { useOwnAssistant } from './hooks/useOwnAssistant';
+import { useAssistantOn } from './hooks/useOwnAssistant';
 import { useHostPresentation } from './hooks/useHostPresentation';
 import { CalculationWizard } from './components/wizard/CalculationWizard';
 import { HostFileDialog } from './components/common/HostFileDialog';
@@ -23,6 +23,7 @@ import Ribbon from "./components/ribbon/Ribbon";
 import StatusBar from "./components/layout/StatusBar";
 import Backstage from "./components/backstage/Backstage";
 import SettingsDialog, { applyTheme, followSystemTheme } from "./components/settings/SettingsDialog";
+import { onPreferencesRequest } from "./components/settings/openPreferences";
 import FeedbackDialog from "./components/common/FeedbackDialog";
 import UnsavedChangesDialog, { registerUnsavedDialogSetter, handleUnsavedResult, showUnsavedChangesDialog, isUnsavedDialogOpen } from "./components/common/UnsavedChangesDialog";
 import { shouldAutoSave, startAutoSaveTimer } from "./services/file/autoSave";
@@ -70,7 +71,7 @@ import { installBrowserPrintFallback } from "./services/print/browserPrintFallba
 import { useFileOperations } from "./hooks/useFileOperations";
 import { fileNameFromPath, openDesktopFiles } from "./services/file/desktopFiles";
 import { loadAllExtensions } from "./extensions";
-import { registerBuiltinExtensions } from "./extensions/builtinExtensions";
+import { registerBuiltinExtensions, syncAssistantExtension } from "./extensions/builtinExtensions";
 import i18next, { changeLanguage } from "./i18n/config";
 import "./i18n/numberFormatSync";
 import { loadSettings } from "./utils/settings";
@@ -117,7 +118,7 @@ const showGrid = () => useAppStore.getState().setActiveContentTab('grid');
 
 function App() {
   const { t } = useTranslation();
-  const ownAssistant = useOwnAssistant();
+  const assistantOn = useAssistantOn();
   const showChatBubble = useAppStore((s) => s.settings.showChatBubble === true);
   const [hostError, setHostError] = useState('');
   const closingWindow = useRef(false);
@@ -140,6 +141,8 @@ function App() {
     });
   }, [settingsReady]);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsTab, setSettingsTab] = useState<string>();
+  useEffect(() => onPreferencesRequest(tab => { setSettingsTab(tab); setSettingsOpen(true); }), []);
   const [backstageOpen, setBackstageOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [unsavedDialog, setUnsavedDialog] = useState({ open: false, fileName: "" });
@@ -160,6 +163,10 @@ function App() {
     'showSchedulePanel', 'showPropertiesPanel', 'showChatPanel', 'activeContentTab', 'activeDialog',
     'closeDialog', 'splitView', 'splitDocumentId', 'setSplitDocumentId',
   );
+  // Switched off while it was open, or remembered from before: back to the estimate.
+  useEffect(() => {
+    if (settingsReady && !assistantOn && activeContentTab === 'promptBudget') showGrid();
+  }, [settingsReady, assistantOn, activeContentTab]);
   const activeSubSheetId = useAppStore((s) => s.activeSubSheetId);
   const hasActiveSubSheet = useAppStore((s) => !!s.activeSubSheetId && s.subSheets.some((sheet) => sheet.id === s.activeSubSheetId));
   const noDocuments = useAppStore((s) => s.documents.length === 0);
@@ -306,6 +313,7 @@ function App() {
       };
       const store = useAppStore.getState();
       store.setSettings(saved);
+      syncAssistantExtension();
       if (view) startWithRememberedView(view, saved.lastWorkspaceLayoutId);
       applyTheme(saved.theme);
       setTheme(saved.theme);
@@ -699,7 +707,7 @@ function App() {
             <>
               {activeContentTab === 'grid' && <CostGrid />}
               {activeContentTab === 'review' && <ReviewCenter />}
-              {activeContentTab === 'promptBudget' && <PromptBudgetWorkspace />}
+              {assistantOn && activeContentTab === 'promptBudget' && <PromptBudgetWorkspace />}
               {activeContentTab === 'wizard' && <CalculationWizard />}
               {activeContentTab === 'urenstaart' && <UrenStaartView />}
               {activeContentTab === 'rapport' && <ReportPreview />}
@@ -711,7 +719,7 @@ function App() {
             </>
           )}
           {/* Bottom tab bar: Begroting + Blad N + "+" — shown on grid & spreadsheet views */}
-          <SubSheetTabBar sheetsOnly />
+          <SubSheetTabBar />
           </div>
         </main>
 
@@ -751,7 +759,7 @@ function App() {
         )}
       </div>
       {/* Floating chat button + panel — bottom right */}
-      {ownAssistant && showChatBubble && !showChatPanel && activeContentTab !== 'promptBudget' && activeContentTab !== 'wizard' && (
+      {assistantOn && showChatBubble && !showChatPanel && activeContentTab !== 'promptBudget' && activeContentTab !== 'wizard' && (
         <button
           className="chat-fab"
           data-help-topic="assistant"
@@ -762,7 +770,7 @@ function App() {
           💬
         </button>
       )}
-      {ownAssistant && showChatPanel && activeContentTab !== 'promptBudget' && activeContentTab !== 'wizard' && (
+      {assistantOn && showChatPanel && activeContentTab !== 'promptBudget' && activeContentTab !== 'wizard' && (
         <div className="chat-floating">
           <ChatPanel />
         </div>
@@ -797,7 +805,8 @@ function App() {
       )}
       <SettingsDialog
         open={settingsOpen}
-        onClose={() => setSettingsOpen(false)}
+        tab={settingsTab}
+        onClose={() => { setSettingsOpen(false); setSettingsTab(undefined); }}
         theme={theme}
         onThemeChange={(t: string) => { setTheme(t as typeof theme); updateSettings({ theme: t as any }); }}
       />

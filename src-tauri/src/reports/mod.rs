@@ -627,11 +627,6 @@ pub async fn generate_offerte_pdf(request: OfferteReportRequest, output_path: St
     off_main_thread(move || offerte::generate(&request, &output_path)).await
 }
 
-#[tauri::command]
-pub async fn generate_offerte_preview(request: OfferteReportRequest) -> Result<tauri::ipc::Response, String> {
-    preview(move || offerte::generate_bytes(&request)).await
-}
-
 /// Directe kosten (excl. staart) onder het lage btw-tarief, op basis van de
 /// per-onderdeel markering (`btw_tarief`). Kinderen erven het tarief van hun
 /// ouder; alleen bladeren tellen mee (spiegel van computeBtwLaagDirect in TS).

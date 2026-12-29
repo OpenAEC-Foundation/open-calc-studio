@@ -168,6 +168,7 @@
     "totalsTitle": "SUMY",
     "columnTotals": "Sumy kolumn:",
     "overheadSubcontract": "Koszty ogólne od podwykonawstwa:",
+    "siteCosts": "Koszty ogólne budowy:",
     "generalOverhead": "Koszty ogólne:",
     "guarantees": "Gwarancje:",
     "preparation": "Przygotowanie robót i zarządzanie projektem",
@@ -197,17 +198,12 @@
   "footer": {
     "page": "Strona {{page}} / {{total}}",
     "pageOf": "Strona: {{page}} z {{total}}",
-    "pageBreak": "podział strony",
     "terms": "Do wszystkich naszych ofert mają zastosowanie nasze ogólne warunki handlowe. Warunki te załączono do niniejszego dokumentu.",
     "sampleBrand": "Bouw 1 - przykładowa identyfikacja wizualna Open Calc Studio",
     "generatedBy": "Wygenerowano w Open Calc Studio v{{version}}",
     "phone": "tel.",
     "email": "e-mail",
     "fax": "faks"
-  },
-  "actions": {
-    "print": "Drukuj",
-    "close": "Zamknij"
   },
   "offerte": {
     "title": "Oferta {{number}}",

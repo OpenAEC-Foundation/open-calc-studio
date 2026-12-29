@@ -11,6 +11,7 @@ import {
   fetchCatalog,
   installFromCatalog,
 } from '../../extensions';
+import { ASSISTANT_EXTENSION_ID } from '../../extensions/extensionLoader';
 import type { InstalledExtension, CatalogEntry, ExtensionCategory } from '../../extensions/types';
 import type { InstallResult } from '../../extensions/extensionService';
 import './ExtensionManagerPanel.css';
@@ -194,13 +195,14 @@ function InstalledExtensionCard({ ext }: { ext: InstalledExtension }) {
             <div className="ext-toggle-thumb" />
           </div>
         </button>
-        <button
+        {/* Part of the app: it can be switched off, not removed. */}
+        {ext.id !== ASSISTANT_EXTENSION_ID && <button
           className={`ext-remove-btn ${removing ? 'ext-remove-confirm' : ''}`}
           onClick={handleRemove}
           title={removing ? t('extensionManager.confirmRemoveHint') : t('extensionManager.remove')}
         >
           {removing ? t('extensionManager.confirm') : t('extensionManager.removeShort')}
-        </button>
+        </button>}
       </div>
     </div>
   );

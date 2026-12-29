@@ -168,6 +168,7 @@
     "totalsTitle": "ИТОГИ",
     "columnTotals": "Итого по столбцам:",
     "overheadSubcontract": "Накладные расходы на субподряд:",
+    "siteCosts": "Расходы на стройплощадку:",
     "generalOverhead": "Общие накладные расходы:",
     "guarantees": "Гарантии:",
     "preparation": "Подготовка работ и управление проектом",
@@ -197,17 +198,12 @@
   "footer": {
     "page": "Страница {{page}} / {{total}}",
     "pageOf": "Страница: {{page}} из {{total}}",
-    "pageBreak": "разрыв страницы",
     "terms": "Ко всем нашим предложениям применяются наши общие условия. Эти условия прилагаются к настоящему документу.",
     "sampleBrand": "Bouw 1 - образец фирменного стиля Open Calc Studio",
     "generatedBy": "Создано в Open Calc Studio v{{version}}",
     "phone": "тел.",
     "email": "эл. почта",
     "fax": "факс"
-  },
-  "actions": {
-    "print": "Печать",
-    "close": "Закрыть"
   },
   "offerte": {
     "title": "Коммерческое предложение {{number}}",

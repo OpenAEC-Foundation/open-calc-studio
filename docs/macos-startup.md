@@ -2,7 +2,7 @@
 
 [User guide](user-guide.md) · [Nederlandse handleiding](gebruikershandleiding.md)
 
-Local builds default to an ad-hoc signature. The [signed desktop workflow](desktop-builds.md) now requires a Developer ID certificate and Apple notarization credentials, and checks the delivered app before upload. That configuration alone does not prove an existing download is notarized: check the release's successful build results. Older or locally built downloads can still be blocked by Gatekeeper, as tracked in [issue #2](https://github.com/OpenAEC-Foundation/open-calc-studio/issues/2).
+Local builds default to an ad-hoc signature. The [signed desktop workflow](desktop-builds.md) now requires a Developer ID certificate and Apple notarization credentials, and checks the delivered app before upload. That configuration alone does not prove an existing download is notarized: check the release's successful build results. Older or locally built downloads can still be blocked by Gatekeeper, see the closed [issue #2](https://github.com/OpenAEC-Foundation/open-calc-studio/issues/2).
 
 ## Open a trusted download
 
@@ -23,7 +23,3 @@ Adjust the path if you installed elsewhere. This removes the quarantine flag onl
 Download eerst een nieuwe passende DMG via de releases en plaats de app in Programma's. Probeer de app te starten en ga daarna naar Systeeminstellingen → Privacy en beveiliging → Toch openen, als die optie voor deze app verschijnt. Doe dit alleen voor een vertrouwde download.
 
 De melding “beschadigd” bewijst niet dat het om een oude release gaat. De opdracht hierboven verwijdert uitsluitend de quarantainemarkering van deze app. Het is een workaround, geen volledige oplossing voor ondertekening of notarisation. Gebruik deze niet bij een melding over aangetroffen malware of ingetrokken autorisatie. Meld blijvende problemen met de exacte foutmelding en versies.
-
-## Remaining release work
-
-The pipeline is configured, but issue #2 still needs a successful run with provisioned Apple credentials and a check of a fresh quarantined download on macOS. Do not put credentials in the repository. The signed workflow's Gatekeeper and stapled-ticket checks are blocking; local Linux checks cannot establish that a DMG has passed them.

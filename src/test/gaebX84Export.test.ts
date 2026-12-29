@@ -81,7 +81,7 @@ describe('GAEB X83 import keeps what the X84 needs (#197)', () => {
   it('adds the markup rows of a new estimate at 0 %, with German VAT, so markups can be entered', () => {
     const result = importGaeb(X83);
     const staart = result.items.filter((i) => i.rowType.startsWith('staart_'));
-    expect(staart.map((i) => i.rowType)).toContain('staart_winst');
+    expect(staart.map((i) => i.rowType)).toContain('staart_wr'); // Wagnis und Gewinn, from the German set
     expect(staart.filter((i) => !i.rowType.startsWith('staart_btw') && i.staartPercentage !== null).every((i) => i.staartPercentage === 0)).toBe(true);
     expect(staart.find((i) => i.rowType === 'staart_btw')?.staartPercentage).toBe(19);
     expect(result.schedule.country).toBe('DE');

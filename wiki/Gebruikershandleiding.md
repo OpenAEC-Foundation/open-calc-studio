@@ -2,7 +2,7 @@
 
 [Wiki-home](Home)
 
-Voor versie 0.13.0. [English user guide](https://github.com/OpenAEC-Foundation/open-calc-studio/blob/main/docs/user-guide.md) · [Projectoverzicht](https://github.com/OpenAEC-Foundation/open-calc-studio/blob/main/README.md)
+[English user guide](https://github.com/OpenAEC-Foundation/open-calc-studio/blob/main/docs/user-guide.md) · [Projectoverzicht](https://github.com/OpenAEC-Foundation/open-calc-studio/blob/main/README.md)
 
 ## Installeren en starten
 

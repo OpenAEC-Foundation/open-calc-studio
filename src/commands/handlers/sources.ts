@@ -7,7 +7,7 @@ import { getQuantityOrigin, pdfLinkUnit, type QuantityOrigin } from '@/services/
 import { reviewBudget, type ReviewFilter } from '@/services/review/budgetReview';
 import type { ItemPatch } from '@/state/slices/costItemsSlice';
 import type { CostItem, QuantityLink } from '@/types/costModel';
-import type { PdfPoint, SavedPdfMeasurement } from '@/types/pdfWorkspace';
+import type { PdfMeasurementType, PdfPoint, SavedPdfMeasurement } from '@/types/pdfWorkspace';
 import type { TakeoffElement } from '@/services/ifc/ifcTakeoff';
 import type { RevisionPreview } from '@/services/revisions/revisionCommands';
 import { quantitySourceOf, rowNote, rowOutput } from '../rowFields';
@@ -178,10 +178,11 @@ export const sourceHandlers: Handlers = {
     return { page, ratio: ratio(mmPerPoint), measurements: drawing(id).measurements.filter(m => m.page === page).map(measured) };
   },
 
-  'drawing.measure': async ({ id, page, kind, points, name }: { id: string; page: number; kind: 'length' | 'area'; points: PdfPoint[]; name?: string }) => {
+  'drawing.measure': async ({ id, page, kind, points, name }: { id: string; page: number; kind: PdfMeasurementType; points: PdfPoint[]; name?: string }) => {
     const { pageScales, measurements } = drawing(id);
-    if (!pageScales[String(page)]) fail(`page ${page} has no scale yet; set it with drawing.calibrate.`);
-    const label = name ?? `${kind === 'length' ? uiText('pdf.length', 'Length') : uiText('pdf.area', 'Area')} ${nextMeasurementNumber(measurements, kind)}`;
+    if (kind !== 'count' && !pageScales[String(page)]) fail(`page ${page} has no scale yet; set it with drawing.calibrate.`);
+    const kindName = kind === 'length' ? uiText('pdf.length', 'Length') : kind === 'area' ? uiText('pdf.area', 'Area') : uiText('pdf.marks.tool', 'Count');
+    const label = name ?? `${kindName} ${nextMeasurementNumber(measurements, kind)}`;
     return measured(await onPage<SavedPdfMeasurement>(id, page, 'pdf.measure', { type: kind, points, label }));
   },
 

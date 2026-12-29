@@ -11,6 +11,16 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   assistent doet hetzelfde met `resourcePrice.list` en `resourcePrice.set`.
   Een percentage over alle prijzen vul je in hetzelfde venster in; de losse knop
   **Prijzen %** is weg. Je ziet nu vooraf het nieuwe totaal.
+- **Prompt & Begroot staat standaard uit** (#307): de assistent is een ingebouwde
+  extensie geworden. Zolang hij uit staat, zie je hem nergens. Gebruikte je hem al,
+  zet hem dan één keer aan bij **Bestand › Extensies › Prompt & Begroot**. Op een
+  telefoon en binnen een andere website is hij er niet meer.
+- **Eigen AI-model voor de assistent**: bij **Voorkeuren › AI-model** koppel je
+  in het bureaubladprogramma Claude, OpenAI, een lokaal model (Ollama) of een
+  ander adres in OpenAI-formaat, met een knop om de verbinding te testen. De
+  sleutel staat in de wachtwoordkluis van je computer, niet in de begroting.
+  **Prompt & Begroot** zegt vooraf waar je begroting heen gaat, en noemt prijzen
+  in een voorstel die van het model komen apart.
 - **Melding van een nieuwe versie** (#331): staat er een nieuwere versie klaar, dan
   zie je dat rechtsboven in de titelbalk en één keer in een venster. **Download** opent
   de downloadpagina. Calc installeert zelf niets. Niet in de webversie en niet bij Snap
@@ -67,6 +77,10 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   meetpunt in de buurt; een oppervlakte als **Rechthoek** met twee hoeken; een
   pagina een kwartslag draaien; en een hele tekening verwijderen, met vooraf hoeveel
   begrotingsregels eraan gekoppeld zijn.
+- **Stuks tellen op een PDF-tekening** (#293): met **Stuks** klik je deuren,
+  stopcontacten of palen aan. Elke klik zet een genummerde stip; het aantal is
+  te koppelen aan een regel, net als een lengte, en heeft geen schaal nodig. Een
+  meting maken, bewerken of verwijderen kun je nu ongedaan maken.
 - **IFC-elementen filteren op type en koppeling** (#161, idee van Juan): in 3D &
   Begroting kies je een IFC-type of "Nog niet gekoppeld"; het model toont dan alleen
   die elementen. Achter elk element staat het nummer van de regel die zijn hoeveelheid
@@ -162,6 +176,26 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 - **Opslag toevoegen kan altijd** (#330): ook in een begroting zonder
   opslagregels, zoals na sommige imports, staat nu **+ Opslag toevoegen**. De
   regels voor btw en afronding komen er dan meteen bij.
+- **Elke import heeft opslagen en btw** (vervolg op #330): bevat een bestand geen
+  opslagen, zoals Excel, CUF, RAW, ÖNORM of XPWE, dan staan ze er na het openen
+  op 0 %, met btw en afronding. Het totaal exclusief btw en de valuta blijven die
+  van het bestand. De importmelding noemt wat erbij kwam; zitten de prijzen al
+  inclusief btw, zet de btw dan op 0. De MCP-server doet hetzelfde: het totaal
+  inclusief btw (`grandTotal`) van een geïmporteerd bestand kan daardoor hoger zijn.
+  - Een DNC-bestand rekent nu met de percentages die erin staan.
+  - Een WpCalc-bestand zonder opslagen krijgt 0 % in plaats van Nederlandse percentages.
+  - Een nieuwe begroting in een land zonder bekend btw-tarief (VS, Canada, India en
+    landen die niet in de tabel staan) begint met 0 % btw in plaats van 21 %. Kies je
+    zo'n land in een bestaande begroting, dan gaat de btw ook naar 0 %, met de vraag
+    het percentage zelf in te vullen. Een zelf ingevuld percentage wijzigt niet zonder
+    te vragen.
+- **Opslagen per land:** een nieuwe begroting begint met opslagen die bij het land
+  passen. Duitsland, Oostenrijk, Frankrijk, het Verenigd Koninkrijk en Ierland hebben
+  hun eigen namen, op 0 %. Italië begint met 15 % spese generali en 10 % utile. Andere
+  landen krijgen bouwplaatskosten, algemene kosten, risico en winst op 0 %, in plaats
+  van de Nederlandse percentages. Nederland, Spanje en Mexico blijven zoals ze waren.
+  Kies je in een bestaande begroting een ander land, dan gaan de opslagen mee zolang
+  je er niets aan hebt gewijzigd; Ctrl+Z zet alles in één keer terug.
 - **Bij welke optieset hoort een optie** (#325): de lijstjes bij **Variant:** en
   **Toewijzen aan variant** tonen "Optieset 6 › Optie A". Een nieuwe optieset
   krijgt ook na verwijderen geen naam die al bestaat.

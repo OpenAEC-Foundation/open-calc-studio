@@ -99,11 +99,11 @@ describe('rapporttaal in de HTML-print', () => {
 
   it('Bouw 1-samenvatting en het begrotingsrapport volgen de rapporttaal', () => {
     const items = recalculateItems(createDefaultItems());
-    const en = buildBouw1Html(schedule(), items, false, undefined, undefined, makeReportContext('en'));
+    const en = buildBouw1Html(schedule(), items, undefined, undefined, makeReportContext('en'));
     expect(en).toContain('General overhead:');
     expect(en).toContain('Total price incl. VAT:');
     expect(en).not.toContain('Algemene bedrijfskosten');
-    const nl = buildBouw1Html(schedule(), items, false, undefined, undefined, makeReportContext('nl'));
+    const nl = buildBouw1Html(schedule(), items, undefined, undefined, makeReportContext('nl'));
     expect(nl).toContain('Algemene bedrijfskosten:');
     expect(nl).toContain('Totaalprijs incl. btw.:');
 

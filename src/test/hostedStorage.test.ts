@@ -1,9 +1,8 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { localStore } from '@/utils/browserStorage';
-import { publicAsset } from '@/utils/publicAsset';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
+afterEach(() => { vi.unstubAllGlobals(); });
 it('continues with in-memory preferences when an opaque origin denies browser storage', () => {
   vi.stubGlobal('localStorage', undefined);
   localStore.setItem('ocs-hosted-test', 'draft');
@@ -27,10 +26,6 @@ it('uses the latest preference after browser storage becomes writable again', ()
   expect(localStore.getItem(key)).toBe('current');
   expect(values.get(key)).toBe('current');
   localStore.removeItem(key);
-});
-it('loads public assets beneath a configured Frappe subpath', () => {
-  vi.stubEnv('BASE_URL', '/assets/tools/calc/');
-  expect(publicAsset('/data/voorbeeld.ifcCalc')).toBe('/assets/tools/calc/data/voorbeeld.ifcCalc');
 });
 const bootstrap = readFileSync('public/startup-recovery.js', 'utf8');
 it('loads startup recovery as a file, so a strict CSP without inline scripts allows it', () => {

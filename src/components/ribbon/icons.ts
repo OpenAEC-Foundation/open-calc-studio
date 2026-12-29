@@ -88,9 +88,6 @@ export const settingsIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0
 // Page orientation icons
 export const portraitIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="1.5" stroke-width="2"/><line x1="8" y1="6" x2="16" y2="6" stroke-width="1.5"/><line x1="8" y1="9" x2="16" y2="9" stroke-width="1.5"/><line x1="8" y1="12" x2="13" y2="12" stroke-width="1.5"/></svg>`;
 export const landscapeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1.5" stroke-width="2"/><line x1="6" y1="9" x2="18" y2="9" stroke-width="1.5"/><line x1="6" y1="12" x2="18" y2="12" stroke-width="1.5"/><line x1="6" y1="15" x2="13" y2="15" stroke-width="1.5"/></svg>`;
-export const pageSizeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1.5" stroke-width="2"/><text x="12" y="14" text-anchor="middle" font-size="7" font-weight="bold" fill="currentColor" stroke="none">A</text></svg>`;
-
-// Wizard icon (magic wand)
 
 // Grid view switcher icons
 export const viewStIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2"/><line x1="3" y1="9" x2="21" y2="9" stroke-width="2"/><line x1="9" y1="3" x2="9" y2="21" stroke-width="1.5"/><line x1="13" y1="3" x2="13" y2="21" stroke-width="1.5"/><line x1="17" y1="3" x2="17" y2="21" stroke-width="1.5"/></svg>`;

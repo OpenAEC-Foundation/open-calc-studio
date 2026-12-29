@@ -24,7 +24,7 @@ describe('Bouw 1 print-samenvatting', () => {
     // staart_ak-veld (0 in het nieuwe 9-item model) → ABK werd 0%. 6% komt in
     // dit model verder nergens voor, dus uniek bewijs dat de ABK-regel de juiste
     // staart-waarde oppikt.
-    const html = buildBouw1Html(namedSchedule(), recalculateItems(createDefaultItems()), false);
+    const html = buildBouw1Html(namedSchedule(), recalculateItems(createDefaultItems()));
     expect(html).toContain('Algemene bedrijfskosten');
     expect(html).toContain('6 %');
   });
@@ -35,7 +35,7 @@ describe('Bouw 1 print-samenvatting', () => {
     const items = createDefaultItems().map((i) =>
       i.rowType === 'staart_risico' ? { ...i, staartPercentage: 7, quantity: 7 } : i,
     );
-    const html = buildBouw1Html(namedSchedule(), recalculateItems(items), false);
+    const html = buildBouw1Html(namedSchedule(), recalculateItems(items));
     expect(html).toContain('7 %');
   });
 });

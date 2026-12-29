@@ -138,7 +138,7 @@ export const ProjectInfoSettings: React.FC = () => {
         <div style={{ marginTop: 10 }}>
           <label className="prop-label" htmlFor="project-country">{t('projectInfo.country')}</label>
           {/* Typeable like the currency: a country is chosen only on Enter or a click, not on every typed letter. */}
-          <CurrencyPicker id="project-country" value={country ?? ''} options={countries} onChange={(code) => chooseProjectCountry(code)} title={t('projectInfo.countryHelp')} describedBy={country && !taxDefaultsOf(country) ? 'project-country-help' : undefined} texts={countryTexts} shortList={false} filter={filterCountryOptions} />
+          <CurrencyPicker id="project-country" value={country ?? ''} options={countries} onChange={(code) => chooseProjectCountry(code)} title={`${t('projectInfo.countryHelp')} ${t('projectInfo.countryMarkupsHelp')}`} describedBy={country && !taxDefaultsOf(country) ? 'project-country-help' : undefined} texts={countryTexts} shortList={false} filter={filterCountryOptions} />
           {/* Only the warning stays visible; the general explanation is the field's hover text. */}
           {country && !taxDefaultsOf(country) && (
             <div id="project-country-help" style={{ marginTop: 4, color: 'var(--theme-text-secondary)', fontSize: 11 }}>
