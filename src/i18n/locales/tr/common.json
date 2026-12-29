@@ -813,6 +813,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} eleman)",
       "entry_other": "{{file}} · {{label}} ({{count}} eleman)"
     },
+    "dxf": {
+      "add": "DXF aç",
+      "drawing": "DXF çizimi",
+      "empty": "Bu çizimin model alanında çizgi, şekil veya blok bulunamadı.",
+      "fit": "Tüm çizimi göster",
+      "layers": "Katmanlar",
+      "result": "Seçim",
+      "saveAs": "Ölçüm olarak kaydet:",
+      "select": "Seç",
+      "selectBlock": "Bu katmandaki tüm {{block}} bloklarını seç",
+      "selectLayer": "Bu katmandaki her şeyi seç",
+      "showLayer": "{{layer}} katmanını göster",
+      "skipped": "Uzunluğu veya alanı olmayan {{count}} öğe (metin, tarama) dışarıda bırakıldı.",
+      "start": "Uzunluk, alan ve adet ölçmek ya da katman toplamlarını almak için bir DXF çizimi açın.",
+      "title": "DXF ölçümleri",
+      "tooComplex": "Bu çizimde burada açılamayacak kadar çok öğe var.",
+      "tooLarge": "Bu çizim 20 MB’den büyük.",
+      "unit": "Çizim birimi",
+      "unitNeeded": "Hangi birimle çizildiğini seçin, genellikle milimetre. Ardından boyutunu görürsünüz.",
+      "unitUnknown": "Seçin…",
+      "unreadable": "Dosya DXF çizimi olarak okunamadı.",
+      "wrongType": "Bir DXF dosyası seçin. DWG dosyalarını önce CAD programınızda DXF olarak kaydedin."
+    },
     "pdf": {
       "shape": {
         "polygon": "Çokgen (her köşeye tıklayın)",
@@ -1204,7 +1227,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "Karşılığı olmayan {{count}} birim değiştirilmeden korundu: {{examples}}.",
-        "unknownUnitsKept_other": "Karşılığı olmayan {{count}} birim değiştirilmeden korundu: {{examples}}."
+        "unknownUnitsKept_other": "Karşılığı olmayan {{count}} birim değiştirilmeden korundu: {{examples}}.",
+        "uReadAsHours": "\"u\" birimi saat olarak okundu. Bu dosyada adet anlamına geliyorsa o satırların birimini değiştirin.",
+        "uReadAsPieces": "\"u\" birimi adet olarak okundu. Bu dosyada saat anlamına geliyorsa o satırların birimini değiştirin."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "<ARTICLE>/<PRODUCT> öğesi bulunamadı. Bu bir BMEcat/DICO kataloğu mu?",
@@ -1392,6 +1417,7 @@
       "execution": "Uygulama",
       "model": "3B ve miktarlar",
       "pdf": "PDF ve ölçümler",
+      "cad": "DXF çizimleri",
       "sheets": "Hesap tabloları",
       "ifc": "IFC verileri",
       "quotation": "Teklif",

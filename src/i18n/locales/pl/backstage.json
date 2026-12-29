@@ -82,7 +82,9 @@
     "groupLibraryHint": "Przechowywana na tym komputerze, więc może z niej korzystać każdy kosztorys. Nie tworzy kosztorysu.",
     "groupOther": "Inne",
     "libraryTableTitle": "Cennik (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Własny cennik lub cennik dostawcy, z podglądem kolumn (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Własny cennik lub cennik dostawcy, z podglądem kolumn (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Zaktualizuj ilości (Excel / CSV)",
+    "quantitiesDesc": "Przejmij nowe ilości według kodu do otwartego kosztorysu. Najpierw je sprawdzasz."
   },
   "cloudPanel": {
     "size": "Rozmiar",
@@ -91,7 +93,7 @@
   "recentFiles": "Ostatnie pliki",
   "exportPanel": {
     "title": "Eksport",
-    "asImageDesc": "Eksportuj kosztorys ofertowy do pliku Excel.",
+    "asImageDesc": "Holenderski kosztorys ofertowy w stałym układzie, dla WpCalc i BasCalc. Zawsze po niderlandzku.",
     "asHtml": "Jako IFC",
     "asHtmlDesc": "Eksport do formatu IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Eksperymentalne — wyłącznie podstawowa struktura",
     "rsxDesc": "CROW GWW — ograniczone",
     "exportFailed": "Eksport nie powiódł się: {{error}}",
-    "wpcalcExportFailed": "Eksport WPCalc nie powiódł się: {{error}}"
+    "wpcalcExportFailed": "Eksport WPCalc nie powiódł się: {{error}}",
+    "estimateExcel": "Eksportuj kosztorys (.xlsx)",
+    "estimateExcelDesc": "Kosztorys w języku raportów, z formułami kwot i sum.",
+    "fillExcel": "Wypełnij plik Excel klienta",
+    "fillExcelDesc": "Wpisz ceny jednostkowe z tego kosztorysu do otrzymanego przedmiaru (.xlsx). Reszta pliku pozostaje bez zmian."
   }
 }

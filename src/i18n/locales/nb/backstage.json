@@ -82,7 +82,9 @@
     "groupLibraryHint": "Lagres på denne datamaskinen, slik at alle kalkyler kan bruke det. Oppretter ingen kalkyle.",
     "groupOther": "Annet",
     "libraryTableTitle": "Prisliste (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Egen prisliste eller en leverandørs, med kolonneforhåndsvisning (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Egen prisliste eller en leverandørs, med kolonneforhåndsvisning (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Oppdater mengder (Excel / CSV)",
+    "quantitiesDesc": "Overta nye mengder etter kode i den åpne kalkylen. Du kontrollerer dem først."
   },
   "cloudPanel": {
     "size": "Størrelse",
@@ -91,7 +93,7 @@
   "recentFiles": "Nylige filer",
   "exportPanel": {
     "title": "Eksport",
-    "asImageDesc": "Eksporter kalkylen som en tilbudsliste i Excel.",
+    "asImageDesc": "Den nederlandske tilbudslisten i fast oppsett, for WpCalc og BasCalc. Alltid på nederlandsk.",
     "asHtml": "Som IFC",
     "asHtmlDesc": "Eksporter til IFC-format (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Eksperimentelt — bare grunnstruktur",
     "rsxDesc": "CROW GWW — begrenset",
     "exportFailed": "Eksporten mislyktes: {{error}}",
-    "wpcalcExportFailed": "WPCalc-eksporten mislyktes: {{error}}"
+    "wpcalcExportFailed": "WPCalc-eksporten mislyktes: {{error}}",
+    "estimateExcel": "Eksporter kalkyle (.xlsx)",
+    "estimateExcelDesc": "Kalkylen på rapportspråket, med formler for beløp og totaler.",
+    "fillExcel": "Fyll ut kundens Excel-fil",
+    "fillExcelDesc": "Sett enhetsprisene fra denne kalkylen inn i den mottatte mengdebeskrivelsen (.xlsx). Resten av filen forblir uendret."
   }
 }

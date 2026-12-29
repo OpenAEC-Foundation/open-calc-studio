@@ -1,5 +1,6 @@
 import { withoutQuantityPerParent } from '@/services/calculation/perUnitQuantity';
 import { useAppStore } from '@/state/appStore';
+import { createDxfSource } from '@/services/pdf/dxfSource';
 import { createPdfQuantityResolver, createPdfSource, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, calibratePage, replaceOpenPdfMeasurements } from '@/services/pdf/pdfWorkspace';
 import { storePdfMeasurement } from '@/services/pdf/storeMeasurement';
 import { uiText } from '@/i18n/uiText';
@@ -25,7 +26,8 @@ export async function pdfCommand(action:string,p:Record<string,unknown>) {
   if(action==='add') {
     if(typeof p.dataBase64!=='string'||typeof p.fileName!=='string')throw Error('fileName en dataBase64 zijn verplicht.');
     if(p.dataBase64.length>42*1024*1024)throw Error('PDF groter dan 30 MB.');
-    const source=await createPdfSource(new File([Uint8Array.from(atob(p.dataBase64),c=>c.charCodeAt(0))],p.fileName));
+    const file=new File([Uint8Array.from(atob(p.dataBase64),c=>c.charCodeAt(0))],p.fileName);
+    const source=/\.dxf$/i.test(file.name)?(await createDxfSource(file)).source:await createPdfSource(file);
     if(!w.sources.some(v=>v.id===source.id))w.sources.push(source);w.activeSourceId=source.id;commit();return {sourceId:source.id};
   }
   const index=w.sources.findIndex(v=>v.id===p.sourceId);if(index<0)throw Error('Onbekende PDF-bron.');
@@ -42,9 +44,12 @@ export async function pdfCommand(action:string,p:Record<string,unknown>) {
     useAppStore.setState({items:recalculateItems(s.items.map(i=>i.id===p.itemId?{...withoutQuantityPerParent(withoutMeasurementLines(i)),quantity:measurement.value,unit:pdfLinkUnit(measurement.type),quantityLink:link,quantityOrigin:captureQuantityOrigin(link,s)}:i),effectiveTarieven(s.schedule),s.schedule.priceRounding, s.schedule.measurementDecimals)});
     s.updateDocument(docId,{isModified:true});return {quantity:measurement.value};
   }
-  const pdfjs=await import('pdfjs-dist');pdfjs.GlobalWorkerOptions.workerSrc=workerUrl;
-  const task=pdfjs.getDocument({data:Uint8Array.from(atob(source.dataBase64),c=>c.charCodeAt(0))});
-  const doc=await task.promise;
+  let doc:{numPages:number}={numPages:1},close=async()=>{};
+  if(!source.dxf) { // a DXF drawing is one page
+    const pdfjs=await import('pdfjs-dist');pdfjs.GlobalWorkerOptions.workerSrc=workerUrl;
+    const task=pdfjs.getDocument({data:Uint8Array.from(atob(source.dataBase64),c=>c.charCodeAt(0))});
+    close=()=>task.destroy();doc=await task.promise;
+  } else if(action==='importMeasurements')throw Error('Metingen uit Open PDF Studio horen bij een PDF, niet bij een DXF.');
   try {
     if(action==='importMeasurements') {w.sources[index]=replaceOpenPdfMeasurements(source,importOpenPdfMeasurements(p.export,source,doc.numPages,{allowUnverifiedSource:p.allowUnverifiedSource===true}));commit();return {count:w.sources[index].measurements.length};}
     const page=Number(p.page);if(!Number.isInteger(page)||page<1||page>doc.numPages)throw Error('Ongeldige PDF-pagina.');
@@ -62,5 +67,5 @@ export async function pdfCommand(action:string,p:Record<string,unknown>) {
       unchanged();storePdfMeasurement(source.id,m.id,m,m.label);return m;
     }
     throw Error(`Onbekende PDF-actie: ${action}`);
-  }finally{await task.destroy();}
+  }finally{await close();}
 }

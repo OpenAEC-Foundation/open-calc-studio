@@ -24,7 +24,8 @@
       "equipmentPrice": "机械费（单价）",
       "unitPrice": "综合单价",
       "total": "合计（金额）"
-    }
+    },
+    "linkFirst": "请先关联：{{fields}}"
   },
   "quantityPicker": {
     "title": "关联工程量",
@@ -190,5 +191,27 @@
     "skipped": "已更改的行：{{changed}}。因在此窗口打开期间发生变化而保持原样的行：{{skipped}}。",
     "allPrices": "所有价格",
     "wages": "包括时薪"
+  },
+  "quantityUpdate": {
+    "withoutCode": "没有编码的项目，保持不变：{{number}}",
+    "ownLines": "其下部分行保留自己的数量",
+    "status": {
+      "duplicate": "编码出现多次",
+      "otherUnit": "单位不同",
+      "noQuantity": "文件中没有数量",
+      "linked": "数量来自计量行或链接",
+      "notInList": "不在文件中",
+      "notInEstimate": "不在预算中"
+    }
+  },
+  "fillPrices": {
+    "filled": "已填价格：{{number}}",
+    "fileTotal": "文件中的合计",
+    "spread": "将加价分摊到单价",
+    "status": {
+      "noPrice": "预算中没有价格",
+      "otherQuantity": "数量不同（文件 / 预算）",
+      "formulaPrice": "价格单元格含有公式；未填写"
+    }
   }
 }

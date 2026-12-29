@@ -82,7 +82,9 @@
     "groupLibraryHint": "Αποθηκεύεται σε αυτόν τον υπολογιστή, ώστε να τη χρησιμοποιεί κάθε προϋπολογισμός. Δεν δημιουργεί προϋπολογισμό.",
     "groupOther": "Άλλα",
     "libraryTableTitle": "Τιμοκατάλογος (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Δικός σας τιμοκατάλογος ή προμηθευτή, με προεπισκόπηση στηλών (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Δικός σας τιμοκατάλογος ή προμηθευτή, με προεπισκόπηση στηλών (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Ενημέρωση ποσοτήτων (Excel / CSV)",
+    "quantitiesDesc": "Μεταφέρετε νέες ποσότητες με βάση τον κωδικό στον ανοιχτό προϋπολογισμό. Πρώτα τις ελέγχετε."
   },
   "cloudPanel": {
     "size": "Μέγεθος",
@@ -91,7 +93,7 @@
   "recentFiles": "Πρόσφατα αρχεία",
   "exportPanel": {
     "title": "Εξαγωγή",
-    "asImageDesc": "Εξαγωγή του προϋπολογισμού ως έντυπο προσφοράς σε Excel.",
+    "asImageDesc": "Το ολλανδικό έντυπο προσφοράς σε σταθερή διάταξη, για WpCalc και BasCalc. Πάντα στα ολλανδικά.",
     "asHtml": "Ως IFC",
     "asHtmlDesc": "Εξαγωγή σε μορφή IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Πειραματικό — μόνο η βασική δομή",
     "rsxDesc": "CROW GWW — περιορισμένο",
     "exportFailed": "Η εξαγωγή απέτυχε: {{error}}",
-    "wpcalcExportFailed": "Η εξαγωγή WPCalc απέτυχε: {{error}}"
+    "wpcalcExportFailed": "Η εξαγωγή WPCalc απέτυχε: {{error}}",
+    "estimateExcel": "Εξαγωγή προϋπολογισμού (.xlsx)",
+    "estimateExcelDesc": "Ο προϋπολογισμός στη γλώσσα των αναφορών, με τύπους για ποσά και σύνολα.",
+    "fillExcel": "Συμπλήρωση του αρχείου Excel του πελάτη",
+    "fillExcelDesc": "Βάλτε τις τιμές μονάδας αυτού του προϋπολογισμού στο τιμολόγιο που λάβατε (.xlsx). Το υπόλοιπο αρχείο μένει ως έχει."
   }
 }

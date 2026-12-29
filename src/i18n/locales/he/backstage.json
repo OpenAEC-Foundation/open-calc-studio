@@ -82,7 +82,9 @@
     "groupLibraryHint": "נשמרת במחשב הזה, כך שכל אומדן יכול להשתמש בה. לא יוצרת אומדן.",
     "groupOther": "אחר",
     "libraryTableTitle": "מחירון (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "מחירון משלך או של ספק, עם תצוגה מקדימה של העמודות (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "מחירון משלך או של ספק, עם תצוגה מקדימה של העמודות (.xlsx/.csv/.json/.bc3)",
+    "quantities": "עדכון כמויות (Excel / CSV)",
+    "quantitiesDesc": "העברת כמויות חדשות לפי קוד לאומדן הפתוח. תחילה בודקים אותן."
   },
   "cloudPanel": {
     "size": "גודל",
@@ -91,7 +93,7 @@
   "recentFiles": "קבצים אחרונים",
   "exportPanel": {
     "title": "ייצוא",
-    "asImageDesc": "ייצוא האומדן ככתב כמויות מתומחר בפורמט Excel.",
+    "asImageDesc": "כתב הכמויות ההולנדי בפריסה קבועה, עבור WpCalc ו-BasCalc. תמיד בהולנדית.",
     "asHtml": "כ-IFC",
     "asHtmlDesc": "ייצוא לפורמט IFC‎ (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "ניסיוני — מבנה בסיסי בלבד",
     "rsxDesc": "CROW GWW — מוגבל",
     "exportFailed": "הייצוא נכשל: {{error}}",
-    "wpcalcExportFailed": "ייצוא ה-WPCalc נכשל: {{error}}"
+    "wpcalcExportFailed": "ייצוא ה-WPCalc נכשל: {{error}}",
+    "estimateExcel": "ייצוא האומדן (.xlsx)",
+    "estimateExcelDesc": "האומדן בשפת הדוחות, עם נוסחאות לסכומים ולסיכומים.",
+    "fillExcel": "מילוי קובץ ה-Excel של הלקוח",
+    "fillExcelDesc": "הכנסת מחירי היחידה של אומדן זה לכתב הכמויות שהתקבל (.xlsx). שאר הקובץ נשאר כפי שהוא."
   }
 }

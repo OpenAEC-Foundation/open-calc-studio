@@ -24,7 +24,8 @@
       "equipmentPrice": "Máy thi công (giá/đv)",
       "unitPrice": "Đơn giá",
       "total": "Thành tiền"
-    }
+    },
+    "linkFirst": "liên kết trước: {{fields}}"
   },
   "quantityPicker": {
     "title": "Liên kết khối lượng",
@@ -190,5 +191,27 @@
     "skipped": "Số dòng đã thay đổi: {{changed}}. Giữ nguyên vì đã thay đổi trong khi cửa sổ này đang mở: {{skipped}}.",
     "allPrices": "Tất cả giá",
     "wages": "Cả tiền công theo giờ"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Hạng mục không có mã, giữ nguyên: {{number}}",
+    "ownLines": "Một số dòng bên dưới giữ khối lượng riêng",
+    "status": {
+      "duplicate": "Mã xuất hiện nhiều lần",
+      "otherUnit": "Đơn vị khác",
+      "noQuantity": "Không có khối lượng trong tệp",
+      "linked": "Khối lượng lấy từ dòng đo bóc hoặc liên kết",
+      "notInList": "Không có trong tệp",
+      "notInEstimate": "Không có trong dự toán"
+    }
+  },
+  "fillPrices": {
+    "filled": "Đơn giá đã điền: {{number}}",
+    "fileTotal": "Tổng trong tệp",
+    "spread": "Phân bổ phụ phí vào đơn giá",
+    "status": {
+      "noPrice": "Không có đơn giá trong dự toán",
+      "otherQuantity": "Khối lượng khác (tệp / dự toán)",
+      "formulaPrice": "Ô đơn giá chứa công thức; không điền"
+    }
   }
 }

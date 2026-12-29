@@ -18,6 +18,21 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   tegen. Na het importeren zie je welke artikelen geen prijs hebben en welke eenheden
   Calc niet kent. Prijzen bijwerken werkt nu ook bij een lijst zonder valuta, en een
   dubbele artikelcode houdt zijn eigen prijs in een nieuwe lijst.
+- **Eenheden uit Excel en CSV kloppen** (#353): een `u` in een Franse of Spaanse
+  tabel is nu een stuk en geen uur. Franse koppen en eenheden (ml, j, forf.)
+  worden herkend. Een eenheid die Calc niet kent, zoals kWc, blijft staan en komt
+  in de importmeldingen in plaats van stil "st" te worden.
+- **De begroting in Excel, in de rapporttaal** (#354): **Export begroting (.xlsx)**
+  geeft koppen, eenheden en totalen in de rapporttaal, met formules en aparte regels
+  voor totaal zonder btw, btw en totaal met btw. De Nederlandse inschrijfstaat blijft
+  een eigen export. **Excel Export** op Rapportage volgt het gekozen rapport.
+- **Nieuwe hoeveelheden uit Excel of CSV** (#355): **Hoeveelheden bijwerken** zoekt
+  posten op code en laat eerst elke wijziging zien. Dubbele codes, andere eenheden en
+  lege cellen blijven ongemoeid. Eén keer ongedaan maken draait alles terug. Ook als
+  opdracht: `quantity.previewUpdate` en `quantity.applyUpdate`.
+- **Prijzen terug in het Excel-bestand van de opdrachtgever** (#356): Calc vult alleen
+  de eenheidsprijzen in, en bedragen zonder formule. De rest van het bestand blijft
+  zoals het is. Je kiest of de opslagen in de prijzen zitten.
 - **AI vindt opdrachten sneller** (#236): `calc_command_search` geeft de beste
   treffers eerst en begrijpt ook zoekwoorden als "surcharge" en "wage".
   Standaard komen hoogstens 20 opdrachten terug; zonder zoekterm alleen namen.
@@ -141,6 +156,17 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   IFC-hoeveelheid of een cel van een werkblad: de regel toont de bron, klikken
   opent hem, en het getal volgt als de bron verandert. "Koppeling weghalen" laat
   het getal staan.
+- **Meten op een DXF-tekening** (#161, idee en eerste versie van Juan): de nieuwe
+  weergave **DXF-tekeningen** opent een DXF en toont per laag de totale lengte,
+  het oppervlak van gesloten vormen en het aantal blokken. Meten gaat zoals op een
+  PDF: tel stuks, meet een lengte of oppervlakte en koppel de meting aan een post.
+  Je kunt ook een laag, een soort blok of losse vormen kiezen en die selectie als
+  meting bewaren. De tekening en de metingen worden in de begroting bewaard. DWG
+  eerst als DXF opslaan in het CAD-programma.
+- **Rustiger lijnen bij het meten**: een gemeten lengte of oppervlakte heeft geen
+  stippen meer op elk punt, op een PDF en op een DXF.
+- **Tekening verslepen**: een PDF-tekening verschuif je nu door met de muis te slepen,
+  ook tijdens het meten.
 - **BC3-bestand eerst controleren** (#161): bij het importeren van een
   FIEBDC-3-bestand (.bc3) toont de app eerst wat erin staat: aantal hoofdstukken,
   posten, regels en meetregels, de opslagen, de meldingen, en het totaal van het

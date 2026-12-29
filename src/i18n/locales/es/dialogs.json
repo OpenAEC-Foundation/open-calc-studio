@@ -24,7 +24,8 @@
       "equipmentPrice": "Maquinaria (precio/u)",
       "unitPrice": "Precio unitario",
       "total": "Total (importe)"
-    }
+    },
+    "linkFirst": "vincule primero: {{fields}}"
   },
   "quantityPicker": {
     "title": "Vincular medición",
@@ -190,5 +191,27 @@
     "skipped": "Líneas cambiadas: {{changed}}. Sin cambios, porque se modificaron mientras esta ventana estaba abierta: {{skipped}}.",
     "allPrices": "Todos los precios",
     "wages": "También los salarios por hora"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Partidas sin código, no se modifican: {{number}}",
+    "ownLines": "Algunas líneas inferiores conservan su propia cantidad",
+    "status": {
+      "duplicate": "El código aparece más de una vez",
+      "otherUnit": "Otra unidad",
+      "noQuantity": "Sin cantidad en el archivo",
+      "linked": "La cantidad procede de líneas de medición o de un vínculo",
+      "notInList": "No está en el archivo",
+      "notInEstimate": "No está en el presupuesto"
+    }
+  },
+  "fillPrices": {
+    "filled": "Precios rellenados: {{number}}",
+    "fileTotal": "Total en el archivo",
+    "spread": "Repartir los recargos entre los precios unitarios",
+    "status": {
+      "noPrice": "Sin precio en el presupuesto",
+      "otherQuantity": "Otra cantidad (archivo / presupuesto)",
+      "formulaPrice": "La celda del precio contiene una fórmula; no se rellena"
+    }
   }
 }

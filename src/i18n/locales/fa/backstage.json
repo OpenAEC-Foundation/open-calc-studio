@@ -82,7 +82,9 @@
     "groupLibraryHint": "روی این رایانه نگه داشته می‌شود تا هر برآوردی بتواند از آن استفاده کند. برآوردی ایجاد نمی‌کند.",
     "groupOther": "سایر",
     "libraryTableTitle": "فهرست قیمت (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "فهرست قیمت خودتان یا یک تأمین‌کننده، با پیش‌نمایش ستون‌ها (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "فهرست قیمت خودتان یا یک تأمین‌کننده، با پیش‌نمایش ستون‌ها (.xlsx/.csv/.json/.bc3)",
+    "quantities": "به‌روزرسانی مقادیر (Excel / CSV)",
+    "quantitiesDesc": "مقادیر جدید را بر اساس کد به برآورد باز منتقل کنید. ابتدا آن‌ها را بررسی می‌کنید."
   },
   "cloudPanel": {
     "size": "اندازه",
@@ -91,7 +93,7 @@
   "recentFiles": "فایل‌های اخیر",
   "exportPanel": {
     "title": "خروجی",
-    "asImageDesc": "برآورد را به‌صورت فهرست بهای مناقصه در قالب Excel خروجی بگیرید.",
+    "asImageDesc": "فهرست بهای مناقصه هلندی با چیدمان ثابت، برای WpCalc و BasCalc. همیشه به زبان هلندی.",
     "asHtml": "به‌صورت IFC",
     "asHtmlDesc": "خروجی به قالب IFC‎ (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "آزمایشی — فقط ساختار پایه",
     "rsxDesc": "CROW GWW — محدود",
     "exportFailed": "خروجی ناموفق بود: {{error}}",
-    "wpcalcExportFailed": "خروجی WPCalc ناموفق بود: {{error}}"
+    "wpcalcExportFailed": "خروجی WPCalc ناموفق بود: {{error}}",
+    "estimateExcel": "خروجی برآورد (.xlsx)",
+    "estimateExcelDesc": "برآورد به زبان گزارش‌ها، با فرمول برای مبالغ و جمع‌ها.",
+    "fillExcel": "پر کردن فایل Excel کارفرما",
+    "fillExcelDesc": "قیمت‌های واحد این برآورد را در فهرست مقادیر دریافتی (.xlsx) بگذارید. بقیهٔ فایل بدون تغییر می‌ماند."
   }
 }

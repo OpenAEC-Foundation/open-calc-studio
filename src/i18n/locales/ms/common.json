@@ -813,6 +813,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} elemen)",
       "entry_other": "{{file}} · {{label}} ({{count}} elemen)"
     },
+    "dxf": {
+      "add": "Buka DXF",
+      "drawing": "Lukisan DXF",
+      "empty": "Tiada garisan, bentuk atau blok dalam ruang model lukisan ini.",
+      "fit": "Tunjuk seluruh lukisan",
+      "layers": "Lapisan",
+      "result": "Pilihan",
+      "saveAs": "Simpan sebagai ukuran:",
+      "select": "Pilih",
+      "selectBlock": "Pilih semua blok {{block}} pada lapisan ini",
+      "selectLayer": "Pilih semua pada lapisan ini",
+      "showLayer": "Tunjuk lapisan {{layer}}",
+      "skipped": "{{count}} elemen tanpa panjang atau luas (teks, lorekan) ditinggalkan.",
+      "start": "Buka lukisan DXF untuk mengukur panjang, luas dan bilangan, atau mengambil jumlah setiap lapisan.",
+      "title": "Ukuran DXF",
+      "tooComplex": "Lukisan ini terlalu banyak elemen untuk dibuka di sini.",
+      "tooLarge": "Lukisan ini melebihi 20 MB.",
+      "unit": "Dilukis dalam",
+      "unitNeeded": "Pilih unit lukisan ini, biasanya milimeter. Kemudian anda melihat saiznya.",
+      "unitUnknown": "Pilih…",
+      "unreadable": "Fail tidak dapat dibaca sebagai lukisan DXF.",
+      "wrongType": "Pilih fail DXF. Simpan fail DWG sebagai DXF dalam program CAD anda dahulu."
+    },
     "pdf": {
       "shape": {
         "polygon": "Poligon (klik setiap bucu)",
@@ -1204,7 +1227,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} unit tanpa padanan dikekalkan tanpa perubahan: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} unit tanpa padanan dikekalkan tanpa perubahan: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} unit tanpa padanan dikekalkan tanpa perubahan: {{examples}}.",
+        "uReadAsHours": "Unit \"u\" dibaca sebagai jam. Jika dalam fail ini maksudnya keping, tukar unit baris tersebut.",
+        "uReadAsPieces": "Unit \"u\" dibaca sebagai keping. Jika dalam fail ini maksudnya jam, tukar unit baris tersebut."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Tiada elemen <ARTICLE>/<PRODUCT> ditemui. Adakah ini katalog BMEcat/DICO?",
@@ -1392,6 +1417,7 @@
       "execution": "Pelaksanaan",
       "model": "3D & kuantiti",
       "pdf": "PDF & ukuran",
+      "cad": "Lukisan DXF",
       "sheets": "Hamparan",
       "ifc": "Data IFC",
       "quotation": "Sebut harga",

@@ -813,6 +813,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} elem)",
       "entry_other": "{{file}} · {{label}} ({{count}} elem)"
     },
+    "dxf": {
+      "add": "DXF megnyitása",
+      "drawing": "DXF-rajz",
+      "empty": "A rajz modellterében nincsenek vonalak, alakzatok vagy blokkok.",
+      "fit": "Teljes rajz",
+      "layers": "Rétegek",
+      "result": "Kijelölés",
+      "saveAs": "Mentés mérésként:",
+      "select": "Kijelölés",
+      "selectBlock": "Minden {{block}} blokk kijelölése ezen a rétegen",
+      "selectLayer": "Minden kijelölése ezen a rétegen",
+      "showLayer": "{{layer}} réteg megjelenítése",
+      "skipped": "{{count}} hossz vagy terület nélküli elem (szöveg, sraffozás) kimaradt.",
+      "start": "Nyisson meg egy DXF-rajzot hosszak, területek és darabszámok méréséhez, vagy rétegenkénti összegekhez.",
+      "title": "DXF-mérések",
+      "tooComplex": "A rajzban túl sok elem van ahhoz, hogy itt megnyíljon.",
+      "tooLarge": "A rajz nagyobb 20 MB-nál.",
+      "unit": "Rajzolás egysége",
+      "unitNeeded": "Válassza ki, milyen egységben készült a rajz, általában milliméterben. Ezután látja a méretét.",
+      "unitUnknown": "Válasszon…",
+      "unreadable": "A fájl nem olvasható DXF-rajzként.",
+      "wrongType": "Válasszon DXF-fájlt. A DWG-fájlokat előbb mentse DXF-ként a CAD-programban."
+    },
     "pdf": {
       "shape": {
         "polygon": "Sokszög (kattintson minden sarokra)",
@@ -1204,7 +1227,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} megfelelő nélküli egység változatlanul átvéve: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} megfelelő nélküli egység változatlanul átvéve: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} megfelelő nélküli egység változatlanul átvéve: {{examples}}.",
+        "uReadAsHours": "Az „u” egységet óraként olvastuk be. Ha ebben a fájlban darabot jelent, módosítsa ezeknek a soroknak az egységét.",
+        "uReadAsPieces": "Az „u” egységet darabként olvastuk be. Ha ebben a fájlban órát jelent, módosítsa ezeknek a soroknak az egységét."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Nem található <ARTICLE>/<PRODUCT> elem. Ez biztosan BMEcat/DICO katalógus?",
@@ -1392,6 +1417,7 @@
       "execution": "Kivitelezés",
       "model": "3D és mennyiségek",
       "pdf": "PDF és mérések",
+      "cad": "DXF-rajzok",
       "sheets": "Táblázatok",
       "ifc": "IFC-adatok",
       "quotation": "Árajánlat",

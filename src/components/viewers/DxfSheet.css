@@ -1,0 +1,63 @@
+/* The page of a DXF drawing (#161). It lies on the same white paper as a PDF page. */
+.dxf-sheet { display: block; }
+/* Room on all sides, so the drawing can be put anywhere. */
+.dxf-surface { container-type: size; padding: 0; scrollbar-width: none; scrollbar-gutter: auto; }
+.dxf-surface::-webkit-scrollbar { display: none; }
+.pdf-ws-stage:has(.dxf-surface) .pdf-ws-hint { position: absolute; z-index: 2; inset-inline: 0; inset-block-end: 0; } /* comes and goes without moving the drawing */
+.dxf-room { width: max-content; padding: 90cqh 90cqw; touch-action: none; cursor: grab; }
+.dxf-room:active { cursor: grabbing; }
+.dxf-room--measuring, .dxf-room--measuring:active { cursor: crosshair; }
+.dxf-sheet > * { pointer-events: none; }
+.dxf-sheet-line { fill: none; stroke: #333; stroke-width: 1px; }
+.dxf-sheet-dot { fill: none; stroke: #333; stroke-width: 4px; stroke-linecap: round; }
+.dxf-sheet-selected { fill: none; stroke: #b45309; stroke-width: 3px; stroke-linecap: round; }
+.dxf-sheet-whole { fill: none; stroke: currentColor; stroke-width: 2px; stroke-linecap: round; }
+.dxf-sheet-whole--area { fill: #3498db33; }
+.dxf-sheet-measured { fill: none; stroke: currentColor; stroke-width: 2px; stroke-linejoin: round; }
+.dxf-sheet-measured polygon { fill: #3498db33; }
+.dxf-sheet-measured circle { fill: currentColor; stroke: none; }
+.dxf-sheet-mark circle { fill: #ffffffd9; stroke: currentColor; stroke-width: 1px; }
+.dxf-sheet-mark text { fill: currentColor; font-family: sans-serif; font-weight: 600; text-anchor: middle; dominant-baseline: central; user-select: none; }
+
+.dxf-unit { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--theme-text-secondary); }
+.dxf-unit select {
+  height: 28px; padding: 0 6px; border: 1px solid var(--theme-border); border-radius: 4px;
+  background: var(--theme-surface); color: var(--theme-text); font: inherit;
+}
+.dxf-size { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dxf-unit select.dxf-unit-missing { border-color: #b45309; }
+
+/* Layers, under the measurements in the list on the right. */
+.pdf-ws-list--layers { width: 340px; }
+.pdf-ws-list--layers .pdf-ws-rows { flex: 0 1 auto; max-height: 45%; }
+.dxf-layers { flex: 1; min-height: 0; overflow: auto; border-top: 1px solid var(--theme-border); }
+.dxf-layers table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.dxf-layers thead th {
+  position: sticky; top: 0; z-index: 1; padding: 8px 6px; background: var(--theme-surface);
+  box-shadow: inset 0 -1px var(--theme-border); color: var(--theme-text-secondary); font-weight: 400; text-align: end;
+}
+.dxf-layers thead th:first-child { padding-inline-start: 10px; color: var(--theme-text); font-weight: 600; text-align: start; }
+.dxf-layers td { padding: 0 6px; height: 26px; text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dxf-layers td:first-child { padding-inline: 10px 0; text-align: start; }
+.dxf-layers td:last-child, .dxf-layers thead th:last-child { padding-inline-end: 12px; }
+.dxf-layers input { display: block; margin: 0; }
+.dxf-layers tbody th { padding: 0; font-weight: 400; text-align: start; }
+.dxf-layers tbody button {
+  display: block; width: 100%; min-height: 26px; padding: 4px 6px; border: 0; background: none; color: inherit; font: inherit;
+  text-align: start; cursor: pointer; overflow-wrap: anywhere; /* a long name goes on below, never cut off */
+}
+.dxf-layers tbody button:disabled { cursor: default; }
+.dxf-layers tbody button[aria-pressed="true"] { font-weight: 600; }
+.dxf-layers tbody tr:hover, .dxf-layers tbody tr:has([aria-pressed="true"]) { background: var(--theme-hover); }
+.dxf-layers .dxf-layer-block { color: var(--theme-text-secondary); }
+.dxf-layers .dxf-layer-block button { padding-inline-start: 18px; }
+.dxf-layer--hidden { color: var(--theme-text-faint); }
+
+/* What was left out of a drawing: information, not an error. */
+.dxf-notice { border-color: var(--theme-border); background: var(--theme-surface); color: var(--theme-text); }
+
+@container pdf-ws (max-width: 700px) {
+  .pdf-ws-list--layers { width: auto; max-height: 260px; }
+  .pdf-ws-hint--selection { flex-wrap: wrap; }
+  .pdf-ws-hint--selection .pdf-ws-hint-actions { flex-wrap: wrap; }
+}

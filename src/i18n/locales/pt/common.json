@@ -813,6 +813,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} elemento)",
       "entry_other": "{{file}} · {{label}} ({{count}} elementos)"
     },
+    "dxf": {
+      "add": "Abrir DXF",
+      "drawing": "Desenho DXF",
+      "empty": "Não foram encontradas linhas, formas ou blocos no espaço modelo deste desenho.",
+      "fit": "Mostrar desenho inteiro",
+      "layers": "Camadas",
+      "result": "Seleção",
+      "saveAs": "Guardar como medição:",
+      "select": "Selecionar",
+      "selectBlock": "Selecionar todos os blocos {{block}} nesta camada",
+      "selectLayer": "Selecionar tudo nesta camada",
+      "showLayer": "Mostrar camada {{layer}}",
+      "skipped": "{{count}} elementos sem comprimento ou área (textos, tramas) foram omitidos.",
+      "start": "Abra um desenho DXF para medir comprimentos, áreas e contagens, ou obter totais por camada.",
+      "title": "Medições em DXF",
+      "tooComplex": "Este desenho tem demasiados elementos para abrir aqui.",
+      "tooLarge": "Este desenho tem mais de 20 MB.",
+      "unit": "Desenhado em",
+      "unitNeeded": "Escolha em que unidade foi desenhado, normalmente milímetros. Depois vê o tamanho.",
+      "unitUnknown": "Escolher…",
+      "unreadable": "Não foi possível ler este ficheiro como desenho DXF.",
+      "wrongType": "Escolha um ficheiro DXF. Guarde primeiro os DWG como DXF no seu programa CAD."
+    },
     "pdf": {
       "shape": {
         "polygon": "Polígono (clique em cada canto)",
@@ -1204,7 +1227,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} unidade sem equivalente foi mantida inalterada: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} unidades sem equivalente foram mantidas inalteradas: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} unidades sem equivalente foram mantidas inalteradas: {{examples}}.",
+        "uReadAsHours": "A unidade «u» foi lida como horas. Se neste ficheiro significar unidades, altere a unidade dessas linhas.",
+        "uReadAsPieces": "A unidade «u» foi lida como unidades. Se neste ficheiro significar horas, altere a unidade dessas linhas."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Nenhum elemento <ARTICLE>/<PRODUCT> encontrado. Trata-se de um catálogo BMEcat/DICO?",
@@ -1392,6 +1417,7 @@
       "execution": "Execução",
       "model": "3D e quantidades",
       "pdf": "PDF e medições",
+      "cad": "Desenhos DXF",
       "sheets": "Folhas de cálculo",
       "ifc": "Dados IFC",
       "quotation": "Proposta",

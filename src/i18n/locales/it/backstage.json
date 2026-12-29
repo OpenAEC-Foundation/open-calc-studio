@@ -82,7 +82,9 @@
     "groupLibraryHint": "Conservata su questo computer, così ogni computo può usarla. Non crea un computo.",
     "groupOther": "Altro",
     "libraryTableTitle": "Listino prezzi (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Listino prezzi tuo o di un fornitore, con anteprima delle colonne (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Listino prezzi tuo o di un fornitore, con anteprima delle colonne (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Aggiorna quantità (Excel / CSV)",
+    "quantitiesDesc": "Riprendere nuove quantità per codice nel preventivo aperto. Prima le controlla."
   },
   "cloudPanel": {
     "size": "Dimensione",
@@ -91,7 +93,7 @@
   "recentFiles": "File recenti",
   "exportPanel": {
     "title": "Esporta",
-    "asImageDesc": "Esporta il computo come lista delle categorie in formato Excel.",
+    "asImageDesc": "L'elenco di gara olandese nel suo formato fisso, per WpCalc e BasCalc. Sempre in olandese.",
     "asHtml": "Come IFC",
     "asHtmlDesc": "Esporta in formato IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Sperimentale — solo struttura di base",
     "rsxDesc": "CROW GWW — limitato",
     "exportFailed": "Esportazione non riuscita: {{error}}",
-    "wpcalcExportFailed": "Esportazione WPCalc non riuscita: {{error}}"
+    "wpcalcExportFailed": "Esportazione WPCalc non riuscita: {{error}}",
+    "estimateExcel": "Esporta computo (.xlsx)",
+    "estimateExcelDesc": "Il computo nella lingua dei report, con formule per importi e totali.",
+    "fillExcel": "Compila il file Excel del committente",
+    "fillExcelDesc": "Inserire i prezzi unitari di questo preventivo nel computo ricevuto (.xlsx). Il resto del file rimane invariato."
   }
 }

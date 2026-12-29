@@ -82,7 +82,9 @@
     "groupLibraryHint": "Huhifadhiwa kwenye kompyuta hii ili kila makadirio yaweze kuitumia. Haiundi makadirio.",
     "groupOther": "Nyingine",
     "libraryTableTitle": "Orodha ya bei (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Orodha yako ya bei au ya msambazaji, pamoja na onyesho la safu wima (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Orodha yako ya bei au ya msambazaji, pamoja na onyesho la safu wima (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Sasisha viasi (Excel / CSV)",
+    "quantitiesDesc": "Chukua viasi vipya kwa msimbo kwenye makadirio yaliyofunguliwa. Unavikagua kwanza."
   },
   "cloudPanel": {
     "size": "Ukubwa",
@@ -91,7 +93,7 @@
   "recentFiles": "Faili za hivi karibuni",
   "exportPanel": {
     "title": "Hamisha",
-    "asImageDesc": "Hamisha makadirio kama jedwali la zabuni la Excel.",
+    "asImageDesc": "Jedwali la zabuni la Kiholanzi katika mpangilio usiobadilika, kwa WpCalc na BasCalc. Daima kwa Kiholanzi.",
     "asHtml": "Kama IFC",
     "asHtmlDesc": "Hamisha katika umbizo la IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "La majaribio — muundo wa msingi pekee",
     "rsxDesc": "CROW miundombinu — kwa kiwango kidogo",
     "exportFailed": "Uhamishaji umeshindikana: {{error}}",
-    "wpcalcExportFailed": "Uhamishaji wa WPCalc umeshindikana: {{error}}"
+    "wpcalcExportFailed": "Uhamishaji wa WPCalc umeshindikana: {{error}}",
+    "estimateExcel": "Hamisha makadirio (.xlsx)",
+    "estimateExcelDesc": "Makadirio katika lugha ya ripoti, yenye fomula za kiasi na jumla.",
+    "fillExcel": "Jaza faili ya Excel ya mteja",
+    "fillExcelDesc": "Weka bei za kipimo za makadirio haya kwenye orodha ya viasi uliyopokea (.xlsx). Sehemu nyingine ya faili inabaki ilivyo."
   }
 }

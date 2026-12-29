@@ -82,7 +82,9 @@
     "groupLibraryHint": "このコンピューターに保存され、どの積算からも使えます。積算は作成しません。",
     "groupOther": "その他",
     "libraryTableTitle": "価格表（Excel / CSV / JSON / BC3）",
-    "libraryTableDesc": "自社または仕入先の価格表、列プレビュー付き（.xlsx/.csv/.json/.bc3）"
+    "libraryTableDesc": "自社または仕入先の価格表、列プレビュー付き（.xlsx/.csv/.json/.bc3）",
+    "quantities": "数量を更新 (Excel / CSV)",
+    "quantitiesDesc": "新しい数量をコードで照合して開いている見積に取り込みます。先に内容を確認できます。"
   },
   "cloudPanel": {
     "size": "サイズ",
@@ -91,7 +93,7 @@
   "recentFiles": "最近使ったファイル",
   "exportPanel": {
     "title": "エクスポート",
-    "asImageDesc": "積算を Excel 形式の入札内訳書として書き出します。",
+    "asImageDesc": "WpCalc と BasCalc 用の、レイアウト固定のオランダ式入札内訳書。常にオランダ語です。",
     "asHtml": "IFC として",
     "asHtmlDesc": "IFC 形式（IfcCostSchedule）で書き出します。",
     "asWpCalc": "WPCalc（.calc）",
@@ -102,6 +104,10 @@
     "tradDesc": "試験的 — 基本構造のみ",
     "rsxDesc": "CROW GWW — 機能は限定的",
     "exportFailed": "エクスポートに失敗しました：{{error}}",
-    "wpcalcExportFailed": "WPCalc の書き出しに失敗しました：{{error}}"
+    "wpcalcExportFailed": "WPCalc の書き出しに失敗しました：{{error}}",
+    "estimateExcel": "積算を書き出す（.xlsx）",
+    "estimateExcelDesc": "レポートの言語での積算。金額と合計は数式です。",
+    "fillExcel": "発注者のExcelファイルに記入",
+    "fillExcelDesc": "この見積の単価を受け取った数量書 (.xlsx) に記入します。ファイルのほかの部分は変わりません。"
   }
 }

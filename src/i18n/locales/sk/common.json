@@ -815,6 +815,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} prvok)",
       "entry_other": "{{file}} · {{label}} ({{count}} prvkov)"
     },
+    "dxf": {
+      "add": "Otvoriť DXF",
+      "drawing": "Výkres DXF",
+      "empty": "V modelovom priestore výkresu sa nenašli čiary, tvary ani bloky.",
+      "fit": "Zobraziť celý výkres",
+      "layers": "Vrstvy",
+      "result": "Výber",
+      "saveAs": "Uložiť ako meranie:",
+      "select": "Vybrať",
+      "selectBlock": "Vybrať všetky bloky {{block}} v tejto vrstve",
+      "selectLayer": "Vybrať všetko v tejto vrstve",
+      "showLayer": "Zobraziť vrstvu {{layer}}",
+      "skipped": "Vynechaných {{count}} prvkov bez dĺžky či plochy (napr. texty a šrafy).",
+      "start": "Otvorte výkres DXF a merajte dĺžky, plochy a počty, alebo prevezmite súčty po vrstvách.",
+      "title": "Merania DXF",
+      "tooComplex": "Výkres má príliš veľa prvkov na otvorenie tu.",
+      "tooLarge": "Výkres je väčší ako 20 MB.",
+      "unit": "Nakreslené v",
+      "unitNeeded": "Vyberte jednotku, v ktorej je výkres nakreslený, zvyčajne milimetre. Potom uvidíte jeho veľkosť.",
+      "unitUnknown": "Zvoliť…",
+      "unreadable": "Súbor sa nepodarilo prečítať ako výkres DXF.",
+      "wrongType": "Zvoľte súbor DXF. Súbory DWG najprv uložte ako DXF v programe CAD."
+    },
     "pdf": {
       "shape": {
         "polygon": "Mnohouholník (kliknite na každý roh)",
@@ -1208,7 +1231,9 @@
         "unknownUnitsKept_one": "{{count}} jednotka bez náprotivku bola ponechaná bez zmeny: {{examples}}.",
         "unknownUnitsKept_other": "{{count}} jednotiek bez náprotivku bolo ponechaných bez zmeny: {{examples}}.",
         "unknownUnitsKept_few": "{{count}} jednotky bez náprotivku boli ponechané bez zmeny: {{examples}}.",
-        "unknownUnitsKept_many": "{{count}} jednotiek bez náprotivku bolo ponechaných bez zmeny: {{examples}}."
+        "unknownUnitsKept_many": "{{count}} jednotiek bez náprotivku bolo ponechaných bez zmeny: {{examples}}.",
+        "uReadAsHours": "Jednotka „u“ bola načítaná ako hodiny. Ak v tomto súbore znamená kusy, zmeňte jednotku týchto riadkov.",
+        "uReadAsPieces": "Jednotka „u“ bola načítaná ako kusy. Ak v tomto súbore znamená hodiny, zmeňte jednotku týchto riadkov."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Nenašli sa žiadne prvky <ARTICLE>/<PRODUCT>. Ide o katalóg BMEcat/DICO?",
@@ -1396,6 +1421,7 @@
       "execution": "Realizácia",
       "model": "3D a množstvá",
       "pdf": "PDF a merania",
+      "cad": "Výkresy DXF",
       "sheets": "Tabuľky",
       "ifc": "Údaje IFC",
       "quotation": "Ponuka",

@@ -13,11 +13,18 @@ export interface SavedPdfMeasurement {
   annotationId?: string;
   originalAnnotation?: unknown;
   sourceVerified?: boolean;
+  /** DXF only (#161): the shapes of the drawing this measures as a whole. It then has no points of its own. */
+  shapeIds?: string[];
 }
+/** The part of a DXF drawing its page shows, in drawing units with y up (#161). */
+export interface DxfFrame { left: number; top: number; width: number; height: number }
+/** A drawing: a PDF, or a DXF when it has `dxf`. */
 export interface PdfSource {
   id: string;
   fileName: string;
   dataBase64: string;
+  /** Set for a DXF. Stored, because the points of its measurements lie on this page. */
+  dxf?: DxfFrame;
   pageScales: Record<string, number>;
   measurements: SavedPdfMeasurement[];
   revision?: { label: string; previousSourceId?: string; importedAt: string };

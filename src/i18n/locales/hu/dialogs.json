@@ -24,7 +24,8 @@
       "equipmentPrice": "Gépek (ár/egység)",
       "unitPrice": "Egységár",
       "total": "Összesen (összeg)"
-    }
+    },
+    "linkFirst": "először kapcsolja össze: {{fields}}"
   },
   "quantityPicker": {
     "title": "Mennyiség összekapcsolása",
@@ -190,5 +191,27 @@
     "skipped": "Módosított sorok: {{changed}}. Változatlanul maradtak, mert módosultak, amíg ez az ablak nyitva volt: {{skipped}}.",
     "allPrices": "Minden ár",
     "wages": "Az órabérek is"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Kód nélküli tételek, változatlanok maradnak: {{number}}",
+    "ownLines": "Néhány alatta lévő sor megtartja a saját mennyiségét",
+    "status": {
+      "duplicate": "A kód többször szerepel",
+      "otherUnit": "Más egység",
+      "noQuantity": "Nincs mennyiség a fájlban",
+      "linked": "A mennyiség mérési sorokból vagy hivatkozásból származik",
+      "notInList": "Nincs a fájlban",
+      "notInEstimate": "Nincs a költségvetésben"
+    }
+  },
+  "fillPrices": {
+    "filled": "Kitöltött árak: {{number}}",
+    "fileTotal": "Összesen a fájlban",
+    "spread": "Felárak elosztása az egységárakra",
+    "status": {
+      "noPrice": "Nincs ár a költségvetésben",
+      "otherQuantity": "Más mennyiség (fájl / költségvetés)",
+      "formulaPrice": "Az árcella képletet tartalmaz; nincs kitöltve"
+    }
   }
 }

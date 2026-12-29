@@ -813,6 +813,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} elemento)",
       "entry_other": "{{file}} · {{label}} ({{count}} elementi)"
     },
+    "dxf": {
+      "add": "Apri DXF",
+      "drawing": "Disegno DXF",
+      "empty": "Nello spazio modello di questo disegno non ci sono linee, forme o blocchi.",
+      "fit": "Mostra tutto il disegno",
+      "layers": "Layer",
+      "result": "Selezione",
+      "saveAs": "Salva come misurazione:",
+      "select": "Seleziona",
+      "selectBlock": "Seleziona tutti i blocchi {{block}} su questo layer",
+      "selectLayer": "Seleziona tutto su questo layer",
+      "showLayer": "Mostra layer {{layer}}",
+      "skipped": "{{count}} elementi senza lunghezza o area (testi, retini) sono stati esclusi.",
+      "start": "Apri un disegno DXF per misurare lunghezze, aree e numeri, o riprendere i totali per layer.",
+      "title": "Misurazioni DXF",
+      "tooComplex": "Questo disegno ha troppi elementi per essere aperto qui.",
+      "tooLarge": "Questo disegno supera i 20 MB.",
+      "unit": "Disegnato in",
+      "unitNeeded": "Scegliete in quale unità è disegnato, di solito millimetri. Poi ne vedete la dimensione.",
+      "unitUnknown": "Scegli…",
+      "unreadable": "Impossibile leggere questo file come disegno DXF.",
+      "wrongType": "Scegli un file DXF. Salva prima i file DWG come DXF nel tuo programma CAD."
+    },
     "pdf": {
       "shape": {
         "polygon": "Poligono (clic su ogni angolo)",
@@ -1204,7 +1227,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} unità senza equivalente è stata mantenuta invariata: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} unità senza equivalente sono state mantenute invariate: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} unità senza equivalente sono state mantenute invariate: {{examples}}.",
+        "uReadAsHours": "L’unità «u» è stata letta come ore. Se in questo file indica pezzi, cambia l’unità di quelle righe.",
+        "uReadAsPieces": "L’unità «u» è stata letta come pezzi. Se in questo file indica ore, cambia l’unità di quelle righe."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Nessun elemento <ARTICLE>/<PRODUCT> trovato. È un catalogo BMEcat/DICO?",
@@ -1392,6 +1417,7 @@
       "execution": "Esecuzione",
       "model": "3D e quantità",
       "pdf": "PDF e misurazioni",
+      "cad": "Disegni DXF",
       "sheets": "Fogli di calcolo",
       "ifc": "Dati IFC",
       "quotation": "Offerta",

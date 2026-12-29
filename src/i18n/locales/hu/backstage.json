@@ -82,7 +82,9 @@
     "groupLibraryHint": "Ezen a számítógépen tárolódik, így minden költségvetés használhatja. Nem hoz létre költségvetést.",
     "groupOther": "Egyéb",
     "libraryTableTitle": "Árlista (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Saját vagy beszállítói árlista, oszlopelőnézettel (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Saját vagy beszállítói árlista, oszlopelőnézettel (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Mennyiségek frissítése (Excel / CSV)",
+    "quantitiesDesc": "Új mennyiségek átvétele kód szerint a megnyitott költségvetésbe. Előbb ellenőrzi őket."
   },
   "cloudPanel": {
     "size": "Méret",
@@ -91,7 +93,7 @@
   "recentFiles": "Legutóbbi fájlok",
   "exportPanel": {
     "title": "Exportálás",
-    "asImageDesc": "A költségvetés exportálása ajánlati költségvetésként, Excel-fájlba.",
+    "asImageDesc": "A holland ajánlati költségvetés kötött elrendezésben, a WpCalc és a BasCalc számára. Mindig holland nyelven.",
     "asHtml": "IFC-ként",
     "asHtmlDesc": "Exportálás IFC formátumba (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Kísérleti — csak az alapszerkezet",
     "rsxDesc": "CROW GWW — korlátozott",
     "exportFailed": "Az exportálás sikertelen: {{error}}",
-    "wpcalcExportFailed": "A WPCalc exportálás sikertelen: {{error}}"
+    "wpcalcExportFailed": "A WPCalc exportálás sikertelen: {{error}}",
+    "estimateExcel": "Költségvetés exportálása (.xlsx)",
+    "estimateExcelDesc": "A költségvetés a jelentések nyelvén, képletekkel az összegekhez és végösszegekhez.",
+    "fillExcel": "Az ügyfél Excel-fájljának kitöltése",
+    "fillExcelDesc": "A költségvetés egységárainak beírása a kapott tételes kiírásba (.xlsx). A fájl többi része változatlan marad."
   }
 }

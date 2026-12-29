@@ -82,7 +82,9 @@
     "groupLibraryHint": "تُحفظ على هذا الكمبيوتر ليستخدمها كل تقدير. لا تُنشئ تقديرًا.",
     "groupOther": "أخرى",
     "libraryTableTitle": "قائمة أسعار (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "قائمة أسعارك أو قائمة أسعار مورّد، مع معاينة للأعمدة (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "قائمة أسعارك أو قائمة أسعار مورّد، مع معاينة للأعمدة (.xlsx/.csv/.json/.bc3)",
+    "quantities": "تحديث الكميات (Excel / CSV)",
+    "quantitiesDesc": "نقل الكميات الجديدة حسب الرمز إلى التقدير المفتوح. تراجعها أولاً."
   },
   "cloudPanel": {
     "size": "الحجم",
@@ -91,7 +93,7 @@
   "recentFiles": "الملفات الأخيرة",
   "exportPanel": {
     "title": "تصدير",
-    "asImageDesc": "تصدير التقدير كجدول كميات مسعّر بصيغة Excel.",
+    "asImageDesc": "جدول المناقصة الهولندي بتخطيطه الثابت، لبرنامجي WpCalc وBasCalc. دائمًا بالهولندية.",
     "asHtml": "بصيغة IFC",
     "asHtmlDesc": "التصدير إلى صيغة IFC‎ (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "تجريبي — الهيكل الأساسي فقط",
     "rsxDesc": "CROW GWW — محدود",
     "exportFailed": "فشل التصدير: {{error}}",
-    "wpcalcExportFailed": "فشل تصدير WPCalc: {{error}}"
+    "wpcalcExportFailed": "فشل تصدير WPCalc: {{error}}",
+    "estimateExcel": "تصدير التقدير (.xlsx)",
+    "estimateExcelDesc": "التقدير بلغة التقارير، مع صيغ للمبالغ والمجاميع.",
+    "fillExcel": "تعبئة ملف Excel الخاص بالعميل",
+    "fillExcelDesc": "وضع أسعار الوحدات من هذا التقدير في جدول الكميات المستلم (.xlsx). يبقى باقي الملف كما هو."
   }
 }

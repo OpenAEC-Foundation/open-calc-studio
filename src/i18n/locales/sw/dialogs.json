@@ -24,7 +24,8 @@
       "equipmentPrice": "Mitambo (bei/kipimo)",
       "unitPrice": "Bei ya kipimo",
       "total": "Jumla (kiasi cha pesa)"
-    }
+    },
+    "linkFirst": "unganisha kwanza: {{fields}}"
   },
   "quantityPicker": {
     "title": "Unganisha kiasi",
@@ -190,5 +191,27 @@
     "skipped": "Mistari iliyobadilishwa: {{changed}}. Iliyoachwa kama ilivyokuwa, kwa sababu ilibadilika dirisha hili likiwa wazi: {{skipped}}.",
     "allPrices": "Bei zote",
     "wages": "Pia mishahara ya saa"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Vipengee bila msimbo, haviguswi: {{number}}",
+    "ownLines": "Baadhi ya mistari iliyo chini inabaki na kiasi chake",
+    "status": {
+      "duplicate": "Msimbo umejirudia",
+      "otherUnit": "Kipimo kingine",
+      "noQuantity": "Hakuna kiasi kwenye faili",
+      "linked": "Kiasi kinatoka kwenye mistari ya vipimo au kiungo",
+      "notInList": "Hakipo kwenye faili",
+      "notInEstimate": "Hakipo kwenye makadirio"
+    }
+  },
+  "fillPrices": {
+    "filled": "Bei zilizojazwa: {{number}}",
+    "fileTotal": "Jumla kwenye faili",
+    "spread": "Gawanya nyongeza kwenye bei za kipimo",
+    "status": {
+      "noPrice": "Hakuna bei kwenye makadirio",
+      "otherQuantity": "Kiasi kingine (faili / makadirio)",
+      "formulaPrice": "Kisanduku cha bei kina fomula; hakijajazwa"
+    }
   }
 }

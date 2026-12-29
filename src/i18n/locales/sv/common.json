@@ -813,6 +813,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} element)",
       "entry_other": "{{file}} · {{label}} ({{count}} element)"
     },
+    "dxf": {
+      "add": "Öppna DXF",
+      "drawing": "DXF-ritning",
+      "empty": "Inga linjer, former eller block hittades i ritningens modellrymd.",
+      "fit": "Visa hela ritningen",
+      "layers": "Lager",
+      "result": "Urval",
+      "saveAs": "Spara som mätning:",
+      "select": "Välj",
+      "selectBlock": "Välj alla block {{block}} på detta lager",
+      "selectLayer": "Välj allt på detta lager",
+      "showLayer": "Visa lager {{layer}}",
+      "skipped": "{{count}} element utan längd eller area (t.ex. text och skraffering) utelämnades.",
+      "start": "Öppna en DXF-ritning för att mäta längder, areor och antal, eller hämta summor per lager.",
+      "title": "DXF-mätningar",
+      "tooComplex": "Ritningen har för många element för att öppnas här.",
+      "tooLarge": "Ritningen är större än 20 MB.",
+      "unit": "Ritad i",
+      "unitNeeded": "Välj vilken enhet den är ritad i, oftast millimeter. Då ser du storleken.",
+      "unitUnknown": "Välj…",
+      "unreadable": "Filen kunde inte läsas som DXF-ritning.",
+      "wrongType": "Välj en DXF-fil. Spara först DWG-filer som DXF i ditt CAD-program."
+    },
     "pdf": {
       "shape": {
         "polygon": "Polygon (klicka varje hörn)",
@@ -1204,7 +1227,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} enhet utan motsvarighet har behållits oförändrad: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} enheter utan motsvarighet har behållits oförändrade: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} enheter utan motsvarighet har behållits oförändrade: {{examples}}.",
+        "uReadAsHours": "Enheten ”u” lästes som timmar. Betyder den styck i den här filen, ändra enheten på de raderna.",
+        "uReadAsPieces": "Enheten ”u” lästes som styck. Betyder den timmar i den här filen, ändra enheten på de raderna."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Inga <ARTICLE>/<PRODUCT>-element hittades. Är det här en BMEcat/DICO-katalog?",
@@ -1392,6 +1417,7 @@
       "execution": "Utförande",
       "model": "3D och mängder",
       "pdf": "PDF och mätningar",
+      "cad": "DXF-ritningar",
       "sheets": "Kalkylblad",
       "ifc": "IFC-data",
       "quotation": "Offert",

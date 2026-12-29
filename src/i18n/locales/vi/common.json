@@ -813,6 +813,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} phần tử)",
       "entry_other": "{{file}} · {{label}} ({{count}} phần tử)"
     },
+    "dxf": {
+      "add": "Mở DXF",
+      "drawing": "Bản vẽ DXF",
+      "empty": "Không tìm thấy đường, hình hay khối nào trong không gian mô hình của bản vẽ.",
+      "fit": "Hiện toàn bộ bản vẽ",
+      "layers": "Lớp",
+      "result": "Lựa chọn",
+      "saveAs": "Lưu thành phép đo:",
+      "select": "Chọn",
+      "selectBlock": "Chọn tất cả khối {{block}} trên lớp này",
+      "selectLayer": "Chọn mọi thứ trên lớp này",
+      "showLayer": "Hiện lớp {{layer}}",
+      "skipped": "Đã bỏ qua {{count}} phần tử không có chiều dài hoặc diện tích (chữ, mẫu tô).",
+      "start": "Mở bản vẽ DXF để đo chiều dài, diện tích và số lượng, hoặc lấy tổng theo lớp.",
+      "title": "Phép đo DXF",
+      "tooComplex": "Bản vẽ có quá nhiều phần tử để mở ở đây.",
+      "tooLarge": "Bản vẽ lớn hơn 20 MB.",
+      "unit": "Được vẽ theo",
+      "unitNeeded": "Chọn đơn vị dùng để vẽ, thường là milimét. Sau đó bạn sẽ thấy kích thước.",
+      "unitUnknown": "Chọn…",
+      "unreadable": "Không đọc được tệp dưới dạng bản vẽ DXF.",
+      "wrongType": "Chọn tệp DXF. Hãy lưu tệp DWG thành DXF trong phần mềm CAD trước."
+    },
     "pdf": {
       "shape": {
         "polygon": "Đa giác (nhấp từng góc)",
@@ -1204,7 +1227,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} đơn vị không có đơn vị tương ứng được giữ nguyên: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} đơn vị không có đơn vị tương ứng được giữ nguyên: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} đơn vị không có đơn vị tương ứng được giữ nguyên: {{examples}}.",
+        "uReadAsHours": "Đơn vị \"u\" được đọc là giờ. Nếu trong tệp này nó nghĩa là cái, hãy đổi đơn vị của các dòng đó.",
+        "uReadAsPieces": "Đơn vị \"u\" được đọc là cái. Nếu trong tệp này nó nghĩa là giờ, hãy đổi đơn vị của các dòng đó."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Không tìm thấy phần tử <ARTICLE>/<PRODUCT> nào. Đây có phải danh mục BMEcat/DICO không?",
@@ -1392,6 +1417,7 @@
       "execution": "Thi công",
       "model": "3D & khối lượng",
       "pdf": "PDF & phép đo",
+      "cad": "Bản vẽ DXF",
       "sheets": "Trang tính",
       "ifc": "Dữ liệu IFC",
       "quotation": "Báo giá",

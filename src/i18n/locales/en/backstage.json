@@ -82,7 +82,9 @@
     "groupLibraryHint": "Kept on this computer, so every estimate can use it. Does not create an estimate.",
     "groupOther": "Other",
     "libraryTableTitle": "Price list (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Your own or a supplier's price list, with a column preview (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Your own or a supplier's price list, with a column preview (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Update quantities (Excel / CSV)",
+    "quantitiesDesc": "Take over new quantities by code into the open estimate. You check them first."
   },
   "cloudPanel": {
     "size": "Size",
@@ -91,7 +93,7 @@
   "recentFiles": "Recent Files",
   "exportPanel": {
     "title": "Export",
-    "asImageDesc": "Export the estimate as an Excel tender schedule.",
+    "asImageDesc": "The Dutch tender schedule in its fixed layout, for WpCalc and BasCalc. Always in Dutch.",
     "asHtml": "As IFC",
     "asHtmlDesc": "Export to IFC format (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Experimental — basic structure only",
     "rsxDesc": "CROW GWW — limited",
     "exportFailed": "Export failed: {{error}}",
-    "wpcalcExportFailed": "WPCalc export failed: {{error}}"
+    "wpcalcExportFailed": "WPCalc export failed: {{error}}",
+    "estimateExcel": "Export estimate (.xlsx)",
+    "estimateExcelDesc": "The estimate in the report language, with formulas for the amounts and totals.",
+    "fillExcel": "Fill in the client's Excel file",
+    "fillExcelDesc": "Put the unit prices of this estimate into the bill of quantities you received (.xlsx). The rest of the file stays as it is."
   }
 }

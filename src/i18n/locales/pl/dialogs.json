@@ -26,7 +26,8 @@
       "equipmentPrice": "Sprzęt (cena/j.)",
       "unitPrice": "Cena jednostkowa",
       "total": "Razem (kwota)"
-    }
+    },
+    "linkFirst": "najpierw połącz: {{fields}}"
   },
   "quantityPicker": {
     "title": "Powiąż ilość",
@@ -204,5 +205,27 @@
     "skipped": "Zmienione wiersze: {{changed}}. Pozostawione bez zmian, bo zmieniły się, gdy to okno było otwarte: {{skipped}}.",
     "allPrices": "Wszystkie ceny",
     "wages": "Także stawki godzinowe"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Pozycje bez kodu, pozostają bez zmian: {{number}}",
+    "ownLines": "Niektóre wiersze poniżej zachowują własną ilość",
+    "status": {
+      "duplicate": "Kod występuje więcej niż raz",
+      "otherUnit": "Inna jednostka",
+      "noQuantity": "Brak ilości w pliku",
+      "linked": "Ilość pochodzi z wierszy obmiaru lub z łącza",
+      "notInList": "Brak w pliku",
+      "notInEstimate": "Brak w kosztorysie"
+    }
+  },
+  "fillPrices": {
+    "filled": "Wpisane ceny: {{number}}",
+    "fileTotal": "Suma w pliku",
+    "spread": "Rozłóż narzuty na ceny jednostkowe",
+    "status": {
+      "noPrice": "Brak ceny w kosztorysie",
+      "otherQuantity": "Inna ilość (plik / kosztorys)",
+      "formulaPrice": "Komórka ceny zawiera formułę; nie wpisano"
+    }
   }
 }

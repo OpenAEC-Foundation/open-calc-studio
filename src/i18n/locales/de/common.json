@@ -763,7 +763,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} Einheit ohne Entsprechung wurde unverändert übernommen: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} Einheiten ohne Entsprechung wurden unverändert übernommen: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} Einheiten ohne Entsprechung wurden unverändert übernommen: {{examples}}.",
+        "uReadAsHours": "Die Einheit „u“ wurde als Stunden gelesen. Bedeutet sie in dieser Datei Stück, ändern Sie die Einheit dieser Zeilen.",
+        "uReadAsPieces": "Die Einheit „u“ wurde als Stück gelesen. Bedeutet sie in dieser Datei Stunden, ändern Sie die Einheit dieser Zeilen."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Keine <ARTICLE>/<PRODUCT>-Elemente gefunden. Ist dies ein BMEcat-/DICO-Katalog?",
@@ -996,6 +998,7 @@
       "execution": "Ausführung",
       "model": "3D & Mengen",
       "pdf": "PDF & Aufmaß",
+      "cad": "DXF-Zeichnungen",
       "sheets": "Tabellen",
       "ifc": "IFC-Daten",
       "quotation": "Angebot",
@@ -1073,6 +1076,29 @@
       "entry": "{{file}} · {{label}} ({{count}} Elemente)",
       "entry_one": "{{file}} · {{label}} ({{count}} Element)",
       "entry_other": "{{file}} · {{label}} ({{count}} Elemente)"
+    },
+    "dxf": {
+      "add": "DXF öffnen",
+      "drawing": "DXF-Zeichnung",
+      "empty": "Im Modellbereich dieser Zeichnung wurden keine Linien, Formen oder Blöcke gefunden.",
+      "fit": "Ganze Zeichnung zeigen",
+      "layers": "Layer",
+      "result": "Auswahl",
+      "saveAs": "Als Messung speichern:",
+      "select": "Auswählen",
+      "selectBlock": "Alle Blöcke {{block}} auf diesem Layer auswählen",
+      "selectLayer": "Alles auf diesem Layer auswählen",
+      "showLayer": "Layer {{layer}} zeigen",
+      "skipped": "{{count}} Elemente ohne Länge oder Fläche (z. B. Text und Schraffuren) wurden ausgelassen.",
+      "start": "Öffnen Sie eine DXF-Zeichnung, um Längen, Flächen und Stückzahlen zu messen oder Summen je Layer zu übernehmen.",
+      "title": "DXF-Messungen",
+      "tooComplex": "Diese Zeichnung hat zu viele Elemente, um sie hier zu öffnen.",
+      "tooLarge": "Diese Zeichnung ist größer als 20 MB.",
+      "unit": "Gezeichnet in",
+      "unitNeeded": "Wählen Sie, in welcher Einheit gezeichnet wurde, meist Millimeter. Dann sehen Sie die Größe.",
+      "unitUnknown": "Wählen…",
+      "unreadable": "Diese Datei konnte nicht als DXF-Zeichnung gelesen werden.",
+      "wrongType": "Wählen Sie eine DXF-Datei. DWG-Dateien zuerst im CAD-Programm als DXF speichern."
     },
     "pdf": {
       "shape": {

@@ -82,7 +82,9 @@
     "groupLibraryHint": "เก็บไว้ในคอมพิวเตอร์เครื่องนี้ เพื่อให้ทุกการประมาณราคาใช้ได้ ไม่สร้างการประมาณราคา",
     "groupOther": "อื่นๆ",
     "libraryTableTitle": "บัญชีราคา (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "บัญชีราคาของคุณเองหรือของผู้จำหน่าย พร้อมตัวอย่างคอลัมน์ (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "บัญชีราคาของคุณเองหรือของผู้จำหน่าย พร้อมตัวอย่างคอลัมน์ (.xlsx/.csv/.json/.bc3)",
+    "quantities": "อัปเดตปริมาณ (Excel / CSV)",
+    "quantitiesDesc": "นำปริมาณใหม่ตามรหัสเข้าสู่ประมาณราคาที่เปิดอยู่ คุณตรวจสอบก่อน"
   },
   "cloudPanel": {
     "size": "ขนาด",
@@ -91,7 +93,7 @@
   "recentFiles": "ไฟล์ล่าสุด",
   "exportPanel": {
     "title": "ส่งออก",
-    "asImageDesc": "ส่งออกการประมาณราคาเป็นบัญชีปริมาณและราคาในรูปแบบ Excel",
+    "asImageDesc": "บัญชีประกวดราคาแบบเนเธอร์แลนด์ในรูปแบบตายตัว สำหรับ WpCalc และ BasCalc เป็นภาษาดัตช์เสมอ",
     "asHtml": "เป็น IFC",
     "asHtmlDesc": "ส่งออกเป็นรูปแบบ IFC (IfcCostSchedule)",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "อยู่ระหว่างทดลอง — โครงสร้างพื้นฐานเท่านั้น",
     "rsxDesc": "CROW งานโยธา — รองรับจำกัด",
     "exportFailed": "ส่งออกไม่สำเร็จ: {{error}}",
-    "wpcalcExportFailed": "ส่งออก WPCalc ไม่สำเร็จ: {{error}}"
+    "wpcalcExportFailed": "ส่งออก WPCalc ไม่สำเร็จ: {{error}}",
+    "estimateExcel": "ส่งออกประมาณราคา (.xlsx)",
+    "estimateExcelDesc": "ประมาณราคาในภาษาของรายงาน พร้อมสูตรสำหรับจำนวนเงินและยอดรวม",
+    "fillExcel": "กรอกไฟล์ Excel ของลูกค้า",
+    "fillExcelDesc": "ใส่ราคาต่อหน่วยของประมาณราคานี้ลงในบัญชีปริมาณงานที่ได้รับ (.xlsx) ส่วนอื่นของไฟล์คงเดิม"
   }
 }
