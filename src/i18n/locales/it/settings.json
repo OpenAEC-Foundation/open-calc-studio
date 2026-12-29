@@ -1,14 +1,8 @@
 {
   "title": "Impostazioni",
-  "resetToDefaults": "Ripristina i valori predefiniti",
-  "resetConfirm": "Vuoi davvero reimpostare tutte le impostazioni?",
   "tabs": {
     "general": "Generale",
     "appearance": "Aspetto",
-    "grid": "Griglia",
-    "files": "File",
-    "shortcuts": "Scorciatoie",
-    "plugins": "Plugin",
     "about": "Informazioni",
     "company": "Azienda"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "Come l'interfaccia",
     "reportLanguageHelp": "Lingua delle stampe e dei report PDF. Utile quando la lingua dell'interfaccia è diversa da quella del tuo committente.",
     "numberFormat": "Formato numeri",
-    "numberFormatAuto": "Segue la lingua dell'app",
-    "startup": "Avvio",
-    "restoreSession": "Ripristina la sessione all'avvio",
-    "checkUpdates": "Controlla gli aggiornamenti",
-    "author": "Autore",
-    "authorName": "Nome"
+    "numberFormatAuto": "Segue la lingua dell'app"
   },
   "appearance": {
     "theme": "Tema",
     "system": "Sistema",
-    "default": "Predefinito",
     "dark": "Scuro",
     "light": "Chiaro",
-    "blue": "Blu",
-    "amberNavy": "Ambra e blu notte",
-    "warmEmber": "Brace calda",
-    "highContrast": "Contrasto elevato",
-    "font": "Carattere",
-    "uiFontSize": "Dimensione del carattere dell'interfaccia",
     "assistant": "Assistente chat",
     "chatBubble": "Mostra il pulsante della chat in basso a destra",
     "chatBubbleHelp": "Se disattivato, l'assistente resta disponibile nell'area di lavoro «Prompt & Estimate».",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "Contrasto elevato scuro",
     "highContrastLight": "Contrasto elevato chiaro"
-  },
-  "grid": {
-    "general": "Griglia",
-    "showRowNumbers": "Mostra i numeri di riga",
-    "alternateRowColors": "Alterna i colori delle righe"
-  },
-  "files": {
-    "autoSave": "Salvataggio automatico",
-    "autoSaveOption": "Salvataggio automatico",
-    "off": "Disattivato",
-    "afterDelay": "Dopo un intervallo",
-    "onFocusChange": "Al cambio di focus",
-    "onWindowChange": "Al cambio di finestra",
-    "encoding": "Codifica",
-    "defaultEncoding": "Codifica predefinita",
-    "backup": "Backup",
-    "autoBackup": "Backup automatico"
-  },
-  "shortcuts": {
-    "placeholder": "Le scorciatoie si configureranno qui"
-  },
-  "plugins": {
-    "placeholder": "I plugin si gestiranno qui"
   },
   "about": {
     "appName": "Open Calc Studio",

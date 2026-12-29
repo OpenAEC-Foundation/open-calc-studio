@@ -28,7 +28,6 @@ import type { CostItem, CostSchedule, ResourceType } from '@/types/costModel';
 import { makeCostItem, parseAmount, readNumber, withUnreadableNumbers, normalizeUnit, genId } from './core';
 import { decodeCp850 } from './cp850';
 import { makeStaartItem } from '@/services/calculation/staartDefaults';
-export { decodeCp850 } from './cp850';
 
 // ── dBASE (DBF/DBT) parser ────────────────────────────────────────────────
 

@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Файл",
     "home": "Сметка",
-    "budget": "Сметка",
-    "view": "Изглед",
     "rapportage": "Отчети",
     "offerte": "Оферта",
     "spreadsheet": "Таблица",
@@ -29,8 +27,6 @@
     "blankLine": "Празен ред",
     "display": "Показване",
     "quantity": "Количество",
-    "theme": "Тема",
-    "companyDetails": "Настройки на сметката",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Опростен",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Изчислете разходите за един строителен елемент от размерите му и го поставете в сметката"
   },
   "budget": {
-    "rows": "Редове",
-    "addRow": "Ред",
-    "addChapter": "Раздел",
     "deleteRow": "Изтрий",
-    "organize": "Подреждане",
     "moveUp": "Нагоре",
-    "moveDown": "Надолу",
-    "indent": "Увеличи отстъпа",
-    "outdent": "Намали отстъпа"
+    "moveDown": "Надолу"
   },
   "rapportage": {
     "printing": "Печат",
     "print": "Печат",
-    "preview": "Преглед",
     "export": "Експорт",
     "pdfExport": "PDF експорт",
     "excelExport": "Excel експорт",
     "ifcExport": "IFC експорт",
     "htmlExport": "HTML експорт",
-    "reports": "Отчети",
-    "clientBudget": "Сметка за възложителя",
-    "internalBudget": "Вътрешна",
-    "postCalc": "Отчетна",
-    "excelNotYet": "Експортът към Excel все още не е наличен.",
-    "postCalcNotYet": "Отчетната калкулация все още не е налична.",
     "reporting": "Отчитане",
     "display": "Показване",
-    "quantities": "Количества",
     "portrait": "Портрет",
     "landscape": "Пейзаж",
     "pdfExportFailed": "Неуспешен PDF експорт",
@@ -194,15 +176,8 @@
     "propName": "Име"
   },
   "view": {
-    "zoom": "Мащаб",
     "zoomIn": "Увеличи",
-    "zoomOut": "Намали",
-    "structure": "Структура",
-    "propertiesPanel": "Свойства",
-    "preferences": "Предпочитания",
-    "settings": "Настройки",
-    "theme": "Тема",
-    "highContrast": "Висок контраст"
+    "zoomOut": "Намали"
   },
   "spreadsheet": {
     "sheets": "Листове",

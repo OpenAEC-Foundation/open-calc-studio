@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Fájl",
     "home": "Költségvetés",
-    "budget": "Költségvetés",
-    "view": "Nézet",
     "rapportage": "Jelentések",
     "offerte": "Árajánlat",
     "spreadsheet": "Táblázat",
@@ -29,8 +27,6 @@
     "blankLine": "Üres sor",
     "display": "Megjelenítés",
     "quantity": "Mennyiség",
-    "theme": "Téma",
-    "companyDetails": "Költségvetés beállításai",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Egyszerű",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Egy épületelem költségének kiszámítása a méreteiből és elhelyezése a költségvetésben"
   },
   "budget": {
-    "rows": "Sorok",
-    "addRow": "Sor",
-    "addChapter": "Fejezet",
     "deleteRow": "Törlés",
-    "organize": "Rendezés",
     "moveUp": "Mozgatás fel",
-    "moveDown": "Mozgatás le",
-    "indent": "Behúzás növelése",
-    "outdent": "Behúzás csökkentése"
+    "moveDown": "Mozgatás le"
   },
   "rapportage": {
     "printing": "Nyomtatás",
     "print": "Nyomtatás",
-    "preview": "Előnézet",
     "export": "Exportálás",
     "pdfExport": "PDF exportálás",
     "excelExport": "Excel exportálás",
     "ifcExport": "IFC exportálás",
     "htmlExport": "HTML exportálás",
-    "reports": "Jelentések",
-    "clientBudget": "Megrendelői költségvetés",
-    "internalBudget": "Belső",
-    "postCalc": "Utókalkuláció",
-    "excelNotYet": "Az Excel-exportálás még nem érhető el.",
-    "postCalcNotYet": "Az utókalkuláció még nem érhető el.",
     "reporting": "Jelentéskészítés",
     "display": "Megjelenítés",
-    "quantities": "Mennyiségek",
     "portrait": "Álló",
     "landscape": "Fekvő",
     "pdfExportFailed": "A PDF-exportálás sikertelen",
@@ -194,15 +176,8 @@
     "propName": "Név"
   },
   "view": {
-    "zoom": "Nagyítás",
     "zoomIn": "Nagyítás",
-    "zoomOut": "Kicsinyítés",
-    "structure": "Szerkezet",
-    "propertiesPanel": "Tulajdonságok",
-    "preferences": "Beállítások",
-    "settings": "Beállítások",
-    "theme": "Téma",
-    "highContrast": "Nagy kontraszt"
+    "zoomOut": "Kicsinyítés"
   },
   "spreadsheet": {
     "sheets": "Munkalapok",

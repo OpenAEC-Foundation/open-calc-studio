@@ -197,17 +197,12 @@
   "footer": {
     "page": "Page {{page}} / {{total}}",
     "pageOf": "Page : {{page}} sur {{total}}",
-    "pageBreak": "saut de page",
     "terms": "Nos conditions générales s'appliquent à tous nos devis. Elles sont jointes au présent document.",
     "sampleBrand": "Bouw 1 - charte graphique d'exemple Open Calc Studio",
     "generatedBy": "Généré par Open Calc Studio v{{version}}",
     "phone": "tél.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "actions": {
-    "print": "Imprimer",
-    "close": "Fermer"
   },
   "offerte": {
     "title": "Devis commercial {{number}}",

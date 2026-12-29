@@ -19,8 +19,7 @@ gh run watch RUN_ID --repo OpenAEC-Foundation/open-calc-studio --exit-status
 gh run download RUN_ID --repo OpenAEC-Foundation/open-calc-studio --dir test-builds
 ```
 
-The initial `codex/signed-test-builds` branch also triggers the workflow on push,
-so it can be tested before merging. Artifacts are retained for 14 days. A test
+Artifacts are retained for 14 days. A test
 run does not create a stable release, move a tag, publish to npm, or replace an
 existing release. Select a completed run's Artifacts section to download
 `open-calc-studio-Windows`, `open-calc-studio-Linux`, or

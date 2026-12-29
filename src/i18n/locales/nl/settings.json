@@ -1,14 +1,8 @@
 {
   "title": "Instellingen",
-  "resetToDefaults": "Standaardwaarden",
-  "resetConfirm": "Weet je zeker dat je alle instellingen wilt herstellen?",
   "tabs": {
     "general": "Algemeen",
     "appearance": "Uiterlijk",
-    "grid": "Raster",
-    "files": "Bestanden",
-    "shortcuts": "Sneltoetsen",
-    "plugins": "Plugins",
     "about": "Over",
     "company": "Bedrijf"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "Zelfde als interface",
     "reportLanguageHelp": "Taal van afdrukken en PDF-rapporten. Handig als de interfacetaal afwijkt van de taal van je opdrachtgever.",
     "numberFormat": "Getalnotatie",
-    "numberFormatAuto": "Volgt de taal van de app",
-    "startup": "Opstarten",
-    "restoreSession": "Sessie herstellen bij opstarten",
-    "checkUpdates": "Controleer op updates",
-    "author": "Auteur",
-    "authorName": "Naam"
+    "numberFormatAuto": "Volgt de taal van de app"
   },
   "appearance": {
     "theme": "Thema",
     "system": "Systeem",
-    "default": "Standaard",
     "dark": "Donker",
     "light": "Licht",
-    "blue": "Blauw",
-    "amberNavy": "Amber donker",
-    "warmEmber": "Warme gloed",
-    "highContrast": "Hoog contrast",
-    "font": "Lettertype",
-    "uiFontSize": "UI lettergrootte",
     "blueprint": "Blueprint",
     "highContrastDark": "Hoog contrast donker",
     "highContrastLight": "Hoog contrast licht",
@@ -46,29 +28,6 @@
     "chatBubbleHelp": "Uitgeschakeld blijft de assistent bereikbaar via de werkplek Prompt & Begroot.",
     "estimate": "Begroting",
     "sumBar": "Som van de gekozen regel onder het grid tonen"
-  },
-  "grid": {
-    "general": "Raster",
-    "showRowNumbers": "Rijnummers tonen",
-    "alternateRowColors": "Afwisselende rijkleuren"
-  },
-  "files": {
-    "autoSave": "Automatisch opslaan",
-    "autoSaveOption": "Automatisch opslaan",
-    "off": "Uit",
-    "afterDelay": "Na vertraging",
-    "onFocusChange": "Bij focuswisseling",
-    "onWindowChange": "Bij vensterwisseling",
-    "encoding": "Codering",
-    "defaultEncoding": "Standaard codering",
-    "backup": "Back-up",
-    "autoBackup": "Automatische back-up"
-  },
-  "shortcuts": {
-    "placeholder": "Sneltoetsen worden hier geconfigureerd"
-  },
-  "plugins": {
-    "placeholder": "Plugins worden hier beheerd"
   },
   "about": {
     "appName": "Open Calc Studio",

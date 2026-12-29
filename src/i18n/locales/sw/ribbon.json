@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Faili",
     "home": "Makadirio",
-    "budget": "Makadirio",
-    "view": "Mwonekano",
     "rapportage": "Ripoti",
     "offerte": "Nukuu ya bei",
     "spreadsheet": "Lahajedwali",
@@ -29,8 +27,6 @@
     "blankLine": "Mstari mtupu",
     "display": "Onyesho",
     "quantity": "Kiasi",
-    "theme": "Mandhari",
-    "companyDetails": "Mipangilio ya makadirio",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Rahisi",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Kokotoa gharama ya kipengele kimoja cha jengo kutokana na vipimo vyake na ukiweke kwenye makadirio"
   },
   "budget": {
-    "rows": "Safu",
-    "addRow": "Safu",
-    "addChapter": "Sura",
     "deleteRow": "Futa",
-    "organize": "Panga",
     "moveUp": "Sogeza juu",
-    "moveDown": "Sogeza chini",
-    "indent": "Sogeza ndani",
-    "outdent": "Sogeza nje"
+    "moveDown": "Sogeza chini"
   },
   "rapportage": {
     "printing": "Chapisha",
     "print": "Chapisha",
-    "preview": "Hakiki",
     "export": "Hamisha",
     "pdfExport": "Hamisha PDF",
     "excelExport": "Hamisha Excel",
     "ifcExport": "Hamisha IFC",
     "htmlExport": "Hamisha HTML",
-    "reports": "Ripoti",
-    "clientBudget": "Makadirio ya mteja",
-    "internalBudget": "Ya ndani",
-    "postCalc": "Hesabu ya mwisho",
-    "excelNotYet": "Uhamishaji wa Excel bado haupatikani.",
-    "postCalcNotYet": "Hesabu ya mwisho bado haipatikani.",
     "reporting": "Utoaji wa ripoti",
     "display": "Onyesho",
-    "quantities": "Viasi",
     "portrait": "Wima",
     "landscape": "Mlalo",
     "pdfExportFailed": "Uhamishaji wa PDF umeshindikana",
@@ -194,15 +176,8 @@
     "propName": "Jina"
   },
   "view": {
-    "zoom": "Kuza",
     "zoomIn": "Kuza ndani",
-    "zoomOut": "Punguza",
-    "structure": "Muundo",
-    "propertiesPanel": "Sifa",
-    "preferences": "Mapendeleo",
-    "settings": "Mipangilio",
-    "theme": "Mandhari",
-    "highContrast": "Utofautishaji mkubwa"
+    "zoomOut": "Punguza"
   },
   "spreadsheet": {
     "sheets": "Laha",

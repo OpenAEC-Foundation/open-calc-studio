@@ -197,17 +197,12 @@
   "footer": {
     "page": "{{page}}. / {{total}} oldal",
     "pageOf": "Oldal: {{page}} / {{total}}",
-    "pageBreak": "oldaltörés",
     "terms": "Valamennyi árajánlatunkra általános szerződési feltételeink vonatkoznak. Ezeket a feltételeket e dokumentumhoz mellékeljük.",
     "sampleBrand": "Bouw 1 - Open Calc Studio minta arculat",
     "generatedBy": "Készült: Open Calc Studio v{{version}}",
     "phone": "tel.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "actions": {
-    "print": "Nyomtatás",
-    "close": "Bezárás"
   },
   "offerte": {
     "title": "Árajánlat {{number}}",

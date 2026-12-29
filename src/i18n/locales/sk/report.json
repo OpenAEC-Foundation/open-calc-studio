@@ -197,17 +197,12 @@
   "footer": {
     "page": "Strana {{page}} / {{total}}",
     "pageOf": "Strana: {{page}} z {{total}}",
-    "pageBreak": "zalomenie strany",
     "terms": "Na všetky naše ponuky sa vzťahujú naše všeobecné obchodné podmienky. Tieto podmienky sú priložené k tomuto dokumentu.",
     "sampleBrand": "Bouw 1 - ukážkový firemný štýl Open Calc Studio",
     "generatedBy": "Vytvorené v Open Calc Studio v{{version}}",
     "phone": "tel.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "actions": {
-    "print": "Tlač",
-    "close": "Zavrieť"
   },
   "offerte": {
     "title": "Ponuka {{number}}",

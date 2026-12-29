@@ -1,14 +1,8 @@
 {
   "title": "Setări",
-  "resetToDefaults": "Resetare la valorile implicite",
-  "resetConfirm": "Sigur doriți să resetați toate setările?",
   "tabs": {
     "general": "General",
     "appearance": "Aspect",
-    "grid": "Tabel",
-    "files": "Fișiere",
-    "shortcuts": "Scurtături",
-    "plugins": "Pluginuri",
     "about": "Despre",
     "company": "Companie"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "La fel ca interfața",
     "reportLanguageHelp": "Limba documentelor tipărite și a rapoartelor PDF. Util atunci când limba interfeței diferă de limba beneficiarului.",
     "numberFormat": "Formatul numerelor",
-    "numberFormatAuto": "După limba aplicației",
-    "startup": "Pornire",
-    "restoreSession": "Restaurare sesiune la pornire",
-    "checkUpdates": "Verificare actualizări",
-    "author": "Autor",
-    "authorName": "Nume"
+    "numberFormatAuto": "După limba aplicației"
   },
   "appearance": {
     "theme": "Temă",
     "system": "Sistem",
-    "default": "Implicit",
     "dark": "Întunecat",
     "light": "Luminos",
-    "blue": "Albastru",
-    "amberNavy": "Chihlimbar-bleumarin",
-    "warmEmber": "Jar cald",
-    "highContrast": "Contrast ridicat",
-    "font": "Font",
-    "uiFontSize": "Dimensiunea fontului interfeței",
     "assistant": "Asistent de chat",
     "chatBubble": "Afișează butonul de chat în dreapta jos",
     "chatBubbleHelp": "Dezactivat, asistentul rămâne disponibil în spațiul de lucru „Prompt & Estimate”.",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "Contrast ridicat întunecat",
     "highContrastLight": "Contrast ridicat luminos"
-  },
-  "grid": {
-    "general": "Tabel",
-    "showRowNumbers": "Afișare numere de rând",
-    "alternateRowColors": "Culori alternante pentru rânduri"
-  },
-  "files": {
-    "autoSave": "Salvare automată",
-    "autoSaveOption": "Salvare automată",
-    "off": "Dezactivată",
-    "afterDelay": "După o întârziere",
-    "onFocusChange": "La schimbarea focalizării",
-    "onWindowChange": "La schimbarea ferestrei",
-    "encoding": "Codificare",
-    "defaultEncoding": "Codificare implicită",
-    "backup": "Copie de siguranță",
-    "autoBackup": "Copie de siguranță automată"
-  },
-  "shortcuts": {
-    "placeholder": "Scurtăturile vor fi configurate aici"
-  },
-  "plugins": {
-    "placeholder": "Pluginurile vor fi gestionate aici"
   },
   "about": {
     "appName": "Open Calc Studio",

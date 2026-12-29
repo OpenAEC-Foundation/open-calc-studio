@@ -40,7 +40,7 @@ const status = () => getQuantityOrigin(item(), store()).status;
 const answer = (ok: boolean) => vi.spyOn(window, 'confirm').mockImplementation((async () => ok) as never);
 
 function Sync() { useQuantityLinkSync(); return null; }
-const show = () => act(async () => root.render(<><Sync /><SubSheetTabBar sheetsOnly /></>));
+const show = () => act(async () => root.render(<><Sync /><SubSheetTabBar /></>));
 
 async function link() {
   await run('sheet.setCells', { id: walls, cells: { A1: 5 } });

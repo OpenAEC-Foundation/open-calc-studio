@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Plik",
     "home": "Kosztorys",
-    "budget": "Kosztorys",
-    "view": "Widok",
     "rapportage": "Raporty",
     "offerte": "Oferta",
     "spreadsheet": "Arkusz",
@@ -29,8 +27,6 @@
     "blankLine": "Pusty wiersz",
     "display": "Widok",
     "quantity": "Ilość",
-    "theme": "Motyw",
-    "companyDetails": "Ustawienia kosztorysu",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Uproszczony",
@@ -97,34 +93,20 @@
     "costRecipeTitle": "Oblicz koszt jednego elementu budowlanego na podstawie jego wymiarów i wstaw go do kosztorysu"
   },
   "budget": {
-    "rows": "Wiersze",
-    "addRow": "Wiersz",
-    "addChapter": "Dział",
     "deleteRow": "Usuń",
-    "organize": "Porządkuj",
     "moveUp": "Przesuń w górę",
-    "moveDown": "Przesuń w dół",
-    "indent": "Zwiększ wcięcie",
-    "outdent": "Zmniejsz wcięcie"
+    "moveDown": "Przesuń w dół"
   },
   "rapportage": {
     "printing": "Drukowanie",
     "print": "Drukuj",
-    "preview": "Podgląd",
     "export": "Eksport",
     "pdfExport": "Eksport PDF",
     "excelExport": "Eksport Excel",
     "ifcExport": "Eksport IFC",
     "htmlExport": "Eksport HTML",
-    "reports": "Raporty",
-    "clientBudget": "Kosztorys inwestorski",
-    "internalBudget": "Wewnętrzny",
-    "postCalc": "Powykonawczy",
-    "excelNotYet": "Eksport do Excela nie jest jeszcze dostępny.",
-    "postCalcNotYet": "Kosztorys powykonawczy nie jest jeszcze dostępny.",
     "reporting": "Raportowanie",
     "display": "Widok",
-    "quantities": "Ilości",
     "portrait": "Pionowo",
     "landscape": "Poziomo",
     "pdfExportFailed": "Eksport PDF nie powiódł się",
@@ -196,15 +178,8 @@
     "propName": "Imię i nazwisko"
   },
   "view": {
-    "zoom": "Powiększenie",
     "zoomIn": "Powiększ",
-    "zoomOut": "Pomniejsz",
-    "structure": "Struktura",
-    "propertiesPanel": "Właściwości",
-    "preferences": "Preferencje",
-    "settings": "Ustawienia",
-    "theme": "Motyw",
-    "highContrast": "Wysoki kontrast"
+    "zoomOut": "Pomniejsz"
   },
   "spreadsheet": {
     "sheets": "Arkusze",

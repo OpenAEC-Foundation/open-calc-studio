@@ -197,17 +197,12 @@
   "footer": {
     "page": "Sayfa {{page}} / {{total}}",
     "pageOf": "Sayfa: {{page}} / {{total}}",
-    "pageBreak": "sayfa sonu",
     "terms": "Tüm tekliflerimiz için genel koşullarımız geçerlidir. Bu koşullar bu belgeye ek olarak sunulmuştur.",
     "sampleBrand": "Bouw 1 - Open Calc Studio örnek kurumsal kimlik",
     "generatedBy": "Open Calc Studio v{{version}} ile oluşturuldu",
     "phone": "tel.",
     "email": "e-posta",
     "fax": "faks"
-  },
-  "actions": {
-    "print": "Yazdır",
-    "close": "Kapat"
   },
   "offerte": {
     "title": "Teklif {{number}}",

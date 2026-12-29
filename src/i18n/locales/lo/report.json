@@ -197,17 +197,12 @@
   "footer": {
     "page": "ໜ້າ {{page}} / {{total}}",
     "pageOf": "ໜ້າ: {{page}} ຈາກ {{total}}",
-    "pageBreak": "ຕັດໜ້າ",
     "terms": "ເງື່ອນໄຂທົ່ວໄປຂອງພວກເຮົາແມ່ນນຳໃຊ້ກັບທຸກໆໃບສະເໜີລາຄາ. ເງື່ອນໄຂເຫຼົ່ານີ້ໄດ້ຄັດຕິດມານຳເອກະສານສະບັບນີ້.",
     "sampleBrand": "Bouw 1 - ຮູບແບບຕົວຢ່າງຂອງ Open Calc Studio",
     "generatedBy": "ສ້າງຂຶ້ນໂດຍ Open Calc Studio v{{version}}",
     "phone": "ໂທ.",
     "email": "ອີເມວ",
     "fax": "ແຟັກ"
-  },
-  "actions": {
-    "print": "ພິມ",
-    "close": "ປິດ"
   },
   "offerte": {
     "title": "ໃບສະເໜີລາຄາ {{number}}",

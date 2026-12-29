@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Soubor",
     "home": "Rozpočet",
-    "budget": "Rozpočet",
-    "view": "Zobrazení",
     "rapportage": "Sestavy",
     "offerte": "Nabídka",
     "spreadsheet": "Tabulka",
@@ -29,8 +27,6 @@
     "blankLine": "Prázdný řádek",
     "display": "Zobrazení",
     "quantity": "Množství",
-    "theme": "Motiv",
-    "companyDetails": "Nastavení rozpočtu",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Jednoduché",
@@ -97,34 +93,20 @@
     "costRecipeTitle": "Vypočítá náklady jednoho stavebního prvku z jeho rozměrů a vloží jej do rozpočtu"
   },
   "budget": {
-    "rows": "Řádky",
-    "addRow": "Řádek",
-    "addChapter": "Kapitola",
     "deleteRow": "Smazat",
-    "organize": "Uspořádat",
     "moveUp": "Posunout nahoru",
-    "moveDown": "Posunout dolů",
-    "indent": "Zvětšit odsazení",
-    "outdent": "Zmenšit odsazení"
+    "moveDown": "Posunout dolů"
   },
   "rapportage": {
     "printing": "Tisk",
     "print": "Tisk",
-    "preview": "Náhled",
     "export": "Export",
     "pdfExport": "Export PDF",
     "excelExport": "Export Excel",
     "ifcExport": "Export IFC",
     "htmlExport": "Export HTML",
-    "reports": "Sestavy",
-    "clientBudget": "Rozpočet pro investora",
-    "internalBudget": "Interní",
-    "postCalc": "Výsledná kalk.",
-    "excelNotYet": "Export do Excelu zatím není k dispozici.",
-    "postCalcNotYet": "Výsledná kalkulace zatím není k dispozici.",
     "reporting": "Vytváření sestav",
     "display": "Zobrazení",
-    "quantities": "Množství",
     "portrait": "Na výšku",
     "landscape": "Na šířku",
     "pdfExportFailed": "Export PDF se nezdařil",
@@ -196,15 +178,8 @@
     "propName": "Jméno"
   },
   "view": {
-    "zoom": "Přiblížení",
     "zoomIn": "Přiblížit",
-    "zoomOut": "Oddálit",
-    "structure": "Struktura",
-    "propertiesPanel": "Vlastnosti",
-    "preferences": "Předvolby",
-    "settings": "Nastavení",
-    "theme": "Motiv",
-    "highContrast": "Vysoký kontrast"
+    "zoomOut": "Oddálit"
   },
   "spreadsheet": {
     "sheets": "Listy",

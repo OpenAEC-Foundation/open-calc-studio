@@ -14,7 +14,7 @@ let root: Root;
 const saveFile = vi.fn();
 vi.mock('@/hooks/useFileOperations', () => ({ useFileOperations: () => ({ saveFile }) }));
 async function renderShell() {
-  await act(async () => root.render(<><WorkspaceNavigation onStart={vi.fn()} onSettings={vi.fn()} /><WorkspaceHeader /><SubSheetTabBar sheetsOnly /></>));
+  await act(async () => root.render(<><WorkspaceNavigation onStart={vi.fn()} onSettings={vi.fn()} /><WorkspaceHeader /><SubSheetTabBar /></>));
 }
 function button(name: string) {
   return [...container.querySelectorAll('button')].find(b => b.getAttribute('aria-label') === name || b.textContent?.trim() === name)!;

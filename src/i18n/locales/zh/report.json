@@ -197,17 +197,12 @@
   "footer": {
     "page": "第 {{page}} 页 / 共 {{total}} 页",
     "pageOf": "页码：第 {{page}} 页，共 {{total}} 页",
-    "pageBreak": "分页符",
     "terms": "我方所有报价均适用本公司通用条款。该条款作为附件随本文件附上。",
     "sampleBrand": "Bouw 1 - Open Calc Studio 示例企业形象",
     "generatedBy": "由 Open Calc Studio v{{version}} 生成",
     "phone": "电话",
     "email": "邮箱",
     "fax": "传真"
-  },
-  "actions": {
-    "print": "打印",
-    "close": "关闭"
   },
   "offerte": {
     "title": "报价单 {{number}}",

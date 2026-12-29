@@ -2,8 +2,6 @@
   "tabs": {
     "file": "ไฟล์",
     "home": "ประมาณราคา",
-    "budget": "ประมาณราคา",
-    "view": "มุมมอง",
     "rapportage": "รายงาน",
     "offerte": "ใบเสนอราคา",
     "spreadsheet": "สเปรดชีต",
@@ -29,8 +27,6 @@
     "blankLine": "บรรทัดว่าง",
     "display": "การแสดงผล",
     "quantity": "ปริมาณ",
-    "theme": "ธีม",
-    "companyDetails": "ตั้งค่าการประมาณราคา",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "แบบย่อ",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "คำนวณต้นทุนขององค์ประกอบอาคารหนึ่งชิ้นจากขนาด แล้ววางในประมาณราคา"
   },
   "budget": {
-    "rows": "แถว",
-    "addRow": "แถว",
-    "addChapter": "หมวดงาน",
     "deleteRow": "ลบ",
-    "organize": "จัดเรียง",
     "moveUp": "เลื่อนขึ้น",
-    "moveDown": "เลื่อนลง",
-    "indent": "เพิ่มระดับย่อย",
-    "outdent": "ลดระดับย่อย"
+    "moveDown": "เลื่อนลง"
   },
   "rapportage": {
     "printing": "พิมพ์",
     "print": "พิมพ์",
-    "preview": "ดูตัวอย่าง",
     "export": "ส่งออก",
     "pdfExport": "ส่งออก PDF",
     "excelExport": "ส่งออก Excel",
     "ifcExport": "ส่งออก IFC",
     "htmlExport": "ส่งออก HTML",
-    "reports": "รายงาน",
-    "clientBudget": "ประมาณราคาสำหรับเจ้าของงาน",
-    "internalBudget": "ภายใน",
-    "postCalc": "ต้นทุนจริง",
-    "excelNotYet": "ยังไม่รองรับการส่งออก Excel",
-    "postCalcNotYet": "ยังไม่รองรับการสรุปต้นทุนจริง",
     "reporting": "การรายงาน",
     "display": "การแสดงผล",
-    "quantities": "ปริมาณ",
     "portrait": "แนวตั้ง",
     "landscape": "แนวนอน",
     "pdfExportFailed": "ส่งออก PDF ไม่สำเร็จ",
@@ -194,15 +176,8 @@
     "propName": "ชื่อ"
   },
   "view": {
-    "zoom": "ย่อ/ขยาย",
     "zoomIn": "ขยาย",
-    "zoomOut": "ย่อ",
-    "structure": "โครงสร้าง",
-    "propertiesPanel": "คุณสมบัติ",
-    "preferences": "การตั้งค่า",
-    "settings": "ตั้งค่า",
-    "theme": "ธีม",
-    "highContrast": "คอนทราสต์สูง"
+    "zoomOut": "ย่อ"
   },
   "spreadsheet": {
     "sheets": "ชีต",
