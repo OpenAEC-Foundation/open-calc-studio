@@ -157,6 +157,11 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 - **Uitvoering:** tussen de totaalregels onder de tabel schemeren de posten niet meer door.
 - **Keuzelijsten:** het pijltje loopt niet meer door de gekozen tekst, zoals bij de termijn boven de
   Termijnstaat.
+- **Rustiger lint:** wat aan staat, heeft een dunne lijn en een zwaarder woord
+  in plaats van een oranje vlak. Past het lint niet in het venster, dan worden
+  grote knoppen klein en komen ze onder elkaar, in dezelfde volgorde. De
+  hover-tekst noemt nu ook de sneltoets, en een knop met een lijst heeft een
+  pijltje.
 
 ## 2026.52.1
 
