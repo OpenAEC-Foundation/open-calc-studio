@@ -198,7 +198,11 @@
     "quantitiesTooltip": "Zobrazit nebo skrýt sloupce množství, měrné jednotky a jednotkové ceny v této sestavě",
     "subtotalsOnly": "Pouze mezisoučty",
     "subtotalsOnlyTooltip": "Skryje jednotlivé jednotkové ceny a částky u řádků; množství a mezisoučty za oddíl zůstávají viditelné",
-    "progressAtContract": "Na úrovni ceny díla"
+    "progressAtContract": "Na úrovni ceny díla",
+    "supplier": "Dodavatel",
+    "allSuppliers": "Všichni dodavatelé",
+    "supplierUnknown": "Neznámý dodavatel",
+    "showPrices": "Zobrazit ceny"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

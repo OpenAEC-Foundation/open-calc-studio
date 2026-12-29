@@ -1,12 +1,15 @@
 import { contractDocument } from '@/services/execution/contractChanges';
 import './report.css';
-import React, { useMemo, useRef, useState, useEffect } from 'react';
+import React, { useMemo, useRef, useState, useEffect, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import { measurementSheetFor, projectDocumentFor, reportRequestItems, reportRequestSchedule } from '@/services/print/reportRequest';
 import { progressReportFor, progressReportTermId } from '@/services/print/progressReportRequest';
 import { paymentCertificateFor } from '@/services/print/paymentCertificateRequest';
 import { readExecution, termNumbers } from '@/services/execution/executionStatement';
+import { orderListSources } from '@/services/print/orderListRequest';
+import { orderSuppliers } from '@/services/report/orderList';
+import { listOwnLibraries, subscribeOwnLibraries } from '@/services/pricing/ownLibraries';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { getReportRequestLocale } from '@/i18n/reportI18n';
 import ProgressModal from '@/components/common/ProgressModal';
@@ -28,6 +31,9 @@ async function getTauriInvoke(): Promise<((cmd: string, args?: any) => Promise<a
  */
 let rendering: Promise<void> | undefined;
 
+/** Value of "all suppliers" in the list; no price list has it, because an id never starts with a control character. */
+const ALL_SUPPLIERS = '\u0001';
+
 export const ReportPreview: React.FC = () => {
   const { t, i18n } = useTranslation();
   // Rapporttaal (instelling) — bij "auto" volgt hij i18n.language; beide
@@ -37,15 +43,25 @@ export const ReportPreview: React.FC = () => {
     schedule, items, reportView, reportShowQuantities, toggleReportShowQuantities, companyInfo,
     pageOrientation, pageSize, includeCover, includeSummary, setSchedule,
     reportTermId, setReportTermId, reportProgressAtContract, setReportProgressAtContract,
+    reportOrderSupplier, setReportOrderSupplier, reportOrderPrices, setReportOrderPrices,
   } = useAppStoreFields(
     'schedule', 'items', 'reportView', 'reportShowQuantities', 'toggleReportShowQuantities',
     'companyInfo', 'pageOrientation', 'pageSize', 'includeCover', 'includeSummary', 'setSchedule',
     'reportTermId', 'setReportTermId', 'reportProgressAtContract', 'setReportProgressAtContract',
+    'reportOrderSupplier', 'setReportOrderSupplier', 'reportOrderPrices', 'setReportOrderPrices',
   );
   // The report "Stand van het werk" and the payment certificate are about one term: the chosen one, or the latest.
   const execution = useMemo(() => readExecution(schedule.execution), [schedule.execution]);
   const numbers = useMemo(() => termNumbers(execution), [execution]);
   const progressTermId = progressReportTermId(schedule, reportTermId);
+
+  // The order list (#347) names its suppliers after the price lists on this computer.
+  const priceLists = useSyncExternalStore(subscribeOwnLibraries, listOwnLibraries);
+  const suppliers = useMemo(
+    () => (reportView === 'orderList' ? orderSuppliers(contractDocument(reportView, variantCalculatedItems(items, schedule), schedule).items, orderListSources(), false, i18n.language) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the names come from priceLists
+    [reportView, items, schedule, priceLists, i18n.language],
+  );
 
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -149,7 +165,7 @@ export const ReportPreview: React.FC = () => {
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
-  }, [schedule, items, reportView, pageSize, pageOrientation, reportShowQuantities, companyInfo, includeCover, includeSummary, reportLocale, i18n.language, reportTermId, reportProgressAtContract]);
+  }, [schedule, items, reportView, pageSize, pageOrientation, reportShowQuantities, companyInfo, includeCover, includeSummary, reportLocale, i18n.language, reportTermId, reportProgressAtContract, reportOrderSupplier, reportOrderPrices, priceLists]);
 
   // Cleanup blob URL on unmount
   useEffect(() => {
@@ -195,6 +211,20 @@ export const ReportPreview: React.FC = () => {
                 {t('report.progressAtContract')}
               </label>
             )}
+          </>
+        )}
+        {reportView === 'orderList' && (
+          <>
+            {suppliers.length > 1 && (
+              <select className="oa-field oa-field--compact report-toolbar-term" aria-label={t('report.supplier')} value={suppliers.some(({ id }) => id === reportOrderSupplier) ? reportOrderSupplier! : ALL_SUPPLIERS} onChange={(e) => setReportOrderSupplier(e.target.value === ALL_SUPPLIERS ? null : e.target.value)}>
+                <option value={ALL_SUPPLIERS}>{t('report.allSuppliers')}</option>
+                {suppliers.map(({ id, name }) => <option key={id} value={id}>{name || t('report.supplierUnknown')}</option>)}
+              </select>
+            )}
+            <label className="report-toolbar-check">
+              <input type="checkbox" checked={reportOrderPrices} onChange={() => setReportOrderPrices(!reportOrderPrices)} />
+              {t('report.showPrices')}
+            </label>
           </>
         )}
         <div className="report-toolbar-zoom">

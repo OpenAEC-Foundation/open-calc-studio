@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Mostra o nascondi le colonne quantità, unità di misura e prezzo unitario in questo report",
     "subtotalsOnly": "Solo subtotali",
     "subtotalsOnlyTooltip": "Nasconde i prezzi unitari e gli importi delle singole righe; quantità e subtotali per paragrafo restano visibili",
-    "progressAtContract": "A livello dell'importo contrattuale"
+    "progressAtContract": "A livello dell'importo contrattuale",
+    "supplier": "Fornitore",
+    "allSuppliers": "Tutti i fornitori",
+    "supplierUnknown": "Fornitore sconosciuto",
+    "showPrices": "Mostra prezzi"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

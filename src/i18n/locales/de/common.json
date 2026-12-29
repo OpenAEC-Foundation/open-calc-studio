@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Spalten Menge, Einheit und Einheitspreis in diesem Bericht ein- oder ausblenden",
     "subtotalsOnly": "Nur Zwischensummen",
     "subtotalsOnlyTooltip": "Einzelne Einheitspreise und Beträge je Zeile ausblenden; Mengen und die Zwischensummen je Abschnitt bleiben sichtbar",
-    "progressAtContract": "Auf Niveau der Auftragssumme"
+    "progressAtContract": "Auf Niveau der Auftragssumme",
+    "supplier": "Lieferant",
+    "allSuppliers": "Alle Lieferanten",
+    "supplierUnknown": "Lieferant unbekannt",
+    "showPrices": "Preise anzeigen"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

@@ -161,6 +161,7 @@
     "docResumen": "Resum de pressupost",
     "docJustificacionPrecios": "Justificació de preus",
     "docListadoRecursos": "Llistat de recursos",
+    "docOrderList": "Llista de comanda",
     "propSignatures": "Signatures al peu del Resumen",
     "propSignaturesHelp": "Lloc, data i signatures al final del document Resumen de pressupost.",
     "propPlaceDate": "Lloc i data",

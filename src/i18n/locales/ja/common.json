@@ -196,7 +196,11 @@
     "quantitiesTooltip": "この帳票で数量・単位・単価の列を表示または非表示にします",
     "subtotalsOnly": "小計のみ",
     "subtotalsOnlyTooltip": "行ごとの単価と金額を非表示にします。数量と節ごとの小計は表示されたままです",
-    "progressAtContract": "請負金額ベース"
+    "progressAtContract": "請負金額ベース",
+    "supplier": "仕入先",
+    "allSuppliers": "すべての仕入先",
+    "supplierUnknown": "仕入先不明",
+    "showPrices": "価格を表示"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

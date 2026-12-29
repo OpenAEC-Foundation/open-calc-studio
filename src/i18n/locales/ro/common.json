@@ -197,7 +197,11 @@
     "quantitiesTooltip": "Afișează sau ascunde coloanele de cantitate, unitate de măsură și preț unitar din acest raport",
     "subtotalsOnly": "Doar subtotaluri",
     "subtotalsOnlyTooltip": "Ascunde prețurile unitare și valorile pe fiecare rând; cantitățile și subtotalurile pe paragraf rămân vizibile",
-    "progressAtContract": "La nivelul valorii contractului"
+    "progressAtContract": "La nivelul valorii contractului",
+    "supplier": "Furnizor",
+    "allSuppliers": "Toți furnizorii",
+    "supplierUnknown": "Furnizor necunoscut",
+    "showPrices": "Afișează prețurile"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

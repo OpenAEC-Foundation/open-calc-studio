@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Afficher ou masquer les colonnes quantité, unité et prix unitaire dans ce rapport",
     "subtotalsOnly": "Sous-totaux uniquement",
     "subtotalsOnlyTooltip": "Masque les prix unitaires et les montants de chaque ligne ; les quantités et les sous-totaux par paragraphe restent visibles",
-    "progressAtContract": "Au niveau du montant du marché"
+    "progressAtContract": "Au niveau du montant du marché",
+    "supplier": "Fournisseur",
+    "allSuppliers": "Tous les fournisseurs",
+    "supplierUnknown": "Fournisseur inconnu",
+    "showPrices": "Afficher les prix"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

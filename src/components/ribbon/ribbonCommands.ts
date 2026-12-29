@@ -131,7 +131,7 @@ export const RIBBON_COMMANDS = {
   'reports.termijnstaat': reports(execution, r('rapportage.viewTermijnstaat')),
   // De overzichten (#291) zijn er in elk land, de Spaanse documenten (#161) alleen bij Spanje en Mexico.
   'reports.projectDocuments': reports(r('rapportage.projectGroup'), r('rapportage.projectDocuments'), {
-    keywords: () => words('rapportage.docListadoRecursos', 'rapportage.docLargestItems', 'rapportage.docChapterCosts',
+    keywords: () => words('rapportage.docListadoRecursos', 'rapportage.docOrderList', 'rapportage.docLargestItems', 'rapportage.docChapterCosts',
       ...(countryHasProjectDocuments(useAppStore.getState().schedule?.country)
         ? ['rapportage.docPresupuestoMediciones', 'rapportage.docCuadroPrecios1', 'rapportage.docCuadroPrecios2'] : []))(),
   }),

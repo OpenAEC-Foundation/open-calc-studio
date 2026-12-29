@@ -2,7 +2,7 @@
 title: Rapporten, afdrukken en PDF
 section: reports
 order: 10
-keywords: afdrukken, printen, pdf, rapport, rapportage, papier, a4, a3, liggend, staand, logo, koptekst, aanneemsom, inschrijfstaat, werkomschrijving, taal, afmetingenstaat, projectdocumenten, presupuesto, cuadro de precios, prijzenlijst, resumen, justificación de precios, listado de recursos, mediciones, prijsverantwoording, middelenlijst, grootste posten, kosten per hoofdstuk, kosten per m2, spanje, mexico
+keywords: afdrukken, printen, pdf, rapport, rapportage, papier, a4, a3, liggend, staand, logo, koptekst, aanneemsom, inschrijfstaat, werkomschrijving, taal, afmetingenstaat, projectdocumenten, presupuesto, cuadro de precios, prijzenlijst, resumen, justificación de precios, listado de recursos, mediciones, prijsverantwoording, middelenlijst, bestellijst, bestellen, leverancier, offerte aanvragen, inkoop, grootste posten, kosten per hoofdstuk, kosten per m2, spanje, mexico
 ---
 
 Met rapporten maak je van je begroting documenten voor anderen: een aanneemsom voor de opdrachtgever, een werkomschrijving zonder bedragen, een inschrijfstaat of een afmetingenstaat. Je kiest het soort rapport, bekijkt het op het scherm en drukt het af of slaat het op als PDF.
@@ -35,12 +35,26 @@ In de groep **Project** opent de knop **Projectdocumenten** een lijst met overzi
 | Overzicht | Wat het toont |
 | --- | --- |
 | **Middelenlijst** | Alle middelen van de begroting bij elkaar, per soort (arbeid, materieel, materiaal, overig); gelijke middelen tellen op |
+| **Bestellijst** | Het materiaal per leverancier en materiaalsoort, om een offerte aan te vragen of te bestellen |
 | **Grootste posten** | De posten van groot naar klein, met bedrag, aandeel en opgeteld aandeel |
 | **Kosten per hoofdstuk** | Per hoofdstuk het bedrag en het aandeel, en het bedrag per m² |
 
-Elk overzicht telt op tot de directe kosten: het totaal van de begroting zonder opslagen en btw. Een prijs op de post zelf en opslagregels in een post (een percentage over de regels erboven) zijn geen middel; de middelenlijst zet die samen op één regel onderaan. Een verschil door afronding staat op de regel **Afronding**.
+De andere overzichten tellen elk op tot de directe kosten: het totaal van de begroting zonder opslagen en btw. Een prijs op de post zelf en opslagregels in een post (een percentage over de regels erboven) zijn geen middel; de middelenlijst zet die samen op één regel onderaan. Een verschil door afronding staat op de regel **Afronding**.
 
 Het bedrag per m² verschijnt als bij **Projectgegevens** het kengetal **BVO** (bruto vloeroppervlak) is ingevuld.
+
+### Bestellijst per leverancier
+
+De bestellijst telt gelijke artikelen op, per leverancier apart. De leverancier is de naam van de eigen prijslijst waaruit je het artikel hebt toegevoegd. Materiaal uit de ingebouwde landenbibliotheek of uit een eigen recept, eigen artikelen en regels die je zelf hebt getypt staan onder **Leverancier onbekend**. Dat geldt ook voor een artikel waar je een andere code overheen hebt getypt.
+
+Op de lijst staat wat de kostensoort materiaal heeft of geen kostensoort, en alles uit een eigen prijslijst. Uren en onderaanneming staan er niet op.
+
+In de balk boven het rapport kies je:
+
+- **Leverancier**: alle leveranciers of één. De keuze verschijnt als de begroting materiaal van meer dan één leverancier heeft. Kies één leverancier voordat je de lijst verstuurt.
+- **Prijzen tonen**: de prijzen, de bedragen en het aandeel van elk artikel en elke materiaalsoort in het materiaal op de lijst. Zo zie je waar het meeste materiaalgeld zit. Standaard staan de prijzen uit.
+
+Een artikel zonder prijs blijft op de lijst staan. Met prijzen aan staat er **opvragen**, en onder het totaal zie je hoeveel artikelen niet zijn meegeteld. De hoeveelheden zijn die uit de begroting: ze worden niet afgerond op hele verpakkingen. Een prijs op de post zelf is geen artikel en staat er dus niet op. Ook een zelf getypte regel met alleen loon ontbreekt: vul de materiaalprijs in om hem op de lijst te krijgen.
 
 ### Documenten voor Spanje en Mexico
 

@@ -59,7 +59,7 @@ export interface ContractChanges {
 /** Reports that go by the term: they get every row there is. */
 const BY_TERM = new Set(['standvanhetwerk', 'termijnstaat']);
 /** Reports that say what is to be done, without a sum under it: agreed extra work belongs in them, other extra work does not. */
-const WORK_LISTS = new Set(['afmetingenstaat', 'mediciones', 'werkbeschrijving']);
+const WORK_LISTS = new Set(['afmetingenstaat', 'mediciones', 'werkbeschrijving', 'orderList']);
 /** Of those the ones that show what was measured: cut down to the quantity agreed, a post would lose its lines. */
 const MEASURED = new Set(['afmetingenstaat', 'mediciones']);
 

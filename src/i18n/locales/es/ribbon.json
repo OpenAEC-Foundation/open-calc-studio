@@ -161,6 +161,7 @@
     "docResumen": "Resumen de presupuesto",
     "docJustificacionPrecios": "Justificación de precios",
     "docListadoRecursos": "Listado de recursos",
+    "docOrderList": "Lista de pedido",
     "propSignatures": "Firmas al pie del Resumen",
     "propSignaturesHelp": "Lugar, fecha y firmas al final del documento Resumen de presupuesto.",
     "propPlaceDate": "Lugar y fecha",

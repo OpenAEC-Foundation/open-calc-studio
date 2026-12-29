@@ -111,6 +111,7 @@ export default function RapportageTab() {
     resumen: t('rapportage.docResumen'),
     justificacionPrecios: t('rapportage.docJustificacionPrecios'),
     listadoRecursos: t('rapportage.docListadoRecursos'),
+    orderList: t('rapportage.docOrderList'),
     largestItems: t('rapportage.docLargestItems'),
     chapterCosts: t('rapportage.docChapterCosts'),
   };

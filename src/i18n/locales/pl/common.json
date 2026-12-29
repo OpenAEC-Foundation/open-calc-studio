@@ -198,7 +198,11 @@
     "quantitiesTooltip": "Pokaż lub ukryj kolumny ilości, jednostki i ceny jednostkowej w tym raporcie",
     "subtotalsOnly": "Tylko sumy częściowe",
     "subtotalsOnlyTooltip": "Ukrywa pojedyncze ceny jednostkowe i kwoty w wierszach; ilości oraz sumy częściowe paragrafów pozostają widoczne",
-    "progressAtContract": "Na poziomie ceny ofertowej"
+    "progressAtContract": "Na poziomie ceny ofertowej",
+    "supplier": "Dostawca",
+    "allSuppliers": "Wszyscy dostawcy",
+    "supplierUnknown": "Dostawca nieznany",
+    "showPrices": "Pokaż ceny"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",
