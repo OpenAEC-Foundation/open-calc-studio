@@ -62,7 +62,7 @@ describe('which documents and where', () => {
   });
 
   it('offers the overviews in every country (#291)', () => {
-    const everywhere = ['listadoRecursos', 'largestItems', 'chapterCosts'];
+    const everywhere = ['listadoRecursos', 'orderList', 'largestItems', 'chapterCosts'];
     expect(projectDocumentViewsFor('NL')).toEqual(everywhere);
     expect(projectDocumentViewsFor(null)).toEqual(everywhere);
     expect(projectDocumentViewsFor('mx')).toEqual([...PROJECT_DOCUMENT_VIEWS]);

@@ -19,6 +19,7 @@ import { measurementDecimalsOf, measurementDisplayDecimals, measurementSum, quan
 import { measurementSheetLines } from '@/services/measurement/measurementSheet';
 import { amountInWordsEs, toCents } from './amountInWordsEs';
 import { floorAreaOf, largestItems, resourceTotals, resourceUses, shareOf, type ResourceGroup } from './costOverviews';
+import { chosenSuppliers, orderSuppliers, type OrderLine, type OrderListOptions } from './orderList';
 import { parseLocalIsoDate } from '@/utils/localDate';
 
 import { reportSignaturesOf, type ProjectDocumentView } from './projectDocumentViews';
@@ -162,6 +163,8 @@ export function buildProjectDocument(
   items: readonly CostItem[],
   schedule: Pick<CostSchedule, 'measurementDecimals' | 'currency' | 'projectProperties'> & SignatureFields,
   ctx: ReportContext,
+  /** Only for the order list; without it no supplier has a name and there are no prices. */
+  orderList?: OrderListOptions,
 ): ProjectDocument {
   const decimals = measurementDecimalsOf(schedule);
   const doc: DocContext = {
@@ -179,6 +182,7 @@ export function buildProjectDocument(
     case 'resumen': return summaryDocument(doc);
     case 'justificacionPrecios': return justificationDocument(doc);
     case 'listadoRecursos': return resourceDocument(doc);
+    case 'orderList': return orderListDocument(doc, orderList);
     case 'largestItems': return largestItemsDocument(doc);
     case 'chapterCosts': return chapterCostsDocument(doc);
     case 'cuadroPrecios1':
@@ -541,6 +545,67 @@ function resourceDocument(doc: DocContext): ProjectDocument {
 function percentFormat(ctx: ReportContext): (value: number | null) => string {
   const format = new Intl.NumberFormat(ctx.intlLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return (value) => (value == null ? '' : format.format(value));
+}
+
+const NO_SOURCES: OrderListOptions = { sources: { supplierName: (id) => id, article: () => null }, supplier: null, prices: false };
+
+/**
+ * Bestellijst (#347): het materiaal per leverancier, daarbinnen per soort. Met
+ * prijzen staat bij elke soort het bedrag en het aandeel in het materiaal op
+ * de lijst; een artikel zonder prijs blijft staan en telt niet mee.
+ */
+function orderListDocument(doc: DocContext, { sources, supplier, prices }: OrderListOptions = NO_SOURCES): ProjectDocument {
+  const { ctx, fmt, items } = doc;
+  const { t } = ctx;
+  const { code, unit, description } = baseColumns(ctx);
+  const columns: ProjectDocumentColumn[] = [
+    { ...code, widthMm: 30 }, description,
+    { key: 'quantity', label: t('columns.quantity'), widthMm: 20, align: 'right' },
+    unit,
+    ...(prices ? [
+      { key: 'price', label: t('columns.price'), widthMm: 20, align: 'right' },
+      { key: 'amount', label: t('columns.amount'), widthMm: 22, align: 'right' },
+      { key: 'percent', label: '%', widthMm: 14, align: 'right' },
+    ] satisfies ProjectDocumentColumn[] : []),
+  ];
+  const suppliers = chosenSuppliers(orderSuppliers(items, sources, prices, ctx.intlLocale), supplier);
+  // Op papier telt alles op zoals het er staat: elk bedrag op centen, de totalen uit die bedragen.
+  const sum = (lines: OrderLine[]) => toCents(lines.reduce((total, line) => total + toCents(line.amount), 0));
+  const all = suppliers.flatMap((entry) => entry.lines);
+  const total = sum(all);
+  const percent = percentFormat(ctx);
+  const row = (kind: ProjectDocumentRowKind, depth: number, label: string, amount: number | null = null): ProjectDocumentRow =>
+    ({ kind, depth, cells: ['', label, '', '', ...(prices ? ['', fmt.money(amount), amount === null ? '' : percent(shareOf(amount, total))] : [])] });
+
+  const rows: ProjectDocumentRow[] = [];
+  for (const { name: known, lines } of suppliers) {
+    const name = known || t('projectDocs.supplierUnknown');
+    rows.push(row('chapter', 0, name));
+    let category = '';
+    for (const line of lines) {
+      if (line.category !== category) {
+        category = line.category;
+        rows.push(row('item', 1, category, sum(lines.filter((other) => other.category === category))));
+      }
+      const missing = line.price === null;
+      rows.push({ kind: 'line', depth: category ? 2 : 1, cells: [
+        line.code, line.description, fmt.measure(line.quantity), ctx.unit(line.unit),
+        ...(prices ? [
+          missing ? t('projectDocs.priceToRequest') : fmt.money(line.price),
+          missing ? '' : fmt.money(line.amount),
+          missing ? '' : percent(shareOf(toCents(line.amount), total)),
+        ] : []),
+      ] });
+    }
+    if (prices && suppliers.length > 1) rows.push(row('chapterTotal', 0, t('projectDocs.chapterTotal', { name }), sum(lines)));
+    else if (!prices) rows.push(row('spacer', 0, ''));
+  }
+  if (prices && rows.length) {
+    rows.push(row('grandTotal', 0, t('projectDocs.chapterTotal', { name: t('columns.material') }), total));
+    const unpriced = all.filter((line) => line.price === null).length;
+    if (unpriced) rows.push(row('text', 0, t('projectDocs.unpricedCount', { number: unpriced })));
+  }
+  return emptyOr(doc, rows, columns, rows.length > 0);
 }
 
 /** Grootste posten (#291): alle posten van groot naar klein, met hun aandeel en opgeteld aandeel. */

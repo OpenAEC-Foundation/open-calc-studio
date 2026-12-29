@@ -196,7 +196,11 @@
     "quantitiesTooltip": "اس رپورٹ میں مقدار، اکائی اور فی اکائی نرخ کے کالم دکھائیں یا چھپائیں",
     "subtotalsOnly": "صرف ذیلی میزان",
     "subtotalsOnlyTooltip": "ہر سطر کے فی اکائی نرخ اور رقوم چھپا دیں؛ مقادیر اور ہر پیراگراف کے ذیلی میزان نظر آتے رہیں گے",
-    "progressAtContract": "ٹھیکہ رقم کی سطح پر"
+    "progressAtContract": "ٹھیکہ رقم کی سطح پر",
+    "supplier": "سپلائر",
+    "allSuppliers": "تمام سپلائرز",
+    "supplierUnknown": "سپلائر نامعلوم",
+    "showPrices": "قیمتیں دکھائیں"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

@@ -161,6 +161,7 @@
     "docResumen": "สรุปประมาณราคา",
     "docJustificacionPrecios": "เหตุผลของราคา",
     "docListadoRecursos": "รายการทรัพยากร",
+    "docOrderList": "รายการสั่งซื้อ",
     "propSignatures": "ลายมือชื่อท้าย Resumen",
     "propSignaturesHelp": "สถานที่ วันที่ และลายมือชื่อท้ายเอกสารภาษาสเปน Resumen (สรุป)",
     "propPlaceDate": "สถานที่และวันที่",

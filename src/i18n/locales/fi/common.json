@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Näytä tai piilota määrä-, yksikkö- ja yksikköhintasarakkeet tässä raportissa",
     "subtotalsOnly": "Vain välisummat",
     "subtotalsOnlyTooltip": "Piilota yksittäiset yksikköhinnat ja rivikohtaiset summat; määrät ja kohtien välisummat jäävät näkyviin",
-    "progressAtContract": "Urakkasumman tasolla"
+    "progressAtContract": "Urakkasumman tasolla",
+    "supplier": "Toimittaja",
+    "allSuppliers": "Kaikki toimittajat",
+    "supplierUnknown": "Toimittaja tuntematon",
+    "showPrices": "Näytä hinnat"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

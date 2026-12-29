@@ -1330,12 +1330,28 @@ In the **Project** group, the button **Project documents** opens a list of overv
 | Overview | What it shows |
 | --- | --- |
 | **Resource list** | All resources of the estimate together, per kind (labour, equipment, materials, other); equal resources add up |
+| **Order list** | The material per supplier and kind of material, to ask for a quotation or to order |
 | **Largest items** | The items from large to small, with amount, share and cumulative share |
 | **Costs per chapter** | The amount and share of each chapter, and the amount per m² |
 
-Each overview adds up to the direct costs: the total of the estimate without markups and tax. A price on the item itself and markup lines inside an item (a percentage of the lines above it) are not resources; the resource list puts them together on one line at the bottom. A difference caused by rounding is on the line **Rounding**.
+The other overviews each add up to the direct costs: the total of the estimate without markups and tax. A price on the item itself and markup lines inside an item (a percentage of the lines above it) are not resources; the resource list puts them together on one line at the bottom. A difference caused by rounding is on the line **Rounding**.
 
 The amount per m² appears when the key figure **BVO** (gross floor area) is filled in under **Project details**.
+
+#### Order list per supplier
+
+The order list adds up equal articles, for each supplier apart. The supplier is the name of the own price list you added the article from. Material from the built-in country library or from an own recipe, own articles and lines you typed yourself are under **Supplier unknown**. So is an article with another code typed over it.
+
+The list has every line with the cost type material or without a cost type, and everything from an own price list. Hours and subcontracting are not on it. Once the contract is laid down, approved extra and omitted work counts, and extra work that is still open does not.
+
+In the bar above the report you choose:
+
+- **Supplier**: all suppliers or one. The choice appears when the estimate has material of more than one supplier. Choose one supplier before you send the list.
+- **Show prices**: the prices, the amounts and the share of each article and each kind of material in the material on the list. This shows where most of the material money goes. Prices are off by default.
+
+An article without a price stays on the list. With prices on it says **to request**, and under the total you see how many articles are not counted. The quantities are those of the estimate: they are not rounded up to whole packages. A price on the item itself is not an article, so it is not on the list. A line you typed yourself with only wage is missing too: fill in the material price to get it on the list.
+
+With another estimate both choices are back to the default. With this report, **Excel Export** saves the whole estimate, with prices; so send a supplier the PDF or the print.
 
 #### Documents for Spain and Mexico
 

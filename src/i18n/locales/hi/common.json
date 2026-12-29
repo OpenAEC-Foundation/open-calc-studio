@@ -196,7 +196,11 @@
     "quantitiesTooltip": "इस रिपोर्ट में मात्रा, इकाई और इकाई दर के कॉलम दिखाएँ या छिपाएँ",
     "subtotalsOnly": "केवल उपकुल",
     "subtotalsOnlyTooltip": "प्रति पंक्ति इकाई दर और राशि छिपाएँ; मात्राएँ और प्रति अनुभाग उपकुल दिखते रहेंगे",
-    "progressAtContract": "ठेका राशि के स्तर पर"
+    "progressAtContract": "ठेका राशि के स्तर पर",
+    "supplier": "आपूर्तिकर्ता",
+    "allSuppliers": "सभी आपूर्तिकर्ता",
+    "supplierUnknown": "आपूर्तिकर्ता अज्ञात",
+    "showPrices": "मूल्य दिखाएँ"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

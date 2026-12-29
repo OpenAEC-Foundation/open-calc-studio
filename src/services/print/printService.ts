@@ -17,6 +17,7 @@ import { PROGRESS_REPORT_COLUMNS, PROGRESS_REPORT_CSS, progressReportRowsHtml } 
 import { progressReportFor } from './progressReportRequest';
 import { PAYMENT_CERTIFICATE_COLUMNS, PAYMENT_CERTIFICATE_CSS, paymentCertificateRowsHtml, paymentCertificateSigningHtml } from './paymentCertificateHtml';
 import { paymentCertificateFor } from './paymentCertificateRequest';
+import { orderListOptionsFor } from './orderListRequest';
 import { reportShowsSettlementMarks } from '@/services/project/settlementMarks';
 import { buildProjectDocument, isProjectDocumentView, PROJECT_DOCUMENT_CSS, projectDocumentRowsHtml, projectDocumentSignaturesHtml } from '@/services/report/projectDocuments';
 
@@ -124,6 +125,7 @@ function getColumnsForView(view: ReportView, t: ReportContext['t'], showHoeveelh
     case 'cuadroPrecios2':
     case 'justificacionPrecios':
     case 'listadoRecursos':
+    case 'orderList':
     case 'largestItems':
     case 'chapterCosts':
       // Eigen kolommen per document (buildProjectDocument).
@@ -168,6 +170,7 @@ function getViewTitle(view: ReportView, t: ReportContext['t']): string {
     case 'cuadroPrecios2':
     case 'justificacionPrecios':
     case 'listadoRecursos':
+    case 'orderList':
     case 'largestItems':
     case 'chapterCosts':
       return t(`projectDocs.${view}`);
@@ -267,7 +270,7 @@ function buildHtml(
   const items = view === 'afmetingenstaat' || view === 'standvanhetwerk' || view === 'termijnstaat' || isProjectDocumentView(view) ? variantItems : itemsForReport(schedule, variantItems);
   const pageSizeCss = cssPageSize(paperSize, orientation);
   const title = getViewTitle(view, t);
-  const projectDocument = isProjectDocumentView(view) ? projectDocumentWithChanges(buildProjectDocument(view, items, schedule, ctx), contractDoc.changes, ctx) : null;
+  const projectDocument = isProjectDocumentView(view) ? projectDocumentWithChanges(buildProjectDocument(view, items, schedule, ctx, orderListOptionsFor(view)), contractDoc.changes, ctx) : null;
   let columns = projectDocument
     ? projectDocument.columns.map(c => ({ key: c.key, label: c.label, cssClass: c.align === 'right' ? 'number' : c.key === 'description' ? 'desc' : c.key }))
     : getColumnsForView(view, t, showHoeveelheid);

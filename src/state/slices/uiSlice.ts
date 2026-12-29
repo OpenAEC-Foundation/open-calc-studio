@@ -72,6 +72,10 @@ export interface UiSlice {
   reportTermId: string | null;
   /** Amounts of that report at the level of the contract sum instead of in direct costs. */
   reportProgressAtContract: boolean;
+  /** Supplier (price list) of the order list (#347); null shows all of them. */
+  reportOrderSupplier: string | null;
+  /** The order list with prices, amounts and shares. Off: it goes to suppliers. */
+  reportOrderPrices: boolean;
   showSchedulePanel: boolean;
   showPropertiesPanel: boolean;
   showChatPanel: boolean;
@@ -99,6 +103,8 @@ export interface UiSlice {
   setReportView: (view: ReportView) => void;
   setReportTermId: (termId: string | null) => void;
   setReportProgressAtContract: (atContract: boolean) => void;
+  setReportOrderSupplier: (id: string | null) => void;
+  setReportOrderPrices: (on: boolean) => void;
   toggleSchedulePanel: () => void;
   togglePropertiesPanel: () => void;
   toggleChatPanel: () => void;
@@ -151,10 +157,14 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
   reportView: 'bouw1',
   reportTermId: null,
   reportProgressAtContract: false,
+  reportOrderSupplier: null,
+  reportOrderPrices: false,
   setReportMode: (reportMode) => set({ reportMode }),
   setReportView: (reportView) => set({ reportView }),
   setReportTermId: (reportTermId) => set({ reportTermId }),
   setReportProgressAtContract: (reportProgressAtContract) => set({ reportProgressAtContract }),
+  setReportOrderSupplier: (reportOrderSupplier) => set({ reportOrderSupplier }),
+  setReportOrderPrices: (reportOrderPrices) => set({ reportOrderPrices }),
   // Structuurpaneel standaard dicht — zelden nodig; aan te zetten via Panelen
   showSchedulePanel: false,
   showPropertiesPanel: initialPropertiesPanel(),

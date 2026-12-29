@@ -43,7 +43,7 @@ export function desktopState() {
   return { activeDocumentId: s.activeDocumentId, documents: s.documents.map(d => ({ id:d.id, fileName:d.fileName, filePath:d.filePath, isModified:d.isModified })),
     schedule:{...s.schedule,pdfWorkspace:s.schedule.pdfWorkspace?{...s.schedule.pdfWorkspace,sources:s.schedule.pdfWorkspace.sources.map(({dataBase64,...source})=>source)}:undefined}, items:s.items, companyInfo:s.companyInfo, resourceLibrary:s.resourceLibrary, subSheets:s.subSheets,
     offerte:s.offerte, snapshots:s.snapshots.map(({items,schedule,offerte,...metadata})=>metadata), ifcQuantities:s.ifcQuantities, pdfMeasurements:s.pdfMeasurements,
-    activeContentTab:s.activeContentTab, activeItemId:s.activeItemId, reportView:s.reportView, gridView:s.gridView,
+    activeContentTab:s.activeContentTab, activeItemId:s.activeItemId, reportView:s.reportView, reportOrderSupplier:s.reportOrderSupplier, reportOrderPrices:s.reportOrderPrices, gridView:s.gridView,
     canUndo:s.canUndo(), canRedo:s.canRedo() };
 }
 

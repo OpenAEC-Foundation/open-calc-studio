@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Bu raporda miktar, birim ve birim fiyat sütunlarını göster veya gizle",
     "subtotalsOnly": "Yalnızca ara toplamlar",
     "subtotalsOnlyTooltip": "Satır başına birim fiyatları ve tutarları gizler; miktarlar ve paragraf ara toplamları görünür kalır",
-    "progressAtContract": "Sözleşme bedeli düzeyinde"
+    "progressAtContract": "Sözleşme bedeli düzeyinde",
+    "supplier": "Tedarikçi",
+    "allSuppliers": "Tüm tedarikçiler",
+    "supplierUnknown": "Tedarikçi bilinmiyor",
+    "showPrices": "Fiyatları göster"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

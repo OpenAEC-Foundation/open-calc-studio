@@ -196,7 +196,11 @@
     "quantitiesTooltip": "نمایش یا پنهان‌کردن ستون‌های مقدار، واحد و بهای واحد در این گزارش",
     "subtotalsOnly": "فقط جمع‌های جزء",
     "subtotalsOnlyTooltip": "بهای واحد و مبلغ هر سطر پنهان می‌شود؛ مقادیر و جمع جزء هر بند نمایان می‌ماند",
-    "progressAtContract": "در سطح مبلغ پیمان"
+    "progressAtContract": "در سطح مبلغ پیمان",
+    "supplier": "تأمین‌کننده",
+    "allSuppliers": "همه تأمین‌کنندگان",
+    "supplierUnknown": "تأمین‌کننده نامشخص",
+    "showPrices": "نمایش قیمت‌ها"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

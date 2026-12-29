@@ -196,7 +196,11 @@
     "quantitiesTooltip": "Vis eller skjul kolonnerne mængde, enhed og enhedspris i denne rapport",
     "subtotalsOnly": "Kun subtotaler",
     "subtotalsOnlyTooltip": "Skjul de enkelte enhedspriser og beløb pr. linje; mængder og subtotaler pr. afsnit forbliver synlige",
-    "progressAtContract": "På entreprisesummens niveau"
+    "progressAtContract": "På entreprisesummens niveau",
+    "supplier": "Leverandør",
+    "allSuppliers": "Alle leverandører",
+    "supplierUnknown": "Ukendt leverandør",
+    "showPrices": "Vis priser"
   },
   "ifc": {
     "stepFormat": "IFC 4x3 STEP",

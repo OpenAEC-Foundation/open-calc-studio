@@ -161,6 +161,7 @@
     "docResumen": "Récapitulatif du devis",
     "docJustificacionPrecios": "Justification des prix",
     "docListadoRecursos": "Liste des ressources",
+    "docOrderList": "Liste de commande",
     "propSignatures": "Signatures sous le Resumen",
     "propSignaturesHelp": "Lieu, date et signatures à la fin du document espagnol Resumen (récapitulatif).",
     "propPlaceDate": "Lieu et date",
