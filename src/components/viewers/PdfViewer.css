@@ -52,7 +52,7 @@
 .pdf-ws-button { padding-inline: 9px; font-weight: 400; }
 .pdf-ws-button[aria-pressed="true"] { background: var(--theme-accent-soft); border-color: var(--theme-accent); color: var(--theme-editable-text); font-weight: 600; }
 
-/* Pan / Length / Area segmented control. */
+/* Pan / Count / Length / Area segmented control. */
 .pdf-ws-segmented {
   display: inline-flex; overflow: hidden; border: 1px solid var(--theme-border); border-radius: 6px;
   background: var(--theme-bg-lighter, var(--theme-surface));

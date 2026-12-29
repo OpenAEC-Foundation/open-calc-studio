@@ -439,9 +439,10 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
     <button type="button" className={`oa-icon-button pdf-ws-icon-button ${className}`} aria-label={label} title={label} onClick={action} disabled={disabled}>{icon}</button>;
   const tools = [
     { id: 'pan', label: uiText("pdf.pan", "Pan"), icon: ICONS.pan },
+    // Area stays last: its menu arrow belongs at the end of the group.
+    { id: 'count', label: uiText('pdf.marks.tool', 'Count'), icon: ICONS.count },
     { id: 'length', label: uiText("pdf.length", "Length"), icon: ICONS.length },
     { id: 'area', label: uiText("pdf.area", "Area"), icon: ICONS.area },
-    { id: 'count', label: uiText('pdf.marks.tool', 'Count'), icon: ICONS.count },
   ] as const;
   const measurements = source?.measurements ?? [];
   const shownPage = pageSize.current && pdf && rendered ? rotatedPageSize(pageSize.current, rotation) : null;
