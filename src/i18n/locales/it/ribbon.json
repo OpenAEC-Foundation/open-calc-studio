@@ -2,8 +2,6 @@
   "tabs": {
     "file": "File",
     "home": "Computo",
-    "budget": "Computo",
-    "view": "Visualizza",
     "rapportage": "Report",
     "offerte": "Offerta",
     "spreadsheet": "Foglio di calcolo",
@@ -29,8 +27,6 @@
     "blankLine": "Riga vuota",
     "display": "Visualizzazione",
     "quantity": "Quantità",
-    "theme": "Tema",
-    "companyDetails": "Impostazioni del computo",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Semplice",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Calcola il costo di un elemento costruttivo dalle sue dimensioni e lo inserisce nel computo"
   },
   "budget": {
-    "rows": "Righe",
-    "addRow": "Riga",
-    "addChapter": "Capitolo",
     "deleteRow": "Elimina",
-    "organize": "Organizza",
     "moveUp": "Sposta su",
-    "moveDown": "Sposta giù",
-    "indent": "Aumenta rientro",
-    "outdent": "Riduci rientro"
+    "moveDown": "Sposta giù"
   },
   "rapportage": {
     "printing": "Stampa",
     "print": "Stampa",
-    "preview": "Anteprima",
     "export": "Esporta",
     "pdfExport": "Esporta PDF",
     "excelExport": "Esporta Excel",
     "ifcExport": "Esporta IFC",
     "htmlExport": "Esporta HTML",
-    "reports": "Report",
-    "clientBudget": "Stima per il committente",
-    "internalBudget": "Interno",
-    "postCalc": "Consuntivo",
-    "excelNotYet": "L'esportazione in Excel non è ancora disponibile.",
-    "postCalcNotYet": "Il consuntivo non è ancora disponibile.",
     "reporting": "Reportistica",
     "display": "Visualizzazione",
-    "quantities": "Quantità",
     "portrait": "Verticale",
     "landscape": "Orizzontale",
     "pdfExportFailed": "Esportazione PDF non riuscita",
@@ -194,15 +176,8 @@
     "propName": "Nome"
   },
   "view": {
-    "zoom": "Zoom",
     "zoomIn": "Ingrandisci",
-    "zoomOut": "Riduci",
-    "structure": "Struttura",
-    "propertiesPanel": "Proprietà",
-    "preferences": "Preferenze",
-    "settings": "Impostazioni",
-    "theme": "Tema",
-    "highContrast": "Contrasto elevato"
+    "zoomOut": "Riduci"
   },
   "spreadsheet": {
     "sheets": "Fogli",

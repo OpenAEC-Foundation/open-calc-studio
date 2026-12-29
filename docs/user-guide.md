@@ -80,7 +80,7 @@ The first tab, **File**, opens the file menu: **New**, **Open**, **Save**, **Sav
 
 #### Workspace navigation
 
-The column on the left switches between views of the same estimate. Under **Estimating** you find **Estimate** (the grid), **Hours & markups**, **Reports**, **Review center**, **Execution**, **Guided estimate** and **Prompt & Estimate**. Under **Drawings & data** are **PDF & measurements**, **3D & quantities**, **Spreadsheets** and **IFC data**. **Projects & files** at the top opens the start panel with new, open, the sample estimate and recent files. **Collapse menu** at the bottom shrinks the column to icons.
+The column on the left switches between views of the same estimate. Under **Estimating** you find **Estimate** (the grid), **Hours & markups**, **Reports**, **Review center**, **Execution** and **Guided estimate**. Under **Drawings & data** are **PDF & measurements**, **3D & quantities**, **Spreadsheets** and **IFC data**. **Projects & files** at the top opens the start panel with new, open, the sample estimate and recent files. **Collapse menu** at the bottom shrinks the column to icons.
 
 #### Estimate grid
 
@@ -145,7 +145,7 @@ The line total appears in the **Total** column, and it adds up into the estimate
 1. Press `Ctrl+S`, or click **Save** above the grid.
 2. Because the estimate is new, the program asks where to save it. Choose a folder and a name and confirm.
 
-The estimate is saved as an `.ifcCalc` file. See [Save, open and recover](#save-open-and-recover).
+A new estimate is saved as an `.ifcx` file. See [Save, open and recover](#save-open-and-recover).
 
 ### Next steps
 
@@ -445,12 +445,16 @@ The lower table, **Markups**, builds the price from the direct costs. A new esti
 
 Type a percentage in the **%** column and press `Enter`; all totals follow at once. Every change can be undone with `Ctrl+Z`.
 
+#### Markups per country
+
+A new estimate gets the markups of the country you chose. The steps above are those of the Netherlands. Germany, Austria, France, the United Kingdom, Ireland, Italy, Spain and Mexico have rows of their own, with the names that are usual there. Other countries get site costs, general overheads, risk and profit. If they are at 0%, enter your own percentages.
+
 #### Your own markups: name, order and base
 
 - **Name:** click the name of a markup and type a new one. Press `Enter` to keep it or `Esc` to cancel.
 - **Order:** drag a markup by the handle (⋮⋮) in front of its name, or select the handle and use the arrow keys. Markups are calculated from top to bottom, so the order can change the amounts. A markup stays in its own block: above or below **Cost price**. Rounding and VAT stay at the bottom.
 - **Base:** the grey amount in the **Basis** column is what the markup is calculated on. Click it to choose: the costs alone, or the costs plus the markups above. The list shows the amount for each. In Spain, for example, overheads and profit are both on the direct costs. The overheads on subcontracting are on the subcontracted part alone, unless you choose **With markups above**: then the amounts of the markups above are added to it.
-- **Add:** click **+ Markup on direct costs** (it becomes part of the cost price) or **+ Markup on cost price**, and type its name and percentage. If an estimate has no markups at all yet, as after some imports, click **+ Add markup**: rows for VAT and rounding come with it.
+- **Add:** click **+ Markup on direct costs** (it becomes part of the cost price) or **+ Markup on cost price**, and type its name and percentage. If an estimate has no markups at all, click **+ Add markup**: rows for VAT and rounding come with it.
 - **Remove:** point at a markup and click the **×** behind its name.
 
 #### Rounding and a fixed final amount
@@ -483,6 +487,8 @@ A price library is a list of resources (labour, materials, equipment, subcontrac
 4. Select the resource and click **Add**, or double-click it. `Enter` adds the selected resource; `Esc` closes the window.
 
 The resource becomes a calculation line under the item. At the bottom of the window **Adds to:** shows which item that will be. With no item selected, a new estimate item is made.
+
+Long descriptions: drag the edge next to **Description** to make the column wider, or double-click it to fit the longest text in view.
 
 A resource without a price shows **Enter price**. It is added without a price and with a note to fill in a checked price.
 
@@ -614,7 +620,7 @@ Use this example to follow a measured quantity through to its direct cost. Start
 4. Add *East wall*: count `1`, length `6`, height `3`: `18`.
 5. Add *Door opening*: count `-1`, length `1`, height `2`: `-2`. The estimate item's quantity becomes `12 + 18 − 2 = 28 m²`. Empty dimensions are skipped; an explicit zero participates in the multiplication.
 6. Add a calculation line under the item with count `28` and resource price `5`, leaving production norm and labour price empty. Its direct cost is `140`. The parent quantity does not multiply the child amount again: the item sums its children and divides that amount by its quantity to show a unit price. These numbers illustrate the calculation, not market prices.
-7. Expand the grid's total row to inspect markups, rounding and VAT. Choose **Reports › Measurements** to report measurement lines. Save the native `.ifcCalc` file to retain editable measurements and links.
+7. Expand the grid's total row to inspect markups, rounding and VAT. Choose **Reports › Measurements** to report measurement lines. Save the estimate to retain editable measurements and links.
 
 Child resources with the same count as the item scale along when the
 measurement lines change; they show an **↑** in the quantity cell. An `=` in a
@@ -655,7 +661,7 @@ Click **Variants** again to turn them off.
 
 ### Choose a variant
 
-At the bottom of the window, in the status bar, choose a variant next to **Variant:**. Choose **(all)** to see every row again.
+At the bottom of the window, in the status bar, choose a variant next to **Variant:**. A sub-variant shows where it belongs in front of its name, for example **Option set 1 › Option A**. Choose **(all)** to see every row again.
 
 ### What follows the chosen variant
 
@@ -953,11 +959,11 @@ The header above the grid shows whether the estimate is saved: **Unsaved changes
 
 ### The file type
 
-Estimates are saved as `.ifcCalc` files. **Open** also reads `.ifcx` and older `.ocs` files, plus the import formats.
+A new estimate is saved as an `.ifcx` file. An estimate that is an `.ifcCalc` file already stays one. With **Save as** you choose between the two file types, in the desktop app and in Chrome and Edge. **Open** also reads older `.ocs` files, plus the import formats.
 
-To pass the estimate on to other OpenAEC programs, use **Save as** and choose the file type **IFCX (IFC5)** (`.ifcx`). It holds the whole project, and the program opens it again with everything in it. If another program put something in that file, **Save** keeps it: the program only changes what you changed. If an `.ifcx` file from another program holds no estimate yet, a message says so and your estimate is saved next to the rest in the same file. In **Recent files**, an `.ifcx` file shows the version of its IFCX schema; the version the program itself uses is under **File › About**. If a file was made with a newer version, the program first asks whether you still want to open it.
+Other OpenAEC programs read `.ifcx` too; the file type is called **IFCX (IFC5)**. It holds the whole project, and the program opens it again with everything in it. If another program put something in that file, **Save** keeps it: the program only changes what you changed. If an `.ifcx` file from another program holds no estimate yet, a message says so and your estimate is saved next to the rest in the same file. In **Recent files**, an `.ifcx` file shows the version of its IFCX schema; the version the program itself uses is under **File › About**. If a file was made with a newer version, the program first asks whether you still want to open it.
 
-An estimate that came from another file, such as Excel or an exchange format, is never written back into that file. **Save** then asks for a new name and saves an `.ifcCalc` file.
+An estimate that came from another file, such as Excel or an exchange format, is never written back into that file. **Save** then asks for a new name and saves an `.ifcx` file.
 
 ### Opening and recent files
 
@@ -1063,6 +1069,16 @@ With **Excel / CSV** the **Link columns** window shows the first rows of the fil
 The window also says how many numbers are results of Excel formulas (taken as last saved in Excel, not recalculated) and how many cells have no usable value (they arrive empty).
 
 If the table looks like a price list, with codes and prices but no quantities, the window offers **Import as price library instead**.
+
+### Markups and tax after an import
+
+Many files hold costs only, without markups or tax. Calc then adds those rows, and says so in **Import notices**:
+
+- **Markups** at 0%, so the total without tax stays that of the file. Fill in your percentages in [Hours and markups](#hours-and-markups).
+- **Tax** of the country the file is from, for example Germany for GAEB and Austria for ÖNORM; otherwise of your country. If the prices already include tax, set the percentage to 0. For a country without a known standard rate, such as the United States, tax is at 0%.
+- **Rounding**, which does nothing until you choose a step.
+
+Markups or tax that are in the file stay as they are. The currency of the file stays too. An estimate of your own from which you removed the markups opens without them.
 
 ### Import notices
 
@@ -1353,6 +1369,10 @@ The bar now shows the scale, for example "Scale ≈ 1:100". Calibrate again if t
 
 The measurement appears in the list **PDF measurements** on the right, with its page and value. Lengths are in metres (m), areas in square metres (m²). Choose **Pan** to look around without placing points.
 
+### Counting items
+
+Use **Count** for doors, sockets or piles. Click them one by one; each click places a numbered mark. Press `Enter` or double-click the last one to finish; `Ctrl+Z` takes the last mark away again. You need no scale for it, and calibrating again does not change the count. To move or remove a mark later, use **Edit points** in the list.
+
 ### Linking a measurement to the estimate
 
 1. In the list, click the link button next to a measurement (**Link to estimate row…**).
@@ -1482,16 +1502,25 @@ At the top right of the Review center you also find **Review price updates**, to
 
 Use this page when you want to ask the assistant about the open estimate, or have it propose new estimate lines that you check before they go in.
 
+### Switching the assistant on
+
+The assistant is off by default, and then shows nowhere in the program.
+
+1. Open **File › Extensions**.
+2. Switch on **Prompt & Estimate**. The program remembers this on this computer.
+
+Switch it off again and it disappears from the screen. The AI model you connected is kept. It is not available on a phone, or in an estimate that is open inside another website.
+
 ### Where you find it
 
-- The chat button at the bottom right opens the **OpenAEC estimating assistant** as a panel over your work. You can hide that button under **Preferences › Appearance**.
 - **Prompt & Estimate** in the navigation on the left puts the assistant on the left and the estimate on the right, so you can watch the effect of every change.
+- The chat button at the bottom right opens the **OpenAEC estimating assistant** as a panel over your work. You switch that button on under **Preferences › Appearance**.
 
 The assistant always works in the estimate that is open. **Clear conversation** (the bin at the top) starts a new conversation.
 
-### What it can do in the standard version
+### What it can do without an AI model
 
-The standard version of Open Calc Studio has no connection to an AI service. The assistant then answers a few questions from the estimate itself:
+Open Calc Studio comes without an AI model. The assistant then answers a few questions from the estimate itself:
 
 - the total, with a breakdown per chapter ("What is the total?");
 - the list of chapters with their amounts ("Which chapters are there?");
@@ -1501,9 +1530,23 @@ The standard version of Open Calc Studio has no connection to an AI service. The
 
 It can also add one line when you type it in this form: "Add under 21.01 a line: 12 m³ Concrete C30 at 145". Use the number of an existing estimate item, then quantity, unit, description and price. Hours cannot be added this way.
 
-The assistant understands these questions in English and Dutch. In other languages it understands its own suggestion buttons and questions that contain "m²"; adding a line works only with the English or Dutch form above. The suggestion buttons only show what works in your version.
+The assistant understands these questions in English and Dutch. In other languages it understands its own suggestion buttons and questions that contain "m²"; adding a line works only with the English or Dutch form above. The suggestion buttons only show what works for you.
 
-Other questions and changes, such as raising a quantity by 10%, need the full AI assistant, which only some versions of the program have.
+Other questions and changes, such as raising a quantity by 10%, need an AI model.
+
+### Connect an AI model of your own
+
+This works in the desktop program. A browser has no safe place for the key.
+
+1. Open **Preferences › AI model**, or click **AI model settings** in the assistant.
+2. Choose the **Connection**: Claude (Anthropic), OpenAI, a **Local model (Ollama)** or **Other address (OpenAI format)**.
+3. Enter the **Model name** and the **Key (API key)**. You make the key in your account with the provider, who charges you for the use. A local model needs no key.
+4. Click **Test connection**. The answer, or what is wrong, appears in the window.
+5. Click **Save**.
+
+Above the input box you read who gets your question. With a provider on the internet, every question goes there together with the estimate and its prices. A local model works on your own computer, so nothing leaves it.
+
+The key stays in the password store of your computer. It is not in your estimates, and the program does not show it again. **Remove key** takes it out when you save.
 
 ### Checking a proposal
 
@@ -1512,6 +1555,8 @@ The assistant never changes the estimate by itself. When it wants to change some
 1. Read the list of proposed changes and the **Financial preview**, which shows the totals before and after.
 2. Open **Assumptions and pricing basis** to see what the proposal is based on.
 3. Click **Apply to estimate** to make the changes, or **Discard** to drop them.
+
+The model is told not to make up prices: a line without a known price stays empty. If the proposal still has prices that are not in your question or in the estimate, the assistant lists them. Check those before you apply.
 
 If you changed the estimate in the meantime, the proposal can no longer be applied; send the request again. After applying, **Undo entire proposal** takes all its changes back at once, as long as you have not made later edits.
 
@@ -1524,7 +1569,7 @@ Use this page when you cannot find a screen, want the program arranged the way y
 The column on the left takes you to every main view of the open estimate.
 
 - **Projects & files** at the top opens your recent files and lets you start or open an estimate.
-- Under **Estimating**, in the order of the work: **Estimate** (the estimate itself), **Hours & markups**, **Reports**, **Review center** and **Execution**, then **Guided estimate** and **Prompt & Estimate**, two ways to set up an estimate.
+- Under **Estimating**, in the order of the work: **Estimate** (the estimate itself), **Hours & markups**, **Reports**, **Review center** and **Execution**, then **Guided estimate**, a way to set up an estimate step by step. Switch on the extension **Prompt & Estimate** and it appears below that (see [The estimating assistant](#the-estimating-assistant)).
 - Under **Drawings & data**: **PDF & measurements**, **3D & quantities**, **Spreadsheets** and **IFC data**.
 - At the bottom: **Preferences**, and **Collapse menu** to shrink the column to icons when you need room. In a narrow window it shows icons only.
 
@@ -1584,12 +1629,16 @@ Open **Preferences** at the bottom of the navigation on the left, through **File
 **Appearance**
 
 - **Theme**: **System** follows the light or dark setting of your computer. You can also choose **Light**, **Dark**, **Blueprint**, **High contrast dark** or **High contrast light**.
-- **Show the chat button at the bottom right**: switch this off if you do not use the assistant. It stays available in **Prompt & Estimate** (see [The estimating assistant](#the-estimating-assistant)).
+- **Show the chat button at the bottom right**: a button that opens the assistant over your work. You see this choice only when **Prompt & Estimate** is switched on under **File › Extensions** (see [The estimating assistant](#the-estimating-assistant)).
 
 **Company**
 
 - Your own company: name, address, postal code, city, phone and email. Every new estimate starts with these details. Reports and exchange files, such as a GAEB bid, use them.
 - **Remember changes made in Project details for new estimates** (on by default): when you change your company in an estimate, that becomes the company here too. Switch it off when you sometimes make an estimate for another company.
+
+**AI model** (only when **Prompt & Estimate** is switched on)
+
+- Connect Claude, OpenAI or a local model to the assistant, in the desktop program (see [The estimating assistant](#the-estimating-assistant)).
 
 **About** shows the version number, which is useful when you report a problem.
 
@@ -1601,7 +1650,7 @@ To make everything larger or smaller, use the zoom in the status bar; see [Findi
 2. Click **Project details**.
 3. Choose the **Country** under **Project**.
 
-The country sets the price library, the currency and the VAT of this estimate. You can still change each of them afterwards. If no national VAT rate is known for the country, the VAT rows stay as they are.
+The country sets the price library, the currency, the VAT and the markups of this estimate. You can still change each of them afterwards. If you changed anything about the markups yourself, they stay as they are when you choose another country. `Ctrl+Z` undoes the choice in one go. If no national VAT rate is known for the country, as in the United States, the VAT rows are at 0% and you enter the percentage yourself.
 
 **Currency** only changes how amounts are shown: amounts are not converted.
 
@@ -1755,7 +1804,7 @@ Something does not work the way you expect? Look for your problem below. Still s
 
 **Saving gives an error that the file is read-only.** Use **File › Save As** and save it under another name or in another folder.
 
-**Save asks for a file name, although the estimate has one.** The estimate came from an imported file. The program never overwrites that file and asks for a new `.ifcCalc` file instead.
+**Save asks for a file name, although the estimate has one.** The estimate came from an imported file. The program never overwrites that file and asks for a new `.ifcx` file instead.
 
 **A recent file does not open.** It was moved, renamed or deleted. Open it with **File › Open** from its new place.
 

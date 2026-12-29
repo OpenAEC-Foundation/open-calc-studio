@@ -10,6 +10,7 @@ import { getStaartBreakdown } from '@/services/calculation/calculator';
 import { formatInputNumber, keypadInputMode, parseKeypadNumber, usesDecimalComma } from '@/utils/numberInput';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
 import { PromptBudgetWorkspace } from '@/components/chat/PromptBudgetWorkspace';
+import { useAssistantOn } from '@/hooks/useOwnAssistant';
 import './MobileWorkspace.css';
 import { QuantityOriginCard } from '@/components/common/QuantityOriginCard';
 import { ReviewCenter, ReviewReturnBar } from '@/components/review/ReviewCenter';
@@ -221,6 +222,7 @@ function useSiteStatistics(): { toggle: () => void; expanded: boolean } | null {
 }
 
 export function MobileWorkspace() {
+  const assistantOn = useAssistantOn();
   const { t } = useTranslation();
   const statistics = useSiteStatistics();
   const undoCount = useAppStore(s => s.undoStack.length);
@@ -343,7 +345,7 @@ export function MobileWorkspace() {
         </div>}
         {tab === 'wizard' && <CalculationWizard onEditor={() => setTab('budget')} />}
         {tab === 'sheets' && <MobileSheets />}
-        {tab === 'prompt' && <div className="mobile-prompt"><PromptBudgetWorkspace /></div>}
+        {assistantOn && tab === 'prompt' && <div className="mobile-prompt"><PromptBudgetWorkspace /></div>}
         {tab === 'review' && <ReviewCenter onOpenItem={id => { setTab('budget'); setEditingId(id); }} />}
       </main>
       <nav className="mobile-nav" aria-label={t('mobile.navigation')}>
@@ -351,7 +353,7 @@ export function MobileWorkspace() {
         <button type="button" aria-current={tab === 'budget' ? 'page' : undefined} onClick={() => setTab('budget')}>{t('mobile.budget')}</button>
         <button type="button" aria-current={tab === 'review' ? 'page' : undefined} onClick={() => { setTab('review'); useAppStore.getState().setActiveContentTab('review'); }}>{t('review.mobile')} ({review.counts.all})</button>
         <button type="button" aria-current={tab === 'sheets' ? 'page' : undefined} onClick={() => setTab('sheets')}>{t('mobile.sheets')}</button>
-        <button type="button" aria-current={tab === 'prompt' ? 'page' : undefined} onClick={() => setTab('prompt')}>{t('mobile.prompt')}</button>
+        {assistantOn && <button type="button" aria-current={tab === 'prompt' ? 'page' : undefined} onClick={() => setTab('prompt')}>{t('mobile.prompt')}</button>}
       </nav>
     </> : <main className="mobile-welcome"><h1>{t('appName')}</h1><p>{t('noDocumentHint')}</p><button className="mobile-primary" type="button" onClick={newFile}>{t('newBudget')}</button><button type="button" onClick={() => void openFile()}>{t('open')}</button></main>}
     {editing && <MobileItemEditor key={editing.id} item={editing} onClose={() => setEditingId(null)} />}

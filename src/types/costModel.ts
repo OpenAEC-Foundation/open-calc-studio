@@ -307,7 +307,7 @@ export interface FieldChange {
 /** Link a CostItem's quantity field to a value from another tab */
 export type QuantityLink =
   | { source: 'spreadsheet'; sheetId: string; cellRef: string }
-  | { source: 'pdf'; measurementId: string; kind: 'length' | 'area' | 'sum-length' | 'sum-area' }
+  | { source: 'pdf'; measurementId: string; kind: 'length' | 'area' | 'count' | 'sum-length' | 'sum-area' }
   | { source: 'ifc'; fragmentId: string; quantity: 'volume' | 'area' | 'length' | 'count' };
 
 export interface ExcelLink {
@@ -619,7 +619,7 @@ export interface DocumentTab {
   context?: Omit<DocumentData, 'items' | 'schedule'>;
   /** @internal The IFCX file this document came from; saving keeps everything in it that Calc does not know (#235). */
   ifcxSource?: IfcxSource;
-  /** @internal Opened from IFCX without a path to save to (browser): the download is `.ifcx` again. */
+  /** @internal The format of the file it came from, for the browser, which has no path: IFCX, or `false` for `.ifcCalc`. None for a new estimate, which becomes `.ifcx`. */
   openedAsIfcx?: boolean;
   /** @internal `createdAt` of the opened project file, written back on save (knownbug 110). */
   createdAt?: string;

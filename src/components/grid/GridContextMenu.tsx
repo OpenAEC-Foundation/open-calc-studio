@@ -12,9 +12,11 @@ import { pasteMeasurementClip } from '@/services/measurement/measurementPaste';
 import { reducedRateUnavailable } from '@/services/project/projectCountry';
 import { countryName } from '@/utils/countries';
 import { assignBranch } from '@/services/grid/branchAssignment';
+import { variantPath } from '@/services/grid/variantNames';
 import { formatNumberForEdit } from '@/utils/formatting';
 import { confirmThen } from '@/utils/confirmDialog';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
+import { placeMenu } from '@/utils/placeMenu';
 import { makeContractWork, orderChoice, orderForItem } from '@/components/execution/orderActions';
 
 interface Props {
@@ -67,40 +69,7 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
     };
   }, [onClose]);
 
-  // Keep the menu inside the window and below the title bar (which sits on
-  // top of everything): open downwards; with no room below, open upwards when
-  // that fits; otherwise slide it up just enough to end at the bottom edge.
-  // Scroll it when the window is lower than the menu itself. Layout effect,
-  // so it never paints off-screen first.
-  useLayoutEffect(() => {
-    const el = menuRef.current;
-    if (!el) return;
-    const margin = 8;
-    el.style.maxHeight = '';
-    el.style.overflowY = '';
-    const rect = el.getBoundingClientRect();
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const titleBar = document.querySelector('.titlebar')?.getBoundingClientRect();
-    const minTop = (titleBar && titleBar.bottom > 0 ? titleBar.bottom : 0) + margin;
-    const maxBottom = vh - margin;
-    let left = x + rect.width > vw - margin ? x - rect.width : x;
-    left = Math.max(margin, Math.min(left, vw - rect.width - margin));
-    let top: number;
-    if (rect.height > maxBottom - minTop) {
-      top = minTop;
-      el.style.maxHeight = `${maxBottom - minTop}px`;
-      el.style.overflowY = 'auto';
-    } else if (y + rect.height <= maxBottom) {
-      top = y;
-    } else if (y - rect.height >= minTop) {
-      top = y - rect.height;
-    } else {
-      top = maxBottom - rect.height;
-    }
-    el.style.left = `${left}px`;
-    el.style.top = `${top}px`;
-  }, [x, y]);
+  useLayoutEffect(() => placeMenu(menuRef.current, x, y), [x, y]);
 
   const onMenuKeyDown = useMenuKeyboard(menuRef, onClose);
   const schedule = useAppStore(s => s.schedule);
@@ -331,12 +300,13 @@ export const GridContextMenu: React.FC<Props> = ({ x, y, rowIndex, itemId, onClo
               run('variant.assignRows', { variantId: event.target.value, rowIds: ids }, t('branches.assign'));
             }}>
             <option value="" disabled>{t('grid:columns.branch')}</option>
-            {(schedule.branches ?? []).map(branch => {
+            {(schedule.branches ?? []).map((branch, _index, branches) => {
               const ids = selectedItems.some(selected => selected.id === item.id)
                 ? selectedItems.map(selected => selected.id) : [item.id];
               let disabled = false;
               try { assignBranch(items, schedule, ids, branch.id); } catch { disabled = true; }
-              return <option key={branch.id} value={branch.id} disabled={disabled}>{branch.name}</option>;
+              const name = variantPath(branches, branch);
+              return <option key={branch.id} value={branch.id} disabled={disabled} title={name}>{name}</option>;
             })}
           </select>
         </label>

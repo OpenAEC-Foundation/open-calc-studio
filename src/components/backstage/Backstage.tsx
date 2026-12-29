@@ -12,7 +12,7 @@ import { holdsCalcProject } from "@/services/ifcx/ifcxFile";
 import { IFCX_SCHEMA_VERSION } from "@/services/ifcx/schemaVersion";
 import { confirmIfcxSchema } from "@/components/common/NewerSchemaDialog";
 import { useRecentSchemas } from "@/hooks/useRecentSchemas";
-import { openImportResult, openProjectJson } from "@/services/file/openProject";
+import { openImportResult, openProjectJson, prepareImport } from "@/services/file/openProject";
 import { importPlannerIfc, isPlannerIfc } from "../../services/importers/plannerIfcImporter";
 import { importPlannerCsv, isPlannerCsv } from "../../services/importers/plannerCsvImporter";
 import { effectiveTarieven, recalculateItems } from "../../services/calculation/calculator";
@@ -193,6 +193,16 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [open, onClose]);
 
+  /** Every import opens the same way as Open does, and still has to be saved. */
+  const openImported = useCallback((imported: ImportResult, fileName: string, source = fileName) => {
+    const result = prepareImport(imported);
+    const id = openImportResult(result, fileName);
+    useAppStore.getState().updateDocument(id, { isModified: true });
+    if (result.bc3Review) return;
+    if (result.warnings.length > 0) console.warn(`[Import] ${source}:`, result.warnings);
+    showImportWarnings(result, source);
+  }, []);
+
   const handleImportIfc = useCallback(() => {
     const input = document.createElement('input');
     input.type = 'file';
@@ -210,27 +220,14 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           if (isIfcx && !await confirmIfcxSchema(content, file.name)) return;
           // Een .ifcx opent met alles erin, niet alleen de regels.
           if (isIfcx) {
-            const id = openProjectJson(content, file.name.replace(/\.ifcx?$/i, ''), null, (result) => showImportWarnings(result, file.name));
+            const id = await withReadingFile(file.name, () => openProjectJson(content, file.name.replace(/\.ifcx?$/i, ''), null, (result) => showImportWarnings(result, file.name)));
             if (!holdsCalcProject(content)) useAppStore.getState().updateDocument(id, { isModified: true });
             return;
           }
           // Een .ifc met taken en zonder kostenplan is een planning (#155).
-          if (isPlannerIfc(content)) {
-            const planning = importPlannerIfc(content);
-            const id = openImportResult(planning, file.name.replace(/\.ifc$/i, ''));
-            useAppStore.getState().updateDocument(id, { isModified: true });
-            showImportWarnings(planning, file.name);
-            return;
-          }
-          const { schedule: s, items: i } = parseIfcCostFile(content);
-          newFile();
-          const store = useAppStore.getState();
-          store.setSchedule(s);
-          store.setItems(recalculateItems(i, undefined, s.priceRounding, s.measurementDecimals));
-          store.updateDocument(store.activeDocumentId, {
-            fileName: file.name.replace(/\.ifcx?$/i, ''),
-            isModified: true,
-          });
+          const result = await withReadingFile(file.name, () => (isPlannerIfc(content)
+            ? importPlannerIfc(content) : { ...parseIfcCostFile(content), warnings: [], format: 'ifc' }));
+          openImported(result, file.name.replace(/\.ifcx?$/i, ''), file.name);
         } catch (err: any) {
           console.error('[Import IFC] failed:', err);
           alert(t('importPanel.importFailed', { error: err?.message || err }));
@@ -240,7 +237,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     };
     input.click();
     onClose();
-  }, [newFile, onClose, t]);
+  }, [onClose, openImported, t]);
 
   const handleExtensionImport = useCallback(async (importerId: string) => {
     const imp = extensionImporters.find((i) => i.id === importerId);
@@ -249,23 +246,13 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
     // Helper: after handler returns data, load it into the app
     const loadImportResult = async (
-      result: { schedule: any; items: any; companyInfo?: any; warnings?: string[]; warningCodes?: ImportResult['warningCodes']; format?: string; bc3Review?: ImportResult['bc3Review'] },
+      imported: Omit<ImportResult, 'warnings'> & { warnings?: string[] },
       fileName: string,
     ) => {
+      const result = prepareImport({ ...imported, warnings: imported.warnings ?? [] });
       // A FIEBDC-3 file is checked first (#161); the findings are in that window.
       if (!await confirmBc3Import(result, fileName)) return;
-      // First create a new document via newFile so everything is properly initialized
-      newFile();
-      // Now set the imported data
-      const store = useAppStore.getState();
-      store.setSchedule(result.schedule);
-      store.setItems(result.items);
-      if (result.companyInfo) store.setCompanyInfo(result.companyInfo);
-      store.updateDocument(store.activeDocumentId, {
-        fileName,
-        isModified: true,
-      });
-      if (!result.bc3Review) showImportWarnings(result, fileName);
+      openImported(result, fileName);
     };
 
     try {
@@ -314,7 +301,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       console.error(`[Import] ${imp.name} failed:`, err);
       alert(t('importPanel.importFailed', { error: err?.message || err }));
     }
-  }, [extensionImporters, newFile, onClose, t]);
+  }, [extensionImporters, onClose, openImported, t]);
 
   /**
    * Issue #104: a supplier catalogue (BMEcat) or price list (ZSX) becomes its
@@ -350,7 +337,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     onClose();
     const applyResult = async (xml: string, fileName: string) => {
       try {
-        const result = importZsx(xml);
+        const result = await withReadingFile(fileName, () => importZsx(xml));
         if (result.resources.length === 0) {
           if (!await importOtherXmlPriceList(xml, fileName)) alert(t('importPanel.zsxNoResources', { fileName }));
           return;
@@ -388,9 +375,9 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
 
   const handleNsxImport = useCallback(async () => {
     onClose();
-    const applyResult = (xml: string, fileName: string) => {
+    const applyResult = async (xml: string, fileName: string) => {
       try {
-        const result = importNsx(xml);
+        const result = await withReadingFile(fileName, () => importNsx(xml));
         if (result.norms.length === 0) {
           alert(t('importPanel.nsxNoNorms', { fileName }));
           return;
@@ -414,7 +401,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         const res = await openXmlFileNative(t('importPanel.nsxFilterName'), ['nsx', 'xml']);
         if (!res) return;
         const baseName = (res.path.split(/[\\/]/).pop() || 'import');
-        applyResult(res.content, baseName);
+        await applyResult(res.content, baseName);
       } else {
         const input = document.createElement('input');
         input.type = 'file';
@@ -423,7 +410,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           const file = (e.target as HTMLInputElement).files?.[0];
           if (!file) return;
           const xml = decodeCsvText(await file.arrayBuffer());
-          applyResult(xml, file.name);
+          await applyResult(xml, file.name);
         };
         input.click();
       }
@@ -441,11 +428,9 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   const openTable = useCallback((data: TabularData) => {
     if (!isPlannerCsv(data.headers)) { setMappingData(data); return; }
     const result = importPlannerCsv(data);
-    const id = openImportResult(result, result.schedule.name ?? data.sourceName);
-    useAppStore.getState().updateDocument(id, { isModified: true });
-    showImportWarnings(result, data.sourceName);
+    openImported(result, result.schedule.name ?? data.sourceName, data.sourceName);
     onClose();
-  }, [onClose]);
+  }, [onClose, openImported]);
 
   const handleGenericImport = useCallback(async () => {
     const extensions = ['xlsx', 'xls', 'csv'];
@@ -456,7 +441,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         if (!res) return;
         const fileName = res.path.split(/[\\/]/).pop() || 'import';
         const bytes = res.data instanceof Uint8Array ? res.data : new Uint8Array(res.data);
-        const data = await runImportWorker<TabularData>('tabular', Uint8Array.from(bytes).buffer, fileName);
+        const data = await withReadingFile(fileName, () => runImportWorker<TabularData>('tabular', Uint8Array.from(bytes).buffer, fileName));
         if (data.headers.length === 0) { alert(t('importPanel.noColumnsFound')); return; }
         openTable(data);
       } else {
@@ -469,7 +454,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
           if (file.size > 64 * 1024 * 1024) { alert(t('importPanel.importFailed', { error: 'Spreadsheet exceeds 64 MiB.' })); return; }
           // Een kapotte xlsx of een volle importrij geeft een melding (knownbug 68).
           try {
-            const data = await runImportWorker<TabularData>('tabular', await file.arrayBuffer(), file.name);
+            const data = await withReadingFile(file.name, async () => runImportWorker<TabularData>('tabular', await file.arrayBuffer(), file.name));
             if (data.headers.length === 0) { alert(t('importPanel.noColumnsFound')); return; }
             openTable(data);
           } catch (err: any) {
@@ -509,19 +494,10 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   const handleMappingConfirm = useCallback((mapping: ColumnMapping) => {
     if (!mappingData) return;
     // De kolomdialoog heeft de formule-uitkomsten al getoond (#88).
-    const result = buildFromMapping(mappingData, mapping, { formulaValuesReviewed: true });
-    newFile();
-    const store = useAppStore.getState();
-    store.setSchedule(result.schedule);
-    store.setItems(recalculateItems(result.items, undefined, result.schedule.priceRounding, result.schedule.measurementDecimals));
-    store.updateDocument(store.activeDocumentId, { fileName: mappingData.sourceName, isModified: true });
-    if (result.warnings.length > 0) {
-      console.warn('[Import Excel/CSV] waarschuwingen:', result.warnings);
-      showImportWarnings(result, mappingData.sourceName);
-    }
+    openImported(buildFromMapping(mappingData, mapping, { formulaValuesReviewed: true }), mappingData.sourceName);
     setMappingData(null);
     onClose();
-  }, [mappingData, newFile, onClose]);
+  }, [mappingData, onClose, openImported]);
 
   // Import → Price library → Price list: straight to the file, like ZSX and
   // BMEcat, through the same path as the library dialog (column preview for
@@ -550,7 +526,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     onClose();
     const applyResult = async (xml: string, fileName: string) => {
       try {
-        const result = importBmecat(xml);
+        const result = await withReadingFile(fileName, () => importBmecat(xml));
         if (result.resources.length === 0) {
           if (!await importOtherXmlPriceList(xml, fileName)) alert(t('importPanel.bmecatNoResources', { fileName }));
           return;
@@ -590,28 +566,14 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       run: (xml: string) => ImportResult,
     ) => {
       onClose();
-      const loadResult = (result: ImportResult, fileName: string) => {
-        newFile();
-        const store = useAppStore.getState();
-        store.setSchedule(result.schedule);
-        store.setItems(recalculateItems(result.items, undefined, result.schedule.priceRounding, result.schedule.measurementDecimals));
-        store.updateDocument(store.activeDocumentId, {
-          fileName,
-          isModified: true,
-        });
-        if (result.warnings.length > 0) {
-          console.warn(`[Import ${formatLabel}] ${result.warnings.length} waarschuwingen:`, result.warnings);
-          showImportWarnings(result, fileName || formatLabel);
-        }
-      };
+      const loadResult = (result: ImportResult, fileName: string) => openImported(result, fileName, fileName || formatLabel);
 
       try {
         if (isTauriEnvironment()) {
           const res = await openXmlFileNative(formatLabel, extensions);
           if (!res) return;
           const baseName = (res.path.split(/[\\/]/).pop() || 'import').replace(/\.[^.]+$/, '');
-          const result = run(res.content);
-          loadResult(result, baseName);
+          await withReadingFile(baseName, () => loadResult(run(res.content), baseName));
         } else {
           const input = document.createElement('input');
           input.type = 'file';
@@ -620,9 +582,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
             const file = (e.target as HTMLInputElement).files?.[0];
             if (!file) return;
             try {
-              const xml = decodeCsvText(await file.arrayBuffer());
-              const result = run(xml);
-              loadResult(result, file.name.replace(/\.[^.]+$/, ''));
+              await withReadingFile(file.name, async () => loadResult(run(decodeCsvText(await file.arrayBuffer())), file.name.replace(/\.[^.]+$/, '')));
             } catch (err: any) {
               console.error(`[Import ${formatLabel}] failed:`, err);
               alert(t('importPanel.importFailed', { error: err?.message || err }));
@@ -635,14 +595,17 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         alert(t('importPanel.importFailed', { error: err?.message || err }));
       }
     },
-    [newFile, onClose, t],
+    [onClose, openImported, t],
   );
 
   const handleGaebOffer = useCallback(async () => {
-    const apply = (xml: string) => {
-      const store = useAppStore.getState();
-      if (!store.activeDocumentId) throw new Error(uiText("import.gaebBase", "Open the matching GAEB X83 bill of quantities first."));
-      const result = applyGaebX84(xml, store.items);
+    const apply = async (xml: string, fileName: string) => {
+      // The estimate as it is once the notice stands: something may have been typed until then.
+      const { store, result } = await withReadingFile(fileName, () => {
+        const store = useAppStore.getState();
+        if (!store.activeDocumentId) throw new Error(uiText("import.gaebBase", "Open the matching GAEB X83 bill of quantities first."));
+        return { store, result: applyGaebX84(xml, store.items) };
+      });
       store.setItems(recalculateItems(result.items, effectiveTarieven(store.schedule), store.schedule.priceRounding, store.schedule.measurementDecimals));
       store.updateDocument(store.activeDocumentId, { isModified: true });
       onClose();
@@ -653,7 +616,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       if (isTauriEnvironment()) {
         const { openTextFileNative } = await import('../../services/file/nativeFileService');
         const selected = await openTextFileNative(uiText("import.offerFileType", "GAEB X84 bid"), ['x84']);
-        if (selected) apply(selected.content);
+        if (selected) await apply(selected.content, selected.path.split(/[\\/]/).pop() || 'x84');
       } else {
         const input = document.createElement('input');
         input.type = 'file';
@@ -661,7 +624,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
         input.onchange = async () => {
           const file = input.files?.[0];
           if (!file) return;
-          try { apply(await file.text()); }
+          try { await apply(await file.text(), file.name); }
           catch (error) { alert((error as Error).message); }
         };
         input.click();
@@ -674,19 +637,10 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
   const handleBc3Import = useCallback(async () => {
     onClose();
     const loadBc3 = async (buffer: ArrayBuffer, fileName: string) => {
-      const { importBc3File } = await import('@/services/importers/bc3Importer');
-      const result = importBc3File(buffer);
+      const result = prepareImport(await withReadingFile(fileName, async () => (await import('@/services/importers/bc3Importer')).importBc3File(buffer)));
       // First show what the file holds; the findings are in that window (#161).
       if (!await confirmBc3Import(result, fileName || 'FIEBDC-3')) return;
-      newFile();
-      const store = useAppStore.getState();
-      store.setSchedule(result.schedule);
-      store.setItems(recalculateItems(result.items, undefined, result.schedule.priceRounding, result.schedule.measurementDecimals));
-      store.updateDocument(store.activeDocumentId, { fileName, isModified: true });
-      if (!result.bc3Review && result.warnings.length > 0) {
-        console.warn(`[Import FIEBDC-3] ${result.warnings.length} waarschuwingen:`, result.warnings);
-        showImportWarnings(result, fileName || 'FIEBDC-3');
-      }
+      openImported(result, fileName, fileName || 'FIEBDC-3');
     };
     try {
       if (isTauriEnvironment()) {
@@ -714,7 +668,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
       console.error('[Import FIEBDC-3] failed:', err);
       alert(t('importPanel.importFailed', { error: err?.message || err }));
     }
-  }, [newFile, onClose, t]);
+  }, [onClose, openImported, t]);
 
   if (!visible) return null;
 

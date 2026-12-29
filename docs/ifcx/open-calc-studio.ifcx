@@ -519,6 +519,7 @@
                                                     "options": [
                                                       "length",
                                                       "area",
+                                                      "count",
                                                       "sumOfLengths",
                                                       "sumOfAreas"
                                                     ]
@@ -1375,6 +1376,7 @@
                                 "options": [
                                   "length",
                                   "area",
+                                  "count",
                                   "sumOfLengths",
                                   "sumOfAreas"
                                 ]
@@ -1499,7 +1501,8 @@
                         "enumRestrictions": {
                           "options": [
                             "length",
-                            "area"
+                            "area",
+                            "count"
                           ]
                         }
                       },
@@ -1930,6 +1933,7 @@
                       "options": [
                         "length",
                         "area",
+                        "count",
                         "sumOfLengths",
                         "sumOfAreas"
                       ]

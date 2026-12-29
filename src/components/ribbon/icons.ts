@@ -88,9 +88,6 @@ export const settingsIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0
 // Page orientation icons
 export const portraitIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="1.5" stroke-width="2"/><line x1="8" y1="6" x2="16" y2="6" stroke-width="1.5"/><line x1="8" y1="9" x2="16" y2="9" stroke-width="1.5"/><line x1="8" y1="12" x2="13" y2="12" stroke-width="1.5"/></svg>`;
 export const landscapeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1.5" stroke-width="2"/><line x1="6" y1="9" x2="18" y2="9" stroke-width="1.5"/><line x1="6" y1="12" x2="18" y2="12" stroke-width="1.5"/><line x1="6" y1="15" x2="13" y2="15" stroke-width="1.5"/></svg>`;
-export const pageSizeIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1.5" stroke-width="2"/><text x="12" y="14" text-anchor="middle" font-size="7" font-weight="bold" fill="currentColor" stroke="none">A</text></svg>`;
-
-// Wizard icon (magic wand)
 
 // Grid view switcher icons
 export const viewStIcon = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2"/><line x1="3" y1="9" x2="21" y2="9" stroke-width="2"/><line x1="9" y1="3" x2="9" y2="21" stroke-width="1.5"/><line x1="13" y1="3" x2="13" y2="21" stroke-width="1.5"/><line x1="17" y1="3" x2="17" y2="21" stroke-width="1.5"/></svg>`;
@@ -123,6 +120,8 @@ export const decimalDownIcon = `<svg aria-hidden="true" fill="none" stroke="curr
 export const percentIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3" stroke-width="2"/><circle cx="17" cy="17" r="3" stroke-width="2"/><path stroke-width="2" stroke-linecap="round" d="M19 5L5 19"/></svg>`;
 /** Prijsbibliotheek: open boek. */
 export const libraryIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C10.5 5 8.5 4.5 4 4.5v13c4.5 0 6.5.5 8 2 1.5-1.5 3.5-2 8-2v-13c-4.5 0-6.5.5-8 2zm0 0v13"/></svg>`;
+/** Kostenrecept: een bouwdeel (gemetselde wand) uit zijn maten. */
+export const costRecipeIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5" stroke-width="2"/><path stroke-width="2" d="M3 9.5h18M3 14.5h18M9 4.5v5M15 9.5v5M9 14.5v5"/></svg>`;
 /** Kolom Hoeveelheid tonen of verbergen. */
 export const quantityIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" d="M9.5 4l-2 16m9-16l-2 16M4.5 9h16m-17 6h16"/></svg>`;
 /** Kolom Soort: een label (soort van een regel). */

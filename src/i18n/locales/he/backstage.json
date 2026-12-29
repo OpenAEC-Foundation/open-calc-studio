@@ -44,14 +44,10 @@
     "description": "שמירה בפורמט IFC‎ (IfcCostSchedule/IfcCostItem). נבנתה עם Tauri, React ו-TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "כלי קוד פתוח לענף הבנייה.",
-    "website": "אתר אינטרנט",
-    "github": "GitHub",
     "copyright": "רישיון MIT"
   },
   "importPanel": {
     "title": "ייבוא",
-    "fromFile": "מקובץ (.ifcx)",
-    "fromFileDesc": "פתיחת אומדן שנשמר בעבר.",
     "fromTemplate": "מקובץ IFC",
     "fromTemplateDesc": "ייבוא אומדן מקובץ IFC‎ הכולל IfcCostSchedule, או לוח זמנים מ-Open Planner Studio.",
     "cufDesc": "קובץ חישוב CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "שונה"
   },
   "recentFiles": "קבצים אחרונים",
-  "noRecentFiles": "אין קבצים אחרונים",
-  "openRecent": "נפתחו לאחרונה",
   "exportPanel": {
     "title": "ייצוא",
-    "asPdf": "כ-PDF",
-    "asPdfDesc": "ייצוא האומדן כמסמך PDF.",
-    "asImage": "כ-CSV",
     "asImageDesc": "ייצוא האומדן ככתב כמויות מתומחר בפורמט Excel.",
     "asHtml": "כ-IFC",
     "asHtmlDesc": "ייצוא לפורמט IFC‎ (IfcCostSchedule).",

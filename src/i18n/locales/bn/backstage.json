@@ -44,14 +44,10 @@
     "description": "IFC ফরম্যাটে (IfcCostSchedule/IfcCostItem) সংরক্ষণ করুন। Tauri, React ও TypeScript দিয়ে তৈরি।",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "নির্মাণশিল্পের জন্য ওপেন সোর্স টুল।",
-    "website": "ওয়েবসাইট",
-    "github": "GitHub",
     "copyright": "MIT লাইসেন্স"
   },
   "importPanel": {
     "title": "আমদানি",
-    "fromFile": "ফাইল থেকে (.ifcx)",
-    "fromFileDesc": "আগে সংরক্ষিত একটি প্রাক্কলন খুলুন।",
     "fromTemplate": "IFC ফাইল থেকে",
     "fromTemplateDesc": "IfcCostSchedule আছে এমন IFC ফাইল থেকে প্রাক্কলন, অথবা Open Planner Studio থেকে সময়সূচি আমদানি করুন।",
     "cufDesc": "CUF গণনা ফাইল 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "পরিবর্তিত"
   },
   "recentFiles": "সাম্প্রতিক ফাইল",
-  "noRecentFiles": "কোনো সাম্প্রতিক ফাইল নেই",
-  "openRecent": "সম্প্রতি খোলা",
   "exportPanel": {
     "title": "রপ্তানি",
-    "asPdf": "PDF হিসেবে",
-    "asPdfDesc": "প্রাক্কলনটি PDF ডকুমেন্ট হিসেবে রপ্তানি করুন।",
-    "asImage": "CSV হিসেবে",
     "asImageDesc": "প্রাক্কলনটি Excel দরপত্র তফসিল হিসেবে রপ্তানি করুন।",
     "asHtml": "IFC হিসেবে",
     "asHtmlDesc": "IFC ফরম্যাটে (IfcCostSchedule) রপ্তানি করুন।",

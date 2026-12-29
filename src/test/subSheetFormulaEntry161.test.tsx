@@ -124,6 +124,26 @@ describe('verwijzingen kiezen met de muis', () => {
     expect(cell('B1').computed).toBe(12);
   });
 
+  it('cellen los aanklikken in SUM geeft een getal', async () => {
+    const s = useAppStore.getState();
+    s.setSubSheetCell(sheetId, 'A1', '2');
+    s.setSubSheetCell(sheetId, 'A2', '3');
+    await renderEditor();
+    await mouse(cellEl('A3'), 'mousedown');
+    await key('=', node.querySelector('.subsheet-container')!);
+    const input = node.querySelector<HTMLInputElement>('.subsheet-cell-input')!;
+    await type(input, '=SUM(');
+    for (const ref of ['A1', 'A2']) {
+      await mouse(cellEl(ref), 'mousedown');
+      await mouse(cellEl(ref), 'mouseup', 0);
+      input.setSelectionRange(input.value.length, input.value.length);
+    }
+    expect(input.value).toBe('=SUM(A1+A2');
+    await key('Enter', input);
+    expect(cell('A3')).toMatchObject({ value: '=SUM(A1+A2)', computed: 5 });
+    expect(cellEl('A3').textContent).toBe('5,00');
+  });
+
   it('na een getal of verwijzing wordt de cel opgeteld', async () => {
     await renderEditor();
     await mouse(cellEl('C3'), 'mousedown');

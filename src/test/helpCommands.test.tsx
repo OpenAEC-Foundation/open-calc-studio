@@ -101,7 +101,8 @@ describe('listCommands', () => {
     const commands = listCommands();
     expect(new Set(commands.map((c) => c.id)).size).toBe(commands.length);
     // The ribbon commands, the views in the navigation on the left (Execution is one of them), Projects and Preferences.
-    expect(commands.length).toBe(defs.length + 14);
+    // Prompt & Estimate is an extension that is off by default (#307), so it is not listed.
+    expect(commands.length).toBe(defs.length + 13);
     for (const c of commands) {
       expect(c.label.trim(), c.id).not.toBe('');
       expect(c.location.trim(), c.id).not.toBe('');

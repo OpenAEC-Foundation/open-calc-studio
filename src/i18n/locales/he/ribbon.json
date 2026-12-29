@@ -2,8 +2,6 @@
   "tabs": {
     "file": "קובץ",
     "home": "אומדן",
-    "budget": "אומדן",
-    "view": "תצוגה",
     "rapportage": "דוחות",
     "offerte": "הצעת מחיר",
     "spreadsheet": "גיליון אלקטרוני",
@@ -29,8 +27,6 @@
     "blankLine": "שורה ריקה",
     "display": "תצוגה",
     "quantity": "כמות",
-    "theme": "ערכת נושא",
-    "companyDetails": "הגדרות האומדן",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "פשוט",
@@ -97,34 +93,20 @@
     "costRecipeTitle": "חישוב העלות של רכיב בניין אחד לפי מידותיו והצבתו באומדן"
   },
   "budget": {
-    "rows": "שורות",
-    "addRow": "שורה",
-    "addChapter": "פרק",
     "deleteRow": "מחיקה",
-    "organize": "ארגון",
     "moveUp": "הזזה למעלה",
-    "moveDown": "הזזה למטה",
-    "indent": "הגדלת כניסה",
-    "outdent": "הקטנת כניסה"
+    "moveDown": "הזזה למטה"
   },
   "rapportage": {
     "printing": "הדפסה",
     "print": "הדפסה",
-    "preview": "תצוגה מקדימה",
     "export": "ייצוא",
     "pdfExport": "ייצוא PDF",
     "excelExport": "ייצוא Excel",
     "ifcExport": "ייצוא IFC",
     "htmlExport": "ייצוא HTML",
-    "reports": "דוחות",
-    "clientBudget": "אומדן ללקוח",
-    "internalBudget": "פנימי",
-    "postCalc": "עלות בפועל",
-    "excelNotYet": "ייצוא Excel‎ אינו זמין עדיין.",
-    "postCalcNotYet": "חישוב העלות בפועל אינו זמין עדיין.",
     "reporting": "דיווח",
     "display": "תצוגה",
-    "quantities": "כמויות",
     "portrait": "לאורך",
     "landscape": "לרוחב",
     "pdfExportFailed": "ייצוא ה-PDF נכשל",
@@ -196,15 +178,8 @@
     "propName": "שם"
   },
   "view": {
-    "zoom": "מרחק מתצוגה",
     "zoomIn": "התקרבות",
-    "zoomOut": "התרחקות",
-    "structure": "מבנה",
-    "propertiesPanel": "מאפיינים",
-    "preferences": "העדפות",
-    "settings": "הגדרות",
-    "theme": "ערכת נושא",
-    "highContrast": "ניגודיות גבוהה"
+    "zoomOut": "התרחקות"
   },
   "spreadsheet": {
     "sheets": "גיליונות",

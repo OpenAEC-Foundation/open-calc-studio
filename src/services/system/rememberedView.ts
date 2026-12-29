@@ -1,4 +1,4 @@
-import { getColumnsForView, isColumnHideable } from '@/components/grid/gridConstants';
+import { columnWidthKey, getColumnsForView, isColumnHideable } from '@/components/grid/gridConstants';
 import { isProjectDocumentView, type ProjectDocumentView } from '@/services/report/projectDocumentViews';
 import { useAppStore, type AppStore } from '@/state/appStore';
 import { restorableContentTab, type GridView, type ReportView } from '@/state/slices/uiSlice';
@@ -11,7 +11,7 @@ import { storeGet, storeSet } from '@/utils/store';
  * its own, so two windows that change different things do not undo each other;
  * of the same thing the last choice counts, at the next start.
  */
-const FIELDS = ['gridView', 'hiddenColumns', 'showHoeveelheid', 'showSoort', 'gridZoom', 'reportView'] as const;
+const FIELDS = ['gridView', 'hiddenColumns', 'columnWidths', 'showHoeveelheid', 'showSoort', 'gridZoom', 'reportView'] as const;
 export type RememberedView = Pick<AppStore, typeof FIELDS[number]>;
 const keyOf = (field: keyof RememberedView) => `view.${field}`;
 
@@ -30,12 +30,19 @@ function knownColumns(input: object): Record<string, boolean> {
   return Object.fromEntries(Object.entries(input).filter(([key, value]) => known.has(key) && typeof value === 'boolean'));
 }
 
+/** The same for the widths a person dragged; a column never comes back narrower than it can be dragged. */
+function knownWidths(input: object): Record<string, number> {
+  const narrowest = new Map(GRID_VIEWS.flatMap((view) => getColumnsForView(view, true).map((column) => [columnWidthKey(view, column.key), column.minWidth] as const)));
+  return Object.fromEntries(Object.entries(input).filter(([key, width]) => narrowest.has(key) && Number.isFinite(width) && width >= narrowest.get(key)! && width <= 5000));
+}
+
 /** Only what still fits this version of the app; the rest keeps its default. */
 export function sanitizeRememberedView(stored: Record<string, unknown>): Partial<RememberedView> {
   const view: Partial<RememberedView> = {};
-  const { gridView, hiddenColumns, showHoeveelheid, showSoort, gridZoom, reportView } = stored;
+  const { gridView, hiddenColumns, columnWidths, showHoeveelheid, showSoort, gridZoom, reportView } = stored;
   if (GRID_VIEWS.includes(gridView as GridView)) view.gridView = gridView as GridView;
   if (hiddenColumns && typeof hiddenColumns === 'object' && !Array.isArray(hiddenColumns)) view.hiddenColumns = knownColumns(hiddenColumns);
+  if (columnWidths && typeof columnWidths === 'object' && !Array.isArray(columnWidths)) view.columnWidths = knownWidths(columnWidths);
   if (typeof showHoeveelheid === 'boolean') view.showHoeveelheid = showHoeveelheid;
   if (typeof showSoort === 'boolean') view.showSoort = showSoort;
   if (typeof gridZoom === 'number' && gridZoom >= 50 && gridZoom <= 200) view.gridZoom = gridZoom;
@@ -54,8 +61,16 @@ export async function loadRememberedView(): Promise<Partial<RememberedView> | nu
 function remember(before: RememberedView, now: RememberedView): void {
   for (const field of FIELDS) {
     // Storage that refuses must not bother the person: the app only forgets it.
-    if (now[field] !== before[field]) storeSet(keyOf(field), now[field]).catch(() => {});
+    if (now[field] === before[field]) continue;
+    if (field === 'columnWidths') rememberWidths(); else storeSet(keyOf(field), now[field]).catch(() => {});
   }
+}
+
+let widthsTimer: ReturnType<typeof setTimeout> | undefined;
+/** Dragging changes the width with every pixel; only where it ends is kept. */
+function rememberWidths(): void {
+  clearTimeout(widthsTimer);
+  widthsTimer = setTimeout(() => { storeSet(keyOf('columnWidths'), useAppStore.getState().columnWidths).catch(() => {}); }, 200);
 }
 
 let stop: (() => void) | undefined;

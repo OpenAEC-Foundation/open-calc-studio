@@ -149,12 +149,6 @@ export interface BackstagePanelRegistration {
 
 // ── Extension Catalog (remote registry) ──
 
-export interface ExtensionCatalog {
-  version: number;
-  lastUpdated: string;
-  extensions: CatalogEntry[];
-}
-
 export interface CatalogEntry {
   id: string;
   name: string;

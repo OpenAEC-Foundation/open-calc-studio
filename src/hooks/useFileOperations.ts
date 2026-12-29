@@ -7,31 +7,62 @@ import { useCallback } from 'react';
 import { documentChangedSince, serializeDocument } from '@/services/file/documentSnapshot';
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
-import { openImportResult, openProjectJson } from '@/services/file/openProject';
-import { fileNameFromPath, isImportCancelled, isNativeSavePath, openDesktopFile, saveDocumentTo, toIfcCalcPath } from '@/services/file/desktopFiles';
+import { openImportResult, openProjectJson, prepareImport } from '@/services/file/openProject';
+import { fileNameFromPath, isImportCancelled, isNativeSavePath, openDesktopFile, saveDocumentTo, toIfcCalcPath, toSavePath } from '@/services/file/desktopFiles';
 import { addRecentFile } from '@/services/file/recentFiles';
 import {
   isTauriEnvironment,
   openFileNative,
-  saveFileAsNative,
+  askSavePath,
   showMerged,
   showError,
 } from '@/services/file/nativeFileService';
 import { showImportWarnings } from '@/components/common/ImportWarningsDialog';
 import { confirmBc3Import } from '@/components/common/Bc3ReviewDialog';
 import type { DocumentTab } from '@/types/costModel';
-import { fileToWrite, withIfcxSource } from '@/services/ifcx/ifcxFile';
+import { fileToWrite, isIfcxPath, withIfcxSource } from '@/services/ifcx/ifcxFile';
 import { withReadingFile } from '@/components/common/BusyIndicator';
 import { confirmIfcxSchema } from '@/components/common/NewerSchemaDialog';
+
+/**
+ * The button that made the estimate keeps the focus: typing then goes nowhere and
+ * Enter presses it again, for one more estimate. The table takes over instead.
+ */
+function focusNewEstimate(): void {
+  const pressed = document.activeElement;
+  if (pressed instanceof HTMLButtonElement) pressed.blur();
+  requestAnimationFrame(() => {
+    // A field or a dialog that took the focus since keeps it; the button a closing menu gives it back to does not.
+    const now = document.activeElement;
+    if (now && now !== document.body && (!(now instanceof HTMLButtonElement) || now.closest('[role="dialog"]'))) return;
+    document.querySelector<HTMLElement>('.cost-grid')?.focus({ preventScroll: true });
+  });
+}
+
+/** The file that the save window of the browser gives back. */
+interface BrowserFile { name: string; createWritable: () => Promise<{ write: (text: string) => Promise<void>; close: () => Promise<void> }> }
+
+/** Saves, and says so when someone else changed the file too. */
+async function saveAndTell(id: string, path: string): Promise<void> {
+  const { merged, changes } = await saveDocumentTo(id, path);
+  if (merged || changes) await showMerged(path, changes);
+}
+
+/** Proposes the folder and name of the tab, and the format it has already; a new estimate becomes .ifcx. */
+async function saveToChosenPath(doc: DocumentTab): Promise<void> {
+  const path = await askSavePath(toSavePath(doc));
+  if (!path) return;
+  await saveAndTell(doc.id, path);
+  addRecentFile(path);
+}
 
 export function useFileOperations() {
   const { t } = useTranslation();
   const {
     updateDocument,
-    setCompanyInfo,
     addDocument,
     settings, updateSettings,
-  } = useAppStoreFields('updateDocument', 'setCompanyInfo', 'addDocument', 'settings', 'updateSettings');
+  } = useAppStoreFields('updateDocument', 'addDocument', 'settings', 'updateSettings');
 
   // ─── NEW FILE ───
   const newFile = useCallback(() => {
@@ -47,6 +78,7 @@ export function useFileOperations() {
       counter++;
     }
     addDocument({ id, filePath: null, fileName, isModified: false, items: createDefaultItems() });
+    focusNewEstimate();
   }, [addDocument, t]);
 
   // ─── SAVE (to existing path, or delegate to Save As) ───
@@ -76,25 +108,16 @@ export function useFileOperations() {
 
     if (doc.filePath && isNativeSavePath(doc.filePath) && isTauriEnvironment()) {
       try {
-        if (await saveDocumentTo(activeId, doc.filePath)) await showMerged(doc.filePath);
+        await saveAndTell(activeId, doc.filePath);
       } catch (err) {
         await showError(`Failed to save: ${err}`);
       }
     } else if (isTauriEnvironment()) {
       // Geen (native) pad — bv. een import uit .xls/.xtb: NOOIT het
       // bronbestand overschrijven met OCS-JSON, maar Opslaan-als tonen
-      // met .ifcCalc als standaard.
-      const defaultPath = toIfcCalcPath(doc.filePath, doc.fileName);
+      // met .ifcx als standaard.
       try {
-        const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }), doc.filePath);
-        if (savedPath) {
-          updateDocument(activeId, {
-            filePath: savedPath,
-            fileName: fileNameFromPath(savedPath),
-            isModified: documentChangedSince(useAppStore.getState(), activeId, json),
-          });
-          addRecentFile(savedPath);
-        }
+        await saveToChosenPath(doc);
       } catch (err) {
         await showError(`Failed to save: ${err}`);
       }
@@ -116,10 +139,6 @@ export function useFileOperations() {
     // Zelfde serialisatie als de controle op wijzigingen: met de aanmaakdatum
     // van het bestand en het actieve spreadsheet (knownbugs 110, 111).
     const json = serializeDocument(state, doc);
-    // Prefer the active tab's folder + filename, but always with .ifcCalc als
-    // standaardformaat — ook als het document uit een import (.xls/.xtb/…)
-    // komt. Opslaan-als schrijft immers altijd het native OCS-formaat.
-    const defaultPath = toIfcCalcPath(doc.filePath, doc.fileName);
 
     if (getSiteHost()) {
       try { await saveHostedFile(activeId, true); } catch (err) { await showError(`Failed to save: ${err instanceof Error ? err.message : JSON.stringify(err)}`); }
@@ -127,19 +146,11 @@ export function useFileOperations() {
     }
     if (isTauriEnvironment()) {
       try {
-        const savedPath = await saveFileAsNative(withIfcxSource(json, doc.ifcxSource), defaultPath, (ifcxSource) => updateDocument(activeId, { ifcxSource }), doc.filePath);
-        if (savedPath) {
-          updateDocument(activeId, {
-            filePath: savedPath,
-            fileName: fileNameFromPath(savedPath),
-            isModified: documentChangedSince(useAppStore.getState(), activeId, json),
-          });
-          addRecentFile(savedPath);
-        }
+        await saveToChosenPath(doc);
       } catch (err) {
         await showError(`Failed to save: ${err}`);
       }
-    } else {
+    } else if (!await browserSaveAs(json, doc)) {
       await browserDownload(json, doc);
     }
   }, [updateDocument]);
@@ -190,11 +201,51 @@ export function useFileOperations() {
   }, [settings.recentFiles, updateSettings]);
 
   // ─── Browser fallbacks ───
+  /**
+   * Save as in a browser that can show the save window of the computer (Chrome, Edge): folder, name and
+   * file type, .ifcCalc or .ifcx. False when there is no such window here; the file is then downloaded.
+   */
+  async function browserSaveAs(json: string, doc: DocumentTab): Promise<boolean> {
+    const { showSaveFilePicker } = window as unknown as { showSaveFilePicker?: (options: object) => Promise<BrowserFile> };
+    if (!showSaveFilePicker) return false;
+    const native = { description: 'Open Calc Studio', accept: { 'application/json': ['.ifcCalc'] } };
+    const ifcx = { description: 'IFCX (IFC5)', accept: { 'application/json': ['.ifcx'] } };
+    const withSource = withIfcxSource(json, doc.ifcxSource);
+    // Choosing an existing file empties it at once, so what cannot be written must not be on offer.
+    let ifcxFile: ReturnType<typeof fileToWrite> | undefined;
+    try { ifcxFile = fileToWrite('a.ifcx', withSource); }
+    catch (err) { await showError(`${err instanceof Error ? err.message : err}`); }
+    const suggested = toSavePath({ ...doc, filePath: null, ...(ifcxFile ? {} : { openedAsIfcx: false }) });
+    let chosen: BrowserFile;
+    try {
+      chosen = await showSaveFilePicker.call(window, {
+        suggestedName: suggested,
+        types: !ifcxFile ? [native] : isIfcxPath(suggested) ? [ifcx, native] : [native, ifcx],
+      });
+    } catch (err) {
+      // Cancelled: nothing is saved. Any other reason, such as a page inside another site: download it.
+      return (err as { name?: string } | null)?.name === 'AbortError';
+    }
+    try {
+      const file = ifcxFile && isIfcxPath(chosen.name) ? ifcxFile : fileToWrite(chosen.name, withSource);
+      const stream = await chosen.createWritable();
+      await stream.write(file.content);
+      await stream.close();
+      updateDocument(doc.id, {
+        fileName: fileNameFromPath(chosen.name), ifcxSource: file.ifcxSource, openedAsIfcx: isIfcxPath(chosen.name),
+        isModified: documentChangedSince(useAppStore.getState(), doc.id, json),
+      });
+    } catch (err) {
+      await showError(`Failed to save: ${err instanceof Error ? err.message : err}`);
+    }
+    return true;
+  }
+
   /** Opslaan in de browser: het bestand downloaden. */
   async function browserDownload(json: string, doc: DocumentTab) {
-    // Een begroting uit een .ifcx gaat weer als .ifcx terug, met alles wat andere software erin zette (#235).
+    // Een .ifcx, met alles wat andere software erin zette, tenzij de begroting uit een .ifcCalc komt (#235).
     const native = toIfcCalcPath(null, doc.fileName || 'begroting');
-    let name = doc.openedAsIfcx ? native.replace(/\.ifcCalc$/, '.ifcx') : native;
+    let name = toSavePath({ ...doc, filePath: null });
     let file: ReturnType<typeof fileToWrite>;
     try { file = fileToWrite(name, withIfcxSource(json, doc.ifcxSource)); }
     catch (err) {
@@ -245,18 +296,16 @@ export function useFileOperations() {
       i => i.fileExtensions.some(fe => fe.replace(/^\./, '') === ext),
     );
     if (imp) {
-      const importResult = await imp.handler(file);
+      const importResult = prepareImport({ warnings: [], ...await imp.handler(file) });
       // A FIEBDC-3 file is checked first (#161); the findings are in that window.
       if (!await confirmBc3Import(importResult, file.name)) return;
-      const id = crypto.randomUUID();
-      addDocument({ id, filePath: null, fileName: file.name.replace(/\.[^.]+$/, ''), isModified: false, items: importResult.items, schedule: importResult.schedule });
-      if (importResult.companyInfo) setCompanyInfo(importResult.companyInfo);
+      openImportResult(importResult, file.name.replace(/\.[^.]+$/, ''));
       if (!importResult.bc3Review) showImportWarnings(importResult, file.name);
       return;
     }
     // Een planning of kostenplan in IFC is tekst, maar geen native project (#155).
     if (ext === 'ifc') {
-      const importResult = await (await import('@/lib/importers')).importBudget(await file.arrayBuffer(), file.name);
+      const importResult = prepareImport(await (await import('@/lib/importers')).importBudget(await file.arrayBuffer(), file.name));
       openImportResult(importResult, file.name.replace(/\.[^.]+$/, ''));
       showImportWarnings(importResult, file.name);
       return;

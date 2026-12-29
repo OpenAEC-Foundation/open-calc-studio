@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Datoteka",
     "home": "Troškovnik",
-    "budget": "Troškovnik",
-    "view": "Prikaz",
     "rapportage": "Izvještaji",
     "offerte": "Ponuda",
     "spreadsheet": "Proračunska tablica",
@@ -29,8 +27,6 @@
     "blankLine": "Prazan redak",
     "display": "Prikaz",
     "quantity": "Količina",
-    "theme": "Tema",
-    "companyDetails": "Postavke troškovnika",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Jednostavno",
@@ -96,34 +92,20 @@
     "costRecipeTitle": "Izračunajte trošak jednog građevnog elementa iz njegovih dimenzija i stavite ga u troškovnik"
   },
   "budget": {
-    "rows": "Redci",
-    "addRow": "Redak",
-    "addChapter": "Poglavlje",
     "deleteRow": "Izbriši",
-    "organize": "Organiziraj",
     "moveUp": "Pomakni gore",
-    "moveDown": "Pomakni dolje",
-    "indent": "Uvuci",
-    "outdent": "Izvuci"
+    "moveDown": "Pomakni dolje"
   },
   "rapportage": {
     "printing": "Ispis",
     "print": "Ispiši",
-    "preview": "Pregled",
     "export": "Izvoz",
     "pdfExport": "PDF izvoz",
     "excelExport": "Excel izvoz",
     "ifcExport": "IFC izvoz",
     "htmlExport": "HTML izvoz",
-    "reports": "Izvještaji",
-    "clientBudget": "Troškovnik za naručitelja",
-    "internalBudget": "Interni",
-    "postCalc": "Nakn. kalk.",
-    "excelNotYet": "Izvoz u Excel još nije dostupan.",
-    "postCalcNotYet": "Naknadna kalkulacija još nije dostupna.",
     "reporting": "Izvještavanje",
     "display": "Prikaz",
-    "quantities": "Količine",
     "portrait": "Uspravno",
     "landscape": "Položeno",
     "pdfExportFailed": "Izvoz u PDF nije uspio",
@@ -195,15 +177,8 @@
     "propName": "Ime"
   },
   "view": {
-    "zoom": "Zumiranje",
     "zoomIn": "Uvećaj",
-    "zoomOut": "Umanji",
-    "structure": "Struktura",
-    "propertiesPanel": "Svojstva",
-    "preferences": "Postavke",
-    "settings": "Postavke",
-    "theme": "Tema",
-    "highContrast": "Visoki kontrast"
+    "zoomOut": "Umanji"
   },
   "spreadsheet": {
     "sheets": "Listovi",

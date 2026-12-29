@@ -1,9 +1,23 @@
 # Open Calc Studio — releasehistorie en voorbereiding
 
-Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
+Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51.0.md) · [2026.48.0](v2026.48.0.md) · [2026.46.1](v2026.46.1.md) · [2026.46.0](v2026.46.0.md).
 
 ## Nog niet uitgebracht
 
+- **Prompt & Begroot staat standaard uit** (#307): de assistent is een ingebouwde
+  extensie geworden. Zolang hij uit staat, zie je hem nergens. Gebruikte je hem al,
+  zet hem dan één keer aan bij **Bestand › Extensies › Prompt & Begroot**. Op een
+  telefoon en binnen een andere website is hij er niet meer.
+- **Eigen AI-model voor de assistent**: bij **Voorkeuren › AI-model** koppel je
+  in het bureaubladprogramma Claude, OpenAI, een lokaal model (Ollama) of een
+  ander adres in OpenAI-formaat, met een knop om de verbinding te testen. De
+  sleutel staat in de wachtwoordkluis van je computer, niet in de begroting.
+  **Prompt & Begroot** zegt vooraf waar je begroting heen gaat, en noemt prijzen
+  in een voorstel die van het model komen apart.
+- **Melding van een nieuwe versie** (#331): staat er een nieuwere versie klaar, dan
+  zie je dat rechtsboven in de titelbalk en één keer in een venster. **Download** opent
+  de downloadpagina. Calc installeert zelf niets. Niet in de webversie en niet bij Snap
+  of Flatpak, want die werken vanzelf bij.
 - **Een rekenblad verwijderen** (#271): het rechtermuisknopmenu op de tab van een
   blad gaat naar boven open. **Verwijderen** viel onder de rand van het venster.
   De vraag vooraf noemt de regels die hun hoeveelheid uit het blad halen; die
@@ -16,6 +30,20 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   Backspace opent de cel leeg, en een afgekapte tekst lees je helemaal als je
   hem aanwijst. Nieuwe toetsen: Ctrl+D voert een waarde door naar beneden,
   Alt+pijl omhoog of omlaag verplaatst regels.
+- **Meteen typen in een nieuwe begroting:** na de knop **+** gaat wat je typt naar de
+  tabel. Voorheen bleef de knop actief en maakte Enter nog een begroting.
+- **Een nieuwe begroting wordt een `.ifcx`** (#235): dat stelt Calc voor bij **Opslaan** en
+  **Opslaan als**. Een begroting die al een `.ifcCalc` is, blijft dat. In de desktop-app
+  en in Chrome en Edge kun je zelf kiezen; andere browsers downloaden een `.ifcx`. Dubbelklikken op een `.ifcx` opent Calc. Opslaan in SuperCloud verandert niet.
+- **Opslaan als op de website:** in Chrome en Edge kies je nu zelf de map, de naam en het
+  bestandstype, `.ifcx` of `.ifcCalc`. Andere browsers downloaden het bestand, zoals
+  voorheen.
+- **Kolombreedtes blijven staan:** Calc onthoudt hoe breed je de kolommen maakte. Klik met
+  rechts op een kolomkop en kies **Standaardbreedtes herstellen** om ze terug te zetten.
+- **Melding tijdens importeren:** bij elk bestand zie je nu ook via Importeren dat Calc het bestand leest, net als bij Openen.
+- **BC3-bestand controleren** is overzichtelijker: het totaal in het bestand, het
+  berekende totaal en het verschil staan groot naast elkaar, met daaronder de
+  hoofdstukken en posten.
 - **Eigen recept van een post** (#233): klik met rechts op een post met regels en
   kies **Bewaren als recept…**. Per regel kies je of hij het aantal van de post
   volgt of vast blijft. Zet je het recept in een begroting, dan rekenen de regels
@@ -32,8 +60,8 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   nieuwe begroting mee. Projectgegevens en koppelingen gaan niet mee.
 - **Met twee mensen in hetzelfde `.ifcx`-bestand** (#250): sloeg een collega het
   bestand op terwijl jij het open had, dan blijven bij Opslaan die
-  wijzigingen en die van jou allebei staan. Calc meldt dat; open het bestand opnieuw
-  om die van je collega te zien. Veranderden jullie allebei hetzelfde, dan slaat Calc
+  wijzigingen en die van jou allebei staan. Die van je collega zie je meteen op je
+  scherm, met een melding welke regels anders zijn. Ongedaan maken begint dan opnieuw. Veranderden jullie allebei hetzelfde, dan slaat Calc
   niets op, noemt het de regels en kun je jouw versie onder een andere naam bewaren.
   Ook `save_budget` in de MCP-server werkt zo.
 - **Meten op PDF-tekeningen** (#161, idee en eerste versie van Juan): punten van een
@@ -42,6 +70,10 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   meetpunt in de buurt; een oppervlakte als **Rechthoek** met twee hoeken; een
   pagina een kwartslag draaien; en een hele tekening verwijderen, met vooraf hoeveel
   begrotingsregels eraan gekoppeld zijn.
+- **Stuks tellen op een PDF-tekening** (#293): met **Stuks** klik je deuren,
+  stopcontacten of palen aan. Elke klik zet een genummerde stip; het aantal is
+  te koppelen aan een regel, net als een lengte, en heeft geen schaal nodig. Een
+  meting maken, bewerken of verwijderen kun je nu ongedaan maken.
 - **IFC-elementen filteren op type en koppeling** (#161, idee van Juan): in 3D &
   Begroting kies je een IFC-type of "Nog niet gekoppeld"; het model toont dan alleen
   die elementen. Achter elk element staat het nummer van de regel die zijn hoeveelheid
@@ -65,6 +97,10 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
   worden gemarkeerd. Vergeten sluithaakjes worden bij Enter aangevuld
   (`=SUM(A1:A3` wordt `=SUM(A1:A3)`). Een nieuw blad heet in de taal van het
   programma, bijvoorbeeld "Sheet 2" of "Hoja 2".
+- **SUM met losse cellen**: `=SUM(A1+A2)`, `=SUM(A1;A2)` en `=SUM(A1:A3;B1)`
+  geven nu een getal. Voorheen kende een rekenblad alleen één bereik en bleef de
+  formule in de cel staan. `=SUM(10,20)` kan één getal zijn of twee; gebruik
+  daar een puntkomma.
 - **Ondertekening onder het Resumen** (#161, idee van Juan): het Spaanse
   Resumen eindigt nu met plaats en datum ("En Madrid, a 22 de diciembre de
   2026") en een vak om te tekenen voor wie de begroting opstelde. In
@@ -139,12 +175,50 @@ Volledige release-informatie: [2026.52.0](v2026.52.0.md) · [2026.51.0](v2026.51
 - **Opslag toevoegen kan altijd** (#330): ook in een begroting zonder
   opslagregels, zoals na sommige imports, staat nu **+ Opslag toevoegen**. De
   regels voor btw en afronding komen er dan meteen bij.
+- **Elke import heeft opslagen en btw** (vervolg op #330): bevat een bestand geen
+  opslagen, zoals Excel, CUF, RAW, ÖNORM of XPWE, dan staan ze er na het openen
+  op 0 %, met btw en afronding. Het totaal exclusief btw en de valuta blijven die
+  van het bestand. De importmelding noemt wat erbij kwam; zitten de prijzen al
+  inclusief btw, zet de btw dan op 0. De MCP-server doet hetzelfde: het totaal
+  inclusief btw (`grandTotal`) van een geïmporteerd bestand kan daardoor hoger zijn.
+  - Een DNC-bestand rekent nu met de percentages die erin staan.
+  - Een WpCalc-bestand zonder opslagen krijgt 0 % in plaats van Nederlandse percentages.
+  - Een nieuwe begroting in een land zonder bekend btw-tarief (VS, Canada, India en
+    landen die niet in de tabel staan) begint met 0 % btw in plaats van 21 %. Kies je
+    zo'n land in een bestaande begroting, dan gaat de btw ook naar 0 %, met de vraag
+    het percentage zelf in te vullen. Een zelf ingevuld percentage wijzigt niet zonder
+    te vragen.
+- **Opslagen per land:** een nieuwe begroting begint met opslagen die bij het land
+  passen. Duitsland, Oostenrijk, Frankrijk, het Verenigd Koninkrijk en Ierland hebben
+  hun eigen namen, op 0 %. Italië begint met 15 % spese generali en 10 % utile. Andere
+  landen krijgen bouwplaatskosten, algemene kosten, risico en winst op 0 %, in plaats
+  van de Nederlandse percentages. Nederland, Spanje en Mexico blijven zoals ze waren.
+  Kies je in een bestaande begroting een ander land, dan gaan de opslagen mee zolang
+  je er niets aan hebt gewijzigd; Ctrl+Z zet alles in één keer terug.
+- **Bij welke optieset hoort een optie** (#325): de lijstjes bij **Variant:** en
+  **Toewijzen aan variant** tonen "Optieset 6 › Optie A". Een nieuwe optieset
+  krijgt ook na verwijderen geen naam die al bestaat.
 - **Afdrukken:** tekens als `<` en `"` in Nr., Verrekenbaar en Tariefgroep komen als
   gewone tekst op papier.
 - **Desktop:** de app start zonder script van de website.
 - **Uitvoering:** tussen de totaalregels onder de tabel schemeren de posten niet meer door.
 - **Keuzelijsten:** het pijltje loopt niet meer door de gekozen tekst, zoals bij de termijn boven de
   Termijnstaat.
+- **Rustiger lint:** wat aan staat, heeft een dunne lijn en een zwaarder woord
+  in plaats van een oranje vlak. Past het lint niet in het venster, dan worden
+  grote knoppen klein en komen ze onder elkaar, in dezelfde volgorde. De
+  hover-tekst noemt nu ook de sneltoets, en een knop met een lijst heeft een
+  pijltje.
+- **Rekendienst (API) voor de SuperCloud** (#273): werkt nu ook op ARM-servers,
+  zegt bij onvolledige invoer wat er ontbreekt, en telt bij een gekozen variant
+  alleen die variant mee, net als het programma. Aantallen uit een rekenblad rekenen
+  mee als een cel wijzigt, en van een `.ifcx` geeft de dienst de totalen. Standaard
+  nu hoogstens 2 MB per verzoek en 2 berekeningen tegelijk; beide zijn in te stellen.
+
+## 2026.52.1
+
+- **Linux:** de AppImage opent weer op computers met een nieuw stuurprogramma voor
+  het beeld. Daar bleef het venster leeg.
 
 ## 2026.52.0
 

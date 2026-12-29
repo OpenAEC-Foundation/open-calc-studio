@@ -19,8 +19,7 @@ gh run watch RUN_ID --repo OpenAEC-Foundation/open-calc-studio --exit-status
 gh run download RUN_ID --repo OpenAEC-Foundation/open-calc-studio --dir test-builds
 ```
 
-The initial `codex/signed-test-builds` branch also triggers the workflow on push,
-so it can be tested before merging. Artifacts are retained for 14 days. A test
+Artifacts are retained for 14 days. A test
 run does not create a stable release, move a tag, publish to npm, or replace an
 existing release. Select a completed run's Artifacts section to download
 `open-calc-studio-Windows`, `open-calc-studio-Linux`, or
@@ -69,6 +68,14 @@ checked a minisign signature ([OpenAEC-Blueprint#33](https://github.com/OpenAEC-
 
 The signing key is kept offline by the OpenAEC Foundation. Without it, no update
 can be published that the installer accepts.
+
+## The notice in the app
+
+The desktop app asks GitHub at most once per six hours for the latest release and
+says so when it is newer: a text in the title bar, and a window once per version
+(`src/services/system/updateNotice.ts`). The button opens the release page. The app
+does not download, install, close or start the OpenAEC Installer. The web version,
+hosted builds, Snap and Flatpak do not check.
 
 ## What gets verified
 
@@ -135,8 +142,8 @@ PDF utilities), verifies the slices and retains them in the signed app.
 
 Updater artifacts require `plugins.updater.pubkey` in the Tauri configuration,
 using the existing public `UPDATER_PUBKEY`. The pre-build check rejects a missing,
-malformed or different key. This configuration does not enable automatic update
-requests in the app; updates are handled by the OpenAEC Installer.
+malformed or different key. This configuration does not let the app update
+itself: it only tells that there is a newer version (see above).
 
 The collector names the macOS archive `<app>_<version>_universal.app.tar.gz`
 so the Installer can discover both Intel and Apple Silicon. Renaming preserves

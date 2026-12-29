@@ -107,20 +107,20 @@ export const fileHandlers: Handlers = {
     const { activeDocumentId, documents } = store();
     if (!activeDocumentId) fail('no estimate is open. file.new opens one.');
     const { filePath, fileName } = estimate(activeDocumentId);
-    const { isNativeSavePath, saveDocumentTo, toIfcCalcPath } = await import('@/services/file/desktopFiles');
+    const { isNativeSavePath, saveDocumentTo, toSavePath } = await import('@/services/file/desktopFiles');
     const own = filePath && isNativeSavePath(filePath) ? filePath : null;
     const path = given === undefined || (own && samePath(own, given)) ? own : given;
-    if (!path) return fail(`${fileName} has no file of its own yet; give a path${filePath ? `, such as ${toIfcCalcPath(filePath, fileName)}` : ' that ends in .ifcCalc'}.`);
+    if (!path) return fail(`${fileName} has no file of its own yet; give a path${filePath ? `, such as ${toSavePath(estimate(activeDocumentId))}` : ' that ends in .ifcx'}.`);
     if (path !== own) {
       if (!isNativeSavePath(path)) fail('path has to end in .ifcCalc or .ifcx. For another format there is file.export.');
       if (documents.some(doc => doc.id !== activeDocumentId && doc.filePath && samePath(doc.filePath, path))) fail(`${path} is open in another tab.`);
       await checkPath(path, overwrite);
     }
-    const merged = await saveDocumentTo(activeDocumentId, path);
+    const { merged, changes } = await saveDocumentTo(activeDocumentId, path);
     addRecentFile(path);
     // The person may have closed it meanwhile; the file is there.
     const saved = store().documents.find(doc => doc.id === activeDocumentId);
-    return { ...(saved ? describe(saved) : { path }), ...(merged ? { merged } : {}) };
+    return { ...(saved ? describe(saved) : { path }), ...(merged ? { merged } : {}), ...(changes?.length ? { changes } : {}) };
   },
 
   'file.activate': ({ id }: { id: string }) => {

@@ -37,9 +37,10 @@ The same workspace opens catalogue-price updates and source-revision comparisons
 
 ### Prompt & Estimate
 
-Choose **Prompt & Estimate** to keep the estimating assistant beside the grid.
-Review a financial proposal before applying it; AI service configuration is required
-for assistant requests. The screenshot shows the interface without sending a prompt.
+Off by default: switch it on under **File › Extensions**. **Prompt & Estimate** then
+keeps the estimating assistant beside the grid.
+Review a financial proposal before applying it. Free questions need an AI model of
+your own, set in the desktop app under **Preferences › AI model**. The screenshot shows the interface without sending a prompt.
 
 [![Prompt and Estimate workspace with assistant examples beside the open estimate](docs/screenshots/2026.45.0/prompt-estimate.jpg)](docs/screenshots/2026.45.0/prompt-estimate.jpg)
 
@@ -54,7 +55,7 @@ using public sample data. [Screenshot sources](docs/screenshots/2026.45.0/README
 2. Use **Projects & files** to open an estimate or the example project.
 3. Edit in **Estimate**, or choose **Guided estimate** for the five-step route.
 4. Use **Review center** to inspect sources, units and prices before delivery.
-5. Save a native `.ifcCalc` project. In a standalone browser, saving downloads a copy;
+5. Save the project; a new one becomes an `.ifcx` file. In a standalone browser, saving downloads a copy;
    a hosted session saves through its site's storage contract.
 
 ## New in 2026.52.0
@@ -192,7 +193,7 @@ configuration. The DynLex work is a small research prototype, not a rewrite.
 | Hosted web/mobile | Static platform build; host-owned storage and authentication | [SuperCloud contract](docs/supercloud.md) |
 | React/JS SDK | `@openaec/open-calc-studio`, `/core`, `/isolated`, `/importers`, `/converters` | [Library integration](docs/library-integration.md) |
 | Native library | Public ABI 1; Windows DLL, Linux .so, macOS .dylib build matrix; runs the desktop UI | [C/C# examples](packages/native/README.md) |
-| Headless service | Two inline calculation tools over REST and HTTP-MCP; no desktop or server file access | [Cloud API / AWS template](docs/cloud-api.md) |
+| Headless service | Five calculation tools (project totals and cost recipes) over REST and HTTP-MCP; no desktop or server file access | [Cloud API / AWS template](docs/cloud-api.md) |
 | Standalone MCP | stdio; budget files, converters and an optional desktop bridge | [MCP setup](mcp-server/README.md), [desktop automation](docs/mcp-desktop.md) |
 
 A native UI library is not the headless calculation API. An MCP server is not by itself an interactive Claude connector. See the acceptance matrix for what has actually been verified.

@@ -1,6 +1,6 @@
 {
   "name": "open-calc-studio-mcp",
-  "version": "2026.52.0",
+  "version": "2026.52.1",
   "description": "MCP server for Open Calc Studio budget files",
   "private": true,
   "type": "module",
@@ -20,8 +20,7 @@
     "@xmldom/xmldom": "^0.9.10",
     "mdb-reader": "^3.2.0",
     "sql.js": "^1.14.1",
-    "ws": "^8.20.0",
-    "xlsx": "file:../vendor/xlsx-0.20.3.tgz"
+    "ws": "^8.20.0"
   },
   "devDependencies": {
     "@types/node": "^25.5.0",

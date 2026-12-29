@@ -47,3 +47,16 @@ export function markupBlocks(items: CostItem[]): MarkupBlocks {
   const block = new Set(mixed ? markups.filter(isOverhead).map((i) => i.id) : markups.slice(0, first).map((i) => i.id));
   return { markups, inCostPrice: (item) => block.has(item.id), costPriceRows: mixed ? 0 : first, mixed };
 }
+
+/**
+ * The items without tail rows that change nothing in the total excluding tax: markups at 0 %,
+ * tax, and rounding that is off. An import gets those rows (completeTail); a file with direct
+ * costs only has no place for them, and does not miss them.
+ */
+export function withoutNeutralTail(items: CostItem[]): CostItem[] {
+  return items.filter(item => {
+    if (!isStagartRowType(item.rowType)) return true;
+    if (isMarkupRow(item)) return !!item.staartPercentage;
+    return item.rowType === 'staart_afronding' && !!(item.staartVastBedrag || item.staartDoelbedrag != null || item.staartAfrondingStap);
+  });
+}

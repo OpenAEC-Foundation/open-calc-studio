@@ -1,5 +1,5 @@
 import { uiText } from '@/i18n/uiText';
-import type { PdfPoint, PdfSource, PdfWorkspace, SavedPdfMeasurement } from '@/types/pdfWorkspace';
+import type { PdfMeasurementStep, PdfMeasurementType, PdfPoint, PdfSource, PdfWorkspace, SavedPdfMeasurement } from '@/types/pdfWorkspace';
 import type { QuantityLink } from '@/types/costModel';
 
 export function emptyPdfWorkspace(): PdfWorkspace {
@@ -44,7 +44,11 @@ export function createPdfQuantityResolver(workspace?: PdfWorkspace): PdfQuantity
 export function resolvePdfQuantity(link: Extract<QuantityLink, { source: 'pdf' }>, workspace?: PdfWorkspace): number | null {
   return createPdfQuantityResolver(workspace).resolve(link);
 }
-export function measurePoints(points: PdfPoint[], type: 'length' | 'area', mmPerPoint: number): number {
+export function measurePoints(points: PdfPoint[], type: PdfMeasurementType, mmPerPoint: number): number {
+  if (type === 'count') { // the number of marks; no scale involved (#293)
+    if (!points.length || points.some(p => !Number.isFinite(p.x) || !Number.isFinite(p.y))) throw new Error(uiText("pdf.error.points", "Not enough valid measurement points."));
+    return points.length;
+  }
   if (!Number.isFinite(mmPerPoint) || mmPerPoint <= 0) throw new Error(uiText("pdf.error.calibrate", "Calibrate the scale first."));
   if (points.length < (type === 'area' ? 3 : 2) || points.some(p => !Number.isFinite(p.x) || !Number.isFinite(p.y))) throw new Error(uiText("pdf.error.points", "Not enough valid measurement points."));
   if (type === 'length') return points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p.x - points[i].x, p.y - points[i].y), 0) * mmPerPoint / 1000;
@@ -72,6 +76,30 @@ export function remeasure(m: SavedPdfMeasurement, mmPerPoint: number): number {
     if (!m.mmPerPoint || !Number.isFinite(mmPerPoint) || mmPerPoint <= 0) throw error;
     return m.value * (mmPerPoint / m.mmPerPoint) ** (m.type === 'area' ? 2 : 1);
   }
+}
+/** The measurement at the scale of its page now. A count, and one of Open PDF Studio, does not depend on that scale. */
+export function atPageScale(m: SavedPdfMeasurement, mmPerPoint: number | undefined): SavedPdfMeasurement {
+  if (!mmPerPoint || m.type === 'count' || m.origin !== 'open-calc-studio' || m.mmPerPoint === mmPerPoint) return m;
+  return { ...m, mmPerPoint, value: remeasure(m, mmPerPoint) };
+}
+/** Set the scale of a page and measure its own measurements again. */
+export function calibratePage(source: PdfSource, page: number, mmPerPoint: number): PdfSource {
+  return { ...source, pageScales: { ...source.pageScales, [page]: mmPerPoint }, measurements: source.measurements.map(m => m.page === page ? atPageScale(m, mmPerPoint) : m) };
+}
+/**
+ * Put one measurement in place (or take it away), and the step that turns this back. Only that
+ * measurement: a drawing or measurement added since then stays. Null when the drawing is gone.
+ */
+export function swapPdfMeasurement(workspace: PdfWorkspace | undefined, step: PdfMeasurementStep): { workspace: PdfWorkspace; back: PdfMeasurementStep } | null {
+  const source = workspace?.sources.find(s => s.id === step.sourceId);
+  if (!workspace || !source) return null;
+  const found = source.measurements.findIndex(m => m.id === step.id), place = found < 0 ? source.measurements.length : found;
+  const measurements = source.measurements.filter(m => m.id !== step.id);
+  if (step.measurement) measurements.splice(step.index ?? place, 0, atPageScale(step.measurement, source.pageScales[String(step.measurement.page)]));
+  return {
+    workspace: { ...workspace, sources: workspace.sources.map(s => s.id === source.id ? { ...s, measurements } : s) },
+    back: { sourceId: source.id, id: step.id, measurement: source.measurements[found] ?? null, index: place },
+  };
 }
 /**
  * Omtrek zonder dubbele punten: een punt dat (bijna) op het vorige ligt valt weg, net als een
@@ -108,7 +136,7 @@ function polygonSelfIntersects(points: PdfPoint[]): boolean {
  * Volgnummer voor een nieuwe eigen meting van dit type: het hoogste bestaande nummer + 1, zodat
  * er na een verwijdering geen twee metingen met hetzelfde label ontstaan (knownbug 156).
  */
-export function nextMeasurementNumber(measurements: readonly SavedPdfMeasurement[], type: 'length' | 'area'): number {
+export function nextMeasurementNumber(measurements: readonly SavedPdfMeasurement[], type: PdfMeasurementType): number {
   let highest = 0;
   for (const m of measurements) {
     if (m.type !== type || m.origin !== 'open-calc-studio') continue;
