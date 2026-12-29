@@ -4,11 +4,10 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ## Nog niet uitgebracht
 
-- **Rekendienst (API) voor de SuperCloud** (#273): werkt nu ook op ARM-servers,
-  zegt bij onvolledige invoer wat er ontbreekt, en telt bij een gekozen variant
-  alleen die variant mee, net als het programma. Aantallen uit een rekenblad rekenen
-  mee als een cel wijzigt, en van een `.ifcx` geeft de dienst de totalen. Standaard nu hoogstens 2 MB per
-  verzoek en 2 berekeningen tegelijk; beide zijn in te stellen.
+- **Melding van een nieuwe versie** (#331): staat er een nieuwere versie klaar, dan
+  zie je dat rechtsboven in de titelbalk en één keer in een venster. **Download** opent
+  de downloadpagina. Calc installeert zelf niets. Niet in de webversie en niet bij Snap
+  of Flatpak, want die werken vanzelf bij.
 - **Een rekenblad verwijderen** (#271): het rechtermuisknopmenu op de tab van een
   blad gaat naar boven open. **Verwijderen** viel onder de rand van het venster.
   De vraag vooraf noemt de regels die hun hoeveelheid uit het blad halen; die
@@ -156,6 +155,9 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 - **Opslag toevoegen kan altijd** (#330): ook in een begroting zonder
   opslagregels, zoals na sommige imports, staat nu **+ Opslag toevoegen**. De
   regels voor btw en afronding komen er dan meteen bij.
+- **Bij welke optieset hoort een optie** (#325): de lijstjes bij **Variant:** en
+  **Toewijzen aan variant** tonen "Optieset 6 › Optie A". Een nieuwe optieset
+  krijgt ook na verwijderen geen naam die al bestaat.
 - **Afdrukken:** tekens als `<` en `"` in Nr., Verrekenbaar en Tariefgroep komen als
   gewone tekst op papier.
 - **Desktop:** de app start zonder script van de website.
@@ -167,6 +169,11 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   grote knoppen klein en komen ze onder elkaar, in dezelfde volgorde. De
   hover-tekst noemt nu ook de sneltoets, en een knop met een lijst heeft een
   pijltje.
+- **Rekendienst (API) voor de SuperCloud** (#273): werkt nu ook op ARM-servers,
+  zegt bij onvolledige invoer wat er ontbreekt, en telt bij een gekozen variant
+  alleen die variant mee, net als het programma. Aantallen uit een rekenblad rekenen
+  mee als een cel wijzigt, en van een `.ifcx` geeft de dienst de totalen. Standaard
+  nu hoogstens 2 MB per verzoek en 2 berekeningen tegelijk; beide zijn in te stellen.
 
 ## 2026.52.1
 
