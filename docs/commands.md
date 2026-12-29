@@ -85,7 +85,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `project.summary` |  | Read the project data, labour rates, the amount per chapter, the direct costs, the markups and the total with and without VAT. With variants: of the one on the screen. |
 | `project.set` | values | Fill in the project data: name of the estimate, client, project number, author, currency and more. |
 | `project.setContract` | values | Fill in the contract, for settlement during construction. Amounts are without VAT. |
-| `project.setCountry` | country, replaceOwnValues?, replaceOwnCaptions? | Choose the country, with its currency, tax and price library; new estimates start with it too. Prices are not converted. Tax rates and captions that a person changed stay, unless asked otherwise. |
+| `project.setCountry` | country, replaceOwnValues?, replaceOwnCaptions? | Choose the country, with its currency, tax, markups and price library; new estimates start with it too. Prices are not converted. Tax rates and captions that a person changed stay, unless asked otherwise; markups that a person changed always stay. |
 | `project.setLabourRates` | labourRates | Set the hourly rates of rate groups. Groups you leave out keep their rate. |
 | `project.scalePrices` | factor | Multiply all prices and hourly rates, such as by 1.1 for 10 % more. Markup percentages stay. |
 | `project.recalculate` |  | Calculate everything again and read the new totals. |

@@ -31,6 +31,10 @@ De onderste tabel, **Staartkosten**, bouwt vanuit de directe kosten de prijs op.
 
 Typ een percentage in de kolom **%** en druk op `Enter`; alle totalen rekenen direct mee. Elke wijziging maak je ongedaan met `Ctrl+Z`.
 
+### Opslagen per land
+
+Een nieuwe begroting krijgt de opslagen van het gekozen land. De stappen hierboven zijn die van Nederland. Duitsland, Oostenrijk, Frankrijk, het Verenigd Koninkrijk, Ierland, Italië, Spanje en Mexico hebben eigen regels met de namen die daar gebruikelijk zijn. Andere landen krijgen bouwplaatskosten, algemene kosten, risico en winst. Staan ze op 0%, vul dan zelf je percentages in.
+
 ### Eigen opslagen: naam, volgorde en grondslag
 
 - **Naam:** klik op de naam van een opslag en typ een nieuwe. `Enter` bewaart, `Esc` zet de oude terug.

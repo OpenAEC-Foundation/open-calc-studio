@@ -8,9 +8,24 @@ Project details has a **Country** field (`schedule.country`). Choosing a country
 
 - sets the **currency** (every country, from `currencyByCountry.ts`);
 - sets the **tax rows**: rate and label ("GST:", "Btw hoog:"), for the countries in `countries.json`;
+- gives the **markups** of the country, as long as nobody changed them (see below);
 - proposes the **price library**: the country's own, or the English library. The library dialog keeps its own choice, so a Flemish estimate (country Belgium) can still use the Dutch library. A library chosen by hand stays when the country changes.
 
 All of it is one undo step. When the currency or the tax rates were changed by hand, the app asks before replacing them; Cancel changes only the country. Opening an existing estimate changes nothing; files without a country have none.
+
+## Markups per country
+
+All sets are data in `src/services/project/countryMarkups.ts`:
+
+| Country | Markups |
+|---|---|
+| Netherlands, or no country | the standard set (`defaultBudget.ts`) |
+| Spain, Mexico | their own, with usual percentages (#161) |
+| Italy | spese generali 15% on the direct costs, utile 10% on both |
+| Germany, Austria, France, United Kingdom, Ireland | their own names, at 0% |
+| every other country | site costs, general overheads, risk and profit, at 0%, in the UI language |
+
+In an existing estimate a new country replaces the markups only while they are still exactly as the app wrote them: same rows, order, names, percentages (or all at 0%, as after an import), bases, and no notes. One change by hand and all of them stay. There is no question, and one undo step restores everything. Markups that are all at 0% stay at 0% once the estimate has amounts, so the total does not grow because of a country. Names are recognised in the UI languages loaded now; a name in another language counts as the user's own.
 
 ## The country of a new estimate
 
