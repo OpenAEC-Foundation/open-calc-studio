@@ -140,7 +140,8 @@ function withColumnChoice(hiddenColumns: Record<string, boolean>, key: string, h
 export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
   pdfPage: 1, pdfZoom: 1.5, pdfTool: 'pan', ifcSplitPercent: 50,
   setPdfPage: (page) => set({pdfPage: Math.max(1, Math.floor(page))}),
-  setPdfZoom: (zoom) => set({pdfZoom: Math.max(0.25, Math.min(5,zoom))}),
+  // A PDF page stops at 5; a DXF drawing goes further (pdfZoomLevels).
+  setPdfZoom: (zoom) => set({pdfZoom: Math.max(0.25, Math.min(40,zoom))}),
   setPdfTool: (tool) => set({pdfTool: tool}),
   setIfcSplitPercent: (percent) => set({ifcSplitPercent: Math.max(30,Math.min(70,percent))}),
   theme: 'light',

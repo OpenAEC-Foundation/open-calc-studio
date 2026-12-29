@@ -236,7 +236,7 @@ export const commands = [
   ['quantity.linkCell', 'Let a row take its quantity from a cell of a spreadsheet and stay linked to it. review.list shows when the cell has another value later; linking again takes it over. Not for a row with measurement lines.', { rowId: text, sheetId: text, cell: about(text, 'Such as B3.') }, changes],
   ['quantity.unlink', 'Cut the link between a row and the source of its quantity. The quantity stays.', { rowId: text }, changes],
   ['drawing.list', 'The drawings of the estimate with their scale and measurements.', {}],
-  ['drawing.add', 'Add a PDF drawing to the estimate. Returns the id.', { fileName: name, dataBase64: base64 }, changes],
+  ['drawing.add', 'Add a PDF or DXF drawing to the estimate. A DXF has one page. Returns the id.', { fileName: name, dataBase64: base64 }, changes],
   ['drawing.show', 'Show a drawing.', { id: text, page: optional(page) }, screen],
   ['drawing.remove', 'Remove a drawing. A row linked to one of its measurements keeps its quantity; a row linked to a sum is calculated again.', id, changes],
   ['drawing.calibrate', 'Set the scale of a page: two points and the real distance between them. Measurements on that page are calculated again, except counts and those of Open PDF Studio.', { id: text, page, points: about(list(object({ x: number, y: number }), { minItems: 2, maxItems: 2 }), 'In PDF points from the top left of the page.'), meters: { type: 'number', exclusiveMinimum: 0 } }, changes],

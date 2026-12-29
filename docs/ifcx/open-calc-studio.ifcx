@@ -1465,6 +1465,26 @@
             "dataBase64": {
               "dataType": "String"
             },
+            "dxfFrame": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "left": {
+                    "dataType": "Real"
+                  },
+                  "top": {
+                    "dataType": "Real"
+                  },
+                  "width": {
+                    "dataType": "Real"
+                  },
+                  "height": {
+                    "dataType": "Real"
+                  }
+                }
+              },
+              "optional": true
+            },
             "pageScales": {
               "dataType": "Array",
               "arrayRestrictions": {
@@ -1553,6 +1573,15 @@
                       },
                       "verified": {
                         "dataType": "Boolean",
+                        "optional": true
+                      },
+                      "shapes": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "String"
+                          }
+                        },
                         "optional": true
                       }
                     }

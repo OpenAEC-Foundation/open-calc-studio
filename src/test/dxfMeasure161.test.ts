@@ -1,59 +1,18 @@
 /**
  * DXF drawings in the measure workspace (#161): parsing, totals per layer,
- * limits for hostile files, and putting an amount into an estimate row.
+ * limits for hostile files, and the page on which such a drawing is measured.
  */
-import { beforeEach, describe, expect, it } from 'vitest';
-import { bulgePolyline, countModelEntities, DXF_LIMITS, DxfReadError, type DxfLimits, layerTotals, parseDxfPlan } from '@/services/measurement/dxfPlan';
-import { pointsAmount, toMeters } from '@/services/measurement/dxfGeometry';
-import { applyDxfAmount, dxfTargetRows } from '@/services/measurement/dxfTransfer';
-import { useAppStore } from '@/state/appStore';
-import type { CostItem } from '@/types/costModel';
-
-/** DXF text from group code / value pairs. */
-const dxf = (...pairs: (string | number)[]) => pairs.join('\n') + '\n';
-
-const header = (insunits: number) => ['0', 'SECTION', '2', 'HEADER', '9', '$INSUNITS', '70', insunits, '0', 'ENDSEC'];
-const tables = [
-  '0', 'SECTION', '2', 'TABLES',
-  '0', 'TABLE', '2', 'LAYER', '70', 2,
-  '0', 'LAYER', '2', 'WALLS', '70', 0, '62', 7,
-  '0', 'LAYER', '2', 'HIDDEN', '70', 0, '62', -7, // negative colour = layer off
-  '0', 'ENDTAB',
-  '0', 'ENDSEC',
-];
-const blocks = [
-  '0', 'SECTION', '2', 'BLOCKS',
-  // A door: a 900 long leaf.
-  '0', 'BLOCK', '8', '0', '2', 'DOOR', '70', 0, '10', 0, '20', 0, '30', 0, '3', 'DOOR',
-  '0', 'LINE', '8', '0', '10', 0, '20', 0, '30', 0, '11', 900, '21', 0, '31', 0,
-  '0', 'ENDBLK',
-  // A block that refers to itself must not loop.
-  '0', 'BLOCK', '8', '0', '2', 'LOOP', '70', 0, '10', 0, '20', 0, '30', 0, '3', 'LOOP',
-  '0', 'INSERT', '8', '0', '2', 'LOOP', '10', 0, '20', 0, '30', 0,
-  '0', 'ENDBLK',
-  '0', 'ENDSEC',
-];
-const entities = [
-  '0', 'SECTION', '2', 'ENTITIES',
-  '0', 'LINE', '5', 'A1', '8', 'WALLS', '10', 0, '20', 0, '30', 0, '11', 3000, '21', 0, '31', 0,
-  '0', 'LINE', '5', 'A2', '8', 'WALLS', '10', 0, '20', 0, '30', 0, '11', 0, '21', 4000, '31', 0,
-  // A closed 2000 x 1000 room outline.
-  '0', 'LWPOLYLINE', '5', 'B1', '8', 'ROOMS', '90', 4, '70', 1,
-  '10', 0, '20', 0, '10', 2000, '20', 0, '10', 2000, '20', 1000, '10', 0, '20', 1000,
-  // Two doors, one rotated and scaled.
-  '0', 'INSERT', '5', 'C1', '8', 'DOORS', '2', 'DOOR', '10', 100, '20', 100, '30', 0,
-  '0', 'INSERT', '5', 'C2', '8', 'DOORS', '2', 'DOOR', '10', 500, '20', 500, '30', 0, '41', 2, '42', 2, '50', 90,
-  '0', 'INSERT', '5', 'C3', '8', 'DOORS', '2', 'LOOP', '10', 0, '20', 0, '30', 0,
-  '0', 'INSERT', '5', 'C4', '8', 'DOORS', '2', '__proto__', '10', 0, '20', 0, '30', 0,
-  '0', 'CIRCLE', '5', 'D1', '8', 'COLUMNS', '10', 0, '20', 0, '30', 0, '40', 100,
-  '0', 'TEXT', '5', 'E1', '8', 'WALLS', '10', 0, '20', 0, '30', 0, '40', 250, '1', 'Kitchen',
-  '0', 'ENDSEC',
-];
-const sample = dxf(...header(4), ...tables, ...blocks, ...entities, '0', 'EOF');
+import { describe, expect, it } from 'vitest';
+import { dxfLayers } from '@/components/viewers/DxfLayers';
+import { DXF_PAGE_SIZE, dxfFrame, dxfPageSize, measurableShapes, metersPerUnitFor, mmPerPointFor, nearestShape, shapeCentre, shapesOnPage, shapesValue } from '@/services/measurement/dxfPage';
+import { bulgePolyline, countModelEntities, DXF_LIMITS, DxfReadError, type DxfLimits, parseDxfPlan } from '@/services/measurement/dxfPlan';
+import { measurePoints } from '@/services/pdf/pdfWorkspace';
+import { dxf, entities, header, sample } from './helpers/dxfSample';
 
 describe('parseDxfPlan', () => {
   const plan = parseDxfPlan(sample, 'floor.dxf');
-  const totals = Object.fromEntries(layerTotals(plan.shapes).map(t => [t.layer, t]));
+  const totals = Object.fromEntries(dxfLayers(plan.shapes).map(({ name, shapes, blocks }) => [name, {
+    shapes: shapes.length, length: shapesValue(shapes, 'length', 1), area: shapesValue(shapes, 'area', 1), blocks: Object.fromEntries(blocks.map(([block, found]) => [block, found.length])) }]));
 
   it('reads the unit from $INSUNITS', () => {
     expect(plan.metersPerUnit).toBe(0.001);
@@ -63,13 +22,13 @@ describe('parseDxfPlan', () => {
   it('totals the length of all lines on a layer', () => {
     expect(totals.WALLS.length).toBeCloseTo(7000);
     expect(totals.WALLS.shapes).toBe(2);
-    expect(toMeters(totals.WALLS.length, 'length', plan.metersPerUnit)).toBeCloseTo(7);
+    expect(shapesValue(plan.shapes.filter(shape => shape.layer === 'WALLS'), 'length', plan.metersPerUnit!)).toBeCloseTo(7);
   });
 
   it('gives a closed polyline its area and perimeter', () => {
     expect(totals.ROOMS.area).toBeCloseTo(2_000_000);
     expect(totals.ROOMS.length).toBeCloseTo(6000);
-    expect(toMeters(totals.ROOMS.area, 'area', plan.metersPerUnit)).toBeCloseTo(2);
+    expect(shapesValue(plan.shapes.filter(shape => shape.layer === 'ROOMS'), 'area', plan.metersPerUnit!)).toBeCloseTo(2);
     expect(totals.COLUMNS.area).toBeCloseTo(Math.PI * 100 * 100);
   });
 
@@ -130,64 +89,30 @@ describe('geometry', () => {
     expect(circle.area).toBeCloseTo(Math.PI);
   });
 
-  it('measures hand-drawn points', () => {
-    const square = [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 2, y: 2 }, { x: 0, y: 2 }];
-    expect(pointsAmount(square, 'length')).toBeCloseTo(6);
-    expect(pointsAmount(square, 'area')).toBeCloseTo(4);
-    expect(pointsAmount(square, 'count')).toBe(4);
-    expect(toMeters(4, 'area', 0.01)).toBeCloseTo(0.0004);
-    expect(toMeters(4, 'count', 0.01)).toBe(4);
-  });
-});
-
-function mkItem(partial: Partial<CostItem> & { id: string }): CostItem {
-  return {
-    parentId: null, sortOrder: 0, code: '', description: '', unit: 'm', quantity: null,
-    materialPrice: null, laborPrice: null, unitPrice: 0, total: 0, isCollapsed: false, depth: 0,
-    notes: '', ifcGuid: '', rowType: 'begrotingspost', staartPercentage: null, nr: '',
-    normQuantity: null, normFactor: null, normDivisor: null, normUnitPrice: null,
-    resourceType: null, resourceLibraryId: null, verrekenbaar: null, tariefGroep: null,
-    ...partial,
-  } as CostItem;
-}
-
-describe('applyDxfAmount', () => {
-  beforeEach(() => {
-    useAppStore.setState({ items: [
-      mkItem({ id: 'chapter', rowType: 'chapter' }),
-      mkItem({ id: 'wall', quantity: 5 }),
-      mkItem({ id: 'empty' }),
-    ] });
-  });
-  const item = (id: string) => useAppStore.getState().items.find(i => i.id === id)!;
-
-  it('offers only rows that can take measurement lines', () => {
-    expect(dxfTargetRows(useAppStore.getState().items).map(i => i.id)).toEqual(['wall', 'empty']);
+  it('measures on the page what the drawing says', () => {
+    const plan = parseDxfPlan(sample, 'floor.dxf'), frame = dxfFrame(plan.shapes), size = dxfPageSize(frame), onPage = shapesOnPage(plan, frame);
+    expect(Math.max(size.width, size.height)).toBeCloseTo(DXF_PAGE_SIZE);
+    const scale = mmPerPointFor(frame, .001);
+    expect(metersPerUnitFor(frame, scale)).toBeCloseTo(.001, 12);
+    expect(measurePoints(onPage[0].paths[0], 'length', scale)).toBeCloseTo(3);
+    expect(measurePoints(onPage.find(shape => shape.layer === 'ROOMS')!.paths[0], 'area', scale)).toBeCloseTo(2);
+    // Everything lies on the page, with y down: the top of the 4 m wall is above its foot.
+    for (const p of onPage.flatMap(shape => shape.paths.flat())) expect(p.x > 0 && p.y > 0 && p.x < size.width && p.y < size.height).toBe(true);
+    const [foot, top] = onPage[1].paths[0]; expect(top.y).toBeLessThan(foot.y);
   });
 
-  it('adds a length as a new measurement line and keeps the old quantity as a line', () => {
-    expect(applyDxfAmount('wall', 7, 'length', 'floor.dxf · layer WALLS', 'line', 'undo')).toBe(true);
-    const lines = item('wall').measurementLines!;
-    expect(lines).toHaveLength(2);
-    expect(lines[0].count).toBe(5);
-    expect(lines[1]).toMatchObject({ description: 'floor.dxf · layer WALLS', length: 7, count: null });
-    expect(item('wall').quantity).toBe(12);
+  it('finds the shape under the pointer, its middle, and what can be measured', () => {
+    const { shapes } = parseDxfPlan(sample, 'floor.dxf');
+    expect(nearestShape(shapes, { x: 2500, y: 20 }, 50)?.id).toMatch(/^A1/);
+    expect(nearestShape(shapes, { x: 2500, y: 3000 }, 50)).toBeUndefined();
+    expect(shapeCentre(shapes[0])).toEqual({ x: 1500, y: 0 });
+    expect(measurableShapes(shapes, 'area').map(shape => shape.layer)).toEqual(['ROOMS', 'COLUMNS']);
+    expect(shapesValue(shapes, 'count', .001)).toBe(shapes.length);
   });
 
-  it('adds a count in the count field', () => {
-    applyDxfAmount('empty', 2, 'count', 'doors', 'line', 'undo');
-    expect(item('empty').measurementLines![0]).toMatchObject({ count: 2, length: null });
-    expect(item('empty').quantity).toBe(2);
-  });
-
-  it('replaces the quantity and the measurement lines', () => {
-    applyDxfAmount('wall', 3, 'length', 'x', 'line', 'undo');
-    applyDxfAmount('wall', 9.5, 'area', 'x', 'quantity', 'undo');
-    expect(item('wall').measurementLines).toBeUndefined();
-    expect(item('wall').quantity).toBe(9.5);
-  });
-
-  it('refuses a chapter', () => {
-    expect(applyDxfAmount('chapter', 1, 'count', 'x', 'line', 'undo')).toBe(false);
+  it('gives a single line and an empty drawing a page too', () => {
+    const line = dxfFrame([{ id: 'a', layer: '0', type: 'LINE', length: 10, paths: [[{ x: 0, y: 0 }, { x: 10, y: 0 }]] }]);
+    expect(line.height).toBeGreaterThan(.9);
+    expect(dxfFrame([])).toEqual({ left: 0, top: 100, width: 100, height: 100 });
   });
 });

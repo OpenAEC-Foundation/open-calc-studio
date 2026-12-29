@@ -117,10 +117,13 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   het getal staan.
 - **Meten op een DXF-tekening** (#161, idee en eerste versie van Juan): de nieuwe
   weergave **DXF-tekeningen** opent een DXF en toont per laag de totale lengte,
-  het oppervlak van gesloten vormen en het aantal blokken. Klik een laag of blok,
-  klik vormen aan of meet met de hand een lengte, oppervlak of aantal, en zet de
-  uitkomst in een post als meetregel of als hoeveelheid. DWG eerst als DXF opslaan
-  in het CAD-programma; de tekening zelf blijft alleen open tot je de app sluit.
+  het oppervlak van gesloten vormen en het aantal blokken. Meten gaat zoals op een
+  PDF: tel stuks, meet een lengte of oppervlakte en koppel de meting aan een post.
+  Je kunt ook een laag, een soort blok of losse vormen kiezen en die selectie als
+  meting bewaren. De tekening en de metingen worden in de begroting bewaard. DWG
+  eerst als DXF opslaan in het CAD-programma.
+- **Rustiger lijnen bij het meten**: een gemeten lengte of oppervlakte heeft geen
+  stippen meer op elk punt, op een PDF en op een DXF.
 - **BC3-bestand eerst controleren** (#161): bij het importeren van een
   FIEBDC-3-bestand (.bc3) toont de app eerst wat erin staat: aantal hoofdstukken,
   posten, regels en meetregels, de opslagen, de meldingen, en het totaal van het

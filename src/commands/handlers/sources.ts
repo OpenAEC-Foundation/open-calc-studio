@@ -155,13 +155,13 @@ export const sourceHandlers: Handlers = {
   },
 
   'drawing.show': ({ id, page = 1 }: { id: string; page?: number }) => {
-    const { fileName } = drawing(id);
+    const { fileName, dxf } = drawing(id);
     const { schedule, setSchedule, setActiveSubSheet, setActiveContentTab } = store();
     // The viewer goes to page 1 when it opens another drawing, unless this says otherwise.
     useAppStore.setState({ pdfTargetMeasurementId: null, pdfPage: page, pdfTargetPage: { sourceId: id, page } });
     setSchedule({ pdfWorkspace: { ...schedule.pdfWorkspace!, activeSourceId: id } });
     setActiveSubSheet(null);
-    setActiveContentTab('pdf');
+    setActiveContentTab(dxf ? 'cad' : 'pdf');
     return { id, fileName, page };
   },
 

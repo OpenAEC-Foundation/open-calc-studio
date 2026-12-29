@@ -14,9 +14,6 @@
  */
 import DxfParser from 'dxf-parser';
 import type { PdfPoint } from '@/types/pdfWorkspace';
-import { polylineLength } from './dxfGeometry';
-
-export { polygonArea, polylineLength, type DxfMeasureKind } from './dxfGeometry';
 
 /** Limits for one drawing. */
 export interface DxfLimits { maxBytes: number; maxEntities: number; maxVertices: number; maxBlockDepth: number; maxVisited: number }
@@ -72,24 +69,11 @@ export interface DxfPlan {
   skipped: Record<string, number>;
 }
 
-export interface DxfLayerTotals {
-  layer: string;
-  /** Number of shapes on the layer. */
-  shapes: number;
-  /** Total length of all shapes, drawing units. */
-  length: number;
-  /** Total area of the closed shapes, drawing units². */
-  area: number;
-  /** Closed shapes that make up `area`. */
-  closed: number;
-  /** Block references per block name. */
-  blocks: Record<string, number>;
-}
-
 /** Metres per unit for the $INSUNITS codes used in building drawings. */
 export const DXF_UNIT_METERS: Record<number, number> = { 1: 0.0254, 2: 0.3048, 4: 0.001, 5: 0.01, 6: 1, 10: 0.9144, 14: 0.1 };
 
 const distance = (a: PdfPoint, b: PdfPoint) => Math.hypot(b.x - a.x, b.y - a.y);
+const polylineLength = (points: readonly PdfPoint[]) => points.slice(1).reduce((sum, p, i) => sum + distance(points[i], p), 0);
 const finite = (p: PdfPoint) => Number.isFinite(p.x) && Number.isFinite(p.y);
 const xy = (p: { x?: unknown; y?: unknown } | undefined): PdfPoint => ({ x: Number(p?.x), y: Number(p?.y) });
 
@@ -280,21 +264,4 @@ export function parseDxfPlan(text: string, name: string, limits: Readonly<DxfLim
     .map(layer => String(layer.name ?? '').trim());
   const units = Number(document.header?.['$INSUNITS']);
   return { name, metersPerUnit: DXF_UNIT_METERS[units] ?? null, shapes, hiddenLayers, skipped };
-}
-
-/** Totals per layer, sorted by layer name. */
-export function layerTotals(shapes: readonly DxfShape[]): DxfLayerTotals[] {
-  const byLayer = new Map<string, DxfLayerTotals>();
-  for (const shape of shapes) {
-    let totals = byLayer.get(shape.layer);
-    if (!totals) {
-      totals = { layer: shape.layer, shapes: 0, length: 0, area: 0, closed: 0, blocks: {} };
-      byLayer.set(shape.layer, totals);
-    }
-    totals.shapes += 1;
-    totals.length += shape.length;
-    if (shape.area !== undefined) { totals.area += shape.area; totals.closed += 1; }
-    if (shape.block !== undefined) totals.blocks[shape.block] = (totals.blocks[shape.block] ?? 0) + 1;
-  }
-  return [...byLayer.values()].sort((a, b) => a.layer.localeCompare(b.layer, undefined, { numeric: true }));
 }

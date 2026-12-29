@@ -2,7 +2,7 @@
 title: Measuring on a PDF drawing
 section: models
 order: 20
-keywords: pdf, drawing, plan, measure, takeoff, scale, calibrate, length, area, square metres, count, number, pieces, link
+keywords: pdf, dxf, dwg, cad, layer, drawing, plan, measure, takeoff, scale, calibrate, length, area, square metres, count, number, pieces, link
 ---
 
 Use this page when you want to measure lengths and areas on a PDF drawing and use them as quantities in the estimate.
@@ -38,6 +38,15 @@ The measurement appears in the list **PDF measurements** on the right, with its 
 ## Counting items
 
 Use **Count** for doors, sockets or piles. Click them one by one; each click places a numbered mark. Press `Enter` or double-click the last one to finish; `Ctrl+Z` takes the last mark away again. You need no scale for it, and calibrating again does not change the count. To move or remove a mark later, use **Edit points** in the list.
+
+## Measuring on a DXF drawing
+
+Open **DXF drawings** under **Drawings & data**. Everything works as on a PDF: **Count**, **Length** and **Area**, the list of measurements, editing points and linking. The drawing is stored inside the estimate too. Save a DWG as DXF in your CAD program first; a DXF can be at most 20 MB.
+
+- A DXF knows its own sizes, so you usually do not calibrate: only check that the **Drawing unit** in the bar is right, or choose it.
+- With **Select** you click shapes in the drawing, or a whole layer or all blocks of one kind in the list on the right. `Ctrl`+click adds. Under the drawing you save the selection as a measurement: the count, the length or the area.
+- The check box in front of a layer switches that layer off.
+- Zoom with the scroll wheel and drag to move the drawing.
 
 ## Linking a measurement to the estimate
 

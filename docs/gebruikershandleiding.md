@@ -1374,6 +1374,15 @@ De meting komt rechts in de lijst **PDF-metingen**, met de pagina en de waarde. 
 
 Met **Stuks** tel je deuren, stopcontacten of palen. Klik ze één voor één aan; elke klik zet een genummerde stip. Druk op `Enter` of dubbelklik op het laatste om af te ronden; met `Ctrl+Z` haal je de laatste stip weer weg. Je hebt er geen schaal voor nodig en opnieuw kalibreren verandert het aantal niet. Achteraf verplaats of verwijder je een stip met **Punten bewerken** in de lijst.
 
+### Meten op een DXF-tekening
+
+Open **DXF-tekeningen** onder **Tekeningen & gegevens**. Alles werkt zoals bij een PDF: **Stuks**, **Lengte** en **Oppervlakte**, de lijst met metingen, punten bewerken en koppelen. De tekening wordt ook in de begroting bewaard. Een DWG sla je eerst in je CAD-programma op als DXF; een DXF mag maximaal 20 MB zijn.
+
+- Een DXF kent zijn eigen maten. Kalibreren hoeft daarom meestal niet: kijk alleen of de **Tekeningeenheid** in de balk klopt, of kies hem zelf.
+- Met **Selecteren** klik je vormen in de tekening aan, of een hele laag of alle blokken van één soort in de lijst rechts. `Ctrl`+klik voegt toe. Onder de tekening bewaar je de selectie als meting: het aantal, de lengte of de oppervlakte.
+- Met het vinkje voor een laag zet je die laag uit.
+- Zoom met het scrollwiel en sleep om de tekening te verschuiven.
+
 ### Een meting koppelen aan de begroting
 
 1. Klik in de lijst op de koppelknop naast een meting (**Koppelen aan begrotingsregel…**).

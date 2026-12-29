@@ -209,7 +209,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | Command | Parameters | What |
 |---|---|---|
 | `drawing.list` |  | The drawings of the estimate with their scale and measurements. |
-| `drawing.add` | fileName, dataBase64 | Add a PDF drawing to the estimate. Returns the id. |
+| `drawing.add` | fileName, dataBase64 | Add a PDF or DXF drawing to the estimate. A DXF has one page. Returns the id. |
 | `drawing.show` | id, page? | Show a drawing. |
 | `drawing.remove` | id | Remove a drawing. A row linked to one of its measurements keeps its quantity; a row linked to a sum is calculated again. |
 | `drawing.calibrate` | id, page, points, meters | Set the scale of a page: two points and the real distance between them. Measurements on that page are calculated again, except counts and those of Open PDF Studio. |

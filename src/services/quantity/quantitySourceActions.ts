@@ -31,8 +31,9 @@ export async function openLinkSource(link: QuantityLink, sourceIndex = 0) {
     if (!source) throw Error(uiText('origin.sourceMissing', 'The source is unavailable. The last known quantity has been retained.'));
     state.setSchedule({ pdfWorkspace: { ...state.schedule.pdfWorkspace!, activeSourceId: source.id } });
     useAppStore.setState({ pdfTargetMeasurementId: source.measurementId ?? null, pdfPage: source.page ?? 1 });
-    state.setActiveContentTab('pdf');
-    return { view: 'pdf', sourceId: source.id, page: source.page };
+    const view = state.schedule.pdfWorkspace!.sources.some(drawing => drawing.id === source.id && drawing.dxf) ? 'cad' : 'pdf';
+    state.setActiveContentTab(view);
+    return { view, sourceId: source.id, page: source.page };
   }
   if (link.source === 'spreadsheet') {
     if (!state.subSheets.some(sheet => sheet.id === link.sheetId)) throw Error(uiText('origin.sourceMissing', 'The source is unavailable. The last known quantity has been retained.'));
