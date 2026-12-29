@@ -4,7 +4,8 @@
 import { prepareOwnLibrary, prepareOwnLibraryFromTable, readOwnLibraryTable, type PreparedOwnLibrary } from '@/services/pricing/ownLibraryImport';
 import { rememberLibraryMapping } from '@/services/pricing/libraryColumnMappings';
 import { installOwnLibrary } from '@/services/pricing/installOwnLibrary';
-import { askLibraryColumnMapping } from './askLibraryColumnMapping';
+import { getOwnLibrary } from '@/services/pricing/ownLibraries';
+import { askLibraryColumnMapping, defaultListCurrency } from './askLibraryColumnMapping';
 import { withReadingFile } from '@/components/common/BusyIndicator';
 
 /**
@@ -22,12 +23,13 @@ export async function importOwnLibraryFile(file: File, { updateId }: { updateId?
     const content = new Uint8Array(await file.arrayBuffer());
     return { content, table: await readOwnLibraryTable(file.name, content) };
   });
-  const columnMapping = table ? await askLibraryColumnMapping(table) : undefined;
-  if (columnMapping === null) return null;
+  const libraryCurrency = updateId === undefined ? undefined : getOwnLibrary(updateId)?.currency;
+  const choice = table ? await askLibraryColumnMapping(table, libraryCurrency) : { currency: defaultListCurrency(libraryCurrency) };
+  if (choice === null) return null;
   const prepared = await withReadingFile(file.name, () => table
-    ? prepareOwnLibraryFromTable(table, file.name, { updateId, columnMapping })
-    : prepareOwnLibrary(file.name, content, { updateId, columnMapping }));
+    ? prepareOwnLibraryFromTable(table, file.name, { updateId, ...choice })
+    : prepareOwnLibrary(file.name, content, { updateId, ...choice }));
   if (!await installOwnLibrary(prepared, { askReplace: updateId === undefined })) return null;
-  if (table && columnMapping) rememberLibraryMapping(table.headers, columnMapping);
+  if (table && 'columnMapping' in choice) rememberLibraryMapping(table.headers, choice.columnMapping);
   return prepared;
 }

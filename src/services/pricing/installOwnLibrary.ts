@@ -3,6 +3,7 @@
 // and the estimate import's "Import as price library instead".
 import { uiText } from '@/i18n/uiText';
 import { confirmDialog } from '@/utils/confirmDialog';
+import { knownUnit } from '@/services/importers/core';
 import { activateOwnLibrary } from './choosePriceCountry';
 import { saveOwnLibrary } from './ownLibraries';
 import type { PreparedOwnLibrary } from './ownLibraryImport';
@@ -34,6 +35,14 @@ export function ownLibraryImportedMessage(prepared: PreparedOwnLibrary): string 
   }
   if (prepared.dropped.length > 0) {
     parts.push(uiText('pricing.ownDropped', 'No longer in the new version ({{count}}): {{codes}}. Rows that use them keep their price.', { count: prepared.dropped.length, codes: listCodes(prepared.dropped) }));
+  }
+  const unpriced = prepared.items.filter(item => item.defaultUnitPrice === null).length;
+  if (unpriced > 0) parts.push(uiText('pricing.ownWithoutPrice', 'Without a price: {{count}}.', { count: unpriced }));
+  // BMEcat names its unknown units itself.
+  const units = prepared.library.origin === 'bmecat' ? [] : [...new Set(prepared.items.map(item => item.unit as string).filter(unit => knownUnit(unit) === undefined))];
+  if (units.length > 0) parts.push(uiText('pricing.ownUnitsKept', 'Units kept as written in the file; the price is per that unit: {{units}}.', { units: listCodes(units) }));
+  if (prepared.library.currency && prepared.library.origin !== 'json' && prepared.library.origin !== 'bc3') {
+    parts.push(uiText('pricing.ownPricesIn', 'Prices in {{currency}}.', { currency: prepared.library.currency }));
   }
   // Each warning as its own sentence, also when the text has no full stop.
   parts.push(...prepared.warnings.map(w => /[.!?。！？]$/.test(w.trim()) ? w : `${w}.`));

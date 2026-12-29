@@ -34,6 +34,11 @@ Naast een eigen bibliotheek kun je hem hernoemen, een **Nieuwe versie…** van d
 1. Klik in het venster van de prijsbibliotheek op **Bibliotheek importeren…** (na de eerste import is dat de knop **+**).
 2. Kies het bestand: Excel, CSV, JSON, BC3, een ZSX-prijslijst of een BMEcat-catalogus.
 3. Koppel bij een tabel de kolommen. Een kolom **Code** en een kolom **Omschrijving** zijn nodig.
+4. Kies onder de tabel **Wat staat er in deze lijst?**, bijvoorbeeld materiaal, en de **Valuta van de prijzen**. De soort geldt voor artikelen waarvan het bestand die niet noemt.
+
+Geldt een prijs voor meer dan één stuk, bijvoorbeeld per 100? Koppel die kolom dan aan **Prijs geldt per (aantal)**. Calc rekent de prijs terug naar één eenheid.
+
+Staat er geen getal bij een prijs, zoals "op aanvraag", dan komt het artikel zonder prijs in de lijst. De melding na het importeren noemt die artikelen, en ook de eenheden die Calc niet kent.
 
 Dit kan ook via **Bestand › Importeren**, onder **Prijsbibliotheek**.
 

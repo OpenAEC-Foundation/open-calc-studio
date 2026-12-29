@@ -38,7 +38,7 @@ import { confirmBc3Import } from "../common/Bc3ReviewDialog";
 import { looksLikePriceList, OWN_LIBRARY_FILE_TYPES, prepareOwnLibrary, prepareOwnLibraryFromTable } from '@/services/pricing/ownLibraryImport';
 import { installOwnLibrary, ownLibraryImportedMessage } from '@/services/pricing/installOwnLibrary';
 import type { PreparedOwnLibrary } from '@/services/pricing/ownLibraryImport';
-import { askLibraryColumnMapping } from '@/components/library/askLibraryColumnMapping';
+import { askLibraryColumnMapping, defaultListCurrency } from '@/components/library/askLibraryColumnMapping';
 import { importOwnLibraryFile } from '@/components/library/importOwnLibraryFile';
 import { withReadingFile } from '@/components/common/BusyIndicator';
 import { isLoadFailure, loadFailureText } from '@/utils/loadFailure';
@@ -323,7 +323,7 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
    */
   const importAsOwnLibrary = async (xml: string, fileName: string, result: { warnings: string[] }, format: 'bmecat' | 'zsx') => {
     const label = format === 'zsx' ? 'ZSX' : 'BMEcat';
-    const prepared = prepareOwnLibrary(fileName, xml, { format });
+    const prepared = prepareOwnLibrary(fileName, xml, { format, currency: defaultListCurrency() });
     if (!await installOwnLibrary(prepared)) return;
     if (result.warnings.length > 0) {
       console.warn(`[Import ${label}] waarschuwingen:`, result.warnings);
@@ -494,11 +494,11 @@ export default function Backstage({ open, onClose, onOpenSettings, helpRequest }
     setMappingData(null);
     onClose();
     try {
-      const columnMapping = await askLibraryColumnMapping(table);
-      if (columnMapping === null) return;
-      const prepared = prepareOwnLibraryFromTable(table, table.sourceName, { columnMapping });
+      const choice = await askLibraryColumnMapping(table);
+      if (choice === null) return;
+      const prepared = prepareOwnLibraryFromTable(table, table.sourceName, choice);
       if (!await installOwnLibrary(prepared)) return;
-      rememberLibraryMapping(table.headers, columnMapping);
+      rememberLibraryMapping(table.headers, choice.columnMapping);
       showImportedLibrary(prepared);
     } catch (err: any) {
       console.error('[Import price list] failed:', err);

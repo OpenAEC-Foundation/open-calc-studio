@@ -16,6 +16,8 @@ export interface PriceImportResult {
   resources: ResourceLibraryItem[];
   warnings: string[];
   format: string;
+  /** Currency the catalogue states, if any. */
+  currency?: string;
 }
 
 /** BMEcat = productcatalogus, dus default materiaal; hint op tekst/keywords. */
@@ -124,5 +126,7 @@ export function importBmecat(xml: string): PriceImportResult {
   }
   if (resources.length === 0) warnings.push(uiText("diagnostics.bmecatImporter.noUsableArticlesWithACodeOr", "No usable articles with a code or description found."));
 
-  return { resources, warnings, format: 'bmecat' };
+  // The currency of the prices, else the one the header gives for the whole catalogue.
+  const stated = ['PRICE_CURRENCY', 'CURRENCY'].map(tag => doc.getElementsByTagName(tag)[0]?.textContent?.trim().toUpperCase() ?? '').find(code => /^[A-Z]{3}$/.test(code));
+  return { resources, warnings, format: 'bmecat', ...(stated ? { currency: stated } : {}) };
 }

@@ -10,7 +10,8 @@ import type { TabularData } from '@/services/importers';
 vi.mock('@/services/pricing/installOwnLibrary', () => ({ installOwnLibrary: async () => true }));
 // The column dialog, confirmed without a change.
 vi.mock('@/components/library/askLibraryColumnMapping', () => ({
-  askLibraryColumnMapping: async (data: TabularData) => (await import('@/services/pricing/ownLibraryImport')).detectLibraryMapping(data.headers),
+  askLibraryColumnMapping: async (data: TabularData) => ({ columnMapping: (await import('@/services/pricing/ownLibraryImport')).detectLibraryMapping(data.headers) }),
+  defaultListCurrency: () => 'EUR',
 }));
 
 const ansiFile = (text: string, name: string) => new File([encodeWindows1252(text) as BlobPart], name);

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, type ReactNode } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import Modal from '../common/Modal';
 import {
@@ -17,6 +17,8 @@ export interface MappingOptions<F extends string> {
   requiredFields?: F[];
   requiredHint?: string;
   introduction?: string;
+  /** Questions about the whole file, under the table; gets the columns chosen so far. */
+  extra?: (mapping: F[]) => ReactNode;
   /** A hint with a button, e.g. "This looks like a price list. [Import as price library instead]". */
   suggestion?: { text: string; action: string; onAction: () => void };
 }
@@ -36,7 +38,7 @@ const PREVIEW_ROWS = 6;
  * mapping wordt vooraf geraden (autoDetectMapping) en is door de gebruiker aan
  * te passen. Een doelveld kan aan hooguit één kolom hangen, behalve `ignore` en `note`.
  */
-export default function ColumnMappingDialog<F extends string = TargetField>({ open, data, onClose, onConfirm, fields, initialMapping, requiredFields, requiredHint, introduction, suggestion }: Props<F>) {
+export default function ColumnMappingDialog<F extends string = TargetField>({ open, data, onClose, onConfirm, fields, initialMapping, requiredFields, requiredHint, introduction, extra, suggestion }: Props<F>) {
   const { t } = useTranslation('dialogs');
   const [mapping, setMapping] = useState<F[]>([]);
 
@@ -116,6 +118,7 @@ export default function ColumnMappingDialog<F extends string = TargetField>({ op
             </tbody>
           </table>
         </div>
+        {extra?.(mapping)}
         {(cellSummary.formulaValues > 0 || cellSummary.unusableCells > 0) && (
           <div className="cmd-notice" role="status">
             {cellSummary.formulaValues > 0 && (
