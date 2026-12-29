@@ -9,6 +9,8 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   totale hoeveelheid. Typ een nieuwe prijs, bekijk het nieuwe totaal en klik op
   Toepassen: alle regels met dat middel en die prijs veranderen in één stap. Een
   assistent doet hetzelfde met `resourcePrice.list` en `resourcePrice.set`.
+  Een percentage over alle prijzen vul je in hetzelfde venster in; de losse knop
+  **Prijzen %** is weg. Je ziet nu vooraf het nieuwe totaal.
 - **Melding van een nieuwe versie** (#331): staat er een nieuwere versie klaar, dan
   zie je dat rechtsboven in de titelbalk en één keer in een venster. **Download** opent
   de downloadpagina. Calc installeert zelf niets. Niet in de webversie en niet bij Snap

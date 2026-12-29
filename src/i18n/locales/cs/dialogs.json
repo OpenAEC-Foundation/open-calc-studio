@@ -195,14 +195,14 @@
     "replaces": "Vlastní recept s tímto názvem už existuje. Uložením se nahradí."
   },
   "resourcePrices": {
-    "intro": "Zadejte novou cenu. Platí pro každý řádek s tímto zdrojem a touto cenou.",
     "filter": "Filtrovat podle kódu nebo popisu",
     "lines": "Řádky",
     "totalQuantity": "Celkové množství",
     "newPrice": "Nová cena",
     "changing": "Řádky, které se změní: {{n}}",
-    "wageLines": "Nejsou v seznamu: řádky jen se mzdou, bez vlastní ceny ({{n}}). Sazby skupin změníte v části Hodiny a přirážky, vlastní hodinovou mzdu přímo na řádku.",
     "variants": "Změní se jen řádky zvolené varianty. Řádky společné s jinými variantami se změní i tam.",
-    "skipped": "Změněné řádky: {{changed}}. Ponechané beze změny, protože se změnily, když bylo toto okno otevřené: {{skipped}}."
+    "skipped": "Změněné řádky: {{changed}}. Ponechané beze změny, protože se změnily, když bylo toto okno otevřené: {{skipped}}.",
+    "allPrices": "Všechny ceny",
+    "wages": "Také hodinové mzdy"
   }
 }

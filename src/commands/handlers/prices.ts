@@ -4,7 +4,7 @@ import { chooseLibraries } from '@/services/pricing/choosePriceCountry';
 import { getOwnLibrary, loadOwnLibraries, ownLibrariesLoaded, type OwnLibraryInfo } from '@/services/pricing/ownLibraries';
 import { activeLibrariesOf, COUNTRY_LIBRARY, ENGLISH_LIBRARY, missingOwnLibraries, ownLibraryIdOfKey, ownLibraryKey, priceCountryOf } from '@/services/pricing/priceLibraries';
 import type { PriceUpdatePlan, PriceUpdateStatus } from '@/services/pricing/priceUpdates';
-import { planResourcePrices, pricedResources, type ResourcePriceChange } from '@/services/pricing/resourcePrices';
+import { outsideList, planResourcePrices, pricedResources, type ResourcePriceChange } from '@/services/pricing/resourcePrices';
 import { COUNTRY_CODES } from '@/utils/countries';
 import { RESOURCE_KIND } from '../rowFields';
 import { desktop, fail, filled, matches, pageOf, store, type Handlers } from './common';
@@ -143,13 +143,16 @@ export const priceHandlers: Handlers = {
     };
   },
 
-  'resourcePrice.set': ({ changes }: { changes: ResourcePriceChange[] }) => {
+  'resourcePrice.set': ({ changes = [], otherPricesFactor = 1, wages = true }: { changes?: ResourcePriceChange[]; otherPricesFactor?: number; wages?: boolean }) => {
+    if (!changes.length && otherPricesFactor === 1) fail('give changes, otherPricesFactor or both.');
     if (new Set(changes.map(({ id }) => id)).size < changes.length) fail('the same id is in changes twice.');
     const { items, schedule } = store();
     const { patches, skippedRowIds, unknownIds } = planResourcePrices(items, schedule, changes);
-    if (unknownIds.length === changes.length) fail('no row has this resource with this price any more; resourcePrice.list has the ids as they are now.');
+    if (changes.length && unknownIds.length === changes.length) fail('no row has this resource with this price any more; resourcePrice.list has the ids as they are now.');
     const before = total();
+    const scope = outsideList(items, schedule, wages);
     store().updateItems(patches);
+    if (otherPricesFactor !== 1) store().scaleAllPrices(otherPricesFactor, scope);
     return {
       changed: patches.length, ...(skippedRowIds.length ? { skippedRowIds } : {}), ...(unknownIds.length ? { unknownIds } : {}),
       totalWithoutVat: { before, after: total() },

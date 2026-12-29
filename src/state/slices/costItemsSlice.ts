@@ -126,7 +126,7 @@ export interface CostItemsSlice {
    * factor — bv. 1.10 voor +10%. Staart-percentages blijven ongemoeid; de
    * totalen worden herrekend.
    */
-  scaleAllPrices: (factor: number) => void;
+  scaleAllPrices: (factor: number, scope?: ScaleScope) => void;
   recalculate: () => void;
   /**
    * Proportionally rescale `normQuantity` of all `regel` items with the given
@@ -329,6 +329,45 @@ function applyFieldUpdate(item: any, field: string, value: ItemFieldValue, s: an
 }
 
 export interface ItemPatch { id: string; field: string; value: ItemFieldValue }
+
+/** Wat `scaledPrices` overslaat. */
+export interface ScaleScope {
+  /** Alleen deze rijen; de tarieven van de groepen gelden altijd voor de hele begroting. */
+  rowIds: ReadonlySet<string>;
+  /** Van deze rijen blijft de prijs staan; alleen het loon schaalt mee. */
+  keepPriceOf: ReadonlySet<string>;
+  /** Uurlonen en tarieven blijven staan. */
+  keepWages: boolean;
+}
+
+/** Alle prijzen en uurlonen maal `factor`; percentages blijven. Alleen rekenen, de store verandert niet. */
+export function scaledPrices(
+  { items, schedule }: { items: CostItem[]; schedule: CostSchedule }, factor: number, scope?: ScaleScope,
+): { items: CostItem[]; tarieven: ReturnType<typeof effectiveTarieven> } {
+  const schaal = (v: number | null): number | null => (v == null ? null : v * factor);
+  // Arbeid op een regel met tariefgroep wordt bij elke bewerking opnieuw
+  // norm ÷ capaciteit × tarief. Alleen laborPrice schalen werd dus bij de
+  // volgende bewerking teruggedraaid: schaal de tarieven mee (knownbug 8).
+  // Ook zonder eigen tarieven (nieuwe begroting) rekent elke bewerking met de
+  // standaardtarieven, dus die worden dan geschaald en vastgelegd. Op centen.
+  const wages = !scope?.keepWages;
+  const tarieven = Object.fromEntries(
+    Object.entries(effectiveTarieven(schedule)).map(([k, v]) => [k, wages ? Math.round(v * factor * 100) / 100 : v]),
+  ) as ReturnType<typeof effectiveTarieven>;
+  return { tarieven, items: recalculateItems(items.map((item) => {
+    if (item.rowType.startsWith('staart_')) return item; // percentages, geen prijzen
+    if (scope && !scope.rowIds.has(item.id)) return item;
+    if (item.normUnitPrice == null && item.materialPrice == null && item.laborPrice == null && item.labourRate == null) return item;
+    return {
+      ...item,
+      ...(scope?.keepPriceOf.has(item.id) ? {} : { normUnitPrice: schaal(item.normUnitPrice), materialPrice: schaal(item.materialPrice) }),
+      ...(wages ? { laborPrice: schaal(item.laborPrice) } : {}),
+      // Een eigen uurloon schaalt mee, op centen zoals de tarieven;
+      // anders draait de volgende herberekening het loon terug.
+      ...(wages && item.labourRate != null ? { labourRate: Math.round(item.labourRate * factor * 100) / 100 } : {}),
+    };
+  }), tarieven, schedule?.priceRounding, schedule?.measurementDecimals) };
+}
 
 /**
  * De rijen na deze wijzigingen, in één keer doorgerekend; `null` als geen rij veranderde.
@@ -1119,39 +1158,11 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     keepSelectionAfterFold();
   },
 
-  scaleAllPrices: (factor) => {
+  scaleAllPrices: (factor, scope) => {
     const state = get() as any;
     if (!Number.isFinite(factor) || factor <= 0) return;
-    const schaal = (v: number | null): number | null => (v == null ? null : v * factor);
-    // Arbeid op een regel met tariefgroep wordt bij elke bewerking opnieuw
-    // norm ÷ capaciteit × tarief. Alleen laborPrice schalen werd dus bij de
-    // volgende bewerking teruggedraaid: schaal de tarieven mee (knownbug 8).
-    // Ook zonder eigen tarieven (nieuwe begroting) rekent elke bewerking met de
-    // standaardtarieven, dus die worden dan geschaald en vastgelegd. Op centen.
-    const tarieven = Object.fromEntries(
-      Object.entries(effectiveTarieven(state.schedule)).map(([k, v]) => [k, Math.round(v * factor * 100) / 100]),
-    );
-    set({
-      ...(state.schedule ? { schedule: { ...state.schedule, tarieven } } : {}),
-      items: recalculateItems(
-        state.items.map((item: CostItem) => {
-          if (item.rowType.startsWith('staart_')) return item; // percentages, geen prijzen
-          if (item.normUnitPrice == null && item.materialPrice == null && item.laborPrice == null && item.labourRate == null) return item;
-          return {
-            ...item,
-            normUnitPrice: schaal(item.normUnitPrice),
-            materialPrice: schaal(item.materialPrice),
-            laborPrice: schaal(item.laborPrice),
-            // Een eigen uurloon schaalt mee, op centen zoals de tarieven;
-            // anders draait de volgende herberekening het loon terug.
-            ...(item.labourRate != null ? { labourRate: Math.round(item.labourRate * factor * 100) / 100 } : {}),
-          };
-        }),
-        tarieven,
-        state.schedule?.priceRounding,
-        state.schedule?.measurementDecimals,
-      ),
-    });
+    const { items, tarieven } = scaledPrices(state, factor, scope);
+    set({ ...(state.schedule ? { schedule: { ...state.schedule, tarieven } } : {}), items });
     markModified();
   },
 

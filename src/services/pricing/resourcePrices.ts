@@ -10,7 +10,7 @@
 import { hasHourlyRate, regelParts } from '@/services/calculation/regelParts';
 import { variantItems } from '@/services/grid/variantScope';
 import { resourceKey } from '@/services/report/costOverviews';
-import type { ItemPatch } from '@/state/slices/costItemsSlice';
+import type { ItemPatch, ScaleScope } from '@/state/slices/costItemsSlice';
 import type { CostItem, CostSchedule } from '@/types/costModel';
 
 type Scope = Pick<CostSchedule, 'branchesEnabled' | 'activeBranchId' | 'branches'>;
@@ -53,7 +53,7 @@ function isWageLine(item: CostItem): boolean {
 }
 
 /**
- * De middelen van de gekozen variant met hun regels, op code en omschrijving.
+ * De middelen van de gekozen variant met hun regels: de meeste regels eerst, dan op code en omschrijving.
  * Niet erbij: regels met alleen loon (`wageLines` telt ze), en opslagregels
  * (hulpmiddelen, indirecte kosten): hun prijs volgt uit de regels erboven.
  * Een post met een eigen prijs is geen middel.
@@ -78,8 +78,17 @@ export function pricedResources(items: CostItem[], schedule: Scope): { resources
     resource.rowIds.push(item.id);
   }
   const order = new Intl.Collator(undefined, { numeric: true }).compare;
-  const resources = [...found.values()].sort((a, b) => order(a.code, b.code) || order(a.description, b.description) || (a.price ?? 0) - (b.price ?? 0));
+  const resources = [...found.values()].sort((a, b) => b.rowIds.length - a.rowIds.length || order(a.code, b.code) || order(a.description, b.description) || (a.price ?? 0) - (b.price ?? 0));
   return { resources, wageLines };
+}
+
+/** Voor een percentage over wat niet in de lijst staat: prijzen op posten van de gekozen variant, en met `wages` de uurlonen. */
+export function outsideList(items: CostItem[], schedule: Scope, wages: boolean): ScaleScope {
+  return {
+    rowIds: new Set(variantItems(items, schedule).map(({ id }) => id)),
+    keepPriceOf: new Set(pricedResources(items, schedule).resources.flatMap(({ rowIds }) => rowIds)),
+    keepWages: !wages,
+  };
 }
 
 export interface ResourcePriceChange {

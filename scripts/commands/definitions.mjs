@@ -231,7 +231,7 @@ export const commands = [
   ['resourcePrice.list', 'The resources with their price, every one once: rows of the same kind, code, description, unit and price count together, with the total quantity. With variants: only the one on the screen. Not in it: rows with only a wage and no price, percentages over the rows above, and the own price of an item. A wage next to the price is not part of it.',
     { search: optional(about(text, 'Words in the code or description.')), ...paged }],
   ['resourcePrice.set', 'Give resources another price in all their rows at once. Only rows that still have the price of resourcePrice.list change; the id says which. A price from a library becomes a price of your own.',
-    { changes: some(object({ id: about(text, 'From resourcePrice.list. It changes with the price.'), price: number, rowIds: about(some(text), 'Only these rows of the resource. Those that changed meanwhile come back as skippedRowIds.') }, ['id', 'price'])) }, changes],
+    { changes: optional(some(object({ id: about(text, 'From resourcePrice.list. It changes with the price.'), price: number, rowIds: about(some(text), 'Only these rows of the resource. Those that changed meanwhile come back as skippedRowIds.') }, ['id', 'price']))), otherPricesFactor: optional(about({ type: 'number', exclusiveMinimum: 0 }, 'Multiply what is not in the list by this: hourly wages and prices on items, such as 1.05 for 5 % more.')), wages: optional(about(yes, 'false: otherPricesFactor leaves the hourly wages as they are.')) }, changes],
 
   // Quantities, drawings and models
   ['quantity.getSource', 'Where the quantity of a row comes from.', { rowId: text }],

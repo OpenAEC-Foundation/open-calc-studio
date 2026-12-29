@@ -181,14 +181,14 @@
     "replaces": "Det finns redan ett eget recept med det här namnet. När du sparar ersätts det."
   },
   "resourcePrices": {
-    "intro": "Skriv ett nytt pris. Det gäller för varje rad med denna resurs och detta pris.",
     "filter": "Filtrera på kod eller beskrivning",
     "lines": "Rader",
     "totalQuantity": "Total mängd",
     "newPrice": "Nytt pris",
     "changing": "Rader som ändras: {{n}}",
-    "wageLines": "Inte i listan: rader med bara lön och inget eget pris ({{n}}). Gruppernas satser ändras under Timmar och påslag, en egen timlön på själva raden.",
     "variants": "Bara raderna i den valda varianten ändras. Rader som andra varianter också använder ändras även där.",
-    "skipped": "Ändrade rader: {{changed}}. Lämnade som de var, eftersom de ändrades medan fönstret var öppet: {{skipped}}."
+    "skipped": "Ändrade rader: {{changed}}. Lämnade som de var, eftersom de ändrades medan fönstret var öppet: {{skipped}}.",
+    "allPrices": "Alla priser",
+    "wages": "Även timlöner"
   }
 }

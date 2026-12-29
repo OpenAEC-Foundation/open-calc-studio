@@ -181,14 +181,14 @@
     "replaces": "Esiste già una ricetta personale con questo nome. Salvando la sostituisci."
   },
   "resourcePrices": {
-    "intro": "Digita un nuovo prezzo. Vale per ogni riga con questa risorsa e questo prezzo.",
     "filter": "Filtra per codice o descrizione",
     "lines": "Righe",
     "totalQuantity": "Quantità totale",
     "newPrice": "Nuovo prezzo",
     "changing": "Righe che cambiano: {{n}}",
-    "wageLines": "Non in questo elenco: righe con sola manodopera, senza prezzo proprio ({{n}}). Le tariffe dei gruppi si modificano in Ore e maggiorazioni, una paga oraria propria sulla riga stessa.",
     "variants": "Cambiano solo le righe della variante scelta. Le righe condivise con altre varianti cambiano anche lì.",
-    "skipped": "Righe modificate: {{changed}}. Lasciate com’erano, perché sono cambiate mentre questa finestra era aperta: {{skipped}}."
+    "skipped": "Righe modificate: {{changed}}. Lasciate com’erano, perché sono cambiate mentre questa finestra era aperta: {{skipped}}.",
+    "allPrices": "Tutti i prezzi",
+    "wages": "Anche le paghe orarie"
   }
 }

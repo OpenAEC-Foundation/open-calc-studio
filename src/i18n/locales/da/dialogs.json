@@ -181,14 +181,14 @@
     "replaces": "Der findes allerede en egen opskrift med dette navn. Når du gemmer, erstattes den."
   },
   "resourcePrices": {
-    "intro": "Skriv en ny pris. Den gælder for hver linje med denne ressource og denne pris.",
     "filter": "Filtrér på kode eller beskrivelse",
     "lines": "Linjer",
     "totalQuantity": "Samlet mængde",
     "newPrice": "Ny pris",
     "changing": "Linjer, der ændres: {{n}}",
-    "wageLines": "Ikke på denne liste: linjer, der kun har løn og ingen egen pris ({{n}}). Gruppernes satser ændres under Timer & tillæg, en egen timeløn på selve linjen.",
     "variants": "Kun linjerne i den valgte variant ændres. Linjer, som andre varianter også bruger, ændres også dér.",
-    "skipped": "Ændrede linjer: {{changed}}. Uændrede, fordi de blev ændret, mens dette vindue var åbent: {{skipped}}."
+    "skipped": "Ændrede linjer: {{changed}}. Uændrede, fordi de blev ændret, mens dette vindue var åbent: {{skipped}}.",
+    "allPrices": "Alle priser",
+    "wages": "Også timelønninger"
   }
 }

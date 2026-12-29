@@ -57,6 +57,11 @@ describe('which lines are one resource', () => {
     expect(list().resources).toMatchObject([{ price: null, quantity: 0, rowIds: ['none'] }, { price: 10, quantity: 20, rowIds: ['a'] }]);
   });
 
+  it('puts the resources with the most lines first, then by code', () => {
+    estimate(line('one', { code: 'A1' }), line('a', { code: 'C3' }), line('b', { code: 'C3' }), line('two', { code: 'B2' }));
+    expect(list().resources.map(({ code }) => code)).toEqual(['C3', 'A1', 'B2']);
+  });
+
   it('leaves out lines with only a wage and counts them, and percentages over the lines above', () => {
     estimate(line('a'), line('group', { tariefGroep: 'A', normQuantity: 1, normUnitPrice: null }), line('own', { labourRate: 50, normQuantity: 1, normUnitPrice: null }),
       line('stored', { normUnitPrice: null, laborPrice: 30 }), line('indirect', { percentageBase: 'running', normQuantity: 0.03 }));
@@ -143,6 +148,43 @@ describe('resourcePrice.* (#292)', () => {
   });
 });
 
+describe('a percentage over what is not in the list', () => {
+  const mixed = () => {
+    estimate(line('a', { quantity: 2 }), line('wage', { tariefGroep: 'A', normQuantity: 1, normUnitPrice: null }), line('own', { labourRate: 40, normQuantity: 0.5 }));
+    store().updateTarieven({ A: 60, B: 43, C: 82 });
+  };
+
+  it('raises wages and leaves the prices of the list alone, in one undo step with the changes', async () => {
+    mixed();
+    const steps = store().undoStack.length;
+    // 2 × 12 + 60 × 1.1 + (12 + 20 × 1.1)
+    expect(await run('resourcePrice.set', { changes: [{ id: idOf('a'), price: 12 }], otherPricesFactor: 1.1 }))
+      .toEqual({ changed: 2, totalWithoutVat: { before: expect.closeTo(110, 8), after: expect.closeTo(124, 8) } });
+    expect(prices('a', 'own')).toEqual([12, 12]);
+    expect(row('own').labourRate).toBe(44);
+    expect(store().undoStack).toHaveLength(steps + 1);
+    await run('edit.undo');
+    expect(prices('a', 'own')).toEqual([10, 10]);
+    expect(row('own').labourRate).toBe(40);
+    expect((await run('project.summary')).labourRates.A).toBe(60);
+  });
+
+  it('works without changes to the list, and asks for one of the two', async () => {
+    mixed();
+    expect(await run('resourcePrice.set', { otherPricesFactor: 1.5 })).toMatchObject({ changed: 0, totalWithoutVat: { after: expect.closeTo(150, 8) } });
+    expect(await refused('resourcePrice.set', {})).toContain('otherPricesFactor');
+  });
+
+  it('gives the same total as project.scalePrices when every price rises', async () => {
+    mixed();
+    await run('project.scalePrices', { factor: 1.1 });
+    const whole = (await run('project.summary')).directCosts;
+    await run('edit.undo');
+    await run('resourcePrice.set', { changes: [{ id: idOf('a'), price: 11 }], otherPricesFactor: 1.1 });
+    expect((await run('project.summary')).directCosts).toBeCloseTo(whole, 8);
+  });
+});
+
 describe('the window', () => {
   let node: HTMLDivElement, root: Root;
   beforeAll(async () => { await changeLanguage('en'); });
@@ -152,9 +194,9 @@ describe('the window', () => {
   });
   afterEach(async () => { await act(async () => root.unmount()); node.remove(); store().closeDialog(); });
   const open = async () => { store().openDialog('resourcePrices'); await act(async () => root.render(<ResourcePriceDialog />)); };
-  const apply = () => [...node.querySelectorAll('button')].find((button) => button.textContent === 'Apply')!;
+  const apply = () => [...document.querySelectorAll('button')].find((button) => button.textContent === 'Apply')!;
   const type = async (text: string, index = 0) => act(async () => {
-    const field = node.querySelectorAll<HTMLInputElement>('input.rp-new-price')[index];
+    const field = document.querySelectorAll<HTMLInputElement>('input.rp-new-price')[index];
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(field, text);
     field.dispatchEvent(new Event('input', { bubbles: true }));
   });
@@ -162,18 +204,70 @@ describe('the window', () => {
   it('shows the new total before it changes anything, and closes after Apply', async () => {
     estimate(line('a', { quantity: 2 }), line('b', { quantity: 3 }), line('wage', { tariefGroep: 'A', normUnitPrice: null }));
     await open();
-    expect(node.textContent).toContain('only a wage and no price of their own (1)');
     expect(apply().disabled).toBe(true);
     await type('abc');
     expect(apply().disabled).toBe(true);
     await type('12');
-    expect(node.querySelector('[role=status]')!.textContent).toMatch(/50\.00.*60\.00.*Lines that change: 2/);
+    expect(document.querySelector('[role=status]')!.textContent).toMatch(/50\.00.*60\.00.*Lines that change: 2/);
     expect(prices('a', 'b')).toEqual([10, 10]);
     await act(async () => apply().click());
     expect(prices('a', 'b')).toEqual([12, 12]);
     expect(store().activeDialog).toBeNull();
     expect(store().undoStack.slice(-1)[0].description).toBe('Resource prices');
   }, 30_000); // the first dialog of a file renders slowly under a full run
+
+  const put = async (selector: string, text: string) => act(async () => {
+    const field = document.querySelector<HTMLInputElement>(selector)!;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(field, text);
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  const newPrices = () => [...document.querySelectorAll<HTMLInputElement>('input.rp-new-price')].map(({ value }) => value);
+
+  it('fills in a percentage, wages too, and a price can still be changed', async () => {
+    estimate(line('a', { quantity: 2 }), line('b', { code: 'B2', normUnitPrice: 1200 }), line('wage', { tariefGroep: 'A', normQuantity: 1, normUnitPrice: null }));
+    store().updateTarieven({ A: 60, B: 43, C: 82 });
+    await open();
+    await put('.rp-percent input', '-100');
+    expect(apply().disabled).toBe(true);
+    await put('.rp-percent input', '10');
+    expect(newPrices()).toEqual(['11.00', '1320.00']);
+    expect(document.querySelector('[role=status]')!.textContent).toMatch(/1,280\.00.*1,408\.00.*Lines that change: 3/);
+    await type('12');
+    await act(async () => apply().click());
+    expect(prices('a', 'b')).toEqual([12, 1320]);
+    expect(row('wage').laborPrice).toBe(66);
+  });
+
+  it('leaves the wages alone when the box is off', async () => {
+    estimate(line('a'), line('wage', { tariefGroep: 'A', normQuantity: 1, normUnitPrice: null }));
+    store().updateTarieven({ A: 60, B: 43, C: 82 });
+    await open();
+    await put('.rp-percent input', '-5');
+    await act(async () => document.querySelector<HTMLInputElement>('.rp-tools input[type=checkbox]')!.click());
+    await act(async () => apply().click());
+    expect(prices('a')).toEqual([9.5]);
+    expect(row('wage').laborPrice).toBe(60);
+  });
+
+  it('takes a price on an item along, also when the wages stay', async () => {
+    estimate(line('a'));
+    store().setItems([...store().items, makeCostItem({ id: 'fixed', rowType: 'begrotingspost', parentId: 'chapter', description: 'Fixed', quantity: 1, normUnitPrice: 100 })]);
+    await open();
+    await put('.rp-percent input', '10');
+    await act(async () => apply().click());
+    expect(prices('a')).toEqual([11]);
+    expect(row('fixed').normUnitPrice).toBeCloseTo(110, 8);
+  });
+
+  it('only says so when the estimate has no resources', async () => {
+    estimate();
+    await open();
+    const window = document.querySelector('.resource-price-dialog')!;
+    expect(window.textContent).toContain('No resources found');
+    expect(window.querySelectorAll('input, table')).toHaveLength(0);
+    await act(async () => window.querySelector<HTMLButtonElement>('.modal-footer button')!.click());
+    expect(store().activeDialog).toBeNull();
+  });
 
   it('says which lines it left alone when the estimate changed meanwhile', async () => {
     estimate(line('a'), line('b'));
@@ -182,10 +276,10 @@ describe('the window', () => {
     await act(async () => store().updateItem('b', 'normUnitPrice', 13));
     await act(async () => apply().click());
     expect(prices('a', 'b')).toEqual([12, 13]);
-    expect(node.querySelector('[role=alert]')!.textContent).toContain('Lines changed: 1.');
-    expect(node.querySelector('[role=alert]')!.textContent).toContain('was open: 1.');
+    expect(document.querySelector('[role=alert]')!.textContent).toContain('Lines changed: 1.');
+    expect(document.querySelector('[role=alert]')!.textContent).toContain('was open: 1.');
     expect(store().activeDialog).toBe('resourcePrices');
-    expect(node.querySelectorAll('tbody tr')).toHaveLength(2);
+    expect(document.querySelectorAll('tbody tr')).toHaveLength(2);
   });
 
   it('closes when another estimate comes to the front', async () => {

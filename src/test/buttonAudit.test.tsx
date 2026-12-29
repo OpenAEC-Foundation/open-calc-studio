@@ -82,11 +82,6 @@ describe('home ribbon button outcomes',()=>{
  it('creates a real option set and allows disabling variants',async()=>{
   await render(<HomeTab/>);await click(tr('home.optionSet'));const s=useAppStore.getState();expect(s.schedule.branchesEnabled).toBe(true);expect(s.schedule.branches).toHaveLength(4);await click(tr('home.variants'));expect(useAppStore.getState().schedule.branchesEnabled).toBe(false);
  });
- it('scales prices on apply, keeps invalid values unapplied, and can undo',async()=>{
-  await render(<HomeTab/>);await click(tr('home.pricesPct'));const field=document.querySelector<HTMLInputElement>('.price-scale-input')!;
-  await input(field,'-100');expect(button(tr('home.apply'))).toBeDisabled();expect(row().normUnitPrice).toBe(10);
-  await input(field,'10');await click(tr('home.apply'));expect(row().normUnitPrice).toBe(11);await click(tr('home.undo'));expect(row().normUnitPrice).toBe(10);
- });
  it('opens project data and closes its dialog',async()=>{await render(<HomeTab/>);await click(tr('home.projectData'));expect(document.querySelector('[role=dialog]')).toHaveTextContent(tr('projectInfo.keyFigures','common'));await click(tr('close','common'));expect(document.querySelector('[role=dialog]')).toHaveAttribute('aria-hidden','true');});
 });
 

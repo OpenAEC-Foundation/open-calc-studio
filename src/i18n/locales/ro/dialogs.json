@@ -188,14 +188,14 @@
     "replaces": "Există deja o rețetă proprie cu acest nume. Salvarea o înlocuiește."
   },
   "resourcePrices": {
-    "intro": "Introduceți un preț nou. Se aplică fiecărei linii cu această resursă și acest preț.",
     "filter": "Filtrează după cod sau descriere",
     "lines": "Linii",
     "totalQuantity": "Cantitate totală",
     "newPrice": "Preț nou",
     "changing": "Linii care se modifică: {{n}}",
-    "wageLines": "Nu sunt în această listă: liniile doar cu manoperă, fără preț propriu ({{n}}). Tarifele grupelor se modifică la Ore și adaosuri, iar un tarif orar propriu chiar pe linie.",
     "variants": "Se modifică doar liniile variantei alese. Liniile folosite și de alte variante se modifică și acolo.",
-    "skipped": "Linii modificate: {{changed}}. Lăsate neschimbate, deoarece s-au modificat cât timp această fereastră era deschisă: {{skipped}}."
+    "skipped": "Linii modificate: {{changed}}. Lăsate neschimbate, deoarece s-au modificat cât timp această fereastră era deschisă: {{skipped}}.",
+    "allPrices": "Toate prețurile",
+    "wages": "Și salariile orare"
   }
 }

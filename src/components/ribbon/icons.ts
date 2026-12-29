@@ -119,8 +119,8 @@ export const decimalUpIcon = `<svg aria-hidden="true" fill="none" stroke="curren
 export const decimalDownIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><text x="0" y="20" font-size="15" font-weight="bold" fill="currentColor" stroke="none">.0</text><path stroke-width="2" stroke-linecap="round" d="M15 8h8"/></svg>`;
 
 // ── Eigen iconen voor knoppen die er eerst een deelden ─────────
-/** Prijzen ± %. */
-export const percentIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3" stroke-width="2"/><circle cx="17" cy="17" r="3" stroke-width="2"/><path stroke-width="2" stroke-linecap="round" d="M19 5L5 19"/></svg>`;
+/** Prijzen per middel: een prijskaartje. */
+export const resourcePricesIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linejoin="round" d="M3.5 5v6.6a1.5 1.5 0 00.44 1.06l7.9 7.9a1.5 1.5 0 002.12 0l6.6-6.6a1.5 1.5 0 000-2.12l-7.9-7.9a1.5 1.5 0 00-1.06-.44H5A1.5 1.5 0 003.5 5z"/><circle cx="8.2" cy="8.2" r="1.4" stroke-width="1.8"/></svg>`;
 /** Prijsbibliotheek: open boek. */
 export const libraryIcon = `<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C10.5 5 8.5 4.5 4 4.5v13c4.5 0 6.5.5 8 2 1.5-1.5 3.5-2 8-2v-13c-4.5 0-6.5.5-8 2zm0 0v13"/></svg>`;
 /** Kostenrecept: een bouwdeel (gemetselde wand) uit zijn maten. */

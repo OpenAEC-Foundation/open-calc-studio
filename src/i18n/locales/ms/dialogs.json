@@ -181,14 +181,14 @@
     "replaces": "Sudah ada resipi sendiri dengan nama ini. Menyimpan akan menggantikannya."
   },
   "resourcePrices": {
-    "intro": "Taip harga baharu. Harga ini terpakai pada setiap baris dengan sumber dan harga ini.",
     "filter": "Tapis mengikut kod atau keterangan",
     "lines": "Baris",
     "totalQuantity": "Jumlah kuantiti",
     "newPrice": "Harga baharu",
     "changing": "Baris yang berubah: {{n}}",
-    "wageLines": "Tiada dalam senarai ini: baris yang hanya ada upah, tanpa harga sendiri ({{n}}). Kadar kumpulan diubah di Jam & tambahan, upah sejam sendiri pada baris itu sendiri.",
     "variants": "Hanya baris varian yang dipilih berubah. Baris yang dikongsi dengan varian lain turut berubah di sana.",
-    "skipped": "Baris yang diubah: {{changed}}. Dibiarkan kerana berubah semasa tetingkap ini terbuka: {{skipped}}."
+    "skipped": "Baris yang diubah: {{changed}}. Dibiarkan kerana berubah semasa tetingkap ini terbuka: {{skipped}}.",
+    "allPrices": "Semua harga",
+    "wages": "Juga upah sejam"
   }
 }
