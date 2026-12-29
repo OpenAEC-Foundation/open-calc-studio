@@ -47,6 +47,7 @@ function installSharedStatistics({ withScript = true } = {}) {
     panel.id = 'analytics-consent';
     panel.hidden = true;
     floating.id = 'analytics-settings';
+    floating.textContent = 'Cookie-instellingen';
     floating.setAttribute('aria-expanded', 'false');
     floating.onclick = () => { panel.hidden = !panel.hidden; floating.setAttribute('aria-expanded', String(!panel.hidden)); };
     (window as StatsWindow).OpenAECStatistics = { open: () => { panel.hidden = false; floating.setAttribute('aria-expanded', 'true'); } };
@@ -119,6 +120,10 @@ describe('mobile statistics button', () => {
       await act(async () => { button.click(); });
       expect(shared.panel.hidden).toBe(true);
       expect(button.getAttribute('aria-expanded')).toBe('false');
+      // De naam komt van het script en volgt een taalwissel.
+      expect(button.textContent).toBe('Cookie-instellingen');
+      await act(async () => { shared.floating.textContent = 'Cookie settings'; await Promise.resolve(); });
+      expect(button.textContent).toBe('Cookie settings');
       // Het script zet aria-expanded ook zelf (bv. na Allow/Decline); de kopknop volgt.
       await act(async () => { shared.floating.setAttribute('aria-expanded', 'true'); await Promise.resolve(); });
       expect(button.getAttribute('aria-expanded')).toBe('true');
