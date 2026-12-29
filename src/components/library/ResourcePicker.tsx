@@ -9,6 +9,7 @@ import { capturePriceOrigin } from '@/services/pricing/priceUpdates';
 import { activeLibrariesOf, assignedCountryLibrary, COUNTRY_LIBRARY, ENGLISH_LIBRARY, hasPriceLibrary, isBuiltInLibraryItem, libraryOfCountry, priceCountryOf } from '@/services/pricing/priceLibraries';
 import { libraryChoiceName, PriceLibraryPanel, useOwnLibraries, type PanelMessage } from './PriceLibraryPanel';
 import { Banner } from './Banner';
+import { useDescriptionWidth } from './useDescriptionWidth';
 import { resourceTarget } from '@/services/pricing/resourceTarget';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
 import { HelpLink } from '@/components/common/HelpLink';
@@ -287,6 +288,8 @@ export const ResourcePicker: React.FC = () => {
     }
   }, [filtered, selectedIndex, handleSelect, closeResourcePicker]);
 
+  const { descriptionWidth, resizeHandle } = useDescriptionWidth(listRef);
+
   if (!resourcePickerOpen) return null;
 
   const selected = filtered[selectedIndex];
@@ -355,7 +358,7 @@ export const ResourcePicker: React.FC = () => {
             onDoubleClick={() => setSide(DEFAULT_SIDE_WIDTH)}
           />
 
-          <div className="resource-picker-main">
+          <div className="resource-picker-main" style={descriptionWidth === null ? undefined : { '--rp-desc-width': `${descriptionWidth}px` } as React.CSSProperties}>
             <div className="resource-picker-search">
               <svg className="rp-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5L14 14" /></svg>
               <input
@@ -387,7 +390,10 @@ export const ResourcePicker: React.FC = () => {
             <div className="resource-picker-list" ref={listRef} onScroll={longList ? measureView : undefined} id="resource-picker-listbox" role="listbox" aria-label={t('chooseResource')}>
               <div className="resource-picker-list-header" aria-hidden="true">
                 <span className="rp-col-code">{t('code')}</span>
-                <span className="rp-col-desc">{t('description')}</span>
+                <span className="rp-col-desc">
+                  {t('description')}
+                  <span className="rp-col-resize" {...resizeHandle} />
+                </span>
                 <span className="rp-col-type">{t('type')}</span>
                 <span className="rp-col-unit">{t('unit')}</span>
                 <span className="rp-col-price">{t('price')}</span>
