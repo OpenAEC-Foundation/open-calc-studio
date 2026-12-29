@@ -4,6 +4,10 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ## Nog niet uitgebracht
 
+- **Melding van een nieuwe versie** (#331): staat er een nieuwere versie klaar, dan
+  zie je dat rechtsboven in de titelbalk en één keer in een venster. **Download** opent
+  de downloadpagina. Calc installeert zelf niets. Niet in de webversie en niet bij Snap
+  of Flatpak, want die werken vanzelf bij.
 - **Een rekenblad verwijderen** (#271): het rechtermuisknopmenu op de tab van een
   blad gaat naar boven open. **Verwijderen** viel onder de rand van het venster.
   De vraag vooraf noemt de regels die hun hoeveelheid uit het blad halen; die
