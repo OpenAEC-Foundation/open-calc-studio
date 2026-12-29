@@ -70,6 +70,10 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   meetpunt in de buurt; een oppervlakte als **Rechthoek** met twee hoeken; een
   pagina een kwartslag draaien; en een hele tekening verwijderen, met vooraf hoeveel
   begrotingsregels eraan gekoppeld zijn.
+- **Stuks tellen op een PDF-tekening** (#293): met **Stuks** klik je deuren,
+  stopcontacten of palen aan. Elke klik zet een genummerde stip; het aantal is
+  te koppelen aan een regel, net als een lengte, en heeft geen schaal nodig. Een
+  meting maken, bewerken of verwijderen kun je nu ongedaan maken.
 - **IFC-elementen filteren op type en koppeling** (#161, idee van Juan): in 3D &
   Begroting kies je een IFC-type of "Nog niet gekoppeld"; het model toont dan alleen
   die elementen. Achter elk element staat het nummer van de regel die zijn hoeveelheid

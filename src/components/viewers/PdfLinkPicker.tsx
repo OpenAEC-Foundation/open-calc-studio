@@ -7,6 +7,7 @@ import { useAppStore } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
 import { applyQuantityLink } from '@/services/quantity/quantitySourceActions';
 import { pdfLinkUnit } from '@/services/quantity/quantityOrigin';
+import { formatUnit } from '@/i18n/formatUnit';
 import { formatDecimals } from '@/utils/formatting';
 import { confirmThen } from '@/utils/confirmDialog';
 import type { CostItem } from '@/types/costModel';
@@ -33,7 +34,7 @@ export function PdfLinkPicker({ measurement, onClose }: Props) {
   const [query, setQuery] = useState('');
   const listId = useId();
   const optionId = (id: string) => `${listId}-${id}`;
-  const unit = pdfLinkUnit(measurement.type);
+  const unit = formatUnit(pdfLinkUnit(measurement.type));
 
   const rows = useMemo(() => {
     const byId = new Map(items.map(item => [item.id, item] as const));
@@ -95,7 +96,7 @@ export function PdfLinkPicker({ measurement, onClose }: Props) {
     setActiveId(visible[next].item.id);
   }
 
-  const value = formatDecimals(measurement.value, 3) || '0';
+  const value = formatDecimals(measurement.value, measurement.type === 'count' ? 0 : 3) || '0';
   return <Modal open onClose={onClose} title={uiText('pdf.linkTitle', 'Link to estimate row')} className="pdf-link-dialog" helpTopic="pdf">
     <div className="pdf-link-measurement">
       <span className="pdf-link-measurement-label" title={measurement.label}>{measurement.label}</span>
