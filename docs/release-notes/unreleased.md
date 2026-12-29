@@ -18,6 +18,11 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   de lijst niet meer tegen. Na het importeren zie je welke artikelen geen prijs hebben
   en welke eenheden Calc niet kent. Prijzen bijwerken werkt nu ook bij een lijst zonder
   valuta, en een dubbele artikelcode houdt zijn eigen prijs in een nieuwe lijst.
+- **AI vindt opdrachten sneller** (#236): `calc_command_search` geeft de beste
+  treffers eerst en begrijpt ook zoekwoorden als "surcharge" en "wage".
+  Standaard komen hoogstens 20 opdrachten terug; zonder zoekterm alleen namen.
+  `calc_command_list` blijft werken met het bestaande antwoordformaat en zoeken
+  op parameternamen. Grote zoekresultaten blijven onder de antwoordlimiet.
 - **De prijs van een middel één keer wijzigen** (#292): met **Prijzen per middel**
   op de tab Begroting zie je elk middel één keer, met het aantal regels en de
   totale hoeveelheid. Typ een nieuwe prijs, bekijk het nieuwe totaal en klik op
