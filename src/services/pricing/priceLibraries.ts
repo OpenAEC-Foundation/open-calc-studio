@@ -98,14 +98,6 @@ export function isBuiltInLibraryItem(item: Pick<ResourceLibraryItem, 'catalogueI
   return item.catalogueId !== undefined && BUILT_IN_CATALOGUES.has(item.catalogueId);
 }
 
-/**
- * The library list for another country: the built-in articles of `country`
- * first, then everything the user imported or added, unchanged.
- */
-export function withBuiltInLibrary(current: ResourceLibraryItem[], country: string): ResourceLibraryItem[] {
-  return [...builtInLibraryItems(country), ...current.filter(item => !isBuiltInLibraryItem(item))];
-}
-
 /** Key of the country library in `schedule.priceLibraries`. */
 export const COUNTRY_LIBRARY = 'country';
 const OWN_PREFIX = 'own:';

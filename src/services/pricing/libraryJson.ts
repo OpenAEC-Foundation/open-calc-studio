@@ -1,4 +1,5 @@
 import type { ResourceLibraryItem, ResourceType, CostUnit } from '@/types/costModel';
+import { matchUnit, REC20_UNITS } from '@/services/importers/core';
 
 /** Map GWW category name to ResourceType */
 function mapCategoryToResourceType(category: string): ResourceType {
@@ -10,28 +11,19 @@ function mapCategoryToResourceType(category: string): ResourceType {
   return 'overig';
 }
 
-/** Map unit string from library JSON to CostUnit */
-function mapLibraryUnit(unit: string): CostUnit {
-  const u = unit.toLowerCase().trim();
-  switch (u) {
-    case 'uur': return 'uur';
-    case 'm': case 'm1': return 'm';
-    case 'm2': case 'm²': return 'm²';
-    case 'm3': case 'm³': return 'm³';
-    case 'kg': return 'kg';
-    case 'ton': return 'ton';
-    case 'st': case 'stuk': return 'st';
-    case 'dag': case 'dgn': return 'dgn';
-    case 'km': return 'km';
-    case 'week': return 'week';
-    case 'mnd': return 'mnd';
-    case 'post': return 'post';
-    case 'ls': return 'ls';
-    case '%': return '%';
-    case 'pm': return 'pm';
-    case 'keer': return 'keer';
-    default: return 'st';
-  }
+/**
+ * Unit of a library article. Suppliers write units in their own way: a known
+ * spelling or trade code (stuks, MTR) becomes the unit of the app, any other
+ * unit (ROL, PAK, 100 ST) stays exactly as written, as the estimate imports
+ * do. The price is per that unit, so it is right without a conversion (#339).
+ * Never silently pieces.
+ */
+function libraryUnit(raw: string): CostUnit {
+  const unit = raw.trim();
+  if (!unit) return 'st';
+  // "u" is an hour in Dutch and a piece in Spanish lists: leave it as written.
+  if (/^(u|eur)\.?$/i.test(unit)) return unit as CostUnit;
+  return REC20_UNITS[unit.toUpperCase()] ?? matchUnit(unit) ?? (unit as CostUnit);
 }
 
 /**
@@ -69,11 +61,11 @@ export function parseLibraryJson(json: unknown): ResourceLibraryItem[] {
     priceDate: typeof r.priceDate === 'string' ? r.priceDate : null,
     referenceUnitPrice: typeof r.referenceUnitPrice === 'number' ? r.referenceUnitPrice : null,
     originalUnit: String(r.unit ?? 'st'),
-    unitSupported: ['uur','m','m1','m2','m²','m3','m³','kg','ton','st','stuk','dag','dgn','km','week','mnd','post','ls','%','pm','keer'].includes(String(r.unit ?? 'st').toLowerCase().trim()),
+    unitSupported: true,
     id,
     code: String(r.code ?? ''),
     description: String(r.description ?? ''),
-    unit: mapLibraryUnit(String(r.unit ?? 'st')),
+    unit: libraryUnit(String(r.unit ?? 'st')),
     resourceType: ['arbeid','materiaal','materieel','onderaannemer','overig'].includes(String(r.resourceType)) ? r.resourceType as ResourceType : mapCategoryToResourceType(String(r.category ?? '')),
     defaultUnitPrice: typeof r.defaultUnitPrice === 'number' ? r.defaultUnitPrice : null,
     category: r.subCategory ? String(r.subCategory) : String(r.category ?? ''),

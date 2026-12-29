@@ -1,14 +1,8 @@
 {
   "title": "Innstillinger",
-  "resetToDefaults": "Tilbakestill til standard",
-  "resetConfirm": "Er du sikker på at du vil tilbakestille alle innstillinger?",
   "tabs": {
     "general": "Generelt",
     "appearance": "Utseende",
-    "grid": "Tabell",
-    "files": "Filer",
-    "shortcuts": "Hurtigtaster",
-    "plugins": "Programtillegg",
     "about": "Om",
     "company": "Firma"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "Samme som grensesnittet",
     "reportLanguageHelp": "Språk for utskrifter og PDF-rapporter. Praktisk når språket i grensesnittet er et annet enn språket til byggherren din.",
     "numberFormat": "Tallformat",
-    "numberFormatAuto": "Følger appens språk",
-    "startup": "Oppstart",
-    "restoreSession": "Gjenopprett økten ved oppstart",
-    "checkUpdates": "Se etter oppdateringer",
-    "author": "Forfatter",
-    "authorName": "Navn"
+    "numberFormatAuto": "Følger appens språk"
   },
   "appearance": {
     "theme": "Tema",
     "system": "System",
-    "default": "Standard",
     "dark": "Mørkt",
     "light": "Lyst",
-    "blue": "Blått",
-    "amberNavy": "Rav og marineblå",
-    "warmEmber": "Varm glo",
-    "highContrast": "Høy kontrast",
-    "font": "Skrift",
-    "uiFontSize": "Skriftstørrelse i grensesnittet",
     "assistant": "Chatassistent",
     "chatBubble": "Vis chatknappen nederst til høyre",
     "chatBubbleHelp": "Når den er slått av, er assistenten fortsatt tilgjengelig i arbeidsområdet «Prompt & Estimate».",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "Høy kontrast mørk",
     "highContrastLight": "Høy kontrast lys"
-  },
-  "grid": {
-    "general": "Tabell",
-    "showRowNumbers": "Vis linjenumre",
-    "alternateRowColors": "Vekslende linjefarger"
-  },
-  "files": {
-    "autoSave": "Autolagring",
-    "autoSaveOption": "Lagre automatisk",
-    "off": "Av",
-    "afterDelay": "Etter forsinkelse",
-    "onFocusChange": "Ved fokusbytte",
-    "onWindowChange": "Ved vindusbytte",
-    "encoding": "Tegnkoding",
-    "defaultEncoding": "Standardkoding",
-    "backup": "Sikkerhetskopi",
-    "autoBackup": "Automatisk sikkerhetskopi"
-  },
-  "shortcuts": {
-    "placeholder": "Hurtigtaster settes opp her"
-  },
-  "plugins": {
-    "placeholder": "Programtillegg administreres her"
   },
   "about": {
     "appName": "Open Calc Studio",

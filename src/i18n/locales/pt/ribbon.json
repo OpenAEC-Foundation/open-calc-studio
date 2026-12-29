@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Ficheiro",
     "home": "Orçamento",
-    "budget": "Orçamento",
-    "view": "Ver",
     "rapportage": "Relatórios",
     "offerte": "Proposta",
     "spreadsheet": "Folha de cálculo",
@@ -29,8 +27,6 @@
     "blankLine": "Linha em branco",
     "display": "Apresentação",
     "quantity": "Quantidade",
-    "theme": "Tema",
-    "companyDetails": "Definições do orçamento",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Simples",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Calcula o custo de um elemento construtivo a partir das suas dimensões e coloca-o no orçamento"
   },
   "budget": {
-    "rows": "Linhas",
-    "addRow": "Linha",
-    "addChapter": "Capítulo",
     "deleteRow": "Eliminar",
-    "organize": "Organizar",
     "moveUp": "Mover para cima",
-    "moveDown": "Mover para baixo",
-    "indent": "Aumentar avanço",
-    "outdent": "Diminuir avanço"
+    "moveDown": "Mover para baixo"
   },
   "rapportage": {
     "printing": "Impressão",
     "print": "Imprimir",
-    "preview": "Pré-visualizar",
     "export": "Exportar",
     "pdfExport": "Exportar PDF",
     "excelExport": "Exportar Excel",
     "ifcExport": "Exportar IFC",
     "htmlExport": "Exportar HTML",
-    "reports": "Relatórios",
-    "clientBudget": "Estimativa do dono de obra",
-    "internalBudget": "Interno",
-    "postCalc": "Custo final",
-    "excelNotYet": "A exportação para Excel ainda não está disponível.",
-    "postCalcNotYet": "O apuramento do custo final ainda não está disponível.",
     "reporting": "Relatórios",
     "display": "Apresentação",
-    "quantities": "Quantidades",
     "portrait": "Vertical",
     "landscape": "Horizontal",
     "pdfExportFailed": "Falha na exportação para PDF",
@@ -194,15 +176,8 @@
     "propName": "Nome"
   },
   "view": {
-    "zoom": "Zoom",
     "zoomIn": "Aumentar o zoom",
-    "zoomOut": "Reduzir o zoom",
-    "structure": "Estrutura",
-    "propertiesPanel": "Propriedades",
-    "preferences": "Preferências",
-    "settings": "Definições",
-    "theme": "Tema",
-    "highContrast": "Contraste elevado"
+    "zoomOut": "Reduzir o zoom"
   },
   "spreadsheet": {
     "sheets": "Folhas",

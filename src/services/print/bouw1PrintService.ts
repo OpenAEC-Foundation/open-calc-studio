@@ -179,7 +179,6 @@ function computeBouw1Rows(items: CostItem[]): Bouw1Row[] {
 export function buildBouw1Html(
   schedule: CostSchedule,
   items: CostItem[],
-  includeActions: boolean,
   companyInfo?: CompanyInfo,
   logoDataUrl?: string,
   ctx: ReportContext = makeReportContext(undefined, schedule.country ?? null),
@@ -248,13 +247,6 @@ export function buildBouw1Html(
   // Summary section
   let summaryHtml = buildSummarySection(breakdown, hasStaart, fx, items, changes);
 
-  const actionsHtml = includeActions
-    ? `<div class="print-actions">
-  <button class="print-btn" onclick="window.print()">${esc(t('actions.print'))}</button>
-  <button class="close-btn" onclick="window.close()">${esc(t('actions.close'))}</button>
-</div>`
-    : '';
-
   // Zonder meegegeven logo: het linker logo uit de bedrijfsgegevens, zoals
   // de Bouw 1-PDF (logo-left.png) dat ook doet (knownbug 129).
   // Via MCP kan logoLeft als kale base64-PNG binnenkomen (zonder 'data:').
@@ -277,7 +269,6 @@ ${getBouw1Styles(paperSize, bouw1Columns(bouw1Rows, fx, paperSize))}
 </style>
 </head>
 <body>
-${actionsHtml}
 <div class="page-content">
   <div class="header">
     <div class="header-left">
@@ -697,22 +688,6 @@ body {
   background: white;
 }
 
-/* Action buttons â€” OpenAEC amber primary */
-.print-actions { position: fixed; top: 12px; right: 12px; display: flex; gap: 8px; z-index: 1000; }
-.print-btn {
-  padding: 8px 24px; background: var(--oaec-accent); color: white; border: none;
-  border-radius: var(--oaec-radius); cursor: pointer; font-family: 'Inter', sans-serif;
-  font-size: 10pt; font-weight: 600; transition: background 0.15s ease;
-  box-shadow: var(--oaec-shadow-sm);
-}
-.print-btn:hover { background: var(--oaec-accent-hover); box-shadow: var(--oaec-shadow-md); }
-.close-btn {
-  padding: 8px 24px; background: transparent; color: var(--oaec-text); border: 1.5px solid var(--oaec-border-strong);
-  border-radius: var(--oaec-radius); cursor: pointer; font-family: 'Inter', sans-serif;
-  font-size: 10pt; font-weight: 500; transition: all 0.15s ease;
-}
-.close-btn:hover { background: var(--oaec-surface); border-color: var(--oaec-text); }
-
 /* Header */
 .header { display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--oaec-accent); }
 .header-left { display: flex; align-items: flex-start; }
@@ -902,7 +877,6 @@ ${columns.numberFontPt < 7 ? `.bouw1-grid td.num { font-size: ${columns.numberFo
 .total-amount { font-weight: 700; }
 
 @media print {
-  .print-actions { display: none; }
   body { padding: 0; }
   thead { display: table-header-group; }
   tr { page-break-inside: avoid; }

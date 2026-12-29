@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Датотека",
     "home": "Предрачун",
-    "budget": "Предрачун",
-    "view": "Приказ",
     "rapportage": "Извештаји",
     "offerte": "Понуда",
     "spreadsheet": "Табела",
@@ -29,8 +27,6 @@
     "blankLine": "Празан ред",
     "display": "Приказ",
     "quantity": "Количина",
-    "theme": "Тема",
-    "companyDetails": "Подешавања предрачуна",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Једноставно",
@@ -96,34 +92,20 @@
     "costRecipeTitle": "Израчунајте трошак једног грађевинског елемента из његових димензија и ставите га у предрачун"
   },
   "budget": {
-    "rows": "Редови",
-    "addRow": "Ред",
-    "addChapter": "Поглавље",
     "deleteRow": "Обриши",
-    "organize": "Уреди распоред",
     "moveUp": "Нагоре",
-    "moveDown": "Надоле",
-    "indent": "Увуци",
-    "outdent": "Извуци"
+    "moveDown": "Надоле"
   },
   "rapportage": {
     "printing": "Штампа",
     "print": "Штампа",
-    "preview": "Преглед",
     "export": "Извоз",
     "pdfExport": "PDF извоз",
     "excelExport": "Excel извоз",
     "ifcExport": "IFC извоз",
     "htmlExport": "HTML извоз",
-    "reports": "Извештаји",
-    "clientBudget": "Предрачун за наручиоца",
-    "internalBudget": "Интерни",
-    "postCalc": "Обрачун",
-    "excelNotYet": "Извоз у Excel још није доступан.",
-    "postCalcNotYet": "Накнадни обрачун још није доступан.",
     "reporting": "Извештавање",
     "display": "Приказ",
-    "quantities": "Количине",
     "portrait": "Усправно",
     "landscape": "Положено",
     "pdfExportFailed": "PDF извоз није успео",
@@ -195,15 +177,8 @@
     "propName": "Име"
   },
   "view": {
-    "zoom": "Увеличање",
     "zoomIn": "Увећај",
-    "zoomOut": "Умањи",
-    "structure": "Структура",
-    "propertiesPanel": "Својства",
-    "preferences": "Подешавања",
-    "settings": "Поставке",
-    "theme": "Тема",
-    "highContrast": "Висок контраст"
+    "zoomOut": "Умањи"
   },
   "spreadsheet": {
     "sheets": "Листови",

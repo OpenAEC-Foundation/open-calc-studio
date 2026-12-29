@@ -5,7 +5,6 @@ import './HelpLink.css';
 interface HelpLinkProps {
   /** Help topic to open (an id from src/help/topics). */
   topicId: string;
-  className?: string;
 }
 
 /**
@@ -14,13 +13,13 @@ interface HelpLinkProps {
  * title bar, so it is clear what it does (a bare "?" in a circle read as an
  * info mark). A real button, so Tab, Enter and Space work.
  */
-export function HelpLink({ topicId, className }: HelpLinkProps) {
+export function HelpLink({ topicId }: HelpLinkProps) {
   const { t } = useTranslation('help');
   const label = t('helpOnThis');
   return (
     <button
       type="button"
-      className={`help-link${className ? ` ${className}` : ''}`}
+      className="help-link"
       aria-label={label}
       title={label}
       onClick={() => requestHelp(topicId)}
@@ -30,5 +29,3 @@ export function HelpLink({ topicId, className }: HelpLinkProps) {
     </button>
   );
 }
-
-export default HelpLink;

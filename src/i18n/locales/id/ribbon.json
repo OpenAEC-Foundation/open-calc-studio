@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Berkas",
     "home": "Anggaran",
-    "budget": "Anggaran",
-    "view": "Tampilan",
     "rapportage": "Laporan",
     "offerte": "Penawaran",
     "spreadsheet": "Lembar kerja",
@@ -29,8 +27,6 @@
     "blankLine": "Baris kosong",
     "display": "Tampilan",
     "quantity": "Volume",
-    "theme": "Tema",
-    "companyDetails": "Pengaturan anggaran",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Sederhana",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Hitung biaya satu elemen bangunan dari ukurannya dan masukkan ke anggaran"
   },
   "budget": {
-    "rows": "Baris",
-    "addRow": "Baris",
-    "addChapter": "Bab",
     "deleteRow": "Hapus",
-    "organize": "Susun",
     "moveUp": "Pindah ke atas",
-    "moveDown": "Pindah ke bawah",
-    "indent": "Tambah indentasi",
-    "outdent": "Kurangi indentasi"
+    "moveDown": "Pindah ke bawah"
   },
   "rapportage": {
     "printing": "Pencetakan",
     "print": "Cetak",
-    "preview": "Pratinjau",
     "export": "Ekspor",
     "pdfExport": "Ekspor PDF",
     "excelExport": "Ekspor Excel",
     "ifcExport": "Ekspor IFC",
     "htmlExport": "Ekspor HTML",
-    "reports": "Laporan",
-    "clientBudget": "Anggaran pemberi tugas",
-    "internalBudget": "Internal",
-    "postCalc": "Kalk. akhir",
-    "excelNotYet": "Ekspor Excel belum tersedia.",
-    "postCalcNotYet": "Kalkulasi akhir belum tersedia.",
     "reporting": "Pelaporan",
     "display": "Tampilan",
-    "quantities": "Volume",
     "portrait": "Potret",
     "landscape": "Lanskap",
     "pdfExportFailed": "Ekspor PDF gagal",
@@ -194,15 +176,8 @@
     "propName": "Nama"
   },
   "view": {
-    "zoom": "Zoom",
     "zoomIn": "Perbesar",
-    "zoomOut": "Perkecil",
-    "structure": "Struktur",
-    "propertiesPanel": "Properti",
-    "preferences": "Preferensi",
-    "settings": "Pengaturan",
-    "theme": "Tema",
-    "highContrast": "Kontras tinggi"
+    "zoomOut": "Perkecil"
   },
   "spreadsheet": {
     "sheets": "Lembar",

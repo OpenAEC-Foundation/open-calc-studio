@@ -1,14 +1,8 @@
 {
   "title": "Cài đặt",
-  "resetToDefaults": "Khôi phục mặc định",
-  "resetConfirm": "Bạn chắc chắn muốn đặt lại toàn bộ cài đặt?",
   "tabs": {
     "general": "Chung",
     "appearance": "Giao diện",
-    "grid": "Bảng",
-    "files": "Tệp",
-    "shortcuts": "Phím tắt",
-    "plugins": "Trình cắm",
     "about": "Giới thiệu",
     "company": "Công ty"
   },
@@ -19,25 +13,13 @@
     "reportLanguageAuto": "Giống giao diện",
     "reportLanguageHelp": "Ngôn ngữ của bản in và báo cáo PDF. Hữu ích khi ngôn ngữ giao diện khác với ngôn ngữ của chủ đầu tư.",
     "numberFormat": "Định dạng số",
-    "numberFormatAuto": "Theo ngôn ngữ của ứng dụng",
-    "startup": "Khởi động",
-    "restoreSession": "Khôi phục phiên làm việc khi khởi động",
-    "checkUpdates": "Kiểm tra cập nhật",
-    "author": "Tác giả",
-    "authorName": "Tên"
+    "numberFormatAuto": "Theo ngôn ngữ của ứng dụng"
   },
   "appearance": {
     "theme": "Chủ đề",
     "system": "Theo hệ thống",
-    "default": "Mặc định",
     "dark": "Tối",
     "light": "Sáng",
-    "blue": "Xanh dương",
-    "amberNavy": "Hổ phách - Xanh navy",
-    "warmEmber": "Than hồng ấm",
-    "highContrast": "Tương phản cao",
-    "font": "Phông chữ",
-    "uiFontSize": "Cỡ chữ giao diện",
     "assistant": "Trợ lý trò chuyện",
     "chatBubble": "Hiện nút trò chuyện ở góc dưới bên phải",
     "chatBubbleHelp": "Khi tắt, trợ lý vẫn dùng được trong không gian làm việc “Prompt & Estimate”.",
@@ -46,29 +28,6 @@
     "blueprint": "Blueprint",
     "highContrastDark": "Tương phản cao tối",
     "highContrastLight": "Tương phản cao sáng"
-  },
-  "grid": {
-    "general": "Bảng",
-    "showRowNumbers": "Hiện số thứ tự dòng",
-    "alternateRowColors": "Màu dòng xen kẽ"
-  },
-  "files": {
-    "autoSave": "Tự động lưu",
-    "autoSaveOption": "Tự động lưu",
-    "off": "Tắt",
-    "afterDelay": "Sau một khoảng trễ",
-    "onFocusChange": "Khi đổi vùng làm việc",
-    "onWindowChange": "Khi đổi cửa sổ",
-    "encoding": "Bảng mã",
-    "defaultEncoding": "Bảng mã mặc định",
-    "backup": "Sao lưu",
-    "autoBackup": "Tự động sao lưu"
-  },
-  "shortcuts": {
-    "placeholder": "Phím tắt sẽ được cấu hình tại đây"
-  },
-  "plugins": {
-    "placeholder": "Trình cắm sẽ được quản lý tại đây"
   },
   "about": {
     "appName": "Open Calc Studio",

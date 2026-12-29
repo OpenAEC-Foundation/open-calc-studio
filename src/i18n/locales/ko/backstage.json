@@ -44,14 +44,10 @@
     "description": "IFC 형식으로 저장합니다(IfcCostSchedule/IfcCostItem). Tauri, React, TypeScript로 제작되었습니다.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "건설 산업을 위한 오픈소스 도구.",
-    "website": "웹사이트",
-    "github": "GitHub",
     "copyright": "MIT 라이선스"
   },
   "importPanel": {
     "title": "가져오기",
-    "fromFile": "파일에서(.ifcx)",
-    "fromFileDesc": "이전에 저장한 내역서를 엽니다.",
     "fromTemplate": "IFC 파일에서",
     "fromTemplateDesc": "IfcCostSchedule이 포함된 IFC 파일에서 내역서를, 또는 Open Planner Studio에서 공정표를 가져옵니다.",
     "cufDesc": "CUF 계산 파일 4.003(.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "수정일"
   },
   "recentFiles": "최근 파일",
-  "noRecentFiles": "최근 파일 없음",
-  "openRecent": "최근에 연 항목",
   "exportPanel": {
     "title": "내보내기",
-    "asPdf": "PDF로",
-    "asPdfDesc": "내역서를 PDF 문서로 내보냅니다.",
-    "asImage": "CSV로",
     "asImageDesc": "내역서를 Excel 입찰 내역서로 내보냅니다.",
     "asHtml": "IFC로",
     "asHtmlDesc": "IFC 형식(IfcCostSchedule)으로 내보냅니다.",

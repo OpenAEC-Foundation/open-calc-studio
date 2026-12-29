@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Tiedosto",
     "home": "Kustannusarvio",
-    "budget": "Kustannusarvio",
-    "view": "Näytä",
     "rapportage": "Raportit",
     "offerte": "Tarjous",
     "spreadsheet": "Taulukko",
@@ -29,8 +27,6 @@
     "blankLine": "Tyhjä rivi",
     "display": "Näyttö",
     "quantity": "Määrä",
-    "theme": "Teema",
-    "companyDetails": "Kustannusarvion asetukset",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Yksinkertainen",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Laske yhden rakennusosan kustannukset sen mitoista ja lisää se kustannusarvioon"
   },
   "budget": {
-    "rows": "Rivit",
-    "addRow": "Rivi",
-    "addChapter": "Luku",
     "deleteRow": "Poista",
-    "organize": "Järjestä",
     "moveUp": "Siirrä ylös",
-    "moveDown": "Siirrä alas",
-    "indent": "Sisennä",
-    "outdent": "Vähennä sisennystä"
+    "moveDown": "Siirrä alas"
   },
   "rapportage": {
     "printing": "Tulostus",
     "print": "Tulosta",
-    "preview": "Esikatselu",
     "export": "Vie",
     "pdfExport": "PDF-vienti",
     "excelExport": "Excel-vienti",
     "ifcExport": "IFC-vienti",
     "htmlExport": "HTML-vienti",
-    "reports": "Raportit",
-    "clientBudget": "Tilaajan kustannusarvio",
-    "internalBudget": "Sisäinen",
-    "postCalc": "Jälkilaskenta",
-    "excelNotYet": "Excel-vienti ei ole vielä käytettävissä.",
-    "postCalcNotYet": "Jälkilaskenta ei ole vielä käytettävissä.",
     "reporting": "Raportointi",
     "display": "Näyttö",
-    "quantities": "Määrät",
     "portrait": "Pysty",
     "landscape": "Vaaka",
     "pdfExportFailed": "PDF-vienti epäonnistui",
@@ -194,15 +176,8 @@
     "propName": "Nimi"
   },
   "view": {
-    "zoom": "Zoomaus",
     "zoomIn": "Lähennä",
-    "zoomOut": "Loitonna",
-    "structure": "Rakenne",
-    "propertiesPanel": "Ominaisuudet",
-    "preferences": "Asetukset",
-    "settings": "Asetukset",
-    "theme": "Teema",
-    "highContrast": "Suuri kontrasti"
+    "zoomOut": "Loitonna"
   },
   "spreadsheet": {
     "sheets": "Taulukot",

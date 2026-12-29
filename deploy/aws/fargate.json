@@ -253,7 +253,7 @@
               },
               {
                 "Name": "OPENAEC_API_MAX_CONCURRENT",
-                "Value": "4"
+                "Value": "2"
               }
             ],
             "Secrets": [

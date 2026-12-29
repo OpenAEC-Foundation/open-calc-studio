@@ -44,14 +44,10 @@
     "description": "Sla op in IFC-formaat (IfcCostSchedule/IfcCostItem). Gebouwd met Tauri, React en TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Open source tools voor de bouwsector.",
-    "website": "Website",
-    "github": "GitHub",
     "copyright": "MIT Licentie"
   },
   "importPanel": {
     "title": "Importeren",
-    "fromFile": "Uit bestand (.ifcx)",
-    "fromFileDesc": "Open een eerder opgeslagen begroting.",
     "fromTemplate": "Uit IFC-bestand",
     "fromTemplateDesc": "Importeer een begroting uit een IFC-bestand met IfcCostSchedule, of een planning uit Open Planner Studio.",
     "cufDesc": "CUF-calculatiebestand 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Gewijzigd"
   },
   "recentFiles": "Recente bestanden",
-  "noRecentFiles": "Geen recente bestanden",
-  "openRecent": "Recent geopend",
   "exportPanel": {
     "title": "Exporteren",
-    "asPdf": "Als PDF",
-    "asPdfDesc": "Exporteer de begroting als PDF-document.",
-    "asImage": "Als CSV",
     "asImageDesc": "Exporteer de begroting als inschrijfstaat in Excel.",
     "asHtml": "Als IFC",
     "asHtmlDesc": "Exporteer naar IFC-formaat (IfcCostSchedule).",

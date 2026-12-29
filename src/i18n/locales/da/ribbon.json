@@ -2,8 +2,6 @@
   "tabs": {
     "file": "Filer",
     "home": "Budget",
-    "budget": "Budget",
-    "view": "Vis",
     "rapportage": "Rapporter",
     "offerte": "Tilbud",
     "spreadsheet": "Regneark",
@@ -29,8 +27,6 @@
     "blankLine": "Tom linje",
     "display": "Visning",
     "quantity": "Mængde",
-    "theme": "Tema",
-    "companyDetails": "Budgetindstillinger",
     "viewUi1": "UI-1",
     "viewUi2": "UI-2",
     "viewUi3": "Enkel",
@@ -95,34 +91,20 @@
     "costRecipeTitle": "Beregn omkostningerne for én bygningsdel ud fra dens mål, og indsæt den i budgettet"
   },
   "budget": {
-    "rows": "Linjer",
-    "addRow": "Linje",
-    "addChapter": "Kapitel",
     "deleteRow": "Slet",
-    "organize": "Organiser",
     "moveUp": "Flyt op",
-    "moveDown": "Flyt ned",
-    "indent": "Ryk ind",
-    "outdent": "Ryk ud"
+    "moveDown": "Flyt ned"
   },
   "rapportage": {
     "printing": "Udskriv",
     "print": "Udskriv",
-    "preview": "Forhåndsvisning",
     "export": "Eksport",
     "pdfExport": "PDF-eksport",
     "excelExport": "Excel-eksport",
     "ifcExport": "IFC-eksport",
     "htmlExport": "HTML-eksport",
-    "reports": "Rapporter",
-    "clientBudget": "Bygherrebudget",
-    "internalBudget": "Internt",
-    "postCalc": "Efterkalk.",
-    "excelNotYet": "Excel-eksport er endnu ikke tilgængelig.",
-    "postCalcNotYet": "Efterkalkulation er endnu ikke tilgængelig.",
     "reporting": "Rapportering",
     "display": "Visning",
-    "quantities": "Mængder",
     "portrait": "Stående",
     "landscape": "Liggende",
     "pdfExportFailed": "PDF-eksport mislykkedes",
@@ -194,15 +176,8 @@
     "propName": "Navn"
   },
   "view": {
-    "zoom": "Zoom",
     "zoomIn": "Zoom ind",
-    "zoomOut": "Zoom ud",
-    "structure": "Struktur",
-    "propertiesPanel": "Egenskaber",
-    "preferences": "Indstillinger",
-    "settings": "Indstillinger",
-    "theme": "Tema",
-    "highContrast": "Høj kontrast"
+    "zoomOut": "Zoom ud"
   },
   "spreadsheet": {
     "sheets": "Ark",

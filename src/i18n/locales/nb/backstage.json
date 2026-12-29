@@ -44,14 +44,10 @@
     "description": "Lagre i IFC-format (IfcCostSchedule/IfcCostItem). Bygget med Tauri, React og TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Verktøy med åpen kildekode for byggenæringen.",
-    "website": "Nettsted",
-    "github": "GitHub",
     "copyright": "MIT-lisens"
   },
   "importPanel": {
     "title": "Import",
-    "fromFile": "Fra fil (.ifcx)",
-    "fromFileDesc": "Åpne en tidligere lagret kalkyle.",
     "fromTemplate": "Fra IFC-fil",
     "fromTemplateDesc": "Importer en kalkyle fra en IFC-fil med IfcCostSchedule, eller en tidsplan fra Open Planner Studio.",
     "cufDesc": "CUF-kalkylefil 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Endret"
   },
   "recentFiles": "Nylige filer",
-  "noRecentFiles": "Ingen nylige filer",
-  "openRecent": "Nylig åpnet",
   "exportPanel": {
     "title": "Eksport",
-    "asPdf": "Som PDF",
-    "asPdfDesc": "Eksporter kalkylen som et PDF-dokument.",
-    "asImage": "Som CSV",
     "asImageDesc": "Eksporter kalkylen som en tilbudsliste i Excel.",
     "asHtml": "Som IFC",
     "asHtmlDesc": "Eksporter til IFC-format (IfcCostSchedule).",

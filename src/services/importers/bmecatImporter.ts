@@ -1,6 +1,6 @@
 import { uiText } from '../../i18n/uiText';
 import { parseXml, getText, getDescendantText } from './xmlHelpers';
-import { genId, matchUnit, parseAmount, unknownUnitsWarning } from './core';
+import { genId, matchUnit, parseAmount, REC20_UNITS, unknownUnitsWarning } from './core';
 import type { CostUnit, ResourceLibraryItem, ResourceType } from '@/types/costModel';
 
 /**
@@ -26,18 +26,6 @@ function guessType(text: string): ResourceType {
   if (/\b(onderaannem|uitbested)/.test(t)) return 'onderaannemer';
   return 'materiaal';
 }
-
-/**
- * BMEcat schrijft eenheden als UN/ECE Rec 20-code (MTR, MTK, C62 …). Zonder
- * deze tabel werden ze allemaal "st" (knownbug 71).
- */
-const REC20_UNITS: Record<string, CostUnit> = {
-  MTR: 'm', MTK: 'm²', MTQ: 'm³', KMT: 'km',
-  KGM: 'kg', TNE: 'ton',
-  C62: 'st', PCE: 'st', H87: 'st', EA: 'st',
-  HUR: 'uur', DAY: 'dgn', WEE: 'week', MON: 'mnd',
-  LS: 'ls',
-};
 
 /** Rec 20-code of vrije tekst → eenheid; `known` = er is een tegenhanger. */
 function bmecatUnit(raw: string): { unit: CostUnit; known: boolean } {

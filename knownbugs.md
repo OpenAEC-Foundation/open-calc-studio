@@ -78,7 +78,7 @@ stand van `main` op die datum.
 
 ## Rapport, offerte en afdrukken
 
-137. **De sjabloonkeuzelijst vervangt de hele offerte zonder bevestiging of undo** (`OfferteTab.tsx:309-320`).
+137. **De sjabloonkeuzelijst vervangt de hele offerte zonder bevestiging of undo** (`OfferteTab.tsx:119-131`).
      Met minder zekerheid gemeld. — S
 
 142. **Een `<` in een alinea wist tekst in de PDF, en een gesplitste alinea verliest haar regeleinden.**
@@ -172,7 +172,7 @@ stand van `main` op die datum.
 ## Wizard, bibliotheek en prijzen
 
 194. **Verf is geprijsd per post (`ls`) in plaats van per liter** (data). `src/data/price-libraries/NL.json`
-     (`NL.BOUW.AF.005`/`.006`, referentieprijs 8,50 en 14,00) en `src/data/defaultResourceLibrary.ts:107-108`. De
+     (`NL.BOUW.AF.005`/`.006`, referentieprijs 8,50 en 14,00). De
      Engelse bibliotheek gebruikt m² zonder prijs. Er bestaat geen eenheid liter (`CostUnit`, `COST_UNITS` in
      `gridConstants.ts`, `normalizeUnit`, de uitwisselformaten), en omrekenen naar m² vraagt een verbruik per m²
      dat nergens in de data staat. Voorstel: een eenheid liter toevoegen, of een verbruik kiezen en per m²

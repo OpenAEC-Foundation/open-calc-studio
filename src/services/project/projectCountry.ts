@@ -14,7 +14,7 @@ import type { CostItem } from '@/types/costModel';
 import { planCountryMarkups, withMarkupsOf, type MarkupMirror } from './countryMarkups';
 import { planCountryChange, projectCountryOf, type CountryChange } from './countryPlan';
 
-export { planCountryChange, projectCountryOf, reducedRateUnavailable, withTaxDefaults, type CountryChange } from './countryPlan';
+export { planCountryChange, projectCountryOf, reducedRateUnavailable } from './countryPlan';
 
 /**
  * Choose the country of the active estimate: one undo step that marks the
