@@ -813,6 +813,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} elemento)",
       "entry_other": "{{file}} · {{label}} ({{count}} elementi)"
     },
+    "dxf": {
+      "add": "Apri DXF",
+      "drawing": "Disegno DXF",
+      "empty": "Nello spazio modello di questo disegno non ci sono linee, forme o blocchi.",
+      "fit": "Mostra tutto il disegno",
+      "layers": "Layer",
+      "result": "Selezione",
+      "saveAs": "Salva come misurazione:",
+      "select": "Seleziona",
+      "selectBlock": "Seleziona tutti i blocchi {{block}} su questo layer",
+      "selectLayer": "Seleziona tutto su questo layer",
+      "showLayer": "Mostra layer {{layer}}",
+      "skipped": "{{count}} elementi senza lunghezza o area (testi, retini) sono stati esclusi.",
+      "start": "Apri un disegno DXF per misurare lunghezze, aree e numeri, o riprendere i totali per layer.",
+      "title": "Misurazioni DXF",
+      "tooComplex": "Questo disegno ha troppi elementi per essere aperto qui.",
+      "tooLarge": "Questo disegno supera i 20 MB.",
+      "unit": "Disegnato in",
+      "unitNeeded": "Scegliete in quale unità è disegnato, di solito millimetri. Poi ne vedete la dimensione.",
+      "unitUnknown": "Scegli…",
+      "unreadable": "Impossibile leggere questo file come disegno DXF.",
+      "wrongType": "Scegli un file DXF. Salva prima i file DWG come DXF nel tuo programma CAD."
+    },
     "pdf": {
       "shape": {
         "polygon": "Poligono (clic su ogni angolo)",
@@ -1373,6 +1396,7 @@
       "execution": "Esecuzione",
       "model": "3D e quantità",
       "pdf": "PDF e misurazioni",
+      "cad": "Disegni DXF",
       "sheets": "Fogli di calcolo",
       "ifc": "Dati IFC",
       "quotation": "Offerta",

@@ -813,6 +813,29 @@
       "entry_one": "{{file}} · {{label}}(요소 {{count}}개)",
       "entry_other": "{{file}} · {{label}}(요소 {{count}}개)"
     },
+    "dxf": {
+      "add": "DXF 열기",
+      "drawing": "DXF 도면",
+      "empty": "이 도면의 모형 공간에서 선, 도형 또는 블록을 찾지 못했습니다.",
+      "fit": "도면 전체 보기",
+      "layers": "레이어",
+      "result": "선택",
+      "saveAs": "측정으로 저장:",
+      "select": "선택",
+      "selectBlock": "이 레이어의 블록 {{block}} 모두 선택",
+      "selectLayer": "이 레이어 모두 선택",
+      "showLayer": "레이어 {{layer}} 표시",
+      "skipped": "길이나 면적이 없는 요소 {{count}}개(문자, 해치 등)는 제외되었습니다.",
+      "start": "DXF 도면을 열어 길이, 면적, 개수를 측정하거나 레이어별 합계를 가져오세요.",
+      "title": "DXF 측정",
+      "tooComplex": "이 도면은 요소가 너무 많아 여기서 열 수 없습니다.",
+      "tooLarge": "이 도면은 20MB를 넘습니다.",
+      "unit": "작도 단위",
+      "unitNeeded": "도면을 그린 단위를 선택하세요(보통 밀리미터). 그러면 크기가 표시됩니다.",
+      "unitUnknown": "선택…",
+      "unreadable": "이 파일을 DXF 도면으로 읽을 수 없습니다.",
+      "wrongType": "DXF 파일을 선택하세요. DWG 파일은 먼저 CAD 프로그램에서 DXF로 저장하세요."
+    },
     "pdf": {
       "shape": {
         "polygon": "다각형(각 모서리 클릭)",
@@ -1373,6 +1396,7 @@
       "execution": "시공",
       "model": "3D 및 수량",
       "pdf": "PDF 및 측정",
+      "cad": "DXF 도면",
       "sheets": "스프레드시트",
       "ifc": "IFC 데이터",
       "quotation": "견적서",

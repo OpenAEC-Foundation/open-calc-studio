@@ -815,6 +815,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} prvok)",
       "entry_other": "{{file}} · {{label}} ({{count}} prvkov)"
     },
+    "dxf": {
+      "add": "Otvoriť DXF",
+      "drawing": "Výkres DXF",
+      "empty": "V modelovom priestore výkresu sa nenašli čiary, tvary ani bloky.",
+      "fit": "Zobraziť celý výkres",
+      "layers": "Vrstvy",
+      "result": "Výber",
+      "saveAs": "Uložiť ako meranie:",
+      "select": "Vybrať",
+      "selectBlock": "Vybrať všetky bloky {{block}} v tejto vrstve",
+      "selectLayer": "Vybrať všetko v tejto vrstve",
+      "showLayer": "Zobraziť vrstvu {{layer}}",
+      "skipped": "Vynechaných {{count}} prvkov bez dĺžky či plochy (napr. texty a šrafy).",
+      "start": "Otvorte výkres DXF a merajte dĺžky, plochy a počty, alebo prevezmite súčty po vrstvách.",
+      "title": "Merania DXF",
+      "tooComplex": "Výkres má príliš veľa prvkov na otvorenie tu.",
+      "tooLarge": "Výkres je väčší ako 20 MB.",
+      "unit": "Nakreslené v",
+      "unitNeeded": "Vyberte jednotku, v ktorej je výkres nakreslený, zvyčajne milimetre. Potom uvidíte jeho veľkosť.",
+      "unitUnknown": "Zvoliť…",
+      "unreadable": "Súbor sa nepodarilo prečítať ako výkres DXF.",
+      "wrongType": "Zvoľte súbor DXF. Súbory DWG najprv uložte ako DXF v programe CAD."
+    },
     "pdf": {
       "shape": {
         "polygon": "Mnohouholník (kliknite na každý roh)",
@@ -1377,6 +1400,7 @@
       "execution": "Realizácia",
       "model": "3D a množstvá",
       "pdf": "PDF a merania",
+      "cad": "Výkresy DXF",
       "sheets": "Tabuľky",
       "ifc": "Údaje IFC",
       "quotation": "Ponuka",

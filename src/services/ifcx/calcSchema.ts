@@ -24,7 +24,7 @@ import type {
   ProjectProperty, ProjectSnapshot, ReportSignatures, ResourceLibraryItem, ResourceType, RowType, StaartItemBreakdown,
   StagartRow, SubSheet, SubSheetCell, VariationOrder, WorkReference,
 } from '@/types/costModel';
-import type { PdfPoint, PdfSource, PdfWorkspace, SavedPdfMeasurement } from '@/types/pdfWorkspace';
+import type { DxfFrame, PdfPoint, PdfSource, PdfWorkspace, SavedPdfMeasurement } from '@/types/pdfWorkspace';
 import type { BudgetExchangeSource } from '@/services/exchange/types';
 import type { GaebSource } from '@/services/export/gaebX84Exporter';
 import type { IfcTakeoff, TakeoffElement, TakeoffEntry, TakeoffModel, TakeoffQuantity } from '@/services/ifc/ifcTakeoff';
@@ -736,12 +736,14 @@ const pdfMeasurement = object<SavedPdfMeasurement>('pdfMeasurement', {
   annotationId: optional('annotation', text),
   originalAnnotation: optional('originalAnnotation', anything),
   sourceVerified: optional('verified', flag),
+  shapeIds: optional('shapes', list(text)),
 });
 
 export const PDF_SOURCE = nodeValue('openaec::calc::pdfSource', object<PdfSource>('pdfSource', {
   id: required('id', text, ''),
   fileName: required('fileName', text, ''),
   dataBase64: required('dataBase64', text, ''),
+  dxf: optional('dxfFrame', object<DxfFrame>('dxfFrame', { left: required('left', real, 0), top: required('top', real, 0), width: required('width', real, 0), height: required('height', real, 0) })),
   pageScales: required('pageScales', dictionary('page', 'mmPerPoint', real), {}),
   measurements: required('measurements', list(pdfMeasurement), []),
   revision: optional('revision', object<NonNullable<PdfSource['revision']>>('pdfSource.revision', {

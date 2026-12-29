@@ -813,6 +813,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} element)",
       "entry_other": "{{file}} · {{label}} ({{count}} elemenata)"
     },
+    "dxf": {
+      "add": "Otvori DXF",
+      "drawing": "DXF crtež",
+      "empty": "U prostoru modela ovog crteža nema linija, oblika ni blokova.",
+      "fit": "Prikaži cijeli crtež",
+      "layers": "Slojevi",
+      "result": "Odabir",
+      "saveAs": "Spremi kao mjerenje:",
+      "select": "Odaberi",
+      "selectBlock": "Odaberi sve blokove {{block}} na ovom sloju",
+      "selectLayer": "Odaberi sve na ovom sloju",
+      "showLayer": "Prikaži sloj {{layer}}",
+      "skipped": "Izostavljeno je {{count}} elemenata bez duljine ili površine (npr. tekst i šrafure).",
+      "start": "Otvorite DXF crtež za mjerenje duljina, površina i broja, ili za zbrojeve po slojevima.",
+      "title": "DXF mjerenja",
+      "tooComplex": "Crtež ima previše elemenata da bi se ovdje otvorio.",
+      "tooLarge": "Crtež je veći od 20 MB.",
+      "unit": "Nacrtano u",
+      "unitNeeded": "Odaberite u kojoj je jedinici nacrtano, obično u milimetrima. Tada vidite veličinu.",
+      "unitUnknown": "Odaberi…",
+      "unreadable": "Datoteka se nije mogla pročitati kao DXF crtež.",
+      "wrongType": "Odaberite DXF datoteku. DWG datoteke najprije spremite kao DXF u CAD programu."
+    },
     "pdf": {
       "shape": {
         "polygon": "Poligon (kliknite svaki kut)",
@@ -1374,6 +1397,7 @@
       "execution": "Izvođenje",
       "model": "3D i količine",
       "pdf": "PDF i mjerenja",
+      "cad": "DXF crteži",
       "sheets": "Proračunske tablice",
       "ifc": "IFC podaci",
       "quotation": "Ponuda",

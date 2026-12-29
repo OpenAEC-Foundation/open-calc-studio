@@ -2,7 +2,7 @@
 title: Measuring on a PDF drawing
 section: models
 order: 20
-keywords: pdf, drawing, plan, measure, takeoff, scale, calibrate, length, area, square metres, count, number, pieces, link
+keywords: pdf, dxf, dwg, cad, layer, drawing, plan, measure, takeoff, scale, calibrate, length, area, square metres, count, number, pieces, link
 ---
 
 Use this page when you want to measure lengths and areas on a PDF drawing and use them as quantities in the estimate.
@@ -33,11 +33,20 @@ The bar now shows the scale, for example "Scale ≈ 1:100". Calibrate again if t
 2. Click the points on the drawing. For an area, click the corners in order around the shape.
 3. Click **Finish measurement** or press `Enter`. `Esc` cancels the points.
 
-The measurement appears in the list **PDF measurements** on the right, with its page and value. Lengths are in metres (m), areas in square metres (m²). Choose **Pan** to look around without placing points.
+The measurement appears in the list **PDF measurements** on the right, with its page and value. Lengths are in metres (m), areas in square metres (m²). Choose **Pan** to look around without placing points. Drag with the mouse to move the drawing, also while measuring.
 
 ## Counting items
 
 Use **Count** for doors, sockets or piles. Click them one by one; each click places a numbered mark. Press `Enter` or double-click the last one to finish; `Ctrl+Z` takes the last mark away again. You need no scale for it, and calibrating again does not change the count. To move or remove a mark later, use **Edit points** in the list.
+
+## Measuring on a DXF drawing
+
+Open **DXF drawings** under **Drawings & data**. Everything works as on a PDF: **Count**, **Length** and **Area**, the list of measurements, editing points and linking. The drawing is stored inside the estimate too. Save a DWG as DXF in your CAD program first; a DXF can be at most 20 MB.
+
+- A DXF knows its own sizes, so you usually do not calibrate: only check that the size of the whole drawing in the bar is right. If it is not, choose another unit at **Drawn in**, usually millimetres. If the drawing was not made at its real size, choose **Calibrate…** at the end of that list.
+- With **Select** you click shapes in the drawing, or a whole layer or all blocks of one kind in the list on the right. `Ctrl`+click adds. Under the drawing you save the selection as a measurement: the count, the length or the area. Then you choose the row it belongs to; **Cancel** keeps only the measurement.
+- The check box in front of a layer switches that layer off.
+- The drawing lies free on the screen: zoom with the scroll wheel and drag it where you want. **Show whole drawing** puts it back in the middle.
 
 ## Linking a measurement to the estimate
 

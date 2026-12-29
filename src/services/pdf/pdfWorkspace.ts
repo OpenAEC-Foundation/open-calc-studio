@@ -7,7 +7,7 @@ export function emptyPdfWorkspace(): PdfWorkspace {
 }
 export function pdfQuantities(workspace?: PdfWorkspace) {
   return (workspace?.sources ?? []).flatMap(source => source.measurements.map(m => ({
-    id: m.id, label: `${source.fileName} — ${m.label} (p. ${m.page})`,
+    id: m.id, label: `${source.fileName} — ${m.label}${source.dxf ? '' : ` (p. ${m.page})`}`,
     type: m.type, page: m.page, value: m.value,
   })));
 }
@@ -145,15 +145,18 @@ export function nextMeasurementNumber(measurements: readonly SavedPdfMeasurement
   }
   return highest + 1;
 }
+/** The id (SHA-256) and the stored form of a drawing file. */
+export async function embedFile(data: Uint8Array<ArrayBuffer>): Promise<{ id: string; dataBase64: string }> {
+  const digest = await crypto.subtle.digest('SHA-256', data);
+  let binary = '';
+  for (let i = 0; i < data.length; i += 8192) binary += String.fromCharCode(...data.subarray(i, i + 8192));
+  return { id: Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join(''), dataBase64: btoa(binary) };
+}
 export async function createPdfSource(file: File): Promise<PdfSource> {
   if (file.size > 30 * 1024 * 1024) throw new Error(uiText("pdf.error.size", "Use an embedded PDF up to 30 MB."));
   const data = new Uint8Array(await file.arrayBuffer());
   if (!new TextDecoder().decode(data.slice(0, 1024)).includes('%PDF-')) throw new Error(uiText("pdf.error.notPdf", "This file is not a PDF."));
-  const digest = await crypto.subtle.digest('SHA-256', data);
-  const id = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
-  let binary = '';
-  for (let i = 0; i < data.length; i += 8192) binary += String.fromCharCode(...data.subarray(i, i + 8192));
-  return { id, fileName: file.name, dataBase64: btoa(binary), pageScales: {}, measurements: [], revision: { label: file.name, importedAt: new Date().toISOString() } };
+  return { ...await embedFile(data), fileName: file.name, pageScales: {}, measurements: [], revision: { label: file.name, importedAt: new Date().toISOString() } };
 }
 /** Preserve Open PDF Studio's authoritative values (including holes and arcs). */
 export function importOpenPdfMeasurements(json: unknown, source: PdfSource, pageCount: number, options: { allowUnverifiedSource?: boolean } = {}): SavedPdfMeasurement[] {

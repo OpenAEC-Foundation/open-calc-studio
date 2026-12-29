@@ -93,7 +93,7 @@ export const fileHandlers: Handlers = {
     // A second copy would write over the first one.
     if (open) { store().setActiveDocument(open.id); return { id: open.id, name: open.fileName, alreadyOpen: true }; }
     const extension = /\.([^./\\]+)$/.exec(path)?.[1].toLowerCase() ?? '';
-    const other = ({ nsx: 'library.import', zsx: 'library.import', pdf: 'drawing.add' } as Record<string, string>)[extension];
+    const other = ({ nsx: 'library.import', zsx: 'library.import', pdf: 'drawing.add', dxf: 'drawing.add' } as Record<string, string>)[extension];
     if (other) fail(`${path} is no estimate; use ${other}.`);
     const { canOpenDesktopFile, openDesktopFile } = await import('@/services/file/desktopFiles');
     if (!canOpenDesktopFile(path)) fail(`Calc does not open .${extension} files.`);

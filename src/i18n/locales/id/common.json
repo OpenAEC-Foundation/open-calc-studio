@@ -813,6 +813,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} elemen)",
       "entry_other": "{{file}} · {{label}} ({{count}} elemen)"
     },
+    "dxf": {
+      "add": "Buka DXF",
+      "drawing": "Gambar DXF",
+      "empty": "Tidak ada garis, bentuk, atau blok di ruang model gambar ini.",
+      "fit": "Tampilkan seluruh gambar",
+      "layers": "Layer",
+      "result": "Pilihan",
+      "saveAs": "Simpan sebagai pengukuran:",
+      "select": "Pilih",
+      "selectBlock": "Pilih semua blok {{block}} di layer ini",
+      "selectLayer": "Pilih semua di layer ini",
+      "showLayer": "Tampilkan layer {{layer}}",
+      "skipped": "{{count}} elemen tanpa panjang atau luas (teks, arsiran) dilewati.",
+      "start": "Buka gambar DXF untuk mengukur panjang, luas, dan jumlah, atau mengambil total per layer.",
+      "title": "Pengukuran DXF",
+      "tooComplex": "Gambar ini terlalu banyak elemen untuk dibuka di sini.",
+      "tooLarge": "Gambar ini lebih dari 20 MB.",
+      "unit": "Digambar dalam",
+      "unitNeeded": "Pilih satuan gambar ini, biasanya milimeter. Lalu Anda melihat ukurannya.",
+      "unitUnknown": "Pilih…",
+      "unreadable": "File tidak dapat dibaca sebagai gambar DXF.",
+      "wrongType": "Pilih file DXF. Simpan file DWG sebagai DXF di program CAD Anda terlebih dahulu."
+    },
     "pdf": {
       "shape": {
         "polygon": "Poligon (klik tiap sudut)",
@@ -1373,6 +1396,7 @@
       "execution": "Pelaksanaan",
       "model": "3D & volume",
       "pdf": "PDF & pengukuran",
+      "cad": "Gambar DXF",
       "sheets": "Lembar kerja",
       "ifc": "Data IFC",
       "quotation": "Penawaran",

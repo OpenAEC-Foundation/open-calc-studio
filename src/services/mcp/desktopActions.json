@@ -355,6 +355,11 @@
                 "enum": [
                   "pdf"
                 ]
+              },
+              {
+                "enum": [
+                  "cad"
+                ]
               }
             ]
           }
@@ -2460,6 +2465,30 @@
                         "dataBase64": {
                           "type": "string"
                         },
+                        "dxf": {
+                          "type": "object",
+                          "properties": {
+                            "left": {
+                              "type": "number"
+                            },
+                            "top": {
+                              "type": "number"
+                            },
+                            "width": {
+                              "type": "number"
+                            },
+                            "height": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "left",
+                            "top",
+                            "width",
+                            "height"
+                          ],
+                          "additionalProperties": false
+                        },
                         "pageScales": {
                           "type": "object",
                           "properties": {},
@@ -2564,6 +2593,12 @@
                                     ]
                                   }
                                 ]
+                              },
+                              "shapeIds": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
                               }
                             },
                             "required": [
@@ -9890,6 +9925,11 @@
                           "enum": [
                             "pdf"
                           ]
+                        },
+                        {
+                          "enum": [
+                            "cad"
+                          ]
                         }
                       ]
                     },
@@ -10333,6 +10373,11 @@
                         {
                           "enum": [
                             "pdf"
+                          ]
+                        },
+                        {
+                          "enum": [
+                            "cad"
                           ]
                         }
                       ]
@@ -19452,6 +19497,30 @@
                             "dataBase64": {
                               "type": "string"
                             },
+                            "dxf": {
+                              "type": "object",
+                              "properties": {
+                                "left": {
+                                  "type": "number"
+                                },
+                                "top": {
+                                  "type": "number"
+                                },
+                                "width": {
+                                  "type": "number"
+                                },
+                                "height": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "left",
+                                "top",
+                                "width",
+                                "height"
+                              ],
+                              "additionalProperties": false
+                            },
                             "pageScales": {
                               "type": "object",
                               "properties": {},
@@ -19556,6 +19625,12 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "shapeIds": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
                                   }
                                 },
                                 "required": [
@@ -24337,6 +24412,30 @@
                             "dataBase64": {
                               "type": "string"
                             },
+                            "dxf": {
+                              "type": "object",
+                              "properties": {
+                                "left": {
+                                  "type": "number"
+                                },
+                                "top": {
+                                  "type": "number"
+                                },
+                                "width": {
+                                  "type": "number"
+                                },
+                                "height": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "left",
+                                "top",
+                                "width",
+                                "height"
+                              ],
+                              "additionalProperties": false
+                            },
                             "pageScales": {
                               "type": "object",
                               "properties": {},
@@ -24441,6 +24540,12 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "shapeIds": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
                                   }
                                 },
                                 "required": [
@@ -29931,6 +30036,30 @@
                               "dataBase64": {
                                 "type": "string"
                               },
+                              "dxf": {
+                                "type": "object",
+                                "properties": {
+                                  "left": {
+                                    "type": "number"
+                                  },
+                                  "top": {
+                                    "type": "number"
+                                  },
+                                  "width": {
+                                    "type": "number"
+                                  },
+                                  "height": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "left",
+                                  "top",
+                                  "width",
+                                  "height"
+                                ],
+                                "additionalProperties": false
+                              },
                               "pageScales": {
                                 "type": "object",
                                 "properties": {},
@@ -30035,6 +30164,12 @@
                                           ]
                                         }
                                       ]
+                                    },
+                                    "shapeIds": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
                                     }
                                   },
                                   "required": [
@@ -37286,6 +37421,30 @@
                             "dataBase64": {
                               "type": "string"
                             },
+                            "dxf": {
+                              "type": "object",
+                              "properties": {
+                                "left": {
+                                  "type": "number"
+                                },
+                                "top": {
+                                  "type": "number"
+                                },
+                                "width": {
+                                  "type": "number"
+                                },
+                                "height": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "left",
+                                "top",
+                                "width",
+                                "height"
+                              ],
+                              "additionalProperties": false
+                            },
                             "pageScales": {
                               "type": "object",
                               "properties": {},
@@ -37390,6 +37549,12 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "shapeIds": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
                                   }
                                 },
                                 "required": [
@@ -45261,6 +45426,30 @@
                             "dataBase64": {
                               "type": "string"
                             },
+                            "dxf": {
+                              "type": "object",
+                              "properties": {
+                                "left": {
+                                  "type": "number"
+                                },
+                                "top": {
+                                  "type": "number"
+                                },
+                                "width": {
+                                  "type": "number"
+                                },
+                                "height": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "left",
+                                "top",
+                                "width",
+                                "height"
+                              ],
+                              "additionalProperties": false
+                            },
                             "pageScales": {
                               "type": "object",
                               "properties": {},
@@ -45365,6 +45554,12 @@
                                         ]
                                       }
                                     ]
+                                  },
+                                  "shapeIds": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
                                   }
                                 },
                                 "required": [

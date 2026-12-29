@@ -815,6 +815,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} element)",
       "entry_other": "{{file}} · {{label}} ({{count}} elementów)"
     },
+    "dxf": {
+      "add": "Otwórz DXF",
+      "drawing": "Rysunek DXF",
+      "empty": "W przestrzeni modelu tego rysunku nie znaleziono linii, kształtów ani bloków.",
+      "fit": "Pokaż cały rysunek",
+      "layers": "Warstwy",
+      "result": "Zaznaczenie",
+      "saveAs": "Zapisz jako pomiar:",
+      "select": "Zaznacz",
+      "selectBlock": "Zaznacz wszystkie bloki {{block}} na tej warstwie",
+      "selectLayer": "Zaznacz wszystko na tej warstwie",
+      "showLayer": "Pokaż warstwę {{layer}}",
+      "skipped": "Pominięto {{count}} elementów bez długości lub pola (np. teksty i kreskowania).",
+      "start": "Otwórz rysunek DXF, aby mierzyć długości, powierzchnie i liczby albo pobrać sumy dla warstw.",
+      "title": "Pomiary DXF",
+      "tooComplex": "Ten rysunek ma zbyt wiele elementów, aby go tu otworzyć.",
+      "tooLarge": "Ten rysunek ma ponad 20 MB.",
+      "unit": "Narysowano w",
+      "unitNeeded": "Wybierz jednostkę, w której wykonano rysunek, zwykle milimetry. Wtedy zobaczysz jego wielkość.",
+      "unitUnknown": "Wybierz…",
+      "unreadable": "Nie udało się odczytać pliku jako rysunku DXF.",
+      "wrongType": "Wybierz plik DXF. Najpierw zapisz pliki DWG jako DXF w programie CAD."
+    },
     "pdf": {
       "shape": {
         "polygon": "Wielokąt (kliknij każdy narożnik)",
@@ -1377,6 +1400,7 @@
       "execution": "Realizacja",
       "model": "3D i ilości",
       "pdf": "PDF i pomiary",
+      "cad": "Rysunki DXF",
       "sheets": "Arkusze kalkulacyjne",
       "ifc": "Dane IFC",
       "quotation": "Oferta",

@@ -813,6 +813,29 @@
       "entry_one": "{{file}} · {{label}} ({{count}} élément)",
       "entry_other": "{{file}} · {{label}} ({{count}} éléments)"
     },
+    "dxf": {
+      "add": "Ouvrir un DXF",
+      "drawing": "Plan DXF",
+      "empty": "Aucune ligne, forme ni bloc trouvé dans l'espace objet de ce plan.",
+      "fit": "Afficher tout le plan",
+      "layers": "Calques",
+      "result": "Sélection",
+      "saveAs": "Enregistrer comme mesure :",
+      "select": "Sélectionner",
+      "selectBlock": "Sélectionner tous les blocs {{block}} de ce calque",
+      "selectLayer": "Tout sélectionner sur ce calque",
+      "showLayer": "Afficher le calque {{layer}}",
+      "skipped": "{{count}} éléments sans longueur ni surface (textes, hachures) ont été ignorés.",
+      "start": "Ouvrez un plan DXF pour mesurer longueurs, surfaces et nombres, ou reprendre les totaux par calque.",
+      "title": "Mesures DXF",
+      "tooComplex": "Ce plan contient trop d’éléments pour être ouvert ici.",
+      "tooLarge": "Ce plan dépasse 20 Mo.",
+      "unit": "Dessiné en",
+      "unitNeeded": "Choisissez l’unité du dessin, le plus souvent le millimètre. Vous voyez alors sa taille.",
+      "unitUnknown": "Choisir…",
+      "unreadable": "Ce fichier n'a pas pu être lu comme plan DXF.",
+      "wrongType": "Choisissez un fichier DXF. Enregistrez d'abord les DWG en DXF dans votre logiciel CAO."
+    },
     "pdf": {
       "shape": {
         "polygon": "Polygone (cliquer chaque angle)",
@@ -1373,6 +1396,7 @@
       "execution": "Exécution",
       "model": "3D & quantités",
       "pdf": "PDF & mesures",
+      "cad": "Plans DXF",
       "sheets": "Feuilles de calcul",
       "ifc": "Données IFC",
       "quotation": "Offre",
