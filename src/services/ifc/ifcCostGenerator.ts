@@ -1,6 +1,8 @@
+import { hasQuantityPerParent } from '../calculation/perUnitQuantity';
 import type { CostItem, CostSchedule, MeasurementCell, OfferteDocument, OfferteSectionItem } from '@/types/costModel';
 import { createDefaultProjectProperties } from '@/types/costModel';
 import { getGrandTotal } from '@/services/calculation/calculator';
+import { regelParts } from '@/services/calculation/regelParts';
 import { encodeStepString, formatStepFloat, generateIfcGuid, isoTimestamp, toIfcGlobalId } from './ifcHelpers';
 import { exportMeasurementLines, ifcMeasurementCellName } from '@/services/measurement/measurementLinesExchange';
 import { MEASUREMENT_COLUMN_KEYS, MEASUREMENT_FIELDS, measurementDecimalsOf } from '@/services/measurement/measurementLines';
@@ -17,6 +19,19 @@ function findLinkedOfferteItem(offerte: OfferteDocument, costItemId: string): Of
     }
   }
   return null;
+}
+
+/**
+ * Prijs en loon per eenheid, zoals de calculator ze rekent. Een post telt prijs/middel en
+ * materiaal op. Een regel rekent alleen met prijs/middel (met of zonder verbruiksnorm) en loon;
+ * zijn materialPrice is hooguit nog de oude prijs uit een .calc-import en gaat niet mee.
+ */
+function unitCosts(item: CostItem): { material: number; labour: number } {
+  if (item.rowType === 'regel') {
+    const { purchaseAmount, labourAmount } = regelParts({ ...item, quantity: 1 });
+    return { material: purchaseAmount, labour: labourAmount };
+  }
+  return { material: (item.normUnitPrice ?? 0) + (item.materialPrice ?? 0), labour: item.laborPrice ?? 0 };
 }
 
 export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], offerte?: OfferteDocument): string {
@@ -277,8 +292,7 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
     const costValueIds: number[] = [];
     const quantityIds: number[] = [];
     if (item.rowType !== 'chapter') {
-      const hasMaterial = item.materialPrice !== null && item.materialPrice !== 0;
-      const hasLabor = item.laborPrice !== null && item.laborPrice !== 0;
+      const { material, labour } = unitCosts(item);
       // IfcCostValue (IFC4X3, 10 attributen): Name, Description, AppliedValue, UnitBasis,
       // ApplicableDate, FixedUntilDate, Category, Condition, ArithmeticOperator, Components.
       const costValue = (category: string, value: number, operator = '$', components = '$') => {
@@ -287,15 +301,14 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
         return id;
       };
 
-      if (hasMaterial && hasLabor) {
+      if (material !== 0 && labour !== 0) {
         // Materiaal + arbeid als componenten van een opgeteld bedrag (Category '*').
-        const cvMatCompId = costValue('MATERIAL', item.materialPrice!);
-        const cvLabCompId = costValue('LABOR', item.laborPrice!);
-        const totalUnitPrice = (item.materialPrice ?? 0) + (item.laborPrice ?? 0);
-        costValueIds.push(costValue('*', totalUnitPrice, '.ADD.', `(#${cvMatCompId},#${cvLabCompId})`));
+        const cvMatCompId = costValue('MATERIAL', material);
+        const cvLabCompId = costValue('LABOR', labour);
+        costValueIds.push(costValue('*', material + labour, '.ADD.', `(#${cvMatCompId},#${cvLabCompId})`));
       } else {
-        if (hasMaterial) costValueIds.push(costValue('MATERIAL', item.materialPrice!));
-        if (hasLabor) costValueIds.push(costValue('LABOR', item.laborPrice!));
+        if (material !== 0) costValueIds.push(costValue('MATERIAL', material));
+        if (labour !== 0) costValueIds.push(costValue('LABOR', labour));
       }
 
       // Quantity
@@ -364,6 +377,16 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
         entity: `IFCPROPERTYSINGLEVALUE('unit',$,IFCLABEL('${encodeStepString(item.unit)}'),$)`,
       });
       propIds.push(propUnitId);
+    }
+
+    // Vaste verhouding tot het aantal van de post (#233)
+    if (hasQuantityPerParent(item)) {
+      const propQpId = getId();
+      lines.push({
+        id: propQpId,
+        entity: `IFCPROPERTYSINGLEVALUE('quantityPerParent',$,IFCREAL(${formatStepFloat(item.quantityPerParent)}),$)`,
+      });
+      propIds.push(propQpId);
     }
 
     // staartPercentage (for staart items)

@@ -1,0 +1,27 @@
+# Builds ifcx-save, the shared library that puts two versions of an IFCX file together (#250), as WebAssembly.
+# Runs when the commit below changes. Copy the artifact with `node scripts/update-ifcx-save.mjs <folder>`.
+name: ifcx-save
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/ifcx-save.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: OpenAEC-Foundation/ifcx
+          ref: c7c8ce4fc96405b897003f0a31a3a7bf5fd5d09f
+      - run: rustup target add wasm32-unknown-unknown
+      # Also runs the shared cases of the library on the module.
+      - run: node crates/ifcx-save-wasm/build.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ifcx-save
+          path: target/ifcx-save

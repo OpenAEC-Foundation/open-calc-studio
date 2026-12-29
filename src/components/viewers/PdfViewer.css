@@ -191,10 +191,10 @@
 .pdf-ws-area-option[aria-checked="true"] { font-weight: 600; }
 
 .pdf-ws-polygon-editor { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; outline: 0; }
-.pdf-ws-polygon-editor polygon { fill: #3498db33; stroke: #d97706; stroke-width: 2px; }
-.pdf-ws-polygon-editor polyline { fill: none; stroke: #d97706; stroke-width: 2px; }
-.pdf-ws-polygon-editor circle[data-vertex] { fill: #fff; stroke: #d97706; stroke-width: 2px; pointer-events: all; cursor: move; touch-action: none; }
-.pdf-ws-polygon-editor circle[data-vertex]:hover, .pdf-ws-polygon-editor circle[data-selected] { fill: #d97706; }
+.pdf-ws-polygon-editor polygon { fill: #3498db33; stroke: #B45309; stroke-width: 2px; }
+.pdf-ws-polygon-editor polyline { fill: none; stroke: #B45309; stroke-width: 2px; }
+.pdf-ws-polygon-editor circle[data-vertex] { fill: #fff; stroke: #B45309; stroke-width: 2px; pointer-events: all; cursor: move; touch-action: none; }
+.pdf-ws-polygon-editor circle[data-vertex]:hover, .pdf-ws-polygon-editor circle[data-selected] { fill: #B45309; }
 /* Marks of a count (#293): thinner than a corner handle, with the number inside. */
 .pdf-ws-polygon-editor circle.pdf-ws-count-mark { stroke-width: 1px; stroke: #b45309; }
 .pdf-ws-polygon-editor text { fill: #b45309; font-family: sans-serif; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; user-select: none; }

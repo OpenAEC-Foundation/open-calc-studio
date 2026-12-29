@@ -1,8 +1,9 @@
 import type { StateCreator } from 'zustand';
+import i18next from 'i18next';
 import type { SubSheet, SubSheetCell, CellBorder, CellBorders } from '@/types/costModel';
 import { parseLocaleNumber, parseNlNumber } from '@/utils/formatting';
 import { normalizeDecimalsInExpression } from '@/utils/numericInput';
-import { colIndexFromLabel, colLabelFromIndex } from '@/services/spreadsheet/formulaRefs';
+import { closeFormulaParentheses, colIndexFromLabel, colLabelFromIndex } from '@/services/spreadsheet/formulaRefs';
 
 export type BorderPreset = 'none' | 'all' | 'outer' | 'thick-outer' | 'inner' | 'top' | 'bottom';
 
@@ -11,7 +12,8 @@ export interface SubSheetSlice {
   activeSubSheetId: string | null;
 
   setSubSheets: (sheets: SubSheet[]) => void;
-  addSubSheet: (name?: string) => string;
+  /** `id`: the id MCP already gave its client; throws when a sheet has it. */
+  addSubSheet: (name?: string, id?: string) => string;
   removeSubSheet: (id: string) => void;
   renameSubSheet: (id: string, name: string) => void;
   setActiveSubSheet: (id: string | null) => void;
@@ -60,9 +62,10 @@ export const createSubSheetSlice: StateCreator<SubSheetSlice> = (set, get) => {
 
   setSubSheets: (sheets) => set({ subSheets: sheets, activeSubSheetId: null }),
 
-  addSubSheet: (name) => {
-    const id = crypto.randomUUID();
-    const sheetName = name || `Blad ${get().subSheets.length + 1}`;
+  addSubSheet: (name, fixedId) => {
+    if (fixedId && get().subSheets.some((ss) => ss.id === fixedId)) throw Error(`A sheet with id ${fixedId} already exists.`);
+    const id = fixedId ?? crypto.randomUUID();
+    const sheetName = name || defaultSheetName(get().subSheets.map((ss) => ss.name));
     const sheet: SubSheet = {
       id,
       name: sheetName,
@@ -262,10 +265,30 @@ export const createSubSheetSlice: StateCreator<SubSheetSlice> = (set, get) => {
 };
 
 /**
+ * Naam voor een nieuw blad in de taal van de app ("Blad 2", "Sheet 2",
+ * "Hoja 2"), met het eerste nummer dat nog vrij is (#161).
+ */
+export function defaultSheetName(existing: string[]): string {
+  const taken = new Set(existing.map((name) => String(name ?? '').trim().toLowerCase()));
+  // Zonder geladen vertalingen (MCP-server, losse tests) geeft i18next niets terug.
+  const nameFor = (n: number) => {
+    const name = i18next.isInitialized ? i18next.t('newSheetName', { n, defaultValue: 'Sheet {{n}}' }) : '';
+    return typeof name === 'string' && name.trim() ? name : `Sheet ${n}`;
+  };
+  const first = existing.length + 1;
+  for (let n = first; n < first + 1000; n++) {
+    const name = nameFor(n);
+    if (!taken.has(name.trim().toLowerCase())) return name;
+  }
+  return nameFor(first);
+}
+
+/**
  * Een cel met een nieuw ingetypte waarde. Opmaak (vet, notatie, decimalen,
  * randen …) blijft staan, ook bij leegmaken (knownbug 49), zoals in Excel.
  */
-function withTypedValue(prev: SubSheetCell | undefined, value: string): SubSheetCell {
+function withTypedValue(prev: SubSheetCell | undefined, typed: string): SubSheetCell {
+  const value = closeFormulaParentheses(typed);
   const cell: SubSheetCell = { ...prev, value };
   delete cell.computed;
   if (!value.startsWith('=')) {
@@ -396,6 +419,10 @@ export function recalcSheetCells(
 ): Record<string, SubSheetCell> {
   const result: Record<string, SubSheetCell> = { ...cells };
   const formulaKeys = Object.keys(result).filter((k) => isFormula(result[k]));
+  // Eén keer op volgorde gezet, en pas bij een bereik dat groter is dan het blad.
+  const cellCount = Object.keys(cells).length;
+  let filled: FilledCell[] | undefined;
+  const filledCells: FilledCells = (size) => (size > cellCount ? (filled ??= listFilledCells(cells)) : null);
 
   // Afhankelijkheden: de formulecellen die een formule leest, via een droge run.
   const deps = new Map<string, string[]>();
@@ -405,7 +432,7 @@ export function recalcSheetCells(
       const k = cellRefToKey(ref);
       if (isFormula(result[k])) refs.add(k);
       return 0;
-    });
+    }, filledCells);
     deps.set(key, [...refs]);
   }
 
@@ -448,7 +475,7 @@ export function recalcSheetCells(
   };
   for (const key of order) {
     const cell = result[key];
-    const computed = cyclic.has(key) ? null : evaluateFormula(cell.value.slice(1), read);
+    const computed = cyclic.has(key) ? null : evaluateFormula(cell.value.slice(1), read, filledCells);
     const updated: SubSheetCell = { ...cell };
     if (computed !== null) updated.computed = computed;
     else delete updated.computed;
@@ -459,19 +486,25 @@ export function recalcSheetCells(
 
 // Celverwijzing met optionele `$` (absoluut), niet midden in een woord of getal.
 const REF = String.raw`\$?[A-Z]+\$?\d+`;
-const SUM_RE = new RegExp(String.raw`\bSUM\((${REF}):(${REF})\)`, 'gi');
-const REF_RE = new RegExp(String.raw`(?<![A-Z0-9_$])(${REF})(?![A-Z0-9_])`, 'gi');
+// SOM is de Nederlandse naam (LibreOffice/Excel NL plakt "=SOM(...)").
+const SUM_CALL_RE = /(?<![A-Z0-9_$])(SUM|SOM)\(/i;
+const RANGE_ARG_RE = new RegExp(`^(${REF})\\s*:\\s*(${REF})$`, 'i');
+const REF_ARG_RE = new RegExp(`^${REF}$`, 'i');
+// Een woord of celverwijzing, een getal met zijn komma's en punten, of één teken.
+const SUM_TOKEN_RE = /[A-Z_$][A-Z0-9_$]*|\d+(?:[.,]\d+)*|[\s\S]/gi;
 // Plaatshouder voor een ingevulde waarde: geen cijfer, punt of komma, dus
 // normalizeDecimalsInExpression laat hem staan.
 const SLOT = String.fromCharCode(0xe000);
 const ALLOWED_RE = new RegExp(`^[\\d\\s+\\-*/().${SLOT}]+$`);
 const SLOT_RE = new RegExp(SLOT, 'g');
+const SLOT_OR_REF_RE = new RegExp(String.raw`${SLOT}|(?<![A-Z0-9_$])${REF}(?![A-Z0-9_])`, 'gi');
 
 /**
  * Evaluate a simple formula. Supports:
  * - Cell references: A1, AA12, $A$1 (de `$` verandert niets aan de waarde)
  * - Basic math: +, -, *, /
- * - SUM(A1:A10), ook omgekeerd (A10:A1) en over meerdere kolommen
+ * - SUM(A1:A10), ook omgekeerd (A10:A1) en over meerdere kolommen, en met
+ *   losse cellen, getallen en sommen: SUM(A1;B2), SUM(A1:A3;5), SUM(A1+A2)
  * - Parentheses
  * Verwijzingen gaan als getal mee, niet als ingevulde tekst: een negatieve
  * waarde (`10-A1` met A1=-5, knownbug 48) of een heel kleine (1e-7,
@@ -482,6 +515,7 @@ const SLOT_RE = new RegExp(SLOT, 'g');
 function evaluateFormula(
   expr: string,
   read: CellReader,
+  filledCells: FilledCells,
 ): number | null {
   try {
     if (expr.includes(SLOT)) return null;
@@ -495,16 +529,21 @@ function evaluateFormula(
 
     let processed = expr.trim();
 
-    // NL-functienaam (LibreOffice/Excel NL plakt "=SOM(...)")
-    processed = processed.replace(/\bSOM\(/gi, 'SUM(');
+    // Elke SUM wordt een plaatshouder. Eerst alleen gemarkeerd: de waarden
+    // moeten in de volgorde van de plaatshouders in de formule staan.
+    const sums: CellRead[] = [];
+    for (;;) {
+      const call = SUM_CALL_RE.exec(processed);
+      if (!call) break;
+      const parsed = splitSumArguments(processed, call.index + call[0].length, call[1].toUpperCase() === 'SOM');
+      if (!parsed) return null;
+      sums.push(sumArguments(parsed.args, read, filledCells));
+      processed = processed.slice(0, call.index) + SLOT + processed.slice(parsed.end);
+    }
 
-    // Handle SUM(range)
-    processed = processed.replace(SUM_RE, (_match, start: string, end: string) =>
-      slot(sumRange(start, end, read)),
-    );
-
-    // Replace cell references with a slot for their value
-    processed = processed.replace(REF_RE, (_match, ref: string) => slot(read(ref)));
+    // Replace sums and cell references with a slot for their value
+    let sum = 0;
+    processed = processed.replace(SLOT_OR_REF_RE, (match) => slot(match === SLOT ? sums[sum++] : read(match)));
     if (failed) return null;
 
     // Komma-decimalen en duizendtal-punten naar punt-notatie
@@ -527,10 +566,84 @@ function evaluateFormula(
   }
 }
 
+/**
+ * De delen tussen de haakjes van een SUM die op `from` begint, en de plek na
+ * het sluithaakje. Een puntkomma scheidt altijd, een komma ook, behalve midden
+ * in een getal. `10,20` is in het Nederlands één getal en in het Engels twee:
+ * dat leest Calc alleen als een puntkomma of de naam SOM het duidelijk maakt.
+ * Anders null, zodat de cel de formule toont en geen verkeerd bedrag.
+ */
+function splitSumArguments(expr: string, from: number, dutch: boolean): { args: string[]; end: number } | null {
+  const args: string[] = [];
+  let arg = '';
+  let depth = 0;
+  let commaNumber = false;
+  let semicolon = false;
+  SUM_TOKEN_RE.lastIndex = from;
+  for (let m = SUM_TOKEN_RE.exec(expr); m; m = SUM_TOKEN_RE.exec(expr)) {
+    const token = m[0];
+    if (depth === 0 && (token === ';' || token === ',')) {
+      if (token === ';') semicolon = true;
+      args.push(arg);
+      arg = '';
+      continue;
+    }
+    if (depth === 0 && token === ')') {
+      if (commaNumber && !semicolon && !dutch) return null;
+      return { args: [...args, arg], end: m.index + 1 };
+    }
+    if (token === '(') depth++;
+    else if (token === ')') depth--;
+    else if (/^\d.*,/.test(token)) commaNumber = true;
+    arg += token;
+  }
+  return null;
+}
+
+/**
+ * De som van de delen, zoals Excel: een bereik of losse cel met tekst telt niet
+ * mee, tekst in een berekening (A1+A2) is een fout, en een leeg deel is 0.
+ * Alle delen worden gelezen, ook na een fout: de droge run zoekt zo de
+ * verwijzingen van de formule.
+ */
+function sumArguments(args: string[], read: CellReader, filledCells: FilledCells): CellRead {
+  if (args.length === 1 && args[0].trim() === '') return 'error';
+  let sum = 0;
+  let failed = false;
+  for (const raw of args) {
+    const arg = raw.trim();
+    if (arg === '') continue;
+    const range = RANGE_ARG_RE.exec(arg);
+    const value = range ? sumRange(range[1], range[2], read, filledCells)
+      : REF_ARG_RE.test(arg) ? read(arg)
+        : evaluateFormula(arg, read, filledCells) ?? 'error';
+    if (value === 'error') failed = true;
+    else if (typeof value === 'number') sum += value;
+  }
+  return failed ? 'error' : sum;
+}
+
+/** Een cel die in het blad staat; `col` is 0-gebaseerd. */
+interface FilledCell { ref: string; col: number; row: number }
+/** De cellen van het blad als een bereik van `size` cellen er meer telt, anders null. */
+type FilledCells = (size: number) => FilledCell[] | null;
+
+/** De cellen van het blad in de volgorde waarin een bereik gelezen wordt: per kolom omlaag. */
+function listFilledCells(cells: Record<string, SubSheetCell>): FilledCell[] {
+  const list: FilledCell[] = [];
+  for (const ref of Object.keys(cells)) {
+    if (!/^[A-Z]+(0|[1-9]\d*)$/.test(ref)) continue;
+    const { col, row } = parseRef(ref);
+    list.push({ ref, col: colIndexFromLabel(col), row });
+  }
+  return list.sort((a, b) => a.col - b.col || a.row - b.row);
+}
+
 function sumRange(
   start: string,
   end: string,
   read: CellReader,
+  filledCells: FilledCells,
 ): CellRead {
   const a = parseRef(cellRefToKey(start));
   const b = parseRef(cellRefToKey(end));
@@ -540,6 +653,18 @@ function sumRange(
   const rowTo = Math.max(a.row, b.row);
 
   let sum = 0;
+  // Een lege cel telt als 0, dus bij een bereik dat groter is dan het blad
+  // (`=SUM(A1:A1000000)`) volstaan de cellen die er staan.
+  const filled = filledCells((colTo - colFrom + 1) * (rowTo - rowFrom + 1));
+  if (filled) {
+    for (const cell of filled) {
+      if (cell.col < colFrom || cell.col > colTo || cell.row < rowFrom || cell.row > rowTo) continue;
+      const v = read(cell.ref);
+      if (v === 'error') return 'error';
+      if (typeof v === 'number') sum += v;
+    }
+    return sum;
+  }
   for (let c = colFrom; c <= colTo; c++) {
     const col = colLabelFromIndex(c);
     for (let r = rowFrom; r <= rowTo; r++) {

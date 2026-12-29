@@ -1,4 +1,4 @@
-import { confirmAndCloseWindow } from './services/file/closeDocuments';
+import { confirmAndCloseWindow, resolveUnsavedDocuments, unsavedContent } from './services/file/closeDocuments';
 import { useOwnAssistant } from './hooks/useOwnAssistant';
 import { useHostPresentation } from './hooks/useHostPresentation';
 import { CalculationWizard } from './components/wizard/CalculationWizard';
@@ -7,7 +7,7 @@ import { getSiteHost, observeSiteHost, hostRecentPath, type SiteHost } from './s
 import { openHostedFile } from './services/file/hostFileActions';
 import { PLATFORM_BUILD } from './services/buildFlags';
 import { localStore } from '@/utils/browserStorage';
-import { lazy, Suspense, useState, useEffect, useRef, useCallback } from "react";
+import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import TitleBar from "./components/layout/TitleBar";
 import { WorkspaceNavigation } from './components/layout/WorkspaceNavigation';
@@ -32,6 +32,7 @@ import { IfcPreview } from "./components/report/IfcPreview";
 import { OfferteView } from "./components/offerte/OfferteView";
 import { SchedulePanel } from "./components/panels/SchedulePanel";
 import { PropertiesPanel } from "./components/panels/PropertiesPanel";
+import { SidePanelContext } from "./components/layout/sidePanelSlot";
 import { ResourcePicker } from "./components/library/ResourcePicker";
 import { SpreadsheetReturnBar, SubSheetTabBar } from "./components/grid/SubSheetTabBar";
 import WizardModal from "./components/wizard/WizardModal";
@@ -50,6 +51,7 @@ const PdfViewer = lazy(() => import("./components/viewers/PdfViewer").then(m => 
 import { StartSidebar } from "./components/welcome/StartSidebar";
 import "./components/welcome/StartSidebar.css";
 import { UrenStaartView } from "./components/grid/WpCalcBottomPanel";
+import { ExecutionView } from "./components/execution/ExecutionView";
 import { useQuantityLinkSync } from "./hooks/useQuantityLinkSync";
 import { useAppStore, useAppStoreFields } from "./state/appStore";
 import { deserializeProject } from "./services/file/fileService";
@@ -61,6 +63,7 @@ import { onTourRequest } from "./help/tour";
 import { onTutorialRequest } from "./help/tutorial";
 import { isAutomatedBrowser, welcomeDue } from "./help/welcome";
 import { loadHelpTutorial, preloadHelpWhenIdle } from "./help/preload";
+import { preloadWorkbookReaderWhenIdle } from "./services/importers/loadWorkbookReader";
 import { LoadFailureBoundary } from "./components/common/LoadFailureBoundary";
 import { installBrowserPrintFallback } from "./services/print/browserPrintFallback";
 import { useFileOperations } from "./hooks/useFileOperations";
@@ -70,6 +73,7 @@ import { registerBuiltinExtensions } from "./extensions/builtinExtensions";
 import i18next, { changeLanguage } from "./i18n/config";
 import "./i18n/numberFormatSync";
 import { loadSettings } from "./utils/settings";
+import { loadRememberedView, startWithRememberedView } from "./services/system/rememberedView";
 import { initMcpBridge } from "./services/mcp/mcpBridge";
 import { initOsUsername } from "./services/system/osUser";
 import { loadSampleBudgetText } from "./services/file/sampleBudget";
@@ -106,6 +110,9 @@ const MOBILE_QUERY = '(max-width: 760px), (pointer: coarse) and (max-width: 1024
 // statusbalk met de zoomknop waarmee je terug kon.
 const isDesktopApp = isTauriEnvironment();
 const matchesMobile = () => !isDesktopApp && window.matchMedia(MOBILE_QUERY).matches;
+
+/** Where a view that could not be loaded leaves the user: back at the estimate. */
+const showGrid = () => useAppStore.getState().setActiveContentTab('grid');
 
 function App() {
   const { t } = useTranslation();
@@ -156,8 +163,9 @@ function App() {
   const hasActiveSubSheet = useAppStore((s) => !!s.activeSubSheetId && s.subSheets.some((sheet) => sheet.id === s.activeSubSheetId));
   const noDocuments = useAppStore((s) => s.documents.length === 0);
 
+  const { saveFile: saveFileForClose, newFile, openFile } = useFileOperations();
+
   // Detect if this is a detached window (opened via "Open in nieuw venster")
-  const detachedFileRef = useRef<string | null>(null);
   const windowLabelRef = useRef<string>('');
   const [isDetachedWindow, setIsDetachedWindow] = useState(false);
 
@@ -168,44 +176,71 @@ function App() {
     const fileParam = params.get('file');
     const tParam = params.get('_t');
     if (fileParam) {
-      detachedFileRef.current = decodeURIComponent(fileParam);
       windowLabelRef.current = tParam ? `window-${tParam}` : `window-${Date.now()}`;
       setIsDetachedWindow(true);
     }
   }, []);
+
+  /** What was not saved, and thrown away on purpose, when this window asked to be docked. */
+  const discardedAtDock = useRef<string | null>(null);
 
   // Listen for close-detached messages from the main window
   useEffect(() => {
     if (!isDetachedWindow) return;
     const cleanup = onWindowBridgeMessage(async (msg) => {
       if (msg.type === 'close-detached' && msg.windowLabel === windowLabelRef.current) {
+        if (closingWindow.current) return;
+        closingWindow.current = true;
         try {
           const { getCurrentWindow } = await import('@tauri-apps/api/window');
-          getCurrentWindow().destroy();
+          // Edited while the main window was opening the file: ask again.
+          const ask = unsavedContent() === discardedAtDock.current ? async () => 'discard' as const : showUnsavedChangesDialog;
+          await confirmAndCloseWindow(ask, saveFileForClose, () => getCurrentWindow().destroy());
         } catch {
           window.close();
-        }
+        } finally { closingWindow.current = false; }
       }
     });
     return cleanup;
-  }, [isDetachedWindow]);
+  }, [isDetachedWindow, saveFileForClose]);
+
+  // Click-to-dock: sends dock request via BroadcastChannel to main window.
+  // The main window reads the file from disk and this window closes, so ask about unsaved work first.
+  const handleDockClick = useCallback(async () => {
+    if (closingWindow.current) return;
+    const { activeDocumentId: id, documents } = useAppStore.getState();
+    const doc = documents.find(d => d.id === id);
+    if (!doc) return;
+    closingWindow.current = true;
+    try {
+      if (!await resolveUnsavedDocuments(showUnsavedChangesDialog, saveFileForClose)) return;
+      useAppStore.getState().setActiveDocument(id);
+      // Never saved: there is nothing the main window can open yet.
+      if (!doc.isModified && !doc.filePath) {
+        if (await showUnsavedChangesDialog(doc.fileName) !== 'save') return;
+        await saveFileForClose();
+      }
+      const filePath = useAppStore.getState().documents.find(d => d.id === id)?.filePath;
+      if (!filePath) return;
+      discardedAtDock.current = unsavedContent();
+      sendDockRequest(filePath, windowLabelRef.current);
+    } finally { closingWindow.current = false; }
+  }, [saveFileForClose]);
 
   // Dock handle drag start for detached windows (for same-window drag)
   const handleDockDragStart = useCallback((e: React.DragEvent) => {
-    if (!detachedFileRef.current) return;
-    const data = JSON.stringify({
-      filePath: detachedFileRef.current,
-      windowLabel: windowLabelRef.current,
-    });
-    e.dataTransfer.setData('text/ocs-dock', data);
+    const { activeDocumentId: id, documents } = useAppStore.getState();
+    const filePath = documents.find(d => d.id === id)?.filePath;
+    if (!filePath || documents.some(d => d.isModified)) {
+      // A drag cannot wait for an answer; the click asks, and docks after that.
+      e.preventDefault();
+      void handleDockClick();
+      return;
+    }
+    discardedAtDock.current = unsavedContent();
+    e.dataTransfer.setData('text/ocs-dock', JSON.stringify({ filePath, windowLabel: windowLabelRef.current }));
     e.dataTransfer.effectAllowed = 'move';
-  }, []);
-
-  // Click-to-dock: sends dock request via BroadcastChannel to main window
-  const handleDockClick = useCallback(() => {
-    if (!detachedFileRef.current) return;
-    sendDockRequest(detachedFileRef.current, windowLabelRef.current);
-  }, []);
+  }, [handleDockClick]);
 
   useKeyboardShortcuts({ onOpenSettings: () => setSettingsOpen(true) });
 
@@ -220,6 +255,10 @@ function App() {
   useEffect(() => {
     if (!settingsReady || isMobile) return;
     return preloadHelpWhenIdle();
+  }, [settingsReady, isMobile]);
+  useEffect(() => {
+    if (!settingsReady || isMobile) return;
+    return preloadWorkbookReaderWhenIdle();
   }, [settingsReady, isMobile]);
   // Print from the browser's own menu gives the chosen report, not the screen (#207).
   useEffect(() => {
@@ -255,7 +294,7 @@ function App() {
     if (defaultLoaded.current) return;
     defaultLoaded.current = true;
     // Load persisted settings from Tauri store
-    loadSettings().then((loaded) => {
+    const settingsLoaded = Promise.all([loadSettings(), loadRememberedView()]).then(([loaded, view]) => {
       // Ingebouwd in een andere site winnen het thema en de taal van de
       // gastpagina van de opgeslagen voorkeur.
       const embed = isEmbedded() ? getEmbedOptions() : {};
@@ -266,12 +305,7 @@ function App() {
       };
       const store = useAppStore.getState();
       store.setSettings(saved);
-      if (!isEmbedded() && saved.lastWorkspaceLayoutId) {
-        // De werkplek zet ook het eigenschappenpaneel; bij het opstarten wint de laatste eigen keuze van de gebruiker.
-        const propertiesPanel = store.showPropertiesPanel;
-        try { store.applyWorkspaceLayout(saved.lastWorkspaceLayoutId); } catch { /* Removed or invalid saved layout: keep the default editor. */ }
-        if (useAppStore.getState().showPropertiesPanel !== propertiesPanel) useAppStore.setState({ showPropertiesPanel: propertiesPanel });
-      }
+      if (view) startWithRememberedView(view, saved.lastWorkspaceLayoutId);
       applyTheme(saved.theme);
       setTheme(saved.theme);
       if (saved.locale && saved.locale !== 'auto') {
@@ -285,13 +319,29 @@ function App() {
 
     // Register built-in extensions and load user-installed extensions
     registerBuiltinExtensions();
-    loadAllExtensions().catch((err) =>
+    const extensionsLoaded = loadAllExtensions().catch((err) =>
       console.error('[Extensions] Failed to load extensions:', err)
     );
 
     // Start the MCP bridge (listens for WebSocket mutations via Tauri events)
     let cleanupBridge: (() => void) | undefined;
     initMcpBridge().then((cleanup) => { cleanupBridge = cleanup; });
+
+    // Double-clicked files wait in Rust until this window asks for them, so none is lost however long the start
+    // takes. One turn at a time, so two files never open through each other.
+    let openedFiles: Promise<unknown> = Promise.resolve();
+    const openWaitingFiles = () => {
+      openedFiles = openedFiles.then(async () => {
+        const { invoke } = await import('@tauri-apps/api/core');
+        const paths = await invoke<string[] | null>('take_opened_files');
+        if (!paths?.length) return;
+        // Settings and extensions first: a file may need an importer from an extension. One that hangs does not hold it up.
+        await Promise.all([settingsLoaded, Promise.race([extensionsLoaded, new Promise((r) => setTimeout(r, 3000))])]);
+        // Zelfde pad als Openen: inhoud-sniff voor .calc, CSV/Excel via de import (knownbugs 61, 62).
+        await openDesktopFiles(paths);
+      }).catch((e) => console.warn('[FileAssoc] Could not open the double-clicked file:', e));
+      return openedFiles;
+    };
 
     // Auto-open file from query parameter (used by "Open in nieuw venster")
     // Ingebouwd in een andere site is de query-string van de gastpagina;
@@ -325,6 +375,9 @@ function App() {
           // Ingebouwd opent de component (src/lib/index.tsx) het voorbeeld zelf als de
           // gastpagina `sample` zet; hier ook openen gaf twee tabbladen (knownbug 183).
           if (isEmbedded()) return;
+          // Started by double-clicking a file: that one, without the sample next to it.
+          if (isDesktopApp) await openWaitingFiles();
+          if (useAppStore.getState().documents.length > 0) return;
           await openSampleBudget();
           setSampleOpenedAtStart(true);
         } catch (err) {
@@ -333,16 +386,17 @@ function App() {
       })();
     }
 
-    // ── File association: Tauri Rust emits this when launched with a file argument ──
+    // ── File association: Rust says that a file was double-clicked while the app runs (macOS) ──
     let unlistenAssoc: (() => void) | undefined;
     (async () => {
       if (!isDesktopApp) return; // Browser and hosted builds have no Tauri events; skip instead of a console warning.
       try {
         const { listen } = await import("@tauri-apps/api/event");
-        // Zelfde pad als Openen: inhoud-sniff voor .calc, CSV/Excel via de import (knownbugs 61, 62).
-        unlistenAssoc = await listen<string>('file-association-open', async (e) => {
-          await openDesktopFiles([e.payload]);
-        });
+        const { getCurrentWindow } = await import("@tauri-apps/api/window");
+        if (getCurrentWindow().label !== 'main') return; // Tauri tells every window; only one may open it.
+        unlistenAssoc = await listen('file-association-open', openWaitingFiles);
+        // A file from before this window listened.
+        await openWaitingFiles();
       } catch (e) {
         console.warn('[FileAssoc] Tauri events unavailable:', e);
       }
@@ -386,9 +440,6 @@ function App() {
     }
   }, []);
 
-  // Intercept window close and show 3-button dialog if unsaved changes
-  const { saveFile: saveFileForClose, newFile, openFile } = useFileOperations();
-
   // Autosave: sla het actieve document op het ingestelde interval stil op als het is
   // gewijzigd én al een bestandspad heeft. Nooit een Opslaan-als-dialoog
   // (documenten zonder pad worden overgeslagen); alleen in de desktop-app.
@@ -402,6 +453,8 @@ function App() {
       }
     });
   }, [saveFileForClose]);
+
+  // Intercept window close and show 3-button dialog if unsaved changes
   useEffect(() => {
     let unlisten: (() => void) | undefined;
     (async () => {
@@ -452,6 +505,12 @@ function App() {
   const setRightPanelWidth = useAppStore(s => s.setRightPanelWidth);
   const rightPanelOpen = showPropertiesPanel;
   const setRightPanelOpen = (open: boolean) => useAppStore.setState({ showPropertiesPanel: open });
+  // In Uitvoering staat de termijnstaat op de plek van Eigenschappen (issue #46): dat paneel gaat over een regel van de begroting.
+  const ownSidePanel = activeContentTab === 'uitvoering';
+  const [sidePanelElement, setSidePanelElement] = useState<HTMLElement | null>(null);
+  const [sidePanelWidth, setSidePanelWidth] = useState(0);
+  const sidePanelSlot = useMemo(() => ({ element: sidePanelElement, onWidth: setSidePanelWidth }), [sidePanelElement]);
+  const rightInset = ownSidePanel ? sidePanelWidth : rightPanelOpen ? rightPanelWidth : 0;
   const isRightResizing = useRef(false);
 
   useEffect(() => {
@@ -538,7 +597,7 @@ function App() {
           className="dock-handle"
           draggable
           onDragStart={handleDockDragStart}
-          onClick={handleDockClick}
+          onClick={() => void handleDockClick()}
           title={t('dragToDock')}
         >
           <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
@@ -612,7 +671,7 @@ function App() {
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1, gap: 12 }}>
                 <span style={{ color: 'var(--theme-text-muted)', fontSize: 14 }}>{t('app.spreadsheetEmpty')}</span>
                 <button
-                  style={{ padding: '8px 20px', background: '#d97706', color: 'white', border: 'none', borderRadius: 6, cursor: 'pointer', fontSize: 13 }}
+                  style={{ padding: '8px 20px', background: '#F08C0A', color: '#1C1917', border: 'none', borderRadius: 6, cursor: 'pointer', fontSize: 13 }}
                   onClick={() => {
                     const id = useAppStore.getState().addSubSheet();
                     useAppStore.getState().setActiveContentTab('spreadsheet');
@@ -641,10 +700,11 @@ function App() {
               {activeContentTab === 'wizard' && <CalculationWizard />}
               {activeContentTab === 'urenstaart' && <UrenStaartView />}
               {activeContentTab === 'rapport' && <ReportPreview />}
+              {activeContentTab === 'uitvoering' && <SidePanelContext.Provider value={sidePanelSlot}><ExecutionView /></SidePanelContext.Provider>}
               {activeContentTab === 'ifc' && <IfcPreview />}
               {activeContentTab === 'offerte' && <OfferteView />}
-              {activeContentTab === 'viewer3d' && <Suspense fallback={<div role="status">…</div>}><ThreeDViewer /></Suspense>}
-              {activeContentTab === 'pdf' && <Suspense fallback={<div role="status">…</div>}><PdfViewer /></Suspense>}
+              {activeContentTab === 'viewer3d' && <LoadFailureBoundary onClose={showGrid}><Suspense fallback={<div role="status">…</div>}><ThreeDViewer /></Suspense></LoadFailureBoundary>}
+              {activeContentTab === 'pdf' && <LoadFailureBoundary onClose={showGrid}><Suspense fallback={<div role="status">…</div>}><PdfViewer /></Suspense></LoadFailureBoundary>}
             </>
           )}
           {/* Bottom tab bar: Begroting + Blad N + "+" — shown on grid & spreadsheet views */}
@@ -652,8 +712,9 @@ function App() {
           </div>
         </main>
 
-        {/* Right panel — Properties */}
-        {!rightPanelOpen && (
+        {/* Right panel — Properties, or the panel of the view itself */}
+        {ownSidePanel && <div className="right-panel-slot" ref={setSidePanelElement} />}
+        {!ownSidePanel && !rightPanelOpen && (
           <button
             className="right-panel-collapsed-tab"
             onClick={() => setRightPanelOpen(true)}
@@ -662,7 +723,7 @@ function App() {
             <span>{t("properties")}</span>
           </button>
         )}
-        {rightPanelOpen && (
+        {!ownSidePanel && rightPanelOpen && (
           <aside className="right-panel" style={{ width: rightPanelWidth }}>
             <div className="right-panel-resize" onMouseDown={handleRightResizeMouseDown} />
             <div className="right-panel-toolbar">
@@ -693,7 +754,7 @@ function App() {
           data-help-topic="assistant"
           onClick={() => useAppStore.getState().toggleChatPanel()}
           title={t('app.chatAssistant')}
-          style={{ right: rightPanelOpen ? rightPanelWidth + 20 : 20 }}
+          style={{ right: rightInset + 20 }}
         >
           💬
         </button>

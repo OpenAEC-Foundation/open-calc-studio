@@ -1,3 +1,4 @@
+import { keepChangedQuantities } from '@/services/calculation/perUnitQuantity';
 import { localStore } from '@/utils/browserStorage';
 /**
  * Creates a scoped API instance for each extension.
@@ -40,7 +41,8 @@ export function createExtensionApi(
 
   // Een extensie mag de posten uit getItems() ter plekke wijzigen en daarna
   // recalculate() aanroepen. Zij krijgt daarom kopieën: de posten in de store
-  // worden gedeeld met de stappen van Ongedaan maken.
+  // worden gedeeld met de stappen van Ongedaan maken. Diepe kopieën, want ook
+  // geneste gegevens (meetregels) mag zij wijzigen; één keer per items-lijst.
   let lent: { from: CostItem[]; items: CostItem[] } | null = null;
 
   const api: ExtensionApi = {
@@ -62,7 +64,7 @@ export function createExtensionApi(
     data: {
       getItems() {
         const { items } = useAppStore.getState();
-        if (lent?.from !== items) lent = { from: items, items: items.map((item) => ({ ...item })) };
+        if (lent?.from !== items) lent = { from: items, items: structuredClone(items) };
         return lent.items;
       },
       getSchedule() {
@@ -70,7 +72,8 @@ export function createExtensionApi(
       },
       setItems(items: any[]) {
         // Kopieën: de extensie kan haar eigen objecten daarna nog wijzigen.
-        useAppStore.getState().setItems(items.map((item) => ({ ...item })));
+        const store = useAppStore.getState();
+        store.setItems(keepChangedQuantities(items.map((item) => ({ ...item })), store.items));
       },
       setSchedule(schedule: any) {
         useAppStore.getState().setSchedule(schedule);
@@ -78,7 +81,7 @@ export function createExtensionApi(
       recalculate() {
         const store = useAppStore.getState();
         // Ter plekke gewijzigde posten uit getItems() horen erbij.
-        const items = lent?.from === store.items ? lent.items.map((item) => ({ ...item })) : store.items;
+        const items = lent?.from === store.items ? keepChangedQuantities(lent.items.map((item) => ({ ...item })), store.items) : store.items;
         store.setItems(recalculateItems(items, undefined, store.schedule.priceRounding, store.schedule.measurementDecimals));
       },
       pushHistory(label: string) {

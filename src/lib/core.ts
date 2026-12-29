@@ -26,12 +26,13 @@ export type { IfcRevisionDifference } from '../services/revisions/ifcRevisions';
 export type { BudgetReviewReport, BudgetReviewIssue, BudgetReviewContext, ReviewCode, ReviewCategory, ReviewFilter } from '../services/review/budgetReview';
 export {
   evaluateRecipe, compareRecipeVariants, listRecipes, getRecipe, localizeRecipe, applyRecipeTexts, validateRecipe, evaluateFormula, RecipeFormulaError,
-  recipeEstimateItems, recipePlacementFor, parseRecipeFile, recipeFileText,
+  recipeEstimateItems, recipePlacementFor, recipeFromPost, parseRecipeFile, recipeFileText,
 } from '../services/recipes';
 export type {
   CostRecipe, RecipeParameter, RecipeParameterOption, RecipeDerived, RecipeComponent, RecipeLabour,
   RecipeConstraint, RecipeClassification, RecipeContext, RecipeIssue, RecipeIssueCode, RecipeLine,
   RecipeEvaluation, RecipeVariantInput, RecipeVariantResult, RecipeComparison, RecipeValue,
+  PostRecipeOptions, PostRecipeProblem, PostRecipeResult,
 } from '../services/recipes';
 export type {
   ProjectFile, CostItem, CostSchedule, CompanyInfo, CostUnit, RowType,

@@ -1,5 +1,5 @@
 import type { StateCreator } from 'zustand';
-import type { Branch, CostItem } from '@/types/costModel';
+import type { Branch, CostItem, ExecutionData } from '@/types/costModel';
 import type { PdfMeasurementStep } from '@/types/pdfWorkspace';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { activeLibrariesOf, priceCountryOf } from '@/services/pricing/priceLibraries';
@@ -34,6 +34,8 @@ interface HistoryEntry {
    * ze wijzigt (#139). `null` = geen instelling (de standaard 3).
    */
   measurementDecimals?: number | null;
+  /** Uitvoeringsstaat vóór deze stap (null = nog geen termijnen); alleen gezet als de stap hem wijzigt (issue #46). */
+  execution?: ExecutionData | null;
   /**
    * Varianten vóór deze stap; alleen gezet als de stap varianten toevoegt of
    * aanzet (kostenrecept als varianten invoegen). `null` = er waren er geen.
@@ -51,7 +53,7 @@ interface HistoryEntry {
   pdfMeasurement?: PdfMeasurementStep;
 }
 
-type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'measurementDecimals' | 'branches' | 'branchesEnabled' | 'activeBranchId' | 'pdfMeasurement'>;
+type ScheduleExtra = Pick<HistoryEntry, 'currency' | 'priceCountry' | 'priceLibraries' | 'country' | 'measurementDecimals' | 'branches' | 'branchesEnabled' | 'activeBranchId' | 'execution' | 'pdfMeasurement'>;
 
 /**
  * Zet valuta en land van de prijsbibliotheek terug en geeft de huidige terug
@@ -68,6 +70,9 @@ function swapScheduleExtra(state: any, entry: HistoryEntry): ScheduleExtra {
     back.measurementDecimals = state.schedule?.measurementDecimals ?? null;
     restore.measurementDecimals = entry.measurementDecimals ?? undefined;
   }
+  if (entry.execution !== undefined) { back.execution = state.schedule?.execution ?? null; restore.execution = entry.execution; }
+  // In het schema is "geen termijnen" een ontbrekend veld, niet null.
+  const execution = 'execution' in restore ? { execution: restore.execution ?? undefined } : {};
   if (entry.branches !== undefined) {
     back.branches = state.schedule?.branches ? [...state.schedule.branches] : null;
     restore.branches = entry.branches ? [...entry.branches] : undefined;
@@ -90,7 +95,7 @@ function swapScheduleExtra(state: any, entry: HistoryEntry): ScheduleExtra {
   const drawings = entry.pdfMeasurement ? swapPdfMeasurement(state.schedule?.pdfWorkspace, entry.pdfMeasurement) : null;
   if (entry.pdfMeasurement) back.pdfMeasurement = drawings?.back ?? entry.pdfMeasurement;
   if (Object.keys(restore).length > 0 || entry.country !== undefined || drawings) {
-    state.setSchedule?.({ ...restore, ...country, ...(drawings ? { pdfWorkspace: drawings.workspace } : {}) });
+    state.setSchedule?.({ ...restore, ...execution, ...country, ...(drawings ? { pdfWorkspace: drawings.workspace } : {}) });
   }
   return back;
 }
@@ -103,6 +108,7 @@ function definedExtra(extra: ScheduleExtra | undefined): ScheduleExtra {
   if (extra?.priceLibraries !== undefined) out.priceLibraries = [...extra.priceLibraries];
   if (extra?.country !== undefined) out.country = extra.country;
   if (extra?.measurementDecimals !== undefined) out.measurementDecimals = extra.measurementDecimals;
+  if (extra?.execution !== undefined) out.execution = extra.execution;
   if (extra?.branches !== undefined) out.branches = extra.branches ? [...extra.branches] : null;
   if (extra?.branchesEnabled !== undefined) out.branchesEnabled = extra.branchesEnabled;
   if (extra?.activeBranchId !== undefined) out.activeBranchId = extra.activeBranchId;
@@ -118,6 +124,7 @@ export interface HistorySlice {
    * `extra.currency`: de valuta vóór deze stap, als de stap de valuta wijzigt.
    * `extra.priceCountry`: het land van de prijsbibliotheek vóór deze stap, als de stap het land wijzigt.
    * `extra.priceLibraries`: de actieve prijsbibliotheken vóór deze stap, als de stap ze wijzigt.
+   * `extra.execution`: de uitvoeringsstaat vóór deze stap (null = geen), als de stap hem wijzigt.
    */
   pushHistory: (items: CostItem[], description: string, tarieven?: Record<string, number>, extra?: ScheduleExtra) => void;
   undo: () => CostItem[] | null;

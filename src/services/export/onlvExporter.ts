@@ -32,6 +32,7 @@ import { uiText } from '../../i18n/uiText';
 import type { CostItem, CostSchedule } from '@/types/costModel';
 import { buildXml, type XmlNode } from '@/services/exporters/xmlBuilder';
 import type { ExportInput, ExportResult } from '@/services/exporters/types';
+import { looseLinesAsItems } from '@/services/exporters/looseLines';
 import { computeKostprijsBreakdown } from '@/services/calculation/calculator';
 import { POSART_MARKERS } from '@/services/importers/onlvImporter';
 
@@ -179,7 +180,7 @@ export function buildOnlv(schedule: CostSchedule, items: CostItem[], opts: OnlvB
 
   const byParent = new Map<string | null, CostItem[]>();
   let staartCount = 0;
-  for (const it of items) {
+  for (const it of looseLinesAsItems(items)) {
     if (it.rowType.startsWith('staart_')) { staartCount++; continue; }
     const list = byParent.get(it.parentId) ?? [];
     list.push(it);

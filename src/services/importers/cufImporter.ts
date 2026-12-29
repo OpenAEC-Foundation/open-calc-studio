@@ -9,7 +9,7 @@ import {
   normalizeUnit,
   makeCostItem,
 } from './xmlHelpers';
-import { withUnreadableNumbers } from './core';
+import { parseAmount, readNumber, withUnreadableNumbers } from './core';
 import { COST_ROW_TYPES, type ResourceType, type RowType } from '@/types/costModel';
 import { makeStaartItem } from '@/services/calculation/staartDefaults';
 import type { ImportResult } from './types';
@@ -42,13 +42,15 @@ export function importCuf(xml: string): ImportResult {
 
 // ── Standaard CUF 4.003 (BUNDELING / BEGROTINGSREGEL) ───────────────────────
 
-/** Getal uit een attribuut (NL- of EN-decimaal); leeg/onleesbaar → 0. */
+/** Getal uit een attribuut (NL- of EN-decimaal); leeg → 0, onleesbaar → 0 met een melding (knownbug 278). */
 function attrNum(el: Element, name: string): number {
-  const raw = (el.getAttribute(name) ?? '').trim();
-  if (!raw) return 0;
-  const t = raw.indexOf(',') >= 0 ? raw.replace(/\./g, '').replace(',', '.') : raw;
-  const n = parseFloat(t);
-  return Number.isFinite(n) ? n : 0;
+  return readNumber(el.getAttribute(name));
+}
+
+/** Vermenigvuldiger uit een attribuut: leeg of 0 telt niet mee (1); onleesbaar wordt 0, zoals de melding zegt. */
+function attrFactor(el: Element, name: string): number {
+  const value = attrNum(el, name);
+  return value === 0 && !parseAmount(el.getAttribute(name)).invalid ? 1 : value;
 }
 
 /**
@@ -117,8 +119,8 @@ function importStandardCuf(doc: Document): ImportResult {
       const omschrijving = (reg.getAttribute('OMSCHRIJVING') ?? '').trim();
       const qty =
         attrNum(reg, 'HOEVEELHEID') *
-        (attrNum(reg, 'INZET') || 1) *
-        (attrNum(reg, 'HOEVEELHEID_FACTOR') || 1);
+        attrFactor(reg, 'INZET') *
+        attrFactor(reg, 'HOEVEELHEID_FACTOR');
       const unit = normalizeUnit(reg.getAttribute('HOEVEELHEID_EENHEID') ?? '');
       const comps = componentsFromRegel(reg, uurtarief);
 
@@ -297,7 +299,9 @@ function importLegacyCuf(doc: Document): ImportResult {
   children(root, 'Hoofdstuk').forEach((h, idx) => addChapter(h, null, 0, `H${idx + 1}`));
 
   // De staart zoals de OCS-export hem schrijft: <Staart><Opslag type="abk">
-  // met een percentage. Voorheen werd hij niet teruggelezen (knownbug 103).
+  // met een percentage, en als attributen de grondslag en vaste bedragen (knownbug 103).
+  const optional = (el: Element, name: string): number | null =>
+    (el.getAttribute(name) ?? '').trim() ? readNumber(el.getAttribute(name)) : null;
   for (const staart of children(root, 'Staart')) {
     for (const opslag of children(staart, 'Opslag')) {
       const rowType = `staart_${(opslag.getAttribute('type') ?? '').trim()}` as RowType;
@@ -309,7 +313,17 @@ function importLegacyCuf(doc: Document): ImportResult {
         continue;
       }
       const pct = rowType === 'staart_afronding' ? null : getNumber(opslag, 'Percentage');
-      items.push({ ...makeStaartItem(rowType, description, pct, items.length), code: opslag.getAttribute('code') ?? '' });
+      const item = { ...makeStaartItem(rowType, description, pct, items.length), code: opslag.getAttribute('code') ?? '' };
+      const basis = opslag.getAttribute('grondslag');
+      if (basis === 'kostprijs' || basis === 'cumulatief') item.staartBasis = basis;
+      if (rowType === 'staart_afronding') {
+        item.staartVastBedrag = optional(opslag, 'vastbedrag');
+        item.staartDoelbedrag = optional(opslag, 'doelbedrag');
+        item.staartAfrondingStap = optional(opslag, 'stap');
+      } else if (rowType === 'staart_btw_laag') {
+        item.staartBtwBasis = optional(opslag, 'btwgrondslag');
+      }
+      items.push(item);
     }
   }
 

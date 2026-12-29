@@ -11,13 +11,15 @@ const m = vi.hoisted(() => {
   Object.defineProperty(window, '__TAURI_INTERNALS__', { value: {}, configurable: true });
   return {
     files: new Map<string, string>(),
-    assoc: undefined as undefined | ((e: { payload: string }) => Promise<void>),
+    assoc: undefined as undefined | (() => Promise<unknown>),
+    /** Bestanden die in Rust klaarstaan: het eerste al vóór de app luistert. */
+    waiting: ['C:\\Projecten\\Start.ifcCalc'],
     drop: undefined as undefined | ((e: { payload: { type: string; paths: string[] } }) => Promise<void>),
   };
 });
 
 vi.mock('@tauri-apps/api/event', () => ({
-  listen: async (name: string, handler: (e: { payload: string }) => Promise<void>) => {
+  listen: async (name: string, handler: () => Promise<unknown>) => {
     if (name === 'file-association-open') m.assoc = handler;
     return () => {};
   },
@@ -39,13 +41,14 @@ vi.mock('@tauri-apps/plugin-fs', () => ({
   readTextFile: async (path: string) => m.files.get(path) ?? '',
   readFile: async () => new Uint8Array(),
 }));
-vi.mock('@tauri-apps/api/core', () => ({ invoke: async () => null }));
+vi.mock('@tauri-apps/api/core', () => ({ invoke: async (command: string) => command === 'take_opened_files' ? m.waiting.splice(0) : null }));
 vi.mock('@tauri-apps/plugin-os', () => ({ platform: () => 'windows' }));
 vi.mock('@/services/mcp/mcpBridge', () => ({ initMcpBridge: async () => () => {} }));
 vi.mock('@/extensions', () => ({ loadAllExtensions: async () => {} }));
 vi.mock('@/services/system/osUser', () => ({ initOsUsername: () => {} }));
-// Geen voorbeeldbegroting die na het openen alsnog als actief tabblad binnenkomt.
-vi.mock('@/services/file/sampleBudget', () => ({ loadSampleBudgetText: async () => { throw new Error('no sample in test'); } }));
+// Het voorbeeld hoort niet te openen als de app met een bestand start.
+const sample = vi.hoisted(() => vi.fn(async (): Promise<string> => { throw new Error('no sample in test'); }));
+vi.mock('@/services/file/sampleBudget', () => ({ loadSampleBudgetText: sample }));
 
 import App from '@/App';
 import { useAppStore } from '@/state/appStore';
@@ -57,6 +60,7 @@ import type { ProjectSnapshot } from '@/types/costModel';
 let node: HTMLDivElement;
 let root: Root;
 const initial = useAppStore.getState();
+let atStart = initial;
 
 function projectJson(tag: string): string {
   const schedule = createDefaultSchedule();
@@ -74,10 +78,13 @@ beforeAll(async () => {
   node = document.createElement('div');
   document.body.append(node);
   root = createRoot(node);
+  m.files.set('C:\\Projecten\\Start.ifcCalc', projectJson('start'));
   await act(async () => root.render(<App />));
   await vi.waitFor(() => { expect(m.assoc).toBeTypeOf('function'); expect(m.drop).toBeTypeOf('function'); });
   // Laat de opstart-timer voor de voorbeeldbegroting (50 ms) eerst aflopen.
   await act(async () => { await new Promise((r) => setTimeout(r, 100)); });
+  await vi.waitFor(() => { expect(useAppStore.getState().documents.length).toBeGreaterThan(0); });
+  atStart = useAppStore.getState();
 });
 
 afterAll(async () => {
@@ -92,10 +99,17 @@ beforeEach(() => {
   useAppStore.setState(initial, true);
 });
 
+it('a file the app was started with opens once, without the sample next to it', () => {
+  expect(atStart.documents.map((d) => d.fileName)).toEqual(['Start']);
+  expect(atStart.offerte.offerteNummer).toBe('OFF-start');
+  expect(sample).not.toHaveBeenCalled();
+});
+
 it('opening a project by double-click (file association) keeps its quote and snapshots', async () => {
   const path = 'C:\\Projecten\\Dubbelklik.ifcCalc';
   m.files.set(path, projectJson('assoc'));
-  await act(async () => { await m.assoc!({ payload: path }); });
+  m.waiting.push(path);
+  await act(async () => { await m.assoc!(); });
   const s = useAppStore.getState();
   const doc = s.documents.find((d) => d.id === s.activeDocumentId)!;
   expect(doc.filePath).toBe(path);

@@ -1,3 +1,4 @@
+import { perUnitPostIds, withoutQuantityPerParent } from '@/services/calculation/perUnitQuantity';
 import { hasHourlyRate } from '@/services/calculation/regelParts';
 import { isHourUnit } from '@/services/calculation/labourHours';
 import type { StateCreator } from 'zustand';
@@ -7,8 +8,12 @@ import type { CostItem, CostSchedule, CostUnit, RowType, ExcelLink, QuantityLink
 import { isStagartRowType } from '@/types/costModel';
 import { makeStaartItem } from '@/services/calculation/staartDefaults';
 import { isMarkupRow, markupBlocks, ownMarkupType } from '@/services/calculation/markupBlocks';
+import { projectCountryOf } from '@/services/project/countryPlan';
+import { newEstimateCountry } from '@/services/project/newEstimateCountry';
+import { importedTail } from '@/services/project/importedTail';
 import i18next from 'i18next';
 import { recalculateItems, effectiveTarieven } from '@/services/calculation/calculator';
+import { followItemQuantity } from '@/services/calculation/indirectCosts';
 import { withVariantTotals } from '@/services/grid/variantTotals';
 import { variantItems } from '@/services/grid/variantScope';
 
@@ -84,6 +89,8 @@ export interface CostItemsSlice {
    * markups, above rounding and tax, calculated on everything above it. With
    * `inCostPrice` it goes below the markups that make the cost price and is
    * calculated on the direct costs. The person can change the base afterwards.
+   * An estimate without any tail row (an import) also gets the tax rows of its
+   * country and the rounding (#330).
    */
   addMarkup: (description: string, inCostPrice?: boolean) => string;
   indentItem: (id: string) => void;
@@ -245,6 +252,11 @@ function applyFieldUpdate(item: any, field: string, value: ItemFieldValue, s: an
       && !item.resourceType && !item.tariefGroep) {
       updated.resourceType = 'arbeid';
     }
+    // Een regel die zijn post met een vaste verhouding volgt (#233): een ander
+    // getal intypen of een koppeling kiezen stopt dat voor deze regel.
+    if ((field === 'quantity' && !sameQuantity(item.quantity, value as number | null)) || ((field === 'excelLink' || field === 'quantityLink') && value)) {
+      delete updated.quantityPerParent;
+    }
     if (field === 'quantityLink') updated.quantityOrigin = value ? captureQuantityOrigin(value as QuantityLink, s) : undefined;
     // Een andere hoeveelheid dan de som van de meetregels: de regels
     // kloppen dan niet meer en vervallen (#96). De grid vraagt dat
@@ -348,7 +360,7 @@ export function patchedItems(
   if (edited.size === 0) return null;
   // Eén herberekening voor alle rijen samen (knownbug 224).
   return withReferenceHistory(s.items, recalculateItems(
-    next,
+    followItemQuantity(s.items, next, edited),
     effectiveTarieven(s.schedule),
     s.schedule?.priceRounding,
     s.schedule?.measurementDecimals,
@@ -388,8 +400,9 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const s = get() as any; // volledige AppStore at runtime (selectie)
     if (!s.getGridRows || movedIds.length === 0) return;
     const rows: { id: string }[] = s.getGridRows();
+    const rowOf = new Map(rows.map((r, row) => [r.id, row]));
     const indices = movedIds
-      .map((movedId) => rows.findIndex((r) => r.id === movedId))
+      .map((movedId) => rowOf.get(movedId) ?? -1)
       .filter((row) => row >= 0)
       .sort((a, b) => a - b);
     if (indices.length === 0) {
@@ -642,16 +655,26 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
       const item = get().items.find((i) => i.id === id);
       if (item && item.rowType !== 'chapter') return;
     }
+    // Een notitie telt nergens in mee (rekenen, nummering, verwijzingen,
+    // varianten): dan hoeft de begroting niet doorgerekend te worden.
+    if (field === 'notes') {
+      set((s: any) => ({
+        items: s.items.map((item: any) => item.id === id ? applyFieldUpdate(item, field, value, s, getCachedOsUsername(), Date.now()) : item),
+      }));
+      markModified();
+      return;
+    }
     const state = get() as any;
     const tarieven = (field === 'tariefGroep' || field === 'normQuantity')
       ? effectiveTarieven(state.schedule)
       : undefined;
     const historyUser = getCachedOsUsername();
     const historyNow = Date.now();
+    const edited = new Set([id]);
     set((s: any) => ({
       // Posten die via een verwijzing (#45) meeveranderen, krijgen ook een regel in hun historie (#139).
       items: withReferenceHistory(s.items, recalculateItems(
-        s.items.map((item: any) => item.id === id ? applyFieldUpdate(item, field, value, s, historyUser, historyNow) : item),
+        followItemQuantity(s.items, s.items.map((item: any) => item.id === id ? applyFieldUpdate(item, field, value, s, historyUser, historyNow) : item), edited),
         tarieven ?? effectiveTarieven(s.schedule),
         s.schedule?.priceRounding,
         s.schedule?.measurementDecimals,
@@ -700,10 +723,13 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const changed = !sameQuantity(oldQty, newQty);
     // Middelen volgen alleen een echt aantal: vanaf leeg of 0 zou elk middel
     // met aantal 0 of leeg (bv. een 0%-regel uit BC3) ineens meetellen.
-    const scaleResources = changed && oldQty != null && oldQty !== 0;
+    // Een post met vaste verhoudingen (#233): die regels zet de herberekening, de andere staan vast.
+    // Alleen de eigen prijs met indirecte kosten volgt ook dan (followItemQuantity).
+    const scaleResources = changed && oldQty != null && oldQty !== 0 && !perUnitPostIds(state.items).has(id);
+    const edited = new Set([id]);
     set((s: any) => ({
       items: withReferenceHistory(s.items, recalculateItems(
-        s.items.map((item: any) => {
+        followItemQuantity(s.items, s.items.map((item: any) => {
           if (item.id === id) {
             const updated = { ...withColumns(item), measurementLines: lines, quantity: newQty, excelLink: null, quantityLink: null, quantityOrigin: undefined };
             if (changed) updated.history = appendHistory(item, 'quantity', item.quantity, newQty, historyUser, historyNow);
@@ -716,7 +742,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
             return { ...item, quantity: newQty };
           }
           return item;
-        }),
+        }), edited),
         effectiveTarieven(s.schedule),
         s.schedule?.priceRounding,
         s.schedule?.measurementDecimals,
@@ -734,19 +760,17 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     // Build parent lookup for current items
     const byId = new Map(state.items.map((it) => [it.id, it] as const));
 
-    // Reject if target is a descendant of any moving item
-    const isDescendantOf = (candidateId: string, ancestorId: string): boolean => {
-      let cur = byId.get(candidateId);
-      while (cur?.parentId) {
-        if (cur.parentId === ancestorId) return true;
-        cur = byId.get(cur.parentId);
+    // Does a row above this one move too? One walk up, not one per moving row.
+    const movesAlong = (id: string): boolean => {
+      const seen = new Set<string>();
+      for (let cur = byId.get(id); cur?.parentId && !seen.has(cur.id); cur = byId.get(cur.parentId)) {
+        if (cur.parentId !== id && idsSet.has(cur.parentId)) return true;
+        seen.add(cur.id);
       }
       return false;
     };
-    for (const movingId of ids) {
-      if (targetId === movingId) return;
-      if (isDescendantOf(targetId, movingId)) return;
-    }
+    // Reject if target is a descendant of any moving item
+    if (movesAlong(targetId)) return;
 
     const target = byId.get(targetId);
     if (!target) return;
@@ -807,9 +831,8 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
 
     // Moving roots in visible order; ids inside another moving id travel along
     // with that ancestor's subtree.
-    const topLevelMovers = [...new Set(ids)]
-      .filter((id) => byId.has(id))
-      .filter((id) => !ids.some((other) => other !== id && isDescendantOf(id, other)))
+    const topLevelMovers = [...idsSet]
+      .filter((id) => byId.has(id) && !movesAlong(id))
       .sort((a, b) => orderKey(a) - orderKey(b));
     if (topLevelMovers.length === 0) return;
     const moverSet = new Set(topLevelMovers);
@@ -839,10 +862,8 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     }
 
     // Detach movers from their old sibling groups (others keep their order).
-    for (const id of topLevelMovers) {
-      const oldKey = byId.get(id)!.parentId ?? null;
-      const list = childrenByParent.get(oldKey);
-      if (list) childrenByParent.set(oldKey, list.filter((it) => it.id !== id));
+    for (const oldKey of new Set(topLevelMovers.map((id) => byId.get(id)!.parentId ?? null))) {
+      childrenByParent.set(oldKey, childrenByParent.get(oldKey)!.filter((it) => !moverSet.has(it.id)));
     }
 
     // Reparent movers + shift the depth of their whole subtree.
@@ -858,7 +879,9 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     for (const id of topLevelMovers) {
       const root = byId.get(id)!;
       const delta = (newParentDepth + 1) - root.depth;
-      replaced.set(id, { ...root, parentId: newParentId, depth: Math.max(0, root.depth + delta) });
+      // Een verhouding (#233) hoort bij de oude post; onder een andere post blijft het aantal staan.
+      const moved = root.parentId === newParentId ? root : withoutQuantityPerParent(root);
+      replaced.set(id, { ...moved, parentId: newParentId, depth: Math.max(0, root.depth + delta) });
       if (delta !== 0) shiftSubtree(id, delta, new Set([id]));
     }
     // Destination group gets fresh sortOrders matching its new visible order.
@@ -894,6 +917,11 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
   addMarkup: (description, inCostPrice = false) => {
     const items: CostItem[] = get().items;
     const tail = items.filter((i) => isStagartRowType(i.rowType));
+    if (tail.length === 0) {
+      const { schedule, settings } = get() as any;
+      const country = projectCountryOf(schedule) ?? newEstimateCountry(settings?.lastCountry);
+      tail.push(...importedTail(country, i18next.language).filter((i) => !isMarkupRow(i)));
+    }
     const blocks = markupBlocks(tail);
     // Below the last markup of its block; rounding and tax rows keep their place after it.
     const above = inCostPrice ? blocks.markups[blocks.costPriceRows - 1] : blocks.markups[blocks.markups.length - 1];
@@ -965,7 +993,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     // Can only indent into a container row type
     if (newParent.rowType !== 'chapter' && newParent.rowType !== 'begrotingspost' && newParent.rowType !== 'bewakingspost') return;
     const newItems = state.items.map((i) =>
-      i.id === id ? { ...i, parentId: newParent.id, depth: newParent.depth + 1 } : i
+      i.id === id ? { ...withoutQuantityPerParent(i), parentId: newParent.id, depth: newParent.depth + 1 } : i
     );
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();
@@ -978,7 +1006,7 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     const parent = state.items.find((i) => i.id === item.parentId);
     if (!parent) return;
     const newItems = state.items.map((i) =>
-      i.id === id ? { ...i, parentId: parent.parentId, depth: Math.max(0, item.depth - 1) } : i
+      i.id === id ? { ...withoutQuantityPerParent(i), parentId: parent.parentId, depth: Math.max(0, item.depth - 1) } : i
     );
     set({ items: recalculateItems(newItems, undefined, priceRounding(), measurementDecimals()) });
     markModified();

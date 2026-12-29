@@ -1,7 +1,8 @@
 import { toHostCoords } from '@/lib/hostRoot';
-import React, { useCallback, useState, useEffect, useRef } from 'react';
+import React, { useCallback, useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
+import { toSavePath } from '@/services/file/desktopFiles';
 import type { DocumentTab } from '@/types/costModel';
 import { useFileOperations } from '@/hooks/useFileOperations';
 import { showUnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
@@ -9,6 +10,7 @@ import { isTauriEnvironment } from '@/services/file/nativeFileService';
 import { onWindowBridgeMessage, sendCloseDetached } from '@/services/windowBridge';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
 import { uiText } from '@/i18n/uiText';
+import { placeMenu } from '@/utils/placeMenu';
 
 interface TabContextMenu {
   x: number;
@@ -90,16 +92,8 @@ export const FileTabBar: React.FC = () => {
     };
   }, [contextMenu]);
 
-  // Adjust context menu position to stay within viewport
-  useEffect(() => {
-    if (!contextMenu || !menuRef.current) return;
-    const rect = menuRef.current.getBoundingClientRect();
-    if (rect.right > window.innerWidth) {
-      menuRef.current.style.left = `${contextMenu.x - rect.width}px`;
-    }
-    if (rect.bottom > window.innerHeight) {
-      menuRef.current.style.top = `${contextMenu.y - rect.height}px`;
-    }
+  useLayoutEffect(() => {
+    if (contextMenu) placeMenu(menuRef.current, contextMenu.x, contextMenu.y);
   }, [contextMenu]);
 
   const handleOpenInNewWindow = useCallback(async () => {
@@ -113,12 +107,13 @@ export const FileTabBar: React.FC = () => {
     // If no filePath, save to temp location first
     if (!filePath) {
       try {
-        const { appDataDir } = await import('@tauri-apps/api/path');
+        const { appDataDir, join } = await import('@tauri-apps/api/path');
         const { writeTextFile, mkdir } = await import('@tauri-apps/plugin-fs');
-        const tempDir = await appDataDir();
-        const dir = `${tempDir}temp`;
-        try { await mkdir(dir, { recursive: true }); } catch { /* exists */ }
-        filePath = `${dir}/${doc.fileName || 'begroting'}.ifcCalc`;
+        // A folder of its own: an earlier window may still work in a file of the same name.
+        const dir = await join(await appDataDir(), 'temp', String(Date.now()));
+        await mkdir(dir, { recursive: true });
+        // On Linux the file scope does not let a name start with a dot.
+        filePath = await join(dir, `${(doc.fileName || 'begroting').replace(/[\\/:*?"<>|]+|^\./g, '_')}${/\.[^.]+$/.exec(toSavePath(doc))![0]}`);
         const store = useAppStore.getState();
         const { serializeProject } = await import('@/services/file/fileService');
         const active = doc.id === store.activeDocumentId;
@@ -212,8 +207,8 @@ export const FileTabBar: React.FC = () => {
     const existing = useAppStore.getState().documents.find((d) => d.filePath === filePath);
     if (existing) {
       setActiveDocument(existing.id);
-    } else {
-      await openRecentFile(filePath);
+    } else if (!await openRecentFile(filePath)) {
+      return; // Not open here: the detached window stays.
     }
     // Tell the detached window to close itself
     sendCloseDetached(windowLabel);

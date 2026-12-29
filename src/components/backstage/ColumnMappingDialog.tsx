@@ -34,7 +34,7 @@ const PREVIEW_ROWS = 6;
  * Kolom-mapping-dialoog voor de generieke Excel/CSV-import. Toont een preview
  * van het bronbestand met per kolom een dropdown om het doelveld te kiezen; de
  * mapping wordt vooraf geraden (autoDetectMapping) en is door de gebruiker aan
- * te passen. Een niet-`ignore` doelveld kan aan hooguit één kolom hangen.
+ * te passen. Een doelveld kan aan hooguit één kolom hangen, behalve `ignore` en `note`.
  */
 export default function ColumnMappingDialog<F extends string = TargetField>({ open, data, onClose, onConfirm, fields, initialMapping, requiredFields, requiredHint, introduction, suggestion }: Props<F>) {
   const { t } = useTranslation('dialogs');
@@ -47,7 +47,7 @@ export default function ColumnMappingDialog<F extends string = TargetField>({ op
   const setCol = (idx: number, field: F) => {
     setMapping((prev) => {
       const next = [...prev];
-      if (field !== 'ignore') {
+      if (field !== 'ignore' && field !== 'note') {
         for (let i = 0; i < next.length; i++) if (next[i] === field) next[i] = 'ignore' as F;
       }
       next[idx] = field;

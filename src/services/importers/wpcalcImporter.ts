@@ -18,7 +18,7 @@
 import MDBReader from 'mdb-reader';
 import type { CostItem, CostSchedule, CompanyInfo, ResourceType, StagartRow } from '@/types/costModel';
 import { ensureBtwLaagItem, makeStaartItem } from '@/services/calculation/staartDefaults';
-import { safeCurrency } from '@/utils/formatting';
+import { formatDecimals, safeCurrency } from '@/utils/formatting';
 import { uiText } from '@/i18n/uiText';
 import { effectiveTarieven } from '@/services/calculation/calculator';
 import { makeCostItem, normalizeUnit, genId, genIfcGuid } from './core';
@@ -80,20 +80,42 @@ export function classifyWpCalcStaartLabel(label: string | null | undefined): Sta
 }
 
 /**
- * Meldingen voor staartregels die de import niet kent en dus weglaat
- * (knownbug 280): per label één keer. Totaalregels (itemtype 4 en 32, of
- * "totaal" in het label) zijn geen opslag en geven geen melding.
+ * Meldingen voor staartregels die de import weglaat (knownbug 280), zodat geen
+ * opslag stil verdwijnt:
+ * - een label dat de import niet kent, per label één keer;
+ * - een regel die op een totaalregel lijkt (itemtype 4 of 32, of "totaal" in
+ *   het label) maar wel een percentage heeft: een echte totaalregel heeft er geen;
+ * - de tweede en volgende regel van dezelfde soort, als hij een percentage of
+ *   bedrag heeft. Uit onze eigen export komen die wel allemaal terug (#219).
  */
-export function staartLabelWarnings(rows: ReadonlyArray<{ omschrijving: string | null; itemtype: number; code?: string | null }>): string[] {
+export function staartLabelWarnings(rows: ReadonlyArray<{
+  omschrijving: string | null; itemtype: number; code?: string | null; percentage?: number | null; subtotaal?: number | null;
+}>): string[] {
   const unknown = new Set<string>();
+  const second: string[] = [];
+  const seen = new Set<StaartKind>();
+  const ownFile = rows.some((row) => readStaartCode(row.code));
   for (const row of rows) {
-    const label = (row.omschrijving ?? '').trim();
     if (readStaartCode(row.code)) continue; // eigen export: soort bekend, naam vrij (#219)
-    if (!label || row.itemtype === 4 || row.itemtype === 32 || /tota+l/i.test(label)) continue;
-    if (!classifyWpCalcStaartLabel(label)) unknown.add(label);
+    const label = (row.omschrijving ?? '').trim();
+    const pct = row.percentage ? ` (${formatDecimals(row.percentage * 100, 0, 4)}%)` : '';
+    const kind = classifyWpCalcStaartLabel(label);
+    if (!kind) {
+      const isTotal = !label || row.itemtype === 4 || row.itemtype === 32 || /tota+l/i.test(label);
+      if (!isTotal) unknown.add(label);
+      else if (pct) unknown.add(`${label || '?'}${pct}`);
+    } else if (!ownFile && seen.has(kind)) {
+      if (pct || row.subtotaal) second.push(`${label}${pct}`);
+    } else {
+      seen.add(kind);
+    }
   }
-  return [...unknown].map((label) =>
-    uiText("diagnostics.cufImporter.surchargeWasNotImportedItIsUnsupported", "Surcharge \"{{p0}}\" was not imported: it is unsupported by the OCS model.", { p0: label }));
+  return [
+    ...[...unknown].map((label) =>
+      uiText("diagnostics.cufImporter.surchargeWasNotImportedItIsUnsupported", "Surcharge \"{{p0}}\" was not imported: it is unsupported by the OCS model.", { p0: label })),
+    ...second.map((label) =>
+      uiText('diagnostics.wpcalcSecondMarkup', 'Markup "{{p0}}" was not imported: the file has more than one markup of this kind, and only the first one was imported. Check the markups.', { p0: label })),
+  ];
 }
 
 /** Omschrijvingen van de staartregels na import. */

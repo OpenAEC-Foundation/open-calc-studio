@@ -120,7 +120,9 @@ describe('layouts', () => {
     await run('view.setGrid', { grid: 'simple' });
     const { id } = await run('workspace.saveLayout', { name: 'Mine' });
     await run('workspace.applyLayout', { id: 'measure' });
-    expect(store()).toMatchObject({ activeContentTab: 'pdf', gridView: 'wpcalc' });
+    // A built-in layout leaves the grid alone (#279); your own brings its grid back.
+    expect(store()).toMatchObject({ activeContentTab: 'pdf', gridView: 'simple' });
+    await run('view.setGrid', { grid: 'ui1' });
     await run('workspace.applyLayout', { id });
     expect(store()).toMatchObject({ activeContentTab: 'grid', gridView: 'simple' });
     expect(await run('workspace.saveLayout', { name: 'Yours', id })).toEqual({ id });

@@ -1,7 +1,7 @@
 // Toegankelijkheid van lint, dialogen en velden (knownbugs 201-204, 285).
 import { act, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as XLSX from 'xlsx';
 import i18next from '@/i18n/config';
 import { useAppStore } from '@/state/appStore';
@@ -16,6 +16,7 @@ import ExcelCellPicker from '@/components/common/ExcelCellPicker';
 import { CurrencyPicker } from '@/components/report/CurrencyPicker';
 import { currencyOptions } from '@/utils/currencies';
 import type { ProjectInfo } from '@/types/costModel';
+import { loadWorkbookReader } from '@/services/importers/loadWorkbookReader';
 
 const files = vi.hoisted(() => new Map<string, Uint8Array>());
 vi.mock('@tauri-apps/plugin-fs', () => ({
@@ -25,6 +26,9 @@ vi.mock('@tauri-apps/plugin-fs', () => ({
     return bytes;
   },
 }));
+
+// De Excel-bibliotheek wordt pas bij gebruik geladen; de tests hangen niet af van hoe lang dat duurt.
+beforeAll(() => loadWorkbookReader(), 60_000);
 
 const initial = useAppStore.getState();
 let node: HTMLDivElement, root: Root;
@@ -176,7 +180,7 @@ describe('knownbug 201: kiezers als dialoog', () => {
     files.set('C:/a11y.xlsx', new Uint8Array(XLSX.write(wb, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer));
     const onSelect = vi.fn(), onCancel = vi.fn();
     await mount(<ExcelCellPicker open initialLink={{ filePath: 'C:/a11y.xlsx', sheet: 'Blad1', cell: 'A1' }} onSelect={onSelect} onCancel={onCancel} />);
-    await settle();
+    await vi.waitFor(async () => { await act(async () => {}); expect(node.querySelector('.excel-picker-loading')).toBeNull(); });
     const dialog = node.querySelector<HTMLElement>('[role="dialog"]')!;
     expect(dialog.getAttribute('aria-labelledby')).toBeTruthy();
     const cells = [...node.querySelectorAll<HTMLTableCellElement>('td.excel-picker-cell')];

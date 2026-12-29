@@ -32,7 +32,7 @@ function budget(): { schedule: CostSchedule; items: CostItem[] } {
   const schedule: CostSchedule = { ...createDefaultSchedule(), name: 'Stap', projectName: 'Project' };
   const chapter = makeCostItem({ parentId: null, sortOrder: 0, depth: 0, rowType: 'chapter', code: '01', description: 'Ruwbouw' });
   const post = makeCostItem({ parentId: chapter.id, sortOrder: 1, depth: 1, rowType: 'begrotingspost', code: '01.01', description: 'Metselwerk', unit: 'm²', quantity: 40, tariefGroep: 'B' });
-  const regel = makeCostItem({ parentId: post.id, sortOrder: 2, depth: 2, rowType: 'regel', code: '01.01.01', description: 'Stenen', unit: 'm²', quantity: 40, materialPrice: 25, laborPrice: 10, resourceType: 'materiaal' });
+  const regel = makeCostItem({ parentId: post.id, sortOrder: 2, depth: 2, rowType: 'regel', code: '01.01.01', description: 'Stenen', unit: 'm²', quantity: 40, normUnitPrice: 25, laborPrice: 10, resourceType: 'materiaal' });
   const losse = makeCostItem({ parentId: chapter.id, sortOrder: 3, depth: 1, rowType: 'begrotingspost', code: '01.02', description: 'Wapening', unit: 'kg', quantity: 500, materialPrice: 1.5, laborPrice: null });
   return { schedule, items: recalculateItems([chapter, post, regel, losse, ...createDefaultItems().map((s, i) => ({ ...s, sortOrder: 10 + i }))]) };
 }

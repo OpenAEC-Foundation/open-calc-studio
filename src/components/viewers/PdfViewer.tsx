@@ -11,6 +11,7 @@ import { storePdfMeasurement } from '@/services/pdf/storeMeasurement';
 import { pdfLinkUnit } from '@/services/quantity/quantityOrigin';
 import { formatUnit } from '@/i18n/formatUnit';
 import { getNumberLocale } from '@/utils/formatting';
+import { confirmDialog, confirmThen } from '@/utils/confirmDialog';
 import { PdfLinkPicker, PdfMeasurementLinks } from './PdfLinkPicker';
 import { nextZoomLevel } from './pdfZoomLevels';
 import { runCommand } from '@/commands/buttons';
@@ -356,9 +357,9 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
       if (file.size > 10 * 1024 * 1024) throw Error('Measurement export exceeds 10 MiB.');
       const exported = JSON.parse(await file.text());
       const unverified = exported.sourceHash == null && exported.pdfSha256 == null;
-      if (unverified && !window.confirm(uiText('pdf.unverifiedConfirm', 'This export has no PDF hash. Are you certain that the drawing and revision match? Imported measurements will be marked unverified.'))) return;
+      if (unverified && !await confirmDialog(uiText('pdf.unverifiedConfirm', 'This export has no PDF hash. Are you certain that the drawing and revision match? Imported measurements will be marked unverified.'))) return;
       const imported = importOpenPdfMeasurements(exported, source, pdf.numPages, { allowUnverifiedSource: unverified });
-      if (!window.confirm(uiText('pdf.importConfirm', 'Import {{count}} measurements for {{file}}? Check that the drawing and revision match. Previous Open PDF measurements for this source will be replaced; existing measurement IDs stay linked.', { count: imported.length, file: source.fileName }))) return;
+      if (!await confirmDialog(uiText('pdf.importConfirm', 'Import {{count}} measurements for {{file}}? Check that the drawing and revision match. Previous Open PDF measurements for this source will be replaced; existing measurement IDs stay linked.', { count: imported.length, file: source.fileName }))) return;
       changeSource(s => replaceOpenPdfMeasurements(s, imported));
       setError('');
     } catch (e) { setError(errorText(e)); }
@@ -589,7 +590,7 @@ export function PdfViewer({ readOnly = false }: { readOnly?: boolean }) {
             <strong className="pdf-ws-row-value" dir="ltr">{valueText(m.type, m.value)}</strong>
             {!readOnly && canEditPoints(m) && iconButton(uiText('pdf.shape.editPoints', 'Edit points'), <Icon>{ICONS.editPoints}</Icon>, () => startEditing(m), false, `oa-icon-button--small pdf-ws-row-edit${editing?.id === m.id ? ' pdf-ws-row-edit--active' : ''}`)}
             {!readOnly && iconButton(uiText("pdf.linkToRow", "Link to estimate row…"), <Icon>{ICONS.link}</Icon>, () => setLinkingId(m.id), false, 'oa-icon-button--small pdf-ws-row-link')}
-            {!readOnly && iconButton(uiText("remove", "Remove"), <Icon>{ICONS.remove}</Icon>, () => { if (window.confirm(uiText("pdf.removeConfirm", "Remove measurement? A linked individual quantity keeps its last known value; a linked total changes."))) putMeasurement(m.id, null, `${uiText('remove', 'Remove')}: ${m.label}`); }, false, 'oa-icon-button--small pdf-ws-row-remove')}
+            {!readOnly && iconButton(uiText("remove", "Remove"), <Icon>{ICONS.remove}</Icon>, () => confirmThen(uiText("pdf.removeConfirm", "Remove measurement? A linked individual quantity keeps its last known value; a linked total changes."), () => putMeasurement(m.id, null, `${uiText('remove', 'Remove')}: ${m.label}`)), false, 'oa-icon-button--small pdf-ws-row-remove')}
           </li>)}
         </ul>
       </aside>}

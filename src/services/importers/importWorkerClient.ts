@@ -1,4 +1,4 @@
-import { checkWorkbookBytes, WORKBOOK_LIMITS } from './safeWorkbook';
+import { checkWorkbookBytes, WORKBOOK_LIMITS } from './workbookLimits';
 let running = 0;
 export function runImportWorker<T>(kind: 'tabular' | 'budget' | 'bascalc' | 'inschrijfstaat', data: ArrayBuffer, fileName: string): Promise<T> {
   // Een CSV is tekst, geen ZIP: alleen de grootte controleren, anders wordt

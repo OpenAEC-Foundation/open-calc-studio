@@ -277,7 +277,7 @@ describe('honest reasons and counts', () => {
     expect(node.querySelector<HTMLElement>('[data-action="make-paragraph"]')!.title).toBe(i18next.t('structureTree.whyNoOtherChapter'));
   });
 
-  it('delete question counts only rows of the active variant', async () => {
+  it('delete question counts every row that goes, and names those of another variant (#277)', async () => {
     const schedule = state().schedule;
     try {
       await act(async () => {
@@ -288,10 +288,14 @@ describe('honest reasons and counts', () => {
           items: [...items(), mkItem({ id: 'other', rowType: 'regel', parentId: 'post1', depth: 3, description: 'Andere variant', sortOrder: 1, branchId: 'b2' })],
         });
       });
-      const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+      const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+      const before = state().items.length;
       await openMenu('post1');
       await click(node.querySelector<HTMLButtonElement>('[data-action="delete"]')!);
-      expect(confirm).toHaveBeenCalledWith('Delete "21.10.01 Ontgraven" and the row below it?');
+      expect(confirm).toHaveBeenCalledWith('Delete "21.10.01 Ontgraven" and the 2 rows below it?\nOf these, from another variant and not visible now: 1.');
+      // What the question says is what goes: the item and the two rows.
+      expect(state().items).toHaveLength(before - 3);
+      expect(state().items.some((i) => i.id === 'other')).toBe(false);
     } finally {
       useAppStore.setState({ schedule });
     }

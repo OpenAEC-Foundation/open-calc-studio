@@ -1,17 +1,20 @@
 /** Commands for the rows of the estimate (row.*) and the selection in the grid. */
+import { unlinkLine } from '@/services/measurement/measurementLineLinks';
 import i18next from 'i18next';
 import { useAppStore } from '@/state/appStore';
 import { createDefaultItem, findInsertIndex, patchedItems, withParentBranch } from '@/state/slices/costItemsSlice';
 import { effectiveTarieven, recalculateItems } from '@/services/calculation/calculator';
 import { hasHourlyRate } from '@/services/calculation/regelParts';
+import { indentRows } from '@/services/grid/indentRows';
 import { selectedGridItems } from '@/services/grid/selectedItems';
+import { variantItems } from '@/services/grid/variantScope';
 import { variantCalculatedItems, withVariantTotals } from '@/services/grid/variantTotals';
 import { MEASUREMENT_FIELDS, canHaveMeasurementLines, hasMeasurementLines, isSurchargeLine, measurementDecimalsOf, newMeasurementLine } from '@/services/measurement/measurementLines';
 import { capturePriceOrigin } from '@/services/pricing/priceUpdates';
 import { isStagartRowType, type CostItem, type MeasurementField, type MeasurementLine } from '@/types/costModel';
 import { parseNumericInput } from '@/utils/numericInput';
 import { ROW_KIND, measurementsOutput, rowNote, rowOutput, rowPatches, stored, type NewRowKind, type RowValues } from '../rowFields';
-import { fail, filled, matches, pageOf, store, type Handlers } from './common';
+import { fail, filled, keepSelection, matches, pageOf, store, type Handlers } from './common';
 
 interface NewRow { kind: NewRowKind; values?: RowValues; children?: NewRow[] }
 interface AddedRow { id: string; total?: number; children?: AddedRow[] }
@@ -22,8 +25,16 @@ const kindOf = (item: CostItem) => ROW_KIND[item.rowType] as NewRowKind;
 /** The rows themselves, in order; the markups, VAT and rounding are for markup.*. */
 const rows = () => store().items.filter(item => !isStagartRowType(item.rowType));
 
-function find(id: string): CostItem {
-  const item = store().items.find(entry => entry.id === id) ?? fail(`there is no row ${id}; row.list has the ids.`);
+const find = (id: string) => checked(id, store().items.find(entry => entry.id === id));
+
+/** As `find`, for a command with many rows: it goes through the estimate once. */
+function finder(): (id: string) => CostItem {
+  const byId = new Map(store().items.map(item => [item.id, item]));
+  return id => checked(id, byId.get(id));
+}
+
+function checked(id: string, found: CostItem | undefined): CostItem {
+  const item = found ?? fail(`there is no row ${id}; row.list has the ids.`);
   return isStagartRowType(item.rowType) ? fail(`${id} is a markup, VAT or rounding row; markup.list and the other markup commands are for those.`) : item;
 }
 
@@ -31,8 +42,10 @@ function find(id: string): CostItem {
 const counted = (items: CostItem[]) => withVariantTotals(items, store().items, store().schedule);
 
 /** Rows as they are after filling in these fields. */
-const changed = (item: CostItem, fields: readonly string[]) =>
-  filled({ ...rowOutput(counted([item])[0]), note: rowNote(item, variantCalculatedItems(store().items, store().schedule), fields) });
+function changed(given: { id: string; fields: readonly string[] }[]) {
+  const there = finder(), items = given.map(({ id }) => there(id)), all = variantCalculatedItems(store().items, store().schedule);
+  return counted(items).map((shown, index) => filled({ ...rowOutput(shown), note: rowNote(items[index], all, given[index].fields) }));
+}
 
 /** What a kind of row belongs in; null is the top level. */
 const GOES_IN: Record<NewRowKind, (NewRowKind | null)[]> = {
@@ -64,16 +77,6 @@ function withValues(items: CostItem[], given: { id: string; values: RowValues }[
     result = patchedItems({ ...store(), gridView: 'st', items: result }, patches) ?? result;
   }
   return result;
-}
-
-/** Row numbers shift when rows come or go. The selection stays on its own row; a range of numbers would mean other rows. */
-function keepSelection() {
-  const { activeItemId, activeRow, activeCol, getGridRows, setActiveCell } = store();
-  if (!activeItemId) return;
-  const shown = getGridRows();
-  const index = shown.findIndex(item => item.id === activeItemId);
-  if (index < 0) setActiveCell(Math.max(0, Math.min(activeRow, shown.length - 1)), activeCol);
-  else useAppStore.setState({ activeRow: index, selectionStart: null, selectionEnd: null, cellSelectionStart: null, cellSelectionEnd: null });
 }
 
 /** The description a new row gets on the screen. */
@@ -124,14 +127,14 @@ function addRows({ rows: given, parentId, afterId, beforeId }: { rows: NewRow[];
 }
 
 function setRows(given: { id: string; values: RowValues }[]) {
-  const seen = new Set<string>();
+  const seen = new Set<string>(), there = finder();
   for (const { id } of given) {
-    find(id);
+    there(id);
     if (seen.has(id)) fail(`row ${id} is there twice.`);
     seen.add(id);
   }
   useAppStore.setState({ items: withValues(store().items, given) });
-  return given.map(({ id, values }) => changed(find(id), Object.keys(values)));
+  return changed(given.map(({ id, values }) => ({ id, fields: Object.keys(values) })));
 }
 
 /** What choosing an article in the library does (ResourcePicker), for a resource that is there already. */
@@ -154,12 +157,12 @@ function setArticle({ id, articleId }: { id: string; articleId: string }) {
     ...patch({ tariefGroep: null, labourRate: null, laborPrice: null, ...(newNorm ? { normQuantity: 1, normFactor: 1, normDivisor: 1 } : {}) }),
   ]);
   useAppStore.setState(state => ({ items: state.items.map(row => row.id === id ? { ...row, priceOrigin } : row) }));
-  return { ...changed(find(id), []), ...(price === null ? { note: 'The article has no price; fill it in with row.set.' } : {}) };
+  return { ...changed([{ id, fields: [] }])[0], ...(price === null ? { note: 'The article has no price; fill it in with row.set.' } : {}) };
 }
 
 function moveRows({ ids, targetId, position }: { ids: string[]; targetId: string; position: 'before' | 'after' | 'first' | 'last' }) {
   const moving = new Set(ids);
-  const movers = [...moving].map(find);
+  const movers = [...moving].map(finder());
   const target = find(targetId);
   const byId = new Map(store().items.map(item => [item.id, item]));
   /** Whether a row above this one moves too. */
@@ -206,10 +209,19 @@ function moveRows({ ids, targetId, position }: { ids: string[]; targetId: string
 
 /** Changes the level of rows, and answers with the ones that have another parent now. */
 function changeLevel(ids: string[], change: (items: CostItem[]) => void) {
-  const items = [...new Set(ids)].map(find);
+  const items = [...new Set(ids)].map(finder());
   change(items);
   keepSelection();
-  return { movedIds: items.filter(item => (find(item.id).parentId ?? null) !== (item.parentId ?? null)).map(item => item.id) };
+  const now = finder();
+  return { movedIds: items.filter(item => (now(item.id).parentId ?? null) !== (item.parentId ?? null)).map(item => item.id) };
+}
+
+function indent(moving: CostItem[]): void {
+  const { items, schedule } = store();
+  // The price of a percentage follows from the rows above it, and stays when its item has no quantity: then the steps in between count.
+  if (items.some(item => item.percentageBase)) { for (const { id } of moving) store().indentItem(id); return; }
+  const next = indentRows(items, moving.map(item => item.id), schedule);
+  if (next !== items) useAppStore.setState({ items: recalculateItems(next, undefined, schedule.priceRounding, schedule.measurementDecimals) });
 }
 
 /** Per parent in one go, in the order they are in: one by one they would end up in the opposite order. What is below a row goes along. */
@@ -225,7 +237,10 @@ function outdent(items: CostItem[]): void {
 function paste({ atId }: { atId?: string }) {
   const { items: before, clipboardItems, clipboardMode, activeItemId } = store();
   if (!clipboardItems.length) fail('there is nothing to paste; edit.copy and edit.cut take rows.');
-  if (atId !== undefined) useAppStore.setState({ activeItemId: find(atId).id });
+  if (atId !== undefined) {
+    if (!variantItems(before, store().schedule).includes(find(atId))) fail(`row ${atId} is in a variant that is not on the screen (variant.activate).`);
+    useAppStore.setState({ activeItemId: atId });
+  }
   // Cut rows keep their id; copies get a new one.
   const moved = new Set(clipboardMode === 'cut' ? clipboardItems.map(item => item.id) : []), there = new Set(before.map(item => item.id));
   store().pasteItems();
@@ -261,7 +276,8 @@ function setMeasurements({ id, lines }: { id: string; lines: GivenLine[] }) {
     seen.add(line.id);
     if (given.description !== undefined) line = { ...line, description: given.description };
     // The number that is there already leaves a formula or a surcharge as it is.
-    for (const cell of MEASUREMENT_FIELDS) if (given[cell] !== undefined && given[cell] !== line[cell]) line = withCell(line, cell, given[cell]!, at);
+    // A number typed into a cell that follows a drawing or sheet (#161) ends that link.
+    for (const cell of MEASUREMENT_FIELDS) if (given[cell] !== undefined && given[cell] !== line[cell]) line = withCell(line.link?.field === cell ? unlinkLine(line) : line, cell, given[cell]!, at);
     return line;
   });
   store().setMeasurementLines(id, next.length ? next : null);
@@ -287,7 +303,7 @@ export const rowHandlers: Handlers = {
   'row.set': ({ id, values }: { id: string; values: RowValues }) => setRows([{ id, values }])[0],
   'row.setMany': ({ rows: given }: { rows: { id: string; values: RowValues }[] }) => ({ rows: setRows(given) }),
   'row.remove': ({ ids }: { ids: string[] }) => {
-    ids.forEach(find);
+    ids.forEach(finder());
     const before = store().items;
     store().deleteItems(ids);
     keepSelection();
@@ -295,10 +311,10 @@ export const rowHandlers: Handlers = {
     return { removedIds: before.filter(item => !left.has(item.id)).map(item => item.id) };
   },
   'row.move': moveRows,
-  'row.indent': ({ ids }: { ids: string[] }) => changeLevel(ids, items => { for (const { id } of items) store().indentItem(id); }),
+  'row.indent': ({ ids }: { ids: string[] }) => changeLevel(ids, indent),
   'row.outdent': ({ ids }: { ids: string[] }) => changeLevel(ids, outdent),
-  'edit.copy': ({ ids }: { ids: string[] }) => { store().copyItems(ids.map(find)); },
-  'edit.cut': ({ ids }: { ids: string[] }) => { store().cutItems(ids.map(find)); },
+  'edit.copy': ({ ids }: { ids: string[] }) => { store().copyItems(ids.map(finder())); },
+  'edit.cut': ({ ids }: { ids: string[] }) => { store().cutItems(ids.map(finder())); },
   'edit.paste': paste,
   'row.setMeasurementLines': setMeasurements,
   'row.setArticle': setArticle,

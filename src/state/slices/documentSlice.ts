@@ -76,6 +76,7 @@ export const createDocumentSlice: StateCreator<DocumentSlice> = (set, get) => ({
 
   addDocument: (tab) => {
     const state = get() as any;
+    if (tab?.id && state.documents.some((d: DocumentTab) => d.id === tab.id)) throw Error(`A document with id ${tab.id} is already open.`);
     // Save current document's data before switching
     const updatedDocs = state.documents.map((d: DocumentTab) => captureDocument(state, d));
     const newDoc = makeEmptyDoc(tab, { lastCountry: state.settings?.lastCountry });

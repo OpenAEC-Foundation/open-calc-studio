@@ -16,6 +16,7 @@
       "ignore": "— zanemari —",
       "code": "Šifra",
       "nr": "Br.",
+      "note": "Napomena",
       "description": "Opis",
       "unit": "Jedinica",
       "quantity": "Količina",
@@ -121,6 +122,27 @@
     },
     "plannerTitle": "Učitano iz aplikacije Open Planner Studio"
   },
+  "bc3Review": {
+    "title": "Provjeri BC3 datoteku",
+    "chapters": "Poglavlja",
+    "posts": "Stavke",
+    "resources": "Retci resursa",
+    "measurementLines": "Retci izmjere",
+    "indirect": "Neizravni troškovi",
+    "fileAmount": "U datoteci",
+    "calculatedAmount": "Izračunato",
+    "difference": "Razlika",
+    "basis": "Iznosi u {{currency}}, bez dodataka i poreza. Crtica: datoteka ne navodi iznos ili ga nije moguće usporediti.",
+    "indirectNote": "Neizravni troškovi od {{percent}} % dodani su svakoj stavci kao redak. Iznosi stavki u datoteci ih ne sadrže, pa se uspoređuju samo poglavlja.",
+    "warnings": "Napomene ({{n}})",
+    "onlyDifferences": "Prikaži samo razlike ({{n}})",
+    "row": "Poglavlje ili stavka",
+    "noDifferences": "Nema razlika.",
+    "previous": "Prethodna",
+    "next": "Sljedeća",
+    "page": "Stranica {{page}} od {{total}}",
+    "import": "Uvezi"
+  },
   "costRecipe": {
     "title": "Troškovni recept",
     "recipes": "Recepti",
@@ -149,5 +171,20 @@
     "insertVariants": "Stavi varijante kao varijante troškovnika",
     "undoInsert": "Troškovni recept: {{name}}",
     "undoInsertVariants": "Troškovni recept: {{name}}, varijante: {{count}}"
+  },
+  "saveRecipe": {
+    "title": "Spremi kao recept",
+    "now": "Sada, pri {{quantity}}",
+    "inRecipe": "U receptu",
+    "follows": "Preračunava se",
+    "fixed": "Fiksno",
+    "frozen": "Ovi postotni redci spremaju se kao iznos, a ne kao postotak: {{names}}.",
+    "noQuantity": "Ova stavka nema količinu. Prvo je unesite; recept je treba za izračun količine po jedinici.",
+    "unknownUnit": "Recept ne poznaje ovu jedinicu: {{units}}. Prvo odaberite jedinicu s popisa.",
+    "saved": "Spremljeno u Vlastiti recepti. Umetnite ga naredbom Troškovni recept.",
+    "ratio": "{{quantity}} po {{unit}}",
+    "noLines": "Ova stavka nema redaka ni cijene za spremanje.",
+    "notStored": "Nije spremljeno: ovaj preglednik ne može pohraniti recept.",
+    "replaces": "Već postoji vlastiti recept s tim nazivom. Spremanje ga zamjenjuje."
   }
 }

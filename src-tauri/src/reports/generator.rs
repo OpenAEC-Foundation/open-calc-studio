@@ -40,6 +40,8 @@ fn view_title(request: &ReportRequest) -> &str {
         "inschrijfstaat" => request.lbl("views.inschrijfstaat", "Inschrijfstaat"),
         "nacalculatie" => request.lbl("views.nacalculatie", "Nacalculatie"),
         "afmetingenstaat" => request.lbl("views.afmetingenstaat", "Afmetingenstaat"),
+        "standvanhetwerk" => request.lbl("views.standvanhetwerk", "Stand van het werk"),
+        "termijnstaat" => request.lbl("views.termijnstaat", "Termijnstaat"),
         // bouw1/ibis lopen via de Typst-sjablonen (zie generate_bytes) en
         // komen hier in de praktijk niet langs.
         "bouw1" => request.lbl("views.bouw1", "Bouw 1 begroting"),
@@ -260,6 +262,44 @@ fn chapter_amount_cell(request: &ReportRequest, item: &CostItem, key: &str) -> S
 /// losse regels zonder hoofdstuk.
 fn shown_total(rows: &[&CostItem]) -> f64 {
     rows.iter().filter(|i| i.parent_id.is_none()).map(|i| i.total).sum()
+}
+
+/// Het dichtstbijzijnde hoofdstuk boven een rij; een post in een post hoort
+/// bij het hoofdstuk van de buitenste post.
+fn nearest_chapter<'a>(
+    item: &'a CostItem,
+    by_id: &std::collections::HashMap<&'a str, &'a CostItem>,
+) -> Option<&'a str> {
+    let mut cur = item.parent_id.as_deref();
+    while let Some(parent) = cur.and_then(|id| by_id.get(id).copied()) {
+        if parent.row_type == "chapter" {
+            return Some(parent.id.as_str());
+        }
+        cur = parent.parent_id.as_deref();
+    }
+    None
+}
+
+/// Subtotalen van de hoofdaanneming: per getoonde rij het subtotaal dat
+/// erboven komt (0 = geen), met achteraan het subtotaal onder de laatste rij.
+/// Een subtotaal volgt zodra het dichtstbijzijnde hoofdstuk wisselt, en telt
+/// de posten die er sinds het vorige subtotaal direct onder zijn afgedrukt.
+fn subtotals_before_rows(rows: &[&CostItem], items: &[CostItem]) -> Vec<f64> {
+    let by_id: std::collections::HashMap<&str, &CostItem> =
+        items.iter().map(|i| (i.id.as_str(), i)).collect();
+    let mut out = Vec::with_capacity(rows.len() + 1);
+    let mut open: Option<&str> = None;
+    let mut sum: f64 = 0.0;
+    for &row in rows {
+        let chapter = if row.row_type == "chapter" { None } else { nearest_chapter(row, &by_id) };
+        out.push(if chapter != open { std::mem::take(&mut sum) } else { 0.0 });
+        open = chapter;
+        if row.row_type == "begrotingspost" && chapter.is_some() && row.parent_id.as_deref() == chapter {
+            sum += row.total;
+        }
+    }
+    out.push(sum);
+    out
 }
 
 /// Inspring in de omschrijving-kolom per hiërarchie-diepte.
@@ -737,6 +777,26 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
         return doc.build_to_bytes(flowables).map_err(|e| e.to_string());
     }
 
+    // Stand van het werk (#142): eigen tabel met de voortgang per post, in de
+    // rustige opmaak van een document voor de opdrachtgever; de staart van de
+    // begroting hoort er niet onder.
+    if request.report_view == "standvanhetwerk" {
+        super::progress::push_flowables(request, &mut flowables, content_width_mm, TableStyleConfig {
+            header_background: Some(Color::rgb(244, 244, 245)),
+            header_text_color: Color::rgb(54, 54, 62),
+            grid_color: Color::rgb(231, 229, 228),
+            grid_width: Pt(0.0),
+            row_backgrounds: vec![None],
+            cell_padding: Padding::new(Pt(1.5), Pt(3.0), Pt(1.5), Pt(3.0)),
+            font_name: "LiberationSans".to_string(),
+            header_font_name: "LiberationSans-Bold".to_string(),
+            font_size: Pt(7.5),
+            header_font_size: Pt(7.0),
+            header_rule: true,
+        });
+        return doc.build_to_bytes(flowables).map_err(|e| e.to_string());
+    }
+
     // Spaanse projectdocumenten (#161): de app levert de rijen, in dezelfde
     // interne opmaak als de afmetingenstaat; geen staart of totaalregel.
     if let Some(project_document) = &request.project_document {
@@ -751,6 +811,25 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
             header_font_name: "LiberationSans-Bold".to_string(),
             font_size: Pt(7.5),
             header_font_size: Pt(7.0),
+            header_rule: true,
+        });
+        return doc.build_to_bytes(flowables).map_err(|e| e.to_string());
+    }
+
+    // Termijnstaat (#142): een korte opstelling van de waarde van het werk naar
+    // het te betalen bedrag, in dezelfde rustige opmaak.
+    if request.report_view == "termijnstaat" {
+        super::certificate::push_flowables(request, &mut flowables, content_width_mm, TableStyleConfig {
+            header_background: Some(Color::rgb(244, 244, 245)),
+            header_text_color: Color::rgb(54, 54, 62),
+            grid_color: Color::rgb(231, 229, 228),
+            grid_width: Pt(0.0),
+            row_backgrounds: vec![None],
+            cell_padding: Padding::new(Pt(2.5), Pt(3.0), Pt(2.5), Pt(3.0)),
+            font_name: "LiberationSans".to_string(),
+            header_font_name: "LiberationSans-Bold".to_string(),
+            font_size: Pt(9.0),
+            header_font_size: Pt(7.5),
             header_rule: true,
         });
         return doc.build_to_bytes(flowables).map_err(|e| e.to_string());
@@ -843,8 +922,11 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
 
         let mut body_rows: Vec<Vec<String>> = Vec::new();
         let mut overrides: Vec<Option<RowOverride>> = Vec::new();
-        // Paragraaf waarvan nog een subtotaal openstaat: (chapter_id, total)
-        let mut pending_subtotal: Option<(String, f64)> = None;
+        let subtotals = if use_chapter_subtotals {
+            subtotals_before_rows(&filtered, &request.items)
+        } else {
+            vec![0.0; filtered.len() + 1]
+        };
 
         let push_subtotal = |body: &mut Vec<Vec<String>>,
                              ovs: &mut Vec<Option<RowOverride>>,
@@ -869,13 +951,9 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
             ovs.push(None);
         };
 
-        for item in &filtered {
+        for (item, subtotal) in filtered.iter().zip(&subtotals) {
+            push_subtotal(&mut body_rows, &mut overrides, *subtotal);
             if item.row_type == "chapter" {
-                if use_chapter_subtotals {
-                    if let Some((_, sum)) = pending_subtotal.take() {
-                        push_subtotal(&mut body_rows, &mut overrides, sum);
-                    }
-                }
                 let row: Vec<String> = columns
                     .iter()
                     .map(|col| match col.key {
@@ -914,26 +992,10 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
                     .collect();
                 body_rows.push(row);
                 overrides.push(row_font_for(item));
-
-                // Posten bepalen de paragraaf waarvoor een subtotaal volgt.
-                if item.row_type == "begrotingspost" {
-                    if let Some(pid) = &item.parent_id {
-                        let sum = request
-                            .items
-                            .iter()
-                            .find(|i| &i.id == pid)
-                            .map(|p| p.total)
-                            .unwrap_or(0.0);
-                        pending_subtotal = Some((pid.clone(), sum));
-                    }
-                }
             }
         }
-        if use_chapter_subtotals {
-            if let Some((_, sum)) = pending_subtotal.take() {
-                push_subtotal(&mut body_rows, &mut overrides, sum);
-            }
-        }
+        // Subtotaal van de laatste paragraaf
+        push_subtotal(&mut body_rows, &mut overrides, subtotals[filtered.len()]);
 
         let fitted = fit_amount_columns(&columns, &col_widths, &body_rows, &mut measure_cell_mm);
         let table = Table::new(headers.clone(), body_rows)
@@ -1077,6 +1139,27 @@ pub fn generate_bytes(request: &ReportRequest) -> Result<Vec<u8>, String> {
                     font_size: Pt(9.0),
                     leading: Pt(12.0),
                     bold: true,
+                    ..Default::default()
+                },
+            )));
+        }
+    }
+
+    // Meer- en minderwerk met akkoord, onder het totaal van de begroting (#46).
+    if show_staart || has_total_col {
+        // Met opslagen staat de aanneemsom er al boven, anders de som van de getoonde regels.
+        let change_lines = if show_staart { request.contract_change_lines() } else { request.contract_change_lines_after(shown_total(&filtered)) };
+        for (index, (label, amount, strong)) in change_lines.into_iter().enumerate() {
+            if index == 0 {
+                flowables.push(Box::new(Spacer::from_mm(3.0)));
+            }
+            flowables.push(Box::new(Paragraph::new(
+                &format!("{}: {}", crate::reports::literal(&label), nf.currency(amount)),
+                ParagraphStyle {
+                    font_size: Pt(if strong { 9.0 } else { 8.0 }),
+                    leading: Pt(if strong { 12.0 } else { 11.0 }),
+                    bold: strong,
+                    space_after: Pt(1.0),
                     ..Default::default()
                 },
             )));
@@ -1233,6 +1316,50 @@ mod tests {
         assert_eq!(filtered.iter().map(|i| i.id.as_str()).collect::<Vec<_>>(), ["ch1", "los"]);
         assert_eq!(shown_total(&filtered), 1300.0);
         assert_eq!(crate::reports::direct_totaal(&req.items), 1300.0);
+    }
+
+    /// Subtotalen van de hoofdaanneming voor deze regels; het rapport zelf
+    /// moet er ook mee bouwen.
+    fn subtotals(items: serde_json::Value) -> Vec<f64> {
+        let mut req = request("hoofdaanneming", serde_json::json!({}));
+        req.items = serde_json::from_value(items).expect("items parsen");
+        assert_eq!(&generate_bytes(&req).expect("PDF")[0..4], b"%PDF");
+        subtotals_before_rows(&filter_items(&req.items, &req.report_view), &req.items)
+    }
+
+    #[test]
+    fn subtotaal_blijft_staan_voor_een_losse_post() {
+        let got = subtotals(serde_json::json!([
+            { "id": "h", "rowType": "chapter", "parentId": null, "total": 100.0 },
+            { "id": "p", "rowType": "begrotingspost", "depth": 1, "parentId": "h", "total": 100.0 },
+            { "id": "los", "rowType": "begrotingspost", "parentId": null, "total": 50.0 }
+        ]));
+        // Boven de losse post; de losse post zelf krijgt geen subtotaal.
+        assert_eq!(got, [0.0, 0.0, 100.0, 0.0]);
+    }
+
+    #[test]
+    fn subtotaal_telt_alleen_de_posten_erboven() {
+        let got = subtotals(serde_json::json!([
+            { "id": "h", "rowType": "chapter", "parentId": null, "total": 330.0 },
+            { "id": "p", "rowType": "begrotingspost", "depth": 1, "parentId": "h", "total": 100.0 },
+            { "id": "s", "rowType": "chapter", "depth": 1, "parentId": "h", "total": 200.0 },
+            { "id": "q", "rowType": "begrotingspost", "depth": 2, "parentId": "s", "total": 200.0 },
+            { "id": "na", "rowType": "begrotingspost", "depth": 1, "parentId": "h", "total": 30.0 }
+        ]));
+        assert_eq!(got, [0.0, 0.0, 100.0, 0.0, 200.0, 30.0]);
+    }
+
+    #[test]
+    fn post_in_een_post_is_geen_hoofdstuk() {
+        let got = subtotals(serde_json::json!([
+            { "id": "h", "rowType": "chapter", "parentId": null, "total": 150.0 },
+            { "id": "p", "rowType": "begrotingspost", "depth": 1, "parentId": "h", "total": 100.0 },
+            { "id": "sub", "rowType": "begrotingspost", "depth": 2, "parentId": "p", "total": 100.0 },
+            { "id": "q", "rowType": "begrotingspost", "depth": 1, "parentId": "h", "total": 50.0 }
+        ]));
+        // Eén subtotaal onderaan; de post in de post telt niet dubbel.
+        assert_eq!(got, [0.0, 0.0, 0.0, 0.0, 150.0]);
     }
 
     #[test]

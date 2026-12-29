@@ -12,6 +12,7 @@
   "sections": {
     "start": "Prise en main",
     "estimate": "Chiffrage",
+    "execution": "Exécution",
     "files": "Fichiers et échange",
     "reports": "Rapports",
     "models": "Plans et modèles",

@@ -7,34 +7,38 @@ import { useAppStore } from '@/state/appStore';
 import { uiText } from '@/i18n/uiText';
 import { priceCountryOf } from '@/services/pricing/priceLibraries';
 import { safeCurrency } from '@/utils/formatting';
+import { askConfirm, whenAnswered } from '@/utils/confirmDialog';
 import { countryName } from '@/utils/countries';
 import type { CostItem } from '@/types/costModel';
-import { planCountryChange, projectCountryOf } from './countryPlan';
+import { planCountryChange, projectCountryOf, type CountryChange } from './countryPlan';
 
 export { planCountryChange, projectCountryOf, reducedRateUnavailable, withTaxDefaults, type CountryChange } from './countryPlan';
 
 /**
  * Choose the country of the active estimate: one undo step that marks the
- * document modified. When currency or tax rates were changed by hand, `confirm`
+ * document modified. When currency or tax rates were changed by hand, `ask`
  * asks before replacing them; no keeps them and changes only country and library.
- * When a tax row has a caption the user wrote, `confirmCaptions` asks whether
+ * When a tax row has a caption the user wrote, `askCaptions` asks whether
  * the country's caption replaces it; no keeps it (#178).
  */
-export function chooseProjectCountry(code: string, confirm: (message: string) => boolean = (m) => window.confirm(m), confirmCaptions: (message: string) => boolean = confirm): void {
+export function chooseProjectCountry(code: string, ask: typeof askConfirm = askConfirm, askCaptions: typeof askConfirm = ask): void {
   const state = useAppStore.getState();
   const language = i18next.language;
   const country = countryName(code.toUpperCase(), language);
-  let keepOwnValues = false;
-  let change = planCountryChange(state.schedule, state.items, code, language);
-  if (change.replacesOwnValues) {
-    const ok = confirm(uiText('countryReplaceConfirm', 'This estimate has its own currency or tax rates. Replace them with those of {{country}}?\n\nCancel keeps them; only the country changes.', { country }));
-    if (!ok) { keepOwnValues = true; change = planCountryChange(state.schedule, state.items, code, language, true); }
-  }
-  if (change.ownCaptions.length > 0) {
-    const captions = change.ownCaptions.map(caption => `"${caption.trim()}"`).join(', ');
-    const ok = confirmCaptions(uiText('countryCaptionConfirm', 'The tax rows have their own caption ({{captions}}). Replace it with the caption of {{country}}?\n\nCancel keeps your own caption.', { captions, country }));
-    if (ok) change = planCountryChange(state.schedule, state.items, code, language, keepOwnValues, true);
-  }
+  const change = planCountryChange(state.schedule, state.items, code, language);
+  const replace = !change.replacesOwnValues
+    || ask(uiText('countryReplaceConfirm', 'This estimate has its own currency or tax rates. Replace them with those of {{country}}?\n\nCancel keeps them; only the country changes.', { country }));
+  whenAnswered(replace, (ok) => {
+    const chosen = ok ? change : planCountryChange(state.schedule, state.items, code, language, true);
+    if (chosen.ownCaptions.length === 0) { applyCountryChange(chosen); return; }
+    const captions = chosen.ownCaptions.map(caption => `"${caption.trim()}"`).join(', ');
+    whenAnswered(askCaptions(uiText('countryCaptionConfirm', 'The tax rows have their own caption ({{captions}}). Replace it with the caption of {{country}}?\n\nCancel keeps your own caption.', { captions, country })),
+      (okCaptions) => applyCountryChange(okCaptions ? planCountryChange(state.schedule, state.items, code, language, !ok, true) : chosen));
+  });
+}
+
+function applyCountryChange(change: CountryChange): void {
+  const state = useAppStore.getState();
   const { patch } = change;
   const before = state.schedule;
   const countryChanges = (projectCountryOf(before) ?? '') !== (patch.country ?? '');

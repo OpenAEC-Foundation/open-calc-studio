@@ -79,7 +79,9 @@ describe('rapportkop-logo in de HTML-print', () => {
     const zonder = await generatePrintHtml(mkSchedule(), items, 'hoofdaanneming', true);
     expect(zonder).toContain('640,00'); // regelbedrag zichtbaar zonder vinkje
     const met = await generatePrintHtml(mkSchedule({ reportAmountsSubtotalsOnly: true }), items, 'hoofdaanneming', true);
-    expect(met).not.toContain('640,00'); // regelbedrag verborgen
+    // Regelbedrag verborgen; het staat alleen nog in het subtotaal.
+    expect(met.match(/640,00/g)).toHaveLength(1);
+    expect(met).toMatch(/>Subtotaal<\/td>\s*<td class="amount">640,00</);
     expect(met).toContain('10,00'); // hoeveelheid (op de post) blijft staan
   });
 });

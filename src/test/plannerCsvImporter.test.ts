@@ -3,6 +3,7 @@ import { parseCsv } from '@/services/importers/genericTabularImporter';
 import { importPlannerCsv, isPlannerCsv } from '@/services/importers/plannerCsvImporter';
 import { milestoneText, scheduleNote } from '@/services/importers/plannerNotes';
 import { recalculateItems } from '@/services/calculation/calculator';
+import type { CostItem } from '@/types/costModel';
 
 const HEADER = ['OPS Task ID', 'WBS', 'Outline Level', 'Name', 'Duration (days)', 'Start', 'Finish', 'Predecessors', 'Task Type',
   'OPS Custom Task Type ID', 'Status', 'Completion (%)', 'Actual Start', 'Actual Finish', 'Critical', 'Total Float', 'Description'];
@@ -28,6 +29,9 @@ const DUTCH = csv(';', [
   row({ id: '7', wbs: '', level: '2', name: 'Schilderwerk', days: '2,5' }),
 ]);
 
+/** De rijen uit de planning, zonder de opslagen, btw en afronding die de import toevoegt (#330). */
+const tasksOf = (items: CostItem[]) => items.filter((i) => !i.rowType.startsWith('staart_'));
+
 describe('planner CSV importer (#155)', () => {
   it('recognises the planner header in both delimiters and not an ordinary estimate CSV', () => {
     expect(isPlannerCsv(parseCsv(DUTCH).headers)).toBe(true);
@@ -41,7 +45,7 @@ describe('planner CSV importer (#155)', () => {
     const result = importPlannerCsv(parseCsv(DUTCH, 'Nieuwbouw school.csv'));
     expect(result.format).toBe('planner-csv');
     expect(result.schedule.name).toBe('Nieuwbouw school');
-    const items = result.items;
+    const items = tasksOf(result.items);
     expect(items.map((i) => [i.code, i.rowType, i.depth])).toEqual([
       ['1', 'chapter', 0],
       ['1.1', 'begrotingspost', 1],
@@ -84,7 +88,7 @@ describe('planner CSV importer (#155)', () => {
     ]);
     const data = parseCsv(text);
     expect(isPlannerCsv(data.headers)).toBe(true);
-    const items = importPlannerCsv(data).items;
+    const items = tasksOf(importPlannerCsv(data).items);
     expect(items.map((i) => i.rowType)).toEqual(['chapter', 'begrotingspost', 'tekstregel']);
     expect(items[1].description).toBe('Dig, pour');
     expect(items[1].notes).toBe(scheduleNote('2027-01-05', '2027-01-13', 6.5));
@@ -97,14 +101,14 @@ describe('planner CSV importer (#155)', () => {
       row({ id: '2', wbs: '1.1', level: '', name: '', days: '4' }),
       row({ id: '3', wbs: '', level: '2', name: '', days: '1' }),
     ]);
-    const items = importPlannerCsv(parseCsv(text)).items;
+    const items = tasksOf(importPlannerCsv(parseCsv(text)).items);
     expect(items.map((i) => [i.rowType, i.description, i.depth])).toEqual([['chapter', 'Hoofd', 0], ['begrotingspost', '1.1', 1]]);
     expect(items[1].parentId).toBe(items[0].id);
   });
 
   it('keeps every total at 0 after recalculation', () => {
     const items = recalculateItems(importPlannerCsv(parseCsv(DUTCH)).items);
-    expect(items.length).toBe(7);
+    expect(tasksOf(items).length).toBe(7);
     for (const item of items) expect(item.total ?? 0).toBe(0);
   });
 
@@ -120,7 +124,7 @@ describe('planner CSV importer (#155)', () => {
     expect(odd.warnings[1]).toBe('Tasks with a duration that could not be read: 1.');
 
     const empty = importPlannerCsv(parseCsv(csv(';', [])));
-    expect(empty.items).toHaveLength(0);
+    expect(tasksOf(empty.items)).toHaveLength(0);
     expect(empty.warnings).toEqual(['No tasks were found in this CSV.']);
   });
 });

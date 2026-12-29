@@ -26,7 +26,8 @@
     "v2026.44.2-dev": "Controlecentrum voor prijzen, bronnen en eenheden",
     "v2026.44.3-dev": "Veilige invoer, toegankelijke dialogen en volledige IFC-selecties",
     "v2026.44.4-dev": "Knopcontrole, veilige selectie en consistente afdrukken",
-    "v2026.44.5-dev": "SuperCloud-voorkeuren en containervoorbereiding"
+    "v2026.44.5-dev": "SuperCloud-voorkeuren en containervoorbereiding",
+    "v2026.52.0": "Oefeningen, kostenrecepten en volledige IFCX-bestanden"
   },
   "highlights": {
     "unreleased": [
@@ -168,6 +169,12 @@
       "Gehoste sessies volgen taal en thema zonder dubbele titelbalk.",
       "Native desktopcontainer en privé-HTTP-MCP voorbereid; echte containeracceptatie en publicatie staan nog open.",
       "Updaterhandtekeningen uitgebreid verzameld; klein DynLex-rekenprototype geverifieerd."
+    ],
+    "v2026.52.0": [
+      "Vijf oefeningen in Help: je doet de stappen zelf in een aparte oefenbegroting. Ze zitten niet in de telefoonweergave.",
+      "Kostenrecept: reken één bouwdeel uit op basis van zijn maten. De meegeleverde prijzen zijn richtprijzen.",
+      "Je kunt de hele begroting als .ifcx opslaan; .ifcCalc blijft het gewone werkbestand.",
+      "Verwijder je een variant, dan gaan de rijen naar de variant erboven. Het totaal van die variant kan stijgen."
     ]
   }
 }
