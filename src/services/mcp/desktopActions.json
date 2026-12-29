@@ -814,16 +814,6 @@
         }
       ]
     },
-    "toggleIncludeCover": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "toggleIncludeSummary": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
-    },
     "toggleSplitView": {
       "group": "Ui",
       "signature": "() => void",
@@ -16097,6 +16087,16 @@
           }
         }
       ]
+    },
+    "toggleIncludeCover": {
+      "group": "Offerte",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "toggleIncludeSummary": {
+      "group": "Offerte",
+      "signature": "() => void",
+      "parameters": []
     },
     "setProjectInfo": {
       "group": "Offerte",

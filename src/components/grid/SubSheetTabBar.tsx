@@ -1,9 +1,7 @@
-import { uiText } from '@/i18n/uiText';
 import { toHostCoords } from '@/lib/hostRoot';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
-import { useAssistantOn } from '@/hooks/useOwnAssistant';
 import { useAppStore } from '@/state/appStore';
 import { askDeleteSheet } from './deleteSheet';
 import './SubSheetEditor.css';
@@ -25,12 +23,11 @@ export function SpreadsheetReturnBar() {
   );
 }
 
-export function SubSheetTabBar({ sheetsOnly = false }: { sheetsOnly?: boolean }) {
+export function SubSheetTabBar() {
   const { t } = useTranslation();
   const subSheets = useAppStore((s) => s.subSheets);
   const activeSubSheetId = useAppStore((s) => s.activeSubSheetId);
   const activeContentTab = useAppStore((s) => s.activeContentTab);
-  const assistantOn = useAssistantOn();
   const setActiveContentTab = useAppStore((s) => s.setActiveContentTab);
   const setActiveSubSheet = useAppStore((s) => s.setActiveSubSheet);
   const addSubSheet = useAppStore((s) => s.addSubSheet);
@@ -53,10 +50,10 @@ export function SubSheetTabBar({ sheetsOnly = false }: { sheetsOnly?: boolean })
 
   const budgetActive = activeContentTab === 'grid';
 
-  /** Navigate to a non-spreadsheet content view (clears active sub-sheet). */
-  const goTo = (tab: 'wizard' | 'grid' | 'promptBudget' | 'urenstaart' | 'rapport' | 'ifc' | 'pdf' | 'viewer3d') => {
+  /** Back to the estimate (clears the active sub-sheet). */
+  const goToBudget = () => {
     setActiveSubSheet(null);
-    setActiveContentTab(tab);
+    setActiveContentTab('grid');
   };
 
   const handleAdd = () => {
@@ -84,33 +81,13 @@ export function SubSheetTabBar({ sheetsOnly = false }: { sheetsOnly?: boolean })
 
   return (
     <div className="subsheet-tab-bar">
-      {/* Vaste navigatie: Data | Uren & Staart | Rapport | (bladen) | IFC */}
       <button
         className={`subsheet-tab subsheet-tab-main${budgetActive ? ' active' : ''}`}
-        onClick={() => goTo('grid')}
+        onClick={goToBudget}
       >
         {t('wpcalc.tabData')}
       </button>
-      {!sheetsOnly && <>
-      <button className={`subsheet-tab subsheet-tab-main${activeContentTab === 'wizard' ? ' active' : ''}`} onClick={() => goTo('wizard')}>{t('wizardUI.shortTitle')}</button>
-      {assistantOn && <button className={`subsheet-tab subsheet-tab-main${activeContentTab === 'promptBudget' ? ' active' : ''}`} onClick={() => goTo('promptBudget')}>{uiText('prompt.title', 'Prompt & Estimate')}</button>}
-      <button
-        className={`subsheet-tab subsheet-tab-main${activeContentTab === 'urenstaart' ? ' active' : ''}`}
-        onClick={() => goTo('urenstaart')}
-      >
-        {t('wpcalc.tabHoursTail')}
-      </button>
-      <button
-        className={`subsheet-tab subsheet-tab-main${activeContentTab === 'rapport' ? ' active' : ''}`}
-        onClick={() => goTo('rapport')}
-      >
-        {t('wpcalc.tabReport')}
-      </button>
-
-      <button className={`subsheet-tab subsheet-tab-main${activeContentTab === 'viewer3d' ? ' active' : ''}`} onClick={() => goTo('viewer3d')}>{uiText('ifc.tab', '3D & Estimate')}</button>
-      {/* Spreadsheet: one tab per sub-sheet (or a starter tab when none exist) */}
-      <button className={`subsheet-tab subsheet-tab-main${activeContentTab === 'pdf' ? ' active' : ''}`} onClick={() => goTo('pdf')}>{uiText('pdf.tab', 'PDF & measurements')}</button>
-      </>}
+      {/* One tab per sub-sheet, or a starter tab when there are none. */}
       {subSheets.length === 0 && (
         <button
           className={`subsheet-tab subsheet-tab-main${activeContentTab === 'spreadsheet' ? ' active' : ''}`}
@@ -147,13 +124,6 @@ export function SubSheetTabBar({ sheetsOnly = false }: { sheetsOnly?: boolean })
           <line x1="2" y1="6" x2="10" y2="6" />
         </svg>
       </button>
-
-      {!sheetsOnly && <button
-        className={`subsheet-tab subsheet-tab-main${activeContentTab === 'ifc' ? ' active' : ''}`}
-        onClick={() => goTo('ifc')}
-      >
-        IFC
-      </button>}
 
       {menu && (
         <div

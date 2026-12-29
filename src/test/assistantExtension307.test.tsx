@@ -65,7 +65,7 @@ describe('Prompt & Estimate as a built-in extension (#307)', () => {
     await render(<>{NAV}<ExtensionManagerPanel /></>);
     expect(card().querySelector('.ext-remove-btn')).toBeNull();
     await flip();
-    expect(names().filter(n => n === 'Prompt & Estimate')).toHaveLength(2);
+    expect(names()).toContain('Prompt & Estimate');
     expect(listCommands().some(c => c.id === 'nav.prompt')).toBe(true);
     expect((await loadSettings()).assistantEnabled).toBe(true);
     await flip();

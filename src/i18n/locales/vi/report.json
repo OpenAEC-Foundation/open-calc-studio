@@ -197,17 +197,12 @@
   "footer": {
     "page": "Trang {{page}} / {{total}}",
     "pageOf": "Trang: {{page}} trên {{total}}",
-    "pageBreak": "ngắt trang",
     "terms": "Tất cả báo giá của chúng tôi đều áp dụng các điều kiện chung của chúng tôi. Các điều kiện này được đính kèm theo tài liệu này.",
     "sampleBrand": "Bouw 1 - Mẫu nhận diện Open Calc Studio",
     "generatedBy": "Được tạo bởi Open Calc Studio v{{version}}",
     "phone": "ĐT",
     "email": "email",
     "fax": "fax"
-  },
-  "actions": {
-    "print": "In",
-    "close": "Đóng"
   },
   "offerte": {
     "title": "Báo giá {{number}}",

@@ -44,14 +44,10 @@
     "description": "Сохранение в формате IFC (IfcCostSchedule/IfcCostItem). Создано на Tauri, React и TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Инструменты с открытым исходным кодом для строительной отрасли.",
-    "website": "Сайт",
-    "github": "GitHub",
     "copyright": "Лицензия MIT"
   },
   "importPanel": {
     "title": "Импорт",
-    "fromFile": "Из файла (.ifcx)",
-    "fromFileDesc": "Открыть ранее сохранённую смету.",
     "fromTemplate": "Из файла IFC",
     "fromTemplateDesc": "Импорт сметы из файла IFC с IfcCostSchedule или графика из Open Planner Studio.",
     "cufDesc": "Расчётный файл CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Изменён"
   },
   "recentFiles": "Недавние файлы",
-  "noRecentFiles": "Нет недавних файлов",
-  "openRecent": "Недавно открытые",
   "exportPanel": {
     "title": "Экспорт",
-    "asPdf": "В PDF",
-    "asPdfDesc": "Экспортировать смету в документ PDF.",
-    "asImage": "В CSV",
     "asImageDesc": "Экспортировать смету как ведомость цен в формате Excel.",
     "asHtml": "В IFC",
     "asHtmlDesc": "Экспорт в формат IFC (IfcCostSchedule).",

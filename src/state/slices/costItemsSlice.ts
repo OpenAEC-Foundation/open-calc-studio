@@ -367,6 +367,66 @@ export function patchedItems(
   ), null, historyUser, historyNow, (item) => postHasReferences(item) && !edited.has(item.id));
 }
 
+/**
+ * De rijen met deze meetregels op een post, doorgerekend; `null` als de rij geen post is.
+ * Zonder store, zodat de rekendienst dezelfde regels volgt (#273).
+ */
+export function itemsWithMeasurementLines(
+  s: { items: CostItem[]; schedule: CostSchedule }, id: string, lines: MeasurementLine[] | null, columns?: MeasurementColumn[],
+): CostItem[] | null {
+  const post = s.items.find((i) => i.id === id);
+  if (!post || (post.rowType !== 'begrotingspost' && post.rowType !== 'bewakingspost')) return null;
+  // Vakken met een verwijzing (#45) meteen doorrekenen, zodat de hoeveelheid,
+  // de historie en de middelen de goede waarde krijgen.
+  const decimals = measurementDecimalsOf(s.schedule);
+  // Nieuwe eigen kolommen eerst op de post: verwijzingen ernaar rekenen dan mee.
+  const withColumns = (item: CostItem): CostItem => {
+    if (columns === undefined) return item;
+    if (columns.length > 0) return { ...item, measurementColumns: columns };
+    const { measurementColumns: _gone, ...rest } = item;
+    return rest;
+  };
+  const itemsForRefs = columns === undefined ? s.items : s.items.map((i) => (i.id === id ? withColumns(i) : i));
+  if (lines?.length) lines = resolveLinesForPost(itemsForRefs, id, lines, decimals);
+  if (!lines || lines.length === 0) {
+    return s.items.map((item) => {
+      if (item.id !== id) return item;
+      const { measurementLines: _dropped, measurementColumns: _columns, ...rest } = item;
+      return rest;
+    });
+  }
+  const newLines = lines;
+  const historyUser = getCachedOsUsername();
+  const historyNow = Date.now();
+  const oldQty = post.quantity;
+  const newQty = measurementSum(newLines, decimals);
+  const changed = !sameQuantity(oldQty, newQty);
+  // Middelen volgen alleen een echt aantal: vanaf leeg of 0 zou elk middel
+  // met aantal 0 of leeg (bv. een 0%-regel uit BC3) ineens meetellen.
+  // Een post met vaste verhoudingen (#233): die regels zet de herberekening, de andere staan vast.
+  // Alleen de eigen prijs met indirecte kosten volgt ook dan (followItemQuantity).
+  const scaleResources = changed && oldQty != null && oldQty !== 0 && !perUnitPostIds(s.items).has(id);
+  return withReferenceHistory(s.items, recalculateItems(
+    followItemQuantity(s.items, s.items.map((item): CostItem => {
+      if (item.id === id) {
+        const updated: CostItem = { ...withColumns(item), measurementLines: newLines, quantity: newQty, excelLink: null, quantityLink: null, quantityOrigin: undefined };
+        if (changed) updated.history = appendHistory(item, 'quantity', item.quantity, newQty, historyUser, historyNow);
+        return updated;
+      }
+      // Middelen die het aantal van de post volgden, volgen het nieuwe.
+      // Dat is dezelfde afspraak als bij de BC3-export: een regel met het
+      // aantal van de post geldt per eenheid van de post (rendement).
+      if (scaleResources && item.parentId === id && item.rowType === 'regel' && sameQuantity(item.quantity, oldQty)) {
+        return { ...item, quantity: newQty };
+      }
+      return item;
+    }), new Set([id])),
+    effectiveTarieven(s.schedule),
+    s.schedule?.priceRounding,
+    s.schedule?.measurementDecimals,
+  ), id, historyUser, historyNow);
+}
+
 // De rijenlijst wordt per wijziging tientallen keren gevraagd (lint, paneel,
 // statusbalk, toetsen). Eén keer opbouwen per items-lijst; die verandert nooit
 // ter plekke. Wie de lijst krijgt, mag hem niet wijzigen.
@@ -690,64 +750,9 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
   },
 
   setMeasurementLines: (id, lines, columns) => {
-    const state = get() as any;
-    const post = state.items.find((i: CostItem) => i.id === id) as CostItem | undefined;
-    if (!post || (post.rowType !== 'begrotingspost' && post.rowType !== 'bewakingspost')) return;
-    // Vakken met een verwijzing (#45) meteen doorrekenen, zodat de hoeveelheid,
-    // de historie en de middelen de goede waarde krijgen.
-    const decimals = measurementDecimalsOf(state.schedule);
-    // Nieuwe eigen kolommen eerst op de post: verwijzingen ernaar rekenen dan mee.
-    const withColumns = (item: CostItem): CostItem => {
-      if (columns === undefined) return item;
-      if (columns.length > 0) return { ...item, measurementColumns: columns };
-      const { measurementColumns: _gone, ...rest } = item;
-      return rest;
-    };
-    const itemsForRefs = columns === undefined ? state.items : state.items.map((i: CostItem) => (i.id === id ? withColumns(i) : i));
-    if (lines?.length) lines = resolveLinesForPost(itemsForRefs, id, lines, decimals);
-    const historyUser = getCachedOsUsername();
-    const historyNow = Date.now();
-    if (!lines || lines.length === 0) {
-      set((s: any) => ({
-        items: s.items.map((item: CostItem) => {
-          if (item.id !== id) return item;
-          const { measurementLines: _dropped, measurementColumns: _columns, ...rest } = item;
-          return rest;
-        }),
-      }));
-      markModified();
-      return;
-    }
-    const oldQty = post.quantity;
-    const newQty = measurementSum(lines, decimals);
-    const changed = !sameQuantity(oldQty, newQty);
-    // Middelen volgen alleen een echt aantal: vanaf leeg of 0 zou elk middel
-    // met aantal 0 of leeg (bv. een 0%-regel uit BC3) ineens meetellen.
-    // Een post met vaste verhoudingen (#233): die regels zet de herberekening, de andere staan vast.
-    // Alleen de eigen prijs met indirecte kosten volgt ook dan (followItemQuantity).
-    const scaleResources = changed && oldQty != null && oldQty !== 0 && !perUnitPostIds(state.items).has(id);
-    const edited = new Set([id]);
-    set((s: any) => ({
-      items: withReferenceHistory(s.items, recalculateItems(
-        followItemQuantity(s.items, s.items.map((item: any) => {
-          if (item.id === id) {
-            const updated = { ...withColumns(item), measurementLines: lines, quantity: newQty, excelLink: null, quantityLink: null, quantityOrigin: undefined };
-            if (changed) updated.history = appendHistory(item, 'quantity', item.quantity, newQty, historyUser, historyNow);
-            return updated;
-          }
-          // Middelen die het aantal van de post volgden, volgen het nieuwe.
-          // Dat is dezelfde afspraak als bij de BC3-export: een regel met het
-          // aantal van de post geldt per eenheid van de post (rendement).
-          if (scaleResources && item.parentId === id && item.rowType === 'regel' && sameQuantity(item.quantity, oldQty)) {
-            return { ...item, quantity: newQty };
-          }
-          return item;
-        }), edited),
-        effectiveTarieven(s.schedule),
-        s.schedule?.priceRounding,
-        s.schedule?.measurementDecimals,
-      ), id, historyUser, historyNow),
-    }));
+    const items = itemsWithMeasurementLines(get() as any, id, lines, columns);
+    if (!items) return;
+    set({ items });
     markModified();
   },
 

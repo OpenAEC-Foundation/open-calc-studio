@@ -17,7 +17,6 @@ import { isBuiltInCatalogueId } from './priceLibraries';
 import { getOwnLibrary, ownLibraryItems, type OwnLibrary, type OwnLibraryInfo, type OwnLibraryJson, type OwnLibraryOrigin } from './ownLibraries';
 
 export const OWN_LIBRARY_FILE_TYPES = '.json,.csv,.tsv,.txt,.xlsx,.xls,.xml,.bmecat,.zsx,.bc3';
-export const OWN_LIBRARY_EXTENSIONS = ['json', 'csv', 'tsv', 'txt', 'xlsx', 'xls', 'xml', 'bmecat', 'zsx', 'bc3'];
 
 export interface PrepareOptions {
   /**

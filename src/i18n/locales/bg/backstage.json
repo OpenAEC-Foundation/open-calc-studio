@@ -44,14 +44,10 @@
     "description": "Запис във формат IFC (IfcCostSchedule/IfcCostItem). Създаден с Tauri, React и TypeScript.",
     "companyName": "OpenAEC Foundation",
     "companyDescription": "Инструменти с отворен код за строителния бранш.",
-    "website": "Уебсайт",
-    "github": "GitHub",
     "copyright": "Лиценз MIT"
   },
   "importPanel": {
     "title": "Импорт",
-    "fromFile": "От файл (.ifcx)",
-    "fromFileDesc": "Отваря по-рано записана сметка.",
     "fromTemplate": "От IFC файл",
     "fromTemplateDesc": "Импорт на сметка от IFC файл с IfcCostSchedule или на график от Open Planner Studio.",
     "cufDesc": "Калкулационен файл CUF 4.003 (.cuf/.xml)",
@@ -93,13 +89,8 @@
     "modified": "Променен"
   },
   "recentFiles": "Скорошни файлове",
-  "noRecentFiles": "Няма скорошни файлове",
-  "openRecent": "Наскоро отваряни",
   "exportPanel": {
     "title": "Експорт",
-    "asPdf": "Като PDF",
-    "asPdfDesc": "Експортира сметката като PDF документ.",
-    "asImage": "Като CSV",
     "asImageDesc": "Експортира сметката като ценова ведомост в Excel.",
     "asHtml": "Като IFC",
     "asHtmlDesc": "Експорт във формат IFC (IfcCostSchedule).",

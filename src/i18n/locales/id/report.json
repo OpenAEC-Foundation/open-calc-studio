@@ -197,17 +197,12 @@
   "footer": {
     "page": "Halaman {{page}} / {{total}}",
     "pageOf": "Halaman: {{page}} dari {{total}}",
-    "pageBreak": "pemisah halaman",
     "terms": "Syarat dan ketentuan umum kami berlaku untuk semua penawaran kami. Syarat dan ketentuan ini dilampirkan pada dokumen ini.",
     "sampleBrand": "Bouw 1 - contoh identitas visual Open Calc Studio",
     "generatedBy": "Dibuat dengan Open Calc Studio v{{version}}",
     "phone": "telp.",
     "email": "email",
     "fax": "faks"
-  },
-  "actions": {
-    "print": "Cetak",
-    "close": "Tutup"
   },
   "offerte": {
     "title": "Penawaran {{number}}",

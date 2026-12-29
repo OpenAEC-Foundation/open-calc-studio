@@ -197,17 +197,12 @@
   "footer": {
     "page": "Ukurasa {{page}} / {{total}}",
     "pageOf": "Ukurasa: {{page}} kati ya {{total}}",
-    "pageBreak": "kigawanyo cha ukurasa",
     "terms": "Masharti yetu ya jumla yanatumika kwa nukuu zetu zote za bei. Masharti haya yameambatishwa na hati hii.",
     "sampleBrand": "Bouw 1 - mtindo wa mfano wa Open Calc Studio",
     "generatedBy": "Imetengenezwa na Open Calc Studio v{{version}}",
     "phone": "simu",
     "email": "barua pepe",
     "fax": "faksi"
-  },
-  "actions": {
-    "print": "Chapisha",
-    "close": "Funga"
   },
   "offerte": {
     "title": "Nukuu ya bei {{number}}",
