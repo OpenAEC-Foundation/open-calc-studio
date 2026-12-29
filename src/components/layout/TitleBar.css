@@ -72,6 +72,10 @@
   pointer-events: none;
 }
 
+/* Smal venster: de titel krijgt de ruimte tussen de knoppen, zodat hij er niet onder schuift. */
+@media (max-width: 1200px) {
+  .titlebar-title { position: static; flex: 1 1 0; min-width: 0; padding: 0 12px; transform: none; text-align: center; }
+}
 .titlebar-version {
   opacity: 0.5;
   font-size: 10px;

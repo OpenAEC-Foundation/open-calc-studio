@@ -14,6 +14,10 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
   sleutel staat in de wachtwoordkluis van je computer, niet in de begroting.
   **Prompt & Begroot** zegt vooraf waar je begroting heen gaat, en noemt prijzen
   in een voorstel die van het model komen apart.
+- **Melding van een nieuwe versie** (#331): staat er een nieuwere versie klaar, dan
+  zie je dat rechtsboven in de titelbalk en één keer in een venster. **Download** opent
+  de downloadpagina. Calc installeert zelf niets. Niet in de webversie en niet bij Snap
+  of Flatpak, want die werken vanzelf bij.
 - **Een rekenblad verwijderen** (#271): het rechtermuisknopmenu op de tab van een
   blad gaat naar boven open. **Verwijderen** viel onder de rand van het venster.
   De vraag vooraf noemt de regels die hun hoeveelheid uit het blad halen; die
@@ -161,12 +165,20 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 - **Opslag toevoegen kan altijd** (#330): ook in een begroting zonder
   opslagregels, zoals na sommige imports, staat nu **+ Opslag toevoegen**. De
   regels voor btw en afronding komen er dan meteen bij.
+- **Bij welke optieset hoort een optie** (#325): de lijstjes bij **Variant:** en
+  **Toewijzen aan variant** tonen "Optieset 6 › Optie A". Een nieuwe optieset
+  krijgt ook na verwijderen geen naam die al bestaat.
 - **Afdrukken:** tekens als `<` en `"` in Nr., Verrekenbaar en Tariefgroep komen als
   gewone tekst op papier.
 - **Desktop:** de app start zonder script van de website.
 - **Uitvoering:** tussen de totaalregels onder de tabel schemeren de posten niet meer door.
 - **Keuzelijsten:** het pijltje loopt niet meer door de gekozen tekst, zoals bij de termijn boven de
   Termijnstaat.
+- **Rustiger lint:** wat aan staat, heeft een dunne lijn en een zwaarder woord
+  in plaats van een oranje vlak. Past het lint niet in het venster, dan worden
+  grote knoppen klein en komen ze onder elkaar, in dezelfde volgorde. De
+  hover-tekst noemt nu ook de sneltoets, en een knop met een lijst heeft een
+  pijltje.
 
 ## 2026.52.1
 

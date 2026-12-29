@@ -655,7 +655,7 @@ Click **Variants** again to turn them off.
 
 ### Choose a variant
 
-At the bottom of the window, in the status bar, choose a variant next to **Variant:**. Choose **(all)** to see every row again.
+At the bottom of the window, in the status bar, choose a variant next to **Variant:**. A sub-variant shows where it belongs in front of its name, for example **Option set 1 › Option A**. Choose **(all)** to see every row again.
 
 ### What follows the chosen variant
 
