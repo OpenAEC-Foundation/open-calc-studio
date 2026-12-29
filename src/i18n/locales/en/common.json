@@ -991,7 +991,6 @@
       "selectAll": "Select all changes",
       "priceQuantity": "Price is per (number)",
       "listType": "What is in this list?",
-      "listCurrency": "Currency of the prices",
       "ownBadPrices": "Imported without a price, because the price in the file is not a usable number ({{count}}): {{codes}}",
       "ownWithoutPrice": "Without a price: {{count}}.",
       "ownUnitsKept": "Units kept as written in the file; the price is per that unit: {{units}}.",

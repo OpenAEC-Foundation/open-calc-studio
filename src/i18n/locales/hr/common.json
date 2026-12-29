@@ -964,7 +964,6 @@
       "selectAll": "Odaberi sve promjene",
       "priceQuantity": "Cijena vrijedi za (broj)",
       "listType": "Što sadrži ovaj popis?",
-      "listCurrency": "Valuta cijena",
       "ownBadPrices": "Uvezeno bez cijene jer cijena u datoteci nije upotrebljiv broj ({{count}}): {{codes}}",
       "ownWithoutPrice": "Bez cijene: {{count}}.",
       "ownUnitsKept": "Jedinice zadržane kako su napisane u datoteci; cijena vrijedi za tu jedinicu: {{units}}.",

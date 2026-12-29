@@ -964,7 +964,6 @@
       "selectAll": "选择所有更改",
       "priceQuantity": "价格对应数量（数字）",
       "listType": "此清单包含什么？",
-      "listCurrency": "价格的货币",
       "ownBadPrices": "因文件中的价格不是可用的数字，已在无价格的情况下导入（{{count}}）：{{codes}}",
       "ownWithoutPrice": "无价格：{{count}}。",
       "ownUnitsKept": "单位按文件原样保留；价格按该单位计：{{units}}。",

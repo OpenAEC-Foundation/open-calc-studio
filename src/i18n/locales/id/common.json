@@ -964,7 +964,6 @@
       "selectAll": "Pilih semua perubahan",
       "priceQuantity": "Harga untuk (jumlah)",
       "listType": "Apa isi daftar ini?",
-      "listCurrency": "Mata uang harga",
       "ownBadPrices": "Diimpor tanpa harga, karena harga dalam berkas bukan angka yang dapat dipakai ({{count}}): {{codes}}",
       "ownWithoutPrice": "Tanpa harga: {{count}}.",
       "ownUnitsKept": "Satuan dipertahankan seperti dalam berkas; harga berlaku per satuan itu: {{units}}.",

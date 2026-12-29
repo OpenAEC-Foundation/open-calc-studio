@@ -117,12 +117,12 @@ describe('a code that is used twice', () => {
   });
 });
 
-it('asks for the type and the currency under the columns, material and the estimate currency first', async () => {
+it('asks for the type under the columns, material first, and takes the currency of the estimate', async () => {
   const table = { headers: ['Code', 'Omschrijving'], rows: [['A', 'kraan']], sourceName: 'lijst.csv' };
   let answer!: ReturnType<typeof askLibraryColumnMapping>;
   await act(async () => { answer = askLibraryColumnMapping(table); });
-  const [type, currency] = document.querySelectorAll<HTMLSelectElement>('.cmd-extra select');
-  expect([type.value, type.selectedOptions[0].textContent, currency.value]).toEqual(['materiaal', 'Material', 'EUR']);
+  const [type, ...others] = document.querySelectorAll<HTMLSelectElement>('.cmd-extra select');
+  expect([type.value, type.selectedOptions[0].textContent, others.length]).toEqual(['materiaal', 'Material', 0]);
   await act(async () => { type.value = 'materieel'; type.dispatchEvent(new Event('change', { bubbles: true })); });
   await act(async () => { document.querySelector<HTMLButtonElement>('.cmd-btn-primary')!.click(); });
   const choice = (await answer)!;

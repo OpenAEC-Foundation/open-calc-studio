@@ -964,7 +964,6 @@
       "selectAll": "Valitse kaikki muutokset",
       "priceQuantity": "Hinta koskee määrää (lukumäärä)",
       "listType": "Mitä tämä luettelo sisältää?",
-      "listCurrency": "Hintojen valuutta",
       "ownBadPrices": "Tuotu ilman hintaa, koska tiedoston hinta ei ole käyttökelpoinen luku ({{count}}): {{codes}}",
       "ownWithoutPrice": "Ilman hintaa: {{count}}.",
       "ownUnitsKept": "Yksiköt säilytetty tiedoston mukaisina; hinta on tätä yksikköä kohti: {{units}}.",

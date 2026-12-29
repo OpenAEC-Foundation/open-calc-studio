@@ -506,7 +506,7 @@ Next to an own library you can rename it, load a **New version…** of the same 
 1. In the price library window, click **Import library…** (after the first import this is the **+** button).
 2. Choose the file: Excel, CSV, JSON, BC3, a ZSX price list or a BMEcat catalogue.
 3. For a table, link the columns. A **Code** and a **Description** column are needed.
-4. Under the table, choose **What is in this list?**, for example material, and the **Currency of the prices**. The type is for articles whose type the file does not tell.
+4. Under the table, choose **What is in this list?**, for example material. The type is for articles whose type the file does not tell. If the file has no currency, the prices are in the currency of your estimate.
 
 Is a price for more than one, for example per 100? Link that column to **Price is per (number)**. Calc turns it into the price of one unit.
 

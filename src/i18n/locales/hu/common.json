@@ -964,7 +964,6 @@
       "selectAll": "Összes változás kijelölése",
       "priceQuantity": "Az ár ennyire vonatkozik (darabszám)",
       "listType": "Mit tartalmaz ez a lista?",
-      "listCurrency": "Az árak pénzneme",
       "ownBadPrices": "Ár nélkül importálva, mert a fájlban szereplő ár nem használható szám ({{count}}): {{codes}}",
       "ownWithoutPrice": "Ár nélkül: {{count}}.",
       "ownUnitsKept": "Az egységek a fájl szerint maradtak; az ár erre az egységre vonatkozik: {{units}}.",

@@ -964,7 +964,6 @@
       "selectAll": "Vælg alle ændringer",
       "priceQuantity": "Prisen gælder pr. (antal)",
       "listType": "Hvad indeholder denne liste?",
-      "listCurrency": "Prisernes valuta",
       "ownBadPrices": "Importeret uden pris, fordi prisen i filen ikke er et brugbart tal ({{count}}): {{codes}}",
       "ownWithoutPrice": "Uden pris: {{count}}.",
       "ownUnitsKept": "Enheder beholdt, som de står i filen; prisen gælder pr. denne enhed: {{units}}.",

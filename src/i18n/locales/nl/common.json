@@ -964,7 +964,6 @@
       "selectAll": "Alle wijzigingen selecteren",
       "priceQuantity": "Prijs geldt per (aantal)",
       "listType": "Wat staat er in deze lijst?",
-      "listCurrency": "Valuta van de prijzen",
       "ownBadPrices": "Zonder prijs geïmporteerd, omdat de prijs in het bestand geen bruikbaar getal is ({{count}}): {{codes}}",
       "ownWithoutPrice": "Zonder prijs: {{count}}.",
       "ownUnitsKept": "Eenheden overgenomen zoals ze in het bestand staan; de prijs geldt per die eenheid: {{units}}.",

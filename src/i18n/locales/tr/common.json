@@ -964,7 +964,6 @@
       "selectAll": "Tüm değişiklikleri seç",
       "priceQuantity": "Fiyat şu miktar için (sayı)",
       "listType": "Bu listede ne var?",
-      "listCurrency": "Fiyatların para birimi",
       "ownBadPrices": "Dosyadaki fiyat kullanılabilir bir sayı olmadığı için fiyatsız içe aktarıldı ({{count}}): {{codes}}",
       "ownWithoutPrice": "Fiyatsız: {{count}}.",
       "ownUnitsKept": "Birimler dosyada yazıldığı gibi korundu; fiyat bu birim içindir: {{units}}.",

@@ -964,7 +964,6 @@
       "selectAll": "Seleziona tutte le modifiche",
       "priceQuantity": "Prezzo per (quantità)",
       "listType": "Che cosa contiene questo listino?",
-      "listCurrency": "Valuta dei prezzi",
       "ownBadPrices": "Importati senza prezzo, perché il prezzo nel file non è un numero utilizzabile ({{count}}): {{codes}}",
       "ownWithoutPrice": "Senza prezzo: {{count}}.",
       "ownUnitsKept": "Unità mantenute come nel file; il prezzo è per tale unità: {{units}}.",
