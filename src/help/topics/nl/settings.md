@@ -2,7 +2,7 @@
 title: Voorkeuren en projectinstellingen
 section: workspace
 order: 20
-keywords: instellingen, opties, bedrijf, bedrijfsgegevens, adres, postcode, taal, nederlands, engels, thema, donkere modus, kleuren, getalnotatie, komma, punt, land, valuta, munteenheid, btw, belasting, decimalen
+keywords: instellingen, opties, bedrijf, bedrijfsgegevens, adres, postcode, taal, nederlands, engels, thema, donkere modus, kleuren, getalnotatie, komma, punt, land, valuta, munteenheid, btw, belasting, decimalen, ai-model, api-sleutel
 ---
 
 Deze pagina is voor als je de taal, de kleuren of de getalnotatie wilt veranderen, of het land, de valuta en de btw van een begroting wilt instellen.
@@ -22,12 +22,16 @@ Open **Voorkeuren** onderaan de navigatie links, via **Bestand › Voorkeuren**,
 **Uiterlijk**
 
 - **Thema**: **Systeem** volgt de licht- of donkerinstelling van je computer. Je kunt ook kiezen voor **Licht**, **Donker**, **Blueprint**, **Hoog contrast donker** of **Hoog contrast licht**.
-- **Chatknop rechtsonder tonen**: zet dit uit als je de assistent niet gebruikt. Hij blijft bereikbaar via **Prompt & Begroot** (zie [De calculatieassistent](help:assistant)).
+- **Chatknop rechtsonder tonen**: een knop die de assistent over je werk heen opent. Je ziet deze keuze alleen als **Prompt & Begroot** aan staat onder **Bestand › Extensies** (zie [De calculatieassistent](help:assistant)).
 
 **Bedrijf**
 
 - Je eigen bedrijf: naam, adres, postcode, plaats, telefoon en e-mail. Elke nieuwe begroting start met deze gegevens. Rapporten en uitwisselbestanden, zoals een GAEB-aanbieding, gebruiken ze.
 - **Wijzigingen in Projectgegevens onthouden voor nieuwe begrotingen** (staat standaard aan): pas je je bedrijf aan in een begroting, dan wordt dat ook het bedrijf hier. Zet het uit als je soms een begroting maakt voor een ander bedrijf.
+
+**AI-model** (alleen als **Prompt & Begroot** aan staat)
+
+- Koppel Claude, OpenAI of een lokaal model aan de assistent, in het bureaubladprogramma (zie [De calculatieassistent](help:assistant)).
 
 **Over** toont het versienummer; handig als je een probleem meldt.
 
@@ -39,7 +43,7 @@ Alles groter of kleiner maken doe je met de zoom in de statusbalk; zie [Je weg v
 2. Klik op **Projectgegevens**.
 3. Kies het **Land** onder **Project**.
 
-Het land bepaalt de prijsbibliotheek, de valuta en de btw van deze begroting. Elk daarvan kun je daarna nog los aanpassen. Is er voor het land geen landelijk btw-tarief bekend, dan blijven de btw-regels zoals ze zijn.
+Het land bepaalt de prijsbibliotheek, de valuta, de btw en de opslagregels van deze begroting. Elk daarvan kun je daarna nog los aanpassen. Heb je zelf iets aan de opslagen gewijzigd, dan blijven ze staan als je een ander land kiest. Met `Ctrl+Z` maak je de keuze in één keer ongedaan. Is er voor het land geen landelijk btw-tarief bekend, zoals in de Verenigde Staten, dan staan de btw-regels op 0% en vul je het percentage zelf in.
 
 **Valuta** verandert alleen hoe bedragen worden getoond: bedragen worden niet omgerekend.
 

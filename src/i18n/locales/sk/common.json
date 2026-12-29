@@ -455,11 +455,12 @@
     "currencyShowAll": "Zobraziť všetky meny",
     "currencyExchangeWarning": "Tento rozpočet bol importovaný z {{format}} v mene {{currency}}. S inou menou ho už nemožno exportovať späť do tohto súboru.",
     "country": "Krajina",
+    "countryMarkupsHelp": "Prirážky, ktoré ste nezmenili, sa tiež riadia krajinou.",
     "countryHelp": "Určuje cenovú knižnicu, menu a {{taxName, tax:DPH}} tohto rozpočtu. Každú z nich možno neskôr ešte zmeniť samostatne.",
     "countryNone": "Nenastavené",
     "countrySearch": "Napíšte krajinu",
     "countryNoMatch": "Nenašla sa žiadna krajina",
-    "countryNoTax": "Pre krajinu {{country}} nie je známa žiadna národná sadzba {{taxName, tax:DPH}}: riadky {{taxName, tax:DPH}} zostávajú bez zmeny. Cenová knižnica a mena sa však riadia krajinou.",
+    "countryNoTax": "Pre krajinu {{country}} nie je známa žiadna národná sadzba {{taxName, tax:DPH}}. Percento zadajte sami.",
     "yourCompany": "Vaša firma",
     "companyStreet": "Adresa",
     "companyPostalCode": "PSČ",
@@ -999,6 +1000,9 @@
       "vatBasis": "Základ {{taxName, tax:DPH}}"
     },
     "import": {
+      "tailMarkups": "Tento súbor neobsahuje prirážky. Boli pridané s 0 %.",
+      "tailTax": "{{taxName, tax:DPH}}: pridané {{rate}} %. Nastavte 0, ak ju ceny už obsahujú.",
+      "tailTaxUnknown": "{{taxName, tax:DPH}}: 0 %. Pre túto krajinu nie je známa základná sadzba.",
       "gaebBase": "Najprv otvorte zodpovedajúci výkaz výmer GAEB X83.",
       "gaebHelp": "Import nemeckého výkazu výmer; ceny X84 vyžadujú zodpovedajúci súbor X83.",
       "xmlHelp": "Talianske a české rozpočty so zachovaním zdrojového súboru na export.",
@@ -1098,6 +1102,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Réžia na subdodávky:",
+      "siteCosts": "Réžia stavby:",
       "generalOverhead": "Všeobecná réžia:",
       "guarantees": "Záruky:",
       "preparation": "Príprava výroby a riadenie projektu",
@@ -1295,6 +1300,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Asistent vedľa rozpočtu: odpovedá na otázky a navrhuje riadky, ktoré najprv skontrolujete. V počítačovej aplikácii môžete pripojiť vlastný model AI.",
       "builtin-bc3-importer": "Import španielskych rozpočtov a cenníkov FIEBDC-3 (.bc3): kapitoly, položky s výmerami a skladby mzdy, strojov a materiálu.",
       "builtin-onlv-importer": "Import rakúskych výkazov výmer ÖNORM A 2063 (.onlv) vrátane skupín, položiek, množstiev a cien mzdy/ostatných, ako aj katalógov štandardných textov (.onlb).",
       "builtin-bascalc-importer": "Import rozpočtov zo súborov Excel BasCalc/BasData (.xls, .xlsx) vrátane priamych nákladov, prirážok a údajov o firme.",
@@ -1355,6 +1361,7 @@
       "unit": "Merná jednotka"
     },
     "extensionNames": {
+      "builtin-assistant": "Zadanie a rozpočet",
       "builtin-inschrijfstaat-importer": "Importér ponukových rozpočtov RAW"
     },
     "shell": {

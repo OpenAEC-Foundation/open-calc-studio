@@ -3,7 +3,7 @@ import { useAppStore } from '@/state/appStore';
 import { deserializeProject, serializeProject } from './fileService';
 import { mergeResourceLibraries } from './documentSnapshot';
 import { getSiteHost, hostRecentPath, type HostVersion } from './siteHost';
-import { openImportResult, openProjectJson } from './openProject';
+import { openImportResult, openProjectJson, prepareImport } from './openProject';
 import { spreadsheetsData } from './documentSnapshot';
 import { fileContentFor, withIfcxSource } from '@/services/ifcx/ifcxFile';
 
@@ -31,7 +31,7 @@ export async function openHostedFile(id: string, version?: HostVersion): Promise
     } else {
       const bytes = file.bytes instanceof Uint8Array ? file.bytes : new Uint8Array(file.bytes);
       const { importBudget } = await import('@/lib/importers');
-      const result = await importBudget(bytes.slice().buffer, file.name);
+      const result = prepareImport(await importBudget(bytes.slice().buffer, file.name));
       openImportResult(result, baseName);
       showImportWarnings(result, file.name);
     }

@@ -453,11 +453,12 @@
     "currencyShowAll": "Vis alle valutaer",
     "currencyExchangeWarning": "Dette overslag er importeret fra {{format}} i {{currency}}. Med en anden valuta kan det ikke længere eksporteres tilbage til den fil.",
     "country": "Land",
+    "countryMarkupsHelp": "Tillæg, du ikke har ændret, følger også landet.",
     "countryHelp": "Bestemmer prisbiblioteket, valutaen og {{taxName, tax:moms}}en for dette overslag. Du kan stadig ændre hver af dem bagefter.",
     "countryNone": "Ikke angivet",
     "countrySearch": "Skriv et land",
     "countryNoMatch": "Intet land fundet",
-    "countryNoTax": "Ingen kendt national {{taxName, tax:moms}}sats for {{country}}: {{taxName, tax:moms}}rækkerne forbliver uændrede. Prisbiblioteket og valutaen følger dog landet.",
+    "countryNoTax": "Ingen kendt national {{taxName, tax:moms}}sats for {{country}}. Angiv selv procentsatsen.",
     "yourCompany": "Din virksomhed",
     "companyStreet": "Adresse",
     "companyPostalCode": "Postnummer",
@@ -997,6 +998,9 @@
       "vatBasis": "{{taxName, tax:Moms}}grundlag"
     },
     "import": {
+      "tailMarkups": "Filen har ingen tillæg. De er tilføjet med 0 %.",
+      "tailTax": "{{taxName, tax:moms}}: {{rate}} % tilføjet. Sæt den til 0, hvis den allerede er med i priserne.",
+      "tailTaxUnknown": "{{taxName, tax:moms}}: 0 %. Der kendes ingen standardsats for dette land.",
       "gaebBase": "Åbn først den tilhørende GAEB X83-tilbudsliste.",
       "gaebHelp": "Importér en tysk tilbudsliste; X84-priser kræver den tilhørende X83-fil.",
       "xmlHelp": "Italienske og tjekkiske budgetter; kildefilen bevares til eksport.",
@@ -1096,6 +1100,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Administrationsomkostninger af underentreprise:",
+      "siteCosts": "Byggepladsomkostninger:",
       "generalOverhead": "Generelle administrationsomkostninger:",
       "guarantees": "Garantier:",
       "preparation": "Arbejdsforberedelse & projektledelse",
@@ -1291,6 +1296,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "En assistent ved siden af kalkulationen: svarer på spørgsmål og foreslår linjer, som du først kontrollerer. I skrivebordsprogrammet kan du tilslutte din egen AI-model.",
       "builtin-bc3-importer": "Importér spanske FIEBDC-3-budgetter og prisbøger (.bc3): kapitler, poster med opmålinger samt sammensætninger af arbejdsløn, materiel og materialer.",
       "builtin-onlv-importer": "Importér østrigske ÖNORM A 2063-tilbudslister (.onlv), inkl. grupper, poster, mængder og løn-/øvrige priser, samt standardtekstkataloger (.onlb).",
       "builtin-bascalc-importer": "Importér budgetter fra BasCalc/BasData Excel-filer (.xls, .xlsx), inkl. direkte omkostninger, tillæg og virksomhedsoplysninger.",
@@ -1351,6 +1357,7 @@
       "unit": "Enhed"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt & Budget",
       "builtin-inschrijfstaat-importer": "Import af RAW-tilbudslister"
     },
     "shell": {

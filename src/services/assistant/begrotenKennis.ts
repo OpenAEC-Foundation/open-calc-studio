@@ -39,8 +39,8 @@ leveringsregel (bedrag, onderaanneming/overig) plus een aparte montage-regel
 in uren; één rond bedrag mag alleen als échte stelpost en heet dan ook zo.
 
 Vuistregels:
-- Geen ronde fantasie-bedragen (${cur} 10.000 → ${cur} 9.875), behalve letterlijke
-  offertebedragen of stelposten.
+- Verzin geen bedragen. Een prijs komt van de gebruiker, uit een offerte of van een
+  vergelijkbare regel in het document; anders blijft hij leeg en zeg je dat erbij.
 - Hoeveelheden herleidbaar opbouwen (2 × 37 m × 3 m à 40% = 88,8 m²) en die
   herleiding in de omschrijving of toelichting benoemen.
 - Eenheidsprijzen baseren op vergelijkbare regels die al in het document

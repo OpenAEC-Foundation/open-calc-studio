@@ -453,11 +453,12 @@
     "currencyShowAll": "Tunjukkan semua mata wang",
     "currencyExchangeWarning": "Anggaran ini diimport daripada {{format}} dalam {{currency}}. Dengan mata wang lain, ia tidak lagi boleh dieksport semula ke fail itu.",
     "country": "Negara",
+    "countryMarkupsHelp": "Tokokan yang belum anda ubah juga mengikut negara.",
     "countryHelp": "Menetapkan pustaka harga, mata wang dan {{taxName, tax:SST}} anggaran ini. Anda masih boleh menukar setiap satunya kemudian.",
     "countryNone": "Tidak ditetapkan",
     "countrySearch": "Taip nama negara",
     "countryNoMatch": "Tiada negara ditemui",
-    "countryNoTax": "Tiada kadar {{taxName, tax:SST}} kebangsaan yang diketahui untuk {{country}}: baris {{taxName, tax:SST}} kekal seperti sedia ada. Pustaka harga dan mata wang tetap mengikut negara.",
+    "countryNoTax": "Tiada kadar {{taxName, tax:SST}} kebangsaan yang diketahui untuk {{country}}. Masukkan sendiri peratusannya.",
     "yourCompany": "Syarikat anda",
     "companyStreet": "Alamat",
     "companyPostalCode": "Poskod",
@@ -997,6 +998,9 @@
       "vatBasis": "Asas {{taxName, tax:SST}}"
     },
     "import": {
+      "tailMarkups": "Fail ini tiada tokokan. Ia ditambah pada 0 %.",
+      "tailTax": "{{taxName, tax:SST}}: {{rate}} % ditambah. Tetapkan kepada 0 jika harga sudah merangkuminya.",
+      "tailTaxUnknown": "{{taxName, tax:SST}}: 0 %. Tiada kadar standard diketahui untuk negara ini.",
       "gaebBase": "Buka senarai kuantiti GAEB X83 yang sepadan terlebih dahulu.",
       "gaebHelp": "Import senarai kuantiti Jerman; harga X84 memerlukan fail X83 yang sepadan.",
       "xmlHelp": "Anggaran Itali dan Czech, dengan fail sumber dikekalkan untuk eksport.",
@@ -1096,6 +1100,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Overhed atas subkontrak:",
+      "siteCosts": "Kos tapak:",
       "generalOverhead": "Overhed am:",
       "guarantees": "Jaminan:",
       "preparation": "Penyediaan kerja & pengurusan projek",
@@ -1291,6 +1296,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Pembantu di sebelah anggaran anda: menjawab soalan dan mencadangkan baris yang anda semak dahulu. Dalam aplikasi desktop anda boleh menyambungkan model AI sendiri.",
       "builtin-bc3-importer": "Import anggaran dan buku harga FIEBDC-3 Sepanyol (.bc3): bab, butiran dengan ukuran serta komposisi buruh, peralatan dan bahan.",
       "builtin-onlv-importer": "Import senarai kuantiti ÖNORM A 2063 Austria (.onlv), termasuk kumpulan, butiran, kuantiti dan harga buruh/lain-lain, serta katalog teks standard (.onlb).",
       "builtin-bascalc-importer": "Import anggaran daripada fail Excel BasCalc/BasData (.xls, .xlsx), termasuk kos langsung, kos tambahan dan maklumat syarikat.",
@@ -1351,6 +1357,7 @@
       "unit": "Unit"
     },
     "extensionNames": {
+      "builtin-assistant": "Arahan & Anggaran",
       "builtin-inschrijfstaat-importer": "Pengimport senarai tender RAW"
     },
     "shell": {

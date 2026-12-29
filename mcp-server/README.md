@@ -62,6 +62,9 @@ Or via Claude Desktop / claude code config:
 - `open_budget`: native `.ifcCalc`/`.ocs`/`.ifcx`/`.json`, IBIS `.xtb`,
   WpCalc `.calc`/`.mdb`, FIEBDC `.bc3`, CUF `.cuf`, RAW `.rsx`, ÖNORM
   `.onlv`/`.onlb`, and GAEB DA XML `.x81`/`.x82`/`.x83`/`.x86`/`.x87`.
+  A file without markups, tax or rounding gets those rows, markups at 0 %, and a
+  warning says so. `grandTotal` includes tax: set the tax row to 0 if
+  the prices already include it.
 - `apply_gaeb_x84`: apply prices from an X84 offer to matching positions in
   an open X83 budget; unmatched or ambiguous positions fail without edits.
 - `export_gaeb_x84`: write a priced X84 bid on the X83 the open budget was

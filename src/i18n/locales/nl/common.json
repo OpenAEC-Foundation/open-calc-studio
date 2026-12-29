@@ -487,11 +487,12 @@
     "currencyShowAll": "Alle valuta's tonen",
     "currencyExchangeWarning": "Deze begroting is geïmporteerd uit {{format}} in {{currency}}. Met een andere valuta kan hij niet meer terug-geëxporteerd worden naar dat bestand.",
     "country": "Land",
+    "countryMarkupsHelp": "Opslagen die je niet hebt gewijzigd, gaan ook mee met het land.",
     "countryHelp": "Bepaalt de prijsbibliotheek, valuta en {{taxName, tax:btw}} van deze begroting. Elk daarvan kun je daarna nog zelf aanpassen.",
     "countryNone": "Niet ingesteld",
     "countrySearch": "Typ een land",
     "countryNoMatch": "Geen land gevonden",
-    "countryNoTax": "Voor {{country}} is geen landelijk {{taxName, tax:btw}}-tarief bekend: de {{taxName, tax:btw}}-regels blijven zoals ze zijn. Prijsbibliotheek en valuta volgen het land wel.",
+    "countryNoTax": "Voor {{country}} is geen landelijk {{taxName, tax:btw}}-tarief bekend. Vul het percentage zelf in.",
     "yourCompany": "Jouw bedrijf",
     "companyStreet": "Adres",
     "companyPostalCode": "Postcode",
@@ -997,6 +998,9 @@
       "vatBasis": "{{taxName, tax:Btw}}-basis"
     },
     "import": {
+      "tailMarkups": "In dit bestand staan geen opslagen. Ze zijn toegevoegd op 0 %.",
+      "tailTax": "{{taxName, tax:Btw}}: {{rate}} % toegevoegd. Zet dit op 0 als het al in de prijzen zit.",
+      "tailTaxUnknown": "{{taxName, tax:Btw}}: 0 %. Voor dit land is geen standaardtarief bekend.",
       "gaebBase": "Open eerst het bijbehorende GAEB X83-bestek.",
       "gaebHelp": "Duits bestek importeren; X84-prijzen vereisen het bijbehorende X83-bestek.",
       "xmlHelp": "Italiaanse en Tsjechische begrotingen met bronbestand voor terugexport.",
@@ -1096,6 +1100,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Algemene kosten over onderaanneming:",
+      "siteCosts": "Bouwplaatskosten:",
       "generalOverhead": "Algemene bedrijfskosten:",
       "guarantees": "Garanties:",
       "preparation": "Werkvoorbereiding & projectmanagement",
@@ -1291,6 +1296,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Een assistent naast je begroting. Hij beantwoordt vragen en stelt regels voor die je eerst controleert. In het bureaubladprogramma kun je een eigen AI-model koppelen.",
       "builtin-bc3-importer": "Importeer Spaanse FIEBDC-3-begrotingen en prijzenboeken (.bc3): hoofdstukken, partida’s met metingen en decomposities met arbeid/materieel/materiaal.",
       "builtin-onlv-importer": "Importeer Oostenrijkse ÖNORM A 2063-bestanden: Leistungsverzeichnisse (.onlv) met Leistungsgruppen, posities, hoeveelheden en Lohn/Sonstiges-prijzen, en Leistungsbücher (.onlb) als catalogus van standaardteksten.",
       "builtin-bascalc-importer": "Importeer begrotingen uit BasCalc/BasData Excel-bestanden (.xls, .xlsx). Ondersteunt kostprijsblad, staartkosten en bedrijfsgegevens.",
@@ -1351,6 +1357,7 @@
       "unit": "Eenheid"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt & Begroot",
       "builtin-inschrijfstaat-importer": "Inschrijfstaat Importer"
     },
     "shell": {

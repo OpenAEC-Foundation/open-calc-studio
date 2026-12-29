@@ -453,11 +453,12 @@
     "currencyShowAll": "Vis alle valutaer",
     "currencyExchangeWarning": "Dette overslaget er importert fra {{format}} i {{currency}}. Med en annen valuta kan det ikke lenger eksporteres tilbake til den filen.",
     "country": "Land",
+    "countryMarkupsHelp": "Påslag du ikke har endret, følger også landet.",
     "countryHelp": "Bestemmer prisbiblioteket, valutaen og {{taxName, tax:mva.}} for dette overslaget. Du kan fortsatt endre hver av dem etterpå.",
     "countryNone": "Ikke angitt",
     "countrySearch": "Skriv inn et land",
     "countryNoMatch": "Fant ikke noe land",
-    "countryNoTax": "Ingen kjent nasjonal {{taxName, tax:mva.}}-sats for {{country}}: {{taxName, tax:mva.}}-radene forblir uendret. Prisbiblioteket og valutaen følger likevel landet.",
+    "countryNoTax": "Ingen kjent nasjonal {{taxName, tax:mva.}}-sats for {{country}}. Fyll inn prosentsatsen selv.",
     "yourCompany": "Firmaet ditt",
     "companyStreet": "Adresse",
     "companyPostalCode": "Postnummer",
@@ -997,6 +998,9 @@
       "vatBasis": "{{taxName, tax:Mva}}-grunnlag"
     },
     "import": {
+      "tailMarkups": "Filen har ingen påslag. De er lagt til med 0 %.",
+      "tailTax": "{{taxName, tax:mva.}}: {{rate}} % lagt til. Sett den til 0 hvis den allerede er med i prisene.",
+      "tailTaxUnknown": "{{taxName, tax:mva.}}: 0 %. Ingen standardsats er kjent for dette landet.",
       "gaebBase": "Åpne først den tilhørende GAEB X83-mengdebeskrivelsen.",
       "gaebHelp": "Importer en tysk mengdebeskrivelse; X84-priser krever den tilhørende X83-filen.",
       "xmlHelp": "Italienske og tsjekkiske kalkyler, med kildefilen beholdt for eksport.",
@@ -1096,6 +1100,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Administrasjon på underentreprise:",
+      "siteCosts": "Rigg- og driftskostnader:",
       "generalOverhead": "Generelle administrasjonskostnader:",
       "guarantees": "Garantier:",
       "preparation": "Arbeidsforberedelse og prosjektledelse",
@@ -1291,6 +1296,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "En assistent ved siden av kalkylen: svarer på spørsmål og foreslår linjer som du kontrollerer først. I skrivebordsprogrammet kan du koble til din egen AI-modell.",
       "builtin-bc3-importer": "Importer spanske FIEBDC-3-kalkyler og prisbøker (.bc3): kapitler, poster med oppmålinger og sammensetninger av arbeid, maskiner og materialer.",
       "builtin-onlv-importer": "Importer østerrikske ÖNORM A 2063-mengdebeskrivelser (.onlv), inkludert grupper, poster, mengder og lønns-/øvrige priser, samt standardtekstkataloger (.onlb).",
       "builtin-bascalc-importer": "Importer kalkyler fra BasCalc/BasData Excel-filer (.xls, .xlsx), inkludert direkte kostnader, påslag og firmaopplysninger.",
@@ -1351,6 +1357,7 @@
       "unit": "Enhet"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt og kalkyle",
       "builtin-inschrijfstaat-importer": "Import av RAW-tilbudsliste"
     },
     "shell": {

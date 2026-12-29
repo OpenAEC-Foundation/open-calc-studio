@@ -453,11 +453,12 @@
     "currencyShowAll": "Afficher toutes les devises",
     "currencyExchangeWarning": "Ce devis a été importé depuis {{format}} en {{currency}}. Avec une autre devise, il ne peut plus être réexporté vers ce fichier.",
     "country": "Pays",
+    "countryMarkupsHelp": "Les majorations que vous n’avez pas modifiées suivent aussi le pays.",
     "countryHelp": "Définit la bibliothèque de prix, la devise et la {{taxName, tax:TVA}} de ce devis. Vous pouvez encore modifier chacun d'eux par la suite.",
     "countryNone": "Non défini",
     "countrySearch": "Saisissez un pays",
     "countryNoMatch": "Aucun pays trouvé",
-    "countryNoTax": "Aucun taux de {{taxName, tax:TVA}} national connu pour {{country}} : les lignes de {{taxName, tax:TVA}} restent inchangées. La bibliothèque de prix et la devise suivent en revanche le pays.",
+    "countryNoTax": "Aucun taux de {{taxName, tax:TVA}} national connu pour {{country}}. Saisissez vous-même le pourcentage.",
     "yourCompany": "Votre entreprise",
     "companyStreet": "Adresse",
     "companyPostalCode": "Code postal",
@@ -997,6 +998,9 @@
       "vatBasis": "Base de {{taxName, tax:TVA}}"
     },
     "import": {
+      "tailMarkups": "Ce fichier ne contient pas de majorations. Elles sont ajoutées à 0 %.",
+      "tailTax": "{{taxName, tax:TVA}} : {{rate}} % ajoutés. Mettez 0 si les prix la comprennent déjà.",
+      "tailTaxUnknown": "{{taxName, tax:TVA}} : 0 %. Aucun taux normal n’est connu pour ce pays.",
       "gaebBase": "Ouvrez d'abord le bordereau de prestations GAEB X83 correspondant.",
       "gaebHelp": "Importez un bordereau de prestations allemand ; les prix X84 nécessitent le fichier X83 correspondant.",
       "xmlHelp": "Devis italiens et tchèques, avec conservation du fichier source pour l'export.",
@@ -1096,6 +1100,7 @@
     },
     "defaults": {
       "subcontractOverhead": "Frais généraux sur la sous-traitance :",
+      "siteCosts": "Frais de chantier :",
       "generalOverhead": "Frais généraux d'entreprise :",
       "guarantees": "Garanties :",
       "preparation": "Préparation des travaux & gestion de projet",
@@ -1291,6 +1296,7 @@
       }
     },
     "extensions": {
+      "builtin-assistant": "Un assistant à côté de votre devis : il répond aux questions et propose des lignes que vous vérifiez d’abord. Dans l’application de bureau, vous pouvez connecter votre propre modèle d’IA.",
       "builtin-bc3-importer": "Importez des devis et des bases de prix espagnols FIEBDC-3 (.bc3) : lots, ouvrages avec métrés et décompositions en main-d'œuvre, matériel et matériaux.",
       "builtin-onlv-importer": "Importez des bordereaux de prestations autrichiens ÖNORM A 2063 (.onlv), y compris groupes, ouvrages, quantités et prix de main-d'œuvre/autres, ainsi que des catalogues de textes standard (.onlb).",
       "builtin-bascalc-importer": "Importez des devis à partir de fichiers Excel BasCalc/BasData (.xls, .xlsx), y compris coûts directs, majorations et coordonnées de l'entreprise.",
@@ -1351,6 +1357,7 @@
       "unit": "Unité"
     },
     "extensionNames": {
+      "builtin-assistant": "Prompt & Devis",
       "builtin-inschrijfstaat-importer": "Importateur de bordereaux de prix RAW"
     },
     "shell": {

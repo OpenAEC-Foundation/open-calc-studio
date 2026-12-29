@@ -13,7 +13,7 @@ let node: HTMLDivElement, root: Root;
 beforeEach(async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   await i18next.changeLanguage('en');
-  useAppStore.setState({ settings: { ...defaultSettings } });
+  useAppStore.setState({ settings: { ...defaultSettings, assistantEnabled: true } });
   node = document.createElement('div'); document.body.append(node); root = createRoot(node);
 });
 afterEach(async () => { await act(async () => root.unmount()); node.remove(); });
