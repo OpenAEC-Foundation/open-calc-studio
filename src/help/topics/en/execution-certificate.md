@@ -29,7 +29,7 @@ As long as the term is open, the certificate says that the amounts may still cha
 | **Less: retention** and **Less: advance payment settled** | What the client keeps back, and the part of the advance that is settled |
 | **Payable excl. VAT**, **VAT** and **Payable incl. VAT** | What the client pays for this term |
 
-A line that does not apply is left out. The panel next to the table has the same lines and follows while you type.
+A line that does not apply is left out. The panel next to the table follows while you type: at the top what the client pays and what that is made of, and under it where the contract stands.
 
 ## Contract sum, retention, advance and signing
 

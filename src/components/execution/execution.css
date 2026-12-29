@@ -388,47 +388,33 @@ select.oa-field.exec-filter:focus { padding: 0 21px 0 3px; border-color: var(--o
 .exec-panel { font-size: var(--oa-size-label); }
 .exec-panel p { margin: 0; }
 .right-panel-body.exec-panel-body { flex: 0 1 auto; }
-/* On a light ground, as the blocks of orders and milestones in the table: between the frame and the panel. */
-.exec-answer { padding: 12px 16px; background: color-mix(in srgb, var(--oa-frame) 50%, var(--oa-panel)); border-bottom: 1px solid var(--oa-border); }
-/* The term with its period and name on one line; a long name goes on under it, in full. */
-.exec-panel-term { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+.exec-answer { padding: 12px 16px; }
+/* The term, and whether its amounts still move at the edge; a long text goes on under it. */
+.exec-panel-term { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; }
 .exec-panel-term > strong { font: var(--oa-weight-medium) var(--oa-size-panel-heading) / 18px var(--oa-font-heading); letter-spacing: var(--oa-letter-spacing-heading); }
-.exec-panel-term > span { min-width: 0; color: var(--oa-text-secondary); line-height: 16px; overflow-wrap: anywhere; }
-.exec-panel-status { margin-top: 2px; line-height: 16px; }
+.exec-panel-status, .exec-panel-period { color: var(--oa-text-secondary); line-height: 16px; overflow-wrap: anywhere; }
+/* What it comes to: the one large figure of the panel, under its name. */
+.exec-panel .exec-panel-pay { margin-top: 14px; }
+.exec-panel-pay > span { display: block; color: var(--oa-text-secondary); line-height: 16px; }
+.exec-panel-pay > strong { display: block; font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; font-size: var(--oa-size-page-heading); font-weight: var(--oa-weight-semibold); line-height: 28px; white-space: nowrap; }
 /* A line: the name, and its figure at the edge. */
-.exec-panel-pay, .exec-panel-excl, .exec-panel-lines > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 3px; line-height: 16px; }
-.exec-panel-pay > strong, .exec-panel-excl > :last-child, .exec-panel-lines dd { flex-shrink: 0; font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; white-space: nowrap; }
-/* What it comes to: the one large figure of the sheet, on the line of its name. */
-.exec-panel .exec-panel-pay { margin-top: 8px; padding-block: 0; font-size: var(--oa-size-body); font-weight: var(--oa-weight-semibold); }
-.exec-panel-pay > strong { font-size: var(--oa-size-page-heading); font-weight: var(--oa-weight-semibold); line-height: 28px; }
-/* What it is without VAT belongs to it. Where the contract stands and how far the work is come after a rule. */
-.exec-panel-excl > :first-child { color: var(--oa-text-secondary); }
-.exec-panel-pay + .exec-panel-excl:not(.exec-panel-net), .exec-panel-net + .exec-panel-excl { margin-top: 6px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--oa-border-strong) 32%, var(--oa-frame)); }
-.exec-panel .exec-panel-excl:last-child { padding-bottom: 0; }
-[data-oa-theme^="high-contrast"] .exec-answer > .exec-panel-excl { border-color: var(--oa-border-strong); }
-.exec-panel .exec-panel-excl.exec-over, .exec-panel-excl.exec-over > :first-child { color: var(--oa-warning); }
-/* The calculation, under a plain heading as the blocks of Hours & markups have. */
-.exec-panel-calculation { padding: 12px 16px 16px; }
-.exec-panel .exec-panel-heading { margin: 0 0 4px; color: var(--oa-text); font: var(--oa-weight-semibold) var(--oa-size-body) / 18px var(--oa-font-body); }
-/* A group of lines; the next one stands apart from it, by the same room every time. */
 .exec-panel-lines { margin: 0; }
-.exec-panel-lines + .exec-panel-lines { margin-top: 10px; }
+.exec-panel-pay + .exec-panel-lines { margin-top: 6px; }
+.exec-panel-lines > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 3px; line-height: 16px; }
+.exec-panel-lines dd { flex-shrink: 0; margin: 0; font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exec-panel-lines > .exec-over { color: var(--oa-warning); }
+/* Where the contract stands, after one rule. */
+.exec-panel-contract { margin-inline: 16px; padding-block: 10px 13px; border-top: 1px solid var(--oa-border); }
+.exec-panel .exec-panel-heading { margin: 0 0 3px; color: var(--oa-text); font: var(--oa-weight-semibold) var(--oa-size-label) / 16px var(--oa-font-body); }
 /* The way to who signs: a low strip at the end of the sheet, on the same ground as the block on top. */
 .exec-panel-signing { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 28px; padding: 0 16px; border: 0; border-top: 1px solid var(--oa-border); background: color-mix(in srgb, var(--oa-frame) 50%, var(--oa-panel)); color: var(--oa-text); font: inherit; text-align: start; cursor: pointer; }
 .exec-panel-signing:hover { background: var(--oa-frame); }
 .exec-panel-signing:focus-visible { outline-offset: -2px; }
 .exec-panel-signing > svg { flex-shrink: 0; color: var(--oa-text-secondary); }
 .exec-panel-signing > svg:dir(rtl) { transform: scaleX(-1); }
-/* The percentage stands next to the amount it leads to, as in the columns of the certificate. */
-.exec-panel-lines dt { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
-.exec-panel-lines dt > span { flex-shrink: 0; color: var(--oa-text-secondary); font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; }
-.exec-panel-lines dd { margin: 0; }
-/* A result closes off what stands above it. */
-.exec-panel-lines > .exec-panel-strong { margin-top: 3px; padding-top: 6px; border-top: 1px solid var(--oa-border-strong); font-weight: var(--oa-weight-semibold); }
-/* A result with nothing above it in its group has nothing to close off. */
-.exec-panel-lines > .exec-panel-strong:first-child { margin-top: 0; padding-top: 3px; border-top: 0; }
-/* The amount to pay: the total of the sheet, between its rule and the double one, always. */
-.exec-panel-lines:last-child > .exec-panel-strong:last-child { padding-block: 6px; border-top: 1px solid var(--oa-border-strong); border-bottom: 3px double var(--oa-border-strong); font-size: var(--oa-size-body); }
+/* The percentage stands next to the name it says how far of. */
+.exec-panel-lines dt { min-width: 0; }
+.exec-panel-lines dt > span { margin-inline-start: 6px; color: var(--oa-text-secondary); font-family: var(--oa-font-numbers); font-variant-numeric: tabular-nums; }
 /* What you do with the certificate, both buttons as wide as each other; why one is off above them. */
 .exec-panel-actions { flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--oa-border); }
 .exec-panel-actions > .oa-button { flex: 1 1 0; justify-content: center; white-space: nowrap; }

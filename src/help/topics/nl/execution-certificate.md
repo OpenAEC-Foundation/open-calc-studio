@@ -29,7 +29,7 @@ Zolang de termijn open staat, zegt de termijnstaat dat de bedragen nog kunnen wi
 | **Af: inhouding** en **Af: verrekening voorschot** | Wat de opdrachtgever inhoudt, en het deel van het voorschot dat wordt verrekend |
 | **Te betalen excl. BTW**, **BTW** en **Te betalen incl. BTW** | Wat de opdrachtgever voor deze termijn betaalt |
 
-Een regel die niet van toepassing is, blijft weg. Het paneel naast de tabel heeft dezelfde regels en rekent mee terwijl je typt.
+Een regel die niet van toepassing is, blijft weg. Het paneel naast de tabel rekent mee terwijl je typt: bovenaan wat de opdrachtgever betaalt en waaruit dat bestaat, daaronder hoe het contract ervoor staat.
 
 ## Aanneemsom, inhouding, voorschot en ondertekenen
 

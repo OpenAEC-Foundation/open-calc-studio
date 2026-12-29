@@ -298,7 +298,7 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
   it('the panel has no lines of explanation; without an agreed sum the contract sum says so on hover', async () => {
     await act(async () => s().setSchedule({ execution: reachMilestone(reached, 'm3', null), contract: undefined }));
     const notes = () => [...node.querySelectorAll('.exec-panel-note')].map(text);
-    const sumLine = () => node.querySelector<HTMLElement>('.exec-panel-lines > div')!;
+    const sumLine = () => node.querySelector<HTMLElement>('[data-section="contract"] .exec-panel-lines > div')!;
     expect(notes()).toEqual([]);
     expect(sumLine().title).toBe('Er is geen aanneemsom ingevuld: dit is het totaal van de begroting. Invullen kan bij Projectgegevens, kaart Contract. Vanaf de eerste termijn staat dat bedrag vast.');
     await act(async () => s().setSchedule({ contract }));
@@ -307,22 +307,25 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(sumLine().title).toBe('');
   });
 
-  it('the panel reads as one certificate: the amount to pay, the calculation in groups under a plain heading that never folds, and the buttons under it', async () => {
-    const calculation = () => node.querySelector<HTMLElement>('.exec-panel [data-section="calculation"]')!;
-    expect([...node.querySelectorAll('.exec-panel-body > *, .exec-panel-body ~ *')].map(part => part.className)).toEqual(['exec-answer', 'exec-panel-calculation', 'exec-panel-signing', 'exec-panel-actions']);
-    // The contract, the work up to this term, and what is paid of it: each group ends in its result.
-    const groups = () => [...calculation().querySelectorAll('dl')].map(group => [...group.children].map(entry => entry.querySelector('dt')!.firstChild!.textContent + (entry.className ? ' =' : '')));
-    expect(groups()).toEqual([['Aanneemsom excl. BTW'], ['Waarde van het werk t/m deze termijn', 'Af: vorige termijnen', 'Deze termijn ='], ['Af: inhouding 5%', 'Af: verrekening voorschot', 'Te betalen excl. BTW =']]);
-    expect(text(calculation().querySelector('h3'))).toBe('Berekening');
-    expect(calculation().querySelectorAll('button, [aria-expanded]')).toHaveLength(0);
+  it('the panel says every amount once: what is to pay and what it is made of, where the contract stands, and the buttons under it', async () => {
+    expect([...node.querySelectorAll('.exec-panel-body > *, .exec-panel-body ~ *')].map(part => part.className)).toEqual(['exec-answer', 'exec-panel-contract', 'exec-panel-signing', 'exec-panel-actions']);
+    const names = (id: string) => [...node.querySelectorAll(`.exec-panel [data-section="${id}"] dt`)].map(entry => entry.firstChild!.textContent);
+    expect(names('payment')).toEqual(['Deze termijn', 'Af: inhouding 5%', 'Af: verrekening voorschot']);
+    expect(names('contract')).toEqual(['Aanneemsom excl. BTW', 'Werk gereed', 'Nog te factureren']);
+    expect(text(node.querySelector('.exec-panel-contract h3'))).toBe('Contract');
     expect(line('Aanneemsom')).toBe('Aanneemsom excl. BTW€ 8.400,00');
-    // A fold left behind by an earlier version is not read: the lines are there.
-    localStorage.setItem('ocs-term-panel-sections', JSON.stringify({ calculation: false }));
-    await act(async () => root.render(<div />));
-    await act(async () => root.render(<ExecutionView />));
-    localStorage.removeItem('ocs-term-panel-sections');
-    expect(calculation().querySelectorAll('.exec-panel-lines > div').length).toBeGreaterThan(3);
-    // No width chosen yet: what the lines of the certificate need, so the table keeps the rest.
+    expect(node.querySelectorAll('.exec-panel-body > section [aria-expanded], .exec-panel-body > section button')).toHaveLength(0);
+    // What this term is made of adds up to the amount to pay, and the work with what is left to the contract sum.
+    const figures = (id: string) => [...node.querySelectorAll(`.exec-panel [data-section="${id}"] dd`)].map(entry => Number(text(entry).replace(/[^\d,-]/g, '').replace(',', '.')));
+    const [sum, done, left] = figures('contract');
+    expect(done + left).toBeCloseTo(sum, 2);
+    // What comes off says so in its name, as on the certificate.
+    const [term, retention, advance] = figures('payment');
+    expect(term - retention - advance).toBeCloseTo(Number(text(node.querySelector('.exec-panel-pay strong')).replace(/[^\d,-]/g, '').replace(',', '.')), 2);
+    // By milestones the client pays for what is reached; how far the work is stands under it.
+    await act(async () => s().setSchedule({ execution: reached }));
+    expect(names('contract')).toEqual(['Aanneemsom excl. BTW', 'Bereikte mijlpalen t/m deze termijn', 'Werk gereed', 'Nog te factureren']);
+    // No width chosen yet: the table keeps the rest.
     expect(node.querySelector<HTMLElement>('.exec-panel')!.style.width).toBe('380px');
   });
 
@@ -347,7 +350,7 @@ describe('milestone payment schedule in the execution view (issue #142)', () => 
     expect(s()).toMatchObject({ reportTermId: 't1', reportView: 'termijnstaat', activeContentTab: 'rapport' });
     const lockButton = () => node.querySelectorAll<HTMLButtonElement>('.exec-panel-actions button')[1];
     // On top, whether the amounts still move: not locked yet, or the day the term was locked.
-    const status = () => text(node.querySelector('.exec-answer > .exec-panel-status'));
+    const status = () => text(node.querySelector('.exec-answer .exec-panel-status'));
     expect(status()).toBe('Nog niet vastgezet');
     expect(lockButton().textContent).toBe('Vastzetten');
     await act(async () => lockButton().click());
