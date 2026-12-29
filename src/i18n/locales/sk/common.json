@@ -1212,7 +1212,9 @@
         "unknownUnitsKept_one": "{{count}} jednotka bez náprotivku bola ponechaná bez zmeny: {{examples}}.",
         "unknownUnitsKept_other": "{{count}} jednotiek bez náprotivku bolo ponechaných bez zmeny: {{examples}}.",
         "unknownUnitsKept_few": "{{count}} jednotky bez náprotivku boli ponechané bez zmeny: {{examples}}.",
-        "unknownUnitsKept_many": "{{count}} jednotiek bez náprotivku bolo ponechaných bez zmeny: {{examples}}."
+        "unknownUnitsKept_many": "{{count}} jednotiek bez náprotivku bolo ponechaných bez zmeny: {{examples}}.",
+        "uReadAsHours": "Jednotka „u“ bola načítaná ako hodiny. Ak v tomto súbore znamená kusy, zmeňte jednotku týchto riadkov.",
+        "uReadAsPieces": "Jednotka „u“ bola načítaná ako kusy. Ak v tomto súbore znamená hodiny, zmeňte jednotku týchto riadkov."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Nenašli sa žiadne prvky <ARTICLE>/<PRODUCT>. Ide o katalóg BMEcat/DICO?",

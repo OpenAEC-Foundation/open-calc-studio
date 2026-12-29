@@ -1208,7 +1208,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} 个没有对应单位的单位已原样保留：{{examples}}。",
-        "unknownUnitsKept_other": "{{count}} 个没有对应单位的单位已原样保留：{{examples}}。"
+        "unknownUnitsKept_other": "{{count}} 个没有对应单位的单位已原样保留：{{examples}}。",
+        "uReadAsHours": "单位“u”已按小时读取。如果在此文件中表示件数，请更改这些行的单位。",
+        "uReadAsPieces": "单位“u”已按件数读取。如果在此文件中表示小时，请更改这些行的单位。"
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "未找到 <ARTICLE>/<PRODUCT> 元素。这是 BMEcat/DICO 目录吗？",

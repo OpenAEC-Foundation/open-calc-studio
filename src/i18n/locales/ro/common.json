@@ -1210,7 +1210,9 @@
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} unitate fără echivalent a fost păstrată neschimbată: {{examples}}.",
         "unknownUnitsKept_other": "{{count}} de unități fără echivalent au fost păstrate neschimbate: {{examples}}.",
-        "unknownUnitsKept_few": "{{count}} unități fără echivalent au fost păstrate neschimbate: {{examples}}."
+        "unknownUnitsKept_few": "{{count}} unități fără echivalent au fost păstrate neschimbate: {{examples}}.",
+        "uReadAsHours": "Unitatea „u” a fost citită ca ore. Dacă în acest fișier înseamnă bucăți, schimbați unitatea acelor rânduri.",
+        "uReadAsPieces": "Unitatea „u” a fost citită ca bucăți. Dacă în acest fișier înseamnă ore, schimbați unitatea acelor rânduri."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Nu s-au găsit elemente <ARTICLE>/<PRODUCT>. Este acesta un catalog BMEcat/DICO?",

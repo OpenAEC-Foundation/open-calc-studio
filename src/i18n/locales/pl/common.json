@@ -1212,7 +1212,9 @@
         "unknownUnitsKept_one": "{{count}} jednostkę bez odpowiednika zachowano bez zmian: {{examples}}.",
         "unknownUnitsKept_other": "{{count}} jednostek bez odpowiednika zachowano bez zmian: {{examples}}.",
         "unknownUnitsKept_few": "{{count}} jednostki bez odpowiednika zachowano bez zmian: {{examples}}.",
-        "unknownUnitsKept_many": "{{count}} jednostek bez odpowiednika zachowano bez zmian: {{examples}}."
+        "unknownUnitsKept_many": "{{count}} jednostek bez odpowiednika zachowano bez zmian: {{examples}}.",
+        "uReadAsHours": "Jednostkę „u” odczytano jako godziny. Jeśli w tym pliku oznacza sztuki, zmień jednostkę tych wierszy.",
+        "uReadAsPieces": "Jednostkę „u” odczytano jako sztuki. Jeśli w tym pliku oznacza godziny, zmień jednostkę tych wierszy."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Nie znaleziono elementów <ARTICLE>/<PRODUCT>. Czy to katalog BMEcat/DICO?",

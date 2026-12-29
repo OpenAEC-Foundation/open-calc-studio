@@ -1208,7 +1208,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} единица без съответствие е запазена без промяна: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} единици без съответствие са запазени без промяна: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} единици без съответствие са запазени без промяна: {{examples}}.",
+        "uReadAsHours": "Мерната единица „u“ е прочетена като часове. Ако в този файл означава бройки, променете единицата на тези редове.",
+        "uReadAsPieces": "Мерната единица „u“ е прочетена като бройки. Ако в този файл означава часове, променете единицата на тези редове."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Не са намерени елементи <ARTICLE>/<PRODUCT>. Това BMEcat/DICO каталог ли е?",

@@ -24,7 +24,8 @@
       "equipmentPrice": "Noli e attrezzature (prezzo/u)",
       "unitPrice": "Prezzo unitario",
       "total": "Totale (importo)"
-    }
+    },
+    "linkFirst": "collegare prima: {{fields}}"
   },
   "quantityPicker": {
     "title": "Collega la quantità",
@@ -190,5 +191,27 @@
     "skipped": "Righe modificate: {{changed}}. Lasciate com’erano, perché sono cambiate mentre questa finestra era aperta: {{skipped}}.",
     "allPrices": "Tutti i prezzi",
     "wages": "Anche le paghe orarie"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Voci senza codice, lasciate invariate: {{number}}",
+    "ownLines": "Alcune righe sottostanti mantengono la propria quantità",
+    "status": {
+      "duplicate": "Codice presente più volte",
+      "otherUnit": "Altra unità",
+      "noQuantity": "Nessuna quantità nel file",
+      "linked": "La quantità proviene da righe di misura o da un collegamento",
+      "notInList": "Non presente nel file",
+      "notInEstimate": "Non presente nel preventivo"
+    }
+  },
+  "fillPrices": {
+    "filled": "Prezzi inseriti: {{number}}",
+    "fileTotal": "Totale nel file",
+    "spread": "Ripartire i ricarichi sui prezzi unitari",
+    "status": {
+      "noPrice": "Nessun prezzo nel preventivo",
+      "otherQuantity": "Altra quantità (file / preventivo)",
+      "formulaPrice": "La cella del prezzo contiene una formula; non compilata"
+    }
   }
 }

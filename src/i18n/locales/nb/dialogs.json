@@ -24,7 +24,8 @@
       "equipmentPrice": "Maskiner (pris/enh.)",
       "unitPrice": "Enhetspris",
       "total": "Totalt (beløp)"
-    }
+    },
+    "linkFirst": "koble først: {{fields}}"
   },
   "quantityPicker": {
     "title": "Koble mengde",
@@ -190,5 +191,27 @@
     "skipped": "Endrede linjer: {{changed}}. Uendret, fordi de ble endret mens dette vinduet var åpent: {{skipped}}.",
     "allPrices": "Alle priser",
     "wages": "Også timelønninger"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Poster uten kode, forblir uendret: {{number}}",
+    "ownLines": "Noen linjer under posten beholder sin egen mengde",
+    "status": {
+      "duplicate": "Koden forekommer flere ganger",
+      "otherUnit": "Annen enhet",
+      "noQuantity": "Ingen mengde i filen",
+      "linked": "Mengden kommer fra målelinjer eller en kobling",
+      "notInList": "Ikke i filen",
+      "notInEstimate": "Ikke i kalkylen"
+    }
+  },
+  "fillPrices": {
+    "filled": "Utfylte priser: {{number}}",
+    "fileTotal": "Total i filen",
+    "spread": "Fordel påslagene på enhetsprisene",
+    "status": {
+      "noPrice": "Ingen pris i kalkylen",
+      "otherQuantity": "Annen mengde (fil / kalkyle)",
+      "formulaPrice": "Priscellen inneholder en formel; ikke utfylt"
+    }
   }
 }

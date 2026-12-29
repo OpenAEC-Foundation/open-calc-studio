@@ -1208,7 +1208,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} اکائی جس کا کوئی متبادل نہیں، بغیر تبدیلی رکھی گئی: {{examples}}۔",
-        "unknownUnitsKept_other": "{{count}} اکائیاں جن کا کوئی متبادل نہیں، بغیر تبدیلی رکھی گئیں: {{examples}}۔"
+        "unknownUnitsKept_other": "{{count}} اکائیاں جن کا کوئی متبادل نہیں، بغیر تبدیلی رکھی گئیں: {{examples}}۔",
+        "uReadAsHours": "اکائی \"u\" کو گھنٹے کے طور پر پڑھا گیا۔ اگر اس فائل میں اس کا مطلب عدد ہے تو ان قطاروں کی اکائی بدلیں۔",
+        "uReadAsPieces": "اکائی \"u\" کو عدد کے طور پر پڑھا گیا۔ اگر اس فائل میں اس کا مطلب گھنٹے ہے تو ان قطاروں کی اکائی بدلیں۔"
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "کوئی <ARTICLE>/<PRODUCT> عنصر نہیں ملا۔ کیا یہ BMEcat/DICO کیٹلاگ ہے؟",

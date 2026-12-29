@@ -1216,7 +1216,9 @@
         "unknownUnitsKept_zero": "لا توجد وحدات بلا مقابل.",
         "unknownUnitsKept_two": "تم الاحتفاظ بوحدتين بلا مقابل دون تغيير: {{examples}}.",
         "unknownUnitsKept_few": "تم الاحتفاظ بـ {{count}} وحدات بلا مقابل دون تغيير: {{examples}}.",
-        "unknownUnitsKept_many": "تم الاحتفاظ بـ {{count}} وحدة بلا مقابل دون تغيير: {{examples}}."
+        "unknownUnitsKept_many": "تم الاحتفاظ بـ {{count}} وحدة بلا مقابل دون تغيير: {{examples}}.",
+        "uReadAsHours": "قُرئت الوحدة \"u\" على أنها ساعات. إذا كانت تعني قطعًا في هذا الملف، فغيّر وحدة هذه الصفوف.",
+        "uReadAsPieces": "قُرئت الوحدة \"u\" على أنها قطع. إذا كانت تعني ساعات في هذا الملف، فغيّر وحدة هذه الصفوف."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "لم يتم العثور على عناصر <ARTICLE>/<PRODUCT>. هل هذا كتالوج BMEcat/DICO؟",

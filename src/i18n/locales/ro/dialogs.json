@@ -25,7 +25,8 @@
       "equipmentPrice": "Utilaje (preț/u.m.)",
       "unitPrice": "Preț unitar",
       "total": "Total (valoare)"
-    }
+    },
+    "linkFirst": "asociați mai întâi: {{fields}}"
   },
   "quantityPicker": {
     "title": "Legare cantitate",
@@ -197,5 +198,27 @@
     "skipped": "Linii modificate: {{changed}}. Lăsate neschimbate, deoarece s-au modificat cât timp această fereastră era deschisă: {{skipped}}.",
     "allPrices": "Toate prețurile",
     "wages": "Și salariile orare"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Articole fără cod, lăsate neschimbate: {{number}}",
+    "ownLines": "Unele rânduri de dedesubt își păstrează cantitatea proprie",
+    "status": {
+      "duplicate": "Codul apare de mai multe ori",
+      "otherUnit": "Altă unitate",
+      "noQuantity": "Fără cantitate în fișier",
+      "linked": "Cantitatea provine din rânduri de măsurare sau dintr-o legătură",
+      "notInList": "Nu este în fișier",
+      "notInEstimate": "Nu este în deviz"
+    }
+  },
+  "fillPrices": {
+    "filled": "Prețuri completate: {{number}}",
+    "fileTotal": "Total în fișier",
+    "spread": "Repartizează adaosurile pe prețurile unitare",
+    "status": {
+      "noPrice": "Fără preț în deviz",
+      "otherQuantity": "Altă cantitate (fișier / deviz)",
+      "formulaPrice": "Celula de preț conține o formulă; necompletată"
+    }
   }
 }

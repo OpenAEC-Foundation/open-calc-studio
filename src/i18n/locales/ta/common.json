@@ -1208,7 +1208,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "இணையில்லாத {{count}} அலகு மாற்றமின்றி வைக்கப்பட்டது: {{examples}}.",
-        "unknownUnitsKept_other": "இணையில்லாத {{count}} அலகுகள் மாற்றமின்றி வைக்கப்பட்டன: {{examples}}."
+        "unknownUnitsKept_other": "இணையில்லாத {{count}} அலகுகள் மாற்றமின்றி வைக்கப்பட்டன: {{examples}}.",
+        "uReadAsHours": "\"u\" என்ற அலகு மணிநேரமாகப் படிக்கப்பட்டது. இந்தக் கோப்பில் அது எண்ணிக்கையைக் குறித்தால், அந்த வரிசைகளின் அலகை மாற்றவும்.",
+        "uReadAsPieces": "\"u\" என்ற அலகு எண்ணிக்கையாகப் படிக்கப்பட்டது. இந்தக் கோப்பில் அது மணிநேரத்தைக் குறித்தால், அந்த வரிசைகளின் அலகை மாற்றவும்."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "<ARTICLE>/<PRODUCT> உறுப்புகள் இல்லை. இது BMEcat/DICO பட்டியலா?",

@@ -82,7 +82,9 @@
     "groupLibraryHint": "Disimpan pada komputer ini supaya setiap anggaran boleh menggunakannya. Tidak mencipta anggaran.",
     "groupOther": "Lain-lain",
     "libraryTableTitle": "Senarai harga (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Senarai harga anda sendiri atau pembekal, dengan pratonton lajur (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Senarai harga anda sendiri atau pembekal, dengan pratonton lajur (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Kemas kini kuantiti (Excel / CSV)",
+    "quantitiesDesc": "Ambil kuantiti baharu mengikut kod ke anggaran yang terbuka. Anda menyemaknya dahulu."
   },
   "cloudPanel": {
     "size": "Saiz",
@@ -91,7 +93,7 @@
   "recentFiles": "Fail terkini",
   "exportPanel": {
     "title": "Eksport",
-    "asImageDesc": "Eksport anggaran sebagai senarai tender Excel.",
+    "asImageDesc": "Senarai tender Belanda dalam susun atur tetap, untuk WpCalc dan BasCalc. Sentiasa dalam bahasa Belanda.",
     "asHtml": "Sebagai IFC",
     "asHtmlDesc": "Eksport ke format IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Eksperimental — struktur asas sahaja",
     "rsxDesc": "CROW GWW — terhad",
     "exportFailed": "Eksport gagal: {{error}}",
-    "wpcalcExportFailed": "Eksport WPCalc gagal: {{error}}"
+    "wpcalcExportFailed": "Eksport WPCalc gagal: {{error}}",
+    "estimateExcel": "Eksport anggaran (.xlsx)",
+    "estimateExcelDesc": "Anggaran dalam bahasa laporan, dengan formula untuk amaun dan jumlah.",
+    "fillExcel": "Isi fail Excel pelanggan",
+    "fillExcelDesc": "Masukkan harga unit anggaran ini ke senarai kuantiti yang diterima (.xlsx). Bahagian lain fail kekal sama."
   }
 }

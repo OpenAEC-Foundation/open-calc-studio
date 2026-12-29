@@ -1208,7 +1208,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} واحد بدون معادل بدون تغییر نگه داشته شد: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} واحد بدون معادل بدون تغییر نگه داشته شدند: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} واحد بدون معادل بدون تغییر نگه داشته شدند: {{examples}}.",
+        "uReadAsHours": "واحد «u» به‌عنوان ساعت خوانده شد. اگر در این فایل به معنی عدد است، واحد آن ردیف‌ها را تغییر دهید.",
+        "uReadAsPieces": "واحد «u» به‌عنوان عدد خوانده شد. اگر در این فایل به معنی ساعت است، واحد آن ردیف‌ها را تغییر دهید."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "هیچ عنصر <ARTICLE>/<PRODUCT> یافت نشد. آیا این یک کاتالوگ BMEcat/DICO است؟",

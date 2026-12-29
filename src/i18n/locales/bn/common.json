@@ -1208,7 +1208,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "সমতুল্য নেই এমন {{count}}টি একক অপরিবর্তিত রাখা হয়েছে: {{examples}}।",
-        "unknownUnitsKept_other": "সমতুল্য নেই এমন {{count}}টি একক অপরিবর্তিত রাখা হয়েছে: {{examples}}।"
+        "unknownUnitsKept_other": "সমতুল্য নেই এমন {{count}}টি একক অপরিবর্তিত রাখা হয়েছে: {{examples}}।",
+        "uReadAsHours": "\"u\" এককটি ঘণ্টা হিসেবে পড়া হয়েছে। এই ফাইলে এর অর্থ সংখ্যা (পিস) হলে ওই সারিগুলির একক বদলান।",
+        "uReadAsPieces": "\"u\" এককটি সংখ্যা (পিস) হিসেবে পড়া হয়েছে। এই ফাইলে এর অর্থ ঘণ্টা হলে ওই সারিগুলির একক বদলান।"
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "কোনো <ARTICLE>/<PRODUCT> এলিমেন্ট পাওয়া যায়নি। এটি কি একটি BMEcat/DICO ক্যাটালগ?",

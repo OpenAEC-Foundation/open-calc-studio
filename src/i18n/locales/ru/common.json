@@ -1210,7 +1210,9 @@
         "unknownUnitsKept_one": "{{count}} единица без соответствия сохранена без изменений: {{examples}}.",
         "unknownUnitsKept_other": "{{count}} единиц без соответствия сохранены без изменений: {{examples}}.",
         "unknownUnitsKept_few": "{{count}} единицы без соответствия сохранены без изменений: {{examples}}.",
-        "unknownUnitsKept_many": "{{count}} единиц без соответствия сохранены без изменений: {{examples}}."
+        "unknownUnitsKept_many": "{{count}} единиц без соответствия сохранены без изменений: {{examples}}.",
+        "uReadAsHours": "Единица «u» прочитана как часы. Если в этом файле она означает штуки, измените единицу в этих строках.",
+        "uReadAsPieces": "Единица «u» прочитана как штуки. Если в этом файле она означает часы, измените единицу в этих строках."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Элементы <ARTICLE>/<PRODUCT> не найдены. Это каталог BMEcat/DICO?",

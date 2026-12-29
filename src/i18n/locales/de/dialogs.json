@@ -24,7 +24,8 @@
       "equipmentPrice": "Geräte (Preis/E)",
       "unitPrice": "Einheitspreis",
       "total": "Gesamt (Betrag)"
-    }
+    },
+    "linkFirst": "zuerst verknüpfen: {{fields}}"
   },
   "quantityPicker": {
     "title": "Menge verknüpfen",
@@ -190,5 +191,27 @@
     "skipped": "Geänderte Zeilen: {{changed}}. Unverändert, weil sie sich änderten, während dieses Fenster offen war: {{skipped}}.",
     "allPrices": "Alle Preise",
     "wages": "Auch Stundenlöhne"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Positionen ohne Code, bleiben unverändert: {{number}}",
+    "ownLines": "Einige Zeilen darunter behalten ihre eigene Menge",
+    "status": {
+      "duplicate": "Code kommt mehrfach vor",
+      "otherUnit": "Andere Einheit",
+      "noQuantity": "Keine Menge in der Datei",
+      "linked": "Menge stammt aus Aufmaßzeilen oder einer Verknüpfung",
+      "notInList": "Nicht in der Datei",
+      "notInEstimate": "Nicht in der Kalkulation"
+    }
+  },
+  "fillPrices": {
+    "filled": "Eingetragene Preise: {{number}}",
+    "fileTotal": "Summe in der Datei",
+    "spread": "Zuschläge auf die Einheitspreise verteilen",
+    "status": {
+      "noPrice": "Kein Preis in der Kalkulation",
+      "otherQuantity": "Andere Menge (Datei / Kalkulation)",
+      "formulaPrice": "Die Preiszelle enthält eine Formel; nicht eingetragen"
+    }
   }
 }

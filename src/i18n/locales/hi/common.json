@@ -1208,7 +1208,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} इकाई जिसका कोई समकक्ष नहीं, अपरिवर्तित रखी गई: {{examples}}।",
-        "unknownUnitsKept_other": "{{count}} इकाइयाँ जिनका कोई समकक्ष नहीं, अपरिवर्तित रखी गईं: {{examples}}।"
+        "unknownUnitsKept_other": "{{count}} इकाइयाँ जिनका कोई समकक्ष नहीं, अपरिवर्तित रखी गईं: {{examples}}।",
+        "uReadAsHours": "इकाई \"u\" को घंटे के रूप में पढ़ा गया। यदि इस फ़ाइल में इसका अर्थ नग है, तो उन पंक्तियों की इकाई बदलें।",
+        "uReadAsPieces": "इकाई \"u\" को नग के रूप में पढ़ा गया। यदि इस फ़ाइल में इसका अर्थ घंटे है, तो उन पंक्तियों की इकाई बदलें।"
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "कोई <ARTICLE>/<PRODUCT> तत्व नहीं मिला। क्या यह BMEcat/DICO कैटलॉग है?",

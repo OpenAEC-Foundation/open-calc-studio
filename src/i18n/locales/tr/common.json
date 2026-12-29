@@ -1208,7 +1208,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "Karşılığı olmayan {{count}} birim değiştirilmeden korundu: {{examples}}.",
-        "unknownUnitsKept_other": "Karşılığı olmayan {{count}} birim değiştirilmeden korundu: {{examples}}."
+        "unknownUnitsKept_other": "Karşılığı olmayan {{count}} birim değiştirilmeden korundu: {{examples}}.",
+        "uReadAsHours": "\"u\" birimi saat olarak okundu. Bu dosyada adet anlamına geliyorsa o satırların birimini değiştirin.",
+        "uReadAsPieces": "\"u\" birimi adet olarak okundu. Bu dosyada saat anlamına geliyorsa o satırların birimini değiştirin."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "<ARTICLE>/<PRODUCT> öğesi bulunamadı. Bu bir BMEcat/DICO kataloğu mu?",

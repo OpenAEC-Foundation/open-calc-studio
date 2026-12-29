@@ -82,7 +82,9 @@
     "groupLibraryHint": "Čuva se na ovom računalu kako bi je svaki troškovnik mogao koristiti. Ne stvara troškovnik.",
     "groupOther": "Ostalo",
     "libraryTableTitle": "Cjenik (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Vlastiti cjenik ili cjenik dobavljača, s pregledom stupaca (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Vlastiti cjenik ili cjenik dobavljača, s pregledom stupaca (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Ažuriraj količine (Excel / CSV)",
+    "quantitiesDesc": "Preuzmite nove količine prema šifri u otvoreni troškovnik. Najprije ih provjeravate."
   },
   "cloudPanel": {
     "size": "Veličina",
@@ -91,7 +93,7 @@
   "recentFiles": "Nedavne datoteke",
   "exportPanel": {
     "title": "Izvoz",
-    "asImageDesc": "Izvezi ponudbeni troškovnik kao Excel datoteku.",
+    "asImageDesc": "Nizozemski ponudbeni troškovnik u stalnom obliku, za WpCalc i BasCalc. Uvijek na nizozemskom.",
     "asHtml": "Kao IFC",
     "asHtmlDesc": "Izvoz u IFC format (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Eksperimentalno — samo osnovna struktura",
     "rsxDesc": "CROW GWW — ograničeno",
     "exportFailed": "Izvoz nije uspio: {{error}}",
-    "wpcalcExportFailed": "WPCalc izvoz nije uspio: {{error}}"
+    "wpcalcExportFailed": "WPCalc izvoz nije uspio: {{error}}",
+    "estimateExcel": "Izvezi troškovnik (.xlsx)",
+    "estimateExcelDesc": "Troškovnik na jeziku izvještaja, s formulama za iznose i ukupne zbrojeve.",
+    "fillExcel": "Ispuni Excel datoteku naručitelja",
+    "fillExcelDesc": "Upišite jedinične cijene ovog troškovnika u primljeni popis radova (.xlsx). Ostatak datoteke ostaje isti."
   }
 }

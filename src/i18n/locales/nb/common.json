@@ -1208,7 +1208,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} enhet uten motstykke er beholdt uendret: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} enheter uten motstykke er beholdt uendret: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} enheter uten motstykke er beholdt uendret: {{examples}}.",
+        "uReadAsHours": "Enheten «u» ble lest som timer. Betyr den stk. i denne filen, endre enheten på radene.",
+        "uReadAsPieces": "Enheten «u» ble lest som stk. Betyr den timer i denne filen, endre enheten på radene."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Fant ingen <ARTICLE>/<PRODUCT>-elementer. Er dette en BMEcat/DICO-katalog?",

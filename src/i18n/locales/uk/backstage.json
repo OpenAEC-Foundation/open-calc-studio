@@ -82,7 +82,9 @@
     "groupLibraryHint": "Зберігається на цьому комп’ютері, тож її може використовувати будь-який кошторис. Не створює кошторис.",
     "groupOther": "Інше",
     "libraryTableTitle": "Прайс-лист (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Власний прайс-лист або прайс-лист постачальника, з попереднім переглядом стовпців (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Власний прайс-лист або прайс-лист постачальника, з попереднім переглядом стовпців (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Оновити кількості (Excel / CSV)",
+    "quantitiesDesc": "Перенести нові кількості за кодом у відкритий кошторис. Спершу ви їх перевіряєте."
   },
   "cloudPanel": {
     "size": "Розмір",
@@ -91,7 +93,7 @@
   "recentFiles": "Нещодавні файли",
   "exportPanel": {
     "title": "Експорт",
-    "asImageDesc": "Експортувати кошторис як відомість цін у форматі Excel.",
+    "asImageDesc": "Нідерландська відомість цін у сталому форматі для WpCalc і BasCalc. Завжди нідерландською.",
     "asHtml": "У IFC",
     "asHtmlDesc": "Експорт у формат IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Експериментально — лише базова структура",
     "rsxDesc": "CROW GWW — обмежено",
     "exportFailed": "Збій експорту: {{error}}",
-    "wpcalcExportFailed": "Збій експорту WPCalc: {{error}}"
+    "wpcalcExportFailed": "Збій експорту WPCalc: {{error}}",
+    "estimateExcel": "Експорт кошторису (.xlsx)",
+    "estimateExcelDesc": "Кошторис мовою звітів, з формулами для сум і підсумків.",
+    "fillExcel": "Заповнити Excel-файл замовника",
+    "fillExcelDesc": "Внести одиничні ціни цього кошторису в отриману відомість (.xlsx). Решта файлу не змінюється."
   }
 }

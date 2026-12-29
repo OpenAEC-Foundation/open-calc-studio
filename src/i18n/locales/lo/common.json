@@ -1209,7 +1209,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} ຫົວໜ່ວຍທີ່ບໍ່ມີຫົວໜ່ວຍທຽບເທົ່າຢູ່ບ່ອນນີ້ ຖືກຮັກສາໄວ້ຄືເກົ່າ: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} ຫົວໜ່ວຍທີ່ບໍ່ມີຫົວໜ່ວຍທຽບເທົ່າຢູ່ບ່ອນນີ້ ຖືກຮັກສາໄວ້ຄືເກົ່າ: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} ຫົວໜ່ວຍທີ່ບໍ່ມີຫົວໜ່ວຍທຽບເທົ່າຢູ່ບ່ອນນີ້ ຖືກຮັກສາໄວ້ຄືເກົ່າ: {{examples}}.",
+        "uReadAsHours": "ຫົວໜ່ວຍ \"u\" ຖືກອ່ານເປັນຊົ່ວໂມງ. ຖ້າໃນໄຟລ໌ນີ້ໝາຍເຖິງອັນ, ໃຫ້ປ່ຽນຫົວໜ່ວຍຂອງແຖວເຫຼົ່ານັ້ນ.",
+        "uReadAsPieces": "ຫົວໜ່ວຍ \"u\" ຖືກອ່ານເປັນອັນ. ຖ້າໃນໄຟລ໌ນີ້ໝາຍເຖິງຊົ່ວໂມງ, ໃຫ້ປ່ຽນຫົວໜ່ວຍຂອງແຖວເຫຼົ່ານັ້ນ."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "ບໍ່ພົບອົງປະກອບ <ARTICLE>/<PRODUCT>. ນີ້ແມ່ນແຄັດຕາລັອກ BMEcat/DICO ບໍ່?",

@@ -82,7 +82,9 @@
     "groupLibraryHint": "Съхранява се на този компютър, за да я ползва всяка сметка. Не създава сметка.",
     "groupOther": "Друго",
     "libraryTableTitle": "Ценоразпис (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Ваш ценоразпис или на доставчик, с преглед на колоните (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Ваш ценоразпис или на доставчик, с преглед на колоните (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Обновяване на количествата (Excel / CSV)",
+    "quantitiesDesc": "Прехвърлете нови количества по код в отворената сметка. Първо ги проверявате."
   },
   "cloudPanel": {
     "size": "Размер",
@@ -91,7 +93,7 @@
   "recentFiles": "Скорошни файлове",
   "exportPanel": {
     "title": "Експорт",
-    "asImageDesc": "Експортира сметката като ценова ведомост в Excel.",
+    "asImageDesc": "Нидерландската ценова ведомост в постоянен вид, за WpCalc и BasCalc. Винаги на нидерландски.",
     "asHtml": "Като IFC",
     "asHtmlDesc": "Експорт във формат IFC (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Експериментално — само основна структура",
     "rsxDesc": "CROW GWW — ограничено",
     "exportFailed": "Неуспешен експорт: {{error}}",
-    "wpcalcExportFailed": "Неуспешен WPCalc експорт: {{error}}"
+    "wpcalcExportFailed": "Неуспешен WPCalc експорт: {{error}}",
+    "estimateExcel": "Експорт на сметката (.xlsx)",
+    "estimateExcelDesc": "Сметката на езика на отчетите, с формули за сумите и общите суми.",
+    "fillExcel": "Попълване на Excel файла на клиента",
+    "fillExcelDesc": "Поставете единичните цени от тази сметка в получената количествена сметка (.xlsx). Останалото във файла не се променя."
   }
 }

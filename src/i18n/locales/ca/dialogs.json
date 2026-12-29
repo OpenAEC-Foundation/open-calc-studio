@@ -24,7 +24,8 @@
       "equipmentPrice": "Maquinària (preu/ut)",
       "unitPrice": "Preu unitari",
       "total": "Total (import)"
-    }
+    },
+    "linkFirst": "enllaceu primer: {{fields}}"
   },
   "quantityPicker": {
     "title": "Enllaça l'amidament",
@@ -190,5 +191,27 @@
     "skipped": "Línies canviades: {{changed}}. Sense canvis, perquè s’han modificat mentre aquesta finestra era oberta: {{skipped}}.",
     "allPrices": "Tots els preus",
     "wages": "També els sous per hora"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Partides sense codi, sense canvis: {{number}}",
+    "ownLines": "Algunes línies inferiors conserven la seva quantitat",
+    "status": {
+      "duplicate": "El codi apareix més d'una vegada",
+      "otherUnit": "Una altra unitat",
+      "noQuantity": "Sense quantitat al fitxer",
+      "linked": "La quantitat ve de línies d'amidament o d'un enllaç",
+      "notInList": "No és al fitxer",
+      "notInEstimate": "No és al pressupost"
+    }
+  },
+  "fillPrices": {
+    "filled": "Preus emplenats: {{number}}",
+    "fileTotal": "Total al fitxer",
+    "spread": "Repartir els recàrrecs entre els preus unitaris",
+    "status": {
+      "noPrice": "Sense preu al pressupost",
+      "otherQuantity": "Una altra quantitat (fitxer / pressupost)",
+      "formulaPrice": "La cel·la del preu conté una fórmula; no s'emplena"
+    }
   }
 }

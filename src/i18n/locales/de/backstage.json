@@ -82,7 +82,9 @@
     "groupLibraryHint": "Wird auf diesem Computer gespeichert, damit jede Kalkulation sie nutzen kann. Erstellt keine Kalkulation.",
     "groupOther": "Sonstiges",
     "libraryTableTitle": "Preisliste (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Eigene Preisliste oder die eines Lieferanten, mit Spaltenvorschau (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Eigene Preisliste oder die eines Lieferanten, mit Spaltenvorschau (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Mengen aktualisieren (Excel / CSV)",
+    "quantitiesDesc": "Neue Mengen anhand des Codes in die offene Kalkulation übernehmen. Sie prüfen sie zuerst."
   },
   "cloudPanel": {
     "size": "Größe",
@@ -91,7 +93,7 @@
   "recentFiles": "Zuletzt verwendet",
   "exportPanel": {
     "title": "Export",
-    "asImageDesc": "Die Kalkulation als Angebotsverzeichnis im Excel-Format exportieren.",
+    "asImageDesc": "Das niederländische Angebotsverzeichnis in festem Aufbau für WpCalc und BasCalc. Immer auf Niederländisch.",
     "asHtml": "Als IFC",
     "asHtmlDesc": "Export in das IFC-Format (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Experimentell — nur Grundstruktur",
     "rsxDesc": "CROW GWW — eingeschränkt",
     "exportFailed": "Export fehlgeschlagen: {{error}}",
-    "wpcalcExportFailed": "WPCalc-Export fehlgeschlagen: {{error}}"
+    "wpcalcExportFailed": "WPCalc-Export fehlgeschlagen: {{error}}",
+    "estimateExcel": "Kalkulation exportieren (.xlsx)",
+    "estimateExcelDesc": "Die Kalkulation in der Berichtssprache, mit Formeln für Beträge und Summen.",
+    "fillExcel": "Excel-Datei des Auftraggebers ausfüllen",
+    "fillExcelDesc": "Die Einheitspreise dieser Kalkulation in das erhaltene Leistungsverzeichnis (.xlsx) eintragen. Der Rest der Datei bleibt, wie er ist."
   }
 }

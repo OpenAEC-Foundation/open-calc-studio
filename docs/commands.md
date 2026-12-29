@@ -26,7 +26,7 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `file.activate` | id | Bring an open estimate to the front. All other commands work on the one in front. |
 | `file.close` | id, discard? | Close an estimate. With unsaved changes it is refused, unless discard is true; file.save saves it first. |
 | `file.import` | fileName, dataBase64, format? | Open an estimate from the bytes of a file, in a new tab; file.open takes a path. format is only needed when the extension does not say it, such as CUF in an .xml. For a price list use library.import. |
-| `file.export` | path, format, overwrite? | Write a copy of the estimate to a file: native (its own format, or IFCX when the path ends in .ifcx), ifc (cost structure) or for another program. wpcalc needs the Windows Access driver. |
+| `file.export` | path, format, overwrite? | Write a copy of the estimate to a file: native (its own format, or IFCX when the path ends in .ifcx), ifc (cost structure) or for another program. excel is the estimate in the report language, with formulas; tenderSchedule is the Dutch one. wpcalc needs the Windows Access driver. |
 
 ## template
 
@@ -211,6 +211,8 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `quantity.showSource` | rowId, index? | Go to the drawing, cell or model behind a quantity. Not for Excel files. |
 | `quantity.linkMeasurement` | rowId, drawingId, measurementId | Let a row take its quantity and unit from a measurement on a drawing. Not for a row with measurement lines. |
 | `quantity.linkCell` | rowId, sheetId, cell | Let a row take its quantity from a cell of a spreadsheet and stay linked to it. review.list shows when the cell has another value later; linking again takes it over. Not for a row with measurement lines. |
+| `quantity.previewUpdate` | rows, limit?, offset? | Compare the quantities of items with a list from CAD or another program, matched by code, and read what would change. Nothing changes yet. Only rows with status changed can be applied. A code that is there twice, another unit or an item that takes its quantity from a drawing, cell or measurement lines is reported. ownLineQuantities: resources below it keep a quantity of their own. estimateTotal is without tax. Returns a proposalId. |
+| `quantity.applyUpdate` | proposalId, rowIds | Take over the new quantities of a preview for these rows. Prices stay; resources with the same quantity as their item go along. |
 | `quantity.unlink` | rowId | Cut the link between a row and the source of its quantity. The quantity stays. |
 
 ## drawing

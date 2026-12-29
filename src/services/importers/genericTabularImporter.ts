@@ -1,7 +1,8 @@
 import { WORKBOOK_LIMITS } from './workbookLimits';
 import { uiText } from '../../i18n/uiText';
 import type { CellObject } from 'xlsx';
-import { BudgetBuilder, parseAmount, matchUnit, normalizeUnit, unknownUnitsWarning } from './core';
+import { BudgetBuilder, parseAmount, unknownUnitsWarning } from './core';
+import { matchTableUnit, readBareU } from './tableUnits';
 import { decodeWindows1252 } from './windows1252';
 import type { ImportCellDiagnostics, ImportResult } from './types';
 import type { CostItem, CostUnit } from '@/types/costModel';
@@ -73,6 +74,8 @@ export interface TabularData {
    * is and never recalculated (#88).
    */
   formulaCells?: Record<number, number[]>;
+  /** Excel only: where the table stands in the file, counted from 0; `rows` has the sheet row of each table row (#356). */
+  source?: { sheet: string; column: number; rows: number[] };
 }
 
 export interface TabularCellIssue {
@@ -202,20 +205,21 @@ export function cellIssueKind(cell: CellObject, uncalculated: boolean): Pick<Tab
 
 // Koppen worden vóór vergelijking genormaliseerd: kleine letters, zonder
 // accenten, spaties en leestekens ("Mano de obra" → "manodeobra",
-// "Medición" → "medicion", "Ud." → "ud"). Spaanse koppen volgen Presto/BC3 (#40).
+// "Medición" → "medicion", "Ud." → "ud"). Spaanse koppen volgen Presto/BC3 (#40);
+// Franse koppen volgen de DPGF (#353).
 // Een toevoeging tussen haakjes en een valutateken tellen niet mee:
 // "Prijs (€)", "Totaal €" en "Hoeveelheid (m2)" (knownbug 85).
 const HEADER_SYNONYMS: { field: TargetField; pattern: RegExp }[] = [
-  { field: 'code', pattern: /^(code|stabu|nlsfb|nl-sfb|besteksnr|besteknr|artikelnr|artikelcode|codigo|cod)$/ },
-  { field: 'nr', pattern: /^(nr|nummer|regelnr|volgnr|positie|pos|numero|num|nº|orden)$/ },
-  { field: 'description', pattern: /^(omschrijving|omschr|oms|description|benaming|naam|werk|activiteit|resumen|descripcion|concepto|designacion)$/ },
-  { field: 'unit', pattern: /^(eh|ehd|eenh|eenheid|unit|ud|uds|unidad|unidades)$/ },
-  { field: 'quantity', pattern: /^(hoeveelheid|hoev|hvh|aantal|qty|quantity|medicion|cantidad|cant)$/ },
-  { field: 'materialPrice', pattern: /^(materiaal|materiaalprijs|mat|matprijs|material|materiales)$/ },
-  { field: 'laborPrice', pattern: /^(arbeid|arbeidsprijs|loon|loonprijs|labor|labour|uurprijs|urenprijs|manodeobra|mo)$/ },
-  { field: 'equipmentPrice', pattern: /^(materieel|materieelprijs|equipment|machinery|plant|maquinaria|equipo|equipos)$/ },
-  { field: 'unitPrice', pattern: /^(eenheidsprijs|ehprijs|ehprs|prijs|price|unitprice|stukprijs|tarief|prijspereh|prijseh|precio|preciounitario)$/ },
-  { field: 'total', pattern: /^(totaal|bedrag|total|amount|subtotaal|regeltotaal|importe)$/ },
+  { field: 'code', pattern: /^(code|stabu|nlsfb|nl-sfb|besteksnr|besteknr|artikelnr|artikelcode|codigo|cod|ref|reference|article)$/ },
+  { field: 'nr', pattern: /^(nr|nummer|regelnr|volgnr|positie|pos|numero|num|nº|n°|orden)$/ },
+  { field: 'description', pattern: /^(omschrijving|omschr|oms|description|benaming|naam|werk|activiteit|resumen|descripcion|concepto|designacion|designation|libelle)$/ },
+  { field: 'unit', pattern: /^(eh|ehd|eenh|eenheid|unit|ud|uds|unidad|unidades|unite|unites)$/ },
+  { field: 'quantity', pattern: /^(hoeveelheid|hoev|hvh|aantal|qty|quantity|medicion|cantidad|cant|quantite|quantites|qte|qtes)$/ },
+  { field: 'materialPrice', pattern: /^(materiaal|materiaalprijs|mat|matprijs|material|materiales|fourniture|fournitures|materiaux)$/ },
+  { field: 'laborPrice', pattern: /^(arbeid|arbeidsprijs|loon|loonprijs|labor|labour|uurprijs|urenprijs|manodeobra|mo|pose|maind['’]?(oe|œ)uvre)$/ },
+  { field: 'equipmentPrice', pattern: /^(materieel|materieelprijs|equipment|machinery|plant|maquinaria|equipo|equipos|materiel)$/ },
+  { field: 'unitPrice', pattern: /^(eenheidsprijs|ehprijs|ehprs|prijs|price|unitprice|stukprijs|tarief|prijspereh|prijseh|precio|preciounitario|prixunitaire|prixunitaireht|puht|pu|prix)$/ },
+  { field: 'total', pattern: /^(totaal|bedrag|total|amount|subtotaal|regeltotaal|importe|montant|montantht|totalht|prixtotal|prixtotalht)$/ },
 ];
 
 const headerKey = (header: string): string => header.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
@@ -376,15 +380,21 @@ export function buildFromMapping(data: TabularData, mapping: ColumnMapping, opti
     .map((col) => (data.headers[col] ? `${data.headers[col]}: ${cell(row, col)}` : cell(row, col)))
     .join('\n');
 
-  // Meetbestand (#239): elke rij is een meting, nooit een hoofdstuk, en een
-  // eenheid die we niet kennen (ft², ac) blijft staan in plaats van "st".
+  // Meetbestand (#239): elke rij is een meting, nooit een hoofdstuk.
   const measurements = isMeasurementTable(data.headers);
   const cMeasurementId = measurements ? data.headers.map(headerKey).indexOf('measurementid') : -1;
   let withoutQuantity = 0;
   const unknownUnits = new Set<string>();
+  // "u" is in een Nederlands bestand een uur en in een Frans bestand een stuk;
+  // een eenheid die we niet kennen (ft², kWc) blijft staan, met een melding (#353).
+  const bareU = readBareU(data.headers, data.rows.map((row) => cell(row, cUnit)));
+  let bareUGuessed = false;
   const unitOf = (row: string[]): CostUnit => {
     const raw = cell(row, cUnit);
-    if (!measurements || !raw || matchUnit(raw)) return normalizeUnit(raw);
+    if (!raw) return 'st';
+    if (!bareU.sure && /^u\.?$/i.test(raw)) bareUGuessed = true;
+    const unit = matchTableUnit(raw, bareU.unit);
+    if (unit) return unit;
     unknownUnits.add(raw);
     return raw as CostUnit;
   };
@@ -567,6 +577,11 @@ export function buildFromMapping(data: TabularData, mapping: ColumnMapping, opti
   }
   const unitWarning = unknownUnitsWarning(unknownUnits);
   if (unitWarning) warnings.push(unitWarning);
+  if (bareUGuessed) {
+    warnings.push(bareU.unit === 'uur'
+      ? uiText('diagnostics.importUnits.uReadAsHours', 'The unit "u" was read as hours. If it means pieces in this file, change the unit of those rows.')
+      : uiText('diagnostics.importUnits.uReadAsPieces', 'The unit "u" was read as pieces. If it means hours in this file, change the unit of those rows.'));
+  }
   if (invalidCount > 0) {
     warnings.push(uiText('diagnostics.unreadableNumbers', '{{count}} values could not be read as a number and were imported as 0 (for example "{{example}}").', { count: invalidCount, example: invalidExample }));
   }

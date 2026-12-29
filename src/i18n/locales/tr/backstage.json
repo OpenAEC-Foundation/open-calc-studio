@@ -82,7 +82,9 @@
     "groupLibraryHint": "Bu bilgisayarda saklanır, böylece her keşif kullanabilir. Keşif oluşturmaz.",
     "groupOther": "Diğer",
     "libraryTableTitle": "Fiyat listesi (Excel / CSV / JSON / BC3)",
-    "libraryTableDesc": "Kendi fiyat listeniz veya bir tedarikçininki, sütun önizlemesiyle (.xlsx/.csv/.json/.bc3)"
+    "libraryTableDesc": "Kendi fiyat listeniz veya bir tedarikçininki, sütun önizlemesiyle (.xlsx/.csv/.json/.bc3)",
+    "quantities": "Miktarları güncelle (Excel / CSV)",
+    "quantitiesDesc": "Yeni miktarları koda göre açık keşfe aktarın. Önce siz kontrol edersiniz."
   },
   "cloudPanel": {
     "size": "Boyut",
@@ -91,7 +93,7 @@
   "recentFiles": "Son dosyalar",
   "exportPanel": {
     "title": "Dışa aktar",
-    "asImageDesc": "Keşfi Excel teklif cetveli olarak dışa aktarın.",
+    "asImageDesc": "WpCalc ve BasCalc için sabit düzendeki Hollanda teklif cetveli. Her zaman Felemenkçedir.",
     "asHtml": "IFC olarak",
     "asHtmlDesc": "IFC biçimine aktarın (IfcCostSchedule).",
     "asWpCalc": "WPCalc (.calc)",
@@ -102,6 +104,10 @@
     "tradDesc": "Deneysel — yalnızca temel yapı",
     "rsxDesc": "CROW GWW — sınırlı",
     "exportFailed": "Dışa aktarma başarısız: {{error}}",
-    "wpcalcExportFailed": "WPCalc dışa aktarma başarısız: {{error}}"
+    "wpcalcExportFailed": "WPCalc dışa aktarma başarısız: {{error}}",
+    "estimateExcel": "Keşfi dışa aktar (.xlsx)",
+    "estimateExcelDesc": "Rapor dilinde keşif; tutarlar ve toplamlar formüllüdür.",
+    "fillExcel": "Müşterinin Excel dosyasını doldur",
+    "fillExcelDesc": "Bu keşfin birim fiyatlarını aldığınız metraj listesine (.xlsx) yazın. Dosyanın geri kalanı aynı kalır."
   }
 }

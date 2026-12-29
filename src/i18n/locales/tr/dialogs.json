@@ -24,7 +24,8 @@
       "equipmentPrice": "Makine (fiyat/birim)",
       "unitPrice": "Birim fiyat",
       "total": "Toplam (tutar)"
-    }
+    },
+    "linkFirst": "önce bağlayın: {{fields}}"
   },
   "quantityPicker": {
     "title": "Miktarı bağla",
@@ -190,5 +191,27 @@
     "skipped": "Değişen satırlar: {{changed}}. Bu pencere açıkken değiştikleri için olduğu gibi bırakılanlar: {{skipped}}.",
     "allPrices": "Tüm fiyatlar",
     "wages": "Saatlik ücretler de"
+  },
+  "quantityUpdate": {
+    "withoutCode": "Kodsuz kalemler, değiştirilmez: {{number}}",
+    "ownLines": "Altındaki bazı satırlar kendi miktarını korur",
+    "status": {
+      "duplicate": "Kod birden fazla kez geçiyor",
+      "otherUnit": "Farklı birim",
+      "noQuantity": "Dosyada miktar yok",
+      "linked": "Miktar ölçüm satırlarından veya bir bağlantıdan geliyor",
+      "notInList": "Dosyada yok",
+      "notInEstimate": "Keşifte yok"
+    }
+  },
+  "fillPrices": {
+    "filled": "Doldurulan fiyatlar: {{number}}",
+    "fileTotal": "Dosyadaki toplam",
+    "spread": "İlaveleri birim fiyatlara dağıt",
+    "status": {
+      "noPrice": "Keşifte fiyat yok",
+      "otherQuantity": "Farklı miktar (dosya / keşif)",
+      "formulaPrice": "Fiyat hücresinde formül var; doldurulmadı"
+    }
   }
 }

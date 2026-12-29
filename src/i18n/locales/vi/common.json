@@ -1208,7 +1208,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} đơn vị không có đơn vị tương ứng được giữ nguyên: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} đơn vị không có đơn vị tương ứng được giữ nguyên: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} đơn vị không có đơn vị tương ứng được giữ nguyên: {{examples}}.",
+        "uReadAsHours": "Đơn vị \"u\" được đọc là giờ. Nếu trong tệp này nó nghĩa là cái, hãy đổi đơn vị của các dòng đó.",
+        "uReadAsPieces": "Đơn vị \"u\" được đọc là cái. Nếu trong tệp này nó nghĩa là giờ, hãy đổi đơn vị của các dòng đó."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Không tìm thấy phần tử <ARTICLE>/<PRODUCT> nào. Đây có phải danh mục BMEcat/DICO không?",

@@ -1208,7 +1208,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "대응 단위가 없는 단위 {{count}}개를 그대로 유지했습니다: {{examples}}.",
-        "unknownUnitsKept_other": "대응 단위가 없는 단위 {{count}}개를 그대로 유지했습니다: {{examples}}."
+        "unknownUnitsKept_other": "대응 단위가 없는 단위 {{count}}개를 그대로 유지했습니다: {{examples}}.",
+        "uReadAsHours": "단위 \"u\"를 시간으로 읽었습니다. 이 파일에서 개수를 뜻한다면 해당 행의 단위를 바꾸세요.",
+        "uReadAsPieces": "단위 \"u\"를 개수로 읽었습니다. 이 파일에서 시간을 뜻한다면 해당 행의 단위를 바꾸세요."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "<ARTICLE>/<PRODUCT> 요소를 찾을 수 없습니다. BMEcat/DICO 카탈로그가 맞습니까?",

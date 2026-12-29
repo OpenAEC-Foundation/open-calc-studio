@@ -26,7 +26,8 @@
       "equipmentPrice": "ציוד (מחיר/יח׳)",
       "unitPrice": "מחיר ליחידה",
       "total": "סה״כ (סכום)"
-    }
+    },
+    "linkFirst": "קשרו תחילה: {{fields}}"
   },
   "quantityPicker": {
     "title": "קישור כמות",
@@ -204,5 +205,27 @@
     "skipped": "שורות ששונו: {{changed}}. שורות שנשארו כפי שהיו, כי השתנו בזמן שהחלון היה פתוח: {{skipped}}.",
     "allPrices": "כל המחירים",
     "wages": "גם שכר שעתי"
+  },
+  "quantityUpdate": {
+    "withoutCode": "סעיפים ללא קוד, נשארים ללא שינוי: {{number}}",
+    "ownLines": "חלק מהשורות שמתחת שומרות על הכמות שלהן",
+    "status": {
+      "duplicate": "הקוד מופיע יותר מפעם אחת",
+      "otherUnit": "יחידה אחרת",
+      "noQuantity": "אין כמות בקובץ",
+      "linked": "הכמות מגיעה משורות מדידה או מקישור",
+      "notInList": "לא בקובץ",
+      "notInEstimate": "לא באומדן"
+    }
+  },
+  "fillPrices": {
+    "filled": "מחירים שמולאו: {{number}}",
+    "fileTotal": "סך הכול בקובץ",
+    "spread": "פיזור התוספות על מחירי היחידה",
+    "status": {
+      "noPrice": "אין מחיר באומדן",
+      "otherQuantity": "כמות אחרת (קובץ / אומדן)",
+      "formulaPrice": "תא המחיר מכיל נוסחה; לא מולא"
+    }
   }
 }
