@@ -1048,7 +1048,20 @@
       "date": "Hintapäivä",
       "applied": "Käytetty lähdehinta",
       "category": "Luokka",
-      "vatBasis": "{{taxName, tax:ALV}}-peruste"
+      "vatBasis": "{{taxName, tax:ALV}}-peruste",
+      "ownPrice": "oma hinta",
+      "ownPriceHint": "Napsauta ja anna oma hintasi. Jätä kenttä tyhjäksi, niin kirjaston hinta palaa.",
+      "ownPriceLibrary": "Hinta kirjastossa: {{price}}",
+      "ownPriceNoLibrary": "Kirjastossa ei ole hintaa tälle resurssille.",
+      "ownPriceInvalid": "Anna luku, joka on vähintään 0.",
+      "ownPriceField": "Hinta: {{name}}",
+      "ownPriceFailed": "Hintaa ei voitu tallentaa tälle tietokoneelle: {{error}}",
+      "ownArticle": "Oma resurssi",
+      "ownArticleAdd": "Lisää oma resurssi",
+      "ownArticles": "Omat resurssit",
+      "ownArticleNeedsDescription": "Anna kuvaus.",
+      "ownArticleRemove": "Poista oma resurssi",
+      "ownArticleRemoveConfirm": "Poistetaanko ”{{name}}” tältä tietokoneelta? Kalkyylien rivit säilyttävät hintansa."
     },
     "import": {
       "gaebBase": "Avaa ensin vastaava GAEB X83 -määräluettelo.",

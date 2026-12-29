@@ -24,14 +24,16 @@ export function previewPriceUpdates(items: CostItem[], schedule: CostSchedule, c
     const matches = byId.get(item.priceOrigin?.itemId ?? item.resourceLibraryId!) ?? [];
     const article = matches.length === 1 ? matches[0] : undefined;
     const origin = item.priceOrigin;
+    // Put in from an article without a price, and still empty: an own price for exactly that article fills it.
+    const fillsIn = !origin && !!article?.libraryPrice && item.normUnitPrice == null && !item.percentageBase;
     let status: PriceUpdateStatus;
     if (!active.has(item.id)) status = 'inactive';
-    else if (!origin || !matches.length) status = 'unmatched';
+    else if ((!origin && !fillsIn) || !matches.length) status = 'unmatched';
     else if (matches.length > 1) status = 'ambiguous';
     else if (item.tariefGroep) status = 'tariff';
-    else if (origin.locked || item.normUnitPrice !== origin.price) status = 'override';
-    else if (article!.unitSupported === false || item.unit !== article!.unit || origin.unit !== article!.unit) status = 'unit';
-    else if (!article!.currency || article!.currency !== schedule.currency || origin.currency !== schedule.currency) status = 'currency';
+    else if (origin && (origin.locked || item.normUnitPrice !== origin.price)) status = 'override';
+    else if (article!.unitSupported === false || item.unit !== article!.unit || (origin && origin.unit !== article!.unit)) status = 'unit';
+    else if (!article!.currency || article!.currency !== schedule.currency || (origin && origin.currency !== schedule.currency)) status = 'currency';
     else if (article!.defaultUnitPrice == null || !Number.isFinite(article!.defaultUnitPrice) || article!.defaultUnitPrice! < 0) status = 'missing-price';
     else status = article!.defaultUnitPrice === item.normUnitPrice ? 'unchanged' : 'changed';
     return { itemId: item.id, description: item.description, before: item.normUnitPrice, after: article?.defaultUnitPrice ?? null, status, article };

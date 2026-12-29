@@ -3,10 +3,15 @@ import React, { useState, useMemo, useRef, useEffect, useLayoutEffect, useCallba
 import { useTranslation } from 'react-i18next';
 import { useAppStore, useAppStoreFields } from '@/state/appStore';
 import type { ResourceLibraryItem, ResourceType } from '@/types/costModel';
-import { formatCurrency } from '@/utils/formatting';
+import { formatCurrency, formatCurrencyKeepZero, formatMoneyKeepZero } from '@/utils/formatting';
+import { confirmDialog } from '@/utils/confirmDialog';
 import { formatUnit } from '@/i18n/formatUnit';
 import { capturePriceOrigin } from '@/services/pricing/priceUpdates';
 import { activeLibrariesOf, assignedCountryLibrary, COUNTRY_LIBRARY, ENGLISH_LIBRARY, hasPriceLibrary, isBuiltInLibraryItem, libraryOfCountry, priceCountryOf } from '@/services/pricing/priceLibraries';
+import { activateOwnLibrary } from '@/services/pricing/choosePriceCountry';
+import { clearOwnPrice, isOwnArticle, loadOwnPrices, OWN_ARTICLES_ID, ownPricesLoadError, removeOwnArticle, setOwnPrice } from '@/services/pricing/ownPrices';
+import { OwnArticleDialog } from './OwnArticleDialog';
+import { OwnPriceField, type OwnPriceChange } from './OwnPriceField';
 import { libraryChoiceName, PriceLibraryPanel, useOwnLibraries, type PanelMessage } from './PriceLibraryPanel';
 import { Banner } from './Banner';
 import { useDescriptionWidth } from './useDescriptionWidth';
@@ -34,6 +39,17 @@ let lastOffset = { x: 0, y: 0 };
 let lastSize: { width: number; height: number } | null = null;
 const DEFAULT_SIDE_WIDTH = 260;
 let lastSideWidth = DEFAULT_SIDE_WIDTH;
+
+const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+/** Hover text of a price: what a click does, or for an own price what the library says. */
+function priceTitle(item: ResourceLibraryItem): string | undefined {
+  if (item.unitSupported === false) return undefined;
+  if (!item.libraryPrice) return uiText('pricing.ownPriceHint', 'Click to enter your own price. Leave it empty to go back to the library price.');
+  const { price, currency } = item.libraryPrice;
+  if (price === null) return uiText('pricing.ownPriceNoLibrary', 'The library has no price for this resource.');
+  return uiText('pricing.ownPriceLibrary', 'Library price: {{price}}', { price: currency ? formatMoneyKeepZero(price, currency) : formatCurrencyKeepZero(price) });
+}
 
 export const ResourcePicker: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -87,8 +103,28 @@ export const ResourcePicker: React.FC = () => {
     setInView(old => (old.first === first && old.count === count ? old : { first, count }));
   }, []);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const estimateCurrency = useAppStore(s => s.schedule.currency);
+  /** Article whose price is a text field now. The ref is ahead of the state: leaving a field that is already gone must save nothing. */
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const editing = useRef<{ id: string; invalid: boolean } | null>(null);
+  /** The price being stored; false when that failed. Adding the resource waits for it. */
+  const saving = useRef<Promise<boolean> | null>(null);
+  const [addingArticle, setAddingArticle] = useState(false);
+  /** A new own article, to select as soon as it is in the list. */
+  const [selectId, setSelectId] = useState<string | null>(null);
+  const editPrice = (item: ResourceLibraryItem) => {
+    if (item.unitSupported === false || editing.current?.id === item.id) return;
+    editing.current = { id: item.id, invalid: false };
+    setEditingId(item.id);
+  };
+  const stopEditing = () => { editing.current = null; setEditingId(null); };
   // Tab stays in the dialog, Escape closes it, focus returns to where it came from.
-  useDialogFocus(dialogRef, resourcePickerOpen, closeResourcePicker);
+  // With a price field open, Escape only closes that field.
+  useDialogFocus(dialogRef, resourcePickerOpen, () => {
+    if (!editing.current) return closeResourcePicker();
+    stopEditing();
+    searchRef.current?.focus();
+  });
 
   // Move the window by dragging its title bar (#161). The title bar never
   // leaves the screen, so the window can always be caught again.
@@ -160,6 +196,10 @@ export const ResourcePicker: React.FC = () => {
       setSearch('');
       setSelectedCategory(null);
       setSelectedIndex(0);
+      stopEditing();
+      setAddingArticle(false);
+      setSelectId(null);
+      if (ownPricesLoadError() !== null) void loadOwnPrices();
       setTimeout(() => searchRef.current?.focus(), 50);
     }
   }, [resourcePickerOpen]);
@@ -202,6 +242,22 @@ export const ResourcePicker: React.FC = () => {
       row?.scrollIntoView({ block: 'nearest' });
     }
   }, [selectedIndex]);
+
+  // Select the article that was just added, once the list has it.
+  useEffect(() => {
+    if (selectId === null) return;
+    const index = filtered.findIndex(i => i.id === selectId);
+    if (index === -1) return;
+    setSelectId(null);
+    setSelectedIndex(index);
+    // Same place as the row that was selected: the effect above does not run then.
+    listRef.current?.querySelector(`[data-index="${index}"]`)?.scrollIntoView({ block: 'nearest' });
+  }, [selectId, filtered]);
+
+  // An open price field ends with its row: it must not take the focus back when a search shows the row again.
+  useEffect(() => {
+    if (editingId !== null && !filtered.some(i => i.id === editingId)) stopEditing();
+  }, [editingId, filtered]);
 
   // Another list, or a list of another height: other rows are in view.
   const longList = filtered.length > LONG_LIST;
@@ -268,7 +324,54 @@ export const ResourcePicker: React.FC = () => {
     closeResourcePicker();
   }, [target, pushHistory, items, addRegel, closeResourcePicker, t]);
 
+  /** Finish the price field: store what was typed, or nothing when it did not change. */
+  const finishPrice = (item: ResourceLibraryItem, change: OwnPriceChange, byEnter: boolean) => {
+    if (editing.current?.id !== item.id) return;
+    stopEditing();
+    if (byEnter) searchRef.current?.focus();
+    if (change.kind === 'none') return;
+    setError('');
+    const run = (async () => {
+      try {
+        if (change.kind === 'set') await setOwnPrice(item.id, estimateCurrency, change.price);
+        else await clearOwnPrice(item.id, estimateCurrency);
+        return true;
+      } catch (e) {
+        setError(uiText('pricing.ownPriceFailed', 'The price could not be saved on this computer: {{error}}', { error: messageOf(e) }));
+        return false;
+      }
+    })();
+    saving.current = run;
+    void run.then(() => { if (saving.current === run) saving.current = null; });
+  };
+
+  /** Add the resource with the price that was typed last: not the old one while that is still being stored. */
+  const insert = useCallback((item: ResourceLibraryItem) => {
+    if (editing.current?.invalid && editing.current.id === item.id) {
+      dialogRef.current?.querySelector<HTMLElement>('.rp-price-input')?.focus();
+      return;
+    }
+    if (!saving.current) return handleSelect(item);
+    void saving.current.then(ok => {
+      const state = useAppStore.getState();
+      const current = state.resourceLibrary.find(i => i.id === item.id);
+      if (ok && current && state.resourcePickerOpen) handleSelect(current);
+    });
+  }, [handleSelect]);
+
+  const removeArticle = async (item: ResourceLibraryItem) => {
+    if (!await confirmDialog(uiText('pricing.ownArticleRemoveConfirm', 'Remove “{{name}}” from this computer? Rows in estimates keep their price.', { name: item.description || item.code }))) return;
+    try {
+      await removeOwnArticle(item.id);
+      setError('');
+    } catch (e) { setError(messageOf(e)); }
+    // The button can be gone with the article.
+    searchRef.current?.focus();
+  };
+
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    // A price field has its own keys.
+    if ((e.target as HTMLElement).classList.contains('rp-price-input')) return;
     // Arrows, Enter and Space in the library controls belong to those controls.
     const tag = (e.target as HTMLElement).tagName;
     if ((tag === 'SELECT' || tag === 'BUTTON' || (tag === 'INPUT' && (e.target as HTMLInputElement).type !== 'text')) && e.key !== 'Escape') return;
@@ -278,15 +381,18 @@ export const ResourcePicker: React.FC = () => {
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setSelectedIndex(i => Math.max(i - 1, 0));
+    } else if (e.key === 'F2') {
+      e.preventDefault();
+      if (filtered[selectedIndex]) editPrice(filtered[selectedIndex]);
     } else if (e.key === 'Enter') {
       e.preventDefault();
       if (filtered[selectedIndex]) {
-        handleSelect(filtered[selectedIndex]);
+        insert(filtered[selectedIndex]);
       }
     } else if (e.key === 'Escape') {
       closeResourcePicker();
     }
-  }, [filtered, selectedIndex, handleSelect, closeResourcePicker]);
+  }, [filtered, selectedIndex, insert, closeResourcePicker]);
 
   const { descriptionWidth, resizeHandle } = useDescriptionWidth(listRef);
 
@@ -300,8 +406,9 @@ export const ResourcePicker: React.FC = () => {
   const dismissCountryNote = () => setClosedNote(country);
 
   return (
-    // A click on the backdrop closes, but not the one that ends moving or
-    // resizing the window with the pointer outside it.
+    <>
+    {/* A click on the backdrop closes, but not the one that ends moving or
+        resizing the window with the pointer outside it. */}
     <div className="resource-picker-overlay"
       onPointerDown={e => { downInside.current = e.target !== e.currentTarget; }}
       onClick={e => { if (e.target === e.currentTarget && !downInside.current) closeResourcePicker(); downInside.current = false; }}>
@@ -419,7 +526,7 @@ export const ResourcePicker: React.FC = () => {
                     data-resource-id={item.id}
                     className={`resource-picker-row${idx === selectedIndex ? ' selected' : ''}${item.unitSupported === false ? ' blocked' : ''}`}
                     onClick={() => setSelectedIndex(idx)}
-                    onDoubleClick={() => handleSelect(item)}
+                    onDoubleClick={() => insert(item)}
                   >
                     <span className="rp-col-code" title={item.code}>{item.code}</span>
                     <span className="rp-col-desc" title={library ? `${item.description} · ${library}` : item.description}>
@@ -436,13 +543,33 @@ export const ResourcePicker: React.FC = () => {
                       </span>
                     </span>
                     <span className="rp-col-unit">{item.unitSupported === false ? item.originalUnit : formatUnit(item.unit, t)}</span>
-                    <span className={`rp-col-price${item.defaultUnitPrice === null ? ' empty' : ''}`} title={item.defaultUnitPrice !== null ? undefined : uiText("pricing.enter", "Enter price")}>
-                      {item.defaultUnitPrice !== null ? formatCurrency(item.defaultUnitPrice) : uiText("pricing.enter", "Enter price")}
+                    <span
+                      className={`rp-col-price${editingId === item.id ? ' editing' : item.libraryPrice ? ' own' : item.defaultUnitPrice === null ? ' empty' : ''}${item.unitSupported === false ? '' : ' editable'}`}
+                      title={editingId === item.id ? undefined : priceTitle(item)}
+                      onClick={() => editPrice(item)}
+                      onDoubleClick={item.unitSupported === false ? undefined : e => e.stopPropagation()}
+                    >
+                      {editingId === item.id
+                        ? <OwnPriceField
+                            item={item}
+                            currency={estimateCurrency}
+                            onDone={(change, byEnter) => finishPrice(item, change, byEnter)}
+                            onInvalid={() => { if (editing.current?.id === item.id) editing.current.invalid = true; }}
+                          />
+                        : item.defaultUnitPrice === null ? uiText("pricing.enter", "Enter price")
+                        // An own price of 0 is a choice, so it shows; an empty cell would hide it.
+                        : item.libraryPrice || isOwnArticle(item) ? formatCurrencyKeepZero(item.defaultUnitPrice) : formatCurrency(item.defaultUnitPrice)}
+                      {editingId !== item.id && item.libraryPrice && <span className="rp-own-price">{uiText('pricing.ownPrice', 'own price')}</span>}
                     </span>
                   </div>
                 );
               })}
               </div>
+            </div>
+            <div className="rp-list-actions">
+              <button type="button" className="rp-link-btn rp-own-article-add" title={uiText('pricing.ownArticleAdd', 'Add own resource')} onClick={() => setAddingArticle(true)}>
+                <span aria-hidden="true">+ </span>{uiText('pricing.ownArticle', 'Own resource')}
+              </button>
             </div>
           </div>
         </div>
@@ -455,6 +582,11 @@ export const ResourcePicker: React.FC = () => {
               ? uiText('pricing.addTo', 'Adds to: {{name}}', { name: [target.post.code, target.post.description].filter(Boolean).join(' ') || '—' })
               : uiText('pricing.addToNew', 'Adds to a new estimate item')}</div>
           </div>
+          {selected && isOwnArticle(selected) && (
+            <button type="button" className="rp-link-btn rp-own-article-remove" onClick={() => void removeArticle(selected)}>
+              {uiText('pricing.ownArticleRemove', 'Remove own resource')}
+            </button>
+          )}
           <span className="resource-picker-hint">
             {t('resourceHint', { count: filtered.length })}
           </span>
@@ -462,12 +594,28 @@ export const ResourcePicker: React.FC = () => {
             type="button"
             className="resource-picker-add-btn"
             disabled={filtered.length === 0 || selected?.unitSupported === false}
-            onClick={() => selected && handleSelect(selected)}
+            onClick={() => selected && insert(selected)}
           >
             {t('add')}
           </button>
         </div>
       </div>
     </div>
+    {/* Beside the window, not in it: its keys and clicks must not reach the list. */}
+    {addingArticle && (
+      <OwnArticleDialog
+        currency={estimateCurrency}
+        onClose={() => setAddingArticle(false)}
+        onAdded={id => {
+          activateOwnLibrary(OWN_ARTICLES_ID);
+          setAddingArticle(false);
+          setSearch('');
+          setSelectedCategory(null);
+          setSelectId(id);
+          setTimeout(() => searchRef.current?.focus());
+        }}
+      />
+    )}
+    </>
   );
 };

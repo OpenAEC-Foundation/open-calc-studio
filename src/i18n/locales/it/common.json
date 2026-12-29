@@ -1048,7 +1048,20 @@
       "date": "Data del prezzo",
       "applied": "Prezzo di origine applicato",
       "category": "Categoria",
-      "vatBasis": "Base {{taxName, tax:IVA}}"
+      "vatBasis": "Base {{taxName, tax:IVA}}",
+      "ownPrice": "prezzo proprio",
+      "ownPriceHint": "Fai clic per inserire il tuo prezzo. Lascia vuoto il campo per tornare al prezzo della libreria.",
+      "ownPriceLibrary": "Prezzo della libreria: {{price}}",
+      "ownPriceNoLibrary": "La libreria non ha un prezzo per questa risorsa.",
+      "ownPriceInvalid": "Inserisci un numero uguale o maggiore di 0.",
+      "ownPriceField": "Prezzo di {{name}}",
+      "ownPriceFailed": "Impossibile salvare il prezzo su questo computer: {{error}}",
+      "ownArticle": "Risorsa propria",
+      "ownArticleAdd": "Aggiungi risorsa propria",
+      "ownArticles": "Risorse proprie",
+      "ownArticleNeedsDescription": "Inserisci una descrizione.",
+      "ownArticleRemove": "Rimuovi risorsa propria",
+      "ownArticleRemoveConfirm": "Rimuovere “{{name}}” da questo computer? Le righe nei computi mantengono il loro prezzo."
     },
     "import": {
       "gaebBase": "Apri prima l'elenco prestazioni GAEB X83 corrispondente.",

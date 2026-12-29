@@ -1048,7 +1048,20 @@
       "date": "تاریخ قیمت",
       "applied": "قیمت منبع اعمال‌شده",
       "category": "دسته‌بندی",
-      "vatBasis": "مبنای {{taxName, tax:مالیات بر ارزش افزوده}}"
+      "vatBasis": "مبنای {{taxName, tax:مالیات بر ارزش افزوده}}",
+      "ownPrice": "قیمت شخصی",
+      "ownPriceHint": "برای وارد کردن قیمت خود کلیک کنید. برای بازگشت به قیمت کتابخانه، کادر را خالی بگذارید.",
+      "ownPriceLibrary": "قیمت کتابخانه: {{price}}",
+      "ownPriceNoLibrary": "کتابخانه برای این منبع قیمتی ندارد.",
+      "ownPriceInvalid": "عددی برابر با 0 یا بیشتر وارد کنید.",
+      "ownPriceField": "قیمت {{name}}",
+      "ownPriceFailed": "قیمت روی این رایانه ذخیره نشد: {{error}}",
+      "ownArticle": "منبع شخصی",
+      "ownArticleAdd": "افزودن منبع شخصی",
+      "ownArticles": "منابع شخصی",
+      "ownArticleNeedsDescription": "شرحی وارد کنید.",
+      "ownArticleRemove": "حذف منبع شخصی",
+      "ownArticleRemoveConfirm": "«{{name}}» از این رایانه حذف شود؟ ردیف‌های برآوردها قیمت خود را نگه می‌دارند."
     },
     "import": {
       "gaebBase": "ابتدا فهرست مقادیر GAEB X83 متناظر را باز کنید.",

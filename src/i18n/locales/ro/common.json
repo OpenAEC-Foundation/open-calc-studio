@@ -1049,7 +1049,20 @@
       "date": "Data prețului",
       "applied": "Preț sursă aplicat",
       "category": "Categorie",
-      "vatBasis": "Bază {{taxName, tax:TVA}}"
+      "vatBasis": "Bază {{taxName, tax:TVA}}",
+      "ownPrice": "preț propriu",
+      "ownPriceHint": "Faceți clic pentru a introduce propriul preț. Lăsați câmpul gol pentru a reveni la prețul din bibliotecă.",
+      "ownPriceLibrary": "Preț din bibliotecă: {{price}}",
+      "ownPriceNoLibrary": "Biblioteca nu are un preț pentru această resursă.",
+      "ownPriceInvalid": "Introduceți un număr mai mare sau egal cu 0.",
+      "ownPriceField": "Preț pentru {{name}}",
+      "ownPriceFailed": "Prețul nu a putut fi salvat pe acest computer: {{error}}",
+      "ownArticle": "Resursă proprie",
+      "ownArticleAdd": "Adăugare resursă proprie",
+      "ownArticles": "Resurse proprii",
+      "ownArticleNeedsDescription": "Introduceți o descriere.",
+      "ownArticleRemove": "Eliminare resursă proprie",
+      "ownArticleRemoveConfirm": "Eliminați „{{name}}” de pe acest computer? Rândurile din devize își păstrează prețul."
     },
     "import": {
       "gaebBase": "Deschideți mai întâi lista de cantități GAEB X83 corespunzătoare.",

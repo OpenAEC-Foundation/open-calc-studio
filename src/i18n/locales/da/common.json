@@ -1048,7 +1048,20 @@
       "date": "Prisdato",
       "applied": "Anvendt kildepris",
       "category": "Kategori",
-      "vatBasis": "{{taxName, tax:Moms}}grundlag"
+      "vatBasis": "{{taxName, tax:Moms}}grundlag",
+      "ownPrice": "egen pris",
+      "ownPriceHint": "Klik for at indtaste din egen pris. Lad feltet være tomt for at gå tilbage til bibliotekets pris.",
+      "ownPriceLibrary": "Pris i biblioteket: {{price}}",
+      "ownPriceNoLibrary": "Biblioteket har ingen pris for denne ressource.",
+      "ownPriceInvalid": "Indtast et tal på 0 eller derover.",
+      "ownPriceField": "Pris på {{name}}",
+      "ownPriceFailed": "Prisen kunne ikke gemmes på denne computer: {{error}}",
+      "ownArticle": "Egen ressource",
+      "ownArticleAdd": "Tilføj egen ressource",
+      "ownArticles": "Egne ressourcer",
+      "ownArticleNeedsDescription": "Indtast en beskrivelse.",
+      "ownArticleRemove": "Fjern egen ressource",
+      "ownArticleRemoveConfirm": "Fjern “{{name}}” fra denne computer? Rækker i kalkulationer beholder deres pris."
     },
     "import": {
       "gaebBase": "Åbn først den tilhørende GAEB X83-tilbudsliste.",

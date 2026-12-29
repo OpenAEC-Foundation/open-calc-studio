@@ -480,13 +480,13 @@ A price library is a list of resources (labour, materials, equipment, subcontrac
 1. Click the estimate item the resource belongs to.
 2. On the **Budget** tab, click **Price library**.
 3. Type part of a code, name or category in the search box, or pick a category on the left.
-4. Select the resource and click **Add**, or double-click it. `Enter` adds the selected resource; `Esc` closes the window.
+4. Select the resource and click **Add**, or double-click its description. `Enter` adds the selected resource; `Esc` closes the window.
 
 The resource becomes a calculation line under the item. At the bottom of the window **Adds to:** shows which item that will be. With no item selected, a new estimate item is made.
 
 Long descriptions: drag the edge next to **Description** to make the column wider, or double-click it to fit the longest text in view.
 
-A resource without a price shows **Enter price**. It is added without a price and with a note to fill in a checked price.
+A resource without a price shows **Enter price**. Click it to enter your own price. Without that it is added without a price and with a note to fill in a checked price.
 
 ### Which libraries you see
 
@@ -496,6 +496,30 @@ On the left, under **Price libraries**, you switch libraries on or off for this 
 - Your own libraries: price lists you imported. They are kept on this computer, so every estimate can use them.
 
 Next to an own library you can rename it, load a **New version…** of the same list, or **Remove** it. Rows already in an estimate keep their prices.
+
+### Enter your own price
+
+You can change the prices in the list, also in the English library and in your own price lists.
+
+1. In the price library window, click the price, or **Enter price** if there is none.
+2. Type your price and press `Enter`. `Esc` cancels.
+
+Below the price you now see **own price**. Point at it to see the price of the library. To go back to the library price, click your price, empty the field and press `Enter`.
+
+- Your own prices are kept on this computer, for all your estimates. They are not in the estimate file.
+- An own price applies to one currency. A price in euros does not show in an estimate in dollars.
+- A new version of the library or price list does not change your own price.
+- Rows already in an estimate do not change by themselves. Click **Review price updates** to take over the new price there. See [Price sources and updates](#price-sources-and-updates).
+
+### Add your own resource
+
+Is a resource not in any library? Then add it yourself.
+
+1. At the end of the list, click **Own resource**.
+2. Fill in the description, type and unit. You can leave the code and the price empty.
+3. Click **Save**.
+
+It goes into the library **Own resources**, which is switched on for this estimate. It is kept on this computer, so you can use it in other estimates too: switch **Own resources** on there. To remove one, select it and click **Remove own resource** at the bottom. Rows in estimates keep their price.
 
 ### Import your own price list
 
@@ -1179,7 +1203,7 @@ A line you added from a price library remembers its source. Select the line and 
 4. In the table, tick the rows you want to update, or click **Select all changes**.
 5. Click **Apply selected prices**.
 
-**Compare loaded catalogue** compares the estimate with the price libraries that are switched on now, for example after you loaded a new version of your own price list. **Catalogue JSON** reads a newer catalogue file with the same catalogue and article codes.
+**Compare loaded catalogue** compares the estimate with the price libraries that are switched on now, for example after you loaded a new version of your own price list or entered an own price in the library. **Catalogue JSON** reads a newer catalogue file with the same catalogue and article codes.
 
 Only rows with the status **Changed** can be ticked. The other statuses tell you why a row is left alone:
 

@@ -1050,7 +1050,20 @@
       "date": "תאריך המחיר",
       "applied": "מחיר המקור שהוחל",
       "category": "קטגוריה",
-      "vatBasis": "בסיס {{taxName, tax:מע״מ}}"
+      "vatBasis": "בסיס {{taxName, tax:מע״מ}}",
+      "ownPrice": "מחיר משלך",
+      "ownPriceHint": "לחצו כדי להזין מחיר משלכם. השאירו את השדה ריק כדי לחזור למחיר הספרייה.",
+      "ownPriceLibrary": "מחיר בספרייה: {{price}}",
+      "ownPriceNoLibrary": "אין בספרייה מחיר למשאב הזה.",
+      "ownPriceInvalid": "הזינו מספר 0 או יותר.",
+      "ownPriceField": "המחיר של {{name}}",
+      "ownPriceFailed": "לא ניתן היה לשמור את המחיר במחשב הזה: {{error}}",
+      "ownArticle": "משאב משלך",
+      "ownArticleAdd": "הוספת משאב משלך",
+      "ownArticles": "משאבים משלך",
+      "ownArticleNeedsDescription": "הזינו תיאור.",
+      "ownArticleRemove": "הסרת משאב משלך",
+      "ownArticleRemoveConfirm": "להסיר את “{{name}}” מהמחשב הזה? שורות באומדנים שומרות על המחיר שלהן."
     },
     "import": {
       "gaebBase": "יש לפתוח תחילה את כתב הכמויות GAEB X83 התואם.",

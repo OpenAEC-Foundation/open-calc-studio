@@ -1048,7 +1048,20 @@
       "date": "Prisdato",
       "applied": "Brukt kildepris",
       "category": "Kategori",
-      "vatBasis": "{{taxName, tax:Mva}}-grunnlag"
+      "vatBasis": "{{taxName, tax:Mva}}-grunnlag",
+      "ownPrice": "egen pris",
+      "ownPriceHint": "Klikk for å skrive inn din egen pris. La feltet stå tomt for å gå tilbake til prisen i biblioteket.",
+      "ownPriceLibrary": "Pris i biblioteket: {{price}}",
+      "ownPriceNoLibrary": "Biblioteket har ingen pris for denne ressursen.",
+      "ownPriceInvalid": "Skriv inn et tall på 0 eller mer.",
+      "ownPriceField": "Pris på {{name}}",
+      "ownPriceFailed": "Prisen kunne ikke lagres på denne datamaskinen: {{error}}",
+      "ownArticle": "Egen ressurs",
+      "ownArticleAdd": "Legg til egen ressurs",
+      "ownArticles": "Egne ressurser",
+      "ownArticleNeedsDescription": "Skriv inn en beskrivelse.",
+      "ownArticleRemove": "Fjern egen ressurs",
+      "ownArticleRemoveConfirm": "Fjerne «{{name}}» fra denne datamaskinen? Rader i kalkyler beholder prisen sin."
     },
     "import": {
       "gaebBase": "Åpne først den tilhørende GAEB X83-mengdebeskrivelsen.",

@@ -1048,7 +1048,20 @@
       "date": "วันที่ของราคา",
       "applied": "ราคาจากแหล่งที่มาที่นำไปใช้",
       "category": "หมวดหมู่",
-      "vatBasis": "ฐาน{{taxName, tax:ภาษีมูลค่าเพิ่ม}}"
+      "vatBasis": "ฐาน{{taxName, tax:ภาษีมูลค่าเพิ่ม}}",
+      "ownPrice": "ราคาของตนเอง",
+      "ownPriceHint": "คลิกเพื่อกรอกราคาของคุณเอง เว้นว่างไว้เพื่อกลับไปใช้ราคาจากคลัง",
+      "ownPriceLibrary": "ราคาในคลัง: {{price}}",
+      "ownPriceNoLibrary": "คลังไม่มีราคาสำหรับทรัพยากรนี้",
+      "ownPriceInvalid": "กรอกตัวเลขตั้งแต่ 0 ขึ้นไป",
+      "ownPriceField": "ราคาของ {{name}}",
+      "ownPriceFailed": "บันทึกราคาในคอมพิวเตอร์เครื่องนี้ไม่ได้: {{error}}",
+      "ownArticle": "ทรัพยากรของตนเอง",
+      "ownArticleAdd": "เพิ่มทรัพยากรของตนเอง",
+      "ownArticles": "รายการทรัพยากรของตนเอง",
+      "ownArticleNeedsDescription": "กรอกคำอธิบาย",
+      "ownArticleRemove": "นำทรัพยากรของตนเองออก",
+      "ownArticleRemoveConfirm": "นำ “{{name}}” ออกจากคอมพิวเตอร์เครื่องนี้หรือไม่ แถวในการประมาณราคายังคงราคาเดิม"
     },
     "import": {
       "gaebBase": "เปิดบัญชีปริมาณงาน GAEB X83 ที่ตรงกันก่อน",

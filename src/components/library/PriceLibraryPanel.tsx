@@ -8,6 +8,7 @@ import {
 import { activateAllLibraries, choosePriceCountry, toggleLibrary } from '@/services/pricing/choosePriceCountry';
 import { listOwnLibraries, loadOwnLibraries, ownLibrariesLoaded, ownLibraryLoadError, removeOwnLibrary, renameOwnLibrary, setOwnLibraryCountry, subscribeOwnLibraries, type OwnLibraryInfo } from '@/services/pricing/ownLibraries';
 import { OWN_LIBRARY_FILE_TYPES } from '@/services/pricing/ownLibraryImport';
+import { OWN_ARTICLES_ID } from '@/services/pricing/ownPrices';
 import { ownLibraryImportedMessage } from '@/services/pricing/installOwnLibrary';
 import { importOwnLibraryFile } from './importOwnLibraryFile';
 import { countryName, countryOptions } from '@/utils/countries';
@@ -177,7 +178,8 @@ export const PriceLibraryPanel: React.FC<{ onChange: () => void; onMessage: (mes
             <div className="rp-lib-text">
               <label htmlFor={id} title={library.name}>{library.name}</label>
               <span className="rp-lib-meta" title={library.fileName}>
-                {uiText('pricing.ownMeta', '{{count}} resources · {{file}} · {{date}}', { count: library.count, file: library.fileName, date: date(library.importedAt) })}
+                {/* The library of own articles has no file: leave out its empty place. */}
+                {uiText('pricing.ownMeta', '{{count}} resources · {{file}} · {{date}}', { count: library.count, file: library.fileName, date: date(library.importedAt) }).split('·').map(part => part.trim()).filter(Boolean).join(' · ')}
                 {[library.currency, library.region].filter(Boolean).join(' · ') && ` · ${[library.currency, library.region].filter(Boolean).join(' · ')}`}
               </span>
               {library.countryLibraryFor && !hasPriceLibrary(library.countryLibraryFor) && (
@@ -195,7 +197,8 @@ export const PriceLibraryPanel: React.FC<{ onChange: () => void; onMessage: (mes
             </div>
             <span className="rp-lib-actions">
               <button type="button" className="rp-icon-btn" title={uiText('pricing.rename', 'Rename')} aria-label={`${uiText('pricing.rename', 'Rename')}: ${library.name}`} onClick={() => void rename(library)}><Icon d={ICON_RENAME} /></button>
-              <button type="button" className="rp-icon-btn" title={uiText('pricing.newVersion', 'New version…')} aria-label={`${uiText('pricing.newVersion', 'New version…')}: ${library.name}`} onClick={() => openFile(library.id)}><Icon d={ICON_UPDATE} /></button>
+              {/* A file as new version would replace the articles the user typed. */}
+              {library.id !== OWN_ARTICLES_ID && <button type="button" className="rp-icon-btn" title={uiText('pricing.newVersion', 'New version…')} aria-label={`${uiText('pricing.newVersion', 'New version…')}: ${library.name}`} onClick={() => openFile(library.id)}><Icon d={ICON_UPDATE} /></button>}
               <button type="button" className="rp-icon-btn danger" title={uiText('pricing.remove', 'Remove')} aria-label={`${uiText('pricing.remove', 'Remove')}: ${library.name}`} onClick={() => void remove(library)}><Icon d={ICON_REMOVE} /></button>
             </span>
           </div>

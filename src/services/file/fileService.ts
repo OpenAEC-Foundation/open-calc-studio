@@ -5,6 +5,7 @@ import { defaultCompanyInfo } from '@/state/slices/companySlice';
 import { createDefaultProjectInfo } from '@/types/costModel';
 import { synthesizeStaartItems, ensureBtwLaagItem } from '@/services/calculation/staartDefaults';
 import { usedPriceArticles } from '@/services/pricing/priceUpdates';
+import { libraryForFile } from '@/services/pricing/priceLibraries';
 import { generateIfcGuid, toIfcGlobalId } from '@/services/ifc/ifcHelpers';
 
 /**
@@ -32,7 +33,8 @@ function createProjectFile(
     version: FILE_FORMAT_VERSION,
     schedule,
     items,
-    resourceLibrary: usedPriceArticles(items),
+    // An own price can give an article of the English library a price link; those articles stay out of the file.
+    resourceLibrary: libraryForFile(usedPriceArticles(items)),
     companyInfo: companyInfo ?? { ...defaultCompanyInfo },
     spreadsheets: spreadsheetsData,
     offerte,

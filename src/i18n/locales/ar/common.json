@@ -1052,7 +1052,20 @@
       "date": "تاريخ السعر",
       "applied": "سعر المصدر المطبَّق",
       "category": "الفئة",
-      "vatBasis": "أساس {{taxName, tax:ضريبة القيمة المضافة}}"
+      "vatBasis": "أساس {{taxName, tax:ضريبة القيمة المضافة}}",
+      "ownPrice": "سعر خاص",
+      "ownPriceHint": "انقر لإدخال سعرك الخاص. اترك الحقل فارغًا للعودة إلى سعر المكتبة.",
+      "ownPriceLibrary": "سعر المكتبة: {{price}}",
+      "ownPriceNoLibrary": "لا يوجد في المكتبة سعر لهذا المورد.",
+      "ownPriceInvalid": "أدخل رقمًا يساوي 0 أو أكبر.",
+      "ownPriceField": "سعر {{name}}",
+      "ownPriceFailed": "تعذر حفظ السعر على هذا الكمبيوتر: {{error}}",
+      "ownArticle": "مورد خاص",
+      "ownArticleAdd": "إضافة مورد خاص",
+      "ownArticles": "الموارد الخاصة",
+      "ownArticleNeedsDescription": "أدخل وصفًا.",
+      "ownArticleRemove": "إزالة المورد الخاص",
+      "ownArticleRemoveConfirm": "إزالة “{{name}}” من هذا الكمبيوتر؟ تحتفظ الصفوف في التقديرات بأسعارها."
     },
     "import": {
       "gaebBase": "افتح جدول كميات GAEB X83 المطابق أولاً.",

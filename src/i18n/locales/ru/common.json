@@ -1048,7 +1048,20 @@
       "date": "Дата цены",
       "applied": "Применённая цена источника",
       "category": "Категория",
-      "vatBasis": "База {{taxName, tax:НДС}}"
+      "vatBasis": "База {{taxName, tax:НДС}}",
+      "ownPrice": "своя цена",
+      "ownPriceHint": "Нажмите, чтобы ввести свою цену. Оставьте поле пустым, чтобы вернуть цену из библиотеки.",
+      "ownPriceLibrary": "Цена в библиотеке: {{price}}",
+      "ownPriceNoLibrary": "В библиотеке нет цены для этого ресурса.",
+      "ownPriceInvalid": "Введите число не меньше 0.",
+      "ownPriceField": "Цена: {{name}}",
+      "ownPriceFailed": "Не удалось сохранить цену на этом компьютере: {{error}}",
+      "ownArticle": "Свой ресурс",
+      "ownArticleAdd": "Добавить свой ресурс",
+      "ownArticles": "Свои ресурсы",
+      "ownArticleNeedsDescription": "Введите описание.",
+      "ownArticleRemove": "Удалить свой ресурс",
+      "ownArticleRemoveConfirm": "Удалить «{{name}}» с этого компьютера? Строки в сметах сохранят свою цену."
     },
     "import": {
       "gaebBase": "Сначала откройте соответствующую ведомость объёмов GAEB X83.",

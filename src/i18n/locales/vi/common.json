@@ -1048,7 +1048,20 @@
       "date": "Ngày giá",
       "applied": "Giá nguồn đã áp dụng",
       "category": "Danh mục",
-      "vatBasis": "Cơ sở tính {{taxName, tax:thuế GTGT}}"
+      "vatBasis": "Cơ sở tính {{taxName, tax:thuế GTGT}}",
+      "ownPrice": "giá riêng",
+      "ownPriceHint": "Bấm để nhập giá của riêng bạn. Để trống để quay lại giá trong thư viện.",
+      "ownPriceLibrary": "Giá trong thư viện: {{price}}",
+      "ownPriceNoLibrary": "Thư viện không có giá cho tài nguyên này.",
+      "ownPriceInvalid": "Hãy nhập một số từ 0 trở lên.",
+      "ownPriceField": "Giá của {{name}}",
+      "ownPriceFailed": "Không thể lưu giá trên máy tính này: {{error}}",
+      "ownArticle": "Tài nguyên riêng",
+      "ownArticleAdd": "Thêm tài nguyên riêng",
+      "ownArticles": "Danh sách tài nguyên riêng",
+      "ownArticleNeedsDescription": "Hãy nhập mô tả.",
+      "ownArticleRemove": "Xóa tài nguyên riêng",
+      "ownArticleRemoveConfirm": "Xóa “{{name}}” khỏi máy tính này? Các dòng trong dự toán vẫn giữ giá."
     },
     "import": {
       "gaebBase": "Hãy mở bảng khối lượng GAEB X83 tương ứng trước.",

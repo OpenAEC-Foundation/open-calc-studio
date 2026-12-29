@@ -1048,7 +1048,20 @@
       "date": "Prisdatum",
       "applied": "Tillämpat källpris",
       "category": "Kategori",
-      "vatBasis": "{{taxName, tax:Moms}}underlag"
+      "vatBasis": "{{taxName, tax:Moms}}underlag",
+      "ownPrice": "eget pris",
+      "ownPriceHint": "Klicka för att ange ett eget pris. Lämna fältet tomt för att gå tillbaka till bibliotekets pris.",
+      "ownPriceLibrary": "Pris i biblioteket: {{price}}",
+      "ownPriceNoLibrary": "Biblioteket har inget pris för den här resursen.",
+      "ownPriceInvalid": "Ange ett tal som är 0 eller högre.",
+      "ownPriceField": "Pris för {{name}}",
+      "ownPriceFailed": "Priset kunde inte sparas på den här datorn: {{error}}",
+      "ownArticle": "Egen resurs",
+      "ownArticleAdd": "Lägg till egen resurs",
+      "ownArticles": "Egna resurser",
+      "ownArticleNeedsDescription": "Ange en beskrivning.",
+      "ownArticleRemove": "Ta bort egen resurs",
+      "ownArticleRemoveConfirm": "Ta bort ”{{name}}” från den här datorn? Rader i kalkyler behåller sitt pris."
     },
     "import": {
       "gaebBase": "Öppna först den matchande GAEB X83-mängdförteckningen.",

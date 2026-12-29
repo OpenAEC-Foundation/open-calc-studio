@@ -989,6 +989,78 @@
 .rp-col-code { font-family: var(--oa-font-mono, ui-monospace, monospace); font-size: 11px; color: var(--theme-text-secondary); }
 .resource-picker-row.selected .rp-col-code, .resource-picker-row.selected .rp-col-price.empty { color: inherit; }
 .resource-picker-row.blocked { opacity: 0.6; }
+/* A price you can change. The field and the line "own price" are taller than one
+   line of text; the negative margin takes that from the padding of the row, so
+   every row keeps its height (ROW_HEIGHT in ResourcePicker). */
+.rp-col-price.editable { cursor: text; }
+.rp-col-price.editable:not(.editing):hover { text-decoration: underline dotted; text-underline-offset: 2px; }
+.rp-col-price.own { margin-block: -4px; line-height: 13px; }
+.rp-own-price {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 10px;
+  line-height: 11px;
+  color: var(--theme-text-muted, var(--theme-text-secondary));
+}
+.resource-picker-row.selected .rp-own-price { color: inherit; }
+.rp-col-price.editing { margin-block: -4px; overflow: visible; position: relative; }
+.rp-price-input {
+  display: block;
+  width: 100%;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 0 5px;
+  background: var(--theme-dialog-input-bg);
+  border: 1px solid var(--theme-focus-color);
+  border-radius: 3px;
+  color: var(--theme-dialog-input-text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  outline: none;
+}
+.rp-price-input[aria-invalid="true"] { border-color: var(--theme-danger-color, #dc2626); }
+/* Beside the field, inside the row: below it the last row of the list would hide it. */
+.rp-price-error {
+  position: absolute;
+  inset-inline-end: calc(100% + 6px);
+  top: 3px;
+  padding: 0 6px;
+  background: var(--theme-dialog-bg);
+  color: var(--theme-danger-color, #dc2626);
+  font-size: 11px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.rp-list-actions { padding: 7px 12px; border-top: 1px solid var(--theme-border); }
+
+/* ── Add own resource ── */
+.own-article-dialog { width: 380px; }
+.own-article-fields {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  padding: 14px 16px;
+  font-size: 12px;
+}
+.own-article-fields label { color: var(--theme-text-secondary); }
+.own-article-fields input,
+.own-article-fields select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  font: inherit;
+  background: var(--theme-dialog-input-bg);
+  color: var(--theme-dialog-input-text);
+  border: 1px solid var(--theme-dialog-input-border);
+  border-radius: 4px;
+  outline: none;
+}
+.own-article-fields input:focus,
+.own-article-fields select:focus { border-color: var(--theme-focus-color); }
+.own-article-error { grid-column: 1 / -1; margin: 0; color: var(--theme-danger-color, #dc2626); }
 .rp-col-desc { display: flex; align-items: center; gap: 6px; }
 .rp-desc-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 /* Library of the article, when the list mixes libraries (issue #104). */

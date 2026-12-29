@@ -1050,7 +1050,20 @@
       "date": "Datum ceny",
       "applied": "Použitá zdrojová cena",
       "category": "Kategorie",
-      "vatBasis": "Základ {{taxName, tax:DPH}}"
+      "vatBasis": "Základ {{taxName, tax:DPH}}",
+      "ownPrice": "vlastní cena",
+      "ownPriceHint": "Kliknutím zadáte vlastní cenu. Necháte-li pole prázdné, vrátí se cena z knihovny.",
+      "ownPriceLibrary": "Cena v knihovně: {{price}}",
+      "ownPriceNoLibrary": "Knihovna nemá pro tento zdroj cenu.",
+      "ownPriceInvalid": "Zadejte číslo 0 nebo vyšší.",
+      "ownPriceField": "Cena: {{name}}",
+      "ownPriceFailed": "Cenu se nepodařilo uložit na tomto počítači: {{error}}",
+      "ownArticle": "Vlastní zdroj",
+      "ownArticleAdd": "Přidat vlastní zdroj",
+      "ownArticles": "Vlastní zdroje",
+      "ownArticleNeedsDescription": "Zadejte popis.",
+      "ownArticleRemove": "Odebrat vlastní zdroj",
+      "ownArticleRemoveConfirm": "Odebrat „{{name}}“ z tohoto počítače? Řádky v rozpočtech si ponechají cenu."
     },
     "import": {
       "gaebBase": "Nejprve otevřete odpovídající výkaz výměr GAEB X83.",

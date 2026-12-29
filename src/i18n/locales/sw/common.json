@@ -1048,7 +1048,20 @@
       "date": "Tarehe ya bei",
       "applied": "Bei ya chanzo iliyotumika",
       "category": "Kategoria",
-      "vatBasis": "Msingi wa {{taxName, tax:VAT}}"
+      "vatBasis": "Msingi wa {{taxName, tax:VAT}}",
+      "ownPrice": "bei yako",
+      "ownPriceHint": "Bofya ili kuweka bei yako mwenyewe. Acha wazi ili kurudi kwenye bei ya maktaba.",
+      "ownPriceLibrary": "Bei ya maktaba: {{price}}",
+      "ownPriceNoLibrary": "Maktaba haina bei ya rasilimali hii.",
+      "ownPriceInvalid": "Weka nambari 0 au zaidi.",
+      "ownPriceField": "Bei ya {{name}}",
+      "ownPriceFailed": "Bei haikuweza kuhifadhiwa kwenye kompyuta hii: {{error}}",
+      "ownArticle": "Rasilimali yako",
+      "ownArticleAdd": "Ongeza rasilimali yako",
+      "ownArticles": "Rasilimali zako",
+      "ownArticleNeedsDescription": "Weka maelezo.",
+      "ownArticleRemove": "Ondoa rasilimali yako",
+      "ownArticleRemoveConfirm": "Ondoa “{{name}}” kwenye kompyuta hii? Safu katika makadirio huhifadhi bei zake."
     },
     "import": {
       "gaebBase": "Fungua orodha ya viasi ya GAEB X83 inayolingana kwanza.",

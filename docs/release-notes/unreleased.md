@@ -4,6 +4,14 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ## Nog niet uitgebracht
 
+- **Eigen prijzen in de prijsbibliotheek:** klik in de lijst op een prijs of op
+  **Invullen**, typ je eigen prijs en druk op Enter. Dat kan in elke bibliotheek, ook in
+  de Engelse zonder prijzen. Onder de prijs staat dan "eigen prijs"; maak je het vak
+  leeg, dan komt de prijs uit de bibliotheek terug. Met **Eigen artikel** onderaan de
+  lijst voeg je een middel toe dat er niet in staat. Alles blijft op deze computer
+  bewaard, voor al je begrotingen, en een nieuwe prijslijst verandert je eigen prijs
+  niet. Regels die al in een begroting staan, veranderen pas via **Prijsupdates
+  beoordelen**.
 - **Prijslijst van een leverancier goed inlezen** (#358): onder de kolommen kies je
   wat er in de lijst staat (standaard materiaal) en in welke valuta. Een prijs per 100
   wordt een prijs per stuk als je die kolom koppelt. Een prijs als "op aanvraag" houdt

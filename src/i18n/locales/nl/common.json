@@ -1048,7 +1048,20 @@
       "date": "Prijspeildatum",
       "applied": "Toegepaste bronprijs",
       "category": "Categorie",
-      "vatBasis": "{{taxName, tax:Btw}}-basis"
+      "vatBasis": "{{taxName, tax:Btw}}-basis",
+      "ownPrice": "eigen prijs",
+      "ownPriceHint": "Klik om je eigen prijs in te vullen. Maak je het vak leeg, dan komt de prijs uit de bibliotheek terug.",
+      "ownPriceLibrary": "Prijs in de bibliotheek: {{price}}",
+      "ownPriceNoLibrary": "De bibliotheek heeft geen prijs voor dit middel.",
+      "ownPriceInvalid": "Vul een getal van 0 of hoger in.",
+      "ownPriceField": "Prijs van {{name}}",
+      "ownPriceFailed": "De prijs kon niet op deze computer worden bewaard: {{error}}",
+      "ownArticle": "Eigen artikel",
+      "ownArticleAdd": "Eigen artikel toevoegen",
+      "ownArticles": "Eigen artikelen",
+      "ownArticleNeedsDescription": "Vul een omschrijving in.",
+      "ownArticleRemove": "Eigen artikel verwijderen",
+      "ownArticleRemoveConfirm": "“{{name}}” van deze computer verwijderen? Regels in begrotingen houden hun prijs."
     },
     "import": {
       "gaebBase": "Open eerst het bijbehorende GAEB X83-bestek.",

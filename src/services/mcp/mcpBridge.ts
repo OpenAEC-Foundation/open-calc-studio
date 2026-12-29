@@ -8,6 +8,7 @@ import { keepIfcxSource } from '@/services/file/openProject';
 import { createDefaultSchedule } from '@/data/defaultBudget';
 import i18next from 'i18next';
 import { newEstimatePriceCountry } from '@/services/pricing/priceLibraries';
+import { withoutOwnPrices } from '@/services/pricing/ownPrices';
 import { handleApiExport } from './apiExports';
 
 /**
@@ -426,7 +427,8 @@ function handleMutation(mutation: McpMutation) {
       const partial = data.partial as Partial<ResourceLibraryItem> | undefined;
       if (id && partial) {
         store.setResourceLibrary(
-          store.resourceLibrary.map((r) => (r.id === id ? { ...r, ...partial } : r)),
+          // The change is to the article of the library; an own price stays over it.
+          withoutOwnPrices(store.resourceLibrary).map((r) => (r.id === id ? { ...r, ...partial } : r)),
         );
       }
       break;

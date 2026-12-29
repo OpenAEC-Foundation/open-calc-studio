@@ -1149,7 +1149,20 @@
       "date": "Fecha del precio",
       "applied": "Precio de la fuente aplicado",
       "category": "Categoría",
-      "vatBasis": "Base del {{taxName, tax:IVA}}"
+      "vatBasis": "Base del {{taxName, tax:IVA}}",
+      "ownPrice": "precio propio",
+      "ownPriceHint": "Haga clic para introducir su propio precio. Deje el campo vacío para volver al precio de la biblioteca.",
+      "ownPriceLibrary": "Precio de la biblioteca: {{price}}",
+      "ownPriceNoLibrary": "La biblioteca no tiene precio para este recurso.",
+      "ownPriceInvalid": "Introduzca un número igual o mayor que 0.",
+      "ownPriceField": "Precio de {{name}}",
+      "ownPriceFailed": "No se pudo guardar el precio en este equipo: {{error}}",
+      "ownArticle": "Recurso propio",
+      "ownArticleAdd": "Añadir recurso propio",
+      "ownArticles": "Recursos propios",
+      "ownArticleNeedsDescription": "Introduzca una descripción.",
+      "ownArticleRemove": "Quitar recurso propio",
+      "ownArticleRemoveConfirm": "¿Quitar «{{name}}» de este equipo? Las filas de los presupuestos conservan su precio."
     },
     "import": {
       "gaebBase": "Abra primero el estado de mediciones GAEB X83 correspondiente.",

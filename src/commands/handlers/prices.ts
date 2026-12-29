@@ -2,6 +2,7 @@
 import type { CodeScheme } from '@/data/codeLibrary';
 import { chooseLibraries } from '@/services/pricing/choosePriceCountry';
 import { getOwnLibrary, loadOwnLibraries, ownLibrariesLoaded, type OwnLibraryInfo } from '@/services/pricing/ownLibraries';
+import { loadOwnPrices } from '@/services/pricing/ownPrices';
 import { activeLibrariesOf, COUNTRY_LIBRARY, ENGLISH_LIBRARY, missingOwnLibraries, ownLibraryIdOfKey, ownLibraryKey, priceCountryOf } from '@/services/pricing/priceLibraries';
 import type { PriceUpdatePlan, PriceUpdateStatus } from '@/services/pricing/priceUpdates';
 import { COUNTRY_CODES } from '@/utils/countries';
@@ -59,6 +60,7 @@ export const priceHandlers: Handlers = {
 
   'library.search': async ({ search, limit, offset }: { search?: string; limit?: number; offset?: number }) => {
     if (!ownLibrariesLoaded()) await loadOwnLibraries();
+    await loadOwnPrices();
     const { resourceLibrary, schedule } = store();
     const { entries, ...page } = pageOf(resourceLibrary.filter(article => matches(search, article.code, article.description, article.category)), { limit, offset });
     const missing = missingOwnLibraries(schedule);
@@ -68,6 +70,7 @@ export const priceHandlers: Handlers = {
         id: article.id, code: article.code, description: article.description, unit: article.unitSupported === false ? article.originalUnit : article.unit,
         price: article.defaultUnitPrice, currency: article.currency, resourceKind: RESOURCE_KIND[article.resourceType], category: article.category,
         priceDate: article.priceDate, source: article.source,
+        ...(article.libraryPrice ? { ownPrice: true, libraryPrice: article.libraryPrice.price } : {}),
       })),
       ...(missing.length ? { note: `This estimate also uses libraries that are not on this computer: ${missing.join(', ')}.` } : {}),
     };
@@ -102,8 +105,25 @@ export const priceHandlers: Handlers = {
     await desktop('libraries.remove', { id });
   },
 
+  'library.setPrice': async ({ articleId, price }: { articleId: string; price?: number }) => {
+    // A null never gets here (checkParams): no price is back to the price of the library.
+    if (!store().activeDocumentId) fail('no estimate is open. file.new opens one.');
+    if (!ownLibrariesLoaded()) await loadOwnLibraries();
+    if (!store().resourceLibrary.some(article => article.id === articleId)) fail(`there is no article ${articleId} in the libraries of this estimate; library.search has the ids.`);
+    const { itemId, ...now } = await desktop('libraries.setPrice', { itemId: articleId, price: price ?? null });
+    return filled({ articleId: itemId, ...now });
+  },
+
+  'library.addArticle': async ({ resourceKind, ...article }: { resourceKind: string; code?: string; description: string; unit: string; price?: number }) => {
+    if (!store().activeDocumentId) fail('no estimate is open. file.new opens one.');
+    const [resourceType] = Object.entries(RESOURCE_KIND).find(([, kind]) => kind === resourceKind)!;
+    const { itemId } = await desktop('libraries.addArticle', { ...article, resourceType });
+    return { articleId: itemId };
+  },
+
   'priceUpdate.preview': async ({ catalogue, limit, offset }: { catalogue?: Catalogue; limit?: number; offset?: number }) => {
     if (!catalogue && !ownLibrariesLoaded()) await loadOwnLibraries();
+    if (!catalogue) await loadOwnPrices();
     if (!(catalogue ? catalogue.articles : store().resourceLibrary).length) fail('there are no articles to compare with; give a catalogue, or choose a library with library.select.');
     const { proposalId, rows, beforeTotal, afterTotal, chapters } = await desktop<PriceUpdatePlan & { proposalId: string }>('pricing.preview', catalogue ? { catalogue: catalogueFile(catalogue) } : {});
     const counts: Record<string, number> = {};

@@ -1048,7 +1048,20 @@
       "date": "Ár dátuma",
       "applied": "Alkalmazott forrásár",
       "category": "Kategória",
-      "vatBasis": "{{taxName, tax:Áfa}}alap"
+      "vatBasis": "{{taxName, tax:Áfa}}alap",
+      "ownPrice": "saját ár",
+      "ownPriceHint": "Kattintson a saját ár megadásához. Ha üresen hagyja a mezőt, a könyvtár ára lép vissza.",
+      "ownPriceLibrary": "Ár a könyvtárban: {{price}}",
+      "ownPriceNoLibrary": "A könyvtárban nincs ár ehhez az erőforráshoz.",
+      "ownPriceInvalid": "Adjon meg egy számot, amely legalább 0.",
+      "ownPriceField": "{{name}} ára",
+      "ownPriceFailed": "Az árat nem sikerült menteni erre a számítógépre: {{error}}",
+      "ownArticle": "Saját erőforrás",
+      "ownArticleAdd": "Saját erőforrás hozzáadása",
+      "ownArticles": "Saját erőforrások",
+      "ownArticleNeedsDescription": "Adjon meg egy leírást.",
+      "ownArticleRemove": "Saját erőforrás eltávolítása",
+      "ownArticleRemoveConfirm": "Eltávolítja a következőt erről a számítógépről: „{{name}}”? A költségvetések sorai megtartják az árukat."
     },
     "import": {
       "gaebBase": "Előbb nyissa meg a hozzá tartozó GAEB X83 költségvetési kiírást.",

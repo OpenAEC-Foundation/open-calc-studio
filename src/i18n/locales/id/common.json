@@ -1048,7 +1048,20 @@
       "date": "Tanggal harga",
       "applied": "Harga sumber yang diterapkan",
       "category": "Kategori",
-      "vatBasis": "Dasar {{taxName, tax:PPN}}"
+      "vatBasis": "Dasar {{taxName, tax:PPN}}",
+      "ownPrice": "harga sendiri",
+      "ownPriceHint": "Klik untuk memasukkan harga Anda sendiri. Kosongkan untuk kembali ke harga pustaka.",
+      "ownPriceLibrary": "Harga pustaka: {{price}}",
+      "ownPriceNoLibrary": "Pustaka tidak memiliki harga untuk sumber daya ini.",
+      "ownPriceInvalid": "Masukkan angka 0 atau lebih.",
+      "ownPriceField": "Harga {{name}}",
+      "ownPriceFailed": "Harga tidak dapat disimpan di komputer ini: {{error}}",
+      "ownArticle": "Sumber daya sendiri",
+      "ownArticleAdd": "Tambah sumber daya sendiri",
+      "ownArticles": "Daftar sumber daya sendiri",
+      "ownArticleNeedsDescription": "Masukkan deskripsi.",
+      "ownArticleRemove": "Hapus sumber daya sendiri",
+      "ownArticleRemoveConfirm": "Hapus “{{name}}” dari komputer ini? Baris di anggaran tetap memakai harganya."
     },
     "import": {
       "gaebBase": "Buka daftar kuantitas GAEB X83 yang sesuai terlebih dahulu.",

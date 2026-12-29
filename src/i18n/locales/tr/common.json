@@ -1048,7 +1048,20 @@
       "date": "Fiyat tarihi",
       "applied": "Uygulanan kaynak fiyatı",
       "category": "Kategori",
-      "vatBasis": "{{taxName, tax:KDV}} matrahı"
+      "vatBasis": "{{taxName, tax:KDV}} matrahı",
+      "ownPrice": "kendi fiyatınız",
+      "ownPriceHint": "Kendi fiyatınızı girmek için tıklayın. Kütüphane fiyatına dönmek için alanı boş bırakın.",
+      "ownPriceLibrary": "Kütüphane fiyatı: {{price}}",
+      "ownPriceNoLibrary": "Kütüphanede bu kaynak için fiyat yok.",
+      "ownPriceInvalid": "0 veya daha büyük bir sayı girin.",
+      "ownPriceField": "Fiyat: {{name}}",
+      "ownPriceFailed": "Fiyat bu bilgisayara kaydedilemedi: {{error}}",
+      "ownArticle": "Kendi kaynağınız",
+      "ownArticleAdd": "Kendi kaynağınızı ekleyin",
+      "ownArticles": "Kendi kaynaklarınız",
+      "ownArticleNeedsDescription": "Bir açıklama girin.",
+      "ownArticleRemove": "Kendi kaynağınızı kaldırın",
+      "ownArticleRemoveConfirm": "“{{name}}” bu bilgisayardan kaldırılsın mı? Keşiflerdeki satırlar fiyatlarını korur."
     },
     "import": {
       "gaebBase": "Önce eşleşen GAEB X83 metraj cetvelini açın.",

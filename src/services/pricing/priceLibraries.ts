@@ -19,6 +19,7 @@ import type { CostSchedule, PriceOrigin, ResourceLibraryItem } from '@/types/cos
 import { ENGLISH_LIBRARY, PRICE_LIBRARY_FILES } from '@/data/price-libraries';
 import { catalogueIdOf, parseLibraryJson } from './libraryJson';
 import { countryOwnLibraryId, isOwnLibraryId, ownLibraryItems, wasOwnLibraryId } from './ownLibraries';
+import { withoutOwnPrices, withOwnPrices } from './ownPrices';
 
 export { ENGLISH_LIBRARY };
 export const DEFAULT_PRICE_COUNTRY = 'NL';
@@ -89,9 +90,9 @@ export function isEnglishLibraryItem(item: Pick<ResourceLibraryItem, 'catalogueI
   return item.catalogueId === ENGLISH_CATALOGUE_ID;
 }
 
-/** The resource library as it goes into a project file: without the English library. */
+/** The resource library as it goes into a project file: without the English library and with the prices of the libraries themselves. */
 export function libraryForFile(library: ResourceLibraryItem[]): ResourceLibraryItem[] {
-  return library.filter(item => !isEnglishLibraryItem(item));
+  return withoutOwnPrices(library).filter(item => !isEnglishLibraryItem(item));
 }
 
 export function isBuiltInLibraryItem(item: Pick<ResourceLibraryItem, 'catalogueId'>): boolean {
@@ -146,9 +147,10 @@ export function isLibraryArticle(item: Pick<ResourceLibraryItem, 'catalogueId'>)
  * The library list for an estimate: the articles of its active libraries in
  * order, then everything the user imported or added loose, unchanged. A
  * library that is not on this computer gives no articles; never another
- * library's prices instead.
+ * library's prices instead. The own prices in the currency of the estimate
+ * lie over all of them.
  */
-export function withActiveLibraries(current: ResourceLibraryItem[], schedule: LibrarySchedule): ResourceLibraryItem[] {
+export function withActiveLibraries(current: ResourceLibraryItem[], schedule: LibrarySchedule & { currency?: string } | null | undefined): ResourceLibraryItem[] {
   const assigned = assignedCountryLibrary(priceCountryOf(schedule));
   // An own library that is also the country library comes once.
   const used = new Set<string>();
@@ -162,7 +164,8 @@ export function withActiveLibraries(current: ResourceLibraryItem[], schedule: Li
   // Copies of articles of a library that is not on this computer (embedded in
   // an opened file) leave too: the estimate must say the library is missing.
   const missing = new Set(missingOwnLibraries(schedule));
-  return [...chosen, ...current.filter(item => !isLibraryArticle(item) && !(item.catalogueId !== undefined && missing.has(item.catalogueId)))];
+  const list = [...chosen, ...current.filter(item => !isLibraryArticle(item) && !(item.catalogueId !== undefined && missing.has(item.catalogueId)))];
+  return schedule?.currency ? withOwnPrices(list, schedule.currency) : withoutOwnPrices(list);
 }
 
 /**

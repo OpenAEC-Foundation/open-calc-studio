@@ -185,6 +185,8 @@ Made by `npm run generate:commands` from `scripts/commands/definitions.mjs`; do 
 | `library.select` | libraryIds?, priceCountry? | Choose the libraries for this estimate, in order; this replaces the choice there was. Or choose the country of the built-in one. Prices in the estimate stay. |
 | `library.rename` | id, name | Rename an own library. |
 | `library.remove` | id | Remove an own library from this computer. Rows keep their prices. |
+| `library.setPrice` | articleId, price? | Give an article a price of your own, or change it, in the currency of the estimate. It stays on this computer for all estimates, also when the library is updated. Rows keep their prices; priceUpdate.preview offers the new one. |
+| `library.addArticle` | code?, description, resourceKind, unit, price? | Add an article of your own, on this computer. It comes in the own library own-articles, which this estimate then uses. row.setArticle puts it in the estimate. |
 
 ## priceUpdate
 
