@@ -11,6 +11,8 @@
  * verwijdert), zoals IFC5-lagen dat doen.
  */
 
+import { uiText } from '@/i18n/uiText';
+
 export type IfcxAttrs = Record<string, unknown>;
 
 export interface ComposedIfcxNode {
@@ -21,6 +23,8 @@ export interface ComposedIfcxNode {
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+
+const sizeOf = (v: unknown): number => (v && typeof v === 'object' ? Object.keys(v).length : 0);
 
 /** IFC-klasse van een knoop: `bsi::ifc::class.code`, of de oude `inherits: ['IfcX']`. */
 export function ifcxClassOf(node: unknown): string | null {
@@ -44,18 +48,51 @@ export function isIfc5Flat(data: unknown): boolean {
 
 interface Layered { path: string; attributes: IfcxAttrs; children: Record<string, unknown>; inherits: Record<string, string>; legacyInherits?: unknown[] }
 
+/** De knopen verwijzen zo vaak naar elkaar dat de boom veel groter wordt dan het bestand. */
+export class IfcxTooComplexError extends Error {
+  constructor() {
+    super(uiText('files.ifcxTooComplex', 'This IFCX file is too complex to open: its parts refer to each other too many times.'));
+    this.name = 'IfcxTooComplexError';
+  }
+}
+
+/** Ruim genoeg voor een groot model met gedeelde typen; het telt mee met de grootte van het bestand. */
+const MIN_WORK = 20_000_000, WORK_PER_PART = 100, NODE_WORK = 40;
+
+/** Aantal knopen in een geneste knoop (oude vorm), die zelf inbegrepen. */
+function nestedCount(node: Record<string, unknown>, known: Map<object, number>): number {
+  const before = known.get(node);
+  if (before !== undefined) return before;
+  let count = 0;
+  const open: unknown[] = [node];
+  while (open.length > 0) {
+    const next = open.pop();
+    count++;
+    if (isObject(next) && isObject(next.children)) for (const child of Object.values(next.children)) open.push(child);
+  }
+  known.set(node, count);
+  return count;
+}
+
 /**
  * Maak van `data` een geneste boom. Geneste kinderen (oude vorm) blijven staan; kinderen
  * die als pad zijn opgegeven worden opgezocht. Wortels zijn de knopen waar geen andere
  * knoop als kind naar verwijst, in de volgorde van het bestand.
+ *
+ * Een knoop mag op meer plekken staan en wordt dan elke keer uitgeschreven. Stapelt dat zich op,
+ * dan stopt het met een {@link IfcxTooComplexError} in plaats van het programma vast te zetten.
  */
 export function composeIfcx(data: unknown): ComposedIfcxNode[] {
   const list = Array.isArray(data) ? data.filter(isObject) : [];
   const byPath = new Map<string, Layered>();
   const order: string[] = [];
   const referenced = new Set<string>();
+  const nested = new Map<object, number>();
+  let parts = 0;
 
   for (const node of list) {
+    parts += 1 + sizeOf(node.attributes) + sizeOf(node.children) + sizeOf(node.inherits);
+    if (isObject(node.children)) for (const child of Object.values(node.children)) if (isObject(child)) parts += nestedCount(child, nested);
     if (typeof node.path !== 'string' || !node.path) continue;
     let layer = byPath.get(node.path);
     if (!layer) {
@@ -80,32 +117,58 @@ export function composeIfcx(data: unknown): ComposedIfcxNode[] {
   // Knopen zonder pad kunnen niet samengevoegd of opgezocht worden; die gaan ongewijzigd door.
   const passthrough = (node: Record<string, unknown>) => typeof node.path !== 'string' || !node.path;
 
-  const resolveAttrs = (path: string, seen: Set<string>): IfcxAttrs => {
+  let work = Math.max(MIN_WORK, parts * WORK_PER_PART);
+  const spend = (amount: number) => { if ((work -= amount) < 0) throw new IfcxTooComplexError(); };
+
+  // `above` zijn de knopen waar we nu onder zitten: een kring stopt daar. Zonder kring is de uitkomst
+  // overal dezelfde en wordt die onthouden, zodat een gedeeld type maar één keer uitgezocht wordt.
+  const resolved = new Map<string, IfcxAttrs>();
+  let circles = 0;
+  const resolveAttrs = (path: string, above: Set<string>): IfcxAttrs => {
+    const known = resolved.get(path);
+    if (known) return known;
     const layer = byPath.get(path);
-    if (!layer || seen.has(path)) return {};
-    seen.add(path);
+    spend(NODE_WORK);
+    if (!layer) return {};
+    if (above.has(path)) { circles++; return {}; }
+    const circlesBefore = circles;
+    above.add(path);
     const attrs: IfcxAttrs = {};
-    for (const ref of Object.values(layer.inherits)) Object.assign(attrs, resolveAttrs(ref, new Set(seen)));
-    for (const [key, value] of Object.entries(layer.attributes)) {
+    for (const ref of Object.values(layer.inherits)) {
+      const inherited = resolveAttrs(ref, above);
+      spend(1 + sizeOf(inherited));
+      Object.assign(attrs, inherited);
+    }
+    const own = Object.entries(layer.attributes);
+    spend(own.length);
+    for (const [key, value] of own) {
       if (value === null) delete attrs[key];
       else attrs[key] = value;
     }
+    above.delete(path);
+    if (circles === circlesBefore) resolved.set(path, attrs);
     return attrs;
   };
 
   const build = (path: string, ancestors: Set<string>): ComposedIfcxNode => {
     const layer = byPath.get(path)!;
-    const node: ComposedIfcxNode = { path, attributes: resolveAttrs(path, new Set()) };
+    const refs = Object.entries(layer.children);
+    spend(NODE_WORK + refs.length);
+    const attributes = resolveAttrs(path, new Set());
+    spend(sizeOf(attributes));
+    const node: ComposedIfcxNode = { path, attributes: { ...attributes } };
     if (layer.legacyInherits) node.inherits = layer.legacyInherits;
-    const next = new Set(ancestors).add(path);
+    ancestors.add(path);
     const children: Record<string, ComposedIfcxNode> = {};
-    for (const [key, child] of Object.entries(layer.children)) {
+    for (const [key, child] of refs) {
       if (typeof child === 'string') {
-        if (byPath.has(child) && !next.has(child)) children[key] = build(child, next);
+        if (byPath.has(child) && !ancestors.has(child)) children[key] = build(child, ancestors);
       } else if (isObject(child)) {
+        spend(NODE_WORK * nestedCount(child, nested));
         children[key] = child as ComposedIfcxNode;
       }
     }
+    ancestors.delete(path);
     if (Object.keys(children).length > 0) node.children = children;
     return node;
   };

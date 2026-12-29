@@ -4,6 +4,7 @@ import { variantCalculatedItems } from '../src/services/grid/variantTotals.ts';
 import { linkedItems } from '../src/services/quantity/linkedQuantities.ts';
 import { recalcSheetCells } from '../src/state/slices/subSheetSlice.ts';
 import { assertComplete, calcIfcxToProject } from '../src/services/ifcx/readProject.ts';
+import { IfcxTooComplexError } from '../src/services/ifc/ifcxCompose.ts';
 import { calculateProject, deserializeProject, getStaartBreakdown, listRecipes, getRecipe, validateRecipe, evaluateRecipe, compareRecipeVariants } from '../src/lib/core.ts';
 const rowTypes = new Set(COST_ROW_TYPES);
 const numberFields = ['quantity','normQuantity','normFactor','normDivisor','normUnitPrice','laborPrice','materialPrice','unitPrice','total','staartPercentage','staartDoelbedrag','staartVastBedrag','staartAfrondingStap','staartBtwBasis'];
@@ -154,7 +155,10 @@ function projectFromIfcx(name, doc) {
   if (name !== 'get_project_totals') throw new ApiError(422, 'IFCX_TOTALS_ONLY', 'An .ifcx file is accepted by get_project_totals only; calculate_project needs a native estimate (.ifcCalc).');
   let project;
   try { assertComplete(doc); project = calcIfcxToProject(doc); }
-  catch { throw new ApiError(422, 'IFCX_UNREADABLE', 'The estimate in this .ifcx file is incomplete, or was made with a newer version of Calc.'); }
+  catch (error) {
+    if (error instanceof IfcxTooComplexError) throw new ApiError(422, 'INPUT_TOO_COMPLEX', 'The parts of this .ifcx file refer to each other too many times.');
+    throw new ApiError(422, 'IFCX_UNREADABLE', 'The estimate in this .ifcx file is incomplete, or was made with a newer version of Calc.');
+  }
   if (!project) throw new ApiError(422, 'IFCX_WITHOUT_ESTIMATE', 'This .ifcx file holds no Calc estimate. Open and save it in Calc first.');
   return project;
 }
