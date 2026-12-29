@@ -4,6 +4,10 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ## Nog niet uitgebracht
 
+- **Eenheden uit Excel en CSV kloppen** (#353): een `u` in een Franse of Spaanse
+  tabel is nu een stuk en geen uur. Franse koppen en eenheden (ml, j, forf.)
+  worden herkend. Een eenheid die Calc niet kent, zoals kWc, blijft staan en komt
+  in de importmeldingen in plaats van stil "st" te worden.
 - **AI vindt opdrachten sneller** (#236): `calc_command_search` geeft de beste
   treffers eerst en begrijpt ook zoekwoorden als "surcharge" en "wage".
   Standaard komen hoogstens 20 opdrachten terug; zonder zoekterm alleen namen.

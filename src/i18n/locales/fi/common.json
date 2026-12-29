@@ -1183,7 +1183,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} yksikkö ilman vastinetta säilytettiin sellaisenaan: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} yksikköä ilman vastinetta säilytettiin sellaisenaan: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} yksikköä ilman vastinetta säilytettiin sellaisenaan: {{examples}}.",
+        "uReadAsHours": "Yksikkö ”u” luettiin tunteina. Jos se tarkoittaa tässä tiedostossa kappaleita, vaihda näiden rivien yksikkö.",
+        "uReadAsPieces": "Yksikkö ”u” luettiin kappaleina. Jos se tarkoittaa tässä tiedostossa tunteja, vaihda näiden rivien yksikkö."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "<ARTICLE>/<PRODUCT>-elementtejä ei löytynyt. Onko tämä BMEcat/DICO-luettelo?",

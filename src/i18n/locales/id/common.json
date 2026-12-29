@@ -1183,7 +1183,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} satuan tanpa padanan dipertahankan apa adanya: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} satuan tanpa padanan dipertahankan apa adanya: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} satuan tanpa padanan dipertahankan apa adanya: {{examples}}.",
+        "uReadAsHours": "Satuan \"u\" dibaca sebagai jam. Jika dalam berkas ini artinya buah, ubah satuan baris tersebut.",
+        "uReadAsPieces": "Satuan \"u\" dibaca sebagai buah. Jika dalam berkas ini artinya jam, ubah satuan baris tersebut."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Tidak ditemukan elemen <ARTICLE>/<PRODUCT>. Apakah ini katalog BMEcat/DICO?",

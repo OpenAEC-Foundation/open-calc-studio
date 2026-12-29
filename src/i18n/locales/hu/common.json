@@ -1183,7 +1183,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} megfelelő nélküli egység változatlanul átvéve: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} megfelelő nélküli egység változatlanul átvéve: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} megfelelő nélküli egység változatlanul átvéve: {{examples}}.",
+        "uReadAsHours": "Az „u” egységet óraként olvastuk be. Ha ebben a fájlban darabot jelent, módosítsa ezeknek a soroknak az egységét.",
+        "uReadAsPieces": "Az „u” egységet darabként olvastuk be. Ha ebben a fájlban órát jelent, módosítsa ezeknek a soroknak az egységét."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Nem található <ARTICLE>/<PRODUCT> elem. Ez biztosan BMEcat/DICO katalógus?",

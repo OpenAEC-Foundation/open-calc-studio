@@ -1074,6 +1074,8 @@ Bij **Excel / CSV** toont het venster **Kolommen koppelen** de eerste regels van
 
 Het venster meldt ook hoeveel getallen uitkomsten van Excel-formules zijn (overgenomen zoals Excel ze het laatst heeft opgeslagen, niet herberekend) en hoeveel cellen geen bruikbare waarde hebben (die komen leeg binnen).
 
+Calc herkent eenheden in het Nederlands, Frans, Spaans, Duits en Engels. Een eenheid die Calc niet kent, zoals kWc, blijft staan zoals in het bestand en staat in **Importmeldingen**. De eenheid **u** is een uur in een Nederlandse tabel en een stuk in een Franse of Spaanse; is dat aan de tabel niet te zien, dan zegt een melding hoe hij is gelezen.
+
 Lijkt de tabel op een prijslijst, met codes en prijzen maar zonder hoeveelheden, dan biedt het venster **Importeer als prijsbibliotheek** aan.
 
 ### Opslagen en btw na het importeren

@@ -1183,7 +1183,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "Kipimo {{count}} kisicho na kilinganifu kimehifadhiwa bila mabadiliko: {{examples}}.",
-        "unknownUnitsKept_other": "Vipimo {{count}} visivyo na vilinganifu vimehifadhiwa bila mabadiliko: {{examples}}."
+        "unknownUnitsKept_other": "Vipimo {{count}} visivyo na vilinganifu vimehifadhiwa bila mabadiliko: {{examples}}.",
+        "uReadAsHours": "Kipimo \"u\" kimesomwa kama saa. Ikiwa katika faili hii kinamaanisha vipande, badilisha kipimo cha safu hizo.",
+        "uReadAsPieces": "Kipimo \"u\" kimesomwa kama vipande. Ikiwa katika faili hii kinamaanisha saa, badilisha kipimo cha safu hizo."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Hakuna elementi za <ARTICLE>/<PRODUCT> zilizopatikana. Je, hii ni katalogi ya BMEcat/DICO?",

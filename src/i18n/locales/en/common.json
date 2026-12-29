@@ -1210,7 +1210,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} unit without an equivalent here was kept unchanged: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} units without an equivalent here were kept unchanged: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} units without an equivalent here were kept unchanged: {{examples}}.",
+        "uReadAsHours": "The unit \"u\" was read as hours. If it means pieces in this file, change the unit of those rows.",
+        "uReadAsPieces": "The unit \"u\" was read as pieces. If it means hours in this file, change the unit of those rows."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "No <ARTICLE>/<PRODUCT> elements found. Is this a BMEcat/DICO catalogue?",

@@ -1183,7 +1183,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} enhet utan motsvarighet har behållits oförändrad: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} enheter utan motsvarighet har behållits oförändrade: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} enheter utan motsvarighet har behållits oförändrade: {{examples}}.",
+        "uReadAsHours": "Enheten ”u” lästes som timmar. Betyder den styck i den här filen, ändra enheten på de raderna.",
+        "uReadAsPieces": "Enheten ”u” lästes som styck. Betyder den timmar i den här filen, ändra enheten på de raderna."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Inga <ARTICLE>/<PRODUCT>-element hittades. Är det här en BMEcat/DICO-katalog?",

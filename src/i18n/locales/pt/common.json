@@ -1183,7 +1183,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} unidade sem equivalente foi mantida inalterada: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} unidades sem equivalente foram mantidas inalteradas: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} unidades sem equivalente foram mantidas inalteradas: {{examples}}.",
+        "uReadAsHours": "A unidade «u» foi lida como horas. Se neste ficheiro significar unidades, altere a unidade dessas linhas.",
+        "uReadAsPieces": "A unidade «u» foi lida como unidades. Se neste ficheiro significar horas, altere a unidade dessas linhas."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Nenhum elemento <ARTICLE>/<PRODUCT> encontrado. Trata-se de um catálogo BMEcat/DICO?",

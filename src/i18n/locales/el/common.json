@@ -1183,7 +1183,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} μονάδα χωρίς αντιστοιχία διατηρήθηκε αμετάβλητη: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} μονάδες χωρίς αντιστοιχία διατηρήθηκαν αμετάβλητες: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} μονάδες χωρίς αντιστοιχία διατηρήθηκαν αμετάβλητες: {{examples}}.",
+        "uReadAsHours": "Η μονάδα «u» διαβάστηκε ως ώρες. Αν σε αυτό το αρχείο σημαίνει τεμάχια, αλλάξτε τη μονάδα αυτών των γραμμών.",
+        "uReadAsPieces": "Η μονάδα «u» διαβάστηκε ως τεμάχια. Αν σε αυτό το αρχείο σημαίνει ώρες, αλλάξτε τη μονάδα αυτών των γραμμών."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Δεν βρέθηκαν στοιχεία <ARTICLE>/<PRODUCT>. Είναι αυτό κατάλογος BMEcat/DICO;",

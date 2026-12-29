@@ -1183,7 +1183,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} unitat sense equivalent s'ha conservat sense canvis: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} unitats sense equivalent s'han conservat sense canvis: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} unitats sense equivalent s'han conservat sense canvis: {{examples}}.",
+        "uReadAsHours": "La unitat «u» s’ha llegit com a hores. Si en aquest fitxer vol dir unitats, canvia la unitat d’aquestes files.",
+        "uReadAsPieces": "La unitat «u» s’ha llegit com a unitats. Si en aquest fitxer vol dir hores, canvia la unitat d’aquestes files."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "No s'ha trobat cap element <ARTICLE>/<PRODUCT>. És un catàleg BMEcat/DICO?",

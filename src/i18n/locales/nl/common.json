@@ -1183,7 +1183,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} eenheid zonder tegenhanger is ongewijzigd overgenomen: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} eenheden zonder tegenhanger zijn ongewijzigd overgenomen: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} eenheden zonder tegenhanger zijn ongewijzigd overgenomen: {{examples}}.",
+        "uReadAsHours": "De eenheid \"u\" is gelezen als uren. Betekent hij in dit bestand stuks, wijzig dan de eenheid van die regels.",
+        "uReadAsPieces": "De eenheid \"u\" is gelezen als stuks. Betekent hij in dit bestand uren, wijzig dan de eenheid van die regels."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Geen <ARTICLE>/<PRODUCT> elementen gevonden — is dit een BMEcat/DICO-catalogus?",

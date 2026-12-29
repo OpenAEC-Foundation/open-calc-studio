@@ -38,6 +38,8 @@ With **Excel / CSV** the **Link columns** window shows the first rows of the fil
 
 The window also says how many numbers are results of Excel formulas (taken as last saved in Excel, not recalculated) and how many cells have no usable value (they arrive empty).
 
+Calc knows units in Dutch, French, Spanish, German and English. A unit it does not know, such as kWc, stays as written in the file and is listed in **Import notices**. The unit **u** is an hour in a Dutch table and a piece in a French or Spanish one; when the table does not show which, a notice says how it was read.
+
 If the table looks like a price list, with codes and prices but no quantities, the window offers **Import as price library instead**.
 
 ## Markups and tax after an import

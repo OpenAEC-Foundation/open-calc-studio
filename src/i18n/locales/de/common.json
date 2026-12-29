@@ -761,7 +761,9 @@
       },
       "importUnits": {
         "unknownUnitsKept_one": "{{count}} Einheit ohne Entsprechung wurde unverändert übernommen: {{examples}}.",
-        "unknownUnitsKept_other": "{{count}} Einheiten ohne Entsprechung wurden unverändert übernommen: {{examples}}."
+        "unknownUnitsKept_other": "{{count}} Einheiten ohne Entsprechung wurden unverändert übernommen: {{examples}}.",
+        "uReadAsHours": "Die Einheit „u“ wurde als Stunden gelesen. Bedeutet sie in dieser Datei Stück, ändern Sie die Einheit dieser Zeilen.",
+        "uReadAsPieces": "Die Einheit „u“ wurde als Stück gelesen. Bedeutet sie in dieser Datei Stunden, ändern Sie die Einheit dieser Zeilen."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Keine <ARTICLE>/<PRODUCT>-Elemente gefunden. Ist dies ein BMEcat-/DICO-Katalog?",

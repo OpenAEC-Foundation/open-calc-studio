@@ -1185,7 +1185,9 @@
         "unknownUnitsKept_one": "{{count}} одиницю без відповідника збережено без змін: {{examples}}.",
         "unknownUnitsKept_other": "{{count}} одиниць без відповідника збережено без змін: {{examples}}.",
         "unknownUnitsKept_few": "{{count}} одиниці без відповідника збережено без змін: {{examples}}.",
-        "unknownUnitsKept_many": "{{count}} одиниць без відповідника збережено без змін: {{examples}}."
+        "unknownUnitsKept_many": "{{count}} одиниць без відповідника збережено без змін: {{examples}}.",
+        "uReadAsHours": "Одиницю «u» прочитано як години. Якщо в цьому файлі вона означає штуки, змініть одиницю в цих рядках.",
+        "uReadAsPieces": "Одиницю «u» прочитано як штуки. Якщо в цьому файлі вона означає години, змініть одиницю в цих рядках."
       },
       "bmecatImporter": {
         "noARTICLEPRODUCTElementsFoundIsThis": "Не знайдено елементів <ARTICLE>/<PRODUCT>. Це каталог BMEcat/DICO?",
