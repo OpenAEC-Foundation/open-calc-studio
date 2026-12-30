@@ -78,9 +78,6 @@ stand van `main` op die datum.
 
 ## Rapport, offerte en afdrukken
 
-137. **De sjabloonkeuzelijst vervangt de hele offerte zonder bevestiging of undo** (`OfferteTab.tsx:119-131`).
-     Met minder zekerheid gemeld. — S
-
 142. **Een `<` in een alinea wist tekst in de PDF, en een gesplitste alinea verliest haar regeleinden.**
      `libs/openaec-reports` → `openaec-layout/src/paragraph.rs:79-91` (`strip_tags`) ziet alles van `<` tot `>`
      als opmaakcode: `"Fundering diepte < 3 m, wapening > 12 mm"` wordt `"Fundering diepte 12 mm"`, en
@@ -192,13 +189,6 @@ stand van `main` op die datum.
      (`SubSheetEditor.tsx`) krijgen geen focus, dus hun menu vraagt nog een muis; het rijkleurmenu sluit ook
      nog bij mouseleave (`SubSheetRowContextMenu.tsx`). Afgeleid uit de code, niet in de app getest. — S
 
-203. **In de offerte-editor hebben de velden in tabellen en secties geen gekoppeld label.**
-     `OfferteView.tsx` (ongeveer regel 88-580: sectiekeuze, tekstvakken, eigenschappen, lagen, betalingstermijnen,
-     garanties); de kolomkop staat er wel boven, maar hoort niet bij het veld. De losse formuliervelden
-     (projectgegevens, offertegegevens, ondertekening, wizard, voorkeuren, eigenschappenpaneel, statusbalk) zijn
-     gekoppeld met `useId()` + `htmlFor`. Afgeleid uit de code, niet in de app getest. Voorstel: `aria-label`
-     met de kolomnaam per cel. — S
-
 208. **Getalvelden op de telefoon: `1,250` bij punt-notatie (en `1.250` bij komma-notatie) wordt stil gelezen
      als 1250.** `MobileWorkspace.tsx`, `numberInput.ts` (`parseKeypadNumber`). Het andere scheidingsteken telt
      nu als decimaalteken waar het geen duizendtalscheiding kan zijn (`1,5`, `0,250`), en iOS krijgt het
@@ -247,12 +237,6 @@ stand van `main` op die datum.
      nog "acceptance pending" (niet nagegaan of dat nog klopt); offline- en hosted-gebruikers zien alleen deze
      lijst. — B
 
-300. **De offerteknop `ribbon:offerte.termijnen` zegt in het Kroatisch, Roemeens en Laotiaans mogelijk "data" of
-     "deadlines" in plaats van betaaltermijnen.** HR "Rokovi", RO "Termene", LO "ກຳນົດເວລາ". De knop opent de
-     betalingstermijnen (`__termijnen`). De talen uit de eerste melding (EN, MS, BN, EL, HI, HU, TA, TR, CS, SK)
-     gebruiken nu het woord van `common:workspace.quotationDefaults.payments`; deze drie zijn niet door een
-     spreker beoordeeld en daarom niet gewijzigd. — S
-
 ## Wensen en open taken (geen bug)
 
 262. **De tabel kan geen tekst uit Excel of Sheets plakken.** Ctrl+V plakt alleen regels die binnen de app zijn
@@ -262,4 +246,3 @@ stand van `main` op die datum.
      `src/hooks/useQuantityLinkSync.ts:37` (`null` wordt genegeerd). Nagespeeld, maar waarschijnlijk bedoeld:
      het is gedocumenteerd (laatste waarde blijft staan, met een ⚠-tooltip). Alleen dat `sum-*` dan niet naar 0
      gaat, is discutabel. Voorstel: geef 0 terug voor `sum-*`-koppelingen als er geen metingen meer zijn. — B
-
