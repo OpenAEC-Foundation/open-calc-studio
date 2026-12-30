@@ -149,13 +149,6 @@ stand van `main` op die datum.
 187. **Een tweede dubbelklik start op Windows en Linux een tweede app-proces.** De app die al open is, krijgt het
      bestand niet. Voorstel: een single-instance-plugin gebruiken, die het pad aan `opened_files.rs` geeft. — S
 
-303. **De losse MCP-server kent de getalnotatie van de app niet.** `set_cell` en `set_cells_batch`
-     (`mcp-server/src/index.ts`) lezen getallen nu zoals de app, rekenen formules door en houden de opmaak
-     (`applyTypedCellValues` in `subSheetSlice.ts`), maar altijd in de notatie 1.234,56. Staat de app op
-     1,234.56, dan leest de app `1,250` als 1250 en de eigen kopie van de server als 1,25, en ziet `get_cell`
-     een andere waarde dan de app toont. Gezien in de code, niet nagespeeld. Voorstel: de notatie of de
-     berekende waarden bij de app opvragen. — S
-
 ## Wizard, bibliotheek en prijzen
 
 194. **Verf is geprijsd per post (`ls`) in plaats van per liter** (data). `src/data/price-libraries/NL.json`

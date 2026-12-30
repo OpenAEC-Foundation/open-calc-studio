@@ -10,6 +10,7 @@ import i18next from 'i18next';
 import { newEstimatePriceCountry } from '@/services/pricing/priceLibraries';
 import { withoutOwnPrices } from '@/services/pricing/ownPrices';
 import { handleApiExport } from './apiExports';
+import { decimalSeparator } from '@/utils/formatting';
 
 /**
  * The schedule of a tab MCP fills with its own rows: like before issue #115,
@@ -195,6 +196,11 @@ function handleMutation(mutation: McpMutation) {
             if (mutation.documentId) mutateDocument(mutation, mutation.documentId);
             else handleMutation(mutation);
             await invoke('api_export_result', { requestId: data.requestId, result: { success: true, result: null } });
+            return;
+          }
+          if (data.action === 'mcp.decimalSign') {
+            // The MCP server reads cell values in its own copy as the app does (knownbug 303).
+            await invoke('api_export_result', { requestId: data.requestId, result: { success: true, result: decimalSeparator() } });
             return;
           }
           const { executeDesktopCommand } = await import('./desktopCommand');
