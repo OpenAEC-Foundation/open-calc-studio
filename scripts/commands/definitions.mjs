@@ -323,7 +323,7 @@ export const leftOut = {
   toggleSubSheetCellBold: SAME + 'sheet.format', toggleSubSheetCellItalic: SAME + 'sheet.format', setSubSheetCellAlign: SAME + 'sheet.format', setSubSheetCellFormat: SAME + 'sheet.format',
   setSubSheetCellDecimals: SAME + 'sheet.format', setSubSheetCellFontSize: SAME + 'sheet.format', getSubSheet: SAME + 'sheet.get', setSubSheetCellValues: SAME + 'sheet.setCells', getDiffsWithCurrent: SAME + 'version.compare', getDiffsBetween: SAME + 'version.compare',
   getVisibleItems: SAME + 'row.list', getGridRows: SAME + 'row.list', canUndo: 'edit.undo says when there is nothing', canRedo: 'edit.redo says when there is nothing',
-  setSelectedSnapshot: 'no screen uses it', addProjectProperty: LATER, updateProjectProperty: LATER, removeProjectProperty: LATER, openReviewItem: SAME + 'row.show',
+  setSelectedSnapshot: 'no screen uses it', addCostPrice: LATER, addProjectProperty: LATER, updateProjectProperty: LATER, removeProjectProperty: LATER, openReviewItem: SAME + 'row.show',
   toggleHoeveelheid: LATER, toggleSoort: LATER, setColumnHidden: LATER, toggleColumnHidden: LATER, showAllColumns: LATER, resetColumnWidths: LATER, setTheme: 'the theme that is kept is another one (App.tsx); the command comes when these are one', setReportMode: DEAD,
   setReportTermId: EXECUTION, setReportProgressAtContract: EXECUTION, setReportOrderSupplier: LATER, setReportOrderPrices: LATER,
   toggleSplitView: LATER, setSplitDocumentId: LATER, showQuantityOrigin: LATER, setReviewIssue: LATER, openResourcePicker: LATER, closeResourcePicker: LATER, setPdfPage: SAME + 'drawing.show',

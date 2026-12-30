@@ -10,7 +10,7 @@ import { makeStaartItem } from '@/services/calculation/staartDefaults';
 import { isMarkupRow, markupBlocks, ownMarkupType } from '@/services/calculation/markupBlocks';
 import { projectCountryOf } from '@/services/project/countryPlan';
 import { newEstimateCountry } from '@/services/project/newEstimateCountry';
-import { importedTail } from '@/services/project/importedTail';
+import { costPriceRowsToAdd, importedTail } from '@/services/project/importedTail';
 import i18next from 'i18next';
 import { recalculateItems, effectiveTarieven } from '@/services/calculation/calculator';
 import { followItemQuantity } from '@/services/calculation/indirectCosts';
@@ -93,6 +93,11 @@ export interface CostItemsSlice {
    * country and the rounding (#330).
    */
   addMarkup: (description: string, inCostPrice?: boolean) => string;
+  /**
+   * Give an estimate without a cost price one (#383): the standard overheads of its country at 0 %,
+   * above the markups it has. The total stays the same. Does nothing when there is nothing to add.
+   */
+  addCostPrice: () => void;
   indentItem: (id: string) => void;
   outdentItem: (id: string) => void;
   toggleCollapse: (id: string) => void;
@@ -991,6 +996,23 @@ export const createCostItemsSlice: StateCreator<CostItemsSlice> = (set, get) => 
     }));
     markModified();
     return added.id;
+  },
+
+  addCostPrice: () => {
+    const items: CostItem[] = get().items;
+    const overheads = costPriceRowsToAdd(items, projectCountryOf((get() as any).schedule), i18next.language);
+    if (overheads.length === 0) return;
+    const tail = [...overheads, ...items.filter((i) => isStagartRowType(i.rowType))];
+    const first = Math.min(9000, ...tail.map((i) => i.sortOrder ?? 0));
+    set((s: any) => ({
+      items: recalculateItems(
+        [...s.items.filter((i: CostItem) => !isStagartRowType(i.rowType)), ...tail.map((i, n) => ({ ...i, sortOrder: first + n }))],
+        effectiveTarieven(s.schedule),
+        s.schedule?.priceRounding,
+        s.schedule?.measurementDecimals,
+      ),
+    }));
+    markModified();
   },
 
   moveMarkup: (id, targetId, position) => {
