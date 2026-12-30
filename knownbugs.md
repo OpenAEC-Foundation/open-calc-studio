@@ -127,11 +127,6 @@ stand van `main` op die datum.
      paneel is alleen in een test met een nagebootste host gedraaid, niet in Open PDF Studio zelf. Voorstel: de
      hash uit de host halen zodra die de bytes of een hash van het open document aanbiedt. — S
 
-157. **Het PDF-tabblad verlaten en terugkomen gooit onafgemaakte punten weg.** De viewer wordt bij het
-     verlaten ontkoppeld (`App.tsx`, `activeContentTab === 'pdf'`) en de punten staan in lokale state van
-     `PdfViewer.tsx`. (Het terugspringen naar pagina 1 of naar een oud doel is opgelost.) Productvraag: moeten
-     halve metingen een tabwissel overleven? Zo ja, de punten in de store bewaren. — S
-
 297. **IFC-export hangt de posten met `IfcRelNests` aan de `IfcCostSchedule`.** `ifcCostGenerator.ts`
      (onderaan, "Top-level items nested under schedule"). Voor zover bekend verwacht IFC4/IFC4X3 dat posten via
      `IfcRelAssignsToControl` aan een kostenschema hangen en alleen onderling met `IfcRelNests` genest zijn.

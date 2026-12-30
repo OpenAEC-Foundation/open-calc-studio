@@ -78,6 +78,39 @@ describe('knownbug 157: het PDF-tabblad verlaten en terugkomen houdt de pagina',
     expect(useAppStore.getState().pdfPage).toBe(3);
   });
 
+  const leave = async () => { await act(async () => root.unmount()); root = createRoot(node); };
+  const back = async () => {
+    await act(async () => root.render(<PdfViewer />));
+    await vi.waitFor(async () => { await settle(); expect(named(tr('pdf.next'))).not.toBeDisabled(); });
+  };
+
+  it('geplaatste punten wachten tot je terugkomt en worden dan gewoon een meting', async () => {
+    setup();
+    await mount();
+    await click('pdf.length'); await point(0, 0); await point(150, 0);
+    const saved = JSON.stringify(useAppStore.getState().schedule);
+    await leave();
+    expect(JSON.stringify(useAppStore.getState().schedule)).toBe(saved); // niet in de begroting
+    await back();
+    expect(useAppStore.getState().pdfTool).toBe('length');
+    await point(150, 300); await click('pdf.finish');
+    expect(workspace().sources[0].measurements.map(m => m.points)).toEqual([[{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 200 }]]);
+    // Klaar: daarna komt er niets meer terug.
+    await leave(); await back();
+    expect(named(tr('pdf.finish'))).toBeUndefined();
+    expect(useAppStore.getState().pdfTool).toBe('pan');
+  });
+
+  it('is er intussen een andere pagina gekozen, dan komen de punten niet terug', async () => {
+    setup();
+    await mount();
+    await click('pdf.length'); await point(0, 0); await point(150, 0);
+    await leave();
+    await act(async () => useAppStore.setState({ pdfPage: 2 }));
+    await back();
+    expect(named(tr('pdf.finish'))).toBeUndefined();
+  });
+
   it('een andere tekening begint wel weer op pagina 1', async () => {
     setup();
     await mount();

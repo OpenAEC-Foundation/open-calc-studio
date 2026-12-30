@@ -1,5 +1,6 @@
 import type { StateCreator } from 'zustand';
 import type { AppStore } from '../appStore';
+import type { PdfDraft } from '@/types/pdfWorkspace';
 import type { BuiltinWorkspaceLayout, WorkspaceLayout } from '@/types/workspaceLayout';
 import { uiText } from '@/i18n/uiText';
 
@@ -9,6 +10,8 @@ export interface WorkspaceSlice {
   pdfTargetMeasurementId: string | null;
   /** The page to open a drawing on, instead of the first; the viewer clears it. */
   pdfTargetPage: { sourceId: string; page: number } | null;
+  /** Points of a measurement that is not finished, per estimate and drawing: they wait here while the drawing is not on screen. Not saved in the estimate (knownbug 157). */
+  pdfDrafts: Record<string, PdfDraft>;
   sheetTargetCell: { sheetId: string; cellRef: string } | null;
   /** De selectie in het open blad (cursor en, bij een bereik, de andere hoek); het lint toont daar de opmaak van. */
   sheetActiveCell: { sheetId: string; cellRef: string; endRef: string | null } | null;
@@ -33,7 +36,7 @@ export function builtinWorkspaceLayouts(): BuiltinWorkspaceLayout[] {
 
 export const createWorkspaceSlice: StateCreator<WorkspaceSlice> = (set, get) => ({
   activeWorkspaceLayoutId: null, leftPanelWidth: 220, rightPanelWidth: 300,
-  quantityOriginItemId: null, pdfTargetMeasurementId: null, pdfTargetPage: null, sheetTargetCell: null, sheetActiveCell: null,
+  quantityOriginItemId: null, pdfTargetMeasurementId: null, pdfTargetPage: null, pdfDrafts: {}, sheetTargetCell: null, sheetActiveCell: null,
   showQuantityOrigin: quantityOriginItemId => set({ quantityOriginItemId }),
   setLeftPanelWidth: width => { if (Number.isFinite(width)) set({ leftPanelWidth: Math.max(160, Math.min(480, width)) }); },
   setRightPanelWidth: width => { if (Number.isFinite(width)) set({ rightPanelWidth: Math.max(200, Math.min(540, width)) }); },
