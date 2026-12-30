@@ -498,6 +498,7 @@ Genereert een volledig IFC4X3 STEP bestand met de volgende entiteiten:
 | `resourceType` | `IfcLabel` | Middeltype (optioneel) |
 | `verrekenbaar` | `IfcLabel` | V/A/N (optioneel) |
 | `staartPercentage` | `IfcReal` | Opslagpercentage (optioneel) |
+| `staartBasis` | `IfcLabel` | Waarover de opslag rekent: `kostprijs` (de directe kosten) of `cumulatief`; ontbreekt bij de standaard van de regel |
 
 ### 4.2 IFCX (IFC5-development)
 
@@ -557,7 +558,7 @@ Regels in een momentopname en in het bronbestand hebben geen IFC-type en geen `e
 - `price.unitPrice` is de prijs per eenheid van een post of van een bewakingspost met een eigen prijs. Bij een bewakingspost met regels eronder staat hun som in `sumOfUnitPrices`. `price.total` is altijd het regelbedrag en is leidend, ook na afronding.
 - Opslag: het bedrag waarover gerekend is staat in `breakdown.base`; dat is leidend.
   - `markupRisk`, `markupProfit`, `markupInsurance`, `markupSiteCosts`, `markupOverheads` en `markupProfitAndRisk` gaan over `runningTotal` (directe kosten plus de opslagen erboven; dit geldt ook als `base` ontbreekt) of over `directCosts`.
-  - `markupGeneralOverheads`, `markupGuarantees` en `markupPreparationAndManagement` gaan alleen over loon, materiaal en materieel.
+  - `markupGeneralOverheads`, `markupGuarantees` en `markupPreparationAndManagement` gaan alleen over loon, materiaal en materieel; bij `directCosts` zonder de opslagen erboven, anders met.
   - `markupSubcontractOverheads` gaat alleen over onderaanneming.
   - `vat` en `vatLow` gaan over hun deel van het eindbedrag zonder btw.
 - De soort van een opslag (`kind`) zegt waar hij in de berekening staat. De omschrijving zegt wat het is: een eigen of Mexicaanse opslag heeft geen eigen soort.

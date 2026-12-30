@@ -23,7 +23,7 @@ You can also type a new number of hours for a group or for the total, or on a ch
 The lower table, **Markups**, builds the price from the direct costs. A new estimate starts with these rows; adjust the percentages to your company.
 
 1. **Total columns:** the direct costs of all chapters.
-2. Overheads on subcontracting, general overheads, guarantees and work preparation are added. Overheads on subcontracting count only over the subcontracted part; the others over the total columns.
+2. Overheads on subcontracting, general overheads, guarantees and work preparation are added. Overheads on subcontracting count only over the subcontracted part; the others each over labour, material and equipment.
 3. **Total cost price:** direct costs plus those markups.
 4. Risk, profit and insurance are calculated over the cost price.
 5. Rounding, then **Total excl. VAT incl. markups:**.
@@ -39,7 +39,7 @@ A new estimate gets the markups of the country you chose. The steps above are th
 
 - **Name:** click the name of a markup and type a new one. Press `Enter` to keep it or `Esc` to cancel.
 - **Order:** drag a markup by the handle (⋮⋮) in front of its name, or select the handle and use the arrow keys. Markups are calculated from top to bottom, so the order can change the amounts. A markup stays in its own block: above or below **Cost price**. Rounding and VAT stay at the bottom.
-- **Base:** the grey amount in the **Basis** column is what the markup is calculated on. Click it to choose: the costs alone, or the costs plus the markups above. The list shows the amount for each. In Spain, for example, overheads and profit are both on the direct costs. The overheads on subcontracting are on the subcontracted part alone, unless you choose **With markups above**: then the amounts of the markups above are added to it.
+- **Base:** the grey amount in the **Basis** column is what the markup is calculated on. Click it to choose: the costs alone, or the costs plus the markups above. The list shows the amount for each. In a new Dutch estimate, general overheads, guarantees and work preparation are each on labour, material and equipment, not on each other; an estimate from before this version keeps its own base. In Spain, overheads and profit are both on the direct costs. The overheads on subcontracting are on the subcontracted part alone, unless you choose **With markups above**: then the amounts of the markups above are added to it.
 - **Add:** click **+ Markup on direct costs** (it becomes part of the cost price) or **+ Markup on cost price**, and type its name and percentage. If an estimate has no markups at all, click **+ Add markup**: rows for VAT and rounding come with it.
 - **Remove:** point at a markup and click the **×** behind its name.
 

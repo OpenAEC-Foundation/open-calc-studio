@@ -435,7 +435,7 @@ Je kunt ook een nieuw aantal uren typen voor een groep of voor het totaal, of op
 De onderste tabel, **Staartkosten**, bouwt vanuit de directe kosten de prijs op. Een nieuwe begroting begint met deze regels; pas de percentages aan op je eigen bedrijf.
 
 1. **Totaal kolommen:** de directe kosten van alle hoofdstukken.
-2. Daar komen algemene kosten over onderaanneming, algemene bedrijfskosten, garanties en werkvoorbereiding bij. De algemene kosten over onderaanneming tellen alleen over het onderaangenomen deel, de rest over het totaal van de kolommen.
+2. Daar komen algemene kosten over onderaanneming, algemene bedrijfskosten, garanties en werkvoorbereiding bij. De algemene kosten over onderaanneming tellen alleen over het onderaangenomen deel, de rest elk over loon, materiaal en materieel.
 3. **Totaal kostprijs:** de directe kosten plus die opslagen.
 4. Risico, winst en verzekering worden over de kostprijs berekend.
 5. Afronding, en dan **Totaal excl. btw. incl. opslagen:**.
@@ -451,7 +451,7 @@ Een nieuwe begroting krijgt de opslagen van het gekozen land. De stappen hierbov
 
 - **Naam:** klik op de naam van een opslag en typ een nieuwe. `Enter` bewaart, `Esc` zet de oude terug.
 - **Volgorde:** sleep een opslag aan het greepje (⋮⋮) voor de naam, of kies het greepje en gebruik de pijltjestoetsen. De opslagen rekenen van boven naar beneden, dus de volgorde kan de bedragen veranderen. Een opslag blijft in zijn eigen blok: boven of onder **Kostprijs**. Afronding en btw blijven onderaan.
-- **Grondslag:** het grijze bedrag in de kolom **Grondslag** is waarover de opslag rekent. Klik erop om te kiezen: alleen de kosten, of de kosten plus de opslagen erboven. De lijst toont bij elke keuze het bedrag. In Spanje rekenen algemene kosten en winst bijvoorbeeld allebei over de directe kosten. De opslag over onderaanneming rekent alleen over het onderaangenomen deel, tenzij je **Met opslagen erboven** kiest: dan komen de bedragen van de opslagen erboven erbij.
+- **Grondslag:** het grijze bedrag in de kolom **Grondslag** is waarover de opslag rekent. Klik erop om te kiezen: alleen de kosten, of de kosten plus de opslagen erboven. De lijst toont bij elke keuze het bedrag. In een nieuwe Nederlandse begroting rekenen algemene bedrijfskosten, garanties en werkvoorbereiding elk over loon, materiaal en materieel, en niet over elkaar; een begroting van vóór deze versie houdt haar eigen grondslag. In Spanje rekenen algemene kosten en winst allebei over de directe kosten. De opslag over onderaanneming rekent alleen over het onderaangenomen deel, tenzij je **Met opslagen erboven** kiest: dan komen de bedragen van de opslagen erboven erbij.
 - **Toevoegen:** klik op **+ Opslag op directe kosten** (die hoort dan bij de kostprijs) of **+ Opslag op kostprijs**, en typ de naam en het percentage. Heeft een begroting helemaal geen opslagen meer, klik dan op **+ Opslag toevoegen**: je krijgt er meteen regels voor btw en afronding bij.
 - **Verwijderen:** wijs een opslag aan en klik op het **×** achter de naam.
 

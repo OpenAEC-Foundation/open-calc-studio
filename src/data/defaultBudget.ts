@@ -75,11 +75,16 @@ export function createDefaultItems(): CostItem[] {
     tariefGroep: null,
   });
 
+  /** The other overheads in the cost price: on the direct costs, not on each other (#385). */
+  const onDirectCosts = (item: CostItem): CostItem => ({ ...item, staartBasis: 'kostprijs' });
+
   return [
+    // Only over the subcontracting as it is.
     makeItem('staart_ak_oa', uiText("defaults.subcontractOverhead", "Overheads on subcontracting:"), 9, 9000),
-    makeItem('staart_abk', uiText("defaults.generalOverhead", "General overheads:"), 6, 9001),
-    makeItem('staart_garanties', uiText("defaults.guarantees", "Guarantees:"), 2, 9002),
-    makeItem('staart_wvpm', uiText("defaults.preparation", "Work preparation & project management"), 2, 9003),
+    onDirectCosts(makeItem('staart_abk', uiText("defaults.generalOverhead", "General overheads:"), 6, 9001)),
+    onDirectCosts(makeItem('staart_garanties', uiText("defaults.guarantees", "Guarantees:"), 2, 9002)),
+    onDirectCosts(makeItem('staart_wvpm', uiText("defaults.preparation", "Work preparation & project management"), 2, 9003)),
+    // On the cost price: the direct costs with the overheads above.
     makeItem('staart_risico', uiText("defaults.risk", "Risk:"), 3, 9004),
     makeItem('staart_winst', uiText("defaults.profit", "Profit:"), 5, 9005),
     makeItem('staart_verzekering', uiText("defaults.insurance", "Insurance:"), 0.5, 9006),

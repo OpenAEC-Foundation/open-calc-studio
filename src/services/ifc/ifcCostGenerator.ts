@@ -398,6 +398,12 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
       });
       propIds.push(propSpId);
     }
+    // Waarover de opslag rekent, als dat gekozen is; anders over het totaal erboven (#385)
+    if (item.rowType.startsWith('staart_') && item.staartBasis) {
+      const propSbId = getId();
+      lines.push({ id: propSbId, entity: `IFCPROPERTYSINGLEVALUE('staartBasis',$,IFCLABEL('${item.staartBasis}'),$)` });
+      propIds.push(propSbId);
+    }
 
     const psetId = getId();
     lines.push({

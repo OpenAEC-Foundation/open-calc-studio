@@ -838,15 +838,17 @@ function ensureBouw1Staart() {
       unit: '%', quantity: def.percentage, staartPercentage: def.percentage,
     });
     item.staartPercentage = def.percentage;
+    if (def.staartBasis) item.staartBasis = def.staartBasis;
     b.items.push(item);
   }
 }
 
-const BOUW1_STAART = [
+// Same as a new Dutch estimate in the app (defaultBudget.ts): these overheads are on the direct costs (#385).
+const BOUW1_STAART: { rowType: RowType; description: string; percentage: number | null; staartBasis?: 'kostprijs' }[] = [
   { rowType: 'staart_ak_oa' as RowType, description: 'Algemene kosten over onderaanneming:', percentage: 9 },
-  { rowType: 'staart_abk' as RowType, description: 'Algemene bedrijfskosten:', percentage: 6 },
-  { rowType: 'staart_garanties' as RowType, description: 'Garanties:', percentage: 2 },
-  { rowType: 'staart_wvpm' as RowType, description: 'Werkvoorbereiding & projectmanagement', percentage: 2 },
+  { rowType: 'staart_abk' as RowType, description: 'Algemene bedrijfskosten:', percentage: 6, staartBasis: 'kostprijs' as const },
+  { rowType: 'staart_garanties' as RowType, description: 'Garanties:', percentage: 2, staartBasis: 'kostprijs' as const },
+  { rowType: 'staart_wvpm' as RowType, description: 'Werkvoorbereiding & projectmanagement', percentage: 2, staartBasis: 'kostprijs' as const },
   { rowType: 'staart_risico' as RowType, description: 'Risico:', percentage: 3 },
   { rowType: 'staart_winst' as RowType, description: 'Winst:', percentage: 5 },
   { rowType: 'staart_verzekering' as RowType, description: 'Verzekering:', percentage: 0.5 },
@@ -856,7 +858,7 @@ const BOUW1_STAART = [
 ];
 
 server.tool("set_staart", "Set staartkosten (tail costs / markups). Use preset='bouw1' for standard percentages, or provide custom items.", {
-  preset: z.enum(['bouw1', 'custom']).optional().default('bouw1').describe("Preset: 'bouw1' for Bouw 1 standard percentages, 'custom' for manual"),
+  preset: z.enum(['bouw1', 'custom']).optional().default('bouw1').describe("Preset: 'bouw1' for Bouw 1 standard percentages (general overheads, guarantees and work preparation each on the direct costs), 'custom' for manual (each on the running total)"),
   items: z.array(z.object({
     rowType: z.string().describe("Staart row type (staart_ak_oa, staart_abk, staart_garanties, staart_wvpm, staart_risico, staart_winst, staart_verzekering, staart_btw_laag, staart_btw, staart_afronding)"),
     description: z.string().describe("Label"),
@@ -870,7 +872,7 @@ server.tool("set_staart", "Set staartkosten (tail costs / markups). Use preset='
     b.items = b.items.filter(i => !i.rowType.startsWith('staart_'));
 
     // Choose staart definition
-    const staartDef = preset === 'custom' && customItems
+    const staartDef: typeof BOUW1_STAART = preset === 'custom' && customItems
       ? customItems.map(ci => ({ rowType: ci.rowType as RowType, description: ci.description, percentage: ci.percentage }))
       : BOUW1_STAART;
 
@@ -881,6 +883,7 @@ server.tool("set_staart", "Set staartkosten (tail costs / markups). Use preset='
         unit: '%', quantity: def.percentage, staartPercentage: def.percentage,
       });
       item.staartPercentage = def.percentage;
+      if (def.staartBasis) item.staartBasis = def.staartBasis;
       b.items.push(item);
     }
 
