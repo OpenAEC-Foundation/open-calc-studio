@@ -10,6 +10,8 @@ import { makeCostItem } from '@/services/importers/core';
 import { planCountryMarkups } from '@/services/project/countryMarkups';
 import { generateIfcCostFile } from '@/services/ifc/ifcCostGenerator';
 import { parseIfcCostFile } from '@/services/ifc/ifcCostParser';
+import { serializeIfcx } from '@/services/ifcx/writeProject';
+import { importIfcx } from '@/services/importers/ifcxImporter';
 import { importedTail } from '@/services/project/importedTail';
 import type { CostItem } from '@/types/costModel';
 
@@ -39,7 +41,7 @@ describe('base of the markups in a new estimate (#385)', () => {
 });
 
 describe('the base goes along in files (#385)', () => {
-  it.each([['new', createDefaultItems], ['old', stacked]] as const)('%s estimate, through .ifcCalc and .ifc', (_name, tail) => {
+  it.each([['new', createDefaultItems], ['old', stacked]] as const)('%s estimate, through .ifcCalc, .ifcx and .ifc', (_name, tail) => {
     const items = recalculateItems([
       post(),
       makeCostItem({ rowType: 'begrotingspost', description: 'Painter', resourceType: 'onderaannemer', quantity: 1, materialPrice: 500, unitPrice: 500, total: 500 }),
@@ -47,7 +49,8 @@ describe('the base goes along in files (#385)', () => {
     ]);
     const before = estimateTotals(items).excl;
     const schedule = createDefaultSchedule();
-    const reopened = [deserializeProject(serializeProject(schedule, items)).items, parseIfcCostFile(generateIfcCostFile(schedule, items)).items];
+    const project = deserializeProject(serializeProject(schedule, items));
+    const reopened = [project.items, importIfcx(serializeIfcx(project)).items, parseIfcCostFile(generateIfcCostFile(schedule, items)).items];
     for (const opened of reopened) {
       expect(opened.map(i => i.staartBasis ?? null)).toEqual(items.map(i => i.staartBasis ?? null));
       expect(estimateTotals(recalculateItems(opened)).excl).toBeCloseTo(before, 2);
