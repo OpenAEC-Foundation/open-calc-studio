@@ -485,7 +485,8 @@ Genereert een volledig IFC4X3 STEP bestand met de volgende entiteiten:
 | `IFCCOSTITEM` | Per CostItem: code, omschrijving |
 | `IFCCOSTVALUE` | Materiaal- en/of loonprijs met `MATERIAL`/`LABOR` categorie |
 | `IFCQUANTITY*` | Hoeveelheden (Length/Area/Volume/Weight/Time/Count) |
-| `IFCRELNESTS` | Ouder-kind relaties (hierarchie) |
+| `IFCRELASSIGNSTOCONTROL` | Hoofdposten aan de `IFCCOSTSCHEDULE` |
+| `IFCRELNESTS` | Ouder-kind relaties tussen posten (hierarchie) |
 | `IFCPROPERTYSET` | Custom properties: `OCS_ItemProperties`, `OCS_Tarieven`, `OCS_ProjectMetrics` |
 | `IFCRELDEFINESBYPROPERTIES` | Koppeling propertyset aan entiteit |
 

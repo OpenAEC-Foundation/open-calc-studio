@@ -142,12 +142,6 @@ stand van `main` op die datum.
      `PdfViewer.tsx`. (Het terugspringen naar pagina 1 of naar een oud doel is opgelost.) Productvraag: moeten
      halve metingen een tabwissel overleven? Zo ja, de punten in de store bewaren. — S
 
-297. **IFC-export hangt de posten met `IfcRelNests` aan de `IfcCostSchedule`.** `ifcCostGenerator.ts`
-     (onderaan, "Top-level items nested under schedule"). Voor zover bekend verwacht IFC4/IFC4X3 dat posten via
-     `IfcRelAssignsToControl` aan een kostenschema hangen en alleen onderling met `IfcRelNests` genest zijn.
-     Niet getoetst met een IFC-validator. Voorstel: eerst met een validator (bv. IfcOpenShell) controleren;
-     zo ja, `IfcRelAssignsToControl` schrijven en de parser beide laten lezen. — S
-
 ## Varianten
 
 ## Assistent, MCP en extensies

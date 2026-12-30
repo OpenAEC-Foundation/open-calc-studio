@@ -86,8 +86,9 @@ Regels:
 `.ifcCalc` is het **werkbestand** (JSON). Daarnaast exporteert de app naar
 open uitwisselformaten:
 
-- **IFC 4x3 STEP** (`.ifc`): de begroting als `IfcCostSchedule` met geneste
-  `IfcCostItem`-en (`IfcRelNests`), hoeveelheden als `IfcQuantity*`, prijzen
+- **IFC 4x3 STEP** (`.ifc`): de begroting als `IfcCostSchedule` met
+  `IfcCostItem`-en (hoofdposten via `IfcRelAssignsToControl`, daaronder genest
+  met `IfcRelNests`), hoeveelheden als `IfcQuantity*`, prijzen
   als `IfcCostValue`, en de Open Calc Studio-specifieke velden (normen,
   tariefgroep, resourcetype, staartpercentages) als IFC-properties. Het
   **IFC-tabblad** in de app toont deze export live voor het actieve

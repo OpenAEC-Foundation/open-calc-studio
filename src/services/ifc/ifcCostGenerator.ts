@@ -519,7 +519,7 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
     }
   }
 
-  // Create IfcRelNests for parent-child relationships
+  // Hierarchie: hoofdposten onder het kostenschema, kinderen onder hun ouder
   const childrenByParent = new Map<string | null, CostItem[]>();
   for (const item of items) {
     const list = childrenByParent.get(item.parentId) ?? [];
@@ -527,14 +527,15 @@ export function generateIfcCostFile(schedule: CostSchedule, items: CostItem[], o
     childrenByParent.set(item.parentId, list);
   }
 
-  // Top-level items nested under schedule
+  // IfcCostSchedule en IfcCostItem (IFC4 en 4.3): de hoofdposten hangen met IfcRelAssignsToControl
+  // aan het schema, alleen posten onderling met IfcRelNests (knownbug 297).
   const topItems = childrenByParent.get(null) ?? [];
   if (topItems.length > 0) {
     const relId = getId();
     const relatedIds = topItems.map((i) => `#${itemIdMap.get(i.id)}`).join(',');
     lines.push({
       id: relId,
-      entity: `IFCRELNESTS('${guid()}',#${ownerHistId},$,$,#${schedId},(${relatedIds}))`,
+      entity: `IFCRELASSIGNSTOCONTROL('${guid()}',#${ownerHistId},$,$,(${relatedIds}),$,#${schedId})`,
     });
   }
 

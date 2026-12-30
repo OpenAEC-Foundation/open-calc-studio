@@ -396,7 +396,7 @@ function generateIfcStep(schedule: CostSchedule, items: CostItem[]): string {
   const cbp = new Map<string | null, CostItem[]>();
   for (const item of items) { const l = cbp.get(item.parentId) ?? []; l.push(item); cbp.set(item.parentId, l); }
   const tops = cbp.get(null) ?? [];
-  if (tops.length > 0) { const rid = gid(); lines.push({ id: rid, entity: `IFCRELNESTS('${ifcGuid()}',#${ohId},$,$,#${scid},(${tops.map(i=>`#${imap.get(i.id)}`).join(',')}))` }); }
+  if (tops.length > 0) { const rid = gid(); lines.push({ id: rid, entity: `IFCRELASSIGNSTOCONTROL('${ifcGuid()}',#${ohId},$,$,(${tops.map(i=>`#${imap.get(i.id)}`).join(',')}),$,#${scid})` }); }
   for (const [pid, ch] of cbp) {
     if (pid === null) continue;
     const psid = imap.get(pid); if (!psid) continue;
