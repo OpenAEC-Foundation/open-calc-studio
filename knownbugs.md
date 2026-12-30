@@ -101,12 +101,12 @@ stand van `main` op die datum.
      (alleen gebruikt door `openaec-core`/`gen_pdf`, niet door de app). In `table.rs` beginnen gesplitste tabellen
      na een paginawissel weer bij rij 0, wat alleen telt bij gestreepte tabelstijlen. — S
 
-292. **Rapporten in 6 talen tonen hun labels niet: ja, zh, ko, lo, hi en ta.** Geen ingebouwd lettertype
-     heeft die schriften, en dat was vóór #99 op Windows ook al zo (Arial en Segoe UI evenmin). De labels en
-     door de gebruiker getypte tekst in die schriften ontbreken in alle PDF-rapporten, op elk systeem, zonder
-     melding; ook de CJK-valutatekens 元 en ￥. (th en bn tonen hun tekens sinds Noto Sans Thai en Noto
-     Sans Bengali meegaan, maar niet overal netjes gezet, zie 294.) Voorstel: Engelse labels als terugval voor die talen, of een waarschuwing bij het
-     kiezen van zo'n rapporttaal. Lettertypen meeleveren kost veel: CJK alleen al is meer dan 15 MB. —
+292. **Getypte tekst in het Japans, Chinees, Koreaans, Lao, Hindi en Tamil ontbreekt in alle PDF-rapporten, zonder
+     melding.** Geen ingebouwd lettertype heeft die schriften, op geen enkel systeem. De rapporten zelf komen in
+     die zes talen nu in het Engels (`resolvePdfLanguage` in `src/i18n/reportI18n.ts`), maar omschrijvingen en
+     projectgegevens in die schriften vallen nog weg, in elke rapporttaal. (th en bn tonen hun tekens sinds Noto
+     Sans Thai en Noto Sans Bengali meegaan, maar niet overal netjes gezet, zie 294.) Voorstel: een melding als de
+     begroting zulke tekst bevat. Lettertypen meeleveren kost veel: CJK alleen al is meer dan 15 MB. —
      B (cmap-vergelijking per rapporttaal)
 
 293. **In Typst-rapporten in het Arabisch, Perzisch, Urdu en Hebreeuws kan een bedrag of getal met een

@@ -48,6 +48,23 @@ export function resolveReportLanguage(reportLocale?: string): string {
   return isReportLanguage(base) ? base : "en";
 }
 
+/**
+ * Rapporttalen waarvan het schrift in geen enkel ingebouwd PDF-lettertype zit
+ * (src-tauri/src/reports/fonts.rs); hun teksten bleven leeg in de PDF. Test:
+ * knownbug292PdfLanguage.test.ts vergelijkt deze lijst met de lettertypen.
+ */
+const NO_PDF_FONT: ReadonlySet<string> = new Set(["ja", "zh", "ko", "lo", "hi", "ta"]);
+
+/**
+ * De taal van een PDF-rapport (de Rust-generators): de rapporttaal, of Engels
+ * als er geen lettertype voor is (knownbug 292). Afdrukken via de browser en
+ * Excel gebruiken de lettertypen van het systeem en houden de rapporttaal.
+ */
+export function resolvePdfLanguage(reportLocale?: string): string {
+  const lang = resolveReportLanguage(reportLocale);
+  return NO_PDF_FONT.has(lang) ? "en" : lang;
+}
+
 /** Intl-locale voor getallen en datums in de rapporttaal. */
 export function intlLocaleFor(lang: string): string {
   switch (lang) {
@@ -213,14 +230,15 @@ export function reportNumberFormat(intlLocale: string, currency: string = "EUR")
  * Wat elk Rust-rapportverzoek meekrijgt voor de rapporttaal: de teksten
  * (`labels`), de notatie (`numberFormat`) en de taalcode (`language`). Met de
  * taalcode zetten de Typst-sjablonen de leesrichting: rechts-naar-links voor
- * Arabisch, Perzisch, Urdu en Hebreeuws.
+ * Arabisch, Perzisch, Urdu en Hebreeuws. Zie `resolvePdfLanguage` voor de
+ * talen zonder lettertype.
  */
 export async function getReportRequestLocale(
   reportLocale?: string,
   currency?: string,
   country: string | null = currentTaxCountry(),
 ): Promise<{ labels: Record<string, string>; numberFormat: ReportNumberFormat; language: string }> {
-  const lang = resolveReportLanguage(reportLocale);
+  const lang = resolvePdfLanguage(reportLocale);
   return { labels: await getReportLabels(lang, country), numberFormat: reportNumberFormat(intlLocaleFor(lang), currency), language: lang };
 }
 
