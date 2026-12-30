@@ -221,17 +221,6 @@ stand van `main` op die datum.
 ## Prestaties
 
 
-226. **De cursor verplaatsen rendert de hele app opnieuw en bouwt de rijenlijst opnieuw op.** Scrollen doet dat
-     niet meer: onderdelen buiten het grid volgen de store zonder de scrollpositie
-     (`useAppStoreWithoutScroll` in `appStore.ts`), dus een scroll-event tekent alleen het grid opnieuw. Elke
-     andere wijziging, ook een andere actieve cel, tekent die onderdelen nog wel opnieuw, omdat ze de hele store
-     volgen; `HomeTab.tsx` roept daarbij de niet-gecachete `getGridRows()` aan (20k ≈ 59 ms, gemeten op een
-     belaste machine). Smalle selectors per onderdeel zijn niet zomaar veilig: verschillende onderdelen roepen
-     tijdens het tekenen store-functies aan (`getGridRows`, `canUndo`) of lezen `useAppStore.getState()`, en
-     missen dan wijzigingen die ze niet zelf volgen. Voorstel: per onderdeel de velden kiezen die het echt
-     gebruikt en de afgeleide waarden als selector ophalen; `getGridRows` cachen; `useMemo` voor het
-     eindtotaal. — B (`getGridRows` gemeten), S (re-renders bij een andere cel)
-
 227. **Elke bewerking rekent de hele begroting opnieuw door.** `recalculateItems` loopt bij elke wijziging alle
      regels langs (kopie per regel, bedragen, optelling, staart, nummering). De volgorde wordt alleen nog
      opnieuw opgebouwd als die niet klopt (`isCanonicalItemOrder`); dat scheelde bij 20k regels ongeveer een
