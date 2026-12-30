@@ -54,11 +54,6 @@ stand van `main` op die datum.
     € 22,50. Niet te controleren zonder echt bestand. (#97 is opgelost: een oude CUF-post neemt de hoeveelheid,
     eenheid en prijs van zijn Middel niet meer over.) Gevonden in de review van PR #70. — S
 
-273. **De .calc-export schrijft alleen euro en gulden in `calculaties.valuta`.** Het veld is in het sjabloon
-    twee tekens breed, dus een ISO-code past er niet in. Bij een andere valuta blijft het veld leeg en leest de
-    import het bestand als euro. Het exportmenu meldt dat nu vooraf (`wpcalcCurrencyWarning`). Nog open: de
-    opdracht `file.export` met formaat `wpcalc` (`fileCommands.ts`) geeft die melding nog niet terug. — S
-
 280. **.calc-import: van twee opslagen van dezelfde soort telt alleen de eerste.** Geldt voor een bestand dat niet
     uit onze eigen export komt. De import meldt nu elke weggelaten opslag, ook een met "totaal" in het label als
     die een percentage heeft (`staartLabelWarnings` in `wpcalcImporter.ts`). Een vast bedrag met "totaal" in het
