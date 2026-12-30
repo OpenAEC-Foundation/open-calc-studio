@@ -57,16 +57,6 @@
     "cancel": "Mégse",
     "select": "Kiválasztás"
   },
-  "costItemPicker": {
-    "title": "Összekapcsolás költségvetési sorral",
-    "searchPlaceholder": "Keresés megnevezés vagy kód alapján...",
-    "suggestions": "Javaslatok",
-    "results": "Találatok ({{count}})",
-    "allLines": "Minden sor",
-    "unlink": "Kapcsolat bontása",
-    "cancel": "Mégse",
-    "link": "Összekapcsolás"
-  },
   "resourceTypes": {
     "arbeid": "Munkadíj",
     "materieel": "Gép",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} egységenként ({{unit}})",
     "noLines": "Ennek a tételnek nincs menthető sora vagy ára.",
     "notStored": "Nincs elmentve: ez a böngésző nem tudja tárolni a receptet.",
-    "replaces": "Már van saját recept ezzel a névvel. A mentés lecseréli."
+    "replaces": "Már van saját recept ezzel a névvel. A mentés lecseréli.",
+    "name": "Név"
   },
   "resourcePrices": {
     "filter": "Szűrés kód vagy leírás szerint",

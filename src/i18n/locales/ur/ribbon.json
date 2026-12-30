@@ -3,7 +3,6 @@
     "file": "فائل",
     "home": "تخمینہ",
     "rapportage": "رپورٹس",
-    "offerte": "قیمت کی پیشکش",
     "spreadsheet": "اسپریڈ شیٹ",
     "tekstopmaak": "متن کی آرائش"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "متن خطِ کشیدہ",
     "histAlign": "متن کی ترتیب",
     "histSize": "متن کا سائز"
-  },
-  "offerte": {
-    "type": "قسم",
-    "particulier": "نجی کلائنٹ{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "سادہ",
-    "sections": "حصے",
-    "technisch": "تکنیکی",
-    "opties": "اختیارات",
-    "vrij": "آزاد",
-    "meerwerk": "اضافی کام",
-    "remove": "ہٹائیں",
-    "document": "دستاویز",
-    "gegevens": "تفصیلات",
-    "termijnen": "اقساط",
-    "garanties": "ضمانتیں",
-    "version": "نسخہ",
-    "send": "بھیجیں",
-    "sentPrefix": "بھیجی گئی",
-    "concept": "مسودہ",
-    "conceptPrefix": "مسودہ",
-    "export": "برآمد",
-    "pdfQuotation": "PDF پیشکش",
-    "printBtn": "پرنٹ",
-    "applyTemplate": "ٹیمپلیٹ لاگو کریں...",
-    "templateGroup": "ٹیمپلیٹ",
-    "desktopRequired": "پیشکش کی PDF برآمد اور پرنٹنگ کے لیے ڈیسک ٹاپ ایپلی کیشن درکار ہے۔",
-    "pdfFailed": "پیشکش کی PDF نہیں بن سکی"
   }
 }

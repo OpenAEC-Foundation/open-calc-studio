@@ -3,7 +3,6 @@
     "file": "கோப்பு",
     "home": "மதிப்பீடு",
     "rapportage": "அறிக்கைகள்",
-    "offerte": "விலைப்புள்ளி",
     "spreadsheet": "விரிதாள்",
     "tekstopmaak": "உரை வடிவமைப்பு"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "உரை அடிக்கோடு",
     "histAlign": "உரை சீரமைப்பு",
     "histSize": "உரை அளவு"
-  },
-  "offerte": {
-    "type": "வகை",
-    "particulier": "தனிநபர்{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "எளிமை",
-    "sections": "பிரிவுகள்",
-    "technisch": "தொழில்நுட்பம்",
-    "opties": "விருப்பங்கள்",
-    "vrij": "சுதந்திரம்",
-    "meerwerk": "கூடுதல் பணி",
-    "remove": "நீக்கு",
-    "document": "ஆவணம்",
-    "gegevens": "விவரங்கள்",
-    "termijnen": "கட்டண அட்டவணை",
-    "garanties": "உத்தரவாதங்கள்",
-    "version": "பதிப்பு",
-    "send": "அனுப்பு",
-    "sentPrefix": "அனுப்பப்பட்டது",
-    "concept": "வரைவு",
-    "conceptPrefix": "வரைவு",
-    "export": "ஏற்றுமதி",
-    "pdfQuotation": "PDF விலைப்புள்ளி",
-    "printBtn": "அச்சிடு",
-    "applyTemplate": "வார்ப்புருவைப் பயன்படுத்து...",
-    "templateGroup": "வார்ப்புரு",
-    "desktopRequired": "விலைப்புள்ளி PDF ஏற்றுமதிக்கும் அச்சிடலுக்கும் டெஸ்க்டாப் பயன்பாடு தேவை.",
-    "pdfFailed": "விலைப்புள்ளி PDF ஐ உருவாக்க முடியவில்லை"
   }
 }

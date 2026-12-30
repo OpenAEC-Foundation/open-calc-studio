@@ -3,7 +3,6 @@
     "file": "Tệp",
     "home": "Dự toán",
     "rapportage": "Báo cáo",
-    "offerte": "Báo giá",
     "spreadsheet": "Trang tính",
     "tekstopmaak": "Định dạng văn bản"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Chữ gạch chân",
     "histAlign": "Căn lề văn bản",
     "histSize": "Cỡ chữ"
-  },
-  "offerte": {
-    "type": "LOẠI",
-    "particulier": "Cá nhân{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Đơn giản",
-    "sections": "CÁC PHẦN",
-    "technisch": "Kỹ thuật",
-    "opties": "Tùy chọn",
-    "vrij": "Tự do",
-    "meerwerk": "Phát sinh",
-    "remove": "Xóa",
-    "document": "TÀI LIỆU",
-    "gegevens": "Thông tin",
-    "termijnen": "Đợt thanh toán",
-    "garanties": "Bảo hành",
-    "version": "PHIÊN BẢN",
-    "send": "Gửi",
-    "sentPrefix": "Đã gửi",
-    "concept": "Bản nháp",
-    "conceptPrefix": "Nháp",
-    "export": "XUẤT",
-    "pdfQuotation": "Báo giá PDF",
-    "printBtn": "In",
-    "applyTemplate": "Áp dụng mẫu...",
-    "templateGroup": "Mẫu",
-    "desktopRequired": "Xuất PDF và in báo giá cần ứng dụng máy tính để bàn.",
-    "pdfFailed": "Không tạo được báo giá PDF"
   }
 }

@@ -9,7 +9,6 @@
     "bouw2": "Makadirio ya Bouw 2",
     "directie": "Makadirio ya mteja",
     "directieTitle": "Makadirio ya mteja (kazi za ujenzi)",
-    "offerte": "Nukuu ya bei",
     "afmetingenstaat": "Kitabu cha vipimo",
     "standvanhetwerk": "Taarifa ya maendeleo ya kazi",
     "termijnstaat": "Hati ya malipo",
@@ -204,19 +203,6 @@
     "phone": "simu",
     "email": "barua pepe",
     "fax": "faksi"
-  },
-  "offerte": {
-    "title": "Nukuu ya bei {{number}}",
-    "heading": "Nukuu ya bei {{number}} — {{date}}",
-    "paymentTerms": "Masharti ya malipo",
-    "guarantees": "Dhamana",
-    "conditions": "Masharti",
-    "validity": "Nukuu hii ya bei ni halali kwa siku {{days}}.",
-    "approval": "Imekubaliwa:",
-    "images": "[picha {{count}}]",
-    "totalOffer": "Tunaweza kutekeleza kazi hii kwa: {{amount}}",
-    "inclVatNote": "Kiasi hiki kinajumuisha {{taxName, tax:VAT}} ({{rate}}).",
-    "inclVatNoteMixed": "Kiasi hiki kinajumuisha {{taxName, tax:VAT}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Makadirio na vipimo",

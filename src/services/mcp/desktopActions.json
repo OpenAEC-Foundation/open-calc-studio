@@ -338,11 +338,6 @@
               },
               {
                 "enum": [
-                  "offerte"
-                ]
-              },
-              {
-                "enum": [
                   "spreadsheet"
                 ]
               },
@@ -399,11 +394,6 @@
           "optional": false,
           "schema": {
             "anyOf": [
-              {
-                "enum": [
-                  "offerte"
-                ]
-              },
               {
                 "enum": [
                   "werkbeschrijving"
@@ -9957,11 +9947,6 @@
                         },
                         {
                           "enum": [
-                            "offerte"
-                          ]
-                        },
-                        {
-                          "enum": [
                             "spreadsheet"
                           ]
                         },
@@ -10402,11 +10387,6 @@
                         {
                           "enum": [
                             "ifc"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "offerte"
                           ]
                         },
                         {
@@ -13699,2758 +13679,6 @@
               "logoLeft",
               "logoRight"
             ],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "setOfferteType": {
-      "group": "Offerte",
-      "signature": "(type: OfferteType) => void",
-      "parameters": [
-        {
-          "name": "type",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "enum": [
-                  "particulier"
-                ]
-              },
-              {
-                "enum": [
-                  "raw"
-                ]
-              },
-              {
-                "enum": [
-                  "eenvoudig"
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "setOfferteField": {
-      "group": "Offerte",
-      "signature": "(field: Partial<OfferteDocument>) => void",
-      "parameters": [
-        {
-          "name": "field",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "type": {
-                "anyOf": [
-                  {
-                    "enum": [
-                      "particulier"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "raw"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "eenvoudig"
-                    ]
-                  }
-                ]
-              },
-              "offerteNummer": {
-                "type": "string"
-              },
-              "offerteDatum": {
-                "type": "string"
-              },
-              "geldigheid": {
-                "type": "number"
-              },
-              "geadresseerde": {
-                "type": "object",
-                "properties": {
-                  "naam": {
-                    "type": "string"
-                  },
-                  "adres": {
-                    "type": "string"
-                  },
-                  "postcode": {
-                    "type": "string"
-                  },
-                  "plaats": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "naam",
-                  "adres",
-                  "postcode",
-                  "plaats"
-                ],
-                "additionalProperties": false
-              },
-              "begeleidendSchrijven": {
-                "type": "string"
-              },
-              "secties": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string"
-                    },
-                    "titel": {
-                      "type": "string"
-                    },
-                    "type": {
-                      "anyOf": [
-                        {
-                          "enum": [
-                            "betalingstermijnen"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "garanties"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "technisch"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "opties"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "opdrachtgever"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "vrij"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "meerwerk"
-                          ]
-                        }
-                      ]
-                    },
-                    "linkedChapterId": {
-                      "anyOf": [
-                        {
-                          "type": "null"
-                        },
-                        {
-                          "type": "string"
-                        }
-                      ]
-                    },
-                    "begeleidendeTekst": {
-                      "type": "string"
-                    },
-                    "items": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "string"
-                          },
-                          "onderdeel": {
-                            "type": "string"
-                          },
-                          "omschrijving": {
-                            "type": "string"
-                          },
-                          "afbeeldingPath": {
-                            "anyOf": [
-                              {
-                                "type": "null"
-                              },
-                              {
-                                "type": "string"
-                              }
-                            ]
-                          },
-                          "linkedCostItemId": {
-                            "anyOf": [
-                              {
-                                "type": "null"
-                              },
-                              {
-                                "type": "string"
-                              }
-                            ]
-                          },
-                          "properties": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "string"
-                                },
-                                "name": {
-                                  "type": "string"
-                                },
-                                "value": {
-                                  "type": "string"
-                                },
-                                "unit": {
-                                  "type": "string"
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "name",
-                                "value"
-                              ],
-                              "additionalProperties": false
-                            }
-                          },
-                          "layers": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "string"
-                                },
-                                "material": {
-                                  "type": "string"
-                                },
-                                "thickness": {
-                                  "anyOf": [
-                                    {
-                                      "type": "null"
-                                    },
-                                    {
-                                      "type": "number"
-                                    }
-                                  ]
-                                },
-                                "function": {
-                                  "anyOf": [
-                                    {
-                                      "enum": [
-                                        "overig"
-                                      ]
-                                    },
-                                    {
-                                      "enum": [
-                                        "constructie"
-                                      ]
-                                    },
-                                    {
-                                      "enum": [
-                                        "isolatie"
-                                      ]
-                                    },
-                                    {
-                                      "enum": [
-                                        "beplating"
-                                      ]
-                                    },
-                                    {
-                                      "enum": [
-                                        "afwerking"
-                                      ]
-                                    },
-                                    {
-                                      "enum": [
-                                        "folie"
-                                      ]
-                                    }
-                                  ]
-                                },
-                                "rcValue": {
-                                  "anyOf": [
-                                    {
-                                      "type": "null"
-                                    },
-                                    {
-                                      "type": "number"
-                                    }
-                                  ]
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "material",
-                                "thickness",
-                                "function",
-                                "rcValue"
-                              ],
-                              "additionalProperties": false
-                            }
-                          },
-                          "priceOverride": {
-                            "anyOf": [
-                              {
-                                "type": "null"
-                              },
-                              {
-                                "type": "number"
-                              }
-                            ]
-                          },
-                          "pricePerUnit": {
-                            "anyOf": [
-                              {
-                                "type": "null"
-                              },
-                              {
-                                "type": "number"
-                              }
-                            ]
-                          },
-                          "priceUnit": {
-                            "anyOf": [
-                              {
-                                "type": "null"
-                              },
-                              {
-                                "type": "string"
-                              }
-                            ]
-                          },
-                          "isSelected": {
-                            "anyOf": [
-                              {
-                                "enum": [
-                                  false
-                                ]
-                              },
-                              {
-                                "enum": [
-                                  true
-                                ]
-                              }
-                            ]
-                          },
-                          "afbeeldingen": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "string"
-                                },
-                                "path": {
-                                  "type": "string"
-                                },
-                                "thumbnail": {
-                                  "type": "string"
-                                },
-                                "caption": {
-                                  "type": "string"
-                                },
-                                "widthMm": {
-                                  "type": "number"
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "path",
-                                "thumbnail"
-                              ],
-                              "additionalProperties": false
-                            }
-                          },
-                          "subItems": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            }
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "onderdeel",
-                          "omschrijving",
-                          "afbeeldingPath",
-                          "linkedCostItemId",
-                          "properties",
-                          "layers",
-                          "priceOverride",
-                          "pricePerUnit",
-                          "priceUnit",
-                          "isSelected",
-                          "afbeeldingen",
-                          "subItems"
-                        ],
-                        "additionalProperties": false
-                      }
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "titel",
-                    "type",
-                    "linkedChapterId",
-                    "begeleidendeTekst",
-                    "items"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "betalingstermijnen": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string"
-                    },
-                    "beschrijving": {
-                      "type": "string"
-                    },
-                    "percentage": {
-                      "type": "number"
-                    },
-                    "toelichting": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "beschrijving",
-                    "percentage",
-                    "toelichting"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "garanties": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string"
-                    },
-                    "onderdeel": {
-                      "type": "string"
-                    },
-                    "termijn": {
-                      "type": "string"
-                    },
-                    "toelichting": {
-                      "type": "string"
-                    },
-                    "linkedCostItemIds": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "onderdeel",
-                    "termijn",
-                    "toelichting",
-                    "linkedCostItemIds"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "voorwaarden": {
-                "type": "string"
-              },
-              "ondertekening": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "naam": {
-                      "type": "string"
-                    },
-                    "functie": {
-                      "type": "string"
-                    },
-                    "email": {
-                      "type": "string"
-                    },
-                    "telefoon": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "naam",
-                    "functie",
-                    "email",
-                    "telefoon"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "setGeadresseerde": {
-      "group": "Offerte",
-      "signature": "(g: Partial<OfferteGeadresseerde>) => void",
-      "parameters": [
-        {
-          "name": "g",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "naam": {
-                "type": "string"
-              },
-              "adres": {
-                "type": "string"
-              },
-              "postcode": {
-                "type": "string"
-              },
-              "plaats": {
-                "type": "string"
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "setOfferte": {
-      "group": "Offerte",
-      "signature": "(doc: OfferteDocument) => void",
-      "parameters": [
-        {
-          "name": "doc",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "type": {
-                "anyOf": [
-                  {
-                    "enum": [
-                      "particulier"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "raw"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "eenvoudig"
-                    ]
-                  }
-                ]
-              },
-              "offerteNummer": {
-                "type": "string"
-              },
-              "offerteDatum": {
-                "type": "string"
-              },
-              "geldigheid": {
-                "type": "number"
-              },
-              "geadresseerde": {
-                "type": "object",
-                "properties": {
-                  "naam": {
-                    "type": "string"
-                  },
-                  "adres": {
-                    "type": "string"
-                  },
-                  "postcode": {
-                    "type": "string"
-                  },
-                  "plaats": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "naam",
-                  "adres",
-                  "postcode",
-                  "plaats"
-                ],
-                "additionalProperties": false
-              },
-              "begeleidendSchrijven": {
-                "type": "string"
-              },
-              "secties": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string"
-                    },
-                    "titel": {
-                      "type": "string"
-                    },
-                    "type": {
-                      "anyOf": [
-                        {
-                          "enum": [
-                            "betalingstermijnen"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "garanties"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "technisch"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "opties"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "opdrachtgever"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "vrij"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "meerwerk"
-                          ]
-                        }
-                      ]
-                    },
-                    "linkedChapterId": {
-                      "anyOf": [
-                        {
-                          "type": "null"
-                        },
-                        {
-                          "type": "string"
-                        }
-                      ]
-                    },
-                    "begeleidendeTekst": {
-                      "type": "string"
-                    },
-                    "items": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "string"
-                          },
-                          "onderdeel": {
-                            "type": "string"
-                          },
-                          "omschrijving": {
-                            "type": "string"
-                          },
-                          "afbeeldingPath": {
-                            "anyOf": [
-                              {
-                                "type": "null"
-                              },
-                              {
-                                "type": "string"
-                              }
-                            ]
-                          },
-                          "linkedCostItemId": {
-                            "anyOf": [
-                              {
-                                "type": "null"
-                              },
-                              {
-                                "type": "string"
-                              }
-                            ]
-                          },
-                          "properties": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "string"
-                                },
-                                "name": {
-                                  "type": "string"
-                                },
-                                "value": {
-                                  "type": "string"
-                                },
-                                "unit": {
-                                  "type": "string"
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "name",
-                                "value"
-                              ],
-                              "additionalProperties": false
-                            }
-                          },
-                          "layers": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "string"
-                                },
-                                "material": {
-                                  "type": "string"
-                                },
-                                "thickness": {
-                                  "anyOf": [
-                                    {
-                                      "type": "null"
-                                    },
-                                    {
-                                      "type": "number"
-                                    }
-                                  ]
-                                },
-                                "function": {
-                                  "anyOf": [
-                                    {
-                                      "enum": [
-                                        "overig"
-                                      ]
-                                    },
-                                    {
-                                      "enum": [
-                                        "constructie"
-                                      ]
-                                    },
-                                    {
-                                      "enum": [
-                                        "isolatie"
-                                      ]
-                                    },
-                                    {
-                                      "enum": [
-                                        "beplating"
-                                      ]
-                                    },
-                                    {
-                                      "enum": [
-                                        "afwerking"
-                                      ]
-                                    },
-                                    {
-                                      "enum": [
-                                        "folie"
-                                      ]
-                                    }
-                                  ]
-                                },
-                                "rcValue": {
-                                  "anyOf": [
-                                    {
-                                      "type": "null"
-                                    },
-                                    {
-                                      "type": "number"
-                                    }
-                                  ]
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "material",
-                                "thickness",
-                                "function",
-                                "rcValue"
-                              ],
-                              "additionalProperties": false
-                            }
-                          },
-                          "priceOverride": {
-                            "anyOf": [
-                              {
-                                "type": "null"
-                              },
-                              {
-                                "type": "number"
-                              }
-                            ]
-                          },
-                          "pricePerUnit": {
-                            "anyOf": [
-                              {
-                                "type": "null"
-                              },
-                              {
-                                "type": "number"
-                              }
-                            ]
-                          },
-                          "priceUnit": {
-                            "anyOf": [
-                              {
-                                "type": "null"
-                              },
-                              {
-                                "type": "string"
-                              }
-                            ]
-                          },
-                          "isSelected": {
-                            "anyOf": [
-                              {
-                                "enum": [
-                                  false
-                                ]
-                              },
-                              {
-                                "enum": [
-                                  true
-                                ]
-                              }
-                            ]
-                          },
-                          "afbeeldingen": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "string"
-                                },
-                                "path": {
-                                  "type": "string"
-                                },
-                                "thumbnail": {
-                                  "type": "string"
-                                },
-                                "caption": {
-                                  "type": "string"
-                                },
-                                "widthMm": {
-                                  "type": "number"
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "path",
-                                "thumbnail"
-                              ],
-                              "additionalProperties": false
-                            }
-                          },
-                          "subItems": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            }
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "onderdeel",
-                          "omschrijving",
-                          "afbeeldingPath",
-                          "linkedCostItemId",
-                          "properties",
-                          "layers",
-                          "priceOverride",
-                          "pricePerUnit",
-                          "priceUnit",
-                          "isSelected",
-                          "afbeeldingen",
-                          "subItems"
-                        ],
-                        "additionalProperties": false
-                      }
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "titel",
-                    "type",
-                    "linkedChapterId",
-                    "begeleidendeTekst",
-                    "items"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "betalingstermijnen": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string"
-                    },
-                    "beschrijving": {
-                      "type": "string"
-                    },
-                    "percentage": {
-                      "type": "number"
-                    },
-                    "toelichting": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "beschrijving",
-                    "percentage",
-                    "toelichting"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "garanties": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string"
-                    },
-                    "onderdeel": {
-                      "type": "string"
-                    },
-                    "termijn": {
-                      "type": "string"
-                    },
-                    "toelichting": {
-                      "type": "string"
-                    },
-                    "linkedCostItemIds": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "onderdeel",
-                    "termijn",
-                    "toelichting",
-                    "linkedCostItemIds"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "voorwaarden": {
-                "type": "string"
-              },
-              "ondertekening": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "naam": {
-                      "type": "string"
-                    },
-                    "functie": {
-                      "type": "string"
-                    },
-                    "email": {
-                      "type": "string"
-                    },
-                    "telefoon": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "naam",
-                    "functie",
-                    "email",
-                    "telefoon"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            },
-            "required": [
-              "id",
-              "type",
-              "offerteNummer",
-              "offerteDatum",
-              "geldigheid",
-              "geadresseerde",
-              "begeleidendSchrijven",
-              "secties",
-              "betalingstermijnen",
-              "garanties",
-              "voorwaarden",
-              "ondertekening"
-            ],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "resetOfferte": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "addSection": {
-      "group": "Offerte",
-      "signature": "(type: OfferteSectionType, titel?: string) => string",
-      "parameters": [
-        {
-          "name": "type",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "enum": [
-                  "betalingstermijnen"
-                ]
-              },
-              {
-                "enum": [
-                  "garanties"
-                ]
-              },
-              {
-                "enum": [
-                  "technisch"
-                ]
-              },
-              {
-                "enum": [
-                  "opties"
-                ]
-              },
-              {
-                "enum": [
-                  "opdrachtgever"
-                ]
-              },
-              {
-                "enum": [
-                  "vrij"
-                ]
-              },
-              {
-                "enum": [
-                  "meerwerk"
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "name": "titel",
-          "optional": true,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "removeSection": {
-      "group": "Offerte",
-      "signature": "(id: string) => void",
-      "parameters": [
-        {
-          "name": "id",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "updateSection": {
-      "group": "Offerte",
-      "signature": "(id: string, updates: Partial<OfferteSection>) => void",
-      "parameters": [
-        {
-          "name": "id",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "updates",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "titel": {
-                "type": "string"
-              },
-              "type": {
-                "anyOf": [
-                  {
-                    "enum": [
-                      "betalingstermijnen"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "garanties"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "technisch"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "opties"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "opdrachtgever"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "vrij"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "meerwerk"
-                    ]
-                  }
-                ]
-              },
-              "linkedChapterId": {
-                "anyOf": [
-                  {
-                    "type": "null"
-                  },
-                  {
-                    "type": "string"
-                  }
-                ]
-              },
-              "begeleidendeTekst": {
-                "type": "string"
-              },
-              "items": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string"
-                    },
-                    "onderdeel": {
-                      "type": "string"
-                    },
-                    "omschrijving": {
-                      "type": "string"
-                    },
-                    "afbeeldingPath": {
-                      "anyOf": [
-                        {
-                          "type": "null"
-                        },
-                        {
-                          "type": "string"
-                        }
-                      ]
-                    },
-                    "linkedCostItemId": {
-                      "anyOf": [
-                        {
-                          "type": "null"
-                        },
-                        {
-                          "type": "string"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "string"
-                          },
-                          "name": {
-                            "type": "string"
-                          },
-                          "value": {
-                            "type": "string"
-                          },
-                          "unit": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "name",
-                          "value"
-                        ],
-                        "additionalProperties": false
-                      }
-                    },
-                    "layers": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "string"
-                          },
-                          "material": {
-                            "type": "string"
-                          },
-                          "thickness": {
-                            "anyOf": [
-                              {
-                                "type": "null"
-                              },
-                              {
-                                "type": "number"
-                              }
-                            ]
-                          },
-                          "function": {
-                            "anyOf": [
-                              {
-                                "enum": [
-                                  "overig"
-                                ]
-                              },
-                              {
-                                "enum": [
-                                  "constructie"
-                                ]
-                              },
-                              {
-                                "enum": [
-                                  "isolatie"
-                                ]
-                              },
-                              {
-                                "enum": [
-                                  "beplating"
-                                ]
-                              },
-                              {
-                                "enum": [
-                                  "afwerking"
-                                ]
-                              },
-                              {
-                                "enum": [
-                                  "folie"
-                                ]
-                              }
-                            ]
-                          },
-                          "rcValue": {
-                            "anyOf": [
-                              {
-                                "type": "null"
-                              },
-                              {
-                                "type": "number"
-                              }
-                            ]
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "material",
-                          "thickness",
-                          "function",
-                          "rcValue"
-                        ],
-                        "additionalProperties": false
-                      }
-                    },
-                    "priceOverride": {
-                      "anyOf": [
-                        {
-                          "type": "null"
-                        },
-                        {
-                          "type": "number"
-                        }
-                      ]
-                    },
-                    "pricePerUnit": {
-                      "anyOf": [
-                        {
-                          "type": "null"
-                        },
-                        {
-                          "type": "number"
-                        }
-                      ]
-                    },
-                    "priceUnit": {
-                      "anyOf": [
-                        {
-                          "type": "null"
-                        },
-                        {
-                          "type": "string"
-                        }
-                      ]
-                    },
-                    "isSelected": {
-                      "anyOf": [
-                        {
-                          "enum": [
-                            false
-                          ]
-                        },
-                        {
-                          "enum": [
-                            true
-                          ]
-                        }
-                      ]
-                    },
-                    "afbeeldingen": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "string"
-                          },
-                          "path": {
-                            "type": "string"
-                          },
-                          "thumbnail": {
-                            "type": "string"
-                          },
-                          "caption": {
-                            "type": "string"
-                          },
-                          "widthMm": {
-                            "type": "number"
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "path",
-                          "thumbnail"
-                        ],
-                        "additionalProperties": false
-                      }
-                    },
-                    "subItems": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "onderdeel",
-                    "omschrijving",
-                    "afbeeldingPath",
-                    "linkedCostItemId",
-                    "properties",
-                    "layers",
-                    "priceOverride",
-                    "pricePerUnit",
-                    "priceUnit",
-                    "isSelected",
-                    "afbeeldingen",
-                    "subItems"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "moveSectionUp": {
-      "group": "Offerte",
-      "signature": "(id: string) => void",
-      "parameters": [
-        {
-          "name": "id",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "moveSectionDown": {
-      "group": "Offerte",
-      "signature": "(id: string) => void",
-      "parameters": [
-        {
-          "name": "id",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "setActiveSectionId": {
-      "group": "Offerte",
-      "signature": "(id: string | null) => void",
-      "parameters": [
-        {
-          "name": "id",
-          "optional": false,
-          "schema": {
-            "anyOf": [
-              {
-                "type": "null"
-              },
-              {
-                "type": "string"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "addSectionItem": {
-      "group": "Offerte",
-      "signature": "(sectionId: string) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "removeSectionItem": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "updateSectionItem": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string, updates: Partial<OfferteSectionItem>) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "updates",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "onderdeel": {
-                "type": "string"
-              },
-              "omschrijving": {
-                "type": "string"
-              },
-              "afbeeldingPath": {
-                "anyOf": [
-                  {
-                    "type": "null"
-                  },
-                  {
-                    "type": "string"
-                  }
-                ]
-              },
-              "linkedCostItemId": {
-                "anyOf": [
-                  {
-                    "type": "null"
-                  },
-                  {
-                    "type": "string"
-                  }
-                ]
-              },
-              "properties": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string"
-                    },
-                    "name": {
-                      "type": "string"
-                    },
-                    "value": {
-                      "type": "string"
-                    },
-                    "unit": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "name",
-                    "value"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "layers": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string"
-                    },
-                    "material": {
-                      "type": "string"
-                    },
-                    "thickness": {
-                      "anyOf": [
-                        {
-                          "type": "null"
-                        },
-                        {
-                          "type": "number"
-                        }
-                      ]
-                    },
-                    "function": {
-                      "anyOf": [
-                        {
-                          "enum": [
-                            "overig"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "constructie"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "isolatie"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "beplating"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "afwerking"
-                          ]
-                        },
-                        {
-                          "enum": [
-                            "folie"
-                          ]
-                        }
-                      ]
-                    },
-                    "rcValue": {
-                      "anyOf": [
-                        {
-                          "type": "null"
-                        },
-                        {
-                          "type": "number"
-                        }
-                      ]
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "material",
-                    "thickness",
-                    "function",
-                    "rcValue"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "priceOverride": {
-                "anyOf": [
-                  {
-                    "type": "null"
-                  },
-                  {
-                    "type": "number"
-                  }
-                ]
-              },
-              "pricePerUnit": {
-                "anyOf": [
-                  {
-                    "type": "null"
-                  },
-                  {
-                    "type": "number"
-                  }
-                ]
-              },
-              "priceUnit": {
-                "anyOf": [
-                  {
-                    "type": "null"
-                  },
-                  {
-                    "type": "string"
-                  }
-                ]
-              },
-              "isSelected": {
-                "anyOf": [
-                  {
-                    "enum": [
-                      false
-                    ]
-                  },
-                  {
-                    "enum": [
-                      true
-                    ]
-                  }
-                ]
-              },
-              "afbeeldingen": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string"
-                    },
-                    "path": {
-                      "type": "string"
-                    },
-                    "thumbnail": {
-                      "type": "string"
-                    },
-                    "caption": {
-                      "type": "string"
-                    },
-                    "widthMm": {
-                      "type": "number"
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "path",
-                    "thumbnail"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "subItems": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "addProperty": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "removeProperty": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string, propertyId: string) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "propertyId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "updateProperty": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string, propertyId: string, updates: Partial<OfferteProperty>) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "propertyId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "updates",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "value": {
-                "type": "string"
-              },
-              "unit": {
-                "type": "string"
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "addLayer": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "removeLayer": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string, layerId: string) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "layerId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "updateLayer": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string, layerId: string, updates: Partial<OfferteMaterialLayer>) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "layerId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "updates",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "material": {
-                "type": "string"
-              },
-              "thickness": {
-                "anyOf": [
-                  {
-                    "type": "null"
-                  },
-                  {
-                    "type": "number"
-                  }
-                ]
-              },
-              "function": {
-                "anyOf": [
-                  {
-                    "enum": [
-                      "overig"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "constructie"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "isolatie"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "beplating"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "afwerking"
-                    ]
-                  },
-                  {
-                    "enum": [
-                      "folie"
-                    ]
-                  }
-                ]
-              },
-              "rcValue": {
-                "anyOf": [
-                  {
-                    "type": "null"
-                  },
-                  {
-                    "type": "number"
-                  }
-                ]
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "moveLayerUp": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string, layerId: string) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "layerId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "moveLayerDown": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string, layerId: string) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "layerId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "addImage": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string, image: OfferteImage) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "image",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "path": {
-                "type": "string"
-              },
-              "thumbnail": {
-                "type": "string"
-              },
-              "caption": {
-                "type": "string"
-              },
-              "widthMm": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "id",
-              "path",
-              "thumbnail"
-            ],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "removeImage": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string, imageId: string) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "imageId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "updateImage": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string, imageId: string, updates: Partial<OfferteImage>) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "imageId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "updates",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "path": {
-                "type": "string"
-              },
-              "thumbnail": {
-                "type": "string"
-              },
-              "caption": {
-                "type": "string"
-              },
-              "widthMm": {
-                "type": "number"
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "addSubItem": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string, text: string) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "text",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "removeSubItem": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string, index: number) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "index",
-          "optional": false,
-          "schema": {
-            "type": "number"
-          }
-        }
-      ]
-    },
-    "updateSubItem": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string, index: number, text: string) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "index",
-          "optional": false,
-          "schema": {
-            "type": "number"
-          }
-        },
-        {
-          "name": "text",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "linkSectionItemToCostItem": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string, costItemId: string) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "costItemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "unlinkSectionItemFromCostItem": {
-      "group": "Offerte",
-      "signature": "(sectionId: string, itemId: string) => void",
-      "parameters": [
-        {
-          "name": "sectionId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "addBetalingsTermijn": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "removeBetalingsTermijn": {
-      "group": "Offerte",
-      "signature": "(id: string) => void",
-      "parameters": [
-        {
-          "name": "id",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "updateBetalingsTermijn": {
-      "group": "Offerte",
-      "signature": "(id: string, updates: Partial<BetalingsTermijn>) => void",
-      "parameters": [
-        {
-          "name": "id",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "updates",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "beschrijving": {
-                "type": "string"
-              },
-              "percentage": {
-                "type": "number"
-              },
-              "toelichting": {
-                "type": "string"
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "addGarantie": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "removeGarantie": {
-      "group": "Offerte",
-      "signature": "(id: string) => void",
-      "parameters": [
-        {
-          "name": "id",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "updateGarantie": {
-      "group": "Offerte",
-      "signature": "(id: string, updates: Partial<Garantie>) => void",
-      "parameters": [
-        {
-          "name": "id",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "updates",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "onderdeel": {
-                "type": "string"
-              },
-              "termijn": {
-                "type": "string"
-              },
-              "toelichting": {
-                "type": "string"
-              },
-              "linkedCostItemIds": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "setOndertekening": {
-      "group": "Offerte",
-      "signature": "(o: Ondertekenaar[]) => void",
-      "parameters": [
-        {
-          "name": "o",
-          "optional": false,
-          "schema": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "naam": {
-                  "type": "string"
-                },
-                "functie": {
-                  "type": "string"
-                },
-                "email": {
-                  "type": "string"
-                },
-                "telefoon": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "naam",
-                "functie",
-                "email",
-                "telefoon"
-              ],
-              "additionalProperties": false
-            }
-          }
-        }
-      ]
-    },
-    "updateOndertekenaar": {
-      "group": "Offerte",
-      "signature": "(index: number, updates: Partial<Ondertekenaar>) => void",
-      "parameters": [
-        {
-          "name": "index",
-          "optional": false,
-          "schema": {
-            "type": "number"
-          }
-        },
-        {
-          "name": "updates",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "naam": {
-                "type": "string"
-              },
-              "functie": {
-                "type": "string"
-              },
-              "email": {
-                "type": "string"
-              },
-              "telefoon": {
-                "type": "string"
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "setOfferteSettings": {
-      "group": "Offerte",
-      "signature": "(s: Partial<OfferteSlice['offerteSettings']>) => void",
-      "parameters": [
-        {
-          "name": "s",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "staartInEP": {
-                "anyOf": [
-                  {
-                    "enum": [
-                      false
-                    ]
-                  },
-                  {
-                    "enum": [
-                      true
-                    ]
-                  }
-                ]
-              },
-              "afrondingNiveau": {
-                "type": "number"
-              },
-              "globaleKorting": {
-                "type": "number"
-              },
-              "btwPercentage": {
-                "type": "number"
-              },
-              "offerteNummer": {
-                "type": "string"
-              },
-              "offerteDatum": {
-                "type": "string"
-              },
-              "geldigheid": {
-                "type": "number"
-              },
-              "betreft": {
-                "type": "string"
-              },
-              "opdrachtgever": {
-                "type": "string"
-              },
-              "voorwaarden": {
-                "type": "string"
-              },
-              "ondertekeningNaam": {
-                "type": "string"
-              },
-              "ondertekeningFunctie": {
-                "type": "string"
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "toggleOffertePost": {
-      "group": "Offerte",
-      "signature": "(itemId: string) => void",
-      "parameters": [
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "selectAllOffertePosts": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "deselectAllOffertePosts": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "setPostOverride": {
-      "group": "Offerte",
-      "signature": "(itemId: string, override: Partial<OfferteSlice['offerteOverrides'][string]>) => void",
-      "parameters": [
-        {
-          "name": "itemId",
-          "optional": false,
-          "schema": {
-            "type": "string"
-          }
-        },
-        {
-          "name": "override",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "selected": {
-                "anyOf": [
-                  {
-                    "enum": [
-                      false
-                    ]
-                  },
-                  {
-                    "enum": [
-                      true
-                    ]
-                  }
-                ]
-              },
-              "kortingPct": {
-                "type": "number"
-              },
-              "opslagPct": {
-                "type": "number"
-              },
-              "offerteEP": {
-                "anyOf": [
-                  {
-                    "type": "null"
-                  },
-                  {
-                    "type": "number"
-                  }
-                ]
-              },
-              "verrekenprijs": {
-                "anyOf": [
-                  {
-                    "type": "null"
-                  },
-                  {
-                    "type": "number"
-                  }
-                ]
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        }
-      ]
-    },
-    "initOfferteFromItems": {
-      "group": "Offerte",
-      "signature": "(itemIds: string[]) => void",
-      "parameters": [
-        {
-          "name": "itemIds",
-          "optional": false,
-          "schema": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      ]
-    },
-    "toggleIncludeCover": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "toggleIncludeSummary": {
-      "group": "Offerte",
-      "signature": "() => void",
-      "parameters": []
-    },
-    "setProjectInfo": {
-      "group": "Offerte",
-      "signature": "(updates: Partial<ProjectInfo>) => void",
-      "parameters": [
-        {
-          "name": "updates",
-          "optional": false,
-          "schema": {
-            "type": "object",
-            "properties": {
-              "projectType": {
-                "type": "string"
-              },
-              "architect": {
-                "type": "string"
-              },
-              "locatie": {
-                "type": "string"
-              },
-              "bouwmethode": {
-                "type": "string"
-              },
-              "tekeningSoort": {
-                "type": "string"
-              },
-              "renderImages": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string"
-                    },
-                    "path": {
-                      "type": "string"
-                    },
-                    "thumbnail": {
-                      "type": "string"
-                    },
-                    "caption": {
-                      "type": "string"
-                    },
-                    "widthMm": {
-                      "type": "number"
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "path",
-                    "thumbnail"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "projectFotos": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string"
-                    },
-                    "path": {
-                      "type": "string"
-                    },
-                    "thumbnail": {
-                      "type": "string"
-                    },
-                    "caption": {
-                      "type": "string"
-                    },
-                    "widthMm": {
-                      "type": "number"
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "path",
-                    "thumbnail"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "aanhefType": {
-                "type": "string"
-              },
-              "aanhefNaam": {
-                "type": "string"
-              }
-            },
-            "required": [],
             "additionalProperties": false
           }
         }
@@ -28357,6 +25585,600 @@
         }
       ]
     },
+    "setOfferte": {
+      "group": "ProjectData",
+      "signature": "(doc: OfferteDocument | undefined) => void",
+      "parameters": [
+        {
+          "name": "doc",
+          "optional": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "particulier"
+                    ]
+                  },
+                  {
+                    "enum": [
+                      "raw"
+                    ]
+                  },
+                  {
+                    "enum": [
+                      "eenvoudig"
+                    ]
+                  }
+                ]
+              },
+              "offerteNummer": {
+                "type": "string"
+              },
+              "offerteDatum": {
+                "type": "string"
+              },
+              "geldigheid": {
+                "type": "number"
+              },
+              "geadresseerde": {
+                "type": "object",
+                "properties": {
+                  "naam": {
+                    "type": "string"
+                  },
+                  "adres": {
+                    "type": "string"
+                  },
+                  "postcode": {
+                    "type": "string"
+                  },
+                  "plaats": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "naam",
+                  "adres",
+                  "postcode",
+                  "plaats"
+                ],
+                "additionalProperties": false
+              },
+              "begeleidendSchrijven": {
+                "type": "string"
+              },
+              "secties": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "titel": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "anyOf": [
+                        {
+                          "enum": [
+                            "technisch"
+                          ]
+                        },
+                        {
+                          "enum": [
+                            "opties"
+                          ]
+                        },
+                        {
+                          "enum": [
+                            "opdrachtgever"
+                          ]
+                        },
+                        {
+                          "enum": [
+                            "betalingstermijnen"
+                          ]
+                        },
+                        {
+                          "enum": [
+                            "garanties"
+                          ]
+                        },
+                        {
+                          "enum": [
+                            "vrij"
+                          ]
+                        },
+                        {
+                          "enum": [
+                            "meerwerk"
+                          ]
+                        }
+                      ]
+                    },
+                    "linkedChapterId": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "begeleidendeTekst": {
+                      "type": "string"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "onderdeel": {
+                            "type": "string"
+                          },
+                          "omschrijving": {
+                            "type": "string"
+                          },
+                          "afbeeldingPath": {
+                            "anyOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "linkedCostItemId": {
+                            "anyOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "properties": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "layers": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "material": {
+                                  "type": "string"
+                                },
+                                "thickness": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "type": "number"
+                                    }
+                                  ]
+                                },
+                                "function": {
+                                  "anyOf": [
+                                    {
+                                      "enum": [
+                                        "overig"
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        "constructie"
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        "isolatie"
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        "beplating"
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        "afwerking"
+                                      ]
+                                    },
+                                    {
+                                      "enum": [
+                                        "folie"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "rcValue": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "type": "number"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "material",
+                                "thickness",
+                                "function",
+                                "rcValue"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "priceOverride": {
+                            "anyOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          },
+                          "pricePerUnit": {
+                            "anyOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          },
+                          "priceUnit": {
+                            "anyOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "isSelected": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  false
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  true
+                                ]
+                              }
+                            ]
+                          },
+                          "afbeeldingen": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "path": {
+                                  "type": "string"
+                                },
+                                "thumbnail": {
+                                  "type": "string"
+                                },
+                                "caption": {
+                                  "type": "string"
+                                },
+                                "widthMm": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "path",
+                                "thumbnail"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "subItems": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "onderdeel",
+                          "omschrijving",
+                          "afbeeldingPath",
+                          "linkedCostItemId",
+                          "properties",
+                          "layers",
+                          "priceOverride",
+                          "pricePerUnit",
+                          "priceUnit",
+                          "isSelected",
+                          "afbeeldingen",
+                          "subItems"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "titel",
+                    "type",
+                    "linkedChapterId",
+                    "begeleidendeTekst",
+                    "items"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "betalingstermijnen": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "beschrijving": {
+                      "type": "string"
+                    },
+                    "percentage": {
+                      "type": "number"
+                    },
+                    "toelichting": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "beschrijving",
+                    "percentage",
+                    "toelichting"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "garanties": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "onderdeel": {
+                      "type": "string"
+                    },
+                    "termijn": {
+                      "type": "string"
+                    },
+                    "toelichting": {
+                      "type": "string"
+                    },
+                    "linkedCostItemIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "onderdeel",
+                    "termijn",
+                    "toelichting",
+                    "linkedCostItemIds"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "voorwaarden": {
+                "type": "string"
+              },
+              "ondertekening": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "naam": {
+                      "type": "string"
+                    },
+                    "functie": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "telefoon": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "naam",
+                    "functie",
+                    "email",
+                    "telefoon"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "offerteNummer",
+              "offerteDatum",
+              "geldigheid",
+              "geadresseerde",
+              "begeleidendSchrijven",
+              "secties",
+              "betalingstermijnen",
+              "garanties",
+              "voorwaarden",
+              "ondertekening"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    "toggleIncludeCover": {
+      "group": "ProjectData",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "toggleIncludeSummary": {
+      "group": "ProjectData",
+      "signature": "() => void",
+      "parameters": []
+    },
+    "setProjectInfo": {
+      "group": "ProjectData",
+      "signature": "(updates: Partial<ProjectInfo>) => void",
+      "parameters": [
+        {
+          "name": "updates",
+          "optional": false,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "projectType": {
+                "type": "string"
+              },
+              "architect": {
+                "type": "string"
+              },
+              "locatie": {
+                "type": "string"
+              },
+              "bouwmethode": {
+                "type": "string"
+              },
+              "tekeningSoort": {
+                "type": "string"
+              },
+              "renderImages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "thumbnail": {
+                      "type": "string"
+                    },
+                    "caption": {
+                      "type": "string"
+                    },
+                    "widthMm": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "path",
+                    "thumbnail"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "projectFotos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "thumbnail": {
+                      "type": "string"
+                    },
+                    "caption": {
+                      "type": "string"
+                    },
+                    "widthMm": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "path",
+                    "thumbnail"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "aanhefType": {
+                "type": "string"
+              },
+              "aanhefNaam": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
     "createSnapshot": {
       "group": "Version",
       "signature": "(label: string, type: ProjectSnapshot['type'], notitie?: string) => void",
@@ -33397,16 +31219,6 @@
                             "anyOf": [
                               {
                                 "enum": [
-                                  "betalingstermijnen"
-                                ]
-                              },
-                              {
-                                "enum": [
-                                  "garanties"
-                                ]
-                              },
-                              {
-                                "enum": [
                                   "technisch"
                                 ]
                               },
@@ -33418,6 +31230,16 @@
                               {
                                 "enum": [
                                   "opdrachtgever"
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  "betalingstermijnen"
+                                ]
+                              },
+                              {
+                                "enum": [
+                                  "garanties"
                                 ]
                               },
                               {

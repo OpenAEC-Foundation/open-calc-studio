@@ -3,7 +3,6 @@
     "file": "Fájl",
     "home": "Költségvetés",
     "rapportage": "Jelentések",
-    "offerte": "Árajánlat",
     "spreadsheet": "Táblázat",
     "tekstopmaak": "Szövegformázás"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Szöveg aláhúzott",
     "histAlign": "Szöveg igazítása",
     "histSize": "Szövegméret"
-  },
-  "offerte": {
-    "type": "TÍPUS",
-    "particulier": "Magán{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Egyszerű",
-    "sections": "SZAKASZOK",
-    "technisch": "Műszaki",
-    "opties": "Opciók",
-    "vrij": "Szabad",
-    "meerwerk": "Extrák",
-    "remove": "Eltávolítás",
-    "document": "DOKUMENTUM",
-    "gegevens": "Adatok",
-    "termijnen": "Fizetési ütemezés",
-    "garanties": "Garanciák",
-    "version": "VERZIÓ",
-    "send": "Küldés",
-    "sentPrefix": "Elküldve",
-    "concept": "Piszkozat",
-    "conceptPrefix": "Piszkozat",
-    "export": "EXPORTÁLÁS",
-    "pdfQuotation": "PDF árajánlat",
-    "printBtn": "Nyomtatás",
-    "applyTemplate": "Sablon alkalmazása...",
-    "templateGroup": "Sablon",
-    "desktopRequired": "Az árajánlat PDF-exportálásához és nyomtatásához az asztali alkalmazás szükséges.",
-    "pdfFailed": "Az árajánlat PDF-je nem hozható létre"
   }
 }

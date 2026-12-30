@@ -94,7 +94,7 @@ describe('site app tools', () => {
   });
   it('lists the catalogue in small pieces and hides what needs the desktop', async () => {
     const groups = await app.run('calc_list_actions') as { groups: Record<string, number> };
-    expect(groups.groups.Offerte).toBeGreaterThan(0);
+    expect(groups.groups.CostItems).toBeGreaterThan(0);
     expect(groups.groups.Accounts).toBeUndefined();
     const found = await app.run('calc_list_actions', { search: 'subsheet cell' }) as { actions: { name: string }[] };
     expect(found.actions.map(action => action.name)).toContain('setSubSheetCell');

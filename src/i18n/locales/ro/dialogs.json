@@ -58,16 +58,6 @@
     "cancel": "Anulare",
     "select": "Selectare"
   },
-  "costItemPicker": {
-    "title": "Legare la o linie din deviz",
-    "searchPlaceholder": "Căutare după denumire sau cod...",
-    "suggestions": "Sugestii",
-    "results": "Rezultate ({{count}})",
-    "allLines": "Toate liniile",
-    "unlink": "Desfacere legătură",
-    "cancel": "Anulare",
-    "link": "Legare"
-  },
   "resourceTypes": {
     "arbeid": "Manoperă",
     "materieel": "Utilaje",
@@ -186,7 +176,8 @@
     "ratio": "{{quantity}} per {{unit}}",
     "noLines": "Acest articol nu are linii sau preț de salvat.",
     "notStored": "Nesalvată: acest browser nu poate păstra rețeta.",
-    "replaces": "Există deja o rețetă proprie cu acest nume. Salvarea o înlocuiește."
+    "replaces": "Există deja o rețetă proprie cu acest nume. Salvarea o înlocuiește.",
+    "name": "Nume"
   },
   "resourcePrices": {
     "filter": "Filtrează după cod sau descriere",

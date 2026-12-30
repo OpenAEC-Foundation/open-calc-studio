@@ -3,7 +3,6 @@
     "file": "Tiedosto",
     "home": "Kustannusarvio",
     "rapportage": "Raportit",
-    "offerte": "Tarjous",
     "spreadsheet": "Taulukko",
     "tekstopmaak": "Tekstin muotoilu"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Teksti alleviivattu",
     "histAlign": "Tekstin tasaus",
     "histSize": "Tekstin koko"
-  },
-  "offerte": {
-    "type": "TYYPPI",
-    "particulier": "Yksityisasiakas{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Yksinkertainen",
-    "sections": "OSIOT",
-    "technisch": "Tekninen",
-    "opties": "Vaihtoehdot",
-    "vrij": "Vapaa",
-    "meerwerk": "Lisätyöt",
-    "remove": "Poista",
-    "document": "ASIAKIRJA",
-    "gegevens": "Tiedot",
-    "termijnen": "Maksuerät",
-    "garanties": "Takuut",
-    "version": "VERSIO",
-    "send": "Lähetä",
-    "sentPrefix": "Lähetetty",
-    "concept": "Luonnos",
-    "conceptPrefix": "Luonnos",
-    "export": "VIENTI",
-    "pdfQuotation": "PDF-tarjous",
-    "printBtn": "Tulosta",
-    "applyTemplate": "Käytä mallia...",
-    "templateGroup": "Malli",
-    "desktopRequired": "Tarjouksen PDF-vienti ja tulostus vaativat työpöytäsovelluksen.",
-    "pdfFailed": "Tarjous-PDF:ää ei voitu luoda"
   }
 }

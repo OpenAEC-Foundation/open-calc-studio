@@ -3,7 +3,6 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { changeLanguage } from '@/i18n/config';
 import { ResourcePicker } from '@/components/library/ResourcePicker';
-import CostItemPicker from '@/components/common/CostItemPicker';
 import { useAppStore } from '@/state/appStore';
 import { createDefaultSchedule } from '@/data/defaultBudget';
 import type { CostItem, ResourceLibraryItem } from '@/types/costModel';
@@ -45,12 +44,5 @@ describe('knownbug 195: zoeken met spaties eromheen', () => {
     const rows = [...container.querySelectorAll('.resource-picker-row')].map(r => r.textContent ?? '');
     expect(rows).toHaveLength(1);
     expect(rows[0]).toContain('Baksteen rood');
-  });
-
-  it('CostItemPicker negeert spaties vooraan en achteraan', async () => {
-    await act(async () => root.render(<CostItemPicker open offerteOnderdeel="" offerteOmschrijving="" linkedChapterId={null} currentLinkedId={null} onSelect={() => {}} onUnlink={() => {}} onCancel={() => {}} />));
-    await type(container.querySelector<HTMLInputElement>('.cost-picker-search input')!, 'metselwerk ');
-    expect(container.textContent).toContain('Metselwerk');
-    expect(container.textContent).not.toContain('Grondwerk');
   });
 });

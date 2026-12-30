@@ -3,7 +3,6 @@ import { useAppStore } from '@/state/appStore';
 import { getGrandTotal } from '@/services/calculation/calculator';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { handleApiExport } from '@/services/mcp/apiExports';
-import { buildOfferteRequest } from '@/services/offerte/offerteRequest';
 import { generatePrintHtml } from '@/services/print/printService';
 import { generateReport } from '@/services/report/reportGenerator';
 import type { CostItem } from '@/types/costModel';
@@ -67,13 +66,6 @@ describe('knownbug 165 — reports follow the chosen variant', () => {
     }
   });
 
-  it('the quotation request leaves out the other variant', () => {
-    variants('main');
-    const { items } = buildOfferteRequest(s());
-    expect(items.some(item => item.id === altRow)).toBe(false);
-    expect(items.filter(item => item.parentId === null).reduce((sum, item) => sum + item.total, 0)).toBeCloseTo(statusBarTotal(), 6);
-  });
-
   it('the Bouw 1 print and the HTML report show only the chosen variant', async () => {
     variants('main');
     const bouw1 = await generatePrintHtml(s().schedule, s().items, 'bouw1');
@@ -99,7 +91,6 @@ describe('knownbug 165 — reports follow the chosen variant', () => {
     const items = await pdfRequestItems('bouw1');
     expect(items).toHaveLength(s().items.length);
     expect(items.map(item => item.total)).toEqual(s().items.map(item => item.total));
-    expect(buildOfferteRequest(s()).items).toHaveLength(s().items.length);
     expect(await generatePrintHtml(s().schedule, s().items, 'bouw1')).toContain('AlleenInAlt');
   });
   it('a staart row stays in the PDF request and is computed over the chosen variant only', async () => {

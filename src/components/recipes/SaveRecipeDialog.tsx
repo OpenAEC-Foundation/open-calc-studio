@@ -104,7 +104,7 @@ export default function SaveRecipeDialog({ post, onClose }: SaveRecipeDialogProp
           ? <p className="save-recipe-problem" role="alert">{problem}</p>
           : <>
               <div className="cost-recipe-field save-recipe-name">
-                <label htmlFor={`${fieldId}-name`}>{t('common:offerte.name')}</label>
+                <label htmlFor={`${fieldId}-name`}>{t('dialogs:saveRecipe.name')}</label>
                 <input id={`${fieldId}-name`} value={name} disabled={saved} onChange={(e) => setName(e.target.value)} />
                 <span className="cost-recipe-unit">{t('dialogs:costRecipe.perUnit', { unit: postUnit })}</span>
               </div>

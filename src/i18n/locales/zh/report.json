@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 预算",
     "directie": "业主预算",
     "directieTitle": "业主预算（建筑工程）",
-    "offerte": "报价单",
     "afmetingenstaat": "工程量计算书",
     "standvanhetwerk": "工程进度表",
     "termijnstaat": "进度款支付证书",
@@ -204,19 +203,6 @@
     "phone": "电话",
     "email": "邮箱",
     "fax": "传真"
-  },
-  "offerte": {
-    "title": "报价单 {{number}}",
-    "heading": "报价单 {{number}} — {{date}}",
-    "paymentTerms": "付款条件",
-    "guarantees": "质保",
-    "conditions": "条款",
-    "validity": "本报价单有效期为 {{days}} 天。",
-    "approval": "同意确认：",
-    "images": "[{{count}} 张图片]",
-    "totalOffer": "我方可按以下金额承接本项工程：{{amount}}",
-    "inclVatNote": "本金额已含{{taxName, tax:增值税}}（{{rate}}）。",
-    "inclVatNoteMixed": "本金额已含{{taxName, tax:增值税}}。"
   },
   "projectDocs": {
     "presupuestoMediciones": "预算及工程量",

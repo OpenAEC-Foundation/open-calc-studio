@@ -3,7 +3,6 @@
     "file": "Plik",
     "home": "Kosztorys",
     "rapportage": "Raporty",
-    "offerte": "Oferta",
     "spreadsheet": "Arkusz",
     "tekstopmaak": "Formatowanie tekstu"
   },
@@ -231,33 +230,5 @@
     "histUnderline": "Podkreślenie tekstu",
     "histAlign": "Wyrównanie tekstu",
     "histSize": "Rozmiar tekstu"
-  },
-  "offerte": {
-    "type": "TYP",
-    "particulier": "Prywatny{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Uproszczona",
-    "sections": "SEKCJE",
-    "technisch": "Techniczna",
-    "opties": "Opcje",
-    "vrij": "Dowolna",
-    "meerwerk": "Roboty dodatkowe",
-    "remove": "Usuń",
-    "document": "DOKUMENT",
-    "gegevens": "Dane",
-    "termijnen": "Harmonogram płatności",
-    "garanties": "Gwarancje",
-    "version": "WERSJA",
-    "send": "Wyślij",
-    "sentPrefix": "Wysłano",
-    "concept": "Szkic",
-    "conceptPrefix": "Szkic",
-    "export": "EKSPORT",
-    "pdfQuotation": "Oferta PDF",
-    "printBtn": "Drukuj",
-    "applyTemplate": "Zastosuj szablon...",
-    "templateGroup": "Szablon",
-    "desktopRequired": "Eksport PDF i drukowanie oferty wymagają aplikacji desktopowej.",
-    "pdfFailed": "Nie można utworzyć oferty PDF"
   }
 }

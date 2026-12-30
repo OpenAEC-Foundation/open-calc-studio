@@ -59,16 +59,6 @@
     "cancel": "Anuluj",
     "select": "Wybierz"
   },
-  "costItemPicker": {
-    "title": "Powiąż z wierszem kosztorysu",
-    "searchPlaceholder": "Szukaj po opisie lub kodzie...",
-    "suggestions": "Sugestie",
-    "results": "Wyniki ({{count}})",
-    "allLines": "Wszystkie wiersze",
-    "unlink": "Usuń powiązanie",
-    "cancel": "Anuluj",
-    "link": "Powiąż"
-  },
   "resourceTypes": {
     "arbeid": "Robocizna",
     "materieel": "Sprzęt",
@@ -193,7 +183,8 @@
     "ratio": "{{quantity}} na {{unit}}",
     "noLines": "Ta pozycja nie ma wierszy ani ceny do zapisania.",
     "notStored": "Nie zapisano: ta przeglądarka nie może przechować receptury.",
-    "replaces": "Istnieje już własna receptura o tej nazwie. Zapisanie ją zastąpi."
+    "replaces": "Istnieje już własna receptura o tej nazwie. Zapisanie ją zastąpi.",
+    "name": "Nazwa"
   },
   "resourcePrices": {
     "filter": "Filtruj według kodu lub opisu",

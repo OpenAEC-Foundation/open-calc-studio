@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 Kalkulation",
     "directie": "Bauherrenkalkulation",
     "directieTitle": "Bauherrenkalkulation (Hochbau)",
-    "offerte": "Angebot",
     "afmetingenstaat": "Aufmaß",
     "standvanhetwerk": "Leistungsstand",
     "termijnstaat": "Abschlagsrechnung",
@@ -204,19 +203,6 @@
     "phone": "Tel.",
     "email": "E-Mail",
     "fax": "Fax"
-  },
-  "offerte": {
-    "title": "Angebot {{number}}",
-    "heading": "Angebot {{number}} — {{date}}",
-    "paymentTerms": "Zahlungsbedingungen",
-    "guarantees": "Gewährleistungen",
-    "conditions": "Bedingungen",
-    "validity": "Dieses Angebot ist {{days}} Tage gültig.",
-    "approval": "Einverstanden:",
-    "images": "[{{count}} Abb.]",
-    "totalOffer": "Wir können diese Arbeiten ausführen für: {{amount}}",
-    "inclVatNote": "Dieser Betrag versteht sich inkl. {{taxName, tax:MwSt.}} ({{rate}}).",
-    "inclVatNoteMixed": "Dieser Betrag versteht sich inkl. {{taxName, tax:MwSt.}}"
   },
   "projectDocs": {
     "presupuestoMediciones": "Kostenanschlag mit Aufmaß",

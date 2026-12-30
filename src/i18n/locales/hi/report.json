@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 अनुमान",
     "directie": "ग्राहक अनुमान",
     "directieTitle": "ग्राहक अनुमान (भवन निर्माण कार्य)",
-    "offerte": "कोटेशन",
     "afmetingenstaat": "माप पुस्तिका",
     "standvanhetwerk": "कार्य प्रगति विवरण",
     "termijnstaat": "भुगतान प्रमाणपत्र",
@@ -204,19 +203,6 @@
     "phone": "फ़ोन",
     "email": "ईमेल",
     "fax": "फ़ैक्स"
-  },
-  "offerte": {
-    "title": "कोटेशन {{number}}",
-    "heading": "कोटेशन {{number}} — {{date}}",
-    "paymentTerms": "भुगतान शर्तें",
-    "guarantees": "गारंटी",
-    "conditions": "शर्तें",
-    "validity": "यह कोटेशन {{days}} दिनों के लिए मान्य है।",
-    "approval": "स्वीकृत:",
-    "images": "[{{count}} छवि]",
-    "totalOffer": "हम यह कार्य इस राशि में कर सकते हैं: {{amount}}",
-    "inclVatNote": "इस राशि में {{taxName, tax:जीएसटी}} ({{rate}}) शामिल है।",
-    "inclVatNoteMixed": "इस राशि में {{taxName, tax:जीएसटी}} शामिल है।"
   },
   "projectDocs": {
     "presupuestoMediciones": "प्राक्कलन और माप",

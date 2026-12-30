@@ -9,7 +9,6 @@
     "bouw2": "Кошторис Bouw 2",
     "directie": "Кошторис замовника",
     "directieTitle": "Кошторис замовника (будівельні роботи)",
-    "offerte": "Комерційна пропозиція",
     "afmetingenstaat": "Відомість обмірів",
     "standvanhetwerk": "Відомість виконання робіт",
     "termijnstaat": "Довідка про вартість виконаних робіт",
@@ -204,19 +203,6 @@
     "phone": "тел.",
     "email": "ел. пошта",
     "fax": "факс"
-  },
-  "offerte": {
-    "title": "Комерційна пропозиція {{number}}",
-    "heading": "Комерційна пропозиція {{number}} — {{date}}",
-    "paymentTerms": "Умови оплати",
-    "guarantees": "Гарантії",
-    "conditions": "Умови",
-    "validity": "Термін дії цієї пропозиції: {{days}} дн.",
-    "approval": "Погоджено:",
-    "images": "[зобр.: {{count}}]",
-    "totalOffer": "Ми можемо виконати ці роботи за: {{amount}}",
-    "inclVatNote": "Ця сума включає {{taxName, tax:ПДВ}} ({{rate}}).",
-    "inclVatNoteMixed": "Ця сума включає {{taxName, tax:ПДВ}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Кошторис з обмірами",

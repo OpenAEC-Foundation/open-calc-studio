@@ -1102,7 +1102,7 @@ function variantRows(): CostItem[] {
 
 server.tool("export_pdf", "Generate a PDF report from the current budget", {
   outputPath: z.string().describe("Output PDF path"),
-  reportView: z.enum(["werkbeschrijving", "hoofdaanneming", "onderaanneming", "inschrijfstaat", "nacalculatie", "bouw1", "offerte"]).optional().default("bouw1").describe("Report view"),
+  reportView: z.enum(["werkbeschrijving", "hoofdaanneming", "onderaanneming", "inschrijfstaat", "nacalculatie", "bouw1"]).optional().default("bouw1").describe("Report view"),
 }, async ({ outputPath, reportView }) => {
   let tmpDir: string | null = null;
   try {
@@ -1481,7 +1481,6 @@ server.tool("list_report_types", "List available report types for PDF export", {
     { id: "inschrijfstaat", name: "Inschrijfstaat", description: "RAW-formaat aanbesteding" },
     { id: "nacalculatie", name: "Nacalculatie", description: "Vergelijking begroting vs werkelijk" },
     { id: "bouw1", name: "Bouw 1", description: "18-koloms Bouw 1 bedrijfsformaat" },
-    { id: "offerte", name: "Offerte", description: "Klantofferte" },
   ]);
 });
 

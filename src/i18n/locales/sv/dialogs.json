@@ -57,16 +57,6 @@
     "cancel": "Avbryt",
     "select": "Välj"
   },
-  "costItemPicker": {
-    "title": "Koppla till kalkylrad",
-    "searchPlaceholder": "Sök på beskrivning eller kod …",
-    "suggestions": "Förslag",
-    "results": "Resultat ({{count}})",
-    "allLines": "Alla rader",
-    "unlink": "Ta bort koppling",
-    "cancel": "Avbryt",
-    "link": "Koppla"
-  },
   "resourceTypes": {
     "arbeid": "Arbetskostnad",
     "materieel": "Maskiner",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} per {{unit}}",
     "noLines": "Posten har inga rader eller pris att spara.",
     "notStored": "Inte sparat: den här webbläsaren kan inte lagra receptet.",
-    "replaces": "Det finns redan ett eget recept med det här namnet. När du sparar ersätts det."
+    "replaces": "Det finns redan ett eget recept med det här namnet. När du sparar ersätts det.",
+    "name": "Namn"
   },
   "resourcePrices": {
     "filter": "Filtrera på kod eller beskrivning",

@@ -4,7 +4,6 @@ import { beforeEach, afterEach, it, expect, vi } from 'vitest';
 import { useAppStore } from '@/state/appStore';
 import UnsavedChangesDialog from '@/components/common/UnsavedChangesDialog';
 import ProgressModal from '@/components/common/ProgressModal';
-import CostItemPicker from '@/components/common/CostItemPicker';
 import { HostFileDialog,pickHostFile } from '@/components/common/HostFileDialog';
 import ColumnMappingDialog from '@/components/backstage/ColumnMappingDialog';
 import WizardModal from '@/components/wizard/WizardModal';
@@ -24,10 +23,6 @@ afterEach(async()=>{await act(async()=>root.unmount());node.remove();delete wind
 it.each([['save','save'],['dontSave','discard'],['cancel','cancel']])('unsaved dialog %s returns %s',async(key,value)=>{const result=vi.fn();await mount(<UnsavedChangesDialog open fileName="Synthetic" onResult={result}/>);await click(byText(tr(key)));expect(result).toHaveBeenCalledWith(value);});
 it('unsaved dialog close means Cancel',async()=>{const result=vi.fn();await mount(<UnsavedChangesDialog open fileName="Synthetic" onResult={result}/>);await click(document.querySelector('.modal-close-btn')!);expect(result).toHaveBeenCalledWith('cancel');});
 it('progress cancellation reaches the running operation',async()=>{const cancel=vi.fn();await mount(<ProgressModal open onCancel={cancel}/>);await click(byText(tr('cancel')));expect(cancel).toHaveBeenCalledOnce();});
-it('cost picker selection, link, unlink and both cancel buttons return exact callbacks',async()=>{
- const select=vi.fn(),unlink=vi.fn(),cancel=vi.fn();const props={open:true,offerteOnderdeel:'Concrete',offerteOmschrijving:'',linkedChapterId:null,currentLinkedId:post,onSelect:select,onUnlink:unlink,onCancel:cancel};await mount(<CostItemPicker {...props}/>);
- await click(document.querySelector('.cost-picker-list button')!);await click(byText(tr('costItemPicker.link','dialogs')));expect(select).toHaveBeenCalled();await click(byText(tr('costItemPicker.unlink','dialogs')));expect(unlink).toHaveBeenCalledOnce();await click(byText(tr('costItemPicker.cancel','dialogs')));await click(document.querySelector('.modal-close')!);expect(cancel).toHaveBeenCalledTimes(2);
-});
 it.each(['latest','history','cancel'])('host file picker %s resolves the intended file or cancellation',async(mode)=>{
  window.openaecHost={list:async()=>[{id:'file-a',name:'Hosted synthetic estimate',modified:'2026-10-29'}],versions:async()=>[{version:7,modified:'2026-10-28',author:'Synthetic'}],open:async()=>{throw Error('unused');},save:async()=>{throw Error('unused');}};
  await mount(<HostFileDialog/>);let pending!:ReturnType<typeof pickHostFile>;await act(async()=>{pending=pickHostFile();});

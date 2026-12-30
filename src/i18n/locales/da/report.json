@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 Budget",
     "directie": "Bygherrebudget",
     "directieTitle": "Bygherrebudget (bygningsarbejder)",
-    "offerte": "Tilbud",
     "afmetingenstaat": "Opmåling",
     "standvanhetwerk": "Stadeopgørelse",
     "termijnstaat": "Acontoopgørelse",
@@ -204,19 +203,6 @@
     "phone": "tlf.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "offerte": {
-    "title": "Tilbud {{number}}",
-    "heading": "Tilbud {{number}} — {{date}}",
-    "paymentTerms": "Betalingsbetingelser",
-    "guarantees": "Garantier",
-    "conditions": "Betingelser",
-    "validity": "Dette tilbud er gældende i {{days}} dage.",
-    "approval": "Accepteret:",
-    "images": "[{{count}} billeder]",
-    "totalOffer": "Vi kan udføre dette arbejde for: {{amount}}",
-    "inclVatNote": "Beløbet er inklusive {{taxName, tax:moms}} ({{rate}}).",
-    "inclVatNoteMixed": "Beløbet er inklusive {{taxName, tax:moms}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Overslag med opmåling",

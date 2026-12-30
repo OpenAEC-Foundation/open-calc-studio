@@ -1,6 +1,5 @@
 pub mod generator;
 pub mod numfmt;
-pub mod offerte;
 mod fonts;
 mod bouw1;
 mod ibis;
@@ -425,163 +424,6 @@ impl CostItem {
     }
 }
 
-// ── Offerte report structures ──
-
-#[derive(Debug, Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct OfferteReportRequest {
-    #[serde(default = "default_page_size")]
-    pub page_size: String,
-    pub offerte: OfferteData,
-    pub schedule: Schedule,
-    pub items: Vec<CostItem>,
-    #[serde(default)]
-    pub company_info: Option<CompanyInfo>,
-    #[serde(default)]
-    pub briefhoofd_path: Option<String>,
-    /// Rapportteksten in de rapporttaal (zie [`ReportRequest::labels`]).
-    #[serde(default)]
-    pub labels: HashMap<String, String>,    /// Notatie in de rapporttaal (zie [`ReportRequest::number_format`]).
-    #[serde(default)]
-    pub number_format: NumberFormat,
-}
-
-impl OfferteReportRequest {
-    /// Rapporttekst voor `key`, met de Nederlandse tekst als standaard.
-    pub fn lbl<'a>(&'a self, key: &str, nl_default: &'a str) -> &'a str {
-        label(&self.labels, key, nl_default)
-    }
-
-    /// Als [`lbl`](Self::lbl), met `{{naam}}`-placeholders ingevuld.
-    pub fn lbl_fmt(&self, key: &str, nl_default: &str, args: &[(&str, &str)]) -> String {
-        label_fmt(&self.labels, key, nl_default, args)
-    }
-
-    /// Eenheidscode in de rapporttaal; onbekend = ongewijzigd.
-    pub fn unit(&self, code: &str) -> String {
-        unit_label(&self.labels, code)
-    }
-}
-
-#[derive(Debug, Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct OfferteData {
-    pub offerte_nummer: String,
-    pub offerte_datum: String,
-    pub geldigheid: u32,
-    pub geadresseerde: Geadresseerde,
-    pub begeleidend_schrijven: String,
-    pub secties: Vec<OfferteSection>,
-    pub betalingstermijnen: Vec<BetalingsTermijn>,
-    pub garanties: Vec<OfferteGarantie>,
-    pub voorwaarden: String,
-    pub ondertekening: Vec<Ondertekenaar>,
-    #[serde(default)]
-    pub project_info: Option<OfferteProjectInfo>,
-}
-
-#[derive(Debug, Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Geadresseerde {
-    pub naam: String,
-    pub adres: String,
-    pub postcode: String,
-    pub plaats: String,
-}
-
-#[derive(Debug, Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct OfferteSection {
-    pub titel: String,
-    #[serde(rename = "type")]
-    pub section_type: String,
-    pub begeleidende_tekst: String,
-    pub items: Vec<OfferteSectionItem>,
-}
-
-#[derive(Debug, Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct OfferteSectionItem {
-    pub onderdeel: String,
-    pub omschrijving: String,
-    #[serde(default)]
-    pub afbeeldingen: Vec<OfferteImageData>,
-    #[serde(default)]
-    pub sub_items: Vec<String>,
-    #[serde(default)]
-    pub properties: Vec<OffertePropertyData>,
-    #[serde(default)]
-    pub price_override: Option<f64>,
-    #[serde(default)]
-    pub price_per_unit: Option<f64>,
-    #[serde(default)]
-    pub price_unit: Option<String>,
-    #[serde(default)]
-    pub is_selected: bool,
-}
-
-#[derive(Debug, Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct OfferteImageData {
-    pub path: String,
-    pub thumbnail: String,
-    #[serde(default)]
-    pub caption: Option<String>,
-    #[serde(default)]
-    pub width_mm: Option<f64>,
-}
-
-#[derive(Debug, Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct OffertePropertyData {
-    pub name: String,
-    pub value: String,
-    #[serde(default)]
-    pub unit: Option<String>,
-}
-
-#[derive(Debug, Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct BetalingsTermijn {
-    pub beschrijving: String,
-    pub percentage: f64,
-    #[serde(default)]
-    pub toelichting: String,
-}
-
-#[derive(Debug, Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct OfferteGarantie {
-    pub onderdeel: String,
-    pub termijn: String,
-    #[serde(default)]
-    pub toelichting: String,
-}
-
-#[derive(Debug, Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Ondertekenaar {
-    pub naam: String,
-    pub functie: String,
-    #[serde(default)]
-    pub email: String,
-    #[serde(default)]
-    pub telefoon: String,
-}
-
-#[derive(Debug, Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct OfferteProjectInfo {
-    #[serde(default)]
-    pub project_type: String,
-    #[serde(default)]
-    pub architect: String,
-    #[serde(default)]
-    pub locatie: String,
-    #[serde(default)]
-    pub bouwmethode: String,
-}
-
 /// Draai rapportwerk op een achtergrondthread. Een synchroon command loopt
 /// op de hoofdthread en bevriest het venster zolang het rapport rekent.
 async fn off_main_thread<T: Send + 'static>(
@@ -620,11 +462,6 @@ pub async fn generate_ibis_report(request: ReportRequest, output_path: String) -
 #[tauri::command]
 pub async fn generate_ibis_preview(request: ReportRequest) -> Result<tauri::ipc::Response, String> {
     preview(move || ibis::generate_ibis_typst(&request)).await
-}
-
-#[tauri::command]
-pub async fn generate_offerte_pdf(request: OfferteReportRequest, output_path: String) -> Result<(), String> {
-    off_main_thread(move || offerte::generate(&request, &output_path)).await
 }
 
 /// Directe kosten (excl. staart) onder het lage btw-tarief, op basis van de

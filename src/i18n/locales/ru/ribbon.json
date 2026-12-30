@@ -3,7 +3,6 @@
     "file": "Файл",
     "home": "Смета",
     "rapportage": "Отчёты",
-    "offerte": "Предложение",
     "spreadsheet": "Таблица",
     "tekstopmaak": "Форматирование текста"
   },
@@ -231,33 +230,5 @@
     "histUnderline": "Подчёркивание текста",
     "histAlign": "Выравнивание текста",
     "histSize": "Размер текста"
-  },
-  "offerte": {
-    "type": "ТИП",
-    "particulier": "Частный{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Простое",
-    "sections": "РАЗДЕЛЫ",
-    "technisch": "Технический",
-    "opties": "Опции",
-    "vrij": "Свободный",
-    "meerwerk": "Доп. работы",
-    "remove": "Удалить",
-    "document": "ДОКУМЕНТ",
-    "gegevens": "Данные",
-    "termijnen": "Этапы оплаты",
-    "garanties": "Гарантии",
-    "version": "ВЕРСИЯ",
-    "send": "Отправить",
-    "sentPrefix": "Отправлено",
-    "concept": "Черновик",
-    "conceptPrefix": "Черновик",
-    "export": "ЭКСПОРТ",
-    "pdfQuotation": "PDF предложения",
-    "printBtn": "Печать",
-    "applyTemplate": "Применить шаблон...",
-    "templateGroup": "Шаблон",
-    "desktopRequired": "Для экспорта PDF и печати предложения требуется настольное приложение.",
-    "pdfFailed": "Не удалось создать PDF предложения"
   }
 }

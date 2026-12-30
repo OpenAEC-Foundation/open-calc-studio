@@ -9,7 +9,6 @@
     "bouw2": "Dự toán Bouw 2",
     "directie": "Dự toán cho chủ đầu tư",
     "directieTitle": "Dự toán cho chủ đầu tư (phần xây dựng)",
-    "offerte": "Báo giá",
     "afmetingenstaat": "Bảng đo bóc khối lượng",
     "standvanhetwerk": "Báo cáo tiến độ công việc",
     "termijnstaat": "Chứng chỉ thanh toán",
@@ -204,19 +203,6 @@
     "phone": "ĐT",
     "email": "email",
     "fax": "fax"
-  },
-  "offerte": {
-    "title": "Báo giá {{number}}",
-    "heading": "Báo giá {{number}} — {{date}}",
-    "paymentTerms": "Điều khoản thanh toán",
-    "guarantees": "Bảo hành",
-    "conditions": "Điều kiện",
-    "validity": "Báo giá này có hiệu lực trong {{days}} ngày.",
-    "approval": "Đồng ý:",
-    "images": "[{{count}} hình]",
-    "totalOffer": "Chúng tôi có thể thực hiện công việc này với giá: {{amount}}",
-    "inclVatNote": "Số tiền này đã bao gồm {{taxName, tax:thuế GTGT}} ({{rate}}).",
-    "inclVatNoteMixed": "Số tiền này đã bao gồm {{taxName, tax:thuế GTGT}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Dự toán và khối lượng",

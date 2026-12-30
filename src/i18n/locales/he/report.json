@@ -9,7 +9,6 @@
     "bouw2": "אומדן Bouw 2",
     "directie": "אומדן ללקוח",
     "directieTitle": "אומדן ללקוח (עבודות בנייה)",
-    "offerte": "הצעת מחיר",
     "afmetingenstaat": "דף מדידות",
     "standvanhetwerk": "מצב התקדמות העבודה",
     "termijnstaat": "חשבון ביניים",
@@ -204,19 +203,6 @@
     "phone": "טל'",
     "email": "דוא\"ל",
     "fax": "פקס"
-  },
-  "offerte": {
-    "title": "הצעת מחיר {{number}}",
-    "heading": "הצעת מחיר {{number}} — {{date}}",
-    "paymentTerms": "תנאי תשלום",
-    "guarantees": "אחריות",
-    "conditions": "תנאים",
-    "validity": "הצעת מחיר זו בתוקף למשך {{days}} ימים.",
-    "approval": "לאישור:",
-    "images": "[{{count}} תמונות]",
-    "totalOffer": "נוכל לבצע עבודות אלה תמורת: {{amount}}",
-    "inclVatNote": "סכום זה כולל {{taxName, tax:מע\"מ}} ({{rate}}).",
-    "inclVatNoteMixed": "סכום זה כולל {{taxName, tax:מע\"מ}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "אומדן וכתב כמויות",

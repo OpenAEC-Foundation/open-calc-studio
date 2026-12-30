@@ -302,7 +302,6 @@ const INTERNAL = 'keeps the store right while another command runs; nothing a pe
 const INPUT = 'typing or pointing, not a button';
 const SAME = 'the same as ';
 const DEAD = 'nothing reads it any more; it would report success and do nothing';
-const QUOTE = 'comes with the quotation commands';
 const LATER = 'comes with the buttons (step 3), when its shape is known';
 const EXECUTION = 'comes with the commands for billing during construction';
 const FILES = 'comes with the commands for files in the cloud';
@@ -330,11 +329,7 @@ export const leftOut = {
   toggleSplitView: LATER, setSplitDocumentId: LATER, showQuantityOrigin: LATER, setReviewIssue: LATER, openResourcePicker: LATER, closeResourcePicker: LATER, setPdfPage: SAME + 'drawing.show',
   toggleIncludeCover: 'has no button', toggleIncludeSummary: 'has no button',
   accountsSignIn: LATER, accountsSignOut: LATER, cloudRefresh: FILES, cloudDownload: FILES, cloudUploadCurrent: FILES, cloudDelete: FILES,
-  ...Object.fromEntries(['setOfferteType', 'setOfferteField', 'setGeadresseerde', 'setProjectInfo', 'addSection', 'updateSection', 'removeSection', 'moveSectionUp', 'moveSectionDown', 'setActiveSectionId',
-    'addSectionItem', 'updateSectionItem', 'removeSectionItem', 'linkSectionItemToCostItem', 'unlinkSectionItemFromCostItem', 'addProperty', 'updateProperty', 'removeProperty', 'addLayer', 'updateLayer',
-    'removeLayer', 'moveLayerUp', 'moveLayerDown', 'addImage', 'updateImage', 'removeImage', 'addSubItem', 'updateSubItem', 'removeSubItem', 'addBetalingsTermijn', 'updateBetalingsTermijn',
-    'removeBetalingsTermijn', 'addGarantie', 'updateGarantie', 'removeGarantie', 'setOndertekening', 'updateOndertekenaar', 'resetOfferte'].map(action => [action, QUOTE])),
-  ...Object.fromEntries(['setOfferteSettings', 'toggleOffertePost', 'selectAllOffertePosts', 'deselectAllOffertePosts', 'setPostOverride', 'initOfferteFromItems'].map(action => [action, DEAD])),
+  setProjectInfo: 'part of the project details in the file; no screen changes it',
   ...Object.fromEntries(['registerExtension', 'unregisterExtension', 'setExtensionStatus', 'removeExtensionRibbonButton', 'removeExtensionBackstagePanel', 'removeExtensionImporter', 'removeAllExtensionUI',
     'setCatalog', 'setCatalogLoading', 'setCatalogError'].map(action => [action, 'installing foreign code is for the person'])),
 };

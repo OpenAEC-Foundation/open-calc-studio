@@ -3,7 +3,6 @@
     "file": "Fail",
     "home": "Anggaran",
     "rapportage": "Laporan",
-    "offerte": "Sebut harga",
     "spreadsheet": "Hamparan",
     "tekstopmaak": "Format teks"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Teks bergaris bawah",
     "histAlign": "Penjajaran teks",
     "histSize": "Saiz teks"
-  },
-  "offerte": {
-    "type": "JENIS",
-    "particulier": "Persendirian{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Ringkas",
-    "sections": "SEKSYEN",
-    "technisch": "Teknikal",
-    "opties": "Pilihan",
-    "vrij": "Bebas",
-    "meerwerk": "Kerja tambahan",
-    "remove": "Buang",
-    "document": "DOKUMEN",
-    "gegevens": "Maklumat",
-    "termijnen": "Jadual pembayaran",
-    "garanties": "Jaminan",
-    "version": "VERSI",
-    "send": "Hantar",
-    "sentPrefix": "Dihantar",
-    "concept": "Draf",
-    "conceptPrefix": "Draf",
-    "export": "EKSPORT",
-    "pdfQuotation": "Sebut harga PDF",
-    "printBtn": "Cetak",
-    "applyTemplate": "Guna templat...",
-    "templateGroup": "Templat",
-    "desktopRequired": "Eksport dan percetakan PDF sebut harga memerlukan aplikasi desktop.",
-    "pdfFailed": "PDF sebut harga tidak dapat dicipta"
   }
 }

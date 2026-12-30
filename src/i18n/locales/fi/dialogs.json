@@ -57,16 +57,6 @@
     "cancel": "Peruuta",
     "select": "Valitse"
   },
-  "costItemPicker": {
-    "title": "Linkitä kustannusarvion riviin",
-    "searchPlaceholder": "Hae kuvauksella tai koodilla...",
-    "suggestions": "Ehdotukset",
-    "results": "Tulokset ({{count}})",
-    "allLines": "Kaikki rivit",
-    "unlink": "Poista linkitys",
-    "cancel": "Peruuta",
-    "link": "Linkitä"
-  },
   "resourceTypes": {
     "arbeid": "Työ",
     "materieel": "Kalusto",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} per {{unit}}",
     "noLines": "Tällä nimikkeellä ei ole tallennettavia rivejä eikä hintaa.",
     "notStored": "Ei tallennettu: tämä selain ei voi säilyttää reseptiä.",
-    "replaces": "Tämänniminen oma resepti on jo olemassa. Tallennus korvaa sen."
+    "replaces": "Tämänniminen oma resepti on jo olemassa. Tallennus korvaa sen.",
+    "name": "Nimi"
   },
   "resourcePrices": {
     "filter": "Suodata koodin tai kuvauksen mukaan",

@@ -3,7 +3,6 @@
     "file": "Faili",
     "home": "Makadirio",
     "rapportage": "Ripoti",
-    "offerte": "Nukuu ya bei",
     "spreadsheet": "Lahajedwali",
     "tekstopmaak": "Umbizo la maandishi"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Maandishi yenye mstari",
     "histAlign": "Mpangilio wa maandishi",
     "histSize": "Ukubwa wa maandishi"
-  },
-  "offerte": {
-    "type": "AINA",
-    "particulier": "Mteja binafsi{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Rahisi",
-    "sections": "SEHEMU",
-    "technisch": "Kiufundi",
-    "opties": "Chaguo",
-    "vrij": "Huru",
-    "meerwerk": "Kazi za nyongeza",
-    "remove": "Ondoa",
-    "document": "HATI",
-    "gegevens": "Taarifa",
-    "termijnen": "Awamu za malipo",
-    "garanties": "Dhamana",
-    "version": "TOLEO",
-    "send": "Tuma",
-    "sentPrefix": "Imetumwa",
-    "concept": "Rasimu",
-    "conceptPrefix": "Rasimu",
-    "export": "HAMISHA",
-    "pdfQuotation": "Nukuu ya PDF",
-    "printBtn": "Chapisha",
-    "applyTemplate": "Tumia kiolezo...",
-    "templateGroup": "Kiolezo",
-    "desktopRequired": "Uhamishaji wa PDF na uchapishaji wa nukuu ya bei vinahitaji programu ya kompyuta ya mezani.",
-    "pdfFailed": "Imeshindwa kutengeneza PDF ya nukuu ya bei"
   }
 }

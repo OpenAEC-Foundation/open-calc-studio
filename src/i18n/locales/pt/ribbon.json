@@ -3,7 +3,6 @@
     "file": "Ficheiro",
     "home": "Orçamento",
     "rapportage": "Relatórios",
-    "offerte": "Proposta",
     "spreadsheet": "Folha de cálculo",
     "tekstopmaak": "Formatação de texto"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Texto sublinhado",
     "histAlign": "Alinhamento do texto",
     "histSize": "Tamanho do texto"
-  },
-  "offerte": {
-    "type": "TIPO",
-    "particulier": "Particular{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Simples",
-    "sections": "SECÇÕES",
-    "technisch": "Técnica",
-    "opties": "Opções",
-    "vrij": "Livre",
-    "meerwerk": "Trabalhos a mais",
-    "remove": "Remover",
-    "document": "DOCUMENTO",
-    "gegevens": "Dados",
-    "termijnen": "Prestações",
-    "garanties": "Garantias",
-    "version": "VERSÃO",
-    "send": "Enviar",
-    "sentPrefix": "Enviada",
-    "concept": "Rascunho",
-    "conceptPrefix": "Rascunho",
-    "export": "EXPORTAR",
-    "pdfQuotation": "Proposta em PDF",
-    "printBtn": "Imprimir",
-    "applyTemplate": "Aplicar modelo…",
-    "templateGroup": "Modelo",
-    "desktopRequired": "A exportação para PDF e a impressão de propostas requerem a aplicação de ambiente de trabalho.",
-    "pdfFailed": "Não foi possível criar o PDF da proposta"
   }
 }

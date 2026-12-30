@@ -3,7 +3,6 @@
     "file": "File",
     "home": "Computo",
     "rapportage": "Report",
-    "offerte": "Offerta",
     "spreadsheet": "Foglio di calcolo",
     "tekstopmaak": "Formattazione del testo"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Testo sottolineato",
     "histAlign": "Allineamento del testo",
     "histSize": "Dimensione del testo"
-  },
-  "offerte": {
-    "type": "TIPO",
-    "particulier": "Pr{{taxName, tax:iva}}to",
-    "raw": "RAW",
-    "eenvoudig": "Semplice",
-    "sections": "SEZIONI",
-    "technisch": "Tecnica",
-    "opties": "Opzioni",
-    "vrij": "Libera",
-    "meerwerk": "Extra",
-    "remove": "Rimuovi",
-    "document": "DOCUMENTO",
-    "gegevens": "Dati",
-    "termijnen": "Scadenze",
-    "garanties": "Garanzie",
-    "version": "VERSIONE",
-    "send": "Invia",
-    "sentPrefix": "Inviata",
-    "concept": "Bozza",
-    "conceptPrefix": "Bozza",
-    "export": "ESPORTA",
-    "pdfQuotation": "Offerta PDF",
-    "printBtn": "Stampa",
-    "applyTemplate": "Applica modello…",
-    "templateGroup": "Modello",
-    "desktopRequired": "L'esportazione PDF e la stampa dell'offerta richiedono l'applicazione desktop.",
-    "pdfFailed": "Impossibile creare il PDF dell'offerta"
   }
 }

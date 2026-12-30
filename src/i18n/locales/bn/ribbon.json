@@ -3,7 +3,6 @@
     "file": "ফাইল",
     "home": "প্রাক্কলন",
     "rapportage": "রিপোর্ট",
-    "offerte": "কোটেশন",
     "spreadsheet": "স্প্রেডশিট",
     "tekstopmaak": "টেক্সট ফরম্যাটিং"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "টেক্সট আন্ডারলাইন",
     "histAlign": "টেক্সট সারিবদ্ধকরণ",
     "histSize": "টেক্সটের আকার"
-  },
-  "offerte": {
-    "type": "ধরন",
-    "particulier": "ব্যক্তিগত{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "সরল",
-    "sections": "বিভাগ",
-    "technisch": "কারিগরি",
-    "opties": "অপশন",
-    "vrij": "মুক্ত",
-    "meerwerk": "অতিরিক্ত কাজ",
-    "remove": "সরান",
-    "document": "ডকুমেন্ট",
-    "gegevens": "তথ্য",
-    "termijnen": "পরিশোধের সময়সূচি",
-    "garanties": "ওয়ারেন্টি",
-    "version": "সংস্করণ",
-    "send": "পাঠান",
-    "sentPrefix": "পাঠানো হয়েছে",
-    "concept": "খসড়া",
-    "conceptPrefix": "খসড়া",
-    "export": "রপ্তানি",
-    "pdfQuotation": "PDF কোটেশন",
-    "printBtn": "প্রিন্ট",
-    "applyTemplate": "টেমপ্লেট প্রয়োগ করুন...",
-    "templateGroup": "টেমপ্লেট",
-    "desktopRequired": "কোটেশন PDF রপ্তানি ও প্রিন্টিংয়ের জন্য ডেস্কটপ অ্যাপ্লিকেশন প্রয়োজন।",
-    "pdfFailed": "কোটেশন PDF তৈরি করা যায়নি"
   }
 }

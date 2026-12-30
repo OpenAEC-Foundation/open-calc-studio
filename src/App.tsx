@@ -31,7 +31,6 @@ import { FileTabBar } from "./components/layout/FileTabBar";
 import { CostGrid } from "./components/grid/CostGrid";
 import { ReportPreview } from "./components/report/ReportPreview";
 import { IfcPreview } from "./components/report/IfcPreview";
-import { OfferteView } from "./components/offerte/OfferteView";
 import { SchedulePanel } from "./components/panels/SchedulePanel";
 import { PropertiesPanel } from "./components/panels/PropertiesPanel";
 import { SidePanelContext } from "./components/layout/sidePanelSlot";
@@ -713,7 +712,6 @@ function App() {
               {activeContentTab === 'rapport' && <ReportPreview />}
               {activeContentTab === 'uitvoering' && <SidePanelContext.Provider value={sidePanelSlot}><ExecutionView /></SidePanelContext.Provider>}
               {activeContentTab === 'ifc' && <IfcPreview />}
-              {activeContentTab === 'offerte' && <OfferteView />}
               {activeContentTab === 'viewer3d' && <LoadFailureBoundary onClose={showGrid}><Suspense fallback={<div role="status">…</div>}><ThreeDViewer /></Suspense></LoadFailureBoundary>}
               {activeContentTab === 'pdf' && <LoadFailureBoundary onClose={showGrid}><Suspense fallback={<div role="status">…</div>}><PdfViewer format="pdf" /></Suspense></LoadFailureBoundary>}
               {activeContentTab === 'cad' && <LoadFailureBoundary onClose={showGrid}><Suspense fallback={<div role="status">…</div>}><PdfViewer format="dxf" /></Suspense></LoadFailureBoundary>}

@@ -9,7 +9,6 @@
     "bouw2": "Anggaran Bouw 2",
     "directie": "Anggaran pemberi tugas",
     "directieTitle": "Anggaran pemberi tugas (pekerjaan bangunan)",
-    "offerte": "Penawaran",
     "afmetingenstaat": "Daftar pengukuran",
     "standvanhetwerk": "Laporan progres pekerjaan",
     "termijnstaat": "Sertifikat pembayaran",
@@ -204,19 +203,6 @@
     "phone": "telp.",
     "email": "email",
     "fax": "faks"
-  },
-  "offerte": {
-    "title": "Penawaran {{number}}",
-    "heading": "Penawaran {{number}} — {{date}}",
-    "paymentTerms": "Termin pembayaran",
-    "guarantees": "Jaminan",
-    "conditions": "Syarat",
-    "validity": "Penawaran ini berlaku selama {{days}} hari.",
-    "approval": "Disetujui:",
-    "images": "[{{count}} gbr.]",
-    "totalOffer": "Kami dapat melaksanakan pekerjaan ini dengan harga: {{amount}}",
-    "inclVatNote": "Harga ini sudah termasuk {{taxName, tax:PPN}} ({{rate}}).",
-    "inclVatNoteMixed": "Harga ini sudah termasuk {{taxName, tax:PPN}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "RAB dan volume",

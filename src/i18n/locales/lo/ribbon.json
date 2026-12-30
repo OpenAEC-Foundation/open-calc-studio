@@ -3,7 +3,6 @@
     "file": "ໄຟລ໌",
     "home": "ແຜນງົບປະມານ",
     "rapportage": "ບົດລາຍງານ",
-    "offerte": "ໃບສະເໜີລາຄາ",
     "spreadsheet": "ຕາຕະລາງຄິດໄລ່",
     "tekstopmaak": "ການຈັດຮູບແບບຂໍ້ຄວາມ"
   },
@@ -230,33 +229,5 @@
     "histUnderline": "ຂີດກ້ອງໂຕໜັງສື",
     "histAlign": "ການຈັດວາງຂໍ້ຄວາມ",
     "histSize": "ຂະໜາດຂໍ້ຄວາມ"
-  },
-  "offerte": {
-    "type": "ປະເພດ",
-    "particulier": "ສ່ວນບຸກຄົນ{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "ແບບລຽບງ່າຍ",
-    "sections": "ພາກສ່ວນ",
-    "technisch": "ເຕັກນິກ",
-    "opties": "ທາງເລືອກ",
-    "vrij": "ທົ່ວໄປ",
-    "meerwerk": "ວຽກເພີ່ມເຕີມ",
-    "remove": "ລຶບອອກ",
-    "document": "ເອກະສານ",
-    "gegevens": "ລາຍລະອຽດ",
-    "termijnen": "ກຳນົດເວລາ",
-    "garanties": "ການຮັບປະກັນ",
-    "version": "ເວີຊັນ",
-    "send": "ສົ່ງ",
-    "sentPrefix": "ສົ່ງແລ້ວ",
-    "concept": "ຮ່າງ",
-    "conceptPrefix": "ຮ່າງ",
-    "export": "ສົ່ງອອກ",
-    "pdfQuotation": "ໃບສະເໜີລາຄາ PDF",
-    "printBtn": "ພິມ",
-    "applyTemplate": "ນຳໃຊ້ຮູບແບບ...",
-    "templateGroup": "ຮູບແບບແມ່ແບບ",
-    "desktopRequired": "ການສົ່ງອອກ PDF ແລະ ການພິມໃບສະເໜີລາຄາຕ້ອງໃຊ້ໂປຣແກຣມເທິງຄອມພິວເຕີ.",
-    "pdfFailed": "ບໍ່ສາມາດສ້າງໃບສະເໜີລາຄາ PDF ໄດ້"
   }
 }

@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 -kustannusarvio",
     "directie": "Tilaajan kustannusarvio",
     "directieTitle": "Tilaajan kustannusarvio (rakennustyöt)",
-    "offerte": "Tarjous",
     "afmetingenstaat": "Määräluettelo",
     "standvanhetwerk": "Työn valmiustilanne",
     "termijnstaat": "Maksuerälaskelma",
@@ -204,19 +203,6 @@
     "phone": "puh.",
     "email": "sähköposti",
     "fax": "faksi"
-  },
-  "offerte": {
-    "title": "Tarjous {{number}}",
-    "heading": "Tarjous {{number}} — {{date}}",
-    "paymentTerms": "Maksuehdot",
-    "guarantees": "Takuut",
-    "conditions": "Ehdot",
-    "validity": "Tämä tarjous on voimassa {{days}} päivää.",
-    "approval": "Hyväksytty:",
-    "images": "[{{count}} kuvaa]",
-    "totalOffer": "Voimme toteuttaa nämä työt hintaan: {{amount}}",
-    "inclVatNote": "Summa sisältää arvonlisäveron ({{rate}}).{{taxName, tax:__optional__}}",
-    "inclVatNoteMixed": "Summa sisältää arvonlisäveron.{{taxName, tax:__optional__}}"
   },
   "projectDocs": {
     "presupuestoMediciones": "Kustannusarvio ja määrät",

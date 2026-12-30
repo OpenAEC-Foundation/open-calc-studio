@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 Budget",
     "directie": "Client budget",
     "directieTitle": "Client budget estimate (building works)",
-    "offerte": "Quotation",
     "afmetingenstaat": "Measurement sheet",
     "standvanhetwerk": "Progress statement",
     "termijnstaat": "Payment certificate",
@@ -204,19 +203,6 @@
     "phone": "tel.",
     "email": "email",
     "fax": "fax"
-  },
-  "offerte": {
-    "title": "Quotation {{number}}",
-    "heading": "Quotation {{number}} — {{date}}",
-    "paymentTerms": "Payment terms",
-    "guarantees": "Guarantees",
-    "conditions": "Conditions",
-    "validity": "This quotation is valid for {{days}} days.",
-    "approval": "Agreed:",
-    "images": "[{{count}} img.]",
-    "totalOffer": "We can carry out this work for: {{amount}}",
-    "inclVatNote": "This amount includes {{taxName, tax:VAT}} ({{rate}}).",
-    "inclVatNoteMixed": "This amount includes {{taxName, tax:VAT}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Estimate and measurements",

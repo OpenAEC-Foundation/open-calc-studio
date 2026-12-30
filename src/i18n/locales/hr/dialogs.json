@@ -58,16 +58,6 @@
     "cancel": "Odustani",
     "select": "Odaberi"
   },
-  "costItemPicker": {
-    "title": "Poveži s retkom troškovnika",
-    "searchPlaceholder": "Traži po opisu ili šifri...",
-    "suggestions": "Prijedlozi",
-    "results": "Rezultati ({{count}})",
-    "allLines": "Svi redci",
-    "unlink": "Ukloni poveznicu",
-    "cancel": "Odustani",
-    "link": "Poveži"
-  },
   "resourceTypes": {
     "arbeid": "Rad",
     "materieel": "Oprema",
@@ -186,7 +176,8 @@
     "ratio": "{{quantity}} po {{unit}}",
     "noLines": "Ova stavka nema redaka ni cijene za spremanje.",
     "notStored": "Nije spremljeno: ovaj preglednik ne može pohraniti recept.",
-    "replaces": "Već postoji vlastiti recept s tim nazivom. Spremanje ga zamjenjuje."
+    "replaces": "Već postoji vlastiti recept s tim nazivom. Spremanje ga zamjenjuje.",
+    "name": "Ime"
   },
   "resourcePrices": {
     "filter": "Filtriraj po šifri ili opisu",

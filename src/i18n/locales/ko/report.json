@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 내역서",
     "directie": "발주처용 내역서",
     "directieTitle": "발주처용 내역서(건축 공사)",
-    "offerte": "견적서",
     "afmetingenstaat": "물량 산출서",
     "standvanhetwerk": "기성 내역서",
     "termijnstaat": "기성 청구서",
@@ -204,19 +203,6 @@
     "phone": "전화",
     "email": "이메일",
     "fax": "팩스"
-  },
-  "offerte": {
-    "title": "견적서 {{number}}",
-    "heading": "견적서 {{number}} — {{date}}",
-    "paymentTerms": "지급 조건",
-    "guarantees": "보증",
-    "conditions": "조건",
-    "validity": "본 견적서의 유효 기간은 {{days}}일입니다.",
-    "approval": "승인:",
-    "images": "[이미지 {{count}}장]",
-    "totalOffer": "본 공사는 다음 금액으로 시행할 수 있습니다: {{amount}}",
-    "inclVatNote": "이 금액에는 {{taxName, tax:부가세}}({{rate}})가 포함되어 있습니다.",
-    "inclVatNoteMixed": "이 금액에는 {{taxName, tax:부가세}}가 포함되어 있습니다."
   },
   "projectDocs": {
     "presupuestoMediciones": "견적서와 수량",

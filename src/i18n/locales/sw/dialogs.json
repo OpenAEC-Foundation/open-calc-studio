@@ -57,16 +57,6 @@
     "cancel": "Ghairi",
     "select": "Chagua"
   },
-  "costItemPicker": {
-    "title": "Unganisha na mstari wa makadirio",
-    "searchPlaceholder": "Tafuta kwa maelezo au msimbo...",
-    "suggestions": "Mapendekezo",
-    "results": "Matokeo ({{count}})",
-    "allLines": "Mistari yote",
-    "unlink": "Tenganisha",
-    "cancel": "Ghairi",
-    "link": "Unganisha"
-  },
   "resourceTypes": {
     "arbeid": "Wafanyakazi",
     "materieel": "Mitambo",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} kwa kila {{unit}}",
     "noLines": "Kipengele hiki hakina mistari au bei ya kuhifadhi.",
     "notStored": "Haijahifadhiwa: kivinjari hiki hakiwezi kutunza resipi.",
-    "replaces": "Tayari kuna resipi binafsi yenye jina hili. Kuhifadhi kutaibadilisha."
+    "replaces": "Tayari kuna resipi binafsi yenye jina hili. Kuhifadhi kutaibadilisha.",
+    "name": "Jina"
   },
   "resourcePrices": {
     "filter": "Chuja kwa msimbo au maelezo",

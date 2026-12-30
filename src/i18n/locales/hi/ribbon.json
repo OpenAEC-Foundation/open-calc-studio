@@ -3,7 +3,6 @@
     "file": "फ़ाइल",
     "home": "अनुमान",
     "rapportage": "रिपोर्ट",
-    "offerte": "कोटेशन",
     "spreadsheet": "स्प्रेडशीट",
     "tekstopmaak": "पाठ स्वरूपण"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "पाठ रेखांकित",
     "histAlign": "पाठ संरेखण",
     "histSize": "पाठ आकार"
-  },
-  "offerte": {
-    "type": "प्रकार",
-    "particulier": "निजी{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "सरल",
-    "sections": "अनुभाग",
-    "technisch": "तकनीकी",
-    "opties": "विकल्प",
-    "vrij": "मुक्त",
-    "meerwerk": "अतिरिक्त कार्य",
-    "remove": "हटाएँ",
-    "document": "दस्तावेज़",
-    "gegevens": "विवरण",
-    "termijnen": "भुगतान अनुसूची",
-    "garanties": "वारंटी",
-    "version": "संस्करण",
-    "send": "भेजें",
-    "sentPrefix": "भेजा गया",
-    "concept": "प्रारूप",
-    "conceptPrefix": "प्रारूप",
-    "export": "निर्यात",
-    "pdfQuotation": "PDF कोटेशन",
-    "printBtn": "प्रिंट",
-    "applyTemplate": "टेम्पलेट लागू करें...",
-    "templateGroup": "टेम्पलेट",
-    "desktopRequired": "कोटेशन PDF निर्यात और प्रिंटिंग के लिए डेस्कटॉप एप्लिकेशन आवश्यक है।",
-    "pdfFailed": "कोटेशन PDF नहीं बनाई जा सकी"
   }
 }

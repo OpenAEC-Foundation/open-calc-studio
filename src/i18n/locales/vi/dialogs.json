@@ -57,16 +57,6 @@
     "cancel": "Hủy",
     "select": "Chọn"
   },
-  "costItemPicker": {
-    "title": "Liên kết với dòng dự toán",
-    "searchPlaceholder": "Tìm theo mô tả hoặc mã...",
-    "suggestions": "Gợi ý",
-    "results": "Kết quả ({{count}})",
-    "allLines": "Tất cả các dòng",
-    "unlink": "Bỏ liên kết",
-    "cancel": "Hủy",
-    "link": "Liên kết"
-  },
   "resourceTypes": {
     "arbeid": "Nhân công",
     "materieel": "Máy thi công",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} mỗi {{unit}}",
     "noLines": "Hạng mục này không có dòng hoặc đơn giá nào để lưu.",
     "notStored": "Chưa lưu: trình duyệt này không thể lưu công thức.",
-    "replaces": "Đã có công thức riêng với tên này. Lưu sẽ thay thế công thức đó."
+    "replaces": "Đã có công thức riêng với tên này. Lưu sẽ thay thế công thức đó.",
+    "name": "Tên"
   },
   "resourcePrices": {
     "filter": "Lọc theo mã hoặc mô tả",

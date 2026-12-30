@@ -196,6 +196,5 @@ convert item prices. Tax captions follow the project country.
 
 Use `setPageSize { size: "Letter" }` (or A4, A3, Tabloid) from the generated
 catalogue to set and remember report paper. PDF exports also accept `pageSize`
-as a per-request override; quotations follow it in portrait. These are live-app
-actions; the separate headless calculation API still exposes its two calculation
+as a per-request override. These are live-app actions; the separate headless calculation API still exposes its two calculation
 tools and is not a complete reporting service.

@@ -9,7 +9,6 @@
     "bouw2": "Computo Bouw 2",
     "directie": "Stima per il committente",
     "directieTitle": "Stima dei costi per il committente (opere edili)",
-    "offerte": "Offerta",
     "afmetingenstaat": "Libretto delle misure",
     "standvanhetwerk": "Situazione dei lavori",
     "termijnstaat": "Certificato di pagamento",
@@ -204,19 +203,6 @@
     "phone": "tel.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "offerte": {
-    "title": "Offerta {{number}}",
-    "heading": "Offerta {{number}} — {{date}}",
-    "paymentTerms": "Condizioni di pagamento",
-    "guarantees": "Garanzie",
-    "conditions": "Condizioni",
-    "validity": "La presente offerta è valida {{days}} giorni.",
-    "approval": "Per accettazione:",
-    "images": "[{{count}} imm.]",
-    "totalOffer": "Possiamo eseguire questi lavori per: {{amount}}",
-    "inclVatNote": "L'importo è comprensivo di {{taxName, tax:IVA}} ({{rate}}).",
-    "inclVatNoteMixed": "L'importo è comprensivo di {{taxName, tax:IVA}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Computo metrico estimativo",

@@ -3,7 +3,6 @@
     "file": "Berkas",
     "home": "Anggaran",
     "rapportage": "Laporan",
-    "offerte": "Penawaran",
     "spreadsheet": "Lembar kerja",
     "tekstopmaak": "Format teks"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Teks bergaris bawah",
     "histAlign": "Perataan teks",
     "histSize": "Ukuran teks"
-  },
-  "offerte": {
-    "type": "JENIS",
-    "particulier": "Perorangan{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Sederhana",
-    "sections": "BAGIAN",
-    "technisch": "Teknis",
-    "opties": "Opsi",
-    "vrij": "Bebas",
-    "meerwerk": "Pekerjaan tambah",
-    "remove": "Hapus",
-    "document": "DOKUMEN",
-    "gegevens": "Data",
-    "termijnen": "Termin",
-    "garanties": "Garansi",
-    "version": "VERSI",
-    "send": "Kirim",
-    "sentPrefix": "Terkirim",
-    "concept": "Konsep",
-    "conceptPrefix": "Konsep",
-    "export": "EKSPOR",
-    "pdfQuotation": "Penawaran PDF",
-    "printBtn": "Cetak",
-    "applyTemplate": "Terapkan templat...",
-    "templateGroup": "Templat",
-    "desktopRequired": "Ekspor PDF dan pencetakan penawaran memerlukan aplikasi desktop.",
-    "pdfFailed": "PDF penawaran tidak dapat dibuat"
   }
 }

@@ -14,16 +14,10 @@ import { countryHasProjectDocuments } from '@/services/report/projectDocumentVie
  */
 
 /** All tabs in screen order. */
-export const RIBBON_TABS = ['home', 'offerte', 'rapportage', 'spreadsheet', 'tekstopmaak'] as const;
+export const RIBBON_TABS = ['home', 'rapportage', 'spreadsheet', 'tekstopmaak'] as const;
 export type RibbonTabId = (typeof RIBBON_TABS)[number];
 /** Contextual: only shows while the cursor is on a text or blank line. */
 export const CONTEXT_TABS: readonly RibbonTabId[] = ['tekstopmaak'];
-export const EXPERIMENTAL_TABS: readonly RibbonTabId[] = ['offerte'];
-
-/** Read at call time, so tests can switch it with `vi.stubEnv`. */
-export function experimentalTabsHidden(): boolean {
-  return import.meta.env.VITE_HIDE_EXPERIMENTAL === 'true';
-}
 
 export function isRibbonTab(value: unknown): value is RibbonTabId {
   return (RIBBON_TABS as readonly unknown[]).includes(value);
@@ -52,7 +46,6 @@ const words = (...keys: string[]) => () => keys.map((key) => r(key)().toLowerCas
 const home = (group: Text, label: Text, extra: Partial<RibbonCommandDef> = {}): RibbonCommandDef => ({ tab: 'home', group, label, ...extra });
 const reports = (group: Text, label: Text, extra: Partial<RibbonCommandDef> = {}): RibbonCommandDef => ({ tab: 'rapportage', group, label, ...extra });
 const sheet = (group: Text, label: Text, extra: Partial<RibbonCommandDef> = {}): RibbonCommandDef => ({ tab: 'spreadsheet', group, label, ...extra });
-const quote = (group: Text, label: Text): RibbonCommandDef => ({ tab: 'offerte', group, label });
 const text = (group: Text, label: Text): RibbonCommandDef => ({ tab: 'tekstopmaak', group, label });
 
 const rows = r('home.rows');
@@ -69,11 +62,6 @@ const reportDisplay = r('rapportage.display');
 const sheets = r('spreadsheet.sheets');
 const sheetFormat = r('spreadsheet.format');
 const sheetNumber = r('spreadsheet.number');
-const quoteType = r('offerte.type');
-const quoteSections = r('offerte.sections');
-const quoteDocument = r('offerte.document');
-const quoteVersion = r('offerte.version');
-const quoteExport = r('offerte.export');
 const textStyle = r('tekstopmaak.textStyle');
 const textSize = r('tekstopmaak.size');
 const textAlign = r('tekstopmaak.alignment');
@@ -164,24 +152,6 @@ export const RIBBON_COMMANDS = {
   'sheet.decimalUp': sheet(sheetNumber, r('spreadsheet.decimalUp')),
   'sheet.decimalDown': sheet(sheetNumber, r('spreadsheet.decimalDown')),
   'sheet.textSize': sheet(r('spreadsheet.textSize'), r('spreadsheet.textSize')),
-
-  // Quotation (experimental)
-  'quote.particulier': quote(quoteType, r('offerte.particulier')),
-  'quote.raw': quote(quoteType, r('offerte.raw')),
-  'quote.eenvoudig': quote(quoteType, r('offerte.eenvoudig')),
-  'quote.technisch': quote(quoteSections, r('offerte.technisch')),
-  'quote.opties': quote(quoteSections, r('offerte.opties')),
-  'quote.vrij': quote(quoteSections, r('offerte.vrij')),
-  'quote.meerwerk': quote(quoteSections, r('offerte.meerwerk')),
-  'quote.remove': quote(quoteSections, r('offerte.remove')),
-  'quote.gegevens': quote(quoteDocument, r('offerte.gegevens')),
-  'quote.termijnen': quote(quoteDocument, r('offerte.termijnen')),
-  'quote.garanties': quote(quoteDocument, r('offerte.garanties')),
-  'quote.send': quote(quoteVersion, r('offerte.send')),
-  'quote.concept': quote(quoteVersion, r('offerte.concept')),
-  'quote.template': quote(r('offerte.templateGroup'), () => r('offerte.applyTemplate')().replace(/\s*(\.\.\.|…)\s*$/, '')),
-  'quote.pdf': quote(quoteExport, r('offerte.pdfQuotation')),
-  'quote.print': quote(quoteExport, r('offerte.printBtn')),
 
   // Text formatting (contextual)
   'text.bold': text(textStyle, r('tekstopmaak.bold')),

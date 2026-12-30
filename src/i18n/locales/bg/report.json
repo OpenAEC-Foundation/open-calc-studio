@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 Сметка",
     "directie": "Сметка за възложителя",
     "directieTitle": "Сметка за възложителя (строителни работи)",
-    "offerte": "Оферта",
     "afmetingenstaat": "Количествена сметка",
     "standvanhetwerk": "Състояние на работата",
     "termijnstaat": "Сертификат за плащане",
@@ -204,19 +203,6 @@
     "phone": "тел.",
     "email": "имейл",
     "fax": "факс"
-  },
-  "offerte": {
-    "title": "Оферта {{number}}",
-    "heading": "Оферта {{number}} — {{date}}",
-    "paymentTerms": "Условия на плащане",
-    "guarantees": "Гаранции",
-    "conditions": "Условия",
-    "validity": "Тази оферта е валидна {{days}} дни.",
-    "approval": "Съгласен:",
-    "images": "[{{count}} изобр.]",
-    "totalOffer": "Можем да изпълним тези работи за: {{amount}}",
-    "inclVatNote": "Тази сума включва {{taxName, tax:ДДС}} ({{rate}}).",
-    "inclVatNoteMixed": "Тази сума включва {{taxName, tax:ДДС}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Сметка с количества",

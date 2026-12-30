@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 積算",
     "directie": "発注者向け積算",
     "directieTitle": "発注者向け積算（建築工事）",
-    "offerte": "見積書",
     "afmetingenstaat": "数量明細書",
     "standvanhetwerk": "出来高調書",
     "termijnstaat": "出来高請求書",
@@ -204,19 +203,6 @@
     "phone": "TEL",
     "email": "メール",
     "fax": "FAX"
-  },
-  "offerte": {
-    "title": "見積書 {{number}}",
-    "heading": "見積書 {{number}} — {{date}}",
-    "paymentTerms": "支払条件",
-    "guarantees": "保証",
-    "conditions": "条件",
-    "validity": "本見積書の有効期限は {{days}} 日間です。",
-    "approval": "承諾：",
-    "images": "[画像 {{count}} 点]",
-    "totalOffer": "本工事は次の金額にて承ります：{{amount}}",
-    "inclVatNote": "本金額には{{taxName, tax:消費税}}（{{rate}}）が含まれています。",
-    "inclVatNoteMixed": "本金額には{{taxName, tax:消費税}}が含まれています。"
   },
   "projectDocs": {
     "presupuestoMediciones": "見積書と数量",

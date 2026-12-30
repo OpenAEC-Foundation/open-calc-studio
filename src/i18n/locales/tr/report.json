@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 keşfi",
     "directie": "İşveren keşfi",
     "directieTitle": "İşveren keşfi (yapı işleri)",
-    "offerte": "Teklif",
     "afmetingenstaat": "Metraj cetveli",
     "standvanhetwerk": "İşin ilerleme durumu",
     "termijnstaat": "Hakediş raporu",
@@ -204,19 +203,6 @@
     "phone": "tel.",
     "email": "e-posta",
     "fax": "faks"
-  },
-  "offerte": {
-    "title": "Teklif {{number}}",
-    "heading": "Teklif {{number}} — {{date}}",
-    "paymentTerms": "Ödeme koşulları",
-    "guarantees": "Garantiler",
-    "conditions": "Koşullar",
-    "validity": "Bu teklif {{days}} gün geçerlidir.",
-    "approval": "Onay:",
-    "images": "[{{count}} görsel]",
-    "totalOffer": "Bu işleri şu bedelle yapabiliriz: {{amount}}",
-    "inclVatNote": "Bu tutara {{taxName, tax:KDV}} ({{rate}}) dahildir.",
-    "inclVatNoteMixed": "Bu tutara {{taxName, tax:KDV}} dahildir."
   },
   "projectDocs": {
     "presupuestoMediciones": "Metrajlı keşif",

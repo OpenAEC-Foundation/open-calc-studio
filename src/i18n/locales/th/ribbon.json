@@ -3,7 +3,6 @@
     "file": "ไฟล์",
     "home": "ประมาณราคา",
     "rapportage": "รายงาน",
-    "offerte": "ใบเสนอราคา",
     "spreadsheet": "สเปรดชีต",
     "tekstopmaak": "จัดรูปแบบข้อความ"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "ข้อความขีดเส้นใต้",
     "histAlign": "การจัดวางข้อความ",
     "histSize": "ขนาดตัวอักษร"
-  },
-  "offerte": {
-    "type": "ประเภท",
-    "particulier": "ลูกค้าทั่วไป{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "แบบย่อ",
-    "sections": "หัวข้อ",
-    "technisch": "ทางเทคนิค",
-    "opties": "ตัวเลือก",
-    "vrij": "อิสระ",
-    "meerwerk": "งานเพิ่มเติม",
-    "remove": "ลบ",
-    "document": "เอกสาร",
-    "gegevens": "ข้อมูล",
-    "termijnen": "งวดชำระ",
-    "garanties": "การรับประกัน",
-    "version": "เวอร์ชัน",
-    "send": "ส่ง",
-    "sentPrefix": "ส่งแล้ว",
-    "concept": "ฉบับร่าง",
-    "conceptPrefix": "ร่าง",
-    "export": "ส่งออก",
-    "pdfQuotation": "ใบเสนอราคา PDF",
-    "printBtn": "พิมพ์",
-    "applyTemplate": "ใช้แม่แบบ...",
-    "templateGroup": "แม่แบบ",
-    "desktopRequired": "การส่งออก PDF และการพิมพ์ใบเสนอราคาต้องใช้แอปพลิเคชันเดสก์ท็อป",
-    "pdfFailed": "ไม่สามารถสร้าง PDF ใบเสนอราคาได้"
   }
 }

@@ -3,7 +3,6 @@
     "file": "Soubor",
     "home": "Rozpočet",
     "rapportage": "Sestavy",
-    "offerte": "Nabídka",
     "spreadsheet": "Tabulka",
     "tekstopmaak": "Formát textu"
   },
@@ -231,33 +230,5 @@
     "histUnderline": "Podtržení textu",
     "histAlign": "Zarovnání textu",
     "histSize": "Velikost textu"
-  },
-  "offerte": {
-    "type": "TYP",
-    "particulier": "Soukromý{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Jednoduchá",
-    "sections": "ODDÍLY",
-    "technisch": "Technický",
-    "opties": "Volby",
-    "vrij": "Volný",
-    "meerwerk": "Vícepráce",
-    "remove": "Odebrat",
-    "document": "DOKUMENT",
-    "gegevens": "Údaje",
-    "termijnen": "Platební kalendář",
-    "garanties": "Záruky",
-    "version": "VERZE",
-    "send": "Odeslat",
-    "sentPrefix": "Odesláno",
-    "concept": "Koncept",
-    "conceptPrefix": "Koncept",
-    "export": "EXPORT",
-    "pdfQuotation": "Nabídka PDF",
-    "printBtn": "Tisk",
-    "applyTemplate": "Použít šablonu...",
-    "templateGroup": "Šablona",
-    "desktopRequired": "Export nabídky do PDF a tisk vyžadují desktopovou aplikaci.",
-    "pdfFailed": "PDF nabídky se nepodařilo vytvořit"
   }
 }

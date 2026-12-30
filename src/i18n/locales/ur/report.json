@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 تخمینہ",
     "directie": "کلائنٹ کا تخمینہ",
     "directieTitle": "کلائنٹ کا تخمینہ (تعمیراتی کام)",
-    "offerte": "قیمت کی پیشکش",
     "afmetingenstaat": "پیمائش بک",
     "standvanhetwerk": "کام کی پیش رفت کا گوشوارہ",
     "termijnstaat": "ادائیگی کا سرٹیفکیٹ",
@@ -204,19 +203,6 @@
     "phone": "فون",
     "email": "ای میل",
     "fax": "فیکس"
-  },
-  "offerte": {
-    "title": "قیمت کی پیشکش {{number}}",
-    "heading": "قیمت کی پیشکش {{number}} — {{date}}",
-    "paymentTerms": "ادائیگی کی شرائط",
-    "guarantees": "ضمانتیں",
-    "conditions": "شرائط",
-    "validity": "یہ پیشکش {{days}} دن تک مؤثر ہے۔",
-    "approval": "برائے منظوری:",
-    "images": "[{{count}} تصویر]",
-    "totalOffer": "ہم یہ کام اس رقم میں انجام دے سکتے ہیں: {{amount}}",
-    "inclVatNote": "اس رقم میں ویلیو ایڈڈ {{taxName, tax:ٹیکس}} ({{rate}}) شامل ہے۔",
-    "inclVatNoteMixed": "اس رقم میں ویلیو ایڈڈ {{taxName, tax:ٹیکس}} شامل ہے۔"
   },
   "projectDocs": {
     "presupuestoMediciones": "تخمینہ اور پیمائش",

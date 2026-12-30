@@ -57,16 +57,6 @@
     "cancel": "Avbryt",
     "select": "Velg"
   },
-  "costItemPicker": {
-    "title": "Koble til kalkylelinje",
-    "searchPlaceholder": "Søk på beskrivelse eller kode …",
-    "suggestions": "Forslag",
-    "results": "Treff ({{count}})",
-    "allLines": "Alle linjer",
-    "unlink": "Fjern kobling",
-    "cancel": "Avbryt",
-    "link": "Koble"
-  },
   "resourceTypes": {
     "arbeid": "Arbeidslønn",
     "materieel": "Maskiner",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} per {{unit}}",
     "noLines": "Denne posten har ingen linjer eller pris å lagre.",
     "notStored": "Ikke lagret: denne nettleseren kan ikke oppbevare oppskriften.",
-    "replaces": "Det finnes allerede en egen oppskrift med dette navnet. Lagring erstatter den."
+    "replaces": "Det finnes allerede en egen oppskrift med dette navnet. Lagring erstatter den.",
+    "name": "Navn"
   },
   "resourcePrices": {
     "filter": "Filtrer på kode eller beskrivelse",

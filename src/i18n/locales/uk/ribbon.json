@@ -3,7 +3,6 @@
     "file": "Файл",
     "home": "Кошторис",
     "rapportage": "Звіти",
-    "offerte": "Пропозиція",
     "spreadsheet": "Таблиця",
     "tekstopmaak": "Форматування тексту"
   },
@@ -231,33 +230,5 @@
     "histUnderline": "Підкреслення тексту",
     "histAlign": "Вирівнювання тексту",
     "histSize": "Розмір тексту"
-  },
-  "offerte": {
-    "type": "ТИП",
-    "particulier": "Приватний{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Проста",
-    "sections": "РОЗДІЛИ",
-    "technisch": "Технічний",
-    "opties": "Опції",
-    "vrij": "Вільний",
-    "meerwerk": "Дод. роботи",
-    "remove": "Видалити",
-    "document": "ДОКУМЕНТ",
-    "gegevens": "Дані",
-    "termijnen": "Етапи оплати",
-    "garanties": "Гарантії",
-    "version": "ВЕРСІЯ",
-    "send": "Надіслати",
-    "sentPrefix": "Надіслано",
-    "concept": "Чернетка",
-    "conceptPrefix": "Чернетка",
-    "export": "ЕКСПОРТ",
-    "pdfQuotation": "PDF пропозиції",
-    "printBtn": "Друк",
-    "applyTemplate": "Застосувати шаблон...",
-    "templateGroup": "Шаблон",
-    "desktopRequired": "Для експорту PDF і друку пропозиції потрібен настільний застосунок.",
-    "pdfFailed": "Не вдалося створити PDF пропозиції"
   }
 }

@@ -3,7 +3,6 @@
     "file": "קובץ",
     "home": "אומדן",
     "rapportage": "דוחות",
-    "offerte": "הצעת מחיר",
     "spreadsheet": "גיליון אלקטרוני",
     "tekstopmaak": "עיצוב טקסט"
   },
@@ -231,33 +230,5 @@
     "histUnderline": "קו תחתון בטקסט",
     "histAlign": "יישור טקסט",
     "histSize": "גודל טקסט"
-  },
-  "offerte": {
-    "type": "סוג",
-    "particulier": "לקוח פרטי{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "פשוט",
-    "sections": "מקטעים",
-    "technisch": "טכני",
-    "opties": "אפשרויות",
-    "vrij": "חופשי",
-    "meerwerk": "עבודות נוספות",
-    "remove": "הסרה",
-    "document": "מסמך",
-    "gegevens": "פרטים",
-    "termijnen": "תשלומים",
-    "garanties": "אחריות",
-    "version": "גרסה",
-    "send": "שליחה",
-    "sentPrefix": "נשלח",
-    "concept": "טיוטה",
-    "conceptPrefix": "טיוטה",
-    "export": "ייצוא",
-    "pdfQuotation": "הצעת מחיר PDF",
-    "printBtn": "הדפסה",
-    "applyTemplate": "החלת תבנית...",
-    "templateGroup": "תבנית",
-    "desktopRequired": "ייצוא PDF והדפסה של הצעת מחיר מחייבים את יישום שולחן העבודה.",
-    "pdfFailed": "לא ניתן ליצור את ה-PDF של הצעת המחיר"
   }
 }

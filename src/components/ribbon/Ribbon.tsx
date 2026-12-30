@@ -3,12 +3,11 @@ import { useTranslation } from "react-i18next";
 import RibbonTab from "./RibbonTab";
 import HomeTab from "./HomeTab";
 import RapportageTab from "./RapportageTab";
-import OfferteTab from "./OfferteTab";
 import SpreadsheetTab from "./SpreadsheetTab";
 import TekstopmaakTab, { isOpmaakbareRegel } from "./TekstopmaakTab";
 import { useAppStore } from "@/state/appStore";
 import { uiText } from "@/i18n/uiText";
-import { RIBBON_TABS, CONTEXT_TABS, EXPERIMENTAL_TABS, SHOW_RIBBON_TAB_EVENT, experimentalTabsHidden, isRibbonTab, type RibbonTabId } from "./ribbonCommands";
+import { RIBBON_TABS, CONTEXT_TABS, SHOW_RIBBON_TAB_EVENT, isRibbonTab, type RibbonTabId } from "./ribbonCommands";
 import { requestFind } from "@/components/grid/findRequest";
 import "./Ribbon.css";
 
@@ -40,10 +39,7 @@ interface RibbonProps {
 // De tabbladen staan in ribbonCommands.ts, samen met de knoppen die de help kan aanwijzen (#148).
 const ALL_TABS = RIBBON_TABS;
 /** Contextueel (Tekstopmaak) verschijnt alleen als de cursor op een tekst- of witregel staat. */
-const BASE_TABS = (experimentalTabsHidden()
-  ? ALL_TABS.filter((t) => !EXPERIMENTAL_TABS.includes(t))
-  : ALL_TABS
-).filter((t) => !CONTEXT_TABS.includes(t));
+const BASE_TABS = ALL_TABS.filter((t) => !CONTEXT_TABS.includes(t));
 type TabId = RibbonTabId;
 
 /** Het tabblad dat wegschuift is een nieuwe kopie: die moet even smal zijn als wat er stond. */
@@ -188,7 +184,6 @@ export default function Ribbon({ onFileTabClick }: RibbonProps) {
     const onShowTab = (event: Event) => {
       const tab = (event as CustomEvent<{ tab?: unknown }>).detail?.tab;
       if (!isRibbonTab(tab)) return;
-      if (EXPERIMENTAL_TABS.includes(tab) && experimentalTabsHidden()) return;
       setHelpTextTab(tab === 'tekstopmaak' ? { itemId: useAppStore.getState().activeItemId } : null);
       setAnimating(false);
       setPrevTab(null);
@@ -211,7 +206,6 @@ export default function Ribbon({ onFileTabClick }: RibbonProps) {
     switch (tab) {
       case "home": return <HomeTab />;
       case "rapportage": return <RapportageTab />;
-      case "offerte": return <OfferteTab />;
       case "spreadsheet": return <SpreadsheetTab />;
       case "tekstopmaak": return <TekstopmaakTab />;
     }

@@ -238,22 +238,6 @@ Hallo")
         }
     }
 
-    /// A quotation whose covering letter is `text`.
-    fn offerte_request(text: &str) -> crate::reports::OfferteReportRequest {
-        serde_json::from_value(serde_json::json!({
-            "offerte": {
-                "offerteNummer": "2026-001", "offerteDatum": "11-09-2026", "geldigheid": 30,
-                "geadresseerde": { "naam": "Gemeente", "adres": "Straat 1", "postcode": "1234 AB", "plaats": "Plaats" },
-                "begeleidendSchrijven": text,
-                "secties": [], "betalingstermijnen": [], "garanties": [],
-                "voorwaarden": "Algemene voorwaarden", "ondertekening": []
-            },
-            "schedule": { "name": "Test" },
-            "items": [],
-        }))
-        .expect("parse OfferteReportRequest")
-    }
-
     /// Number of font programs embedded in a PDF.
     fn embedded_fonts(pdf: &[u8]) -> usize {
         let doc = lopdf::Document::load_mem(pdf).expect("parse PDF");
@@ -284,14 +268,9 @@ Hallo")
                 }
             }
         }
-        for view in ["werkbeschrijving", "hoofdaanneming", "onderaanneming", "inschrijfstaat", "nacalculatie", "offerte"] {
+        for view in ["werkbeschrijving", "hoofdaanneming", "onderaanneming", "inschrijfstaat", "nacalculatie"] {
             let pdf = |text: &str| {
-                if view == "offerte" {
-                    crate::reports::offerte::generate_bytes(&offerte_request(text))
-                } else {
-                    generator::generate_bytes(&request_with(view, text))
-                }
-                .unwrap_or_else(|e| panic!("{view}: {e}"))
+                generator::generate_bytes(&request_with(view, text)).unwrap_or_else(|e| panic!("{view}: {e}"))
             };
             let (plain, special) = (pdf("GRONDWERK"), pdf("GRONDWERK ₹ ₽ ₺ ฿ ৳ مجموعہ"));
             // Noto Sans, Noto Sans Arabic, Noto Sans Thai and Noto Sans Bengali.
@@ -310,7 +289,6 @@ Hallo")
             ("bouw1.rs", include_str!("bouw1.rs")),
             ("ibis.rs", include_str!("ibis.rs")),
             ("generator.rs", include_str!("generator.rs")),
-            ("offerte.rs", include_str!("offerte.rs")),
         ] {
             for needle in ["Windows/Fonts", "search_fonts_with", "register_ttf("] {
                 assert!(!source.contains(needle), "{file} uses {needle}");
@@ -318,7 +296,7 @@ Hallo")
         }
     }
 
-    /// The names generator.rs, offerte.rs and openaec-layout's defaults use.
+    /// The names generator.rs and openaec-layout's defaults use.
     #[test]
     fn every_layout_font_name_resolves() {
         let fonts = shared_font_registry();

@@ -9,7 +9,6 @@ import type { ReportView } from '@/state/slices/uiSlice';
 export async function outputCurrentReport(mode: 'print' | 'export', view?: ReportView): Promise<void> {
   const state = useAppStore.getState(), reportView = view ?? state.reportView;
   if (!isTauriEnvironment()) {
-    if (reportView === 'offerte') throw new Error(uiText('report.quotationDesktopRequired', 'Quotation PDFs require the desktop application.'));
     await printBudget(state.schedule, state.items, reportView, state.reportShowQuantities, state.companyInfo, undefined, state.pageOrientation, state.pageSize);
     return;
   }
@@ -18,7 +17,7 @@ export async function outputCurrentReport(mode: 'print' | 'export', view?: Repor
   if (mode === 'print') outputPath = await join(await tempDir(), `ocs-${reportView}-${Date.now()}.pdf`);
   else {
     const active = state.documents.find(doc => doc.id === state.activeDocumentId);
-    const base = reportView === 'offerte' ? `Offerte_${state.offerte.offerteNummer || 'concept'}` : (active?.fileName || state.schedule.projectName || state.schedule.name || 'Budget').replace(/\.(ifcCalc|ifcx|ocs)$/i, '');
+    const base = (active?.fileName || state.schedule.projectName || state.schedule.name || 'Budget').replace(/\.(ifcCalc|ifcx|ocs)$/i, '');
     let defaultPath = `${base.replace(/[\\/:*?"<>|]/g, '_')}.pdf`;
     if (active?.filePath) {
       const separator = active.filePath.includes('\\') ? '\\' : '/';
@@ -37,11 +36,10 @@ export async function outputCurrentReport(mode: 'print' | 'export', view?: Repor
 
 /**
  * The current report as print HTML, at once: for the browser's own print in the
- * web version, which does not wait (#207). Null when there is nothing to hand
- * over: no estimate open, or a report that only the desktop application makes.
+ * web version, which does not wait (#207). Null when no estimate is open.
  */
 export function currentReportHtml(): string | null {
   const state = useAppStore.getState();
-  if (!state.documents.some(doc => doc.id === state.activeDocumentId) || state.reportView === 'offerte') return null;
+  if (!state.documents.some(doc => doc.id === state.activeDocumentId)) return null;
   return printHtmlNow(state.schedule, state.items, state.reportView, state.reportShowQuantities, state.companyInfo, state.pageOrientation, state.pageSize);
 }

@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 Rozpočet",
     "directie": "Rozpočet pre investora",
     "directieTitle": "Rozpočet pre investora (stavebné práce)",
-    "offerte": "Ponuka",
     "afmetingenstaat": "Výkaz výmer",
     "standvanhetwerk": "Stav vykonaných prác",
     "termijnstaat": "Zisťovací protokol",
@@ -204,19 +203,6 @@
     "phone": "tel.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "offerte": {
-    "title": "Ponuka {{number}}",
-    "heading": "Ponuka {{number}} — {{date}}",
-    "paymentTerms": "Platobné podmienky",
-    "guarantees": "Záruky",
-    "conditions": "Podmienky",
-    "validity": "Táto ponuka platí {{days}} dní.",
-    "approval": "Súhlasím:",
-    "images": "[{{count}} obr.]",
-    "totalOffer": "Tieto práce vieme zrealizovať za: {{amount}}",
-    "inclVatNote": "Táto suma zahŕňa {{taxName, tax:DPH}} ({{rate}}).",
-    "inclVatNoteMixed": "Táto suma zahŕňa {{taxName, tax:DPH}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Rozpočet s výkazom výmer",

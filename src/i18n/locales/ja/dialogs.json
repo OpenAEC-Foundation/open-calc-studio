@@ -57,16 +57,6 @@
     "cancel": "キャンセル",
     "select": "選択"
   },
-  "costItemPicker": {
-    "title": "積算の行にリンク",
-    "searchPlaceholder": "名称またはコードで検索…",
-    "suggestions": "候補",
-    "results": "検索結果（{{count}}）",
-    "allLines": "すべての行",
-    "unlink": "リンクを解除",
-    "cancel": "キャンセル",
-    "link": "リンク"
-  },
   "resourceTypes": {
     "arbeid": "労務",
     "materieel": "機械",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} {{unit}}あたり",
     "noLines": "この項目には保存できる行も単価もありません。",
     "notStored": "保存できませんでした。このブラウザーではレシピを保存できません。",
-    "replaces": "同じ名前の自作レシピがあります。保存すると置き換えられます。"
+    "replaces": "同じ名前の自作レシピがあります。保存すると置き換えられます。",
+    "name": "氏名"
   },
   "resourcePrices": {
     "filter": "コードまたは説明で絞り込み",

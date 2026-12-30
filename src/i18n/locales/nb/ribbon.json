@@ -3,7 +3,6 @@
     "file": "Fil",
     "home": "Kalkyle",
     "rapportage": "Rapporter",
-    "offerte": "Tilbud",
     "spreadsheet": "Regneark",
     "tekstopmaak": "Tekstformatering"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Tekst understreket",
     "histAlign": "Tekstjustering",
     "histSize": "Tekststørrelse"
-  },
-  "offerte": {
-    "type": "TYPE",
-    "particulier": "Pri{{taxName, tax:vat}}",
-    "raw": "RAW",
-    "eenvoudig": "Enkel",
-    "sections": "AVSNITT",
-    "technisch": "Teknisk",
-    "opties": "Opsjoner",
-    "vrij": "Fritt",
-    "meerwerk": "Tilleggsarbeid",
-    "remove": "Fjern",
-    "document": "DOKUMENT",
-    "gegevens": "Opplysninger",
-    "termijnen": "Terminer",
-    "garanties": "Garantier",
-    "version": "VERSJON",
-    "send": "Send",
-    "sentPrefix": "Sendt",
-    "concept": "Utkast",
-    "conceptPrefix": "Utkast",
-    "export": "EKSPORT",
-    "pdfQuotation": "PDF-tilbud",
-    "printBtn": "Skriv ut",
-    "applyTemplate": "Bruk mal …",
-    "templateGroup": "Mal",
-    "desktopRequired": "PDF-eksport og utskrift av tilbud krever skrivebordsprogrammet.",
-    "pdfFailed": "Kunne ikke lage tilbuds-PDF"
   }
 }

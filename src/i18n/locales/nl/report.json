@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 Begroting",
     "directie": "Directiebegroting",
     "directieTitle": "Bouwkundige directiebegroting",
-    "offerte": "Offerte",
     "afmetingenstaat": "Afmetingenstaat",
     "standvanhetwerk": "Stand van het werk",
     "termijnstaat": "Termijnstaat",
@@ -204,19 +203,6 @@
     "phone": "tel.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "offerte": {
-    "title": "Offerte {{number}}",
-    "heading": "Offerte {{number}} — {{date}}",
-    "paymentTerms": "Betalingstermijnen",
-    "guarantees": "Garanties",
-    "conditions": "Voorwaarden",
-    "validity": "Deze offerte is {{days}} dagen geldig.",
-    "approval": "Voor akkoord:",
-    "images": "[{{count}} afb.]",
-    "totalOffer": "Wij kunnen deze werkzaamheden verzorgen voor: {{amount}}",
-    "inclVatNote": "Dit bedrag is inclusief {{taxName, tax:BTW}} ({{rate}}).",
-    "inclVatNoteMixed": "Dit bedrag is inclusief {{taxName, tax:BTW}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Begroting met meetstaat",

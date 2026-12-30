@@ -3,7 +3,6 @@
     "file": "Datei",
     "home": "Kalkulation",
     "rapportage": "Berichte",
-    "offerte": "Angebot",
     "spreadsheet": "Tabelle",
     "tekstopmaak": "Textformatierung"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Text unterstrichen",
     "histAlign": "Textausrichtung",
     "histSize": "Schriftgröße"
-  },
-  "offerte": {
-    "type": "TYP",
-    "particulier": "Pri{{taxName, tax:vat}}",
-    "raw": "RAW",
-    "eenvoudig": "Einfach",
-    "sections": "ABSCHNITTE",
-    "technisch": "Technisch",
-    "opties": "Optionen",
-    "vrij": "Frei",
-    "meerwerk": "Zusatzleistungen",
-    "remove": "Entfernen",
-    "document": "DOKUMENT",
-    "gegevens": "Daten",
-    "termijnen": "Zahlungsplan",
-    "garanties": "Gewährleistungen",
-    "version": "VERSION",
-    "send": "Senden",
-    "sentPrefix": "Gesendet",
-    "concept": "Entwurf",
-    "conceptPrefix": "Entwurf",
-    "export": "EXPORT",
-    "pdfQuotation": "PDF-Angebot",
-    "printBtn": "Drucken",
-    "applyTemplate": "Vorlage anwenden …",
-    "templateGroup": "Vorlage",
-    "desktopRequired": "PDF-Export und Druck des Angebots erfordern die Desktop-Anwendung.",
-    "pdfFailed": "Angebots-PDF konnte nicht erstellt werden"
   }
 }

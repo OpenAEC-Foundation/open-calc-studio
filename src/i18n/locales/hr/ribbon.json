@@ -3,7 +3,6 @@
     "file": "Datoteka",
     "home": "Troškovnik",
     "rapportage": "Izvještaji",
-    "offerte": "Ponuda",
     "spreadsheet": "Proračunska tablica",
     "tekstopmaak": "Oblikovanje teksta"
   },
@@ -229,33 +228,5 @@
     "histUnderline": "Tekst podcrtan",
     "histAlign": "Poravnanje teksta",
     "histSize": "Veličina teksta"
-  },
-  "offerte": {
-    "type": "VRSTA",
-    "particulier": "Pri{{taxName, tax:vat}}ni",
-    "raw": "RAW",
-    "eenvoudig": "Jednostavno",
-    "sections": "ODJELJCI",
-    "technisch": "Tehnički",
-    "opties": "Opcije",
-    "vrij": "Slobodno",
-    "meerwerk": "Dodatni radovi",
-    "remove": "Ukloni",
-    "document": "DOKUMENT",
-    "gegevens": "Podaci",
-    "termijnen": "Rokovi",
-    "garanties": "Jamstva",
-    "version": "VERZIJA",
-    "send": "Pošalji",
-    "sentPrefix": "Poslano",
-    "concept": "Nacrt",
-    "conceptPrefix": "Nacrt",
-    "export": "IZVOZ",
-    "pdfQuotation": "PDF ponuda",
-    "printBtn": "Ispiši",
-    "applyTemplate": "Primijeni predložak...",
-    "templateGroup": "Predložak",
-    "desktopRequired": "PDF izvoz i ispis ponude zahtijevaju desktop aplikaciju.",
-    "pdfFailed": "PDF ponude nije bilo moguće izraditi"
   }
 }

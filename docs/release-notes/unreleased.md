@@ -4,6 +4,10 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ## Nog niet uitgebracht
 
+- **Verborgen offertemodule weg** (#129): die stond sinds juli uit. In de app verandert
+  er niets. Offertegegevens in een bestaand bestand blijven bewaard bij opslaan. Via de
+  API en MCP kun je geen PDF met `reportView: "offerte"` meer maken.
+
 ### [2026.53.0](v2026.53.0.md)
 
 - **Indirecte kosten bij Uren & opslagen:** in "Directe kosten per soort" hebben ze een

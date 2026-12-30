@@ -57,16 +57,6 @@
     "cancel": "İptal",
     "select": "Seç"
   },
-  "costItemPicker": {
-    "title": "Keşif satırına bağla",
-    "searchPlaceholder": "Açıklamaya veya koda göre ara...",
-    "suggestions": "Öneriler",
-    "results": "Sonuçlar ({{count}})",
-    "allLines": "Tüm satırlar",
-    "unlink": "Bağlantıyı kaldır",
-    "cancel": "İptal",
-    "link": "Bağla"
-  },
   "resourceTypes": {
     "arbeid": "İşçilik",
     "materieel": "Makine",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} {{unit}} başına",
     "noLines": "Bu kalemde kaydedilecek satır veya fiyat yok.",
     "notStored": "Kaydedilmedi: bu tarayıcı reçeteyi saklayamıyor.",
-    "replaces": "Bu adda bir reçeteniz zaten var. Kaydederseniz onun yerine geçer."
+    "replaces": "Bu adda bir reçeteniz zaten var. Kaydederseniz onun yerine geçer.",
+    "name": "Ad"
   },
   "resourcePrices": {
     "filter": "Koda veya açıklamaya göre filtrele",

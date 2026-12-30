@@ -57,16 +57,6 @@
     "cancel": "Annulla",
     "select": "Seleziona"
   },
-  "costItemPicker": {
-    "title": "Collega a una riga del computo",
-    "searchPlaceholder": "Cerca per descrizione o codice…",
-    "suggestions": "Suggerimenti",
-    "results": "Risultati ({{count}})",
-    "allLines": "Tutte le righe",
-    "unlink": "Scollega",
-    "cancel": "Annulla",
-    "link": "Collega"
-  },
   "resourceTypes": {
     "arbeid": "Manodopera",
     "materieel": "Noli e attrezzature",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} per {{unit}}",
     "noLines": "Questa voce non ha righe né un prezzo da salvare.",
     "notStored": "Non salvata: questo browser non può conservare la ricetta.",
-    "replaces": "Esiste già una ricetta personale con questo nome. Salvando la sostituisci."
+    "replaces": "Esiste già una ricetta personale con questo nome. Salvando la sostituisci.",
+    "name": "Nome"
   },
   "resourcePrices": {
     "filter": "Filtra per codice o descrizione",

@@ -51,7 +51,7 @@ function inspect() {
   const rows = items.filter(item => !isStagartRowType(item.rowType));
   const count = (...kinds: CostItem['rowType'][]) => rows.filter(item => kinds.includes(item.rowType)).length;
   const { excl, incl } = estimateTotals(countedRows());
-  const tab = activeSubSheetId ? 'spreadsheet' : keyOf(TAB, activeContentTab) ?? (activeContentTab === 'offerte' ? 'quotation' : activeContentTab);
+  const tab = activeSubSheetId ? 'spreadsheet' : keyOf(TAB, activeContentTab) ?? activeContentTab;
   return {
     ...describe(doc), currency: safeCurrency(schedule.currency), totalWithoutVat: excl, totalWithVat: incl,
     counts: {

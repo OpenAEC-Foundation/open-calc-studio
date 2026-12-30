@@ -57,16 +57,6 @@
     "cancel": "Annuleren",
     "select": "Selecteren"
   },
-  "costItemPicker": {
-    "title": "Koppel aan begrotingsregel",
-    "searchPlaceholder": "Zoek op omschrijving of code...",
-    "suggestions": "Suggesties",
-    "results": "Resultaten ({{count}})",
-    "allLines": "Alle regels",
-    "unlink": "Ontkoppelen",
-    "cancel": "Annuleren",
-    "link": "Koppelen"
-  },
   "resourceTypes": {
     "arbeid": "Arbeid",
     "materieel": "Materieel",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} per {{unit}}",
     "noLines": "Deze post heeft geen regels of prijs om te bewaren.",
     "notStored": "Niet bewaard: deze browser kan het recept niet opslaan.",
-    "replaces": "Je hebt al een recept met deze naam. Opslaan vervangt het."
+    "replaces": "Je hebt al een recept met deze naam. Opslaan vervangt het.",
+    "name": "Naam"
   },
   "resourcePrices": {
     "filter": "Filter op code of omschrijving",

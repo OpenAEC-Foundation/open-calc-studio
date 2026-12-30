@@ -3,7 +3,6 @@
     "file": "Fichier",
     "home": "Devis",
     "rapportage": "Rapports",
-    "offerte": "Offre",
     "spreadsheet": "Feuille de calcul",
     "tekstopmaak": "Mise en forme du texte"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Texte souligné",
     "histAlign": "Alignement du texte",
     "histSize": "Taille du texte"
-  },
-  "offerte": {
-    "type": "TYPE",
-    "particulier": "Particulier{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Simple",
-    "sections": "SECTIONS",
-    "technisch": "Technique",
-    "opties": "Options",
-    "vrij": "Libre",
-    "meerwerk": "Suppléments",
-    "remove": "Supprimer",
-    "document": "DOCUMENT",
-    "gegevens": "Informations",
-    "termijnen": "Échéances",
-    "garanties": "Garanties",
-    "version": "VERSION",
-    "send": "Envoyer",
-    "sentPrefix": "Envoyé",
-    "concept": "Brouillon",
-    "conceptPrefix": "Brouillon",
-    "export": "EXPORT",
-    "pdfQuotation": "Offre PDF",
-    "printBtn": "Imprimer",
-    "applyTemplate": "Appliquer un modèle…",
-    "templateGroup": "Modèle",
-    "desktopRequired": "L'export PDF et l'impression de l'offre nécessitent l'application de bureau.",
-    "pdfFailed": "Impossible de créer le PDF de l'offre"
   }
 }

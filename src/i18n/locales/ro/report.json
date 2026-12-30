@@ -9,7 +9,6 @@
     "bouw2": "Deviz Bouw 2",
     "directie": "Deviz pentru beneficiar",
     "directieTitle": "Deviz estimativ pentru beneficiar (lucrări de construcții)",
-    "offerte": "Ofertă",
     "afmetingenstaat": "Antemăsurătoare",
     "standvanhetwerk": "Stadiul lucrărilor",
     "termijnstaat": "Situație de plată",
@@ -204,19 +203,6 @@
     "phone": "tel.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "offerte": {
-    "title": "Ofertă {{number}}",
-    "heading": "Ofertă {{number}} — {{date}}",
-    "paymentTerms": "Condiții de plată",
-    "guarantees": "Garanții",
-    "conditions": "Condiții",
-    "validity": "Această ofertă este valabilă {{days}} zile.",
-    "approval": "De acord:",
-    "images": "[{{count}} img.]",
-    "totalOffer": "Putem executa aceste lucrări pentru: {{amount}}",
-    "inclVatNote": "Această sumă include {{taxName, tax:TVA}} ({{rate}}).",
-    "inclVatNoteMixed": "Această sumă include {{taxName, tax:TVA}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Deviz cu antemăsurătoare",

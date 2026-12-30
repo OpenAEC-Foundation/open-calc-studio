@@ -6,7 +6,6 @@ import { setCountryDetector } from '@/services/project/newEstimateCountry';
 import { cssPageSize, defaultPageSize } from '@/services/print/paperSizes';
 import { generatePrintHtml } from '@/services/print/printService';
 import { createDefaultSchedule } from '@/data/defaultBudget';
-import { buildOfferteRequest } from '@/services/offerte/offerteRequest';
 import { executeDesktopCommand } from '@/services/mcp/desktopCommand';
 import { createDefaultItems } from '@/data/defaultBudget';
 import { taxDefaultsOf } from '@/data/country-defaults';
@@ -30,7 +29,6 @@ describe('paper preferences and all browser report layouts (#176)', () => {
     await saveSettings(state().settings); const settings = await loadSettings();
     useAppStore.setState({ pageSize: 'A4' }); state().setSettings(settings);
     expect(state().pageSize).toBe('Tabloid');
-    expect(buildOfferteRequest().pageSize).toBe('Tabloid');
   });
   it('rejects invalid paper without mutating state', () => {
     expect(() => state().setPageSize('B5' as never)).toThrow(); expect(state().pageSize).toBe(initial.pageSize);

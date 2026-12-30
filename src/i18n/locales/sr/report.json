@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 Предрачун",
     "directie": "Предрачун за наручиоца",
     "directieTitle": "Предрачун за наручиоца (грађевински радови)",
-    "offerte": "Понуда",
     "afmetingenstaat": "Предмер",
     "standvanhetwerk": "Стање радова",
     "termijnstaat": "Привремена ситуација",
@@ -204,19 +203,6 @@
     "phone": "тел.",
     "email": "е-пошта",
     "fax": "факс"
-  },
-  "offerte": {
-    "title": "Понуда {{number}}",
-    "heading": "Понуда {{number}} — {{date}}",
-    "paymentTerms": "Услови плаћања",
-    "guarantees": "Гаранције",
-    "conditions": "Услови",
-    "validity": "Ова понуда важи {{days}} дана.",
-    "approval": "Сагласан:",
-    "images": "[{{count}} сл.]",
-    "totalOffer": "Ове радове можемо да изведемо за: {{amount}}",
-    "inclVatNote": "Овај износ укључује {{taxName, tax:ПДВ}} ({{rate}}).",
-    "inclVatNoteMixed": "Овај износ укључује {{taxName, tax:ПДВ}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Предмер и предрачун",

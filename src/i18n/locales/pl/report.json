@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 Kosztorys",
     "directie": "Kosztorys inwestorski",
     "directieTitle": "Kosztorys inwestorski (roboty budowlane)",
-    "offerte": "Oferta",
     "afmetingenstaat": "Przedmiar",
     "standvanhetwerk": "Stan zaawansowania robót",
     "termijnstaat": "Świadectwo płatności",
@@ -204,19 +203,6 @@
     "phone": "tel.",
     "email": "e-mail",
     "fax": "faks"
-  },
-  "offerte": {
-    "title": "Oferta {{number}}",
-    "heading": "Oferta {{number}} — {{date}}",
-    "paymentTerms": "Warunki płatności",
-    "guarantees": "Gwarancje",
-    "conditions": "Warunki",
-    "validity": "Niniejsza oferta jest ważna przez {{days}} dni.",
-    "approval": "Akceptacja:",
-    "images": "[{{count}} obr.]",
-    "totalOffer": "Możemy wykonać te prace za: {{amount}}",
-    "inclVatNote": "Kwota ta zawiera {{taxName, tax:VAT}} ({{rate}}).",
-    "inclVatNoteMixed": "Kwota ta zawiera {{taxName, tax:VAT}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Kosztorys z przedmiarem",

@@ -85,7 +85,7 @@ describe('file', () => {
     expect(store().documents[0].isModified).toBe(false);
   });
 
-  it('writes the project details of the quotation and the date of the estimate along', async () => {
+  it('writes the project details and the date of the estimate along', async () => {
     store().setProjectInfo({ architect: 'Studio' });
     await run('file.export', { path: '/tmp/a.ifcCalc', format: 'native' });
     const project = JSON.parse(new TextDecoder().decode(disk.get('/tmp/a.ifcCalc') as Uint8Array));

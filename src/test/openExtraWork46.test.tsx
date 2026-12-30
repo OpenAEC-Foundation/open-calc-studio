@@ -17,7 +17,6 @@ import { ifcxToProject } from '@/services/ifcx/readProject';
 import { projectToIfcx } from '@/services/ifcx/writeProject';
 import { makeCostItem } from '@/services/importers/core';
 import { handleApiExport } from '@/services/mcp/apiExports';
-import { buildOfferteRequest } from '@/services/offerte/offerteRequest';
 import { generatePrintHtml } from '@/services/print/printService';
 import type { ProjectDocument } from '@/services/report/projectDocuments';
 import { useAppStore } from '@/state/appStore';
@@ -60,7 +59,7 @@ describe('extra work that is not agreed stays off the documents for the client (
     return (invoke.mock.calls.find(call => /^generate_/.test(String(call[0])))![1] as { request: { items: CostItem[]; contractChanges?: { after: number } | null; projectDocument?: ProjectDocument | null } }).request;
   };
 
-  it('not on the prints, not in the PDF request, not in the quotation', async () => {
+  it('not on the prints, not in the PDF request', async () => {
     withOrder(open);
     for (const view of ['hoofdaanneming', 'bouw1', 'standvanhetwerk', 'termijnstaat'] as const) {
       const text = plain(await generatePrintHtml(s().schedule, s().items, view));
@@ -74,7 +73,6 @@ describe('extra work that is not agreed stays off the documents for the client (
       expect(estimateTotals(request.items).excl, view).toBeCloseTo(5000);
       expect(request.contractChanges ?? null, view).toBeNull();
     }
-    expect(buildOfferteRequest(s()).items.map(item => item.id)).toEqual(['h1', 'a']);
   });
 
   it('once agreed it comes after the contract sum, by name', async () => {
