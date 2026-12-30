@@ -30,6 +30,8 @@ describe('cell values from the MCP server', () => {
     await expect(decimalSignFor({}, { A1: '1.2.2026' }, unknown)).rejects.toThrow('text');
     expect(await decimalSignFor({}, { A1: '1,250' }, unknown, '.')).toBe('.');
     await expect(decimalSignFor({}, { A1: '1,250' }, async () => ',', '.')).rejects.toThrow('The app uses ","');
+    // Open in an app that does not tell: the app would still read the text in its own way.
+    await expect(decimalSignFor({}, { A1: '1,250' }, async () => 'unknown', '.')).rejects.toThrow('does not say how it reads numbers');
   });
 
   it('does not ask for values that mean the same in both notations', async () => {
