@@ -207,5 +207,8 @@ stand van `main` op die datum.
 
 ## Wensen en open taken (geen bug)
 
-262. **De tabel kan geen tekst uit Excel of Sheets plakken.** Ctrl+V plakt alleen regels die binnen de app zijn
-     gekopieerd. — S
+262. **De tabel kan geen tekst uit Excel of Sheets plakken.** Ctrl+V plakt regels en, sinds #278, een blok cellen,
+     maar alleen als dat binnen de app is gekopieerd (`pasteCells` en `isCopiedBlock` in `gridCellActions.ts`); het
+     klembord van de computer leest het grid niet. In een rekenblad en in de meetregels kan het wel. Eerst te
+     kiezen: maakt een blok dat langer is dan de tabel nieuwe regels aan, gaat een eenheid of soort als tekst mee,
+     en wat geldt als er ook nog regels in de app gekopieerd staan. — B
