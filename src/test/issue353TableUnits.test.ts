@@ -70,6 +70,39 @@ describe('units of an Excel/CSV table (#353)', () => {
     expect(warnings.join()).toContain('TVA 20 %');
   });
 
+  const table = ['N°;Désignation;U;Quantité;Prix unitaire;Montant', '1;Lot 1;;;;', '1.1;Module;u;10;100;1000'];
+
+  it('leaves out a tax row whose rate stands in a column of its own (#356)', () => {
+    for (const tax of [';TVA;20%;;;200', ';TVA;;;20%;200', ';TVA;;20 %;;200', ';TVA;;;0,2;200', ';TVA :;%;20;;200', ';Montant TVA;20 %;;;200',
+      ';TVA\u00a0à\u00a05,5 %;%;;;55', ';T.V.A.;20%;;;200', ';VAT;20%;;;200', ';VAT;;;0.2;200', ';USt. 19%;;1;190;190']) {
+      const { items, warnings } = load(...table, tax);
+      expect(items.map((i) => i.description), tax).toEqual(['Lot 1', 'Module']);
+      expect(warnings.join(), tax).toContain(tax.split(';')[1]);
+    }
+  });
+
+  it('knows the usual ways to write a tax row', () => {
+    for (const label of ['TVA à taux réduit', 'TVA au taux réduit', 'TVA taux intermédiaire', 'TVA (taux normal)', 'TVA 20 % (taux normal)', 'TVA - 20 %', 'Dont TVA', 'Montant de TVA', '20 % TVA',
+      'B.T.W.', 'B.T.W. 21%', 'BTW bedrag', 'BTW hoog tarief', 'BTW laag tarief 9%', '21% BTW', 'Totaal btw', 'I.V.A.', 'IVA general', 'IVA reducido 10%', 'Importe IVA',
+      'zzgl. 19% MwSt.', 'Mehrwertsteuer', 'Umsatzsteuer 19%', 'VAT @ 20%', 'Plus VAT']) {
+      expect(load(...table, `;${label};20%;;;200`).items, label).toHaveLength(2);
+    }
+  });
+
+  it('keeps work that looks like a tax row', () => {
+    for (const work of ['Vat;st;3;45;135', 'Vat 200;st;2;60;120', 'vat 60;st;2;60;120', 'Vat (200);st;2;60;120', 'Vat 200 l;st;2;60;120', 'Vat;;3;45;135', 'Vat;;;45;45', 'Vaten;st;2;60;120', 'UST 5000;st;1;900;900',
+      'UST;st;1;900;900', 'TVA 100;u;2;50;100', 'TVA 20 mm buis;m;2;5;10', 'TVA sur location de grue;ens;1;200;200', 'Btw-advies;uur;2;90;180', '20 %;u;1;10;10', 'Montant;u;1;10;10']) {
+      expect(load(...table, `;${work}`).items.at(-1)?.description, work).toBe(work.split(';')[0]);
+    }
+    expect(load(...table, '4.1;TVA;ens;1;200;200').items).toHaveLength(3);
+  });
+
+  it('knows a total or tax row by its label in the first column', () => {
+    const { items, warnings } = load(...table, 'TOTAL HT;;;;;1000', 'TVA 20 %;;;;;200', 'TVA;;20%;;;200');
+    expect(items).toHaveLength(2);
+    expect(warnings.join()).toContain('TOTAL HT, TVA 20 %, TVA');
+  });
+
   it('keeps a row with a unit but no quantity as an item (BPU)', () => {
     const { items } = load('N°;Désignation;U;Prix unitaire', '1;Câbles;;', '1.1;Câble 6 mm²;ml;', '1.2;Coffret;u;');
     expect(items.map((i) => [i.rowType, i.unit])).toEqual([['chapter', 'st'], ['begrotingspost', 'm'], ['begrotingspost', 'st']]);

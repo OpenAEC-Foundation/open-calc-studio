@@ -247,7 +247,52 @@ function isMeasurementTable(headers: string[]): boolean {
 
 /** The words of a row that only adds up other rows. "Totaalstation huren" and "Total cleaning" are work, so the whole text counts. */
 const TOTAL_ROW = /^(montant )?(sous-?\s?total|subtotal|subtotaal|zwischensumme|subtotale)\b|^(montant )?(total|totaal|totale|gesamtsumme|summe)( (general|generaal|generale|lot|chapitre|hoofdstuk|capitulo|h\.?\s?t\.?|t\.?t\.?c\.?|hors|toutes|excl|incl|exkl|inkl|zonder|met|netto|brutto|ex)\b.*)?[\s:.]*$|^(montant )?(tva|t\.v\.a\.|btw|iva|mwst|ust|vat)( .*)?\d[\d.,]*\s*%.*$|^(tva|btw|iva|mwst|vat)[\s:]*$/;
-const isTotalRow = (description: string): boolean => TOTAL_ROW.test(description.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, ''));
+const plainText = (description: string): string => description.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/\s+/g, ' ').trim();
+const isTotalRow = (description: string): boolean => TOTAL_ROW.test(plainText(description));
+
+const TAX_WORDS = new Set(['tva', 'btw', 'iva', 'mwst', 'mehrwertsteuer', 'umsatzsteuer']);
+/** Also ordinary words: "vat" is a barrel in Dutch, UST an underground tank. They need a percentage somewhere on the row. */
+const AMBIGUOUS_TAX_WORDS = new Set(['vat', 'ust']);
+/** What stands around the tax in a row that is nothing but the tax. */
+const TAX_FILLERS = new Set(('montant de la du dont total totaal totale importe bedrag betrag amount plus zzgl zuzuglich a au al at taux tarief tipo rate '
+  + 'normal normale reduit reduite intermediaire hoog hoge laag lage general reducido standard reduced').split(' '));
+/** No country has a higher VAT rate; "TVA 100" and "Vat 200" are something else. */
+const HIGHEST_TAX_RATE = 30;
+
+/**
+ * A row that is nothing but the tax: "TVA", "Montant TVA à 5,5 %", "21% BTW", "zzgl. 19% MwSt.". It is left out even when
+ * its rate stands in the unit, quantity or price column (#356). One other word ("TVA sur location") makes it work again.
+ */
+function isTaxRow(description: string, rateCells: string[]): boolean {
+  const text = plainText(description).replace(/\b([a-z])\.(?=[a-z]\b)/g, '$1');
+  let tax = false;
+  let ambiguous = false;
+  for (const word of text.split(/[\s%:;()[\]@/–-]+|[.,](?!\d)/)) {
+    if (!word || TAX_FILLERS.has(word)) continue;
+    if (TAX_WORDS.has(word)) tax = true;
+    else if (AMBIGUOUS_TAX_WORDS.has(word)) ambiguous = true;
+    else if (!/^\d{1,2}([.,]\d{1,3})?$/.test(word) || Number(word.replace(',', '.')) > HIGHEST_TAX_RATE) return false;
+  }
+  if (tax || !ambiguous) return tax;
+  // Excel stores a cell shown as 20% as 0.2.
+  const [unit, quantity, price] = rateCells;
+  return [description, ...rateCells].some((text) => text.includes('%')) || (!unit && [quantity, price].filter(Boolean).every((raw) => /^0[.,]\d+$/.test(raw)) && !!(quantity || price));
+}
+
+/** Rows that only add up other rows, or only hold the tax. The label can stand in the first column when that cell is merged. */
+function summaryRowTest(mapping: ColumnMapping): (row: string[]) => boolean {
+  const cell = (row: string[], field: TargetField) => (row[mapping.indexOf(field)] ?? '').trim();
+  const codeField: TargetField = mapping.includes('code') ? 'code' : 'nr';
+  return (row) => {
+    const code = cell(row, codeField);
+    const description = cell(row, 'description');
+    if (code && description) return false;
+    const label = description || code;
+    const rateCells = [cell(row, 'unit'), cell(row, 'quantity'), cell(row, 'unitPrice')];
+    const onlyTotal = [...rateCells, cell(row, 'materialPrice'), cell(row, 'laborPrice'), cell(row, 'equipmentPrice')].every((value) => !value);
+    return (onlyTotal && isTotalRow(label)) || isTaxRow(label, rateCells);
+  };
+}
 
 /** Raad per bronkolom een doelveld op basis van de kop. Elk veld max. één keer, behalve de notitie. */
 export function autoDetectMapping(headers: string[]): ColumnMapping {
@@ -309,12 +354,13 @@ function usedColumnsTest(mapping: ColumnMapping): (row: string[], col: number) =
   };
 }
 
-/** Een rij wordt geïmporteerd als hij niet leeg is en een omschrijving of code heeft. */
+/** Een rij wordt geïmporteerd als hij niet leeg is, een omschrijving of code heeft en geen totaal- of btw-regel is. */
 function importedRowTest(mapping: ColumnMapping): (row: string[] | undefined) => boolean {
   const filled = (row: string[], idx: number) => idx >= 0 && (row[idx] ?? '').trim() !== '';
   const cDesc = mapping.indexOf('description');
   const cCode = mapping.indexOf('code');
-  return (row) => !!row && (filled(row, cDesc) || filled(row, cCode));
+  const isSummaryRow = summaryRowTest(mapping);
+  return (row) => !!row && (filled(row, cDesc) || filled(row, cCode)) && !isSummaryRow(row);
 }
 
 export interface TabularCellSummary {
@@ -473,6 +519,7 @@ export function buildFromMapping(data: TabularData, mapping: ColumnMapping, opti
     }
   }
   const totalRows: string[] = [];
+  const isSummaryRow = summaryRowTest(mapping);
 
   for (const [rowIndex, row] of data.rows.entries()) {
     if (row.every((c) => !c || !c.trim())) continue;
@@ -486,6 +533,8 @@ export function buildFromMapping(data: TabularData, mapping: ColumnMapping, opti
     // "17.01.01" staan én bouwen ze de hoofdstukboom op (#95).
     const code = cCode >= 0 ? cell(row, cCode) : cell(row, cNr);
     if (!description && !code) continue;
+    // "Sous-total", "TOTAL HT" and "TVA 20 %" add up what is already in the rows above.
+    if (isSummaryRow(row)) { totalRows.push(description || code); continue; }
     const rowIssues = issuesByRow.get(rowIndex) ?? [];
     reportedIssues.push(...rowIssues);
 
@@ -497,8 +546,6 @@ export function buildFromMapping(data: TabularData, mapping: ColumnMapping, opti
     const totRaw = cell(row, cTot);
 
     const hasQty = qtyRaw !== '';
-    // "Sous-total", "TOTAL HT" and "TVA 20 %" add up what is already in the rows above.
-    if (!code && !hasQty && !upRaw && !matRaw && !labRaw && !eqRaw && !cell(row, cUnit) && isTotalRow(description)) { totalRows.push(description); continue; }
     const hasMoney = [matRaw, labRaw, eqRaw, upRaw, totRaw].some((v) => v !== '');
 
     // Een regel met een kapotte getalcel blijft een post (met lege waarde),
