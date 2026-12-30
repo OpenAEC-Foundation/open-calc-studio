@@ -92,7 +92,7 @@ describe('units of an Excel/CSV table (#353)', () => {
   it('keeps work that looks like a tax row', () => {
     for (const work of ['Vat;st;3;45;135', 'Vat 200;st;2;60;120', 'vat 60;st;2;60;120', 'Vat (200);st;2;60;120', 'Vat 200 l;st;2;60;120', 'Vat;;3;45;135', 'Vat;;;45;45', 'Vaten;st;2;60;120', 'UST 5000;st;1;900;900',
       'UST;st;1;900;900', 'TVA 100;u;2;50;100', 'TVA 20 mm buis;m;2;5;10', 'TVA sur location de grue;ens;1;200;200', 'Btw-advies;uur;2;90;180', '20 %;u;1;10;10', 'Montant;u;1;10;10']) {
-      expect(load(...table, `;${work}`).items.at(-1)?.description, work).toBe(work.split(';')[0]);
+      expect(load(...table, `;${work}`).items.slice(-1)[0]?.description, work).toBe(work.split(';')[0]);
     }
     expect(load(...table, '4.1;TVA;ens;1;200;200').items).toHaveLength(3);
   });
