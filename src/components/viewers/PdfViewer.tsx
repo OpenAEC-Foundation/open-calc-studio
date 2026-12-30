@@ -6,8 +6,9 @@ import type { PDFDocumentProxy } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { useAppStore } from '@/state/appStore';
 import type { PdfDraft, PdfMeasurementType, PdfPageRotation, PdfPoint, PdfSource, PdfWorkspace, SavedPdfMeasurement } from '@/types/pdfWorkspace';
-import { calibratePage, createPdfSource, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, nextMeasurementNumber, replaceOpenPdfMeasurements } from '@/services/pdf/pdfWorkspace';
+import { calibratePage, createPdfSource, emptiedPdfTotals, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, nextMeasurementNumber, replaceOpenPdfMeasurements } from '@/services/pdf/pdfWorkspace';
 import { storePdfMeasurement } from '@/services/pdf/storeMeasurement';
+import { syncLinkedQuantities } from '@/services/quantity/syncLinkedQuantities';
 import { pdfLinkUnit } from '@/services/quantity/quantityOrigin';
 import { formatUnit } from '@/i18n/formatUnit';
 import { getNumberLocale } from '@/utils/formatting';
@@ -181,7 +182,11 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
   function changeWorkspace(change: (w: PdfWorkspace) => PdfWorkspace) {
     const state = useAppStore.getState();
     if (readOnly || state.activeDocumentId !== documentId) return;
-    state.setSchedule({ pdfWorkspace: change(state.schedule.pdfWorkspace ?? emptyPdfWorkspace()) });
+    const before = state.schedule.pdfWorkspace, after = change(before ?? emptyPdfWorkspace());
+    state.setSchedule({ pdfWorkspace: after });
+    // Importing measurements replaces the earlier ones, so a total can lose its last one.
+    const emptied = emptiedPdfTotals(before, after);
+    if (emptied.size) syncLinkedQuantities(emptied);
     state.updateDocument(documentId, { isModified: true });
   }
   function changeSource(change: (s: PdfSource) => PdfSource) {

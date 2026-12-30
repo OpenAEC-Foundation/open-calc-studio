@@ -54,7 +54,7 @@ Open **DXF-tekeningen** onder **Tekeningen & gegevens**. Alles werkt zoals bij e
 2. Zoek de regel op code of omschrijving en selecteer hem.
 3. Klik op **Koppelen**.
 
-Hoeveelheid en eenheid van die regel worden de gemeten waarde en volgen voortaan de meting. De regel krijgt een koppelteken bij de hoeveelheid; klik erop om te zien waar de hoeveelheid vandaan komt (zie [Waar komt een hoeveelheid vandaan](help:quantity-origin)). Verwijder je een meting, dan houdt een gekoppelde regel de laatst bekende hoeveelheid.
+Hoeveelheid en eenheid van die regel worden de gemeten waarde en volgen voortaan de meting. De regel krijgt een koppelteken bij de hoeveelheid; klik erop om te zien waar de hoeveelheid vandaan komt (zie [Waar komt een hoeveelheid vandaan](help:quantity-origin)). Verwijder je een meting, dan houdt een gekoppelde regel de laatst bekende hoeveelheid. Een regel met het totaal van alle metingen gaat naar 0 als je de laatste meting verwijdert.
 
 > Met **Importeer Open PDF-metingen** haal je metingen binnen die in het aparte programma Open PDF Studio zijn gemaakt, als je dat gebruikt.
 

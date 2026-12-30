@@ -1486,7 +1486,7 @@ Open **DXF drawings** under **Drawings & data**. Everything works as on a PDF: *
 2. Search for the row by code or description and select it.
 3. Click **Link**.
 
-The quantity and unit of that row become the measured value and follow the measurement from then on. The row shows a link symbol in its quantity; click it to see where the quantity comes from (see [Where a quantity comes from](#where-a-quantity-comes-from)). If you remove a measurement, a linked row keeps its last known quantity.
+The quantity and unit of that row become the measured value and follow the measurement from then on. The row shows a link symbol in its quantity; click it to see where the quantity comes from (see [Where a quantity comes from](#where-a-quantity-comes-from)). If you remove a measurement, a linked row keeps its last known quantity. A row with the total of all measurements goes to 0 when you remove the last one.
 
 > **Import Open PDF measurements** reads measurements made in the separate program Open PDF Studio, if you use it.
 

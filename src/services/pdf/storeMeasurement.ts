@@ -1,6 +1,7 @@
 import { useAppStore } from '@/state/appStore';
 import type { SavedPdfMeasurement } from '@/types/pdfWorkspace';
-import { createPdfQuantityResolver, swapPdfMeasurement } from './pdfWorkspace';
+import { syncLinkedQuantities } from '@/services/quantity/syncLinkedQuantities';
+import { createPdfQuantityResolver, emptiedPdfTotals, swapPdfMeasurement } from './pdfWorkspace';
 
 /**
  * Add, change or remove (null) one measurement on a drawing of the active estimate, for the viewer
@@ -17,5 +18,7 @@ export function storePdfMeasurement(sourceId: string, id: string, measurement: S
     const value = item.quantityLink?.source === 'pdf' ? pdf.resolve(item.quantityLink) : null;
     return value === null || value === item.quantity ? [] : [{ id: item.id, field: 'quantity', value }];
   }));
+  const emptied = emptiedPdfTotals(state.schedule.pdfWorkspace, swapped.workspace);
+  if (emptied.size) syncLinkedQuantities(emptied);
   state.updateDocument(state.activeDocumentId, { isModified: true });
 }

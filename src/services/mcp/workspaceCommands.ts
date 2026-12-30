@@ -1,7 +1,8 @@
 import { withoutQuantityPerParent } from '@/services/calculation/perUnitQuantity';
 import { useAppStore } from '@/state/appStore';
 import { createDxfSource } from '@/services/pdf/dxfSource';
-import { createPdfQuantityResolver, createPdfSource, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, calibratePage, replaceOpenPdfMeasurements } from '@/services/pdf/pdfWorkspace';
+import { syncLinkedQuantities } from '@/services/quantity/syncLinkedQuantities';
+import { createPdfQuantityResolver, emptiedPdfTotals, createPdfSource, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, calibratePage, replaceOpenPdfMeasurements } from '@/services/pdf/pdfWorkspace';
 import { storePdfMeasurement } from '@/services/pdf/storeMeasurement';
 import { uiText } from '@/i18n/uiText';
 import type { PdfPoint, SavedPdfMeasurement } from '@/types/pdfWorkspace';
@@ -21,6 +22,7 @@ export async function pdfCommand(action:string,p:Record<string,unknown>) {
       const value=pdf.resolve(link);
       return value===null?item:{...item,quantity:value};});
     useAppStore.setState({items:recalculateItems(items,effectiveTarieven(current.schedule),current.schedule.priceRounding, current.schedule.measurementDecimals)});
+    const emptied=emptiedPdfTotals(current.schedule.pdfWorkspace,w);if(emptied.size)syncLinkedQuantities(emptied);
     current.updateDocument(docId,{isModified:true});};
   if(action==='list')return w.sources.map(({dataBase64,...source})=>source);
   if(action==='add') {
