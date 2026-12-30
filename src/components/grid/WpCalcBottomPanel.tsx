@@ -494,6 +494,7 @@ function StaartFullScreen() {
   const deleteItem = useAppStore((s) => s.deleteItem);
   /** A markup just added: its name gets the cursor, ready to be typed over. */
   const [newId, setNewId] = useState<string | null>(null);
+  const [focusFirstPct, setFocusFirstPct] = useState(false);
   /** The markup being dragged, and where it would land. */
   const [dragId, setDragId] = useState<string | null>(null);
   /** The handle being held: a drag starts once the pointer has moved a little. */
@@ -667,7 +668,16 @@ function StaartFullScreen() {
   const handleAddCostPrice = () => {
     pushHistory(items, t('wpcalc.costPrice'));
     addCostPrice();
+    setFocusFirstPct(true);
   };
+  // The button is gone after the click: on to the first of the new percentages.
+  useEffect(() => {
+    if (!focusFirstPct) return;
+    const input = tableRef.current?.querySelector<HTMLInputElement>('.hm-input-pct');
+    input?.focus();
+    input?.select();
+    setFocusFirstPct(false);
+  }, [focusFirstPct, rows]);
   useEffect(() => {
     if (!newId) return;
     const input = tableRef.current?.querySelector<HTMLInputElement>(`[data-markup-name="${newId}"]`);

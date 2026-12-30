@@ -39,7 +39,7 @@ export function importedTail(country: string | null, language?: string): CostIte
  */
 export function costPriceRowsToAdd(items: CostItem[], country: string | null, language?: string): CostItem[] {
   const { markups } = markupBlocks(items);
-  if (markups.length === 0 || markups.some(item => isOverheadRow(item) || item.rowType === 'staart_ukk' || item.rowType === 'staart_ak')) return [];
+  if (markups.length === 0 || markups.some(item => isOverheadRow(item) || item.rowType === 'staart_ak')) return [];
   return importedTail(country, language).filter(isOverheadRow);
 }
 

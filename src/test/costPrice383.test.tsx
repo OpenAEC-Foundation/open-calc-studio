@@ -51,6 +51,7 @@ describe('a cost price for an estimate without one (#383)', () => {
     expect(blocks.markups.slice(4).map(i => i.description)).toEqual(['My overheads:', 'Guarantee:']);
     expect(excl()).toBe(before);
     expect(button()).toBeNull();
+    expect((document.activeElement as HTMLInputElement).dataset.markup).toBe('staart_ak_oa');
     const add = [...node.querySelectorAll('.hm-add-button')].map(b => b.textContent);
     expect(add).toEqual(['+ Markup on direct costs', '+ Markup on cost price']);
 
@@ -67,6 +68,17 @@ describe('a cost price for an estimate without one (#383)', () => {
     await act(async () => store().updateItem(overhead.id, 'staartPercentage', 5));
     // 1000 + 5 % = 1050, + 10 % = 1155.
     expect(excl()).toBeCloseTo(1155);
+  });
+
+  it('can come back when all its overheads were removed and an own markup stayed', async () => {
+    await show(own(), 'NL');
+    await act(async () => button()!.click());
+    await act(async () => { store().addMarkup('Site costs:', true); });
+    for (const row of markupBlocks(store().items).markups.slice(0, 4)) await act(async () => store().deleteItem(row.id));
+    const before = excl();
+    await act(async () => button()!.click());
+    expect(markupBlocks(store().items).costPriceRows).toBe(5);
+    expect(excl()).toBe(before);
   });
 
   it('is not offered when there is a cost price, no markup, or in Spain', async () => {
