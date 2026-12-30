@@ -14,40 +14,38 @@ workflow; both work on the same project.
 
 ## Screenshots
 
-Estimate editor with the public single-family-house example (screenshots from 2026.45.0):
+**Estimate:** chapters, items and lines in one grid, with quantities measured per line.
 
-[![Open Calc Studio 2026.45.0 estimate editor with workspace navigation, cost lines and live project total](docs/screenshots/2026.45.0/estimate.jpg)](docs/screenshots/2026.45.0/estimate.jpg)
+[![Estimate grid of Open Calc Studio 2026.53.0 with chapters, items, measurement lines and labour and material columns](docs/screenshots/2026.53.0/estimate.jpg)](docs/screenshots/2026.53.0/estimate.jpg)
+
+**Execution:** enter how much of each item is done and see this term, the total and what is still to do.
+
+[![Execution view with the estimate, the share done in this term, the total complete and the amount still to do per item](docs/screenshots/2026.53.0/execution.jpg)](docs/screenshots/2026.53.0/execution.jpg)
 
 <details>
-<summary>More screenshots: guided estimate, review center and Prompt &amp; Estimate</summary>
+<summary>More screenshots: hours &amp; markups and guided estimate</summary>
+
+### Hours & markups
+
+Labour hours per group, direct costs by type and the markups up to the contract sum.
+
+[![Hours and markups with labour hours per group, direct costs by type and the list of markups](docs/screenshots/2026.53.0/hours-markups.jpg)](docs/screenshots/2026.53.0/hours-markups.jpg)
 
 ### Guided estimate
 
 Choose **Guided estimate** in the sidebar to work through project details,
 quantities, costs, surcharges/VAT and review. Return with **Open full editor**.
 
-[![Guided estimate with five steps and the quantities workspace](docs/screenshots/2026.45.0/guided-estimate.jpg)](docs/screenshots/2026.45.0/guided-estimate.jpg)
-
-### Review center
-
-Choose **Review center** to inspect price, quantity-source and unit checks.
-The same workspace opens catalogue-price updates and source-revision comparisons.
-
-[![Review center with price, source and unit filters and revision and price-update actions](docs/screenshots/2026.45.0/review-center.jpg)](docs/screenshots/2026.45.0/review-center.jpg)
-
-### Prompt & Estimate
-
-Off by default: switch it on under **File › Extensions**. **Prompt & Estimate** then
-keeps the estimating assistant beside the grid.
-Review a financial proposal before applying it. Free questions need an AI model of
-your own, set in the desktop app under **Preferences › AI model**. The screenshot shows the interface without sending a prompt.
-
-[![Prompt and Estimate workspace with assistant examples beside the open estimate](docs/screenshots/2026.45.0/prompt-estimate.jpg)](docs/screenshots/2026.45.0/prompt-estimate.jpg)
+[![Guided estimate with five steps, opened on the project details](docs/screenshots/2026.53.0/guided-estimate.jpg)](docs/screenshots/2026.53.0/guided-estimate.jpg)
 
 </details>
 
-Captured from the live web app on **5 November 2026**, version **2026.45.0**,
-using public sample data. [Screenshot sources](docs/screenshots/2026.45.0/README.md).
+**Review center** checks prices, quantity sources and units, and opens price updates
+and source-revision comparisons. **Prompt & Estimate**, the estimating assistant beside
+the grid, is off by default: switch it on under **File › Extensions**. Free questions need
+an AI model of your own, set in the desktop app under **Preferences › AI model**.
+
+Screenshots of version **2026.53.0** with public sample data. [Screenshot sources](docs/screenshots/2026.53.0/README.md).
 
 ## Start with a sample
 
