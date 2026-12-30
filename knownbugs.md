@@ -169,12 +169,6 @@ stand van `main` op die datum.
      de knop "+" per rij staat als knop direct in de rij, en de meetregels onder een post en de totaalregel
      vallen buiten de rijstructuur. Afgeleid uit de code; voorlezen is niet in de app getest. — S
 
-200. **Het kolomkopmenu en het rijkleurmenu van een rekenblad zijn niet met het toetsenbord te openen.** De
-     menu's zelf werken nu met pijltjes en Escape, en het contextmenu van het grid opent met Shift+F10 of de
-     menutoets op de actieve rij. Maar een kolomkop (`GridHeader.tsx`) en de rijkop van een rekenblad
-     (`SubSheetEditor.tsx`) krijgen geen focus, dus hun menu vraagt nog een muis; het rijkleurmenu sluit ook
-     nog bij mouseleave (`SubSheetRowContextMenu.tsx`). Afgeleid uit de code, niet in de app getest. — S
-
 208. **Getalvelden op de telefoon: `1,250` bij punt-notatie (en `1.250` bij komma-notatie) wordt stil gelezen
      als 1250.** `MobileWorkspace.tsx`, `numberInput.ts` (`parseKeypadNumber`). Het andere scheidingsteken telt
      nu als decimaalteken waar het geen duizendtalscheiding kan zijn (`1,5`, `0,250`), en iOS krijgt het

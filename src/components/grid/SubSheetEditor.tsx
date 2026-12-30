@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { sheetRemovalStep } from '@/state/slices/spreadsheetHistorySlice';
 import { SubSheetRowContextMenu } from './SubSheetRowContextMenu';
+import { focusHeader, headerHasFocus, releaseHeader } from './headerFocus';
 import { SubSheetBorderPicker } from './SubSheetBorderPicker';
 import { colIndexFromLabel, shiftFormulaRefs } from '@/services/spreadsheet/formulaRefs';
 import type { CellAlign, CellBorder, CellFormat, SubSheetCell } from '@/types/costModel';
@@ -476,6 +477,23 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
     else if (c.right > right) wrap.scrollLeft += c.right - right;
   }, [activeCell, selectionEnd]);
 
+  const rowHeaderAt = (row: number) => wrapperRef.current?.querySelector<HTMLElement>(`[data-row-header="${row}"]`);
+  const openRowMenu = (el: HTMLElement, row: number, x: number, y: number) => {
+    const box = headerHasFocus(el) ? el.getBoundingClientRect() : null;
+    setRowMenu({ row: row - 1, ...(box ? toHostCoords(box.left, box.bottom) : toHostCoords(x, y)) });
+  };
+  const handleRowHeaderKeyDown = (e: React.KeyboardEvent<HTMLElement>, row: number) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'F1') return;
+    // De toetsen zijn voor de rijkop, niet voor de cel ernaast.
+    e.stopPropagation();
+    const go = (next: number) => { e.preventDefault(); moveTo(0, next); focusHeader(rowHeaderAt(clampRow(next))); };
+    if (e.shiftKey && e.key === 'F10') { e.preventDefault(); openRowMenu(e.currentTarget, row, 0, 0); }
+    else if (e.key === 'ArrowUp') go(row - 1);
+    else if (e.key === 'ArrowDown') go(row + 1);
+    else if (e.key === 'ArrowRight' || e.key === 'Escape') { e.preventDefault(); containerRef.current?.focus(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectRange(`A${row}`, `${lastCol}${row}`); }
+  };
+
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
     if (!activeCell) return;
     const mod = e.ctrlKey || e.metaKey;
@@ -521,6 +539,10 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
       if (e.shiftKey) setSelectionEnd(`${colLabel(clampCol(end.colIdx + dCol))}${clampRow(end.row + dRow)}`);
       else moveTo(colIdx + dCol, row + dRow);
     };
+
+    // Pijl links in de eerste kolom gaat naar de rijkop, met daar het menu van de rij (knownbug 200).
+    if (e.key === 'ArrowLeft' && !e.shiftKey && !mod && !e.altKey && !selectionEnd && colIdx === 0
+      && focusHeader(rowHeaderAt(row))) { e.preventDefault(); return; }
 
     switch (e.key) {
       case 'ArrowUp': step(0, -1); break;
@@ -707,6 +729,7 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
               return (
                 <tr key={rowNum} style={rowBg ? { background: rowBg } : undefined}>
                   <td
+                    data-row-header={rowNum}
                     className={`subsheet-row-header${rowInSelection ? ' in-selection' : ''}`}
                     style={rowBg && !rowInSelection ? { background: rowBg } : undefined}
                     onMouseDown={(e) => {
@@ -715,8 +738,10 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
                     onContextMenu={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
-                      setRowMenu({ row: rowIdx, ...toHostCoords(e.clientX, e.clientY) });
+                      openRowMenu(e.currentTarget, rowNum, e.clientX, e.clientY);
                     }}
+                    onKeyDown={(e) => handleRowHeaderKeyDown(e, rowNum)}
+                    onBlur={(e) => { if (!rowMenu) releaseHeader(e.currentTarget); }}
                   >{rowNum}</td>
                   {columnIndexes.map((colIdx) => {
                     const cellRef = `${colLabel(colIdx)}${rowNum}`;

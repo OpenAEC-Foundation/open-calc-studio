@@ -1433,3 +1433,7 @@ th.split-col-unit { text-align: center; }
 .grid-tarief-option.is-current { font-weight: 700; }
 .grid-tarief-rate { color: #555; }
 .grid-tarief-none { color: #555; }
+
+/* Reached with the arrow keys (knownbug 200); inside the cell, the scroll area cuts off the rest. */
+.grid-header-cell:focus-visible,
+.subsheet-row-header:focus-visible { outline-offset: -2px; }
