@@ -32,7 +32,7 @@
     "v2026.46.1": "PDF dans la version web, totaux par variante et contrôle amélioré",
     "v2026.46.0": "Devis plus sûrs, réglages de devise et import IFCX partagé",
     "v2026.45.1": "Nouveau logo et affichage compact",
-    "v2026.45.0": "Import Excel, assistant de la plateforme et contrôle des comptes"
+    "v2026.45.0": "Import Excel, assistant de la plateforme et vérification des comptes utilisateur"
   },
   "highlights": {
     "v2026.53.0": [
@@ -198,19 +198,19 @@
     "v2026.48.0": [
       "Importez et gérez vos propres bibliothèques de prix à partir de JSON, CSV/Excel et BMEcat. Vous vérifiez au préalable la correspondance des colonnes, qui est ensuite mémorisée.",
       "Choisissez pour chaque devis la bibliothèque de prix d’un pays. Cela ne convertit pas les prix et ne définit pas la TVA.",
-      "Lignes de métré issues de BC3, codes d’articles personnels, contrôle des formules Excel à l’import et réglages d’arrondi. Les totaux d’un import peuvent donc différer des versions précédentes.",
+      "Lignes de métré issues de BC3, codes de poste propres au devis, contrôle des formules Excel à l’import et réglages d’arrondi. Les totaux d’un import peuvent donc différer des versions précédentes.",
       "Espace de travail PDF amélioré et polices intégrées pour les rapports."
     ],
     "v2026.46.1": [
       "Les PDF s’ouvrent à nouveau dans la version web pour y prendre des mesures.",
-      "Lorsque les variantes sont activées, le tableau, les majorations, l’affichage mobile et l’assistant ne comptent que la variante active. Les totaux peuvent donc être plus bas ; les rapports contiennent toujours toutes les variantes.",
+      "Lorsque les variantes sont activées, le tableau, les majorations, l’affichage mobile et le devis guidé ne comptent que la variante active. Les totaux peuvent donc être plus bas ; les rapports contiennent toujours toutes les variantes.",
       "Le Centre de contrôle signale les postes dont toutes les lignes sont vides et les lignes avec norme sans groupe tarifaire valide.",
       "Export avec le profil de coûts OpenAEC partagé pour IFCX."
     ],
     "v2026.46.0": [
       "Corrections pour l’ouverture de projets complets, l’annulation après enregistrement, la saisie dans les cellules, les prix importés et les formules de feuille de calcul dépendantes.",
       "À noter : la capacité de production divise désormais aussi le coût de main-d’œuvre. Le total des devis existants avec groupes tarifaires peut donc baisser.",
-      "Nouveau : une arborescence pour parcourir le devis, la devise par devis et un réglage du format des nombres.",
+      "Nouveau : une arborescence pour parcourir le devis, une devise propre à chaque devis et un réglage du format des nombres.",
       "Import de fichiers IFCX OpenAEC partagés et résultats des feuilles de calcul sur mobile."
     ],
     "v2026.45.1": [

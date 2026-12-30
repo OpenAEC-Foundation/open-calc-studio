@@ -199,14 +199,14 @@
       "Rapporten en offerte-pdf’s ook op Letter en Tabloid; de papierkeuze wordt onthouden. De naam van de btw volgt het land van het project."
     ],
     "v2026.48.0": [
-      "Importeer en beheer eigen prijsbibliotheken uit JSON, CSV/Excel en BMEcat. De kolomindeling controleer je vooraf en wordt onthouden.",
+      "Importeer en beheer eigen prijsbibliotheken uit JSON, CSV/Excel en BMEcat. Je controleert de kolomindeling vooraf; die wordt daarna onthouden.",
       "Kies per begroting de prijsbibliotheek van een land. Dat rekent geen prijzen om en stelt geen btw in.",
       "Meetregels uit BC3, eigen codes voor posten, controle van Excel-formules bij het importeren en afrondingsinstellingen. Totalen van een import kunnen daardoor afwijken van eerdere versies.",
       "Verbeterde werkruimte voor pdf’s en ingebouwde lettertypen voor rapporten."
     ],
     "v2026.46.1": [
       "Pdf’s openen weer in de webversie, zodat je erop kunt meten.",
-      "Met varianten aan tellen het raster, de opslagen, de mobiele weergave en de wizard alleen de actieve variant. Totalen kunnen daardoor lager zijn; rapporten bevatten nog alle varianten.",
+      "Met varianten aan tellen het raster, de opslagen, de mobiele weergave en Begeleid begroten alleen de actieve variant. Totalen kunnen daardoor lager zijn; rapporten bevatten nog alle varianten.",
       "Het Controlecentrum meldt posten met alleen lege rijen en normregels zonder geldige tariefgroep.",
       "Export met het gedeelde OpenAEC-kostenprofiel voor IFCX."
     ],

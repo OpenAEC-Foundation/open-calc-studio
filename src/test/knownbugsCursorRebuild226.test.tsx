@@ -69,7 +69,11 @@ describe('knownbug 226: de cursor verplaatsen', () => {
     useAppStore.setState({ showPropertiesPanel: true, showSchedulePanel: true });
     node = document.createElement('div'); document.body.append(node); root = createRoot(node);
     await act(async () => root.render(<App />));
-    await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+    // De app laadt instellingen na het openen en tekent dan nog eens: wachten tot dat klaar is.
+    for (let seen = -1, tries = 0; seen !== m.appRenders && tries < 40; tries++) {
+      seen = m.appRenders;
+      await act(async () => { await new Promise((r) => setTimeout(r, 100)); });
+    }
   });
   afterEach(async () => { await act(async () => root.unmount()); node.remove(); vi.unstubAllGlobals(); });
 

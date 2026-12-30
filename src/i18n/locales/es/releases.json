@@ -32,7 +32,7 @@
     "v2026.46.1": "PDF en la versión web, totales por variante y mejor revisión",
     "v2026.46.0": "Presupuestos más seguros, ajustes de moneda e importación IFCX compartida",
     "v2026.45.1": "Nuevo logotipo y distribución compacta de la pantalla",
-    "v2026.45.0": "Importación de Excel, asistente de la plataforma y control de cuentas"
+    "v2026.45.0": "Importación de Excel, asistente de la plataforma y verificación de cuentas de usuario"
   },
   "highlights": {
     "v2026.53.0": [
@@ -203,12 +203,12 @@
     ],
     "v2026.46.1": [
       "Los PDF vuelven a abrirse en la versión web para medir sobre ellos.",
-      "Con las variantes activadas, la tabla, los recargos, la vista móvil y el asistente solo suman la variante activa. Los totales pueden ser más bajos; los informes siguen incluyendo todas las variantes.",
+      "Con las variantes activadas, la tabla, los recargos, la vista móvil y el presupuesto guiado solo suman la variante activa. Los totales pueden ser más bajos; los informes siguen incluyendo todas las variantes.",
       "El Centro de revisión señala las partidas que solo tienen filas vacías y las líneas con rendimiento sin un grupo de tarifa válido.",
       "Exportación con el perfil de costes compartido de OpenAEC para IFCX."
     ],
     "v2026.46.0": [
-      "Correcciones al abrir proyectos completos, deshacer después de guardar, escribir en celdas, importar precios y calcular fórmulas dependientes en hojas de cálculo.",
+      "Correcciones al abrir proyectos completos, deshacer después de guardar, escribir en celdas, usar precios importados y calcular fórmulas dependientes en hojas de cálculo.",
       "Atención: la capacidad de producción ahora también divide el coste de mano de obra. El total de los presupuestos existentes con grupos de tarifa puede bajar.",
       "Novedades: un árbol de estructura para recorrer el presupuesto, moneda por presupuesto y un ajuste del formato de números.",
       "Importación de archivos IFCX compartidos de OpenAEC y resultados de hojas de cálculo en el móvil."

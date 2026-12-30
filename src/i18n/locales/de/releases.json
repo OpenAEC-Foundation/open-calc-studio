@@ -32,7 +32,7 @@
     "v2026.46.1": "PDFs in der Webversion, Summen je Variante und bessere Prüfung",
     "v2026.46.0": "Sichereres Kalkulieren, Währungseinstellungen und gemeinsamer IFCX-Import",
     "v2026.45.1": "Neues Logo und kompakte Bildschirmaufteilung",
-    "v2026.45.0": "Excel-Import, Plattform-Assistent und Kontoprüfung"
+    "v2026.45.0": "Excel-Import, Plattform-Assistent und Prüfung von Benutzerkonten"
   },
   "highlights": {
     "v2026.53.0": [
@@ -193,7 +193,7 @@
       "Hilfe zum jeweiligen Programmteil, ein Rundgang durch den Bildschirm und der Import von Terminplänen aus Open Planner Studio (IFC).",
       "Aufmaßzeilen mit Formen, Formeln und eigenen Spalten. Ordnen Sie Zeilen einer Variante zu und sehen Sie, wie sich die Summe zusammensetzt.",
       "Überarbeiteter Arbeitsbereich für Stunden und Zuschläge, mit einer eigenen Spalte für den Stundenlohn.",
-      "Berichte und Angebots-PDFs auch in Letter und Tabloid; das Papierformat wird gespeichert. Die Bezeichnung der Umsatzsteuer richtet sich nach dem Land des Projekts."
+      "Berichte und Angebots-PDFs auch in Letter und Tabloid; das Papierformat wird gespeichert. Die Bezeichnung der MwSt. richtet sich nach dem Land des Projekts."
     ],
     "v2026.48.0": [
       "Importieren und verwalten Sie eigene Preisbibliotheken aus JSON, CSV/Excel und BMEcat. Die Spaltenzuordnung prüfen Sie vorab; sie wird gespeichert.",
@@ -203,15 +203,15 @@
     ],
     "v2026.46.1": [
       "PDFs lassen sich in der Webversion wieder zum Messen öffnen.",
-      "Bei eingeschalteten Varianten zählen Tabelle, Zuschläge, mobile Ansicht und Assistent nur die aktive Variante. Summen können dadurch niedriger sein; Berichte enthalten weiterhin alle Varianten.",
-      "Das Prüfzentrum meldet Positionen, die nur leere Zeilen enthalten, und Normzeilen ohne gültige Lohngruppe.",
+      "Bei eingeschalteten Varianten zählen Tabelle, Zuschläge, mobile Ansicht und geführte Kalkulation nur die aktive Variante. Summen können dadurch niedriger sein; Berichte enthalten weiterhin alle Varianten.",
+      "Das Prüfzentrum meldet Positionen, die nur leere Zeilen enthalten, und Zeilen mit Aufwandswert ohne gültige Lohngruppe.",
       "Export mit dem gemeinsamen OpenAEC-Kostenprofil für IFCX."
     ],
     "v2026.46.0": [
-      "Verbesserungen beim Öffnen vollständiger Projekte, beim Rückgängigmachen nach dem Speichern, bei der Eingabe in Zellen, bei importierten Preisen und bei voneinander abhängigen Tabellenformeln.",
-      "Bitte beachten: Die Produktionskapazität teilt jetzt auch die Lohnkosten. In bestehenden Kalkulationen mit Lohngruppen kann die Summe dadurch sinken.",
+      "Verbesserungen beim Öffnen vollständiger Projekte, beim Rückgängigmachen nach dem Speichern, bei der Eingabe in Zellen, bei importierten Preisen und bei voneinander abhängigen Formeln in Tabellenblättern.",
+      "Bitte beachten: Auch die Lohnkosten werden jetzt durch die Produktionskapazität geteilt. In bestehenden Kalkulationen mit Lohngruppen kann die Summe dadurch sinken.",
       "Neu: ein Strukturbaum zum Navigieren in der Kalkulation, die Währung je Kalkulation und eine Einstellung für das Zahlenformat.",
-      "Import gemeinsamer OpenAEC-IFCX-Dateien und Tabellenergebnisse auf Mobilgeräten."
+      "Import gemeinsamer OpenAEC-IFCX-Dateien und Ergebnisse aus Tabellenblättern auf Mobilgeräten."
     ],
     "v2026.45.1": [
       "Neues App-Symbol, kompakteres Menüband und kompaktere Seitenleiste sowie eine bessere Aufteilung auf kleinen Bildschirmen.",
