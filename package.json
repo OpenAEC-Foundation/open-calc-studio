@@ -78,5 +78,8 @@
     "vite-plugin-dts": "^5.1.1",
     "vitest": "^4.1.0"
   },
-  "license": "LGPL-3.0-only"
+  "license": "LGPL-3.0-only",
+  "optionalDependencies": {
+    "longmemory": "^2.1.6"
+  }
 }
