@@ -112,7 +112,7 @@ describe.skipIf(skip)('MCP server and the running app', () => {
     }
     decimalSign = null;
     received = [];
-    await expect(call('set_cells_batch', { sheetId: id, cells: [{ ref: 'A3', value: '1,250' }] })).rejects.toThrow('decimalSign');
+    await expect(call('set_cells_batch', { sheetId: id, cells: [{ ref: 'A3', value: '1,250' }] })).rejects.toThrow('does not say how it reads numbers');
     expect(received).toEqual([]);
   });
 
