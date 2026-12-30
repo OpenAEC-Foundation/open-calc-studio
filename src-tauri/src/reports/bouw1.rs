@@ -44,6 +44,8 @@ struct Bouw1ReportData {
 #[derive(serde::Serialize)]
 struct Bouw1Chapter {
     title: String,
+    /// Blok met losse regels zonder hoofdstuk: geen kop en geen subtotaal.
+    loose: bool,
     rows: Vec<Bouw1Row>,
     subtotal: String,
 }
@@ -196,6 +198,23 @@ fn empty_subtotal_row(subtotal: &str) -> Bouw1Row {
     }
 }
 
+/// Sluit het blok af waar `rows` bij hoort: een hoofdstuk met zijn subtotaal,
+/// of zonder hoofdstuk een blok losse regels.
+fn close_block(nf: &super::NumberFormat, chapter: Option<&CostItem>, rows: &mut Vec<Bouw1Row>, chapters: &mut Vec<Bouw1Chapter>) {
+    let mut rows = std::mem::take(rows);
+    match chapter {
+        Some(ch) if !rows.is_empty() || ch.total != 0.0 => {
+            let subtotal = nf.currency(ch.total);
+            rows.push(empty_subtotal_row(&subtotal));
+            chapters.push(Bouw1Chapter { title: chapter_title(ch), loose: false, rows, subtotal });
+        }
+        None if !rows.is_empty() => {
+            chapters.push(Bouw1Chapter { title: String::new(), loose: true, rows, subtotal: String::new() });
+        }
+        _ => {}
+    }
+}
+
 fn build_bouw1_data(request: &ReportRequest) -> Bouw1ReportData {
     let nf = &request.number_format;
     // Alleen hoofdstuktotalen: alleen de getoonde rijen filteren; de staart
@@ -225,37 +244,22 @@ fn build_bouw1_data(request: &ReportRequest) -> Bouw1ReportData {
 
     for item in &visible {
         if item.row_type == "chapter" && item.depth == 0 {
-            if let Some(ch) = cur_ch {
-                if !ch_rows.is_empty() || ch.total != 0.0 {
-                    let subtotal = nf.currency(ch.total);
-                    ch_rows.push(empty_subtotal_row(&subtotal));
-                    chapters.push(Bouw1Chapter {
-                        title: chapter_title(ch),
-                        rows: std::mem::take(&mut ch_rows),
-                        subtotal,
-                    });
-                }
-                ch_rows.clear();
-            }
+            close_block(nf, cur_ch, &mut ch_rows, &mut chapters);
             cur_ch = Some(item);
-        } else if redundant_parents.contains(item.id.as_str()) {
+            continue;
+        }
+        if cur_ch.is_some() && super::is_loose_row(item) {
+            close_block(nf, cur_ch, &mut ch_rows, &mut chapters);
+            cur_ch = None;
+        }
+        if redundant_parents.contains(item.id.as_str()) {
             // Skip begrotingspost/bewakingspost with priced children - children shown instead
             continue;
         } else {
             ch_rows.push(build_bouw1_row(request, item, item.row_type == "chapter", &breakdown_rows));
         }
     }
-    if let Some(ch) = cur_ch {
-        if !ch_rows.is_empty() || ch.total != 0.0 {
-            let subtotal = nf.currency(ch.total);
-            ch_rows.push(empty_subtotal_row(&subtotal));
-            chapters.push(Bouw1Chapter {
-                title: chapter_title(ch),
-                rows: std::mem::take(&mut ch_rows),
-                subtotal,
-            });
-        }
-    }
+    close_block(nf, cur_ch, &mut ch_rows, &mut chapters);
 
     // Totalen: items-driven. De cascade (kostprijskolommen, opslagen en
     // afronding) volgt computeStaartItemBreakdowns in calculator.ts: eerst
@@ -810,6 +814,53 @@ mod tests {
         assert_eq!(data.chapters[0].title, "1. EERSTE");
         assert_eq!(data.chapters[1].title, "2. LAATSTE");
         let pdf = generate_bouw1_typst(&req).expect("export met en-dash");
+        assert_eq!(&pdf[0..4], b"%PDF");
+    }
+
+    /// Losse regels vóór, tussen en na hoofdstukken, waarvan één met een regel
+    /// eronder, en een begroting zonder hoofdstukken (knownbug 304).
+    #[test]
+    fn losse_regels_in_een_eigen_blok() {
+        let item = |id: &str, kind: &str, parent: Option<&str>, total: f64| serde_json::json!({
+            "id": id, "description": id, "rowType": kind, "parentId": parent,
+            "depth": if parent.is_some() { 1 } else { 0 }, "total": total,
+        });
+        let mut req: ReportRequest = serde_json::from_value(serde_json::json!({
+            "schedule": { "name": "Test" },
+            "items": [
+                item("voor", "begrotingspost", None, 5.0),
+                item("ch1", "chapter", None, 100.0),
+                item("r1", "regel", Some("ch1"), 100.0),
+                item("tussen", "begrotingspost", None, 7.0),
+                item("onder-tussen", "regel", Some("tussen"), 7.0),
+                item("ch2", "chapter", None, 50.0),
+                item("r2", "regel", Some("ch2"), 50.0),
+                item("na", "regel", None, 9.0),
+            ],
+            "reportView": "bouw1",
+        })).unwrap();
+        let blokken = |req: &ReportRequest| -> Vec<(String, bool, Vec<String>)> {
+            build_bouw1_data(req).chapters.iter().map(|c| (
+                c.title.clone(), c.loose, c.rows.iter().map(|r| r.omschrijving.clone()).collect(),
+            )).collect()
+        };
+        let blok = |title: &str, loose: bool, rows: &[&str]| {
+            (title.to_string(), loose, rows.iter().map(|r| r.to_string()).collect::<Vec<_>>())
+        };
+        // De lege omschrijving is de subtotaalregel; een los blok heeft die niet.
+        assert_eq!(blokken(&req), vec![
+            blok("", true, &["voor"]),
+            blok("ch1", false, &["r1", ""]),
+            blok("", true, &["onder-tussen"]),
+            blok("ch2", false, &["r2", ""]),
+            blok("", true, &["na"]),
+        ]);
+        let pdf = generate_bouw1_typst(&req).expect("Bouw 1 met losse regels");
+        assert_eq!(&pdf[0..4], b"%PDF");
+
+        req.items.retain(|i| i.id == "voor" || i.id == "na");
+        assert_eq!(blokken(&req), vec![blok("", true, &["voor", "na"])]);
+        let pdf = generate_bouw1_typst(&req).expect("Bouw 1 zonder hoofdstukken");
         assert_eq!(&pdf[0..4], b"%PDF");
     }
 

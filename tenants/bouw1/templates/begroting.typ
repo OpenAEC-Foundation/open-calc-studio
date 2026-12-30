@@ -167,9 +167,11 @@
 // Render a chapter section
 #let render-chapter(chapter, col-widths) = {
   // Chapter title; sticky houdt de kop bij de tabel eronder, zodat hij niet
-  // los onderaan een pagina blijft staan.
-  block(sticky: true, text(size: 10pt, chapter.title))
-  v(2pt)
+  // los onderaan een pagina blijft staan. Losse regels hebben geen kop.
+  if not chapter.loose {
+    block(sticky: true, text(size: 10pt, chapter.title))
+    v(2pt)
+  }
 
   // Chapter table
   table(

@@ -101,13 +101,6 @@ stand van `main` op die datum.
      (alleen gebruikt door `openaec-core`/`gen_pdf`, niet door de app). In `table.rs` beginnen gesplitste tabellen
      na een paginawissel weer bij rij 0, wat alleen telt bij gestreepte tabelstijlen. — S
 
-304. **In de Bouw 1- en Bouw 2-PDF staat een losse regel zonder hoofdstuk onder het naastliggende hoofdstuk,
-     en zonder enig hoofdstuk staat er niets in de tabel.** `src-tauri/src/reports/bouw1.rs` en `ibis.rs`
-     (`build_bouw1_data`, `build_ibis_data`) verzamelen rijen per hoofdstuk van niveau 0: een losse regel vóór het
-     eerste hoofdstuk komt in dat hoofdstuk terecht, een losse regel erna in het laatste, buiten het subtotaal
-     van dat hoofdstuk. Is er geen hoofdstuk, dan worden de rijen niet afgedrukt; de totalen kloppen wel.
-     Gezien in de code bij de fix van knownbug 283. Voorstel: losse regels in een eigen blok zonder kop. — S
-
 292. **Rapporten in 6 talen tonen hun labels niet: ja, zh, ko, lo, hi en ta.** Geen ingebouwd lettertype
      heeft die schriften, en dat was vóór #99 op Windows ook al zo (Arial en Segoe UI evenmin). De labels en
      door de gebruiker getypte tekst in die schriften ontbreken in alle PDF-rapporten, op elk systeem, zonder
