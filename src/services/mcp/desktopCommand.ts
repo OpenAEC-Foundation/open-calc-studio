@@ -67,11 +67,15 @@ export async function executeDesktopCommand(action: string, params: Record<strin
   if (action.startsWith('revisions.')) return (await import('../revisions/revisionCommands')).revisionCommand(action.slice(10), params);
   if (action.startsWith('recovery.')) {
     const recovery = await import('../file/recovery');
-    if (action === 'recovery.list') return (await recovery.listRecovery()).map(({ documents, ...record }) => ({ ...record, documents: documents.map(({ fileName }) => ({ fileName })) }));
+    // Alleen journalen van vensters die er niet meer zijn, zoals de herstelbalk (knownbug 119).
+    const abandoned = () => recovery.listAbandonedRecovery(recovery.recoveryWindowId());
+    if (action === 'recovery.list') return (await abandoned()).map(({ documents, ...record }) => ({ ...record, documents: documents.map(({ fileName }) => ({ fileName })) }));
     if (typeof params.id !== 'string') throw Error('Recovery id is required.');
-    if (action === 'recovery.discard') { await recovery.removeRecovery(params.id); return { discarded: true }; }
-    if (action === 'recovery.restore') { const record = (await recovery.listRecovery()).find(r => r.id === params.id); if (!record) throw Error('Unknown recovery id.'); return { documentIds: recovery.restoreRecovery(record) }; }
-    throw Error('Unknown recovery action.');
+    if (action !== 'recovery.discard' && action !== 'recovery.restore') throw Error('Unknown recovery action.');
+    const record = (await abandoned()).find(r => r.id === params.id);
+    if (!record) throw Error('Unknown recovery id.');
+    if (action === 'recovery.discard') { await recovery.removeRecovery(record.id); return { discarded: true }; }
+    return { documentIds: recovery.restoreRecovery(record) };
   }
   if (action === 'calc.tool') {
     // The calc_* tools of the site, for the desktop MCP server: same code and names as window.__OPDS_APP__.

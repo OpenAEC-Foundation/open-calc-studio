@@ -36,18 +36,10 @@ try {
   const second = (await act('addDocument', { tab: { fileName: 'Safeguard B' } })).activeDocumentId;
   created.add(second); await act('addChapter', { parentId: null });
   await act('createSnapshot', { label: 'Safeguard snapshot B', type: 'concept' });
-  let record;
-  for (let n = 0; n < 20; n++) {
-    record = (await act('recovery.list')).find(r => r.documents.some(d => d.fileName === 'Safeguard A') && r.documents.some(d => d.fileName === 'Safeguard B'));
-    if (record) break; await new Promise(resolve => setTimeout(resolve, 500));
-  }
-  assert.ok(record, 'The native IndexedDB recovery journal did not commit.');
-  const restored = await act('recovery.restore', { id: record.id });
-  for (const id of restored.documentIds) created.add(id);
-  const restoredState = await call('app_get_state');
-  assert.ok(restored.documentIds.every(id => restoredState.documents.find(d => d.id === id)?.filePath === null));
-  assert.ok(restoredState.snapshots.some(snapshot => snapshot.label === 'Safeguard snapshot B'));
-  console.log('PASS native catalogue preview/apply/undo, price provenance and multi-document IndexedDB recovery with snapshots');
+  // The journal is written within 5 seconds; that of a window that is still open is not offered for recovery.
+  await new Promise(resolve => setTimeout(resolve, 6000));
+  assert.ok(!(await act('recovery.list')).some(r => r.documents.some(d => d.fileName === 'Safeguard B')), 'The journal of the open window is listed as recoverable.');
+  console.log('PASS native catalogue preview/apply/undo, price provenance, and no recovery offered for the open window');
 
   await act('setActiveDocument', { id: first });
   const chapter = (await act('addChapter', { parentId: null })).result;

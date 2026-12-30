@@ -4,6 +4,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { useAppStore } from '@/state/appStore';
 import { RecoveryBar } from '@/components/common/RecoveryBar';
+import { executeDesktopCommand } from '@/services/mcp/desktopCommand';
 import { holdRecoveryLock, listAbandonedRecovery, listRecovery, recoveryWindowId, removeRecovery, writeRecovery, type RecoveryRecord } from '@/services/file/recovery';
 
 /** Web Locks zoals vensters van dezelfde origin ze delen: een naam is bezet zolang de houder leeft. */
@@ -57,6 +58,21 @@ describe('knownbug 119: het journaal van een venster dat nog open is, is niet "h
     await writeRecovery(record('venster-a', 'A.ifcCalc'));
     await writeRecovery(record('dit-venster', 'Eigen.ifcCalc'));
     expect((await listAbandonedRecovery('dit-venster')).map(r => r.id)).toEqual(['venster-a']);
+  });
+
+  it('de opdrachten recovery.* zien en raken alleen verlaten journalen', async () => {
+    const own = recoveryWindowId();
+    await writeRecovery(record('venster-open-5', 'Open.ifcCalc'));
+    await writeRecovery(record('venster-dicht', 'Dicht.ifcCalc'));
+    await writeRecovery(record(own, 'Eigen.ifcCalc'));
+    holdRecoveryLock('venster-open-5');
+    expect((await executeDesktopCommand('recovery.list') as { id: string }[]).map(r => r.id)).toEqual(['venster-dicht']);
+    for (const id of [own, 'venster-open-5']) for (const action of ['recovery.restore', 'recovery.discard']) {
+      await expect(executeDesktopCommand(action, { id })).rejects.toThrow('Unknown recovery id.');
+    }
+    expect(useAppStore.getState().documents).toHaveLength(0);
+    expect(await executeDesktopCommand('recovery.discard', { id: 'venster-dicht' })).toEqual({ discarded: true });
+    expect((await listRecovery()).map(r => r.id).sort()).toEqual([own, 'venster-open-5'].sort());
   });
 
   it('de herstelbalk houdt zelf een levenssignaal vast en toont alleen verlaten journalen', async () => {
