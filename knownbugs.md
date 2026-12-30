@@ -222,10 +222,15 @@ stand van `main` op die datum.
 
 
 227. **Elke bewerking rekent de hele begroting opnieuw door.** `recalculateItems` loopt bij elke wijziging alle
-     regels langs (kopie per regel, bedragen, optelling, staart, nummering). De volgorde wordt alleen nog
-     opnieuw opgebouwd als die niet klopt (`isCanonicalItemOrder`); dat scheelde bij 20k regels ongeveer een
-     kwart (gemeten: 13–15 ms naar ±10 ms per aanroep, op een andere machine dan de eerdere 56–128 ms). De rest
-     van de tijd is het rekenen zelf. Voorstel: alleen de gewijzigde post en zijn ouders doorrekenen. — B
+     regels langs (kopie per regel, bedragen, optelling, staart, nummering). Alleen een notitie slaat dat over,
+     ongewijzigde posten blijven hetzelfde object, en de volgorde wordt alleen opnieuw opgebouwd als die niet
+     klopt (`isCanonicalItemOrder`). Gemeten op 2026-12-30 op een trage, belaste laptop (mediaan per aanroep, een
+     hoeveelheid wijzigen): 1.000 regels 3 ms, 5.000 regels 12 ms, 20.000 regels 57 ms (uitschieters 81 ms). Dat
+     is één keer per bevestigde cel, niet per toets: alleen bij heel grote begrotingen mogelijk merkbaar. Alleen de
+     gewijzigde post en zijn ouders doorrekenen is daarom bewust niet gebouwd: afronding (#83), opslagregels,
+     verwijzingen in meetregels, regels die hun post volgen en de staart maken dat één wijziging ook andere
+     rijen raakt, en een fout geeft stil een verkeerd bedrag. Wie het toch bouwt: eerst een test met willekeurige
+     begrotingen en bewerkingen die gelijkheid met volledig herrekenen aantoont. — B
 
 ## Teksten, vertalingen en documentatie
 
