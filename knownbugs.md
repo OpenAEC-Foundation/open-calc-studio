@@ -101,6 +101,10 @@ stand van `main` op die datum.
      (alleen gebruikt door `openaec-core`/`gen_pdf`, niet door de app). In `table.rs` beginnen gesplitste tabellen
      na een paginawissel weer bij rij 0, wat alleen telt bij gestreepte tabelstijlen. — S
 
+305. **Afdrukken van Bouw 1 zet een losse regel na een hoofdstuk nog vóór het subtotaal van dat hoofdstuk.**
+     `bouw1PrintService.ts`; in de PDF is dit opgelost (304). Gezien in de code. Voorstel: dezelfde losse blokken
+     als in `bouw1.rs`. — S
+
 292. **Getypte tekst in het Japans, Chinees, Koreaans, Lao, Hindi en Tamil ontbreekt in alle PDF-rapporten, zonder
      melding.** Geen ingebouwd lettertype heeft die schriften, op geen enkel systeem. De rapporten zelf komen in
      die zes talen nu in het Engels (`resolvePdfLanguage` in `src/i18n/reportI18n.ts`), maar omschrijvingen en
@@ -148,6 +152,15 @@ stand van `main` op die datum.
 
 187. **Een tweede dubbelklik start op Windows en Linux een tweede app-proces.** De app die al open is, krijgt het
      bestand niet. Voorstel: een single-instance-plugin gebruiken, die het pad aan `opened_files.rs` geeft. — S
+
+306. **De IFC-export van de losse MCP-server schrijft verouderde IFC.** `export_ifc` (`generateIfcStep` in
+     `mcp-server/src/index.ts`) is een eigen, oudere versie van `ifcCostGenerator.ts`: de schemanaam is `IFC4X3`,
+     het aantal attributen van `IfcCostSchedule` en `IfcCostItem` klopt niet, en prijzen en hoeveelheden
+     ontbreken. Gezien in de code. Voorstel: de export van de app gebruiken. — S
+
+307. **Weigert de app een wijziging uit `set_cell` of `set_cells_batch`, dan houdt de losse MCP-server die toch.**
+     De server past eerst zijn eigen kopie aan en stuurt daarna pas de wijziging (`mcp-server/src/index.ts`).
+     Gezien in de code, niet nagespeeld. Voorstel: de kopie pas aanpassen als de app akkoord is. — S
 
 ## Wizard, bibliotheek en prijzen
 
