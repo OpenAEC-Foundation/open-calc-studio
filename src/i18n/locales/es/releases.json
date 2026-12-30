@@ -25,7 +25,14 @@
     "v2026.44.3-dev": "Entrada más segura, diálogos accesibles y selecciones IFC completas",
     "v2026.44.4-dev": "Comprobación de botones, selección segura e impresión coherente",
     "v2026.44.5-dev": "Preferencias de SuperCloud y preparación del contenedor",
-    "v2026.52.0": "Ejercicios, recetas de costes y archivos IFCX completos"
+    "v2026.52.0": "Ejercicios, recetas de costes y archivos IFCX completos",
+    "v2026.52.1": "Vuelve a abrirse en sistemas Linux recientes",
+    "v2026.51.0": "Ayuda, cantidades, salarios por hora e informes internacionales",
+    "v2026.48.0": "Bibliotecas de precios propias, líneas de medición y fuentes de informe fiables",
+    "v2026.46.1": "PDF en la versión web, totales por variante y mejor revisión",
+    "v2026.46.0": "Presupuestos más seguros, ajustes de moneda e importación IFCX compartida",
+    "v2026.45.1": "Nuevo logotipo y distribución compacta de la pantalla",
+    "v2026.45.0": "Importación de Excel, asistente de la plataforma y control de cuentas"
   },
   "highlights": {
     "v2026.53.0": [
@@ -178,6 +185,43 @@
       "Receta de costes: calcule un elemento constructivo a partir de sus dimensiones. Los precios incluidos son orientativos.",
       "Puede guardar el presupuesto completo como .ifcx; .ifcCalc sigue siendo el archivo de trabajo normal.",
       "Al eliminar una variante, sus filas pasan a la variante superior. El total de esa variante puede subir."
+    ],
+    "v2026.52.1": [
+      "La AppImage ya no muestra una ventana vacía en equipos Linux con un controlador gráfico reciente."
+    ],
+    "v2026.51.0": [
+      "Ayuda según la parte del programa en la que esté, un recorrido por la pantalla e importación de planificaciones de Open Planner Studio (IFC).",
+      "Líneas de medición con formas, fórmulas y columnas propias. Asigne filas a una variante y consulte cómo se compone el total.",
+      "Espacio de trabajo renovado para horas y recargos, con una columna propia para el salario por hora.",
+      "Informes y ofertas en PDF también en Letter y Tabloid; se recuerda el tamaño de papel. El nombre del impuesto depende del país del proyecto."
+    ],
+    "v2026.48.0": [
+      "Importe y gestione bibliotecas de precios propias desde JSON, CSV/Excel y BMEcat. La asignación de columnas se revisa antes y se recuerda.",
+      "Elija para cada presupuesto la biblioteca de precios de un país. Esto no convierte precios ni establece el IVA.",
+      "Líneas de medición de BC3, códigos de partida propios, revisión de fórmulas de Excel al importar y ajustes de redondeo. Por ello, los totales de una importación pueden diferir de versiones anteriores.",
+      "Espacio de trabajo de PDF mejorado y fuentes integradas para los informes."
+    ],
+    "v2026.46.1": [
+      "Los PDF vuelven a abrirse en la versión web para medir sobre ellos.",
+      "Con las variantes activadas, la tabla, los recargos, la vista móvil y el asistente solo suman la variante activa. Los totales pueden ser más bajos; los informes siguen incluyendo todas las variantes.",
+      "El Centro de revisión señala las partidas que solo tienen filas vacías y las líneas con rendimiento sin un grupo de tarifa válido.",
+      "Exportación con el perfil de costes compartido de OpenAEC para IFCX."
+    ],
+    "v2026.46.0": [
+      "Correcciones al abrir proyectos completos, deshacer después de guardar, escribir en celdas, importar precios y calcular fórmulas dependientes en hojas de cálculo.",
+      "Atención: la capacidad de producción ahora también divide el coste de mano de obra. El total de los presupuestos existentes con grupos de tarifa puede bajar.",
+      "Novedades: un árbol de estructura para recorrer el presupuesto, moneda por presupuesto y un ajuste del formato de números.",
+      "Importación de archivos IFCX compartidos de OpenAEC y resultados de hojas de cálculo en el móvil."
+    ],
+    "v2026.45.1": [
+      "Nuevo icono de la aplicación, cinta y barra lateral más compactas y mejor distribución en pantallas pequeñas.",
+      "Las cantidades de los informes se muestran u ocultan con independencia de las columnas de la tabla.",
+      "Se añade el lao como idioma."
+    ],
+    "v2026.45.0": [
+      "Importe también archivos de Excel corrientes: usted asigna las columnas. Se reconocen los nombres de columna en español.",
+      "En la versión alojada, el asistente de la plataforma puede usar las funciones de cálculo.",
+      "Iniciar sesión con una cuenta propia en la aplicación de escritorio solo funciona si un administrador lo ha configurado."
     ]
   },
   "status": {
