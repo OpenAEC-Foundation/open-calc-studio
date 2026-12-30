@@ -116,6 +116,7 @@ export const CostGrid: React.FC = () => {
   const getGridRows = useAppStore(s => s.getGridRows);
   // Totalen over alleen de gekozen variant, net als de rijen (knownbug 264).
   const scopedItems = useVariantItems();
+  const activeDocumentId = useAppStore(s => s.activeDocumentId);
   // DE gerenderde rijenlijst — gedeeld met alle index-consumers (paneel,
   // plakken, sneltoetsen, zoeken) via dezelfde store-selector, zodat
   // rij-indices overal hetzelfde item aanwijzen.
@@ -792,7 +793,8 @@ export const CostGrid: React.FC = () => {
             />
           )}
         </div>
-        {visibleItems.length > 0 && <GridTotals items={scopedItems} columns={columns} widths={effectiveColumnWidths} />}
+        {/* The key builds the totals anew for each estimate: in the desktop app the open rows kept showing the amounts of the one before (#384). */}
+        {visibleItems.length > 0 && <GridTotals key={activeDocumentId} items={scopedItems} columns={columns} widths={effectiveColumnWidths} />}
         {visibleItems.length === 0 && (
           <div className="grid-empty-state">
             {t("addRowHint")}
