@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ROW_HEIGHT, getColumnWidth, getColumnsForView, hiddenByQuantityToggle, isColumnHidden } from './gridConstants';
 import { useAppStore } from '@/state/appStore';
 import { ColumnHeaderMenu } from './ColumnHeaderMenu';
-import { focusHeader, headerHasFocus, releaseHeader } from './headerFocus';
+import { focusHeader, headerHasFocus, isHeaderKey, releaseHeader } from './headerFocus';
 import type { GridColumn } from '@/types/costModel';
 import { getGridCellDisplayValue } from '@/services/clipboard/excelClipboard';
 import { getScopedPostHours } from '@/services/grid/postHours';
@@ -138,6 +138,7 @@ export const GridHeader: React.FC<GridHeaderProps> = ({ widths, onResizing }) =>
   const backToGrid = () => headerRef.current?.closest<HTMLElement>('.cost-grid')?.focus({ preventScroll: true });
   const handleHeaderKeyDown = (e: React.KeyboardEvent<HTMLElement>, index: number) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'F1') return;
+    if (!isHeaderKey(e.key)) { backToGrid(); return; }
     // De toetsen zijn voor de kop, niet voor de rijen eronder.
     e.stopPropagation();
     // De menutoets komt daarna vanzelf als contextmenu-gebeurtenis op deze kop.

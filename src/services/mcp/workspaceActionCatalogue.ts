@@ -41,7 +41,7 @@ export const workspaceActions = {
   'pdf.list': {parameters:{},description:'List PDF sources and measurements without embedded PDF bytes.'},
   'pdf.add': {parameters:{fileName:'string',dataBase64:'PDF bytes as base64'},description:'Embed a PDF in the current budget.'},
   'pdf.select': {parameters:{sourceId:'string'},description:'Select a PDF source.'},
-  'pdf.removeSource': {parameters:{sourceId:'string'},description:'Remove a PDF source; rows linked to one of its measurements retain their last value; a row linked to a total is calculated again, 0 when no measurement is left.'},
+  'pdf.removeSource': {parameters:{sourceId:'string'},description:'Remove a PDF source; existing linked rows retain their last values.'},
   'pdf.calibrate': {parameters:{sourceId:'string',page:'1-based integer',points:'[{x,y},{x,y}] at PDF viewport scale 1',distanceMeters:'positive number'},description:'Calibrate a page and recompute its native measurements.'},
   'pdf.measure': {parameters:{sourceId:'string',page:'1-based integer',type:'length | area | count',points:'array of {x,y} at PDF viewport scale 1; for a count one per item',label:'string'},description:'Create a length or area measurement on a calibrated page, or a count of the points (no calibration needed).'},
   'pdf.removeMeasurement': {parameters:{sourceId:'string',measurementId:'string'},description:'Remove a measurement.'},

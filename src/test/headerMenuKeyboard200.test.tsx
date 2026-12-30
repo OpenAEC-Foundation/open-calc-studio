@@ -56,6 +56,16 @@ describe('kolomkop van het grid', () => {
     expect(s().activeRow).toBe(0);
   });
 
+  it('een letter op de kop begint gewoon te typen in de actieve cel', async () => {
+    await press('ArrowUp');
+    await press('Shift');
+    expect(document.activeElement).toBe(heads()[at]);
+    await press('b');
+    expect(document.activeElement).not.toBe(heads()[at]);
+    expect(s().isEditing).toBe(true);
+    expect(s().editValue).toBe('b');
+  });
+
   it('de menutoets opent alleen het menu van de kop, ook na een pijl opzij', async () => {
     await press('ArrowUp');
     await press('ArrowRight');
@@ -102,6 +112,13 @@ describe('rijkop van een rekenblad', () => {
     expect(document.activeElement).toBe(head(3));
     await press('ArrowRight');
     expect(document.activeElement).toBe(node.querySelector('.subsheet-container'));
+  });
+
+  it('een letter op de rijkop begint gewoon te typen in de cel ernaast', async () => {
+    await press('ArrowLeft');
+    await press('7');
+    const input = node.querySelector<HTMLInputElement>('[data-ref="A2"] input');
+    expect(input?.value).toBe('7');
   });
 
   it('de menutoets werkt ook; het menu blijft open als de muis eruit gaat en sluit bij een klik ernaast', async () => {

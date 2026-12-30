@@ -111,6 +111,22 @@ describe('knownbug 157: het PDF-tabblad verlaten en terugkomen houdt de pagina',
     expect(named(tr('pdf.finish'))).toBeUndefined();
   });
 
+  it('teruggekomen en afgemaakte punten komen niet nog eens terug via een andere tekening', async () => {
+    setup();
+    const open = (id: string) => act(async () => { const s = useAppStore.getState(); const w = s.schedule.pdfWorkspace!; s.setSchedule({ pdfWorkspace: { ...w, activeSourceId: id, sources: w.sources.length > 1 ? w.sources : [...w.sources, { ...w.sources[0], id: 'pdf2', fileName: 'Tweede.pdf', measurements: [] }] } }); });
+    await mount();
+    await click('pdf.length'); await point(0, 0); await point(150, 0);
+    await leave(); await back();
+    await click('pdf.finish');
+    expect(workspace().sources[0].measurements).toHaveLength(1);
+    await open('pdf2'); await settle();
+    await leave();
+    await open('pdf');
+    await back();
+    expect(named(tr('pdf.finish'))).toBeUndefined();
+    expect(useAppStore.getState().pdfTool).toBe('pan');
+  });
+
   it('een andere tekening begint wel weer op pagina 1', async () => {
     setup();
     await mount();

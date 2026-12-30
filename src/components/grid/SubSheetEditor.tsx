@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { sheetRemovalStep } from '@/state/slices/spreadsheetHistorySlice';
 import { SubSheetRowContextMenu } from './SubSheetRowContextMenu';
-import { focusHeader, headerHasFocus, releaseHeader } from './headerFocus';
+import { focusHeader, headerHasFocus, isHeaderKey, releaseHeader } from './headerFocus';
 import { SubSheetBorderPicker } from './SubSheetBorderPicker';
 import { colIndexFromLabel, shiftFormulaRefs } from '@/services/spreadsheet/formulaRefs';
 import type { CellAlign, CellBorder, CellFormat, SubSheetCell } from '@/types/costModel';
@@ -484,6 +484,7 @@ export function SubSheetEditor({ sheetId }: { sheetId: string }) {
   };
   const handleRowHeaderKeyDown = (e: React.KeyboardEvent<HTMLElement>, row: number) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'F1') return;
+    if (!isHeaderKey(e.key)) { containerRef.current?.focus(); return; }
     // De toetsen zijn voor de rijkop, niet voor de cel ernaast.
     e.stopPropagation();
     const go = (next: number) => { e.preventDefault(); moveTo(0, next); focusHeader(rowHeaderAt(clampRow(next))); };

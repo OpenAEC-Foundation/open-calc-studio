@@ -40,17 +40,6 @@ export function createPdfQuantityResolver(workspace?: PdfWorkspace): PdfQuantity
     return measurements(link)[0]?.measurement.value ?? null;
   } };
 }
-/**
- * The totals that lost their last measurement with this change: rows linked to them go to 0 (knownbug 265).
- * Only for the change itself. A total that already had no measurements when the estimate was opened stays as it is.
- */
-export function emptiedPdfTotals(before: PdfWorkspace | undefined, after: PdfWorkspace | undefined): ReadonlySet<string> {
-  const was = createPdfQuantityResolver(before), is = createPdfQuantityResolver(after);
-  return new Set((['sum-length', 'sum-area'] as const).filter(kind => {
-    const link = { source: 'pdf' as const, measurementId: '', kind };
-    return was.resolve(link) !== null && is.resolve(link) === null;
-  }));
-}
 /** Standalone calls always see changes, including mutable SDK inputs. */
 export function resolvePdfQuantity(link: Extract<QuantityLink, { source: 'pdf' }>, workspace?: PdfWorkspace): number | null {
   return createPdfQuantityResolver(workspace).resolve(link);

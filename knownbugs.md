@@ -212,3 +212,15 @@ stand van `main` op die datum.
      klembord van de computer leest het grid niet. In een rekenblad en in de meetregels kan het wel. Eerst te
      kiezen: maakt een blok dat langer is dan de tabel nieuwe regels aan, gaat een eenheid of soort als tekst mee,
      en wat geldt als er ook nog regels in de app gekopieerd staan. — B
+
+265. **Een gekoppeld totaal houdt zijn oude waarde als de laatste meting weg is.** `pdfWorkspace.ts:40` en
+     `src/hooks/useQuantityLinkSync.ts:37` (`null` wordt genegeerd). Nagespeeld, maar waarschijnlijk bedoeld:
+     het is gedocumenteerd (laatste waarde blijft staan, met een ⚠-tooltip). Alleen dat `sum-*` dan niet naar 0
+     gaat, is discutabel. Op 2026-12-30 geprobeerd en teruggedraaid: gaat het totaal eerst naar 0, dan blijven
+     de regels onder de post op 0 staan als je daarna opnieuw meet of de tekening vervangt, en valt de begroting
+     ongemerkt te laag uit. Eerst moeten die regels hun hoeveelheid terug kunnen krijgen. — B
+
+308. **Ingebouwd in een andere site ligt de Help achter een open dialoog.** Dialogen staan via `getPortalTarget()`
+     onder `<body>`, de Help blijft binnen de component, en `transform` in `src/lib/embed.css` houdt hem daar
+     onder. Geldt voor elke `Modal` en sinds punt 218 ook voor de drie dialogen met een eigen kader. In de
+     desktop-app en de webversie speelt dit niet. — S

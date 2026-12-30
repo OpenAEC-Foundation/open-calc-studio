@@ -6,9 +6,8 @@ import type { PDFDocumentProxy } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { useAppStore } from '@/state/appStore';
 import type { PdfDraft, PdfMeasurementType, PdfPageRotation, PdfPoint, PdfSource, PdfWorkspace, SavedPdfMeasurement } from '@/types/pdfWorkspace';
-import { calibratePage, createPdfSource, emptiedPdfTotals, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, nextMeasurementNumber, replaceOpenPdfMeasurements } from '@/services/pdf/pdfWorkspace';
+import { calibratePage, createPdfSource, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, nextMeasurementNumber, replaceOpenPdfMeasurements } from '@/services/pdf/pdfWorkspace';
 import { storePdfMeasurement } from '@/services/pdf/storeMeasurement';
-import { syncLinkedQuantities } from '@/services/quantity/syncLinkedQuantities';
 import { pdfLinkUnit } from '@/services/quantity/quantityOrigin';
 import { formatUnit } from '@/i18n/formatUnit';
 import { getNumberLocale } from '@/utils/formatting';
@@ -182,11 +181,7 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
   function changeWorkspace(change: (w: PdfWorkspace) => PdfWorkspace) {
     const state = useAppStore.getState();
     if (readOnly || state.activeDocumentId !== documentId) return;
-    const before = state.schedule.pdfWorkspace, after = change(before ?? emptyPdfWorkspace());
-    state.setSchedule({ pdfWorkspace: after });
-    // Importing measurements replaces the earlier ones, so a total can lose its last one.
-    const emptied = emptiedPdfTotals(before, after);
-    if (emptied.size) syncLinkedQuantities(emptied);
+    state.setSchedule({ pdfWorkspace: change(state.schedule.pdfWorkspace ?? emptyPdfWorkspace()) });
     state.updateDocument(documentId, { isModified: true });
   }
   function changeSource(change: (s: PdfSource) => PdfSource) {
@@ -248,10 +243,15 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
   }, [page]);
   const draftNow = useRef<{ view: string; draft: PdfDraft | null }>({ view: viewKey, draft: null });
   draftNow.current = { view: viewKey, draft: tool !== 'pan' && points.length ? { page, tool, rectangle, points } : null };
-  useEffect(() => () => {
+  useEffect(() => {
     if (readOnly) return;
-    const { view, draft } = draftNow.current, { [view]: _old, ...others } = useAppStore.getState().pdfDrafts;
-    useAppStore.setState({ pdfDrafts: draft ? { ...others, [view]: draft } : others });
+    // Taken back on screen: finished points must not wait in the store and come back a second time.
+    const { [viewKey]: _shown, ...waiting } = useAppStore.getState().pdfDrafts;
+    useAppStore.setState({ pdfDrafts: waiting });
+    return () => {
+      const { view, draft } = draftNow.current, { [view]: _old, ...others } = useAppStore.getState().pdfDrafts;
+      useAppStore.setState({ pdfDrafts: draft ? { ...others, [view]: draft } : others });
+    };
   }, [readOnly]);
   // Editing points ends when the measuring tool, the page or the measurement goes away.
   const editedMeasurement = editing ? source?.measurements.find(m => m.id === editing.id) : undefined;
