@@ -19,7 +19,7 @@ import { createCompanySlice, type CompanySlice } from './slices/companySlice';
 import { createResourceLibrarySlice, type ResourceLibrarySlice } from './slices/resourceLibrarySlice';
 import { createExtensionSlice, type ExtensionSlice } from './slices/extensionSlice';
 import { createSubSheetSlice, type SubSheetSlice } from './slices/subSheetSlice';
-import { createOfferteSlice, type OfferteSlice } from './slices/offerteSlice';
+import { createProjectDataSlice, type ProjectDataSlice } from './slices/projectDataSlice';
 import { createVersionSlice, type VersionSlice } from './slices/versionSlice';
 import { createLinkableSourcesSlice, type LinkableSourcesSlice } from './slices/linkableSourcesSlice';
 import { createSpreadsheetHistorySlice, type SpreadsheetHistorySlice } from './slices/spreadsheetHistorySlice';
@@ -42,7 +42,7 @@ export type AppStore = CostScheduleSlice &
   ResourceLibrarySlice &
   ExtensionSlice &
   SubSheetSlice &
-  OfferteSlice &
+  ProjectDataSlice &
   VersionSlice &
   LinkableSourcesSlice &
   SpreadsheetHistorySlice &
@@ -64,7 +64,7 @@ export const useAppStore = create<AppStore>()((...a) => ({
   ...createResourceLibrarySlice(...a),
   ...createExtensionSlice(...a),
   ...createSubSheetSlice(...a),
-  ...createOfferteSlice(...a),
+  ...createProjectDataSlice(...a),
   ...createVersionSlice(...a),
   ...createChatSlice(...a),
   ...createLinkableSourcesSlice(...a),

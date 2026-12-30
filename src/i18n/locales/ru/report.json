@@ -9,7 +9,6 @@
     "bouw2": "Смета Bouw 2",
     "directie": "Смета заказчика",
     "directieTitle": "Смета заказчика (строительные работы)",
-    "offerte": "Коммерческое предложение",
     "afmetingenstaat": "Ведомость обмеров",
     "standvanhetwerk": "Ведомость выполнения работ",
     "termijnstaat": "Справка о стоимости выполненных работ",
@@ -204,19 +203,6 @@
     "phone": "тел.",
     "email": "эл. почта",
     "fax": "факс"
-  },
-  "offerte": {
-    "title": "Коммерческое предложение {{number}}",
-    "heading": "Коммерческое предложение {{number}} — {{date}}",
-    "paymentTerms": "Условия оплаты",
-    "guarantees": "Гарантии",
-    "conditions": "Условия",
-    "validity": "Срок действия настоящего предложения: {{days}} дн.",
-    "approval": "Согласовано:",
-    "images": "[изобр.: {{count}}]",
-    "totalOffer": "Мы можем выполнить эти работы за: {{amount}}",
-    "inclVatNote": "Эта сумма включает {{taxName, tax:НДС}} ({{rate}}).",
-    "inclVatNoteMixed": "Эта сумма включает {{taxName, tax:НДС}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Смета с обмерами",

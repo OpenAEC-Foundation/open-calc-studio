@@ -3,8 +3,6 @@ import i18next from 'i18next';
 import { uiText } from '@/i18n/uiText';
 import {
   RIBBON_COMMANDS,
-  EXPERIMENTAL_TABS,
-  experimentalTabsHidden,
   requestRibbonTab,
   ribbonCommand,
   shortcutText,
@@ -32,7 +30,6 @@ const MAX_WAIT_FRAMES = 30;
 const SPOTLIGHT_ATTR = 'data-help-spotlight';
 
 function ribbonAvailable(def: RibbonCommandDef): boolean {
-  if (EXPERIMENTAL_TABS.includes(def.tab) && experimentalTabsHidden()) return false;
   return def.available?.() ?? true;
 }
 

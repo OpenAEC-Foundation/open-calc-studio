@@ -57,16 +57,6 @@
     "cancel": "Cancelar",
     "select": "Selecionar"
   },
-  "costItemPicker": {
-    "title": "Ligar a uma linha do orçamento",
-    "searchPlaceholder": "Pesquisar por designação ou código…",
-    "suggestions": "Sugestões",
-    "results": "Resultados ({{count}})",
-    "allLines": "Todas as linhas",
-    "unlink": "Desligar",
-    "cancel": "Cancelar",
-    "link": "Ligar"
-  },
   "resourceTypes": {
     "arbeid": "Mão de obra",
     "materieel": "Equipamento",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} por {{unit}}",
     "noLines": "Este item não tem linhas nem preço para guardar.",
     "notStored": "Não guardada: este navegador não consegue armazenar a receita.",
-    "replaces": "Já existe uma receita própria com este nome. Ao guardar, é substituída."
+    "replaces": "Já existe uma receita própria com este nome. Ao guardar, é substituída.",
+    "name": "Nome"
   },
   "resourcePrices": {
     "filter": "Filtrar por código ou descrição",

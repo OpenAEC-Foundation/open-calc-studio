@@ -9,7 +9,6 @@
     "bouw2": "Anggaran Bouw 2",
     "directie": "Anggaran klien",
     "directieTitle": "Anggaran klien (kerja bangunan)",
-    "offerte": "Sebut harga",
     "afmetingenstaat": "Buku ukuran",
     "standvanhetwerk": "Penyata kemajuan kerja",
     "termijnstaat": "Sijil bayaran",
@@ -204,19 +203,6 @@
     "phone": "tel.",
     "email": "e-mel",
     "fax": "faks"
-  },
-  "offerte": {
-    "title": "Sebut harga {{number}}",
-    "heading": "Sebut harga {{number}} — {{date}}",
-    "paymentTerms": "Terma pembayaran",
-    "guarantees": "Jaminan",
-    "conditions": "Syarat",
-    "validity": "Sebut harga ini sah selama {{days}} hari.",
-    "approval": "Dipersetujui:",
-    "images": "[{{count}} imej]",
-    "totalOffer": "Kami boleh melaksanakan kerja ini dengan harga: {{amount}}",
-    "inclVatNote": "Amaun ini termasuk {{taxName, tax:SST}} ({{rate}}).",
-    "inclVatNoteMixed": "Amaun ini termasuk {{taxName, tax:SST}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Anggaran dan pengukuran",

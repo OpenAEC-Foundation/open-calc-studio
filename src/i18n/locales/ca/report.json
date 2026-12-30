@@ -9,7 +9,6 @@
     "bouw2": "Pressupost Bouw 2",
     "directie": "Pressupost per al client",
     "directieTitle": "Pressupost per al client (obres d'edificació)",
-    "offerte": "Oferta",
     "afmetingenstaat": "Amidaments",
     "standvanhetwerk": "Estat d'avanç de l'obra",
     "termijnstaat": "Certificació d'obra",
@@ -204,19 +203,6 @@
     "phone": "tel.",
     "email": "correu",
     "fax": "fax"
-  },
-  "offerte": {
-    "title": "Oferta {{number}}",
-    "heading": "Oferta {{number}} — {{date}}",
-    "paymentTerms": "Condicions de pagament",
-    "guarantees": "Garanties",
-    "conditions": "Condicions",
-    "validity": "Aquesta oferta té una validesa de {{days}} dies.",
-    "approval": "Conforme:",
-    "images": "[{{count}} imatg.]",
-    "totalOffer": "Podem executar aquests treballs per: {{amount}}",
-    "inclVatNote": "Aquest import inclou l'{{taxName, tax:IVA}} ({{rate}}).",
-    "inclVatNoteMixed": "Aquest import inclou l'{{taxName, tax:IVA}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Pressupost i amidaments",

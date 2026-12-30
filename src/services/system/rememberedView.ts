@@ -17,11 +17,11 @@ const keyOf = (field: keyof RememberedView) => `view.${field}`;
 
 /** The table views the Home ribbon offers. */
 const GRID_VIEWS: readonly GridView[] = ['st', 'wpcalc', 'simple'];
-/** The reports the Reports ribbon offers; the quotation has no button there. */
+/** The reports the Reports ribbon offers. */
 const REPORTS = {
   werkbeschrijving: true, hoofdaanneming: true, onderaanneming: true, inschrijfstaat: true, nacalculatie: true,
   bouw1: true, ibis: true, directie: true, afmetingenstaat: true, standvanhetwerk: true, termijnstaat: true,
-} satisfies Record<Exclude<ReportView, ProjectDocumentView | 'offerte'>, true>;
+} satisfies Record<Exclude<ReportView, ProjectDocumentView>, true>;
 
 /** Columns that no longer exist, or may not be hidden, drop out. */
 function knownColumns(input: object): Record<string, boolean> {

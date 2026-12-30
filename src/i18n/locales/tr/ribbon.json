@@ -3,7 +3,6 @@
     "file": "Dosya",
     "home": "Keşif",
     "rapportage": "Raporlar",
-    "offerte": "Teklif",
     "spreadsheet": "Hesap tablosu",
     "tekstopmaak": "Metin biçimlendirme"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Metin altı çizili",
     "histAlign": "Metin hizalama",
     "histSize": "Yazı boyutu"
-  },
-  "offerte": {
-    "type": "TÜR",
-    "particulier": "Özel{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Basit",
-    "sections": "BÖLÜMLER",
-    "technisch": "Teknik",
-    "opties": "Seçenekler",
-    "vrij": "Serbest",
-    "meerwerk": "İlaveler",
-    "remove": "Kaldır",
-    "document": "BELGE",
-    "gegevens": "Bilgiler",
-    "termijnen": "Ödeme planı",
-    "garanties": "Garantiler",
-    "version": "SÜRÜM",
-    "send": "Gönder",
-    "sentPrefix": "Gönderildi",
-    "concept": "Taslak",
-    "conceptPrefix": "Taslak",
-    "export": "DIŞA AKTAR",
-    "pdfQuotation": "PDF teklif",
-    "printBtn": "Yazdır",
-    "applyTemplate": "Şablon uygula...",
-    "templateGroup": "Şablon",
-    "desktopRequired": "Teklif PDF dışa aktarma ve yazdırma masaüstü uygulamasını gerektirir.",
-    "pdfFailed": "Teklif PDF'i oluşturulamadı"
   }
 }

@@ -103,7 +103,7 @@ Generate a PDF report from the standalone server's current project. Call
 | Parameter    | Type   | Required | Description |
 |-------------|--------|----------|-------------|
 | `outputPath`| string | Yes      | Output PDF path, resolved against the server's working directory |
-| `reportView`| string | No       | `werkbeschrijving`, `hoofdaanneming`, `onderaanneming`, `inschrijfstaat`, `nacalculatie`, `bouw1` (default), or `offerte` |
+| `reportView`| string | No       | `werkbeschrijving`, `hoofdaanneming`, `onderaanneming`, `inschrijfstaat`, `nacalculatie`, or `bouw1` (default) |
 
 **Output:**
 

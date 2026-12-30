@@ -3,7 +3,6 @@
     "file": "파일",
     "home": "내역서",
     "rapportage": "보고서",
-    "offerte": "견적서",
     "spreadsheet": "스프레드시트",
     "tekstopmaak": "텍스트 서식"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "텍스트 밑줄",
     "histAlign": "텍스트 정렬",
     "histSize": "글자 크기"
-  },
-  "offerte": {
-    "type": "유형",
-    "particulier": "개인 고객{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "간이",
-    "sections": "섹션",
-    "technisch": "기술",
-    "opties": "옵션",
-    "vrij": "자유",
-    "meerwerk": "추가 공사",
-    "remove": "제거",
-    "document": "문서",
-    "gegevens": "기본 정보",
-    "termijnen": "지급 시기",
-    "garanties": "보증",
-    "version": "버전",
-    "send": "보내기",
-    "sentPrefix": "보냄",
-    "concept": "초안",
-    "conceptPrefix": "초안",
-    "export": "내보내기",
-    "pdfQuotation": "PDF 견적서",
-    "printBtn": "인쇄",
-    "applyTemplate": "서식 적용…",
-    "templateGroup": "서식",
-    "desktopRequired": "견적서 PDF 내보내기와 인쇄는 데스크톱 응용 프로그램이 필요합니다.",
-    "pdfFailed": "견적서 PDF를 만들 수 없습니다"
   }
 }

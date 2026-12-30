@@ -9,7 +9,6 @@
     "bouw2": "Προϋπολογισμός Bouw 2",
     "directie": "Προϋπολογισμός κυρίου του έργου",
     "directieTitle": "Προϋπολογισμός κυρίου του έργου (οικοδομικές εργασίες)",
-    "offerte": "Προσφορά",
     "afmetingenstaat": "Επιμετρήσεις",
     "standvanhetwerk": "Κατάσταση προόδου εργασιών",
     "termijnstaat": "Λογαριασμός πληρωμής",
@@ -204,19 +203,6 @@
     "phone": "τηλ.",
     "email": "email",
     "fax": "φαξ"
-  },
-  "offerte": {
-    "title": "Προσφορά {{number}}",
-    "heading": "Προσφορά {{number}} — {{date}}",
-    "paymentTerms": "Όροι πληρωμής",
-    "guarantees": "Εγγυήσεις",
-    "conditions": "Όροι",
-    "validity": "Η παρούσα προσφορά ισχύει για {{days}} ημέρες.",
-    "approval": "Για αποδοχή:",
-    "images": "[{{count}} εικ.]",
-    "totalOffer": "Μπορούμε να εκτελέσουμε αυτές τις εργασίες έναντι: {{amount}}",
-    "inclVatNote": "Το ποσό αυτό περιλαμβάνει {{taxName, tax:ΦΠΑ}} ({{rate}}).",
-    "inclVatNoteMixed": "Το ποσό αυτό περιλαμβάνει {{taxName, tax:ΦΠΑ}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Προϋπολογισμός και επιμετρήσεις",

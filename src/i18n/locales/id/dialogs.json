@@ -57,16 +57,6 @@
     "cancel": "Batal",
     "select": "Pilih"
   },
-  "costItemPicker": {
-    "title": "Tautkan ke baris anggaran",
-    "searchPlaceholder": "Cari berdasarkan uraian atau kode...",
-    "suggestions": "Saran",
-    "results": "Hasil ({{count}})",
-    "allLines": "Semua baris",
-    "unlink": "Lepas tautan",
-    "cancel": "Batal",
-    "link": "Tautkan"
-  },
   "resourceTypes": {
     "arbeid": "Upah",
     "materieel": "Peralatan",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} per {{unit}}",
     "noLines": "Item ini tidak memiliki baris atau harga untuk disimpan.",
     "notStored": "Tidak disimpan: peramban ini tidak dapat menyimpan resep.",
-    "replaces": "Sudah ada resep sendiri dengan nama ini. Menyimpan akan menggantikannya."
+    "replaces": "Sudah ada resep sendiri dengan nama ini. Menyimpan akan menggantikannya.",
+    "name": "Nama"
   },
   "resourcePrices": {
     "filter": "Saring menurut kode atau uraian",

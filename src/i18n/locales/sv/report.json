@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 Kalkyl",
     "directie": "Beställarkalkyl",
     "directieTitle": "Beställarkalkyl (byggnadsarbeten)",
-    "offerte": "Offert",
     "afmetingenstaat": "Mängdförteckning",
     "standvanhetwerk": "Lägesrapport för arbetet",
     "termijnstaat": "Underlag för delbetalning",
@@ -204,19 +203,6 @@
     "phone": "tel.",
     "email": "e-post",
     "fax": "fax"
-  },
-  "offerte": {
-    "title": "Offert {{number}}",
-    "heading": "Offert {{number}} — {{date}}",
-    "paymentTerms": "Betalningsvillkor",
-    "guarantees": "Garantier",
-    "conditions": "Villkor",
-    "validity": "Denna offert gäller i {{days}} dagar.",
-    "approval": "Godkänns:",
-    "images": "[{{count}} bilder]",
-    "totalOffer": "Vi kan utföra detta arbete för: {{amount}}",
-    "inclVatNote": "Beloppet inkluderar {{taxName, tax:moms}} ({{rate}}).",
-    "inclVatNoteMixed": "Beloppet inkluderar {{taxName, tax:moms}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Kalkyl med mängdförteckning",

@@ -3,7 +3,6 @@
     "file": "ملف",
     "home": "التقدير",
     "rapportage": "التقارير",
-    "offerte": "عرض السعر",
     "spreadsheet": "جدول بيانات",
     "tekstopmaak": "تنسيق النص"
   },
@@ -235,33 +234,5 @@
     "histUnderline": "تسطير النص",
     "histAlign": "محاذاة النص",
     "histSize": "حجم النص"
-  },
-  "offerte": {
-    "type": "النوع",
-    "particulier": "عميل خاص{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "مبسّط",
-    "sections": "الأقسام",
-    "technisch": "فني",
-    "opties": "خيارات",
-    "vrij": "حر",
-    "meerwerk": "أعمال إضافية",
-    "remove": "إزالة",
-    "document": "المستند",
-    "gegevens": "البيانات",
-    "termijnen": "الدفعات",
-    "garanties": "الضمانات",
-    "version": "الإصدار",
-    "send": "إرسال",
-    "sentPrefix": "أُرسل",
-    "concept": "مسودة",
-    "conceptPrefix": "مسودة",
-    "export": "تصدير",
-    "pdfQuotation": "عرض سعر PDF",
-    "printBtn": "طباعة",
-    "applyTemplate": "تطبيق قالب...",
-    "templateGroup": "القالب",
-    "desktopRequired": "يتطلب تصدير عرض السعر إلى PDF وطباعته تطبيق سطح المكتب.",
-    "pdfFailed": "تعذّر إنشاء ملف PDF لعرض السعر"
   }
 }

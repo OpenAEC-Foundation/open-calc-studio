@@ -3,7 +3,6 @@
     "file": "Arkiv",
     "home": "Kalkyl",
     "rapportage": "Rapporter",
-    "offerte": "Offert",
     "spreadsheet": "Kalkylblad",
     "tekstopmaak": "Textformatering"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Text understruken",
     "histAlign": "Textjustering",
     "histSize": "Textstorlek"
-  },
-  "offerte": {
-    "type": "TYP",
-    "particulier": "Pri{{taxName, tax:vat}}",
-    "raw": "RAW",
-    "eenvoudig": "Enkel",
-    "sections": "AVSNITT",
-    "technisch": "Tekniskt",
-    "opties": "Optioner",
-    "vrij": "Fritt",
-    "meerwerk": "ÄTA-arbeten",
-    "remove": "Ta bort",
-    "document": "DOKUMENT",
-    "gegevens": "Uppgifter",
-    "termijnen": "Terminer",
-    "garanties": "Garantier",
-    "version": "VERSION",
-    "send": "Skicka",
-    "sentPrefix": "Skickad",
-    "concept": "Utkast",
-    "conceptPrefix": "Utkast",
-    "export": "EXPORT",
-    "pdfQuotation": "PDF-offert",
-    "printBtn": "Skriv ut",
-    "applyTemplate": "Använd mall …",
-    "templateGroup": "Mall",
-    "desktopRequired": "PDF-export och utskrift av offerter kräver skrivbordsprogrammet.",
-    "pdfFailed": "Offert-PDF:en kunde inte skapas"
   }
 }

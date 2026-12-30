@@ -139,7 +139,6 @@ function getColumnsForView(view: ReportView, t: ReportContext['t'], showHoeveelh
     case 'bouw1':
     case 'ibis':
     case 'directie':
-    case 'offerte':
       // These use their own builders; return minimal cols for type safety
       return [
         { key: 'description', label: t('columns.description'), cssClass: 'desc' },
@@ -158,7 +157,6 @@ function getViewTitle(view: ReportView, t: ReportContext['t']): string {
     case 'bouw1': return t('views.bouw1');
     case 'ibis': return t('views.bouw2');
     case 'directie': return t('views.directie');
-    case 'offerte': return t('views.offerte');
     case 'afmetingenstaat': return t('views.afmetingenstaat');
     case 'standvanhetwerk': return t('views.standvanhetwerk');
     case 'termijnstaat': return t('views.termijnstaat');

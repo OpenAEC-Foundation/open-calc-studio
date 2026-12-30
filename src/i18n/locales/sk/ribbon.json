@@ -3,7 +3,6 @@
     "file": "Súbor",
     "home": "Rozpočet",
     "rapportage": "Zostavy",
-    "offerte": "Ponuka",
     "spreadsheet": "Tabuľka",
     "tekstopmaak": "Formát textu"
   },
@@ -231,33 +230,5 @@
     "histUnderline": "Podčiarknutie textu",
     "histAlign": "Zarovnanie textu",
     "histSize": "Veľkosť textu"
-  },
-  "offerte": {
-    "type": "TYP",
-    "particulier": "Súkromný{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Jednoduchá",
-    "sections": "ODDIELY",
-    "technisch": "Technický",
-    "opties": "Voľby",
-    "vrij": "Voľný",
-    "meerwerk": "Práce navyše",
-    "remove": "Odstrániť",
-    "document": "DOKUMENT",
-    "gegevens": "Údaje",
-    "termijnen": "Platobný kalendár",
-    "garanties": "Záruky",
-    "version": "VERZIA",
-    "send": "Odoslať",
-    "sentPrefix": "Odoslané",
-    "concept": "Koncept",
-    "conceptPrefix": "Koncept",
-    "export": "EXPORT",
-    "pdfQuotation": "Ponuka PDF",
-    "printBtn": "Tlačiť",
-    "applyTemplate": "Použiť šablónu...",
-    "templateGroup": "Šablóna",
-    "desktopRequired": "Export ponuky do PDF a tlač vyžadujú desktopovú aplikáciu.",
-    "pdfFailed": "PDF ponuky sa nepodarilo vytvoriť"
   }
 }

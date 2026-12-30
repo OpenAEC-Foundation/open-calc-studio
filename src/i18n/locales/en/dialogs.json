@@ -57,16 +57,6 @@
     "cancel": "Cancel",
     "select": "Select"
   },
-  "costItemPicker": {
-    "title": "Link to estimate line",
-    "searchPlaceholder": "Search by description or code...",
-    "suggestions": "Suggestions",
-    "results": "Results ({{count}})",
-    "allLines": "All lines",
-    "unlink": "Unlink",
-    "cancel": "Cancel",
-    "link": "Link"
-  },
   "resourceTypes": {
     "arbeid": "Labour",
     "materieel": "Equipment",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} per {{unit}}",
     "noLines": "This item has no lines or price to save.",
     "notStored": "Not saved: this browser cannot store the recipe.",
-    "replaces": "You already have a recipe with this name. Saving replaces it."
+    "replaces": "You already have a recipe with this name. Saving replaces it.",
+    "name": "Name"
   },
   "resourcePrices": {
     "filter": "Filter by code or description",

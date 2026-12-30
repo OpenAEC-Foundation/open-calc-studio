@@ -106,10 +106,10 @@ export async function loadSettings(): Promise<AppSettings> {
 
 export function sanitizeWorkspaceLayouts(input: unknown): WorkspaceLayout[] {
   if (!Array.isArray(input)) return [];
-  const views = new Set(['wizard', 'grid', 'review', 'promptBudget', 'urenstaart', 'rapport', 'uitvoering', 'ifc', 'offerte', 'spreadsheet', 'viewer3d', 'pdf']);
+  const views = new Set(['wizard', 'grid', 'review', 'promptBudget', 'urenstaart', 'rapport', 'uitvoering', 'ifc', 'spreadsheet', 'viewer3d', 'pdf']);
   const seen = new Set<string>(['measure', 'estimate', 'review']);
-  // Een indeling die op het vervallen scherm Samenvatting stond blijft bewaard en opent Rapporten.
-  const migrated = input.map(layout => layout && typeof layout === 'object' ? { ...layout, activeContentTab: migrateRemovedContentTab(layout.activeContentTab) } : layout);
+  // Een indeling die op het vervallen scherm Samenvatting stond blijft bewaard en opent Rapporten; Offerte (#129) opent de begroting.
+  const migrated = input.map(layout => layout && typeof layout === 'object' ? { ...layout, activeContentTab: layout.activeContentTab === 'offerte' ? 'grid' : migrateRemovedContentTab(layout.activeContentTab) } : layout);
   return migrated.filter((layout): layout is WorkspaceLayout => {
     if (!layout || typeof layout !== 'object' || typeof layout.id !== 'string' || !layout.id || seen.has(layout.id) || typeof layout.name !== 'string' || !layout.name.trim() || !views.has(layout.activeContentTab)) return false;
     if (!['showSchedulePanel', 'showPropertiesPanel', 'showChatPanel'].every(key => typeof layout[key] === 'boolean')) return false;

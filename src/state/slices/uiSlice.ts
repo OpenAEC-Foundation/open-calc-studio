@@ -29,7 +29,7 @@ export function savePropertiesPanel(open: boolean): void {
 
 export type ThemeName = 'default' | 'light' | 'dark' | 'blue' | 'amber-navy' | 'warm-ember' | 'highContrast';
 export type DialogType = 'settings' | 'about' | 'company' | 'wizard' | 'costRecipe' | 'priceUpdates' | 'revisions' | 'resourcePrices' | null;
-export type ContentTab = 'wizard' | 'grid' | 'review' | 'promptBudget' | 'urenstaart' | 'rapport' | 'uitvoering' | 'ifc' | 'offerte' | 'spreadsheet' | 'viewer3d' | 'pdf' | 'cad';
+export type ContentTab = 'wizard' | 'grid' | 'review' | 'promptBudget' | 'urenstaart' | 'rapport' | 'uitvoering' | 'ifc' | 'spreadsheet' | 'viewer3d' | 'pdf' | 'cad';
 
 const LAST_VIEW_KEY = 'ocs-last-view';
 /** Views that open fine on their own after a reload; drawings, models and sheets need their file, so those start on the estimate. */
@@ -46,7 +46,7 @@ export function initialContentTab(): ContentTab {
   return restorableContentTab() ?? 'grid';
 }
 export type ReportMode = 'client' | 'internal';
-export type ReportView = 'werkbeschrijving' | 'hoofdaanneming' | 'onderaanneming' | 'inschrijfstaat' | 'nacalculatie' | 'bouw1' | 'ibis' | 'directie' | 'offerte' | 'afmetingenstaat' | 'standvanhetwerk' | 'termijnstaat'
+export type ReportView = 'werkbeschrijving' | 'hoofdaanneming' | 'onderaanneming' | 'inschrijfstaat' | 'nacalculatie' | 'bouw1' | 'ibis' | 'directie' | 'afmetingenstaat' | 'standvanhetwerk' | 'termijnstaat'
   // Spaanse projectdocumenten (#161), alleen in het lint bij Spanje en Mexico.
   | ProjectDocumentView;
 export type PageOrientation = 'portrait' | 'landscape';
@@ -230,11 +230,6 @@ export const createUiSlice: StateCreator<UiSlice> = (set, get) => ({
     set({ uiZoom: z });
   },
   setActiveContentTab: (activeContentTab) => {
-    const HIDE_EXP = import.meta.env.VITE_HIDE_EXPERIMENTAL === 'true';
-    if (HIDE_EXP && (['offerte'] as ContentTab[]).includes(activeContentTab)) {
-      set({ activeContentTab: 'grid' });
-      return;
-    }
     set({ activeContentTab });
     localStore.setItem(LAST_VIEW_KEY, activeContentTab);
   },

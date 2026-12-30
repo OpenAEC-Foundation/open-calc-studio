@@ -648,7 +648,7 @@ export interface DocumentData {
   companyInfo: CompanyInfo;
   subSheets: SubSheet[];
   activeSubSheetId: string | null;
-  offerte: OfferteDocument;
+  offerte: OfferteDocument | undefined;
   projectInfo: ProjectInfo;
   snapshots: ProjectSnapshot[];
   undoStack: { items: CostItem[]; description: string }[];
@@ -715,7 +715,8 @@ export interface SubSheetCell {
   borders?: CellBorders;
 }
 
-// ── Offerte module ──
+// ── Offerte ──
+// De offerteschermen zijn weg (#129). De gegevens in een bestand blijven bewaard bij openen en opslaan.
 
 export type OfferteType = 'particulier' | 'raw' | 'eenvoudig';
 export type OfferteSectionType = 'technisch' | 'opties' | 'opdrachtgever' | 'betalingstermijnen' | 'garanties' | 'vrij' | 'meerwerk';
@@ -1090,22 +1091,6 @@ export interface ProjectInfo {
   projectFotos: OfferteImage[];
   aanhefType: string;  // 'dhr' | 'mevr' | 'fam' | etc.
   aanhefNaam: string;
-}
-
-export interface OfferteTemplate {
-  id: string;
-  name: string;
-  projectType: string;
-  sections: OfferteTemplateSection[];
-  defaultBetalingstermijnen: BetalingsTermijn[];
-  defaultGaranties: Garantie[];
-  defaultVoorwaarden: string;
-}
-
-export interface OfferteTemplateSection {
-  titel: string;
-  type: OfferteSectionType;
-  linkedChapterCodes: string[];
 }
 
 export function createDefaultProjectInfo(): ProjectInfo {

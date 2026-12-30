@@ -3,7 +3,6 @@
     "file": "Fișier",
     "home": "Deviz",
     "rapportage": "Rapoarte",
-    "offerte": "Ofertă",
     "spreadsheet": "Foaie de calcul",
     "tekstopmaak": "Formatare text"
   },
@@ -229,33 +228,5 @@
     "histUnderline": "Text subliniat",
     "histAlign": "Alinierea textului",
     "histSize": "Dimensiunea textului"
-  },
-  "offerte": {
-    "type": "TIP",
-    "particulier": "Persoană fizică{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Simplă",
-    "sections": "SECȚIUNI",
-    "technisch": "Tehnică",
-    "opties": "Opțiuni",
-    "vrij": "Liberă",
-    "meerwerk": "Suplimentare",
-    "remove": "Eliminare",
-    "document": "DOCUMENT",
-    "gegevens": "Date",
-    "termijnen": "Termene",
-    "garanties": "Garanții",
-    "version": "VERSIUNE",
-    "send": "Trimitere",
-    "sentPrefix": "Trimisă",
-    "concept": "Ciornă",
-    "conceptPrefix": "Ciornă",
-    "export": "EXPORT",
-    "pdfQuotation": "Ofertă PDF",
-    "printBtn": "Tipărire",
-    "applyTemplate": "Aplicare șablon...",
-    "templateGroup": "Șablon",
-    "desktopRequired": "Exportul PDF și tipărirea ofertei necesită aplicația desktop.",
-    "pdfFailed": "PDF-ul ofertei nu a putut fi creat"
   }
 }

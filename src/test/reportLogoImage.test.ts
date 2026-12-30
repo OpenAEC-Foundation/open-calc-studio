@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createLogoImage } from '@/services/offerte/imageService';
+import { createLogoImage } from '@/services/report/logoImage';
 
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 

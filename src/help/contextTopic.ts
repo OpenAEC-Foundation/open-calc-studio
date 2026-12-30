@@ -47,8 +47,6 @@ export const VIEW_TOPICS: Record<ContentTab, string | undefined> = {
   uitvoering: 'execution',
   // The IFC view shows the IFC file the estimate exports to.
   ifc: 'export',
-  // The quotation view is hidden and has no help topic yet.
-  offerte: undefined,
   spreadsheet: 'spreadsheet',
   viewer3d: 'ifc',
   pdf: 'pdf',

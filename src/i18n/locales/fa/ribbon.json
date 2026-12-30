@@ -3,7 +3,6 @@
     "file": "فایل",
     "home": "برآورد",
     "rapportage": "گزارش‌ها",
-    "offerte": "پیشنهاد قیمت",
     "spreadsheet": "صفحه‌گسترده",
     "tekstopmaak": "قالب‌بندی متن"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "زیرخط متن",
     "histAlign": "تراز متن",
     "histSize": "اندازه متن"
-  },
-  "offerte": {
-    "type": "نوع",
-    "particulier": "کارفرمای خصوصی{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "ساده",
-    "sections": "بخش‌ها",
-    "technisch": "فنی",
-    "opties": "گزینه‌ها",
-    "vrij": "آزاد",
-    "meerwerk": "کار اضافی",
-    "remove": "حذف",
-    "document": "سند",
-    "gegevens": "اطلاعات",
-    "termijnen": "اقساط",
-    "garanties": "ضمانت‌ها",
-    "version": "نسخه",
-    "send": "ارسال",
-    "sentPrefix": "ارسال‌شده",
-    "concept": "پیش‌نویس",
-    "conceptPrefix": "پیش‌نویس",
-    "export": "خروجی",
-    "pdfQuotation": "پیشنهاد قیمت PDF",
-    "printBtn": "چاپ",
-    "applyTemplate": "اعمال الگو...",
-    "templateGroup": "الگو",
-    "desktopRequired": "خروجی PDF و چاپ پیشنهاد قیمت به برنامه رومیزی نیاز دارد.",
-    "pdfFailed": "PDF پیشنهاد قیمت ساخته نشد"
   }
 }

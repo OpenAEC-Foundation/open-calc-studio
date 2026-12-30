@@ -108,6 +108,8 @@
 
 ### 1.6 OfferteDocument
 
+Er is geen scherm of rapport meer voor (#129). Gegevens uit een geopend bestand blijven bewaard bij opslaan.
+
 | Veld | Type | Omschrijving |
 |------|------|-------------|
 | `id` | `string` | UUID |
@@ -698,7 +700,6 @@ Bron: `src/services/print/printService.ts`
 | `inschrijfstaat` | Inschrijfstaat | alle (excl. staart/witregel) | Nr, Code, Omschrijving, Hoeveelheid, Eenheid, Verr., Eenheidsprijs, Bedrag |
 | `nacalculatie` | Nacalculatie | alle (excl. staart/witregel) | Nr, Code, Omschrijving, Hoeveelheid, Eenheid, Prijs/middel, Eenheidsprijs, Bedrag |
 | `bouw1` | Bouw 1 Begroting | alle | Hst, Par, Nr, Omschrijving, Aantal, Eh, Prijs, Norm, Uren, Tar, Loon, Materiaal, Materieel, Stelpost, Ond.aann., Kosten/eh, Subtotaal, Totaal |
-| `offerte` | Offerte | n.v.t. | Eigen layout |
 
 #### Functies
 
@@ -949,33 +950,17 @@ Alle velden hebben corresponderende setter-methoden (`setTheme`, `setReportView`
 | `setSubSheetCells` | `(sheetId, cells) => void` | Stel meerdere cellen in |
 | `getSubSheet` | `(id) => SubSheet \| undefined` | Haal blad op |
 
-### 7.13 OfferteSlice
+### 7.13 ProjectDataSlice
 
 | State | Type |
 |-------|------|
-| `offerte` | `OfferteDocument` |
-| `activeSectionId` | `string \| null` |
+| `offerte` | `OfferteDocument \| undefined` |
+| `projectInfo` | `ProjectInfo` |
 
 | Actie | Omschrijving |
 |-------|-------------|
-| `setOfferteType(type)` | Stel offertetype in |
-| `setOfferteField(partial)` | Werk offertevelden bij |
-| `setGeadresseerde(partial)` | Werk geadresseerde bij |
-| `setOfferte(doc)` | Vervang volledig offertedocument |
-| `resetOfferte()` | Reset naar standaardwaarden |
-| `addSection(type, titel?)` | Voeg sectie toe |
-| `removeSection(id)` | Verwijder sectie |
-| `updateSection(id, updates)` | Werk sectie bij |
-| `moveSectionUp(id)` / `moveSectionDown(id)` | Verplaats sectie |
-| `addSectionItem(sectionId)` | Voeg item toe aan sectie |
-| `removeSectionItem(sectionId, itemId)` | Verwijder item uit sectie |
-| `updateSectionItem(sectionId, itemId, updates)` | Werk item bij |
-| `addBetalingsTermijn()` | Voeg betalingstermijn toe |
-| `removeBetalingsTermijn(id)` | Verwijder betalingstermijn |
-| `updateBetalingsTermijn(id, updates)` | Werk betalingstermijn bij |
-| `addGarantie()` | Voeg garantie toe |
-| `removeGarantie(id)` | Verwijder garantie |
-| `updateGarantie(id, updates)` | Werk garantie bij |
+| `setOfferte(doc)` | Bewaar de offertegegevens van een geopend bestand |
+| `setProjectInfo(partial)` | Werk projectgegevens bij |
 
 ### 7.14 VersionSlice
 

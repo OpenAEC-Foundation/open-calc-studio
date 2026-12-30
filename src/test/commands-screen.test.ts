@@ -54,9 +54,6 @@ describe('reports', () => {
     expect(await refused('report.savePdf', { path: 'C:/out/a.pdf' })).toContain('overwrite: true');
     expect(await refused('report.savePdf', { path: 'C:/out/a.doc' })).toContain('.pdf');
     expect(await refused('report.savePdf', { path: 'b.pdf' })).toContain('full path');
-    store().setActiveContentTab('offerte');
-    expect(await refused('report.savePdf', { path: 'C:/out/b.pdf' })).toContain('Give report');
-    store().setActiveContentTab('rapport');
     expect(files.invoke).not.toHaveBeenCalled();
     await run('report.savePdf', { path: 'C:/out/a.pdf', overwrite: true });
     expect(files.invoke).toHaveBeenCalledTimes(1);

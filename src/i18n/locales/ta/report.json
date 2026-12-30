@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 மதிப்பீடு",
     "directie": "வாடிக்கையாளர் மதிப்பீடு",
     "directieTitle": "வாடிக்கையாளர் மதிப்பீடு (கட்டடப் பணிகள்)",
-    "offerte": "விலைப்புள்ளி",
     "afmetingenstaat": "அளவீட்டுப் புத்தகம்",
     "standvanhetwerk": "பணி முன்னேற்ற அறிக்கை",
     "termijnstaat": "செலுத்துதல் சான்றிதழ்",
@@ -204,19 +203,6 @@
     "phone": "தொ.பே.",
     "email": "மின்னஞ்சல்",
     "fax": "தொலைநகல்"
-  },
-  "offerte": {
-    "title": "விலைப்புள்ளி {{number}}",
-    "heading": "விலைப்புள்ளி {{number}} — {{date}}",
-    "paymentTerms": "கட்டண நிபந்தனைகள்",
-    "guarantees": "உத்தரவாதங்கள்",
-    "conditions": "நிபந்தனைகள்",
-    "validity": "இந்த விலைப்புள்ளி {{days}} நாட்களுக்குச் செல்லுபடியாகும்.",
-    "approval": "ஒப்புதல்:",
-    "images": "[{{count}} படம்]",
-    "totalOffer": "இந்தப் பணியை நாங்கள் இந்தத் தொகைக்குச் செய்து தர முடியும்: {{amount}}",
-    "inclVatNote": "இந்தத் தொகையில் {{taxName, tax:ஜிஎஸ்டி}} ({{rate}}) அடங்கும்.",
-    "inclVatNoteMixed": "இந்தத் தொகையில் {{taxName, tax:ஜிஎஸ்டி}} அடங்கும்."
   },
   "projectDocs": {
     "presupuestoMediciones": "மதிப்பீடு மற்றும் அளவீடுகள்",

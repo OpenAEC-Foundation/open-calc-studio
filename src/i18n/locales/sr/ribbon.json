@@ -3,7 +3,6 @@
     "file": "Датотека",
     "home": "Предрачун",
     "rapportage": "Извештаји",
-    "offerte": "Понуда",
     "spreadsheet": "Табела",
     "tekstopmaak": "Обликовање текста"
   },
@@ -229,33 +228,5 @@
     "histUnderline": "Подвучени текст",
     "histAlign": "Поравнање текста",
     "histSize": "Величина текста"
-  },
-  "offerte": {
-    "type": "ВРСТА",
-    "particulier": "Приватни{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Једноставна",
-    "sections": "ОДЕЉЦИ",
-    "technisch": "Технички",
-    "opties": "Опције",
-    "vrij": "Слободан",
-    "meerwerk": "Додатни радови",
-    "remove": "Уклони",
-    "document": "ДОКУМЕНТ",
-    "gegevens": "Подаци",
-    "termijnen": "Рате",
-    "garanties": "Гаранције",
-    "version": "ВЕРЗИЈА",
-    "send": "Пошаљи",
-    "sentPrefix": "Послато",
-    "concept": "Нацрт",
-    "conceptPrefix": "Нацрт",
-    "export": "ИЗВОЗ",
-    "pdfQuotation": "PDF понуда",
-    "printBtn": "Штампа",
-    "applyTemplate": "Примени шаблон...",
-    "templateGroup": "Шаблон",
-    "desktopRequired": "PDF извоз и штампа понуде захтевају десктоп апликацију.",
-    "pdfFailed": "PDF понуде се не може направити"
   }
 }

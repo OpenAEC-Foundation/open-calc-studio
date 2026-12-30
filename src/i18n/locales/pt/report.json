@@ -9,7 +9,6 @@
     "bouw2": "Orçamento Bouw 2",
     "directie": "Estimativa do dono de obra",
     "directieTitle": "Estimativa orçamental do dono de obra (edificação)",
-    "offerte": "Proposta",
     "afmetingenstaat": "Mapa de medições",
     "standvanhetwerk": "Situação dos trabalhos",
     "termijnstaat": "Certificado de pagamento",
@@ -204,19 +203,6 @@
     "phone": "tel.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "offerte": {
-    "title": "Proposta {{number}}",
-    "heading": "Proposta {{number}} — {{date}}",
-    "paymentTerms": "Condições de pagamento",
-    "guarantees": "Garantias",
-    "conditions": "Condições",
-    "validity": "Esta proposta é válida por {{days}} dias.",
-    "approval": "De acordo:",
-    "images": "[{{count}} img.]",
-    "totalOffer": "Podemos executar estes trabalhos por: {{amount}}",
-    "inclVatNote": "Este valor inclui {{taxName, tax:IVA}} ({{rate}}).",
-    "inclVatNoteMixed": "Este valor inclui {{taxName, tax:IVA}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Orçamento e medições",

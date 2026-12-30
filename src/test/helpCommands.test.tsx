@@ -58,7 +58,6 @@ afterEach(async () => {
   node.remove();
   vi.useRealTimers();
   vi.unstubAllGlobals();
-  vi.unstubAllEnvs();
   vi.restoreAllMocks();
 });
 
@@ -122,10 +121,7 @@ describe('listCommands', () => {
     expect(listCommands().find((c) => c.id === 'nav.estimate')!.label).not.toBe('Estimate');
   });
 
-  it('leaves out what is not there: the hidden experimental tab and controls of absent features', () => {
-    expect(listCommands().some((c) => c.id.startsWith('quote.'))).toBe(true);
-    vi.stubEnv('VITE_HIDE_EXPERIMENTAL', 'true');
-    expect(listCommands().some((c) => c.id.startsWith('quote.'))).toBe(false);
+  it('leaves out controls of absent features', () => {
     useAppStore.getState().updateItem(post, 'excelLink', null);
     expect(listCommands().some((c) => c.id === 'home.updateExcel')).toBe(false);
   });
@@ -174,11 +170,9 @@ describe('showCommand', () => {
     expect(node.querySelector('.ribbon-tabs')!.textContent).not.toContain(tabText('tekstopmaak'));
   });
 
-  it('does nothing for an unknown id or a hidden experimental button', async () => {
+  it('does nothing for an unknown id', async () => {
     await render();
     await show('no.such.button');
-    vi.stubEnv('VITE_HIDE_EXPERIMENTAL', 'true');
-    await show('quote.pdf');
     expect(activeTabText()).toBe(tabText('home'));
     expect(marked()).toEqual([]);
   });

@@ -5,7 +5,7 @@ import type { AppSettings } from '@/utils/settings';
 import { isTauriEnvironment } from '@/services/file/nativeFileService';
 import { byId, checkPath, desktop, fail, store, type Handlers } from './common';
 
-/** The reports, by the names of the commands. The quotation comes with its own commands. */
+/** The reports, by the names of the commands. */
 export const REPORT = {
   bouw1: 'bouw1', ibis: 'ibis', clientBudget: 'directie', workDescription: 'werkbeschrijving', mainContract: 'hoofdaanneming', subcontract: 'onderaanneming',
   tenderSchedule: 'inschrijfstaat', postCalculation: 'nacalculatie', measurementSheet: 'afmetingenstaat',
@@ -55,7 +55,6 @@ export const screenHandlers: Handlers = {
   'report.savePdf': async ({ path, report, pageSize, pageOrientation, overwrite }: { path: string; report?: Report; pageSize?: PageSize; pageOrientation?: PageOrientation; overwrite?: boolean }) => {
     if (!isTauriEnvironment()) fail('only in the desktop app.');
     if (!/\.pdf$/i.test(path)) fail('path has to end in .pdf.');
-    if (!report && store().activeContentTab === 'offerte') fail('the quotation is on the screen, and it has no command yet. Give report.');
     const reportView = report ? REPORT[report] : store().reportView;
     await checkPath(path, overwrite);
     const { outputPath } = await desktop<{ outputPath: string }>('export.pdf', { outputPath: path, reportView, pageSize, pageOrientation });

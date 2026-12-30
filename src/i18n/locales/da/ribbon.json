@@ -3,7 +3,6 @@
     "file": "Filer",
     "home": "Budget",
     "rapportage": "Rapporter",
-    "offerte": "Tilbud",
     "spreadsheet": "Regneark",
     "tekstopmaak": "Tekstformatering"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Tekst understreget",
     "histAlign": "Tekstjustering",
     "histSize": "Tekststørrelse"
-  },
-  "offerte": {
-    "type": "TYPE",
-    "particulier": "Pri{{taxName, tax:vat}}",
-    "raw": "RAW",
-    "eenvoudig": "Enkel",
-    "sections": "AFSNIT",
-    "technisch": "Teknisk",
-    "opties": "Optioner",
-    "vrij": "Frit",
-    "meerwerk": "Ekstraarbejde",
-    "remove": "Fjern",
-    "document": "DOKUMENT",
-    "gegevens": "Oplysninger",
-    "termijnen": "Terminer",
-    "garanties": "Garantier",
-    "version": "VERSION",
-    "send": "Send",
-    "sentPrefix": "Sendt",
-    "concept": "Udkast",
-    "conceptPrefix": "Udkast",
-    "export": "EKSPORT",
-    "pdfQuotation": "PDF-tilbud",
-    "printBtn": "Udskriv",
-    "applyTemplate": "Anvend skabelon …",
-    "templateGroup": "Skabelon",
-    "desktopRequired": "PDF-eksport og udskrivning af tilbud kræver skrivebordsprogrammet.",
-    "pdfFailed": "Tilbuds-PDF kunne ikke oprettes"
   }
 }

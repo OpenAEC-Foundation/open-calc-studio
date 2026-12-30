@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 költségvetés",
     "directie": "Megrendelői költségvetés",
     "directieTitle": "Megrendelői költségbecslés (építési munkák)",
-    "offerte": "Árajánlat",
     "afmetingenstaat": "Felmérési napló",
     "standvanhetwerk": "Készültségi kimutatás",
     "termijnstaat": "Fizetési igazolás",
@@ -204,19 +203,6 @@
     "phone": "tel.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "offerte": {
-    "title": "Árajánlat {{number}}",
-    "heading": "Árajánlat {{number}} — {{date}}",
-    "paymentTerms": "Fizetési feltételek",
-    "guarantees": "Garanciák",
-    "conditions": "Feltételek",
-    "validity": "Ez az árajánlat {{days}} napig érvényes.",
-    "approval": "Elfogadva:",
-    "images": "[{{count}} kép]",
-    "totalOffer": "Ezeket a munkákat a következő áron tudjuk elvégezni: {{amount}}",
-    "inclVatNote": "Az összeg tartalmazza az áfát ({{rate}}).{{taxName, tax:__optional__}}",
-    "inclVatNoteMixed": "Az összeg tartalmazza az áfát.{{taxName, tax:__optional__}}"
   },
   "projectDocs": {
     "presupuestoMediciones": "Költségvetés felmértékkel",

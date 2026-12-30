@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 Troškovnik",
     "directie": "Troškovnik za naručitelja",
     "directieTitle": "Troškovnik za naručitelja (građevinski radovi)",
-    "offerte": "Ponuda",
     "afmetingenstaat": "Izmjera",
     "standvanhetwerk": "Stanje radova",
     "termijnstaat": "Privremena situacija",
@@ -204,19 +203,6 @@
     "phone": "tel.",
     "email": "e-pošta",
     "fax": "faks"
-  },
-  "offerte": {
-    "title": "Ponuda {{number}}",
-    "heading": "Ponuda {{number}} — {{date}}",
-    "paymentTerms": "Uvjeti plaćanja",
-    "guarantees": "Jamstva",
-    "conditions": "Uvjeti",
-    "validity": "Ova ponuda vrijedi {{days}} dana.",
-    "approval": "Suglasan:",
-    "images": "[{{count}} sl.]",
-    "totalOffer": "Ove radove možemo izvesti za: {{amount}}",
-    "inclVatNote": "Ovaj iznos uključuje {{taxName, tax:PDV}} ({{rate}}).",
-    "inclVatNoteMixed": "Ovaj iznos uključuje {{taxName, tax:PDV}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Troškovnik s izmjerama",

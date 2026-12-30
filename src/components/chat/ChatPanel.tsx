@@ -354,8 +354,8 @@ Staartkosten: ${staartItems.map(s => `${s.description} ${s.staartPercentage ?? '
           type="button"
           onClick={handleSend}
           disabled={!input.trim() || !activeDocId}
-          title={t('ribbon:offerte.send')}
-          aria-label={t('ribbon:offerte.send')}
+          title={t('chat.send')}
+          aria-label={t('chat.send')}
         >
           <span aria-hidden="true">➤</span>
         </button>

@@ -1,7 +1,7 @@
 // knownbugs #58 / issue #66 punt 1: een .ifcCalc openen via dubbelklikken
 // (bestandskoppeling) of slepen moet het hele project laden, ook de offerte en
-// de snapshots. Anders zet addDocument een standaardofferte en een lege
-// snapshotlijst neer en overschrijft Ctrl+S het originele bestand daarmee.
+// de snapshots. Anders zijn die leeg en
+// overschrijft Ctrl+S het originele bestand daarmee.
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
@@ -54,7 +54,7 @@ import App from '@/App';
 import { useAppStore } from '@/state/appStore';
 import { serializeProject } from '@/services/file/fileService';
 import { createDefaultSchedule } from '@/data/defaultBudget';
-import { createDefaultOfferte } from '@/state/slices/offerteSlice';
+import { fullProject } from './helpers/fullProject';
 import type { ProjectSnapshot } from '@/types/costModel';
 
 let node: HTMLDivElement;
@@ -64,7 +64,7 @@ let atStart = initial;
 
 function projectJson(tag: string): string {
   const schedule = createDefaultSchedule();
-  const offerte = { ...createDefaultOfferte(), offerteNummer: `OFF-${tag}`, voorwaarden: `Voorwaarden ${tag}` };
+  const offerte = { ...fullProject().offerte!, offerteNummer: `OFF-${tag}`, voorwaarden: `Voorwaarden ${tag}` };
   const snapshot: ProjectSnapshot = {
     id: `snap-${tag}`, label: `Versie ${tag}`, timestamp: '2026-11-01T10:00:00.000Z', type: 'verstuurd',
     notitie: '', schedule, items: [], totaalExclBtw: 0,
@@ -95,13 +95,13 @@ afterAll(async () => {
 });
 
 beforeEach(() => {
-  // Elke test begint met de standaard-store (standaardofferte, geen snapshots).
+  // Elke test begint met de standaard-store (geen offerte, geen snapshots).
   useAppStore.setState(initial, true);
 });
 
 it('a file the app was started with opens once, without the sample next to it', () => {
   expect(atStart.documents.map((d) => d.fileName)).toEqual(['Start']);
-  expect(atStart.offerte.offerteNummer).toBe('OFF-start');
+  expect(atStart.offerte?.offerteNummer).toBe('OFF-start');
   expect(sample).not.toHaveBeenCalled();
 });
 
@@ -114,8 +114,8 @@ it('opening a project by double-click (file association) keeps its quote and sna
   const doc = s.documents.find((d) => d.id === s.activeDocumentId)!;
   expect(doc.filePath).toBe(path);
   expect(doc.fileName).toBe('Dubbelklik');
-  expect(s.offerte.offerteNummer).toBe('OFF-assoc');
-  expect(s.offerte.voorwaarden).toBe('Voorwaarden assoc');
+  expect(s.offerte?.offerteNummer).toBe('OFF-assoc');
+  expect(s.offerte?.voorwaarden).toBe('Voorwaarden assoc');
   expect(s.snapshots.map((x) => x.label)).toEqual(['Versie assoc']);
 });
 
@@ -127,7 +127,7 @@ it('opening a project by drag-and-drop keeps its quote and snapshots', async () 
   const doc = s.documents.find((d) => d.id === s.activeDocumentId)!;
   expect(doc.filePath).toBe(path);
   expect(doc.fileName).toBe('Gesleept');
-  expect(s.offerte.offerteNummer).toBe('OFF-drop');
-  expect(s.offerte.voorwaarden).toBe('Voorwaarden drop');
+  expect(s.offerte?.offerteNummer).toBe('OFF-drop');
+  expect(s.offerte?.voorwaarden).toBe('Voorwaarden drop');
   expect(s.snapshots.map((x) => x.label)).toEqual(['Versie drop']);
 });

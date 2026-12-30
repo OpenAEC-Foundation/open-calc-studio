@@ -9,13 +9,10 @@ import HomeTab from '@/components/ribbon/HomeTab';
 import RibbonTab from '@/components/ribbon/RibbonTab';
 import FindReplaceDialog from '@/components/grid/FindReplaceDialog';
 import { ChatPanel } from '@/components/chat/ChatPanel';
-import { ProjectInfoEditor } from '@/components/offerte/ProjectInfoEditor';
 import SettingsDialog from '@/components/settings/SettingsDialog';
-import CostItemPicker from '@/components/common/CostItemPicker';
 import ExcelCellPicker from '@/components/common/ExcelCellPicker';
 import { CurrencyPicker } from '@/components/report/CurrencyPicker';
 import { currencyOptions } from '@/utils/currencies';
-import type { ProjectInfo } from '@/types/costModel';
 import { loadWorkbookReader } from '@/services/importers/loadWorkbookReader';
 
 const files = vi.hoisted(() => new Map<string, Uint8Array>());
@@ -118,15 +115,6 @@ describe('knownbug 202: lint', () => {
 });
 
 describe('knownbug 203: labels horen bij hun veld', () => {
-  it('Projectgegevens van de offerte', async () => {
-    const info = { projectType: '', architect: '', locatie: '', bouwmethode: '', tekeningSoort: '', aanhefType: 'dhr', aanhefNaam: '', renderImages: [], projectFotos: [] } as unknown as ProjectInfo;
-    await mount(<ProjectInfoEditor projectInfo={info} onChange={() => {}} />);
-    const labels = [...node.querySelectorAll<HTMLLabelElement>('.offerte-form-grid > label')];
-    expect(labels.length).toBe(6);
-    for (const label of labels) expect(label.control, label.textContent ?? '').not.toBeNull();
-    expect(unnamedFields(node.querySelector('.offerte-form-grid')!)).toEqual([]);
-  });
-
   it('Voorkeuren: taal, rapporttaal, getalnotatie en thema', async () => {
     await mount(<SettingsDialog open onClose={() => {}} theme="light" onThemeChange={() => {}} />);
     await settle();
@@ -155,24 +143,12 @@ describe('knownbug 204: symboolknoppen', () => {
     await mount(<ChatPanel />);
     const close = node.querySelector<HTMLButtonElement>('.chat-close:not(.chat-clear)')!;
     expect(close.getAttribute('aria-label')).toBe(i18next.t('close'));
-    expect(node.querySelector('.chat-send')!.getAttribute('aria-label')).toBe(i18next.t('offerte.send', { ns: 'ribbon' }));
+    expect(node.querySelector('.chat-send')!.getAttribute('aria-label')).toBe(i18next.t('chat.send'));
     expect(unnamedFields(node)).toEqual([]);
   });
 });
 
 describe('knownbug 201: kiezers als dialoog', () => {
-  it('de kostenregelkiezer is een dialoog; Escape annuleert', async () => {
-    const onCancel = vi.fn();
-    await mount(<CostItemPicker open offerteOnderdeel="" offerteOmschrijving="" linkedChapterId={null} currentLinkedId={null} onSelect={() => {}} onUnlink={() => {}} onCancel={onCancel} />);
-    const dialog = node.querySelector<HTMLElement>('[role="dialog"]')!;
-    expect(dialog.getAttribute('aria-modal')).toBe('true');
-    expect(document.getElementById(dialog.getAttribute('aria-labelledby')!)!.textContent).toBe(i18next.t('costItemPicker.title', { ns: 'dialogs' }));
-    expect(dialog.querySelector('.modal-close')!.getAttribute('aria-label')).toBe(i18next.t('close'));
-    expect(dialog.contains(document.activeElement)).toBe(true);
-    await press(document.activeElement!, 'Escape');
-    expect(onCancel).toHaveBeenCalled();
-  });
-
   it('de Excel-celkiezer: cellen zijn met Tab en pijltjes te bereiken en te kiezen', async () => {
     const ws: XLSX.WorkSheet = { '!ref': 'A1:B2', A1: { t: 's', v: 'Item' }, B1: { t: 'n', v: 5 }, A2: { t: 's', v: 'More' }, B2: { t: 'n', v: 42 } };
     const wb = XLSX.utils.book_new();

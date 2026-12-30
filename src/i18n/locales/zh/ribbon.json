@@ -3,7 +3,6 @@
     "file": "文件",
     "home": "预算",
     "rapportage": "报表",
-    "offerte": "报价单",
     "spreadsheet": "电子表格",
     "tekstopmaak": "文本格式"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "文本下划线",
     "histAlign": "文本对齐",
     "histSize": "字号"
-  },
-  "offerte": {
-    "type": "类型",
-    "particulier": "私人客户{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "简易",
-    "sections": "章节",
-    "technisch": "技术",
-    "opties": "选项",
-    "vrij": "自由",
-    "meerwerk": "增项",
-    "remove": "移除",
-    "document": "文档",
-    "gegevens": "资料",
-    "termijnen": "付款期",
-    "garanties": "质量保证",
-    "version": "版本",
-    "send": "发送",
-    "sentPrefix": "已发送",
-    "concept": "草稿",
-    "conceptPrefix": "草稿",
-    "export": "导出",
-    "pdfQuotation": "PDF 报价单",
-    "printBtn": "打印",
-    "applyTemplate": "应用模板…",
-    "templateGroup": "模板",
-    "desktopRequired": "报价单 PDF 导出和打印需要桌面版应用。",
-    "pdfFailed": "无法创建报价单 PDF"
   }
 }

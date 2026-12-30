@@ -12,7 +12,6 @@ import { contractDocument } from '@/services/execution/contractChanges';
 import { useAppStore } from '@/state/appStore';
 import { getReportRequestLocale } from '@/i18n/reportI18n';
 import { generateIfcCostFile } from '@/services/ifc/ifcCostGenerator';
-import { buildOfferteRequest } from '@/services/offerte/offerteRequest';
 import { variantCalculatedItems } from '@/services/grid/variantTotals';
 import { measurementSheetFor, projectDocumentFor, reportRequestItems, reportRequestSchedule } from '@/services/print/reportRequest';
 import { progressReportFor } from '@/services/print/progressReportRequest';
@@ -23,7 +22,7 @@ export type ApiExportAction = 'export_pdf_request' | 'export_ifc_request';
 
 const PDF_VIEWS = new Set([
   'werkbeschrijving', 'hoofdaanneming', 'onderaanneming', 'inschrijfstaat',
-  'nacalculatie', 'bouw1', 'ibis', 'directie', 'offerte', 'afmetingenstaat', 'standvanhetwerk',
+  'nacalculatie', 'bouw1', 'ibis', 'directie', 'afmetingenstaat', 'standvanhetwerk',
   'termijnstaat',
   ...PROJECT_DOCUMENT_VIEWS,
 ]);
@@ -54,10 +53,6 @@ export async function exportPdf(data: Record<string, unknown>): Promise<string> 
   const outputPath = await resolveOutputPath(data.outputPath, `${schedule.name || 'begroting'}-${reportView}`, 'pdf');
   const locale = await getReportRequestLocale(undefined, schedule.currency, schedule.country ?? null);
 
-  if (reportView === 'offerte') {
-    await invoke('generate_offerte_pdf', { request: { ...buildOfferteRequest(store), pageSize: (data.pageSize as string) || store.pageSize, ...locale }, outputPath });
-    return outputPath;
-  }
   // Alle regels van de gekozen variant, met totalen over die variant (zoals
   // grid en statusbalk). Rust toont bij "alleen hoofdstuktotalen" (schedule.
   // reportChapterTotalsOnly) alleen de hoofdstukken, maar rekent de staart

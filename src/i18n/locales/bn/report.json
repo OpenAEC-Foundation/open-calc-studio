@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 প্রাক্কলন",
     "directie": "ক্লায়েন্ট প্রাক্কলন",
     "directieTitle": "ক্লায়েন্ট প্রাক্কলন (ভবন নির্মাণকাজ)",
-    "offerte": "কোটেশন",
     "afmetingenstaat": "পরিমাপ বই",
     "standvanhetwerk": "কাজের অগ্রগতি বিবরণী",
     "termijnstaat": "পেমেন্ট সার্টিফিকেট",
@@ -204,19 +203,6 @@
     "phone": "ফোন",
     "email": "ইমেইল",
     "fax": "ফ্যাক্স"
-  },
-  "offerte": {
-    "title": "কোটেশন {{number}}",
-    "heading": "কোটেশন {{number}} — {{date}}",
-    "paymentTerms": "পরিশোধের শর্ত",
-    "guarantees": "গ্যারান্টি",
-    "conditions": "শর্তাবলি",
-    "validity": "এই কোটেশন {{days}} দিন পর্যন্ত বৈধ।",
-    "approval": "সম্মত:",
-    "images": "[{{count}}টি ছবি]",
-    "totalOffer": "আমরা এই কাজটি এই মূল্যে সম্পন্ন করতে পারি: {{amount}}",
-    "inclVatNote": "এই অঙ্কে {{taxName, tax:ভ্যাট}} ({{rate}}) অন্তর্ভুক্ত।",
-    "inclVatNoteMixed": "এই অঙ্কে {{taxName, tax:ভ্যাট}} অন্তর্ভুক্ত।"
   },
   "projectDocs": {
     "presupuestoMediciones": "প্রাক্কলন ও পরিমাপ",

@@ -59,16 +59,6 @@
     "cancel": "Zrušiť",
     "select": "Vybrať"
   },
-  "costItemPicker": {
-    "title": "Prepojiť s riadkom rozpočtu",
-    "searchPlaceholder": "Hľadať podľa popisu alebo kódu...",
-    "suggestions": "Návrhy",
-    "results": "Výsledky ({{count}})",
-    "allLines": "Všetky riadky",
-    "unlink": "Zrušiť väzbu",
-    "cancel": "Zrušiť",
-    "link": "Prepojiť"
-  },
   "resourceTypes": {
     "arbeid": "Mzdy",
     "materieel": "Stroje",
@@ -193,7 +183,8 @@
     "ratio": "{{quantity}} na {{unit}}",
     "noLines": "Táto položka nemá riadky ani cenu na uloženie.",
     "notStored": "Neuložené: tento prehliadač nemôže recept uchovať.",
-    "replaces": "Vlastný recept s týmto názvom už existuje. Uložením sa nahradí."
+    "replaces": "Vlastný recept s týmto názvom už existuje. Uložením sa nahradí.",
+    "name": "Meno"
   },
   "resourcePrices": {
     "filter": "Filtrovať podľa kódu alebo popisu",

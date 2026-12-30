@@ -24,7 +24,7 @@ afterEach(() => {
 });
 
 describe('a printed report shows special characters as text', () => {
-  it.each(['bouw1', 'ibis', 'offerte', 'hoofdaanneming', 'onderaanneming', 'inschrijfstaat', 'nacalculatie', 'werkbeschrijving'] as const)('in the %s report', async view => {
+  it.each(['bouw1', 'ibis', 'hoofdaanneming', 'onderaanneming', 'inschrijfstaat', 'nacalculatie', 'werkbeschrijving'] as const)('in the %s report', async view => {
     const company = { logoRight: `data:image/png;base64,AA==${MARKUP}` } as Parameters<typeof generatePrintHtml>[4];
     const html = await generatePrintHtml(schedule(), items(), view, true, company);
     const page = new DOMParser().parseFromString(html, 'text/html');

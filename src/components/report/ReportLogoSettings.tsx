@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import { isTauriEnvironment } from '@/services/file/nativeFileService';
-import { createLogoImage, createLogoImageFromPath } from '@/services/offerte/imageService';
+import { createLogoImage, createLogoImageFromPath } from '@/services/report/logoImage';
 import { rememberLogos, setRememberLogos } from '@/services/company/rememberLogos';
 import './ReportLogoSettings.css';
 

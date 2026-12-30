@@ -11,6 +11,7 @@ import { createDefaultSchedule } from '@/data/defaultBudget';
 import { importBudget } from '@/lib/importers';
 import { exportTradxml } from '@/services/exporters';
 import { makeCostItem } from '@/services/importers/core';
+import { fullProject } from './helpers/fullProject';
 import { hostRecentPath } from '@/services/file/siteHost';
 
 vi.mock('@/hooks/useFileOperations', () => ({
@@ -83,7 +84,7 @@ describe('Openen vanuit de cloud (knownbug 70)', () => {
   it('laadt offerte, bedrijfsgegevens, spreadsheets, snapshots en projectinfo', async () => {
     const schedule = { ...createDefaultSchedule(), name: 'Cloud', projectInfo: { ...createDefaultSchedule().projectInfo!, architect: 'Kantoor' } } as never;
     const project = JSON.parse(serializeProject(schedule, [], { ...s().companyInfo, name: 'Bouwbedrijf X' }, [{ id: 'sheet', name: 'Blad', columns: 1, rows: 1, cells: {} }]));
-    project.offerte = { ...s().offerte, offerteNummer: 'Offerte cloud' };
+    project.offerte = { ...fullProject().offerte!, offerteNummer: 'Offerte cloud' };
     project.snapshots = [{ id: 'snap', name: 'Versie 1', createdAt: '2026-01-01T00:00:00.000Z', items: [], schedule }];
     useAppStore.setState({
       accountsUser: { sub: 'u', name: 'U' } as never,
@@ -96,7 +97,7 @@ describe('Openen vanuit de cloud (knownbug 70)', () => {
     await act(async () => { open.click(); await new Promise((r) => setTimeout(r, 0)); });
     expect(s().companyInfo.name).toBe('Bouwbedrijf X');
     expect(s().subSheets.map((x) => x.id)).toEqual(['sheet']);
-    expect(s().offerte.offerteNummer).toBe('Offerte cloud');
+    expect(s().offerte?.offerteNummer).toBe('Offerte cloud');
     expect(s().snapshots.map((x) => x.id)).toEqual(['snap']);
     expect(s().projectInfo.architect).toBe('Kantoor');
     expect(s().documents.find((d) => d.id === s().activeDocumentId)?.fileName).toBe('Raming');

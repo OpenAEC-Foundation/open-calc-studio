@@ -57,16 +57,6 @@
     "cancel": "Annuller",
     "select": "Vælg"
   },
-  "costItemPicker": {
-    "title": "Forbind til budgetlinje",
-    "searchPlaceholder": "Søg på beskrivelse eller kode …",
-    "suggestions": "Forslag",
-    "results": "Resultater ({{count}})",
-    "allLines": "Alle linjer",
-    "unlink": "Fjern forbindelse",
-    "cancel": "Annuller",
-    "link": "Forbind"
-  },
   "resourceTypes": {
     "arbeid": "Arbejdsløn",
     "materieel": "Materiel",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} pr. {{unit}}",
     "noLines": "Denne post har ingen linjer eller pris at gemme.",
     "notStored": "Ikke gemt: denne browser kan ikke opbevare opskriften.",
-    "replaces": "Der findes allerede en egen opskrift med dette navn. Når du gemmer, erstattes den."
+    "replaces": "Der findes allerede en egen opskrift med dette navn. Når du gemmer, erstattes den.",
+    "name": "Navn"
   },
   "resourcePrices": {
     "filter": "Filtrér på kode eller beskrivelse",

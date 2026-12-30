@@ -57,16 +57,6 @@
     "cancel": "취소",
     "select": "선택"
   },
-  "costItemPicker": {
-    "title": "내역서 행에 연결",
-    "searchPlaceholder": "명칭 또는 코드로 검색…",
-    "suggestions": "추천",
-    "results": "결과({{count}})",
-    "allLines": "모든 행",
-    "unlink": "연결 해제",
-    "cancel": "취소",
-    "link": "연결"
-  },
   "resourceTypes": {
     "arbeid": "노무",
     "materieel": "장비",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} {{unit}}당",
     "noLines": "이 항목에는 저장할 행이나 가격이 없습니다.",
     "notStored": "저장되지 않았습니다. 이 브라우저는 레시피를 보관할 수 없습니다.",
-    "replaces": "같은 이름의 사용자 레시피가 있습니다. 저장하면 바뀝니다."
+    "replaces": "같은 이름의 사용자 레시피가 있습니다. 저장하면 바뀝니다.",
+    "name": "이름"
   },
   "resourcePrices": {
     "filter": "코드 또는 설명으로 필터",

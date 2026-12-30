@@ -3,7 +3,6 @@
     "file": "Bestand",
     "home": "Begroting",
     "rapportage": "Rapportage",
-    "offerte": "Offerte",
     "spreadsheet": "Spreadsheet",
     "tekstopmaak": "Tekstopmaak"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Tekst onderstrepen",
     "histAlign": "Tekst uitlijnen",
     "histSize": "Tekstgrootte"
-  },
-  "offerte": {
-    "type": "TYPE",
-    "particulier": "Particulier{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Eenvoudig",
-    "sections": "SECTIES",
-    "technisch": "Technisch",
-    "opties": "Opties",
-    "vrij": "Vrij",
-    "meerwerk": "Meerwerk",
-    "remove": "Verwijder",
-    "document": "DOCUMENT",
-    "gegevens": "Gegevens",
-    "termijnen": "Termijnen",
-    "garanties": "Garanties",
-    "version": "VERSIE",
-    "send": "Versturen",
-    "sentPrefix": "Verstuurd",
-    "concept": "Concept",
-    "conceptPrefix": "Concept",
-    "export": "EXPORT",
-    "pdfQuotation": "PDF Offerte",
-    "printBtn": "Afdrukken",
-    "applyTemplate": "Template toepassen...",
-    "templateGroup": "Template",
-    "desktopRequired": "Offerte-PDF en afdrukken vereisen de desktopapplicatie.",
-    "pdfFailed": "Offerte-PDF kon niet worden gemaakt"
   }
 }

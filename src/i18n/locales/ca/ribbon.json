@@ -3,7 +3,6 @@
     "file": "Fitxer",
     "home": "Pressupost",
     "rapportage": "Informes",
-    "offerte": "Oferta",
     "spreadsheet": "Full de càlcul",
     "tekstopmaak": "Format del text"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Text subratllat",
     "histAlign": "Alineació del text",
     "histSize": "Mida del text"
-  },
-  "offerte": {
-    "type": "TIPUS",
-    "particulier": "Particular{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Senzilla",
-    "sections": "SECCIONS",
-    "technisch": "Tècnica",
-    "opties": "Opcions",
-    "vrij": "Lliure",
-    "meerwerk": "Millores",
-    "remove": "Suprimeix",
-    "document": "DOCUMENT",
-    "gegevens": "Dades",
-    "termijnen": "Terminis",
-    "garanties": "Garanties",
-    "version": "VERSIÓ",
-    "send": "Envia",
-    "sentPrefix": "Enviada",
-    "concept": "Esborrany",
-    "conceptPrefix": "Esborrany",
-    "export": "EXPORTA",
-    "pdfQuotation": "Oferta en PDF",
-    "printBtn": "Imprimeix",
-    "applyTemplate": "Aplica una plantilla...",
-    "templateGroup": "Plantilla",
-    "desktopRequired": "L'exportació a PDF i la impressió de l'oferta requereixen l'aplicació d'escriptori.",
-    "pdfFailed": "No s'ha pogut crear el PDF de l'oferta"
   }
 }

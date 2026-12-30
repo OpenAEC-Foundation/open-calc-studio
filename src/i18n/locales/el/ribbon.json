@@ -3,7 +3,6 @@
     "file": "Αρχείο",
     "home": "Προϋπολογισμός",
     "rapportage": "Αναφορές",
-    "offerte": "Προσφορά",
     "spreadsheet": "Φύλλο υπολογισμού",
     "tekstopmaak": "Μορφοποίηση κειμένου"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Κείμενο υπογραμμισμένο",
     "histAlign": "Στοίχιση κειμένου",
     "histSize": "Μέγεθος κειμένου"
-  },
-  "offerte": {
-    "type": "ΤΥΠΟΣ",
-    "particulier": "Ιδιώτης{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Απλή",
-    "sections": "ΕΝΟΤΗΤΕΣ",
-    "technisch": "Τεχνική",
-    "opties": "Επιλογές",
-    "vrij": "Ελεύθερη",
-    "meerwerk": "Πρόσθετα",
-    "remove": "Αφαίρεση",
-    "document": "ΕΓΓΡΑΦΟ",
-    "gegevens": "Στοιχεία",
-    "termijnen": "Πρόγραμμα πληρωμών",
-    "garanties": "Εγγυήσεις",
-    "version": "ΕΚΔΟΣΗ",
-    "send": "Αποστολή",
-    "sentPrefix": "Απεστάλη",
-    "concept": "Πρόχειρο",
-    "conceptPrefix": "Πρόχειρο",
-    "export": "ΕΞΑΓΩΓΗ",
-    "pdfQuotation": "Προσφορά PDF",
-    "printBtn": "Εκτύπωση",
-    "applyTemplate": "Εφαρμογή προτύπου...",
-    "templateGroup": "Πρότυπο",
-    "desktopRequired": "Η εξαγωγή PDF και η εκτύπωση προσφορών απαιτούν την εφαρμογή για υπολογιστή.",
-    "pdfFailed": "Δεν ήταν δυνατή η δημιουργία του PDF προσφοράς"
   }
 }

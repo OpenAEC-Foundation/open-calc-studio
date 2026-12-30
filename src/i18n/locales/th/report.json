@@ -9,7 +9,6 @@
     "bouw2": "ประมาณราคา Bouw 2",
     "directie": "ประมาณราคาสำหรับเจ้าของงาน",
     "directieTitle": "ประมาณราคาสำหรับเจ้าของงาน (งานอาคาร)",
-    "offerte": "ใบเสนอราคา",
     "afmetingenstaat": "บัญชีการวัดปริมาณ",
     "standvanhetwerk": "รายงานความคืบหน้าของงาน",
     "termijnstaat": "ใบเบิกงวดงาน",
@@ -204,19 +203,6 @@
     "phone": "โทร.",
     "email": "อีเมล",
     "fax": "แฟกซ์"
-  },
-  "offerte": {
-    "title": "ใบเสนอราคา {{number}}",
-    "heading": "ใบเสนอราคา {{number}} — {{date}}",
-    "paymentTerms": "เงื่อนไขการชำระเงิน",
-    "guarantees": "การรับประกัน",
-    "conditions": "เงื่อนไข",
-    "validity": "ใบเสนอราคานี้มีอายุ {{days}} วัน",
-    "approval": "ตกลงยอมรับ:",
-    "images": "[{{count}} รูป]",
-    "totalOffer": "เราสามารถดำเนินงานนี้ได้ในราคา: {{amount}}",
-    "inclVatNote": "จำนวนเงินนี้รวม{{taxName, tax:ภาษีมูลค่าเพิ่ม}} ({{rate}}) แล้ว",
-    "inclVatNoteMixed": "จำนวนเงินนี้รวม{{taxName, tax:ภาษีมูลค่าเพิ่ม}}แล้ว"
   },
   "projectDocs": {
     "presupuestoMediciones": "ประมาณการและการวัดปริมาณ",

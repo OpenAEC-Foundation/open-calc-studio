@@ -3,7 +3,6 @@
     "file": "ファイル",
     "home": "積算",
     "rapportage": "帳票",
-    "offerte": "見積書",
     "spreadsheet": "スプレッドシート",
     "tekstopmaak": "文字書式"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "文字に下線",
     "histAlign": "文字の配置",
     "histSize": "文字サイズ"
-  },
-  "offerte": {
-    "type": "種類",
-    "particulier": "個人向け{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "簡易",
-    "sections": "セクション",
-    "technisch": "技術",
-    "opties": "オプション",
-    "vrij": "自由",
-    "meerwerk": "追加工事",
-    "remove": "削除",
-    "document": "ドキュメント",
-    "gegevens": "基本情報",
-    "termijnen": "支払時期",
-    "garanties": "保証",
-    "version": "バージョン",
-    "send": "送信",
-    "sentPrefix": "送信済み",
-    "concept": "下書き",
-    "conceptPrefix": "下書き",
-    "export": "エクスポート",
-    "pdfQuotation": "PDF 見積書",
-    "printBtn": "印刷",
-    "applyTemplate": "テンプレートを適用…",
-    "templateGroup": "テンプレート",
-    "desktopRequired": "見積書の PDF 書き出しと印刷にはデスクトップ版が必要です。",
-    "pdfFailed": "見積書の PDF を作成できませんでした"
   }
 }

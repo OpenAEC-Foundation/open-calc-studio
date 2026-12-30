@@ -3,7 +3,6 @@
     "file": "Файл",
     "home": "Сметка",
     "rapportage": "Отчети",
-    "offerte": "Оферта",
     "spreadsheet": "Таблица",
     "tekstopmaak": "Форматиране на текст"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Подчертан текст",
     "histAlign": "Подравняване на текста",
     "histSize": "Размер на текста"
-  },
-  "offerte": {
-    "type": "ТИП",
-    "particulier": "Частен{{taxName, tax:__optional__}}",
-    "raw": "RAW",
-    "eenvoudig": "Опростена",
-    "sections": "РАЗДЕЛИ",
-    "technisch": "Технически",
-    "opties": "Опции",
-    "vrij": "Свободен",
-    "meerwerk": "Доп. работи",
-    "remove": "Премахни",
-    "document": "ДОКУМЕНТ",
-    "gegevens": "Данни",
-    "termijnen": "Падежи",
-    "garanties": "Гаранции",
-    "version": "ВЕРСИЯ",
-    "send": "Изпрати",
-    "sentPrefix": "Изпратена",
-    "concept": "Чернова",
-    "conceptPrefix": "Чернова",
-    "export": "ЕКСПОРТ",
-    "pdfQuotation": "PDF оферта",
-    "printBtn": "Печат",
-    "applyTemplate": "Приложи шаблон...",
-    "templateGroup": "Шаблон",
-    "desktopRequired": "PDF експортът и печатът на оферти изискват настолното приложение.",
-    "pdfFailed": "PDF офертата не можа да бъде създадена"
   }
 }

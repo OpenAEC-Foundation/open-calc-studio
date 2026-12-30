@@ -130,13 +130,11 @@ describe("#207: the browser's own print gets the report", () => {
     stop();
   });
 
-  it('the report is the open estimate; nothing without an estimate or for the desktop-only quotation', () => {
+  it('the report is the open estimate; nothing without an estimate', () => {
     useAppStore.setState({ documents: [], activeDocumentId: '', items: [], reportView: 'bouw1' });
     expect(currentReportHtml()).toBeNull();
     openEstimate('Metselwerk gevel');
     expect(currentReportHtml()).toContain('Metselwerk gevel');
-    useAppStore.setState({ reportView: 'offerte' });
-    expect(currentReportHtml()).toBeNull();
   });
 
   it('is ready a moment after the start of the web version', async () => {

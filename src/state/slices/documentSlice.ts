@@ -9,7 +9,6 @@ import { effectiveTarieven, recalculateItems } from '@/services/calculation/calc
 import type { AppStore } from '../appStore';
 import { defaultCompanyInfo } from './companySlice';
 import { withCompanyDefaults, withLogoDefaults } from '@/services/company/companyDetails';
-import { createDefaultOfferte } from './offerteSlice';
 import { createDefaultProjectInfo } from '@/types/costModel';
 
 function captureDocument(state: AppStore, doc: DocumentTab): DocumentTab {
@@ -26,7 +25,7 @@ function captureDocument(state: AppStore, doc: DocumentTab): DocumentTab {
 function documentContext(doc: DocumentTab) {
   // The choices of the order list (#347) are about one estimate: prices never stay on for the next one.
   return { reportOrderSupplier: null, reportOrderPrices: false, reviewFilter: 'all' as const, reviewIssueId: null, reviewReturnItemId: null, quantityOriginItemId: null, pdfTargetMeasurementId: null, pdfTargetPage: null, sheetTargetCell: null, companyInfo: { ...defaultCompanyInfo }, subSheets: [], activeSubSheetId: null,
-    offerte: createDefaultOfferte(), projectInfo: doc.schedule.projectInfo ?? createDefaultProjectInfo(), snapshots: [],
+    offerte: undefined, projectInfo: doc.schedule.projectInfo ?? createDefaultProjectInfo(), snapshots: [],
     undoStack: [], redoStack: [], spreadsheetUndo: [], spreadsheetRedo: [], activeRow: 0, activeCol: 0, selectionStart: null, selectionEnd: null, scrollTop: 0,
     ...doc.context, activeItemId: null, cellSelectionStart: null, cellSelectionEnd: null,
   };

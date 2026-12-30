@@ -59,16 +59,6 @@
     "cancel": "ביטול",
     "select": "בחירה"
   },
-  "costItemPicker": {
-    "title": "קישור לשורת אומדן",
-    "searchPlaceholder": "חיפוש לפי תיאור או קוד...",
-    "suggestions": "הצעות",
-    "results": "תוצאות ({{count}})",
-    "allLines": "כל השורות",
-    "unlink": "ניתוק הקישור",
-    "cancel": "ביטול",
-    "link": "קישור"
-  },
   "resourceTypes": {
     "arbeid": "עבודה",
     "materieel": "ציוד",
@@ -193,7 +183,8 @@
     "ratio": "{{quantity}} לכל {{unit}}",
     "noLines": "לסעיף הזה אין שורות או מחיר לשמירה.",
     "notStored": "לא נשמר: הדפדפן הזה לא יכול לאחסן את המתכון.",
-    "replaces": "כבר יש מתכון אישי בשם הזה. השמירה תחליף אותו."
+    "replaces": "כבר יש מתכון אישי בשם הזה. השמירה תחליף אותו.",
+    "name": "שם"
   },
   "resourcePrices": {
     "filter": "סינון לפי קוד או תיאור",

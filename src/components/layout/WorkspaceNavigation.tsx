@@ -33,8 +33,7 @@ export function WorkspaceIcon({ path }: { path: string }) {
 
 export function workspaceTitle(tab: ContentTab): string {
   const view = WORKSPACE_VIEWS.find(v => v.tab === tab);
-  // Alleen Offerte heeft geen eigen knop in de zijbalk.
-  return view ? uiText(`shell.${view.key}`, view.label) : uiText('shell.quotation', 'Quotation');
+  return view ? uiText(`shell.${view.key}`, view.label) : '';
 }
 
 const COLLAPSED_KEY = 'ocs-nav-collapsed';

@@ -9,7 +9,6 @@
     "bouw2": "تقدير Bouw 2",
     "directie": "تقدير العميل",
     "directieTitle": "تقدير تكاليف العميل (أعمال البناء)",
-    "offerte": "عرض السعر",
     "afmetingenstaat": "جدول القياسات",
     "standvanhetwerk": "بيان تقدّم العمل",
     "termijnstaat": "شهادة الدفع",
@@ -204,19 +203,6 @@
     "phone": "هاتف",
     "email": "بريد إلكتروني",
     "fax": "فاكس"
-  },
-  "offerte": {
-    "title": "عرض السعر {{number}}",
-    "heading": "عرض السعر {{number}} — {{date}}",
-    "paymentTerms": "شروط الدفع",
-    "guarantees": "الضمانات",
-    "conditions": "الشروط",
-    "validity": "عرض السعر هذا ساري المفعول لمدة {{days}} يوماً.",
-    "approval": "للموافقة:",
-    "images": "[{{count}} صورة]",
-    "totalOffer": "يمكننا تنفيذ هذه الأعمال مقابل: {{amount}}",
-    "inclVatNote": "يشمل هذا المبلغ {{taxName, tax:ضريبة القيمة المضافة}} ({{rate}}).",
-    "inclVatNoteMixed": "يشمل هذا المبلغ {{taxName, tax:ضريبة القيمة المضافة}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "الميزانية والقياسات",

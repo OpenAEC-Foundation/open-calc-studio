@@ -3,12 +3,12 @@ import { createRoot } from 'react-dom/client';
 import { expect, it, vi } from 'vitest';
 import { ReportLogoSettings } from '@/components/report/ReportLogoSettings';
 import { useAppStore } from '@/state/appStore';
-import { createLogoImage } from '@/services/offerte/imageService';
+import { createLogoImage } from '@/services/report/logoImage';
 import { defaultSettings } from '@/utils/settings';
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock('@/utils/store', () => ({ storeGet: async () => null, storeSet: async () => {}, storeDelete: async () => {} }));
-vi.mock('@/services/offerte/imageService', () => ({ createLogoImage: vi.fn(), createLogoImageFromPath: vi.fn() }));
+vi.mock('@/services/report/logoImage', () => ({ createLogoImage: vi.fn(), createLogoImageFromPath: vi.fn() }));
 
 it('replaces and removes the left logo independently and marks the document modified', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);

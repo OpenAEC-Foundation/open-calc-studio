@@ -9,7 +9,6 @@
     "bouw2": "ແຜນງົບປະມານ Bouw 2",
     "directie": "ງົບປະມານເຈົ້າຂອງໂຄງການ",
     "directieTitle": "ການປະເມີນງົບປະມານເຈົ້າຂອງໂຄງການ (ວຽກກໍ່ສ້າງ)",
-    "offerte": "ໃບສະເໜີລາຄາ",
     "afmetingenstaat": "ບັນຊີການວັດແທກ",
     "standvanhetwerk": "ລາຍງານຄວາມຄືບໜ້າຂອງວຽກ",
     "termijnstaat": "ໃບເບີກງວດງານ",
@@ -204,19 +203,6 @@
     "phone": "ໂທ.",
     "email": "ອີເມວ",
     "fax": "ແຟັກ"
-  },
-  "offerte": {
-    "title": "ໃບສະເໜີລາຄາ {{number}}",
-    "heading": "ໃບສະເໜີລາຄາ {{number}} — {{date}}",
-    "paymentTerms": "ເງື່ອນໄຂການຊຳລະເງິນ",
-    "guarantees": "ການຄ້ຳປະກັນ",
-    "conditions": "ເງື່ອນໄຂ",
-    "validity": "ໃບສະເໜີລາຄານີ້ມີກຳນົດນຳໃຊ້ {{days}} ວັນ.",
-    "approval": "ເຫັນດີ:",
-    "images": "[{{count}} ຮູບ]",
-    "totalOffer": "ພວກເຮົາສາມາດດຳເນີນວຽກນີ້ໃນມູນຄ່າ: {{amount}}",
-    "inclVatNote": "ຈຳນວນເງິນນີ້ແມ່ນລວມ{{taxName, tax:ອາກອນ}}ມູນຄ່າເພີ່ມ ({{rate}}) ແລ້ວ.",
-    "inclVatNoteMixed": "ຈຳນວນເງິນນີ້ແມ່ນລວມ{{taxName, tax:ອາກອນ}}ມູນຄ່າເພີ່ມແລ້ວ."
   },
   "projectDocs": {
     "presupuestoMediciones": "ການປະເມີນ ແລະ ການວັດແທກ",

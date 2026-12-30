@@ -57,16 +57,6 @@
     "cancel": "Cancel·la",
     "select": "Selecciona"
   },
-  "costItemPicker": {
-    "title": "Enllaça amb una línia del pressupost",
-    "searchPlaceholder": "Cerca per descripció o codi...",
-    "suggestions": "Suggeriments",
-    "results": "Resultats ({{count}})",
-    "allLines": "Totes les línies",
-    "unlink": "Desenllaça",
-    "cancel": "Cancel·la",
-    "link": "Enllaça"
-  },
   "resourceTypes": {
     "arbeid": "Mà d'obra",
     "materieel": "Maquinària",
@@ -179,7 +169,8 @@
     "ratio": "{{quantity}} per {{unit}}",
     "noLines": "Aquesta partida no té línies ni preu per desar.",
     "notStored": "No s'ha desat: aquest navegador no pot emmagatzemar la recepta.",
-    "replaces": "Ja hi ha una recepta pròpia amb aquest nom. En desar, se substituirà."
+    "replaces": "Ja hi ha una recepta pròpia amb aquest nom. En desar, se substituirà.",
+    "name": "Nom"
   },
   "resourcePrices": {
     "filter": "Filtra per codi o descripció",

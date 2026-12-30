@@ -74,14 +74,6 @@ describe('MS: SST instead of the abolished GST (knownbug 244)', () => {
     for (const ns of ['common', 'grid', 'report', 'releases']) {
       expect(readFileSync(join(dir, 'ms', `${ns}.json`), 'utf8'), ns).not.toMatch(/\bGST\b/);
     }
-    expect(text('ms', 'report:offerte.inclVatNote')).toContain('SST');
-  });
-});
-
-describe('payment schedule (knownbug 245)', () => {
-  it('DE and PL use the payment-plan word they already use elsewhere', () => {
-    expect(text('de', 'ribbon:offerte.termijnen')).toBe(text('de', 'common:workspace.quotationDefaults.payments'));
-    expect(text('pl', 'ribbon:offerte.termijnen')).toBe(text('pl', 'common:workspace.quotationDefaults.payments'));
   });
 });
 
@@ -89,16 +81,6 @@ describe('tender schedule export (knownbug 246)', () => {
   it('English does not use the Dutch word, Lao is consistent', () => {
     for (const ns of ['common', 'backstage']) expect(text('en', `${ns}:exportInschrijfstaat`)).toBe('Export tender schedule (.xlsx)');
     expect(text('lo', 'backstage:exportInschrijfstaat')).toBe(text('lo', 'common:exportInschrijfstaat'));
-  });
-});
-
-describe('payment schedule button (knownbug 300)', () => {
-  // De knop opent de betalingstermijnen, niet de voorwaarden.
-  it.each(['en', 'ms', 'bn', 'el', 'hi', 'hu', 'ta', 'tr', 'cs', 'sk'])('%s uses the word for the payment schedule', (lang) => {
-    expect(text(lang, 'ribbon:offerte.termijnen')).toBe(text(lang, 'common:workspace.quotationDefaults.payments'));
-  });
-  it('English no longer says "Terms"', () => {
-    expect(text('en', 'ribbon:offerte.termijnen')).toBe('Payment schedule');
   });
 });
 

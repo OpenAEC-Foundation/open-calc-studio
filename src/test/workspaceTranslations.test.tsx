@@ -6,8 +6,6 @@ import { PdfViewer } from '@/components/viewers/PdfViewer';
 import { ResourcePicker } from '@/components/library/ResourcePicker';
 import { useAppStore } from '@/state/appStore';
 import { createDefaultItems } from '@/data/defaultBudget';
-import { createDefaultOfferte } from '@/state/slices/offerteSlice';
-import { getBuiltInTemplates } from '@/services/offerte/templateService';
 import { measurePoints } from '@/services/pdf/pdfWorkspace';
 import { parseLocalBudgetCommand } from '@/services/assistant/assistantActions';
 import { buildAssistantSystemPrompt } from '@/services/assistant/promptLanguage';
@@ -48,16 +46,10 @@ describe('workspace language selection', () => {
     expect(container.textContent).toContain('Adds to');
   });
 
-  it('creates new surcharge rows and quotation defaults in the language selected at creation time', async () => {
-    const english = createDefaultOfferte();
+  it('creates new surcharge rows in the language selected at creation time', async () => {
     expect(createDefaultItems()[0].description).toBe('Overheads on subcontracting:');
-    expect(english.betalingstermijnen[0].beschrijving).toBe('On signing the letter of intent');
-    expect(getBuiltInTemplates()[0].name).toBe('Floating home');
     await changeLanguage('nl');
     expect(createDefaultItems()[0].description).toBe('Algemene kosten over onderaanneming:');
-    expect(createDefaultOfferte().betalingstermijnen[0].beschrijving).toBe('Bij tekenen intentieovereenkomst');
-    expect(getBuiltInTemplates()[0].name).toBe('Waterwoning');
-    expect(english.betalingstermijnen[0].beschrijving).toBe('On signing the letter of intent');
   });
 
   it('localizes measurement validation and interpolated errors', async () => {

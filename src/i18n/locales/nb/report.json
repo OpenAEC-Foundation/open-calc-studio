@@ -9,7 +9,6 @@
     "bouw2": "Bouw 2 Kalkyle",
     "directie": "Byggherrekalkyle",
     "directieTitle": "Byggherrekalkyle (bygningsarbeider)",
-    "offerte": "Tilbud",
     "afmetingenstaat": "Målebok",
     "standvanhetwerk": "Status for arbeidet",
     "termijnstaat": "Avdragsoppgjør",
@@ -204,19 +203,6 @@
     "phone": "tlf.",
     "email": "e-post",
     "fax": "faks"
-  },
-  "offerte": {
-    "title": "Tilbud {{number}}",
-    "heading": "Tilbud {{number}} — {{date}}",
-    "paymentTerms": "Betalingsbetingelser",
-    "guarantees": "Garantier",
-    "conditions": "Betingelser",
-    "validity": "Dette tilbudet gjelder i {{days}} dager.",
-    "approval": "Akseptert:",
-    "images": "[{{count}} bilder]",
-    "totalOffer": "Vi kan utføre dette arbeidet for: {{amount}}",
-    "inclVatNote": "Beløpet er inkludert {{taxName, tax:mva.}} ({{rate}}).",
-    "inclVatNoteMixed": "Beløpet er inkludert {{taxName, tax:mva.}}"
   },
   "projectDocs": {
     "presupuestoMediciones": "Kalkyle med mengdeberegning",

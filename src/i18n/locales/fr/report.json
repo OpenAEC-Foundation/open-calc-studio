@@ -9,7 +9,6 @@
     "bouw2": "Devis Bouw 2",
     "directie": "Estimation maître d'ouvrage",
     "directieTitle": "Estimation du maître d'ouvrage (bâtiment)",
-    "offerte": "Devis commercial",
     "afmetingenstaat": "Métré",
     "standvanhetwerk": "État d'avancement des travaux",
     "termijnstaat": "Situation de travaux",
@@ -204,19 +203,6 @@
     "phone": "tél.",
     "email": "e-mail",
     "fax": "fax"
-  },
-  "offerte": {
-    "title": "Devis commercial {{number}}",
-    "heading": "Devis commercial {{number}} — {{date}}",
-    "paymentTerms": "Conditions de paiement",
-    "guarantees": "Garanties",
-    "conditions": "Conditions",
-    "validity": "Ce devis est valable {{days}} jours.",
-    "approval": "Bon pour accord :",
-    "images": "[{{count}} img.]",
-    "totalOffer": "Nous pouvons réaliser ces travaux pour : {{amount}}",
-    "inclVatNote": "Ce montant s'entend {{taxName, tax:TVA}} comprise ({{rate}}).",
-    "inclVatNoteMixed": "Ce montant s'entend {{taxName, tax:TVA}} comprise."
   },
   "projectDocs": {
     "presupuestoMediciones": "Devis et métré",

@@ -3,7 +3,6 @@
     "file": "File",
     "home": "Budget",
     "rapportage": "Reports",
-    "offerte": "Quotation",
     "spreadsheet": "Spreadsheet",
     "tekstopmaak": "Text Formatting"
   },
@@ -227,33 +226,5 @@
     "histUnderline": "Text underline",
     "histAlign": "Text alignment",
     "histSize": "Text size"
-  },
-  "offerte": {
-    "type": "TYPE",
-    "particulier": "Pri{{taxName, tax:vat}}e",
-    "raw": "RAW",
-    "eenvoudig": "Simple",
-    "sections": "SECTIONS",
-    "technisch": "Technical",
-    "opties": "Options",
-    "vrij": "Free",
-    "meerwerk": "Extras",
-    "remove": "Remove",
-    "document": "DOCUMENT",
-    "gegevens": "Details",
-    "termijnen": "Payment schedule",
-    "garanties": "Warranties",
-    "version": "VERSION",
-    "send": "Send",
-    "sentPrefix": "Sent",
-    "concept": "Draft",
-    "conceptPrefix": "Draft",
-    "export": "EXPORT",
-    "pdfQuotation": "PDF Quotation",
-    "printBtn": "Print",
-    "applyTemplate": "Apply template...",
-    "templateGroup": "Template",
-    "desktopRequired": "Quotation PDF export and printing require the desktop application.",
-    "pdfFailed": "Quotation PDF could not be created"
   }
 }

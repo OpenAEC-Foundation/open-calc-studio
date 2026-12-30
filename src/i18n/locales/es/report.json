@@ -9,7 +9,6 @@
     "bouw2": "Presupuesto Bouw 2",
     "directie": "Presupuesto para el cliente",
     "directieTitle": "Presupuesto para el cliente (obras de edificación)",
-    "offerte": "Oferta",
     "afmetingenstaat": "Mediciones",
     "standvanhetwerk": "Estado de avance de la obra",
     "termijnstaat": "Certificación de obra",
@@ -204,19 +203,6 @@
     "phone": "tel.",
     "email": "correo",
     "fax": "fax"
-  },
-  "offerte": {
-    "title": "Oferta {{number}}",
-    "heading": "Oferta {{number}} — {{date}}",
-    "paymentTerms": "Condiciones de pago",
-    "guarantees": "Garantías",
-    "conditions": "Condiciones",
-    "validity": "Esta oferta tiene una validez de {{days}} días.",
-    "approval": "Conforme:",
-    "images": "[{{count}} imág.]",
-    "totalOffer": "Podemos realizar estos trabajos por: {{amount}}",
-    "inclVatNote": "Este importe incluye el {{taxName, tax:IVA}} ({{rate}}).",
-    "inclVatNoteMixed": "Este importe incluye el {{taxName, tax:IVA}}."
   },
   "projectDocs": {
     "presupuestoMediciones": "Presupuesto y mediciones",
