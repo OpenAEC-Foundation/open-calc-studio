@@ -84,6 +84,7 @@ import { sendDockRequest, onWindowBridgeMessage } from "./services/windowBridge"
 import "./styles/themes.css";
 import "./components/layout/layout.css";
 import "./styles/globals.css";
+import "./styles/layers.css";
 import "./styles/blueprint/openaec-tokens.css";
 import "./styles/blueprint/openaec-fonts.css";
 import "./styles/blueprint/openaec-components.css";

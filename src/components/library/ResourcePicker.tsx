@@ -18,6 +18,7 @@ import { Banner } from './Banner';
 import { useDescriptionWidth } from './useDescriptionWidth';
 import { resourceTarget } from '@/services/pricing/resourceTarget';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
+import { DialogPortal } from '@/components/common/DialogPortal';
 import { HelpLink } from '@/components/common/HelpLink';
 import '../panels/panels.css';
 
@@ -438,7 +439,7 @@ export const ResourcePicker: React.FC = () => {
   const dismissCountryNote = () => setClosedNote(country);
 
   return (
-    <>
+    <DialogPortal>
     {/* A click on the backdrop closes, but not the one that ends moving or
         resizing the window with the pointer outside it. */}
     <div className="resource-picker-overlay"
@@ -666,6 +667,6 @@ export const ResourcePicker: React.FC = () => {
         }}
       />
     )}
-    </>
+    </DialogPortal>
   );
 };

@@ -30,7 +30,7 @@
 }
 .currency-picker-list {
   position: fixed;
-  z-index: 10001; /* boven de dialoog (Modal.css: 10000) */
+  z-index: var(--layer-dialog-popup);
   box-sizing: border-box;
   max-height: 60vh;
   overflow-y: auto;
@@ -345,7 +345,7 @@
   position: absolute;
   inset-inline-end: 0; /* opent naar het paneel toe, ook bij rechts-naar-links talen */
   top: calc(100% + 4px);
-  z-index: 1000;
+  z-index: var(--layer-panel);
   min-width: 190px;
   padding: 8px 0;
   font-size: 11px;
@@ -457,7 +457,7 @@
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 1100;
+  z-index: var(--layer-drag-label);
   max-width: 260px;
   padding: 2px 7px;
   font-size: 11px;
@@ -493,8 +493,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Above the title bar (9999), like every other modal (Modal.css). */
-  z-index: 10000;
+  z-index: var(--layer-dialog);
 }
 
 .resource-picker {

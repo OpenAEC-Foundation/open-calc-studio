@@ -372,7 +372,7 @@
   border: 1px solid var(--theme-border, #ccc);
   border-radius: 6px;
   padding: 4px;
-  z-index: 10000;
+  z-index: var(--layer-dialog);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   min-width: 140px;
 }
@@ -415,7 +415,7 @@
   border: 1px solid var(--theme-border);
   border-radius: 6px;
   padding: 4px;
-  z-index: 10001;
+  z-index: var(--layer-dialog-popup);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   min-width: 160px;
 }

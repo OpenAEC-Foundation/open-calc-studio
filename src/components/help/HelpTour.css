@@ -3,7 +3,7 @@
 .help-tour {
   position: fixed;
   inset: 0;
-  z-index: 10040;
+  z-index: var(--layer-tour);
 }
 
 /* The dimming is the hole's own shadow, so the lit part needs no cut-out. */

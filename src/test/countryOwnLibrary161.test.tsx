@@ -97,8 +97,8 @@ describe('library dialog', () => {
   it('offers "Use as country library" and then lists only that library', async () => {
     await install('es-base');
     await act(async () => root.render(<ResourcePicker />));
-    expect(node.querySelector('.resource-picker-no-library')).not.toBeNull();
-    const button = [...node.querySelectorAll<HTMLButtonElement>('.rp-country-assign')].find(b => b.textContent?.includes('Use as country library'));
+    expect(document.body.querySelector('.resource-picker-no-library')).not.toBeNull();
+    const button = [...document.body.querySelectorAll<HTMLButtonElement>('.rp-country-assign')].find(b => b.textContent?.includes('Use as country library'));
     expect(button).toBeDefined();
     await act(async () => { button!.click(); });
     for (let i = 0; i < 10 && countryOwnLibraryId('ES') === null; i++) await act(async () => { await new Promise(r => setTimeout(r, 0)); });
@@ -106,15 +106,15 @@ describe('library dialog', () => {
     expect(countryOwnLibraryId('ES')).toBe('es-base');
     expect(useAppStore.getState().resourceLibrary.map(i => i.code)).toContain('es-base-M1');
     expect(useAppStore.getState().resourceLibrary.some(i => i.catalogueId === ENGLISH_CATALOGUE_ID)).toBe(false);
-    expect(node.querySelector('.resource-picker-no-library')).toBeNull();
-    expect(node.textContent).toContain('Stop using as country library');
+    expect(document.body.querySelector('.resource-picker-no-library')).toBeNull();
+    expect(document.body.textContent).toContain('Stop using as country library');
   });
 
   it('has a divider for the width of the left column', async () => {
     await act(async () => root.render(<ResourcePicker />));
-    const divider = node.querySelector<HTMLElement>('.resource-picker-splitter');
+    const divider = document.body.querySelector<HTMLElement>('.resource-picker-splitter');
     expect(divider?.getAttribute('role')).toBe('separator');
     await act(async () => { divider!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); });
-    expect(node.querySelector<HTMLElement>('.resource-picker-side')?.style.width).toBe('280px');
+    expect(document.body.querySelector<HTMLElement>('.resource-picker-side')?.style.width).toBe('280px');
   });
 });

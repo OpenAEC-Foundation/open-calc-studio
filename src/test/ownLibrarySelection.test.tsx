@@ -160,8 +160,8 @@ describe('library dialog', () => {
     container = document.createElement('div'); document.body.append(container); root = createRoot(container);
     await act(async () => { root!.render(<ResourcePicker />); });
   }
-  const $ = <T extends Element>(selector: string) => container.querySelector<T>(selector)!;
-  const rows = () => container.querySelectorAll('.resource-picker-row');
+  const $ = <T extends Element>(selector: string) => document.body.querySelector<T>(selector)!;
+  const rows = () => document.body.querySelectorAll('.resource-picker-row');
 
   it('imports a library file, uses it in this estimate and labels the rows by library', async () => {
     await open();
@@ -171,10 +171,10 @@ describe('library dialog', () => {
     await act(async () => { input.dispatchEvent(new Event('change', { bubbles: true })); });
     await act(async () => { await new Promise(r => setTimeout(r, 0)); });
 
-    expect(container.querySelector('[role="status"]')?.textContent).toContain('“Supplier X” imported: 2 resources.');
+    expect(document.body.querySelector('[role="status"]')?.textContent).toContain('“Supplier X” imported: 2 resources.');
     expect(activeLibrariesOf(useAppStore.getState().schedule)).toEqual(['country', 'own:sup']);
     expect(rows()).toHaveLength(NL_COUNT + 3);
-    const badges = [...container.querySelectorAll('.rp-lib-badge')].map(b => b.textContent);
+    const badges = [...document.body.querySelectorAll('.rp-lib-badge')].map(b => b.textContent);
     expect(badges).toContain('Supplier X');
     expect(badges).toContain('Netherlands');
     expect($<HTMLInputElement>('#rp-lib-own-sup').checked).toBe(true);
@@ -188,8 +188,8 @@ describe('library dialog', () => {
     expect(activeLibrariesOf(useAppStore.getState().schedule)).toEqual(['own:a']);
     expect(rows()).toHaveLength(3);
     // Library articles are labelled, loose resources are not.
-    expect([...container.querySelectorAll('.rp-lib-badge')].map(b => b.textContent)).toEqual(['Our rates', 'Our rates']);
-    expect(container.textContent).not.toContain('Starter library');
+    expect([...document.body.querySelectorAll('.rp-lib-badge')].map(b => b.textContent)).toEqual(['Our rates', 'Our rates']);
+    expect(document.body.textContent).not.toContain('Starter library');
   });
 
   it('removes an own library after confirmation', async () => {
@@ -199,7 +199,7 @@ describe('library dialog', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     await act(async () => { $<HTMLButtonElement>('[aria-label="Remove: Our rates"]').click(); });
     await act(async () => { await new Promise(r => setTimeout(r, 0)); });
-    expect(container.querySelector('[data-library="a"]')).toBeNull();
+    expect(document.body.querySelector('[data-library="a"]')).toBeNull();
     expect(activeLibrariesOf(useAppStore.getState().schedule)).toEqual(['country']);
     expect(rows()).toHaveLength(NL_COUNT + 1);
   });
@@ -207,11 +207,11 @@ describe('library dialog', () => {
   it('says when a library of the estimate is missing and can drop it from the estimate', async () => {
     useAppStore.getState().setSchedule({ priceLibraries: ['country', 'own:Supplier X'] });
     await open();
-    expect(container.textContent).toContain('“Supplier X” is not on this computer.');
-    const drop = [...container.querySelectorAll('button')].find(b => b.textContent === 'Remove from this estimate')!;
+    expect(document.body.textContent).toContain('“Supplier X” is not on this computer.');
+    const drop = [...document.body.querySelectorAll('button')].find(b => b.textContent === 'Remove from this estimate')!;
     await act(async () => { drop.click(); });
     expect(activeLibrariesOf(useAppStore.getState().schedule)).toEqual(['country']);
-    expect(container.textContent).not.toContain('is not on this computer');
+    expect(document.body.textContent).not.toContain('is not on this computer');
   });
 
   it('lets users map custom price columns, then imports the selected values', async () => {
@@ -244,7 +244,7 @@ describe('library dialog', () => {
     Object.defineProperty(input, 'files', { value: [new File(['{bad json'], 'x.json')], configurable: true });
     await act(async () => { input.dispatchEvent(new Event('change', { bubbles: true })); });
     await act(async () => { await new Promise(r => setTimeout(r, 0)); });
-    expect(container.querySelector('[role="alert"]')?.textContent).toContain('not a usable price library');
+    expect(document.body.querySelector('[role="alert"]')?.textContent).toContain('not a usable price library');
     expect(useAppStore.getState().undoStack).toHaveLength(0);
   });
 });
@@ -266,9 +266,9 @@ describe('rows whose library is not loaded', () => {
     const root = createRoot(container);
     const item = { id: 'r1', normUnitPrice: 55, priceOrigin: { ...origin, catalogueVersion: '1', source: 'Own', priceDate: '2026-01-01', currency: 'EUR', unit: 'uur', price: 55, appliedAt: '', locked: false } } as never;
     await act(async () => { root.render(<PriceOriginCard item={item} />); });
-    expect(container.querySelector('[role="status"]')?.textContent).toContain('The library “Our rates” is not loaded in this estimate. The row keeps its price');
+    expect(document.body.querySelector('[role="status"]')?.textContent).toContain('The library “Our rates” is not loaded in this estimate. The row keeps its price');
     await act(async () => { toggleLibrary('own:a', true); });
-    expect(container.querySelector('[role="status"]')).toBeNull();
+    expect(document.body.querySelector('[role="status"]')).toBeNull();
     await act(async () => root.unmount()); container.remove();
   });
 });
@@ -280,20 +280,20 @@ describe('closing messages in the library dialog', () => {
     const container = document.createElement('div'); document.body.append(container);
     const root = createRoot(container);
     await act(async () => { root.render(<ResourcePicker />); });
-    const close = () => container.querySelector<HTMLButtonElement>('.rp-banner-close')!;
-    expect(container.textContent).toContain('Starter library: Netherlands');
+    const close = () => document.body.querySelector<HTMLButtonElement>('.rp-banner-close')!;
+    expect(document.body.textContent).toContain('Starter library: Netherlands');
     await act(async () => { close().click(); });
-    expect(container.textContent).not.toContain('Starter library');
-    expect(container.querySelector('.rp-banners')).toBeNull();
+    expect(document.body.textContent).not.toContain('Starter library');
+    expect(document.body.querySelector('.rp-banners')).toBeNull();
 
     await act(async () => { choosePriceCountry('IN'); });
-    expect(container.textContent).toContain('There is no price library for this country yet (India)');
+    expect(document.body.textContent).toContain('There is no price library for this country yet (India)');
     await act(async () => { close().click(); });
-    expect(container.textContent).not.toContain('There is no price library');
+    expect(document.body.textContent).not.toContain('There is no price library');
 
     await act(async () => { useAppStore.setState({ resourcePickerOpen: false }); });
     await act(async () => { useAppStore.setState({ resourcePickerOpen: true }); });
-    expect(container.textContent).toContain('There is no price library for this country yet (India)');
+    expect(document.body.textContent).toContain('There is no price library for this country yet (India)');
     await act(async () => root.unmount()); container.remove();
   });
 });
@@ -317,8 +317,8 @@ describe('adding a resource', () => {
     const container = document.createElement('div'); document.body.append(container);
     const root = createRoot(container);
     await act(async () => { root.render(<ResourcePicker />); });
-    expect(container.querySelector('.rp-add-target')?.textContent).toBe('Adds to a new estimate item');
-    const add = container.querySelector<HTMLButtonElement>('.resource-picker-add-btn')!;
+    expect(document.body.querySelector('.rp-add-target')?.textContent).toBe('Adds to a new estimate item');
+    const add = document.body.querySelector<HTMLButtonElement>('.resource-picker-add-btn')!;
     expect(add.disabled).toBe(false);
     await act(async () => { add.click(); });
     const items = useAppStore.getState().items;
@@ -338,16 +338,16 @@ describe('import button', () => {
     const container = document.createElement('div'); document.body.append(container);
     const root = createRoot(container);
     await act(async () => { root.render(<ResourcePicker />); });
-    expect(container.querySelector('.rp-import-btn')).not.toBeNull();
-    expect(container.querySelector('.rp-add-library')).toBeNull();
+    expect(document.body.querySelector('.rp-import-btn')).not.toBeNull();
+    expect(document.body.querySelector('.rp-add-library')).toBeNull();
     await act(async () => { await install('a', 'Our rates'); });
-    expect(container.querySelector('.rp-import-btn')).toBeNull();
-    expect(container.querySelector('.rp-add-library')?.getAttribute('aria-label')).toBe('Import library…');
+    expect(document.body.querySelector('.rp-import-btn')).toBeNull();
+    expect(document.body.querySelector('.rp-add-library')?.getAttribute('aria-label')).toBe('Import library…');
     // The list is a listbox the search field steers; the current row is announced.
-    const search = container.querySelector<HTMLInputElement>('input[role="combobox"]')!;
+    const search = document.body.querySelector<HTMLInputElement>('input[role="combobox"]')!;
     expect(search.getAttribute('aria-controls')).toBe('resource-picker-listbox');
-    expect(container.querySelector('#resource-picker-listbox')?.getAttribute('role')).toBe('listbox');
-    expect(container.querySelector(`#${search.getAttribute('aria-activedescendant')}`)?.getAttribute('aria-selected')).toBe('true');
+    expect(document.body.querySelector('#resource-picker-listbox')?.getAttribute('role')).toBe('listbox');
+    expect(document.body.querySelector(`#${search.getAttribute('aria-activedescendant')}`)?.getAttribute('aria-selected')).toBe('true');
     await act(async () => root.unmount()); container.remove();
   });
 });

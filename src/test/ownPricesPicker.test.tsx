@@ -49,10 +49,10 @@ afterEach(async () => {
   container.remove(); setOwnLibraryBackend(memoryBackend()); setOwnPriceBackend(memoryBackend<OwnRecord>()); vi.restoreAllMocks();
 });
 
-const row = (text: string) => [...container.querySelectorAll<HTMLElement>('.resource-picker-row')].find(r => r.textContent!.includes(text))!;
+const row = (text: string) => [...document.body.querySelectorAll<HTMLElement>('.resource-picker-row')].find(r => r.textContent!.includes(text))!;
 const cell = (text: string) => row(text).querySelector<HTMLElement>('.rp-col-price')!;
-const field = () => container.querySelector<HTMLInputElement>('.rp-price-input');
-const search = () => container.querySelector<HTMLInputElement>('.resource-picker-search input')!;
+const field = () => document.body.querySelector<HTMLInputElement>('.rp-price-input');
+const search = () => document.body.querySelector<HTMLInputElement>('.resource-picker-search input')!;
 /** Wait for the store on "disk" too. */
 const settle = () => act(async () => { await new Promise(done => setTimeout(done, 5)); });
 const click = async (el: HTMLElement) => { await act(async () => el.click()); await settle(); };
@@ -84,7 +84,7 @@ describe('the price of a row', () => {
     expect(field()!.getAttribute('aria-label')).toBe('Prijs van Sand');
     expect(document.activeElement).toBe(field());
     expect(row('Sand').getAttribute('aria-selected')).toBe('true');
-    for (let left = container.querySelectorAll('.resource-picker-row').length; field() && left > 0; left--) await press(field()!, 'Enter');
+    for (let left = document.body.querySelectorAll('.resource-picker-row').length; field() && left > 0; left--) await press(field()!, 'Enter');
     expect(field()).toBeNull();
     expect(document.activeElement).toBe(search());
     expect(listOwnPrices()).toHaveLength(1);
@@ -151,9 +151,9 @@ describe('the price of a row', () => {
     await open();
     await setPrice('Brick', text);
     expect(field()!.getAttribute('aria-invalid')).toBe('true');
-    expect(container.querySelector('.rp-price-error')!.textContent).toBe('Vul een getal van 0 of hoger in.');
+    expect(document.body.querySelector('.rp-price-error')!.textContent).toBe('Vul een getal van 0 of hoger in.');
     expect(listOwnPrices()).toEqual([]);
-    await click(container.querySelector<HTMLElement>('.resource-picker-add-btn')!);
+    await click(document.body.querySelector<HTMLElement>('.resource-picker-add-btn')!);
     expect(lines()).toHaveLength(0);
     expect(document.activeElement).toBe(field());
     await fill(field()!, '2'); await press(field()!, 'Enter');
@@ -203,7 +203,7 @@ describe('the price of a row', () => {
     await fill(field()!, '7,5');
     await act(async () => {
       field()!.blur();
-      container.querySelector<HTMLElement>('.resource-picker-add-btn')!.click();
+      document.body.querySelector<HTMLElement>('.resource-picker-add-btn')!.click();
     });
     await settle();
     expect(lines()).toMatchObject([{ description: 'Brick', normUnitPrice: 7.5, priceOrigin: { price: 7.5, currency: 'EUR' } }]);
@@ -214,7 +214,7 @@ describe('the price of a row', () => {
     await open();
     vi.spyOn(prices, 'put').mockRejectedValue(Error('disk full'));
     await setPrice('Brick', '9');
-    expect(container.querySelector('.rp-banner.error')!.textContent).toContain('De prijs kon niet op deze computer worden bewaard: disk full');
+    expect(document.body.querySelector('.rp-banner.error')!.textContent).toContain('De prijs kon niet op deze computer worden bewaard: disk full');
     expect(cell('Brick').textContent).toBe('0,45');
   });
 
@@ -232,7 +232,7 @@ describe('the price of a row', () => {
 
 describe('the type and unit of a row', () => {
   const at = (text: string, column: 'type' | 'unit') => row(text).querySelector<HTMLElement>(`.rp-col-${column}`)!;
-  const input = () => container.querySelector<HTMLInputElement & HTMLSelectElement>('.rp-cell-input');
+  const input = () => document.body.querySelector<HTMLInputElement & HTMLSelectElement>('.rp-cell-input');
   const choose = async (type: string) => {
     await act(async () => { input()!.value = type; input()!.dispatchEvent(new Event('change', { bubbles: true })); });
     await settle();
@@ -311,7 +311,7 @@ describe('own articles', () => {
   };
   const submit = () => click(dialog()!.querySelector<HTMLElement>('.modal-btn-primary')!);
   const add = async (description: string, price: string) => {
-    await click(container.querySelector<HTMLElement>('.rp-own-article-add')!);
+    await click(document.body.querySelector<HTMLElement>('.rp-own-article-add')!);
     await fill(labelled('Omschrijving'), description);
     await fill(labelled('Prijs'), price);
     await submit();
@@ -326,9 +326,9 @@ describe('own articles', () => {
     expect(useAppStore.getState().schedule.priceLibraries).toEqual(['own:list', 'own:own-articles']);
     expect(row('Hoekprofiel').getAttribute('aria-selected')).toBe('true');
     expect(cell('Hoekprofiel').textContent).toBe('12,75');
-    expect(container.querySelector('[data-library="own-articles"] [title="Nieuwe versie…"]')).toBeNull();
+    expect(document.body.querySelector('[data-library="own-articles"] [title="Nieuwe versie…"]')).toBeNull();
 
-    const remove = () => container.querySelector<HTMLElement>('.rp-own-article-remove');
+    const remove = () => document.body.querySelector<HTMLElement>('.rp-own-article-remove');
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
     await click(remove()!);
     expect(row('Hoekprofiel')).toBeTruthy();
@@ -356,7 +356,7 @@ describe('own articles', () => {
 
   it.each([['h', 'uur'], ['Roll', 'Roll'], ['', 'st']])('unit "%s" is stored as %s', async (typed, unit) => {
     await open('en');
-    await click(container.querySelector<HTMLElement>('.rp-own-article-add')!);
+    await click(document.body.querySelector<HTMLElement>('.rp-own-article-add')!);
     await fill(labelled('Description'), 'Corner bead');
     await fill(labelled('Unit'), typed);
     await submit();

@@ -176,13 +176,6 @@ stand van `main` op die datum.
      achter het andere teken leest de app volgens de ingestelde getalnotatie, zonder melding. Het toetsenbord op
      iOS is niet op een toestel getest. Voorstel: bij zo'n invoer het gelezen getal tonen vóór het opslaan. — S
 
-218. **Er is geen gedeelde z-index-schaal, en drie dialogen staan niet in een portal.** ResourcePicker,
-     RevisionDialog en PriceUpdateDialog liggen op de laag van de dialogen (`.resource-picker-overlay`, 10000),
-     en het contextmenu van het grid (9500) ligt boven het paneel met importwaarschuwingen (9000). Maar de
-     waarden staan los in een tiental CSS-bestanden (chat 1000, Backstage 1000, titelbalk 9999, Modal 10000), en
-     deze drie dialogen worden op hun plek in de boom getekend in plaats van via de portal van `Modal`. Gezien in
-     de code. Voorstel: één gedeelde z-index-schaal (CSS-variabelen) en de Modal-laag voor alle dialogen. — S
-
 285. **De valutalijst staat buiten de dialoog (portal); of VoiceOver de opties voorleest is niet getest**
      (`CurrencyPicker.tsx`; de dialoog heeft `aria-modal="true"`). Het veld wijst de lijst nu aan met
      `aria-owns`, zodat hij voor hulptechnologie binnen de dialoog hoort; dat is niet met VoiceOver nagegaan.
