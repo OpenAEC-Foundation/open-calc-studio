@@ -23,7 +23,7 @@ You can also type a new number of hours for a group or for the total, or on a ch
 The lower table, **Markups**, builds the price from the direct costs. A new estimate starts with these rows; adjust the percentages to your company.
 
 1. **Total columns:** the direct costs of all chapters.
-2. Overheads on subcontracting, general overheads, guarantees and work preparation are added. Overheads on subcontracting count only over the subcontracted part; the others over the total columns.
+2. Overheads on subcontracting, general overheads, guarantees and work preparation are added. Overheads on subcontracting count only over the subcontracted part; the others each over labour, material and equipment, and not over each other. An estimate that already existed keeps its own base.
 3. **Total cost price:** direct costs plus those markups.
 4. Risk, profit and insurance are calculated over the cost price.
 5. Rounding, then **Total excl. VAT incl. markups:**.

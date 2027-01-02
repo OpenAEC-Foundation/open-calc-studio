@@ -435,7 +435,7 @@ Je kunt ook een nieuw aantal uren typen voor een groep of voor het totaal, of op
 De onderste tabel, **Staartkosten**, bouwt vanuit de directe kosten de prijs op. Een nieuwe begroting begint met deze regels; pas de percentages aan op je eigen bedrijf.
 
 1. **Totaal kolommen:** de directe kosten van alle hoofdstukken.
-2. Daar komen algemene kosten over onderaanneming, algemene bedrijfskosten, garanties en werkvoorbereiding bij. De algemene kosten over onderaanneming tellen alleen over het onderaangenomen deel, de rest over het totaal van de kolommen.
+2. Daar komen algemene kosten over onderaanneming, algemene bedrijfskosten, garanties en werkvoorbereiding bij. De algemene kosten over onderaanneming tellen alleen over het onderaangenomen deel, de rest elk over loon, materiaal en materieel, en niet over elkaar. Een begroting die al bestond, houdt haar eigen grondslag.
 3. **Totaal kostprijs:** de directe kosten plus die opslagen.
 4. Risico, winst en verzekering worden over de kostprijs berekend.
 5. Afronding, en dan **Totaal excl. btw. incl. opslagen:**.
