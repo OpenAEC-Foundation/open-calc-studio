@@ -10,14 +10,24 @@ import type { PreparedOwnLibrary } from './ownLibraryImport';
 
 const listCodes = (codes: string[]) => codes.slice(0, 10).join(', ') + (codes.length > 10 ? ', …' : '');
 
+const droppedText = (prepared: PreparedOwnLibrary) =>
+  uiText('pricing.ownDropped', 'No longer in the new version ({{count}}): {{codes}}. Rows that use them keep their price.', { count: prepared.dropped.length, codes: listCodes(prepared.dropped) });
+
+/** What replacing a library with a file of changes only would lose; '' when nothing. */
+export const partialLoss = (prepared: PreparedOwnLibrary): string => prepared.partial && prepared.dropped.length > 0
+  ? `${uiText('diagnostics.ketenstandaardPartial', 'The supplier marked this file as changed articles only. Articles that are not in it are not in this library.')} ${droppedText(prepared)}`
+  : '';
+
 /**
  * Save and activate. Asks before replacing an own library with the same ID,
  * unless the user chose "New version…" (`askReplace: false`). Returns false
- * when the user kept the old one.
+ * when the user kept the old one. A file with changes only that would drop
+ * articles is always asked about, with the articles that go.
  */
 export async function installOwnLibrary(prepared: PreparedOwnLibrary, { askReplace = true }: { askReplace?: boolean } = {}): Promise<boolean> {
-  if (askReplace && prepared.replaces
-    && !await confirmDialog(uiText('pricing.ownReplace', 'There is already an own library “{{name}}” on this computer. Replace it with this file? Price links in estimates stay valid.', { name: prepared.replaces.name }))) return false;
+  const loses = partialLoss(prepared);
+  if ((askReplace || loses) && prepared.replaces
+    && !await confirmDialog([uiText('pricing.ownReplace', 'There is already an own library “{{name}}” on this computer. Replace it with this file? Price links in estimates stay valid.', { name: prepared.replaces.name }), loses].filter(Boolean).join('\n\n'))) return false;
   await saveOwnLibrary(prepared.library);
   activateOwnLibrary(prepared.library.id);
   return true;
@@ -34,7 +44,7 @@ export function ownLibraryImportedMessage(prepared: PreparedOwnLibrary): string 
     parts.push(uiText('pricing.ownDuplicates', 'Codes that appear more than once got a suffix (~2, ~3) ({{count}}): {{codes}}.', { count: prepared.duplicates.length, codes: listCodes(prepared.duplicates) }));
   }
   if (prepared.dropped.length > 0) {
-    parts.push(uiText('pricing.ownDropped', 'No longer in the new version ({{count}}): {{codes}}. Rows that use them keep their price.', { count: prepared.dropped.length, codes: listCodes(prepared.dropped) }));
+    parts.push(droppedText(prepared));
   }
   const unpriced = prepared.items.filter(item => item.defaultUnitPrice === null).length;
   if (unpriced > 0) parts.push(uiText('pricing.ownWithoutPrice', 'Without a price: {{count}}.', { count: unpriced }));

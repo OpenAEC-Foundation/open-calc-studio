@@ -528,13 +528,15 @@ Het komt in de bibliotheek **Eigen artikelen**, die voor deze begroting aan gaat
 ### Een eigen prijslijst importeren
 
 1. Klik in het venster van de prijsbibliotheek op **Bibliotheek importeren…** (na de eerste import is dat de knop **+**).
-2. Kies het bestand: Excel, CSV, JSON, BC3, een ZSX-prijslijst of een BMEcat-catalogus.
+2. Kies het bestand: Excel, CSV, JSON, BC3, een ZSX-prijslijst, een BMEcat-catalogus of een artikelbericht van Ketenstandaard (XML).
 3. Koppel bij een tabel de kolommen. Een kolom **Code** en een kolom **Omschrijving** zijn nodig.
 4. Staat er geen soort in het bestand, dan komen de artikelen binnen als materiaal. Staat er geen valuta in, dan zijn de prijzen in de valuta van je begroting.
 
 Geldt een prijs voor meer dan één stuk, bijvoorbeeld per 100? Koppel die kolom dan aan **Prijs geldt per (aantal)**. Calc rekent de prijs terug naar één eenheid.
 
 Staat er geen getal bij een prijs, zoals "op aanvraag", dan komt het artikel zonder prijs in de lijst. De melding na het importeren noemt die artikelen, en ook de eenheden die Calc niet kent.
+
+Veel Nederlandse bouwmaterialenhandels geven hun prijslijst als **artikelbericht van Ketenstandaard** (XML, SALES005 of INSBOU003). Daarbij hoef je geen kolommen te koppelen. Calc neemt de nettoprijs; staat die er niet in, dan de brutoprijs. De melding na het importeren noemt hoeveel artikelen dat zijn. Kortingen en toeslagen voor aantal of levering zitten niet in de prijs. Staan er vervallen artikelen in, of alleen gewijzigde, dan meldt Calc dat. Een bestand met alleen wijzigingen vervangt een volledige lijst pas nadat je dat bevestigt.
 
 Dit kan ook via **Bestand › Importeren**, onder **Prijsbibliotheek**.
 

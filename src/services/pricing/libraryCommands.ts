@@ -5,6 +5,7 @@ import { COUNTRY_CODES } from '@/utils/countries';
 import { loadOwnLibraries, listOwnLibraries, ownLibrariesLoaded, ownLibraryLoadError, getOwnLibrary, saveOwnLibrary, removeOwnLibrary, renameOwnLibrary } from './ownLibraries';
 import { addOwnArticle, clearOwnPrice, loadOwnPrices, OWN_ARTICLES_ID, ownPricesLoadError, setOwnPrice } from './ownPrices';
 import { prepareOwnLibraryFile, type LibraryColumnMapping } from './ownLibraryImport';
+import { partialLoss } from './installOwnLibrary';
 import { activeLibrariesOf, ENGLISH_LIBRARY, libraryOfCountry, priceCountryOf, PRICE_LIBRARY_COUNTRIES, ownLibraryKey } from './priceLibraries';
 import { activateOwnLibrary, choosePriceCountry, setActiveLibraries, toggleLibrary } from './choosePriceCountry';
 
@@ -35,7 +36,7 @@ export async function libraryCommand(action: string, params: Record<string, unkn
     if (text.length > 64 * 1024 * 1024) throw Error('Library file is too large.');
     const content = typeof params.content === 'string' ? params.content : Uint8Array.from(atob(text), c => c.charCodeAt(0));
     const prepared = await prepareOwnLibraryFile(params.fileName, content, { updateId: params.updateId as string | undefined, columnMapping: params.columnMapping as LibraryColumnMapping | undefined, currency: getOwnLibrary((params.updateId as string | undefined) ?? '')?.currency ?? (state.activeDocumentId ? state.schedule.currency : undefined) });
-    if (prepared.replaces && params.replace !== true) throw Error('Library already exists. Review the update, then explicitly pass replace: true.');
+    if (prepared.replaces && params.replace !== true) throw Error(`Library already exists. Review the update, then explicitly pass replace: true. ${partialLoss(prepared)}`.trim());
     await saveOwnLibrary(prepared.library);
     return { library: listOwnLibraries().find(l => l.id === prepared.library.id), dropped: prepared.dropped, duplicates: prepared.duplicates, warnings: prepared.warnings };
   }

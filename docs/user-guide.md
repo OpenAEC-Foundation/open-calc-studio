@@ -530,13 +530,15 @@ It goes into the library **Own resources**, which is switched on for this estima
 ### Import your own price list
 
 1. In the price library window, click **Import library…** (after the first import this is the **+** button).
-2. Choose the file: Excel, CSV, JSON, BC3, a ZSX price list or a BMEcat catalogue.
+2. Choose the file: Excel, CSV, JSON, BC3, a ZSX price list, a BMEcat catalogue or a Ketenstandaard article message (XML).
 3. For a table, link the columns. A **Code** and a **Description** column are needed.
 4. If the file has no type, the articles come in as material. If it has no currency, the prices are in the currency of your estimate.
 
 Is a price for more than one, for example per 100? Link that column to **Price is per (number)**. Calc turns it into the price of one unit.
 
 When a price is not a number, such as "on request", the article comes in without a price. The message after the import names those articles, and the units Calc does not know.
+
+Many Dutch builders' merchants give their price list as a **Ketenstandaard article message** (XML, SALES005 or INSBOU003). You do not link columns for it. Calc takes the net price, or the gross price when there is no net price. The message after the import says for how many articles. Discounts and surcharges for quantity or delivery are not in the price. Calc also says when the file holds discontinued articles, or changed articles only. A file with changes only replaces a full list after you confirm it.
 
 You can also do this through **File › Import**, under **Price library**.
 
