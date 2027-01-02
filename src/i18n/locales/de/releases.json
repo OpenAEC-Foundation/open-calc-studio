@@ -25,7 +25,14 @@
     "v2026.44.3-dev": "Sicherere Eingabe, barrierefreie Dialoge und vollständige IFC-Auswahlen",
     "v2026.44.4-dev": "Schaltflächenprüfungen, sichere Auswahl und einheitliches Drucken",
     "v2026.44.5-dev": "SuperCloud-Einstellungen und Container-Vorbereitung",
-    "v2026.52.0": "Übungen, Kostenrezepte und vollständige IFCX-Dateien"
+    "v2026.52.0": "Übungen, Kostenrezepte und vollständige IFCX-Dateien",
+    "v2026.52.1": "Startet wieder auf neueren Linux-Systemen",
+    "v2026.51.0": "Hilfe, Mengen, Stundenlöhne und internationale Berichte",
+    "v2026.48.0": "Eigene Preisbibliotheken, Aufmaßzeilen und zuverlässige Berichtsschriften",
+    "v2026.46.1": "PDFs in der Webversion, Summen je Variante und bessere Prüfung",
+    "v2026.46.0": "Sichereres Kalkulieren, Währungseinstellungen und gemeinsamer IFCX-Import",
+    "v2026.45.1": "Neues Logo und kompakte Bildschirmaufteilung",
+    "v2026.45.0": "Excel-Import, Plattform-Assistent und Prüfung von Benutzerkonten"
   },
   "highlights": {
     "v2026.53.0": [
@@ -178,6 +185,43 @@
       "Kostenrezept: ein Bauteil aus seinen Abmessungen berechnen. Die mitgelieferten Preise sind Richtwerte.",
       "Sie können die gesamte Kalkulation als .ifcx speichern; .ifcCalc bleibt die normale Arbeitsdatei.",
       "Beim Entfernen einer Variante gehen ihre Zeilen in die übergeordnete Variante über. Deren Summe kann steigen."
+    ],
+    "v2026.52.1": [
+      "Das AppImage zeigt auf Linux-Computern mit einem aktuellen Grafiktreiber kein leeres Fenster mehr."
+    ],
+    "v2026.51.0": [
+      "Hilfe zum jeweiligen Programmteil, ein Rundgang durch den Bildschirm und der Import von Terminplänen aus Open Planner Studio (IFC).",
+      "Aufmaßzeilen mit Formen, Formeln und eigenen Spalten. Ordnen Sie Zeilen einer Variante zu und sehen Sie, wie sich die Summe zusammensetzt.",
+      "Überarbeiteter Arbeitsbereich für Stunden und Zuschläge, mit einer eigenen Spalte für den Stundenlohn.",
+      "Berichte und Angebots-PDFs auch in Letter und Tabloid; das Papierformat wird gespeichert. Die Bezeichnung der MwSt. richtet sich nach dem Land des Projekts."
+    ],
+    "v2026.48.0": [
+      "Importieren und verwalten Sie eigene Preisbibliotheken aus JSON, CSV/Excel und BMEcat. Die Spaltenzuordnung prüfen Sie vorab; sie wird gespeichert.",
+      "Wählen Sie je Kalkulation die Preisbibliothek eines Landes. Dabei werden keine Preise umgerechnet und keine Steuersätze festgelegt.",
+      "Aufmaßzeilen aus BC3, eigene Positionscodes, Prüfung von Excel-Formeln beim Import und Rundungseinstellungen. Summen eines Imports können daher von früheren Versionen abweichen.",
+      "Verbesserter PDF-Arbeitsbereich und eingebaute Schriften für Berichte."
+    ],
+    "v2026.46.1": [
+      "PDFs lassen sich in der Webversion wieder zum Messen öffnen.",
+      "Bei eingeschalteten Varianten zählen Tabelle, Zuschläge, mobile Ansicht und geführte Kalkulation nur die aktive Variante. Summen können dadurch niedriger sein; Berichte enthalten weiterhin alle Varianten.",
+      "Das Prüfzentrum meldet Positionen, die nur leere Zeilen enthalten, und Zeilen mit Aufwandswert ohne gültige Lohngruppe.",
+      "Export mit dem gemeinsamen OpenAEC-Kostenprofil für IFCX."
+    ],
+    "v2026.46.0": [
+      "Verbesserungen beim Öffnen vollständiger Projekte, beim Rückgängigmachen nach dem Speichern, bei der Eingabe in Zellen, bei importierten Preisen und bei voneinander abhängigen Formeln in Tabellenblättern.",
+      "Bitte beachten: Auch die Lohnkosten werden jetzt durch die Produktionskapazität geteilt. In bestehenden Kalkulationen mit Lohngruppen kann die Summe dadurch sinken.",
+      "Neu: ein Strukturbaum zum Navigieren in der Kalkulation, die Währung je Kalkulation und eine Einstellung für das Zahlenformat.",
+      "Import gemeinsamer OpenAEC-IFCX-Dateien und Ergebnisse aus Tabellenblättern auf Mobilgeräten."
+    ],
+    "v2026.45.1": [
+      "Neues App-Symbol, kompakteres Menüband und kompaktere Seitenleiste sowie eine bessere Aufteilung auf kleinen Bildschirmen.",
+      "Mengen in Berichten lassen sich unabhängig von den Spalten der Tabelle ein- und ausblenden.",
+      "Laotisch ist als Sprache hinzugekommen."
+    ],
+    "v2026.45.0": [
+      "Importieren Sie auch allgemeine Excel-Dateien: Die Spalten ordnen Sie selbst zu. Spanische Spaltennamen werden erkannt.",
+      "In der gehosteten Version kann der Assistent der Plattform die Kalkulationsfunktionen nutzen.",
+      "Die Anmeldung mit einem eigenen Konto in der Desktop-App funktioniert nur, wenn ein Administrator sie eingerichtet hat."
     ]
   },
   "status": {
