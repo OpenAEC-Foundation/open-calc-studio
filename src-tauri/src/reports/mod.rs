@@ -171,6 +171,12 @@ impl ReportRequest {
     }
 }
 
+/// Losse regel: staat op het hoogste niveau zonder hoofdstuk erboven. Bouw 1
+/// en Bouw 2 zetten zo'n regel, met wat eronder hangt, in een eigen blok.
+pub(crate) fn is_loose_row(item: &CostItem) -> bool {
+    item.depth == 0 && item.parent_id.is_none() && item.row_type != "chapter"
+}
+
 /// Getypte tekst voor een alinea: die leest `<` als het begin van opmaak en
 /// laat alles tot `>` weg ("Wand <100 mm" verloor zijn bedrag).
 pub fn literal(text: &str) -> String {

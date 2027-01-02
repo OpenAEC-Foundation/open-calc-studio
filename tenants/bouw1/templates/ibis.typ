@@ -195,6 +195,13 @@
 
 // Render one chapter section (all rows belonging to one top-level hoofdstuk)
 #let render-chapter(chapter, col-widths) = {
+  // Chapter title row (blauwe achtergrond, full width via colspan);
+  // losse regels hebben geen kop.
+  let title-row = if chapter.loose { () } else {
+    (table.cell(colspan: 12, fill: col-chapter, inset: (x: 2pt, y: 2.5pt),
+      text(size: 7.5pt, weight: "bold", chapter.title)),)
+  }
+
   table(
     columns: col-widths,
     stroke: none,
@@ -216,9 +223,7 @@
       table.hline(stroke: 0.5pt + rgb("#000")),
     ),
 
-    // Chapter title row (blauwe achtergrond, full width via colspan)
-    table.cell(colspan: 12, fill: col-chapter, inset: (x: 2pt, y: 2.5pt),
-      text(size: 7.5pt, weight: "bold", chapter.title)),
+    ..title-row,
 
     // Data rows
     ..chapter.rows.map(row => {

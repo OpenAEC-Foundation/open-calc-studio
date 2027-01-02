@@ -54,6 +54,7 @@ import { exportRsx } from '../../src/services/exporters/rsxExporter';
 import { parseCsv, autoDetectMapping, buildFromMapping, summarizeCells, TARGET_FIELDS, type ColumnMapping, type TabularData } from '../../src/services/importers/genericTabularImporter';
 import { parseXlsxTabular } from '../../src/services/importers/workbookReader';
 import { applyTypedCellValues } from '../../src/state/slices/subSheetSlice';
+import { decimalSignFor, type DecimalSign } from './cellNumbers';
 import type { CostItem, PriceRounding } from '../../src/types/costModel';
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -396,7 +397,7 @@ function generateIfcStep(schedule: CostSchedule, items: CostItem[]): string {
   const cbp = new Map<string | null, CostItem[]>();
   for (const item of items) { const l = cbp.get(item.parentId) ?? []; l.push(item); cbp.set(item.parentId, l); }
   const tops = cbp.get(null) ?? [];
-  if (tops.length > 0) { const rid = gid(); lines.push({ id: rid, entity: `IFCRELNESTS('${ifcGuid()}',#${ohId},$,$,#${scid},(${tops.map(i=>`#${imap.get(i.id)}`).join(',')}))` }); }
+  if (tops.length > 0) { const rid = gid(); lines.push({ id: rid, entity: `IFCRELASSIGNSTOCONTROL('${ifcGuid()}',#${ohId},$,$,(${tops.map(i=>`#${imap.get(i.id)}`).join(',')}),$,#${scid})` }); }
   for (const [pid, ch] of cbp) {
     if (pid === null) continue;
     const psid = imap.get(pid); if (!psid) continue;
@@ -1662,26 +1663,49 @@ server.tool("remove_sheet", "Remove a spreadsheet.", {
   } catch (e: unknown) { return err((e as Error).message); }
 });
 
-/** Zelfde regels als de app: getalnotatie, formules berekend, opmaak behouden (knownbug 303). */
-function setShadowCellValues(sheet: SubSheet, values: Record<string, string>): void {
-  type AppCells = Parameters<typeof applyTypedCellValues>[0];
-  sheet.cells = applyTypedCellValues(sheet.cells as AppCells, values) as Record<string, SubSheetCell>;
+/** The decimal sign of the app this budget is open in. Null: not open in an app; 'unknown': an app that does not tell. */
+async function appDecimalSign(): Promise<DecimalSign | 'unknown' | null> {
+  if (process.env.OCS_DISABLE_BRIDGE === '1' || wsBridge?.readyState !== WebSocket.OPEN) return null;
+  if (currentBudget && !currentBudget.documentId) return null;
+  const sign = await desktopRequest('mcp.decimalSign').catch(() => null);
+  return sign === ',' || sign === '.' ? sign : 'unknown';
 }
+
+/** Asking the app takes a moment: cell changes wait for each other, so the last one made is the one that stays. */
+let cellQueue: Promise<unknown> = Promise.resolve();
+function inOrder<T>(work: () => Promise<T>): Promise<T> {
+  const done = cellQueue.then(work);
+  cellQueue = done.catch(() => {});
+  return done;
+}
+
+/** Zelfde regels als de app: getalnotatie, formules berekend, opmaak behouden (knownbug 303). */
+async function setShadowCellValues(sheet: SubSheet, values: Record<string, string>, given?: DecimalSign): Promise<void> {
+  type AppCells = Parameters<typeof applyTypedCellValues>[0];
+  const budget = currentBudget;
+  const decimal = await decimalSignFor(sheet.cells, values, appDecimalSign, given);
+  if (currentBudget !== budget) throw new Error('Another budget was opened in the meantime. Nothing was changed.');
+  sheet.cells = applyTypedCellValues(sheet.cells as AppCells, values, decimal) as Record<string, SubSheetCell>;
+}
+
+const decimalSignParam = z.enum([',', '.']).optional()
+  .describe("Decimal sign of the numbers. Only needed when a value such as '1,250' can be read in two ways and the budget is not open in the app; the app's own notation applies otherwise");
 
 server.tool("set_cell", "Set a single cell value in a spreadsheet. ref is e.g. 'A1'. Value may be a number, plain string, or '=...' formula.", {
   sheetId: z.string().describe("Sheet id"),
   ref: z.string().describe("Cell reference (A1, B2, ...)"),
   value: z.string().describe("Cell value (plain text, number-string, or '=FORMULA')"),
-}, async ({ sheetId, ref, value }) => {
+  decimalSign: decimalSignParam,
+}, ({ sheetId, ref, value, decimalSign }) => inOrder(async () => {
   try {
     ensureShadowFromBudget();
     const s = shadow.sheets.find(x => x.id === sheetId);
     if (!s) throw new Error(`Sheet "${sheetId}" not found`);
-    setShadowCellValues(s, { [ref.toUpperCase()]: value });
+    await setShadowCellValues(s, { [ref.toUpperCase()]: value }, decimalSign);
     await sendBridgeMutation("set_cell", { sheetId, ref: ref.toUpperCase(), value });
     return ok({ success: true, sheetId, ref: ref.toUpperCase(), value });
   } catch (e: unknown) { return err((e as Error).message); }
-});
+}));
 
 server.tool("get_cell", "Read a single cell value from a spreadsheet.", {
   sheetId: z.string().describe("Sheet id"),
@@ -1702,18 +1726,19 @@ server.tool("set_cells_batch", "Set multiple cells in one call. Useful for bulk 
     ref: z.string().describe("Cell ref (A1)"),
     value: z.string().describe("Cell value"),
   })).describe("Array of {ref, value} pairs"),
-}, async ({ sheetId, cells }) => {
+  decimalSign: decimalSignParam,
+}, ({ sheetId, cells, decimalSign }) => inOrder(async () => {
   try {
     ensureShadowFromBudget();
     const s = shadow.sheets.find(x => x.id === sheetId);
     if (!s) throw new Error(`Sheet "${sheetId}" not found`);
     const values: Record<string, string> = {};
     for (const c of cells) values[c.ref.toUpperCase()] = c.value;
-    setShadowCellValues(s, values);
+    await setShadowCellValues(s, values, decimalSign);
     await sendBridgeMutation("set_cells_batch", { sheetId, cells: cells.map(c => ({ ref: c.ref.toUpperCase(), value: c.value })) });
     return ok({ success: true, sheetId, written: cells.length });
   } catch (e: unknown) { return err((e as Error).message); }
-});
+}));
 
 // ===========================================================================
 // New tools: Branches (budget variants)

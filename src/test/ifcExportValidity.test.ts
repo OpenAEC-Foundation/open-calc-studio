@@ -55,6 +55,55 @@ describe('IFC-export volgens IFC4X3_ADD2', () => {
   });
 });
 
+describe('posten aan het kostenschema (knownbug 297)', () => {
+  const args = (line: string) => line.slice(line.indexOf('(') + 1, line.lastIndexOf(')')).split(/,(?![^(]*\))/);
+  const lines = (ifc: string, type: string) => ifc.split('\n').filter((l) => l.includes(`=${type}(`));
+  const shape = (items: CostItem[]) => items.map((i) => ({
+    description: i.description, parent: items.find((p) => p.id === i.parentId)?.description ?? null, sortOrder: i.sortOrder, depth: i.depth,
+  }));
+  /** Zoals exports van vóór deze fix: de hoofdposten met IfcRelNests onder het schema. */
+  const oldForm = (ifc: string) => ifc.replace(
+    /IFCRELASSIGNSTOCONTROL\(('[^']*'),(#\d+),\$,\$,(\([^)]*\)),\$,(#\d+)\)/, 'IFCRELNESTS($1,$2,$$,$$,$4,$3)');
+
+  it('hangt alleen de hoofdposten met IfcRelAssignsToControl aan de IfcCostSchedule', () => {
+    const { schedule, items } = budget();
+    const ifc = generateIfcCostFile(schedule, items);
+    const scheduleRef = lines(ifc, 'IFCCOSTSCHEDULE')[0].split('=')[0];
+    const controls = lines(ifc, 'IFCRELASSIGNSTOCONTROL');
+    expect(controls).toHaveLength(1);
+    const control = args(controls[0]);
+    expect(control).toHaveLength(7);
+    expect(control[5]).toBe('$');
+    expect(control[6]).toBe(scheduleRef);
+    const itemRefs = lines(ifc, 'IFCCOSTITEM').map((l) => l.split('=')[0]);
+    const topRefs = itemRefs.filter((_, index) => items[index].parentId === null);
+    expect(control[4]).toBe(`(${topRefs.join(',')})`);
+    for (const nest of lines(ifc, 'IFCRELNESTS')) expect(itemRefs).toContain(args(nest)[4]);
+  });
+
+  it('opent een nieuw en een oud bestand met dezelfde indeling', () => {
+    const { schedule, items } = budget();
+    const ifc = generateIfcCostFile(schedule, items);
+    const old = oldForm(ifc);
+    expect(old).not.toContain('IFCRELASSIGNSTOCONTROL');
+    const read = shape(parseIfcCostFile(ifc).items);
+    expect(read.map(({ description, parent, depth }) => ({ description, parent, depth })))
+      .toEqual(shape(items).map(({ description, parent, depth }) => ({ description, parent, depth })));
+    const tops = read.filter((i) => i.parent === null);
+    expect(tops.map((i) => i.sortOrder)).toEqual(tops.map((_, index) => index));
+    expect(shape(parseIfcCostFile(old).items)).toEqual(read);
+  });
+
+  it('leest een bestand dat ook geneste posten aan het schema toewijst', () => {
+    const { schedule, items } = budget();
+    const ifc = generateIfcCostFile(schedule, items);
+    const all = lines(ifc, 'IFCCOSTITEM').map((l) => l.split('=')[0]).join(',');
+    const everything = ifc.replace(/(IFCRELASSIGNSTOCONTROL\([^(]*)\([^)]*\)/, `$1(${all})`);
+    const read = parseIfcCostFile(everything).items;
+    expect(byCode(read, '01.02')).toMatchObject({ parentId: byCode(read, '01').id, sortOrder: 1, depth: 1 });
+  });
+});
+
 describe('STEP-tekst', () => {
   it('emoji gaan als \\X4\\ en komen terug; oude \\X2\\-helften blijven leesbaar', () => {
     expect(encodeStepString('a😀b')).toBe('a\\X4\\0001F600\\X0\\b');

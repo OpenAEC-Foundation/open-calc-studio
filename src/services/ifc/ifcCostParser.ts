@@ -240,6 +240,18 @@ export function parseIfcCostFile(content: string): { schedule: CostSchedule; ite
     }
   }
 
+  // Hoofdposten: met IfcRelAssignsToControl aan de IfcCostSchedule (knownbug 297). Andere
+  // programma's kunnen hier ook geneste posten noemen; IfcRelNests hieronder bepaalt dan hun plek.
+  let topOrder = 0;
+  for (const rel of entities.filter((e) => e.type === 'IFCRELASSIGNSTOCONTROL')) {
+    const args = splitStepArgs(rel.args);
+    if (!schedEntity || extractRef(args[6] ?? '$') !== schedEntity.id) continue;
+    for (const ref of extractRefs(args[4] ?? '()')) {
+      const item = itemMap.get(ref);
+      if (item) item.sortOrder = topOrder++;
+    }
+  }
+
   // Parse IfcRelNests for hierarchy
   const relNests = entities.filter((e) => e.type === 'IFCRELNESTS');
   for (const rel of relNests) {
@@ -265,7 +277,7 @@ export function parseIfcCostFile(content: string): { schedule: CostSchedule; ite
         }
       }
     }
-    // If parent is the schedule, children are top-level
+    // If parent is the schedule, children are top-level (onze exports van vóór knownbug 297)
     if (relatingRef === schedEntity?.id) {
       for (let i = 0; i < relatedRefs.length; i++) {
         const childItem = itemMap.get(relatedRefs[i]);

@@ -61,6 +61,14 @@ describe.skipIf(skip)('standalone MCP server: celwaarden zoals de app (knownbug 
     expect((await call('get_cell', { sheetId: id, ref: 'A3' })).computed).toBeCloseTo(1244.56, 6);
   }, 60000);
 
+  it('raadt niet wat 1,250 is als de notatie van de app niet bekend is', async () => {
+    const { id } = await call('add_sheet', { name: 'Twijfel' });
+    await expect(call('set_cell', { sheetId: id, ref: 'A1', value: '1,250' })).rejects.toThrow('decimalSign');
+    expect((await call('get_cell', { sheetId: id, ref: 'A1' })).value).toBeNull();
+    await call('set_cell', { sheetId: id, ref: 'A1', value: '1,250', decimalSign: '.' });
+    expect((await call('get_cell', { sheetId: id, ref: 'A1' })).computed).toBe(1250);
+  }, 60000);
+
   it('set_cells_batch gebruikt dezelfde regels', async () => {
     const { id } = await call('add_sheet', { name: 'Batch' });
     await call('set_cells_batch', { sheetId: id, cells: [
