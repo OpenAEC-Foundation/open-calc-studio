@@ -8,13 +8,14 @@ import { uiText } from '@/i18n/uiText';
 import { decodeCsvText, parseCsv, autoDetectMapping, type TabularData } from '@/services/importers/genericTabularImporter';
 import { loadWorkbookReader } from '@/services/importers/loadWorkbookReader';
 import { importBmecat } from '@/services/importers/bmecatImporter';
+import { importKetenstandaard, looksLikeKetenstandaard } from '@/services/importers/ketenstandaardImporter';
 import { importZsx } from '@/services/importers/zsxImporter';
 import { bc3PriceList, decodeBc3 } from '@/services/importers/bc3Importer';
 import { xmlRecordTable } from '@/services/importers/xmlRecordTable';
 import { parseAmount } from '@/services/importers/core';
 import { parseLibraryJson } from './libraryJson';
 import { isBuiltInCatalogueId } from './priceLibraries';
-import { getOwnLibrary, ownLibraryItems, ownLibraryJson, type OwnLibrary, type OwnLibraryInfo, type OwnLibraryJson, type OwnLibraryOrigin } from './ownLibraries';
+import { getOwnLibrary, listOwnLibraries, ownLibraryItems, ownLibraryJson, type OwnLibrary, type OwnLibraryInfo, type OwnLibraryJson, type OwnLibraryOrigin } from './ownLibraries';
 
 export const OWN_LIBRARY_FILE_TYPES = '.json,.csv,.tsv,.txt,.xlsx,.xls,.xml,.bmecat,.zsx,.bc3';
 
@@ -112,6 +113,8 @@ export interface PreparedOwnLibrary {
   /** Codes that appear more than once in the file; the later ones got a suffix (`~2`, `~3`). */
   duplicates: string[];
   warnings: string[];
+  /** The file holds only changed articles; replacing a library with it loses the others. */
+  partial?: boolean;
 }
 
 /** A bad file: the message is meant for the user. */
@@ -303,17 +306,18 @@ function fromTable(data: TabularData, fileName: string, provided?: LibraryColumn
 /** A price for `quantity` units as a price for one, without the digits a division invents. */
 const perUnit = (price: number, quantity: number) => quantity === 1 ? price : Math.round(price / quantity * 1e6) / 1e6;
 
-/** BMEcat/DICO catalogue or ZSX price list: both give a list of resources. */
-function fromSupplierXml(result: { resources: ResourceLibraryItem[]; warnings: string[]; currency?: string }, fileName: string): { draft: Draft; warnings: string[] } {
+/** BMEcat/DICO catalogue, Ketenstandaard or ZSX price list: each gives a list of resources. */
+function fromSupplierXml(result: { resources: ResourceLibraryItem[]; warnings: string[]; currency?: string; supplier?: string }, fileName: string): { draft: Draft; warnings: string[] } {
   const name = baseName(fileName);
   return {
     warnings: result.warnings,
     draft: {
-      preferredId: name, name, version: 'unversioned',
+      preferredId: name, name: result.supplier ?? name, version: 'unversioned',
       ...(result.currency ? { currency: result.currency } : {}),
       resources: result.resources.map(r => ({
         id: r.code || contentId(r.description, r.unit), code: r.code, description: r.description, unit: r.unit,
         resourceType: r.resourceType, category: r.category, defaultUnitPrice: r.defaultUnitPrice, source: fileName,
+        ...(r.priceDate ? { priceDate: r.priceDate } : {}),
       })),
     },
   };
@@ -355,12 +359,12 @@ const looksLikeEstimate = (xml: string) =>
   /<(?:[\w-]+:)?(CUF|BEGROTING|BUNDELING|Begroting|GAEB|onlv|onlb|PweDocumento|XC4)[\s>/]/.test(xml) || /<dl22\./.test(xml);
 
 /**
- * Which reader an XML price list needs: ZSX, BMEcat/DICO, or (#203) any other
+ * Which reader an XML price list needs: ZSX, BMEcat/DICO (also the Ketenstandaard article message), or (#203) any other
  * list of repeating records, read as a table. 'unknown' = no list in it.
  */
 export function xmlKind(xml: string): 'zsx' | 'bmecat' | 'records' | 'unknown' {
   if (looksLikeZsx(xml)) return 'zsx';
-  if (looksLikeBmecat(xml)) return 'bmecat';
+  if (looksLikeBmecat(xml) || looksLikeKetenstandaard(xml)) return 'bmecat';
   // An estimate is a list too, but not a price list: leave it to the message
   // that points to Import → New estimate.
   if (looksLikeEstimate(xml)) return 'unknown';
@@ -421,6 +425,14 @@ export function prepareOwnLibrary(fileName: string, content: string | ArrayBuffe
       ({ draft, warnings } = fromTable(table, fileName, options.columnMapping));
     } else if (origin === 'bmecat') {
       const xml = asText();
+      if (looksLikeKetenstandaard(xml)) {
+        const result = importKetenstandaard(xml, options.now);
+        ({ draft, warnings } = fromSupplierXml(result, fileName));
+        // A second list of this supplier is a library of its own: tell them apart.
+        const { name, preferredId } = draft;
+        if (name && listOwnLibraries().some(own => own.name === name && own.id !== ownCatalogueId(preferredId))) draft.name = `${name} (${baseName(fileName)})`;
+        return { ...finishPrepared(draft, warnings, origin, fileName, options), ...(result.partial ? { partial: true } : {}) };
+      }
       // Any XML that is not ZSX lands here; one without articles is most
       // likely an estimate (CUF, GAEB, RSX, ...), so point to the right import.
       if (!looksLikeBmecat(xml)) throw new OwnLibraryFileError(uiText('pricing.ownNotPriceXml', 'Open Calc Studio cannot read this XML file as a price list: it has no list of articles in a format we know. Is it an estimate (CUF, GAEB, RSX, …)? Open it with Import → New estimate. Is it a price list from a supplier? Email it to info@open-aec.com, so we can add the format.'));
