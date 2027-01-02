@@ -9,6 +9,7 @@ import { computeBtwLaagDirect, computeKostprijsBreakdown, computeStaartItemBreak
 import { isMarkupRow, markupBlocks } from '@/services/calculation/markupBlocks';
 import { applyIndirectCosts, indirectCostLines, indirectCostsInfo } from '@/services/calculation/indirectCosts';
 import { showsIndirectCosts } from '@/services/project/countryMarkups';
+import { costPriceRowsToAdd } from '@/services/project/importedTail';
 import { useVariantItems } from '@/hooks/useVariantItems';
 import { projectCountryOf, reducedRateUnavailable } from '@/services/project/projectCountry';
 import { taxDefaultsOf } from '@/data/country-defaults';
@@ -462,6 +463,7 @@ type StaartRow =
   | { kind: 'subtotal'; key: string; label: string; total: number }
   | { kind: 'pct'; key: string; item: CostItem; markup?: boolean }
   | { kind: 'add'; key: string; inCostPrice: boolean }
+  | { kind: 'addCostPrice'; key: string; names: string }
   | { kind: 'none'; key: string }
   | { kind: 'rounding'; key: string; item: CostItem }
   | { kind: 'excl'; key: string; id: string; total: number }
@@ -488,9 +490,11 @@ function StaartFullScreen() {
   const pushHistory = useAppStore((s) => s.pushHistory);
   const moveMarkup = useAppStore((s) => s.moveMarkup);
   const addMarkup = useAppStore((s) => s.addMarkup);
+  const addCostPrice = useAppStore((s) => s.addCostPrice);
   const deleteItem = useAppStore((s) => s.deleteItem);
   /** A markup just added: its name gets the cursor, ready to be typed over. */
   const [newId, setNewId] = useState<string | null>(null);
+  const [focusFirstPct, setFocusFirstPct] = useState(false);
   /** The markup being dragged, and where it would land. */
   const [dragId, setDragId] = useState<string | null>(null);
   /** The handle being held: a drag starts once the pointer has moved a little. */
@@ -541,6 +545,9 @@ function StaartFullScreen() {
       });
       if (staartItems.length === 0) out.push({ kind: 'none', key: 'none' });
       out.push({ kind: 'add', key: 'add', inCostPrice: false });
+      // Own markups only, or those of an import: no cost price yet, so a line to add it (#383).
+      const overheads = costPriceRowsToAdd(staartItems, country, i18n.language);
+      if (overheads.length > 0) out.push({ kind: 'addCostPrice', key: 'add-cost-price-block', names: overheads.map(i => plainLabel(i.description)).join(', ') });
 
       // Afronding hoort ín het excl.-blok (vóór het excl.-subtotaal); het
       // bedrag is invulbaar als vaste sluitpost.
@@ -573,7 +580,7 @@ function StaartFullScreen() {
       kind: 'plain' as const, key: `imp-${i}`, label: r.label, percentage: r.percentage, total: r.totaal ?? 0,
       bold: [32, 4, 64, 128].includes(r.itemtype),
     }));
-  }, [scopedItems, schedule, t, lowRateMissing, showIndirect]);
+  }, [scopedItems, schedule, t, lowRateMissing, showIndirect, country, i18n.language]);
 
   const handlePercentageChange = (id: string, input: HTMLInputElement, current: number | null) => {
     // "5%" en "5 %" zijn hier gewoon 5: sinds de strikte getallezer (knownbug 18)
@@ -658,6 +665,19 @@ function StaartFullScreen() {
     // With the colon the reports print after a markup name, like the standard markups.
     setNewId(addMarkup(`${t('grid:staart.newMarkup')}:`, inCostPrice));
   };
+  const handleAddCostPrice = () => {
+    pushHistory(items, t('wpcalc.costPrice'));
+    addCostPrice();
+    setFocusFirstPct(true);
+  };
+  // The button is gone after the click: on to the first of the new percentages.
+  useEffect(() => {
+    if (!focusFirstPct) return;
+    const input = tableRef.current?.querySelector<HTMLInputElement>('.hm-input-pct');
+    input?.focus();
+    input?.select();
+    setFocusFirstPct(false);
+  }, [focusFirstPct, rows]);
   useEffect(() => {
     if (!newId) return;
     const input = tableRef.current?.querySelector<HTMLInputElement>(`[data-markup-name="${newId}"]`);
@@ -958,6 +978,16 @@ function StaartFullScreen() {
               <button type="button" className="hm-add-button" data-in-cost-price={r.inCostPrice || undefined} onClick={() => handleAdd(r.inCostPrice)}>
                 + {r.inCostPrice ? t('grid:staart.addMarkupDirect')
                   : blocks.costPriceRows > 0 ? t('grid:staart.addMarkupCostPrice') : t('grid:staart.addMarkup')}
+              </button>
+            </td>
+          </tr>
+        );
+      case 'addCostPrice':
+        return (
+          <tr key={r.key} className="hm-in hm-add">
+            <td colSpan={4}>
+              <button type="button" className="hm-add-button" data-add-cost-price="" title={`${r.names}: 0 %`} onClick={handleAddCostPrice}>
+                + {t('wpcalc.costPrice')}
               </button>
             </td>
           </tr>

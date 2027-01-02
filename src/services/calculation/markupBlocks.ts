@@ -11,6 +11,9 @@ const FIXED_TAIL_TYPES = ['staart_btw', 'staart_btw_laag', 'staart_afronding'];
 export const isMarkupRow = (item: CostItem) =>
   isStagartRowType(item.rowType) && !FIXED_TAIL_TYPES.includes(item.rowType);
 
+/** An overhead on the cost columns: a markup that makes the cost price. */
+export const isOverheadRow = (item: CostItem) => OVERHEAD_TYPES.includes(item.rowType);
+
 /** The row type of a markup the person adds: inside the cost price, or on top of it. */
 export const ownMarkupType = (inCostPrice: boolean): RowType => (inCostPrice ? 'staart_ukk' : 'staart_wr');
 
@@ -33,18 +36,17 @@ export interface MarkupBlocks {
 
 export function markupBlocks(items: CostItem[]): MarkupBlocks {
   const markups = items.filter(isMarkupRow);
-  const isOverhead = (item: CostItem) => OVERHEAD_TYPES.includes(item.rowType);
-  const hasOverheads = markups.some(isOverhead);
+  const hasOverheads = markups.some(isOverheadRow);
   // The cost price block is the run from the top of overheads and, between or right
   // below them, the person's own markups (staart_ukk). A staart_ukk row further down,
   // or in an estimate without overheads (an old BasCalc or WpCalc file), is a markup
   // like the others.
   let first = 0;
   if (hasOverheads) {
-    while (first < markups.length && (isOverhead(markups[first]) || markups[first].rowType === 'staart_ukk')) first++;
+    while (first < markups.length && (isOverheadRow(markups[first]) || markups[first].rowType === 'staart_ukk')) first++;
   }
-  const mixed = markups.slice(first).some(isOverhead);
-  const block = new Set(mixed ? markups.filter(isOverhead).map((i) => i.id) : markups.slice(0, first).map((i) => i.id));
+  const mixed = markups.slice(first).some(isOverheadRow);
+  const block = new Set(mixed ? markups.filter(isOverheadRow).map((i) => i.id) : markups.slice(0, first).map((i) => i.id));
   return { markups, inCostPrice: (item) => block.has(item.id), costPriceRows: mixed ? 0 : first, mixed };
 }
 

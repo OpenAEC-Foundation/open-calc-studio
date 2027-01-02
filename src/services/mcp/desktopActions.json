@@ -6948,6 +6948,11 @@
         }
       ]
     },
+    "addCostPrice": {
+      "group": "CostItems",
+      "signature": "() => void",
+      "parameters": []
+    },
     "indentItem": {
       "group": "CostItems",
       "signature": "(id: string) => void",
