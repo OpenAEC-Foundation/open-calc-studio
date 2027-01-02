@@ -52,6 +52,8 @@ Alle sneltoetsen in één overzicht. Op macOS gebruik je Command in plaats van C
 | `Home` / `End` | Eerste / laatste kolom van de regel |
 | `Ctrl+Home` / `Ctrl+End` | Eerste / laatste regel |
 | `Page Up` / `Page Down` | 20 regels omhoog / omlaag |
+| `Pijl omhoog` op de bovenste regel | Naar de kolomkop; `Pijl links` / `Pijl rechts` naar een andere kop, `Pijl omlaag` terug |
+| `Shift+F10` of de menutoets | Het rechtermuisknopmenu van de regel of de kolomkop openen |
 
 ## Tijdens het bewerken van een cel
 

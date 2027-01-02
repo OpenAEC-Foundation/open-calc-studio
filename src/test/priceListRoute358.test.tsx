@@ -52,9 +52,9 @@ describe.each(Object.entries(FILES))('%s', (_name, { file, content, unit }) => {
     const options = { currency: 'EUR' };
     await installOwnLibrary(prepareOwnLibrary(file, content('4.25'), options));
     await act(async () => { root.render(<ResourcePicker />); });
-    const row = [...container.querySelectorAll<HTMLElement>('.resource-picker-row')].find(r => r.textContent!.includes('A1'))!;
+    const row = [...document.body.querySelectorAll<HTMLElement>('.resource-picker-row')].find(r => r.textContent!.includes('A1'))!;
     await act(async () => { row.click(); });
-    await act(async () => { container.querySelector<HTMLButtonElement>('.resource-picker-add-btn')!.click(); });
+    await act(async () => { document.body.querySelector<HTMLButtonElement>('.resource-picker-add-btn')!.click(); });
 
     const { schedule, items } = useAppStore.getState();
     const saved = format === '.ifcx'

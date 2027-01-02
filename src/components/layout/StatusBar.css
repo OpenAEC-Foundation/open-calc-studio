@@ -147,7 +147,7 @@
   border-radius: 4px;
   box-shadow: var(--theme-popover-shadow);
   padding: 2px 0;
-  z-index: 10001;
+  z-index: var(--layer-dialog-popup);
   min-width: 60px;
 }
 

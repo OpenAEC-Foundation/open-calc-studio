@@ -1,6 +1,7 @@
 import '@/components/common/SafeguardDialogs.css';
 import { useRef, useState } from 'react';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
+import { DialogPortal } from '@/components/common/DialogPortal';
 import { useAppStore } from '@/state/appStore';
 import { revisionCommand, type RevisionPreview } from '@/services/revisions/revisionCommands';
 import { uiText } from '@/i18n/uiText';
@@ -22,7 +23,7 @@ export function RevisionDialog() {
       setError('');
     } catch (e) { setError(String(e)); }
   }
-  return <div className="resource-picker-overlay"><section ref={dialog} tabIndex={-1} className="resource-picker safeguard-dialog" data-help-topic="price-sources" role="dialog" aria-modal="true" aria-labelledby="revision-title" style={{ width: 'min(1000px,96vw)', maxHeight: '90vh', overflow: 'auto', padding: 20 }}>
+  return <DialogPortal><div className="resource-picker-overlay"><section ref={dialog} tabIndex={-1} className="resource-picker safeguard-dialog" data-help-topic="price-sources" role="dialog" aria-modal="true" aria-labelledby="revision-title" style={{ width: 'min(1000px,96vw)', maxHeight: '90vh', overflow: 'auto', padding: 20 }}>
     <header><h2 id="revision-title">{uiText('revisions.title', 'Compare source revisions')}</h2><button onClick={() => { reset(); useAppStore.getState().closeDialog(); }}>{uiText('close', 'Close')}</button></header>
     <p>{uiText('revisions.explain', 'Add both source files first. IFC matches use unique GlobalIds and the exact quantity key. PDF comparisons show imported measurements; calibration and geometry require review in the drawing.')}</p>
     <select aria-label={uiText('revisions.type', 'Source type')} value={kind} onChange={e => { reset(); setKind(e.target.value as typeof kind); setPrevious(''); setNext(''); }}><option value="ifc">IFC</option><option value="pdf">PDF</option></select>
@@ -39,5 +40,5 @@ export function RevisionDialog() {
     </>}
     {pdf && <table><thead><tr><th>{uiText('revisions.name', 'Name')}</th><th>{uiText('revisions.values', 'Quantities')}</th><th>{uiText('revisions.statusLabel', 'Status')}</th></tr></thead><tbody>{pdf.rows.slice(0, limit).map(row => <tr key={row.id}><td>{row.label}</td><td>{row.before ?? '—'} → {row.after ?? '—'}</td><td>{uiText(`revisions.status.${row.status}`, row.status)}{!row.verified && ` · ${uiText('revisions.unverified', 'Review source identity')}`}</td></tr>)}</tbody></table>}
     {((plan && (plan.differences.filter(row => row.status !== 'unchanged').length > limit || plan.rows.length > limit)) || (pdf && pdf.rows.length > limit)) && <button onClick={() => setLimit(value => value + 100)}>{uiText('revisions.more', 'Show more')}</button>}
-  </section></div>;
+  </section></div></DialogPortal>;
 }

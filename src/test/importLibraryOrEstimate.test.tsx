@@ -200,8 +200,8 @@ it('the library dialog shows the import message it was opened with, and not the 
   onTestFinished(() => { if (scroll) Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', scroll); else delete (HTMLElement.prototype as { scrollIntoView?: unknown }).scrollIntoView; });
   useAppStore.getState().openResourcePicker(null, '“leverancier” imported: 2 resources.');
   await act(async () => root.render(<ResourcePicker />));
-  expect(node.querySelector('.rp-banners')?.textContent).toContain('“leverancier” imported: 2 resources.');
+  expect(document.body.querySelector('.rp-banners')?.textContent).toContain('“leverancier” imported: 2 resources.');
   await act(async () => useAppStore.getState().closeResourcePicker());
   await act(async () => useAppStore.getState().openResourcePicker(null));
-  expect(node.querySelector('.rp-banners')?.textContent ?? '').not.toContain('imported');
+  expect(document.body.querySelector('.rp-banners')?.textContent ?? '').not.toContain('imported');
 });

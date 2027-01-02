@@ -457,7 +457,7 @@
   position: absolute;
   top: 100%;
   left: -60px;
-  z-index: 10001;
+  z-index: var(--layer-dialog-popup);
   min-width: 240px;
   max-height: 320px;
   overflow-y: auto;

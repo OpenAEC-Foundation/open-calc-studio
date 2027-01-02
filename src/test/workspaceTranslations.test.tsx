@@ -17,7 +17,7 @@ async function renderUi(node: ReactNode) {
   await act(async () => { root!.render(node); });
 }
 function button(name: string) {
-  return [...container.querySelectorAll('button')].find(b => b.textContent?.trim() === name) ?? null;
+  return [...document.body.querySelectorAll('button')].find(b => b.textContent?.trim() === name) ?? null;
 }
 
 beforeEach(async () => {
@@ -32,18 +32,18 @@ describe('workspace language selection', () => {
     await renderUi(<PdfViewer />);
     expect(button('Add PDF')).toBeInTheDocument();
     // No PDF yet: the empty state leads (tools and scale appear once a drawing is added).
-    expect(container.textContent).toContain('Add a PDF to measure');
-    expect(container.textContent).not.toContain('Voeg een PDF toe');
+    expect(document.body.textContent).toContain('Add a PDF to measure');
+    expect(document.body.textContent).not.toContain('Voeg een PDF toe');
     await act(async () => { await changeLanguage('nl'); });
     expect(button('PDF toevoegen')).toBeInTheDocument();
-    expect(container.textContent).toContain('Voeg een PDF toe om te meten');
+    expect(document.body.textContent).toContain('Voeg een PDF toe om te meten');
   });
 
   it('localizes price-library guidance without changing imported resource content', async () => {
     useAppStore.setState({ resourcePickerOpen: true, resourcePickerParentId: null });
     await renderUi(<ResourcePicker />);
-    expect(container.textContent).toContain('Starter library: Netherlands');
-    expect(container.textContent).toContain('Adds to');
+    expect(document.body.textContent).toContain('Starter library: Netherlands');
+    expect(document.body.textContent).toContain('Adds to');
   });
 
   it('creates new surcharge rows in the language selected at creation time', async () => {
@@ -64,7 +64,7 @@ describe('workspace language selection', () => {
     await changeLanguage('de');
     await renderUi(<PdfViewer />);
     expect(button('PDF hinzufügen')).toBeInTheDocument();
-    expect(container.textContent).not.toContain('PDF toevoegen');
+    expect(document.body.textContent).not.toContain('PDF toevoegen');
   });
 
   it('uses the UI language for assistant replies while preserving the action protocol', () => {

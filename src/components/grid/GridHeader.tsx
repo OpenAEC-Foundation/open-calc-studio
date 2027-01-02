@@ -1,9 +1,10 @@
 import { getHostRoot, toHostCoords } from '@/lib/hostRoot';
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ROW_HEIGHT, getColumnWidth, getColumnsForView, hiddenByQuantityToggle, isColumnHidden } from './gridConstants';
 import { useAppStore } from '@/state/appStore';
 import { ColumnHeaderMenu } from './ColumnHeaderMenu';
+import { focusHeader, headerHasFocus, isHeaderKey, releaseHeader } from './headerFocus';
 import type { GridColumn } from '@/types/costModel';
 import { getGridCellDisplayValue } from '@/services/clipboard/excelClipboard';
 import { getScopedPostHours } from '@/services/grid/postHours';
@@ -117,20 +118,52 @@ export const GridHeader: React.FC<GridHeaderProps> = ({ widths, onResizing }) =>
   const handleContextMenu = useCallback(
     (e: React.MouseEvent, col: GridColumn) => {
       e.preventDefault();
+      // Het grid eromheen leest een contextmenu-gebeurtenis van de menutoets als "de actieve rij".
+      e.stopPropagation();
       // Rechtsklik buiten de selectie verplaatst de selectie naar die kolom —
       // zo werkt het menu altijd op wat je op dat moment ziet oplichten.
       if (!selectedColumns.includes(col.key)) {
         selectColumn(col.key, 'set', zichtbareKeys);
       }
-      setMenu({ ...toHostCoords(e.clientX, e.clientY), column: col });
+      const box = headerHasFocus(e.currentTarget) ? e.currentTarget.getBoundingClientRect() : null;
+      setMenu({ ...(box ? toHostCoords(box.left, box.bottom) : toHostCoords(e.clientX, e.clientY)), column: col });
     },
     [selectedColumns, selectColumn, zichtbareKeys]
   );
 
+  // Met de pijltjes op de kop (pijl omhoog op de bovenste rij, zie CostGrid): links en rechts naar
+  // een andere kolom, Shift+F10 of de menutoets voor het menu, omlaag of Escape terug naar de rijen.
+  const headerRef = useRef<HTMLDivElement>(null);
+  const cellAt = (index: number) => headerRef.current?.querySelectorAll<HTMLElement>('.grid-header-cell')[index];
+  const backToGrid = () => headerRef.current?.closest<HTMLElement>('.cost-grid')?.focus({ preventScroll: true });
+  const handleHeaderKeyDown = (e: React.KeyboardEvent<HTMLElement>, index: number) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'F1') return;
+    if (!isHeaderKey(e.key)) { backToGrid(); return; }
+    // De toetsen zijn voor de kop, niet voor de rijen eronder.
+    e.stopPropagation();
+    // De menutoets komt daarna vanzelf als contextmenu-gebeurtenis op deze kop.
+    if (e.shiftKey && e.key === 'F10') { e.preventDefault(); handleContextMenu(e as unknown as React.MouseEvent, columns[index]); return; }
+    const visible = columns.map((_, i) => i).filter((i) => !isHidden(columns[i]));
+    const go = (next: number | undefined) => { e.preventDefault(); if (next !== undefined && focusHeader(cellAt(next))) cellAt(next)?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }); };
+    switch (e.key) {
+      case 'ArrowLeft': go(visible.filter((i) => i < index).pop()); break;
+      case 'ArrowRight': go(visible.find((i) => i > index)); break;
+      case 'Home': go(visible[0]); break;
+      case 'End': go(visible[visible.length - 1]); break;
+      case 'ArrowDown': case 'Escape': e.preventDefault(); backToGrid(); break;
+      case 'Enter': case ' ': e.preventDefault(); selectColumn(columns[index].key, e.shiftKey ? 'range' : 'set', zichtbareKeys); break;
+    }
+  };
+  // Net verborgen via zijn eigen menu: de focus blijft niet op een kop die je niet ziet.
+  useEffect(() => {
+    const at = columns.findIndex((_, i) => { const cell = cellAt(i); return !!cell && headerHasFocus(cell); });
+    if (at >= 0 && isHidden(columns[at])) backToGrid();
+  }, [columns, isHidden]);
+
   const headerHeight = ROW_HEIGHT * 2;
   const headerWidth = columns.reduce((s, col, i) => s + widthOf(col, i), 0);
   return (
-    <div className="grid-header" role="row" aria-rowindex={1} style={{ height: headerHeight, width: headerWidth, minWidth: headerWidth }}>
+    <div ref={headerRef} className="grid-header" role="row" aria-rowindex={1} style={{ height: headerHeight, width: headerWidth, minWidth: headerWidth }}>
       {columns.map((col, i) => {
         const hidden = isHidden(col);
         return (
@@ -144,6 +177,8 @@ export const GridHeader: React.FC<GridHeaderProps> = ({ widths, onResizing }) =>
             title={col.tooltip}
             onClick={(e) => handleHeaderClick(e, col)}
             onContextMenu={(e) => handleContextMenu(e, col)}
+            onKeyDown={(e) => handleHeaderKeyDown(e, i)}
+            onBlur={(e) => { if (!menu) releaseHeader(e.currentTarget); }}
           >
             <span className="grid-header-label">{col.label}</span>
             {col.abbr && <span className="grid-header-abbr">({col.abbr})</span>}

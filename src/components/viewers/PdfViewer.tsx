@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent,
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { useAppStore } from '@/state/appStore';
-import type { PdfMeasurementType, PdfPageRotation, PdfPoint, PdfSource, PdfWorkspace, SavedPdfMeasurement } from '@/types/pdfWorkspace';
+import type { PdfDraft, PdfMeasurementType, PdfPageRotation, PdfPoint, PdfSource, PdfWorkspace, SavedPdfMeasurement } from '@/types/pdfWorkspace';
 import { calibratePage, createPdfSource, emptyPdfWorkspace, importOpenPdfMeasurements, measurePoints, nextMeasurementNumber, replaceOpenPdfMeasurements } from '@/services/pdf/pdfWorkspace';
 import { storePdfMeasurement } from '@/services/pdf/storeMeasurement';
 import { pdfLinkUnit } from '@/services/quantity/quantityOrigin';
@@ -129,14 +129,21 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
   const targetMeasurementId = useAppStore(s => s.pdfTargetMeasurementId);
   const targetPage = useAppStore(s => s.pdfTargetPage);
   const setTool = useAppStore(s => s.setPdfTool);
-  const [points, setPoints] = useState<PdfPoint[]>([]);
+  const viewKey = `${documentId}:${source?.id ?? ''}`;
+  // Points that were placed before you left this tab come back, on the page they belong to (knownbug 157).
+  const restored = useRef<{ view: string; draft: PdfDraft } | null | undefined>(undefined);
+  if (restored.current === undefined) {
+    const draft = readOnly ? undefined : useAppStore.getState().pdfDrafts[viewKey];
+    restored.current = draft && draft.page === page ? { view: viewKey, draft } : null;
+  }
+  const [points, setPoints] = useState<PdfPoint[]>(restored.current?.draft.points ?? []);
   const [linkingId, setLinkingId] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [leftOut, setLeftOut] = useState<{ sourceId: string; count: number } | null>(null); // said once, when a DXF is opened
   const [rendered, setRendered] = useState(0);
   const [rendering, setRendering] = useState(false);
   const [fitWidth, setFitWidth] = useState(true); // zoom follows the width of the drawing area
-  const [areaShape, setAreaShape] = useState<AreaShape>('polygon');
+  const [areaShape, setAreaShape] = useState<AreaShape>(restored.current?.draft.rectangle ? 'rectangle' : 'polygon');
   const [snap, setSnap] = useState(true); // snap clicks to the points of existing measurements
   const [cursor, setCursor] = useState<{ point: PdfPoint; snapped: boolean } | null>(null);
   const [editing, setEditing] = useState<{ id: string; points: PdfPoint[]; selected: number | null; adding: boolean } | null>(null);
@@ -186,10 +193,11 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
     storePdfMeasurement(source.id, id, measurement, undoLabel);
   }
 
-  const viewKey = `${documentId}:${source?.id ?? ''}`;
   useEffect(() => {
+    if (restored.current?.view !== viewKey) restored.current = null;
+    const draft = restored.current?.draft;
     const target = source?.measurements.find(measurement => measurement.id === useAppStore.getState().pdfTargetMeasurementId);
-    setPdf(null); setPlan(null); setSelected(new Set()); setPoints([]); setError(''); setTool('pan'); setFitWidth(true); setEditing(null); setCursor(null);
+    setPdf(null); setPlan(null); setSelected(new Set()); setPoints(draft?.points ?? []); setError(''); setTool(draft?.tool ?? 'pan'); setFitWidth(true); setEditing(null); setCursor(null);
     if (!frame && lastShown?.view !== viewKey) {
       const asked = useAppStore.getState().pdfTargetPage;
       setPage(target?.page ?? (asked && asked.sourceId === source?.id ? asked.page : 1));
@@ -228,7 +236,23 @@ export function PdfViewer({ readOnly = false, format }: { readOnly?: boolean; fo
 
   // Another page (also via "Open source", which sets the page in the store): points placed on the
   // previous page must not end up as a measurement on this page with this page's scale (knownbug 158).
-  useEffect(() => { setPoints([]); setCursor(null); }, [page]);
+  useEffect(() => {
+    if (restored.current?.draft.page === page) return;
+    restored.current = null;
+    setPoints([]); setCursor(null);
+  }, [page]);
+  const draftNow = useRef<{ view: string; draft: PdfDraft | null }>({ view: viewKey, draft: null });
+  draftNow.current = { view: viewKey, draft: tool !== 'pan' && points.length ? { page, tool, rectangle, points } : null };
+  useEffect(() => {
+    if (readOnly) return;
+    // Taken back on screen: finished points must not wait in the store and come back a second time.
+    const { [viewKey]: _shown, ...waiting } = useAppStore.getState().pdfDrafts;
+    useAppStore.setState({ pdfDrafts: waiting });
+    return () => {
+      const { view, draft } = draftNow.current, { [view]: _old, ...others } = useAppStore.getState().pdfDrafts;
+      useAppStore.setState({ pdfDrafts: draft ? { ...others, [view]: draft } : others });
+    };
+  }, [readOnly]);
   // Editing points ends when the measuring tool, the page or the measurement goes away.
   const editedMeasurement = editing ? source?.measurements.find(m => m.id === editing.id) : undefined;
   useEffect(() => {

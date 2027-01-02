@@ -26,10 +26,10 @@ const show = async (size: number) => {
   useAppStore.setState({ resourceLibrary: library(size) });
   await act(async () => root.render(<ResourcePicker />));
 };
-const rows = () => [...container.querySelectorAll<HTMLElement>('.resource-picker-row')];
+const rows = () => [...document.body.querySelectorAll<HTMLElement>('.resource-picker-row')];
 const drawn = () => rows().map(r => Number(r.dataset.index));
-const list = () => container.querySelector<HTMLElement>('.resource-picker-list')!;
-const search = () => container.querySelector<HTMLInputElement>('.resource-picker-search input')!;
+const list = () => document.body.querySelector<HTMLElement>('.resource-picker-list')!;
+const search = () => document.body.querySelector<HTMLInputElement>('.resource-picker-search input')!;
 const press = (key: string) => act(async () => { search().dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); });
 const scroll = (row: number) => act(async () => { list().scrollTop = row * 34; list().dispatchEvent(new Event('scroll')); });
 const type = (value: string) => act(async () => {
@@ -40,7 +40,7 @@ const type = (value: string) => act(async () => {
 const activeRow = () => {
   const row = document.getElementById(search().getAttribute('aria-activedescendant')!)!;
   expect(row.getAttribute('aria-selected')).toBe('true');
-  expect(container.querySelectorAll('[aria-selected="true"]')).toHaveLength(1);
+  expect(document.body.querySelectorAll('[aria-selected="true"]')).toHaveLength(1);
   return Number(row.dataset.index);
 };
 

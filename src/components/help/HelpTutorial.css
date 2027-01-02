@@ -1,7 +1,7 @@
 /* An exercise: the card of the tour, but the app stays in use. So there is no
    dimming layer, only a ring around the part the task is about. Both sit above
    dialogs, because a task can be inside one. */
-.help-tutorial-card { z-index: 10040; }
+.help-tutorial-card { z-index: var(--layer-tour); }
 
 /* The heading of the card is the handle to drag it by. */
 .help-tutorial-handle {
@@ -18,7 +18,7 @@
 
 .help-tutorial-ring {
   position: fixed;
-  z-index: 10039;
+  z-index: var(--layer-tour-ring);
   border-radius: 6px;
   box-shadow: 0 0 0 2px var(--theme-accent);
   pointer-events: none;

@@ -52,6 +52,8 @@ All keyboard shortcuts in one list. On macOS use Command instead of Ctrl.
 | `Home` / `End` | First / last column of the row |
 | `Ctrl+Home` / `Ctrl+End` | First / last row |
 | `Page Up` / `Page Down` | 20 rows up / down |
+| `Arrow up` on the top row | Go to the column header; `Arrow left` / `Arrow right` to another header, `Arrow down` back |
+| `Shift+F10` or the menu key | Open the right-click menu of the row or the column header |
 
 ## While editing a cell
 

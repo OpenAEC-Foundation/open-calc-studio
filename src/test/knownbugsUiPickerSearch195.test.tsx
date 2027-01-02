@@ -40,8 +40,8 @@ describe('knownbug 195: zoeken met spaties eromheen', () => {
   it('ResourcePicker negeert spaties vooraan en achteraan', async () => {
     useAppStore.setState({ resourcePickerOpen: true });
     await act(async () => root.render(<ResourcePicker />));
-    await type(container.querySelector<HTMLInputElement>('.resource-picker-search input')!, ' baksteen ');
-    const rows = [...container.querySelectorAll('.resource-picker-row')].map(r => r.textContent ?? '');
+    await type(document.body.querySelector<HTMLInputElement>('.resource-picker-search input')!, ' baksteen ');
+    const rows = [...document.body.querySelectorAll('.resource-picker-row')].map(r => r.textContent ?? '');
     expect(rows).toHaveLength(1);
     expect(rows[0]).toContain('Baksteen rood');
   });

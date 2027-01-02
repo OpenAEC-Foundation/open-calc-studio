@@ -59,7 +59,7 @@ export function QuantityPicker({ onPick, onClose }: Props) {
   };
 
   const overlayStyle: React.CSSProperties = {
-    position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', zIndex: 9999,
+    position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', zIndex: 'var(--layer-title-bar)',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
   };
   const modalStyle: React.CSSProperties = {
