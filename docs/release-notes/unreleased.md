@@ -12,6 +12,9 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 - **Verborgen offertemodule weg** (#129): die stond sinds juli uit. In de app verandert
   er niets. Offertegegevens in een bestaand bestand blijven bewaard bij opslaan. Via de
   API en MCP kun je geen PDF met `reportView: "offerte"` meer maken.
+- **Kostprijs toevoegen** (#383): heeft een begroting alleen eigen opslagen, dan staat bij
+  Uren & opslagen de regel **+ Kostprijs**. Die zet de standaardopslagen op 0 % erboven;
+  het totaal verandert pas als je er een percentage invult.
 
 ### [2026.53.0](v2026.53.0.md)
 

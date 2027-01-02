@@ -4,7 +4,7 @@
 import { createDefaultItems } from '@/data/defaultBudget';
 import { taxDefaultsOf } from '@/data/country-defaults';
 import { uiText } from '@/i18n/uiText';
-import { isMarkupRow } from '@/services/calculation/markupBlocks';
+import { isMarkupRow, isOverheadRow, markupBlocks } from '@/services/calculation/markupBlocks';
 import { newEstimatePriceCountry } from '@/services/pricing/priceLibraries';
 import type { ImportResult } from '@/services/importers/types';
 import { isStagartRowType, type CostItem, type CostSchedule } from '@/types/costModel';
@@ -30,6 +30,17 @@ export function importedTail(country: string | null, language?: string): CostIte
   const taxed = (country && planCountryChange(undefined, standard, country, language).items) || standard;
   return withCountryMarkups(taxed, country)
     .map(item => (isMarkupRow(item) ? { ...item, staartPercentage: 0, quantity: 0 } : item));
+}
+
+/**
+ * The overheads at 0 % that give an estimate a cost price (#383). None when it has no markups yet,
+ * when it has overheads of its own (these, or those of BasCalc, BC3 and other countries), or when
+ * its country does not work with these.
+ */
+export function costPriceRowsToAdd(items: CostItem[], country: string | null, language?: string): CostItem[] {
+  const { markups } = markupBlocks(items);
+  if (markups.length === 0 || markups.some(item => isOverheadRow(item) || item.rowType === 'staart_ak')) return [];
+  return importedTail(country, language).filter(isOverheadRow);
 }
 
 /**
