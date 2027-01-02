@@ -18,7 +18,7 @@ Structuur (geld zit ALLEEN op rekenregels, nooit op posten of hoofdstukken):
 - Hoofdstuk (NL-SfB-achtig: 00 Algemeen, 05 Bouwplaats, 21 Betonwerk, … 90 Terrein)
   └─ Begrotingspost (omschrijving van het werk — container zonder eigen prijs)
      └─ Rekenregel (hoeveelheid × eenheidsprijs — hier zit het geld)
-Boven de kostprijs komt de staart (cascade van opslagen: AK over OA → ABK →
+Boven de kostprijs komt de staart (opslagen, van boven naar beneden: AK over OA → ABK →
 garanties → werkvoorbereiding → risico → winst → verzekering → btw → afronding)
 tot de aanneemsom. Staartpercentages zijn bedrijfsspecifiek: nooit verzinnen,
 alleen de bestaande percentages in het document gebruiken.

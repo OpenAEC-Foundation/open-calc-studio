@@ -4,6 +4,11 @@ Volledige release-informatie: [2026.52.1](v2026.52.1.md) · [2026.52.0](v2026.52
 
 ## Nog niet uitgebracht
 
+- **Opslagen in de kostprijs rekenen niet meer over elkaar** (#385): in een nieuwe
+  begroting voor Nederland of zonder land rekenen algemene bedrijfskosten, garanties en
+  werkvoorbereiding elk over loon, materiaal en materieel. Risico, winst en verzekering
+  blijven zoals ze waren. Een nieuwe begroting komt daardoor iets lager uit; bestaande
+  begrotingen veranderen niet. Een .ifc-bestand onthoudt nu ook waarover een opslag rekent.
 - **Verborgen offertemodule weg** (#129): die stond sinds juli uit. In de app verandert
   er niets. Offertegegevens in een bestaand bestand blijven bewaard bij opslaan. Via de
   API en MCP kun je geen PDF met `reportView: "offerte"` meer maken.

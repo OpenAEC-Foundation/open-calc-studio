@@ -46,7 +46,8 @@ describe('knownbug 105: btw-tarief, variant, notities en eenheid overleven IFCX'
     laag.btwTarief = 'laag'; laag.notes = 'Regel één\nregel twee';
     variant.branchId = 'alt';
     const leeg = makeCostItem({ parentId: chapter.id, sortOrder: 9, depth: 1, rowType: 'begrotingspost', code: '03', description: 'Nog in te vullen', unit: 'm²', quantity: null });
-    const items0 = recalculateItems([chapter, laag, variant, leeg, ...createDefaultItems().map((s, i) => ({ ...s, sortOrder: 50 + i }))]);
+    // Het oude formaat kende geen keuze voor de grondslag: elke opslag rekende over het totaal erboven (#385).
+    const items0 = recalculateItems([chapter, laag, variant, leeg, ...createDefaultItems().map((s, i) => ({ ...s, staartBasis: null, sortOrder: 50 + i }))]);
     const res = importIfcx(generateIfcxJson(schedule, items0));
     const find = (code: string) => res.items.find((i) => i.code === code && i.rowType === 'begrotingspost')!;
     expect(find('01').btwTarief).toBe('laag');

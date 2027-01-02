@@ -100,7 +100,9 @@ const codeOf = (country: string | null | undefined) => country?.toUpperCase() ||
 const usesStandardSet = (country: string | null | undefined) => [null, 'NL'].includes(codeOf(country));
 
 const standardSet = (): MarkupRow[] => createDefaultItems().filter(isMarkupRow)
-  .map(({ rowType, description, staartPercentage }) => ({ rowType, description, pct: staartPercentage ?? 0 }));
+  .map(({ rowType, description, staartPercentage, staartBasis }) => ({
+    rowType, description, pct: staartPercentage ?? 0, ...(staartBasis === 'kostprijs' ? { basis: staartBasis } : {}),
+  }));
 
 function markupSetOf(country: string | null | undefined): MarkupRow[] {
   if (usesStandardSet(country)) return standardSet();
@@ -170,12 +172,14 @@ function isSetOf(rows: CostItem[], country: string | null): boolean {
   const own = country ? COUNTRY_MARKUPS[country] : undefined;
   const set = own ?? markupSetOf(country);
   const zero = isZero(rows);
+  // Until #385 every row of the standard set was on the running total; an estimate from then still has it untouched.
+  const allStacked = usesStandardSet(country) && rows.every(row => baseOf(row) === undefined);
   return rows.length === set.length && rows.every((item, i) => {
     const row = set[i];
     const name: readonly [string, string] | undefined = own ? undefined : usesStandardSet(country) ? STANDARD_KEYS[row.rowType] : [NEUTRAL[i].key, NEUTRAL[i].english];
     return item.rowType === row.rowType
       && (zero || pctOf(item) === row.pct)
-      && baseOf(item) === row.basis
+      && (allStacked || baseOf(item) === row.basis)
       && !item.code && !item.notes
       && (name ? isAppText(item.description, ...name) : foldCaption(item.description) === foldCaption(row.description));
   });

@@ -197,6 +197,8 @@ export function parseIfcCostFile(content: string): { schedule: CostSchedule; ite
       if (typeof perParent === 'number' && item.rowType === 'regel') item.quantityPerParent = perParent;
       const pct = own.get('staartPercentage');
       if (typeof pct === 'number' && item.rowType.startsWith('staart_')) item.staartPercentage = pct;
+      const basis = text('staartBasis');
+      if ((basis === 'kostprijs' || basis === 'cumulatief') && item.rowType.startsWith('staart_')) item.staartBasis = basis;
     }
 
     // Meetregels uit OCS_MeasurementLines (#45). De eigenschappen van een set hebben in
