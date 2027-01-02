@@ -17,7 +17,7 @@ export const workspaceActions = {
   'revisions.apply': { parameters: { proposalId: 'preview ID', itemIds: 'array of explicitly selected estimate row IDs' }, description: 'Apply reviewed IFC revision links and quantities as one undoable action. Rejects stale estimates.' },
   'revisions.discard': { parameters: { proposalId: 'preview ID' }, description: 'Discard an IFC revision proposal.' },
   'revisions.pdf': { parameters: { previousId: 'old PDF source hash', nextId: 'new PDF source hash' }, description: 'Read PDF measurement and calibration differences; does not automatically transfer coordinates or quantities.' },
-  'recovery.list': { parameters: {}, description: 'List persistent recovery records without project contents or source bytes.' },
+  'recovery.list': { parameters: {}, description: 'List persistent recovery records of windows that are closed, without project contents or source bytes. Windows that are still open are left out.' },
   'recovery.restore': { parameters: { id: 'recovery record ID' }, description: 'Restore every document and snapshot as new, modified estimates. Does not overwrite original files.' },
   'recovery.discard': { parameters: { id: 'recovery record ID' }, description: 'Explicitly delete a persistent recovery record.' },
   'review.list': { parameters: { category: 'optional: all | price | source | unit' }, description: 'Read current-variant estimate checks, counts and affected rows. Does not edit values; explicit zero prices are valid. Omits source bytes.' },

@@ -52,12 +52,12 @@ describe('library dialog', () => {
   });
   afterEach(async () => { await act(async () => root.unmount()); container.remove(); setOwnLibraryBackend(memoryBackend()); vi.restoreAllMocks(); });
 
-  const row = (text: string) => [...container.querySelectorAll<HTMLElement>('.resource-picker-row')].find(r => r.textContent!.includes(text))!;
+  const row = (text: string) => [...document.body.querySelectorAll<HTMLElement>('.resource-picker-row')].find(r => r.textContent!.includes(text))!;
 
   it.each([['vuren lat', 'T1', 'm', 4.72], ['folie', 'T2', 'ROL', 31.5]])('adds "%s" from a library that was imported before', async (text, code, unit, price) => {
     expect(row(text).className).not.toContain('blocked');
     await act(async () => { row(text).click(); });
-    const add = container.querySelector<HTMLButtonElement>('.resource-picker-add-btn')!;
+    const add = document.body.querySelector<HTMLButtonElement>('.resource-picker-add-btn')!;
     expect(add.disabled).toBe(false);
     await act(async () => { add.click(); });
     const { items, schedule, resourceLibrary } = useAppStore.getState();
@@ -69,10 +69,10 @@ describe('library dialog', () => {
   });
 
   it('makes the description column wider by dragging its edge, and keeps that width', async () => {
-    const list = () => container.querySelector<HTMLElement>('.resource-picker-main')!;
+    const list = () => document.body.querySelector<HTMLElement>('.resource-picker-main')!;
     const width = () => list().style.getPropertyValue('--rp-desc-width');
     expect(width()).toBe('');
-    const handle = container.querySelector<HTMLElement>('.rp-col-resize')!;
+    const handle = document.body.querySelector<HTMLElement>('.rp-col-resize')!;
     Object.defineProperty(handle.parentElement!, 'offsetWidth', { value: 300 });
     const pointer = (type: string, clientX: number) => act(async () => { handle.dispatchEvent(new MouseEvent(type, { bubbles: true, button: 0, clientX })); });
     await pointer('pointerdown', 500);

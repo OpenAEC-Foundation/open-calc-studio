@@ -2,6 +2,7 @@ import '@/components/common/SafeguardDialogs.css';
 import '../panels/panels.css';
 import { useRef, useState } from 'react';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
+import { DialogPortal } from '@/components/common/DialogPortal';
 import { HelpLink } from '@/components/common/HelpLink';
 import { useAppStore } from '@/state/appStore';
 import { priceUpdateCommand } from '@/services/pricing/priceUpdateCommands';
@@ -44,7 +45,7 @@ export function PriceUpdateDialog() {
   const changed = plan?.rows.filter(row => row.status === 'changed').map(row => row.itemId) ?? [];
   const delta = plan ? plan.afterTotal - plan.beforeTotal : 0;
 
-  return <div className="resource-picker-overlay"><section ref={dialog} tabIndex={-1} className="resource-picker safeguard-dialog price-update-dialog" data-help-topic="price-sources" role="dialog" aria-modal="true" aria-labelledby="price-update-title">
+  return <DialogPortal><div className="resource-picker-overlay"><section ref={dialog} tabIndex={-1} className="resource-picker safeguard-dialog price-update-dialog" data-help-topic="price-sources" role="dialog" aria-modal="true" aria-labelledby="price-update-title">
     <div className="resource-picker-header">
       <h2 id="price-update-title">{uiText('pricing.updates', 'Review price updates')}</h2>
       <HelpLink topicId="price-sources" />
@@ -112,5 +113,5 @@ export function PriceUpdateDialog() {
         <button type="button" className="resource-picker-add-btn" disabled={!selected.length} onClick={() => { try { priceUpdateCommand('apply', { proposalId: plan.proposalId, itemIds: selected }); setPlan(null); setSelected([]); useAppStore.getState().closeDialog(); } catch (e) { setError(String(e)); } }}>{uiText('pricing.apply', 'Apply selected prices')}</button>
       </div>
     )}
-  </section></div>;
+  </section></div></DialogPortal>;
 }

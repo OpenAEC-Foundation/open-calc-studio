@@ -3,7 +3,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import i18next from '@/i18n/config';
 import { useAppStore } from '@/state/appStore';
@@ -78,12 +78,24 @@ describe('knownbug 210: werkruimte opnieuw toepassen', () => {
 
 describe('knownbug 218: lagen', () => {
   it('het contextmenu ligt boven het paneel met importwaarschuwingen en onder de dialogen', () => {
-    const z = (file: string, selector: string) => Number(/z-index:\s*(\d+)/.exec(readFileSync(join(process.cwd(), file), 'utf8').split(`${selector} {`)[1].split('}')[0])![1]);
+    const css = (file: string) => readFileSync(join(process.cwd(), file), 'utf8');
+    const layer = (name: string) => Number(new RegExp(`${name}:\\s*(\\d+)`).exec(css('src/styles/layers.css'))![1]);
+    const z = (file: string, selector: string) => layer(/z-index:\s*var\((--layer-[a-z-]+)\)/.exec(css(file).split(`${selector} {`)[1].split('}')[0])![1]);
     const menu = z('src/components/grid/grid.css', '\n.grid-context-menu');
     expect(menu).toBeGreaterThan(z('src/components/common/ImportWarningsDialog.css', '.import-warnings-panel'));
     expect(menu).toBeLessThan(z('src/components/common/Modal.css', '.modal-overlay'));
     // De drie dialogen uit het punt liggen op de laag van de gewone dialogen.
     expect(z('src/components/panels/panels.css', '.resource-picker-overlay')).toBe(z('src/components/common/Modal.css', '.modal-overlay'));
+  });
+
+  it('elke laag boven de app komt uit de gedeelde schaal', () => {
+    const files = readdirSync(join(process.cwd(), 'src'), { recursive: true, encoding: 'utf8' }).filter(name => name.endsWith('.css'));
+    const scale = readFileSync(join(process.cwd(), 'src/styles/layers.css'), 'utf8');
+    for (const name of files) {
+      const text = readFileSync(join(process.cwd(), 'src', name), 'utf8');
+      expect(/z-index:\s*\d{4,}/.exec(text)?.[0], name).toBeUndefined();
+      for (const [, used] of text.matchAll(/var\((--layer-[a-z-]+)\)/g)) expect(scale, name).toContain(`${used}:`);
+    }
   });
 });
 

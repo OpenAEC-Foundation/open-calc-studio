@@ -648,7 +648,7 @@ select.grid-cell-editor option {
 .grid-context-menu {
   position: fixed;
   /* Boven het paneel met importwaarschuwingen (9000), onder de titelbalk (9999) en de dialogen (10000). */
-  z-index: 9500;
+  z-index: var(--layer-context-menu);
   min-width: 200px;
   background: var(--theme-surface);
   border: 1px solid var(--theme-border);
@@ -1132,7 +1132,7 @@ th.split-col-unit { text-align: center; }
 .measurement-shape:focus-visible { border-color: var(--theme-accent); outline: none; }
 .measurement-unused { opacity: 0.35; }
 .measurement-shape-menu {
-  z-index: 10000;
+  z-index: var(--layer-dialog);
   display: flex;
   flex-direction: column;
   width: 280px;
@@ -1433,3 +1433,7 @@ th.split-col-unit { text-align: center; }
 .grid-tarief-option.is-current { font-weight: 700; }
 .grid-tarief-rate { color: #555; }
 .grid-tarief-none { color: #555; }
+
+/* Reached with the arrow keys (knownbug 200); inside the cell, the scroll area cuts off the rest. */
+.grid-header-cell:focus-visible,
+.subsheet-row-header:focus-visible { outline-offset: -2px; }

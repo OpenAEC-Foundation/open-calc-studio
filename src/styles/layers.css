@@ -1,0 +1,15 @@
+/* One scale for everything that lies over the app, from low to high. Order within a component
+   (a sticky header over its rows) stays a small number in the CSS of that component. */
+:root {
+  --layer-panel: 1000; /* File menu, assistant, view menu of the structure tree */
+  --layer-drag-label: 1100;
+  --layer-mobile-sheet: 5000;
+  --layer-notice: 9000; /* import warnings, busy */
+  --layer-context-menu: 9500;
+  --layer-title-bar: 9999;
+  --layer-dialog: 10000; /* every dialog, and menus over the title bar */
+  --layer-dialog-popup: 10001; /* lists that open from a dialog, the title bar or the status bar */
+  --layer-tour-ring: 10039;
+  --layer-tour: 10040;
+  --layer-help: 10050; /* help opened from a dialog */
+}

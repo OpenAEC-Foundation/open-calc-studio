@@ -9,7 +9,7 @@
   user-select: none;
   -webkit-user-select: none;
   flex-shrink: 0;
-  z-index: 9999;
+  z-index: var(--layer-title-bar);
   font-family: var(--oa-font-body);
   position: relative;
 }
@@ -246,7 +246,7 @@
   border-radius: 8px;
   box-shadow: var(--theme-popover-shadow, 0 8px 24px rgba(0,0,0,0.15));
   padding: 6px;
-  z-index: 10000;
+  z-index: var(--layer-dialog);
 }
 .openaec-account-menu-header { padding: 6px 8px 8px; border-bottom: 1px solid var(--theme-border); margin-bottom: 4px; }
 .openaec-account-menu-name { font-size: 12px; font-weight: 600; color: var(--theme-text); }

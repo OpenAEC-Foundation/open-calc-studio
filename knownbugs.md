@@ -54,11 +54,6 @@ stand van `main` op die datum.
     € 22,50. Niet te controleren zonder echt bestand. (#97 is opgelost: een oude CUF-post neemt de hoeveelheid,
     eenheid en prijs van zijn Middel niet meer over.) Gevonden in de review van PR #70. — S
 
-273. **De .calc-export schrijft alleen euro en gulden in `calculaties.valuta`.** Het veld is in het sjabloon
-    twee tekens breed, dus een ISO-code past er niet in. Bij een andere valuta blijft het veld leeg en leest de
-    import het bestand als euro. Het exportmenu meldt dat nu vooraf (`wpcalcCurrencyWarning`). Nog open: de
-    opdracht `file.export` met formaat `wpcalc` (`fileCommands.ts`) geeft die melding nog niet terug. — S
-
 280. **.calc-import: van twee opslagen van dezelfde soort telt alleen de eerste.** Geldt voor een bestand dat niet
     uit onze eigen export komt. De import meldt nu elke weggelaten opslag, ook een met "totaal" in het label als
     die een percentage heeft (`staartLabelWarnings` in `wpcalcImporter.ts`). Een vast bedrag met "totaal" in het
@@ -67,19 +62,7 @@ stand van `main` op die datum.
 
 ## Documenten, tabbladen, versies en herstel
 
-119. **De MCP-opdracht `recovery.list` toont ook het journaal van vensters die nog open zijn.**
-     `src/services/mcp/desktopCommand.ts:69-72` leest `listRecovery()` rechtstreeks, inclusief het eigen venster;
-     `recovery.restore` dupliceert zo'n live document en `recovery.discard` wist een live journaal. De herstelbalk
-     doet dit niet meer: elk venster houdt een Web Lock op zijn journaal-id vast (`holdRecoveryLock`) en de balk
-     toont alleen journalen zonder levend venster (`listAbandonedRecovery`, getest met nagebootste sloten). Nog
-     niet in echte vensters nagespeeld (losgemaakt tabblad op de desktop, twee browsertabbladen); een webview
-     zonder `navigator.locks` toont als voorheen alle andere journalen. Voorstel: `recovery.*` dezelfde lijst
-     laten gebruiken. — S
-
 ## Rapport, offerte en afdrukken
-
-137. **De sjabloonkeuzelijst vervangt de hele offerte zonder bevestiging of undo** (`OfferteTab.tsx:119-131`).
-     Met minder zekerheid gemeld. — S
 
 142. **Een `<` in een alinea wist tekst in de PDF, en een gesplitste alinea verliest haar regeleinden.**
      `libs/openaec-reports` → `openaec-layout/src/paragraph.rs:79-91` (`strip_tags`) ziet alles van `<` tot `>`
@@ -141,11 +124,6 @@ stand van `main` op die datum.
      paneel is alleen in een test met een nagebootste host gedraaid, niet in Open PDF Studio zelf. Voorstel: de
      hash uit de host halen zodra die de bytes of een hash van het open document aanbiedt. — S
 
-157. **Het PDF-tabblad verlaten en terugkomen gooit onafgemaakte punten weg.** De viewer wordt bij het
-     verlaten ontkoppeld (`App.tsx`, `activeContentTab === 'pdf'`) en de punten staan in lokale state van
-     `PdfViewer.tsx`. (Het terugspringen naar pagina 1 of naar een oud doel is opgelost.) Productvraag: moeten
-     halve metingen een tabwissel overleven? Zo ja, de punten in de store bewaren. — S
-
 ## Varianten
 
 ## Assistent, MCP en extensies
@@ -179,32 +157,12 @@ stand van `main` op die datum.
      de knop "+" per rij staat als knop direct in de rij, en de meetregels onder een post en de totaalregel
      vallen buiten de rijstructuur. Afgeleid uit de code; voorlezen is niet in de app getest. — S
 
-200. **Het kolomkopmenu en het rijkleurmenu van een rekenblad zijn niet met het toetsenbord te openen.** De
-     menu's zelf werken nu met pijltjes en Escape, en het contextmenu van het grid opent met Shift+F10 of de
-     menutoets op de actieve rij. Maar een kolomkop (`GridHeader.tsx`) en de rijkop van een rekenblad
-     (`SubSheetEditor.tsx`) krijgen geen focus, dus hun menu vraagt nog een muis; het rijkleurmenu sluit ook
-     nog bij mouseleave (`SubSheetRowContextMenu.tsx`). Afgeleid uit de code, niet in de app getest. — S
-
-203. **In de offerte-editor hebben de velden in tabellen en secties geen gekoppeld label.**
-     `OfferteView.tsx` (ongeveer regel 88-580: sectiekeuze, tekstvakken, eigenschappen, lagen, betalingstermijnen,
-     garanties); de kolomkop staat er wel boven, maar hoort niet bij het veld. De losse formuliervelden
-     (projectgegevens, offertegegevens, ondertekening, wizard, voorkeuren, eigenschappenpaneel, statusbalk) zijn
-     gekoppeld met `useId()` + `htmlFor`. Afgeleid uit de code, niet in de app getest. Voorstel: `aria-label`
-     met de kolomnaam per cel. — S
-
 208. **Getalvelden op de telefoon: `1,250` bij punt-notatie (en `1.250` bij komma-notatie) wordt stil gelezen
      als 1250.** `MobileWorkspace.tsx`, `numberInput.ts` (`parseKeypadNumber`). Het andere scheidingsteken telt
      nu als decimaalteken waar het geen duizendtalscheiding kan zijn (`1,5`, `0,250`), en iOS krijgt het
      teksttoetsenbord zodat er een mintoets is. Wat overblijft is het dubbelzinnige geval: precies drie cijfers
      achter het andere teken leest de app volgens de ingestelde getalnotatie, zonder melding. Het toetsenbord op
      iOS is niet op een toestel getest. Voorstel: bij zo'n invoer het gelezen getal tonen vóór het opslaan. — S
-
-218. **Er is geen gedeelde z-index-schaal, en drie dialogen staan niet in een portal.** ResourcePicker,
-     RevisionDialog en PriceUpdateDialog liggen op de laag van de dialogen (`.resource-picker-overlay`, 10000),
-     en het contextmenu van het grid (9500) ligt boven het paneel met importwaarschuwingen (9000). Maar de
-     waarden staan los in een tiental CSS-bestanden (chat 1000, Backstage 1000, titelbalk 9999, Modal 10000), en
-     deze drie dialogen worden op hun plek in de boom getekend in plaats van via de portal van `Modal`. Gezien in
-     de code. Voorstel: één gedeelde z-index-schaal (CSS-variabelen) en de Modal-laag voor alle dialogen. — S
 
 285. **De valutalijst staat buiten de dialoog (portal); of VoiceOver de opties voorleest is niet getest**
      (`CurrencyPicker.tsx`; de dialoog heeft `aria-modal="true"`). Het veld wijst de lijst nu aan met
@@ -234,19 +192,22 @@ stand van `main` op die datum.
      zijn niet door een spreker nagelezen. Oude releases alsnog in 35 talen vertalen levert weinig op; nieuwe
      releases horen wel meteen in alle talen, zoals 2026.52.0 en 2026.53.0. — B
 
-300. **De offerteknop `ribbon:offerte.termijnen` zegt in het Kroatisch, Roemeens en Laotiaans mogelijk "data" of
-     "deadlines" in plaats van betaaltermijnen.** HR "Rokovi", RO "Termene", LO "ກຳນົດເວລາ". De knop opent de
-     betalingstermijnen (`__termijnen`). De talen uit de eerste melding (EN, MS, BN, EL, HI, HU, TA, TR, CS, SK)
-     gebruiken nu het woord van `common:workspace.quotationDefaults.payments`; deze drie zijn niet door een
-     spreker beoordeeld en daarom niet gewijzigd. — S
-
 ## Wensen en open taken (geen bug)
 
-262. **De tabel kan geen tekst uit Excel of Sheets plakken.** Ctrl+V plakt alleen regels die binnen de app zijn
-     gekopieerd. — S
+262. **De tabel kan geen tekst uit Excel of Sheets plakken.** Ctrl+V plakt regels en, sinds #278, een blok cellen,
+     maar alleen als dat binnen de app is gekopieerd (`pasteCells` en `isCopiedBlock` in `gridCellActions.ts`); het
+     klembord van de computer leest het grid niet. In een rekenblad en in de meetregels kan het wel. Eerst te
+     kiezen: maakt een blok dat langer is dan de tabel nieuwe regels aan, gaat een eenheid of soort als tekst mee,
+     en wat geldt als er ook nog regels in de app gekopieerd staan. — B
 
 265. **Een gekoppeld totaal houdt zijn oude waarde als de laatste meting weg is.** `pdfWorkspace.ts:40` en
      `src/hooks/useQuantityLinkSync.ts:37` (`null` wordt genegeerd). Nagespeeld, maar waarschijnlijk bedoeld:
      het is gedocumenteerd (laatste waarde blijft staan, met een ⚠-tooltip). Alleen dat `sum-*` dan niet naar 0
-     gaat, is discutabel. Voorstel: geef 0 terug voor `sum-*`-koppelingen als er geen metingen meer zijn. — B
+     gaat, is discutabel. Op 2026-12-30 geprobeerd en teruggedraaid: gaat het totaal eerst naar 0, dan blijven
+     de regels onder de post op 0 staan als je daarna opnieuw meet of de tekening vervangt, en valt de begroting
+     ongemerkt te laag uit. Eerst moeten die regels hun hoeveelheid terug kunnen krijgen. — B
 
+308. **Ingebouwd in een andere site ligt de Help achter een open dialoog.** Dialogen staan via `getPortalTarget()`
+     onder `<body>`, de Help blijft binnen de component, en `transform` in `src/lib/embed.css` houdt hem daar
+     onder. Geldt voor elke `Modal` en sinds punt 218 ook voor de drie dialogen met een eigen kader. In de
+     desktop-app en de webversie speelt dit niet. — S

@@ -29,6 +29,8 @@ export interface PdfSource {
   measurements: SavedPdfMeasurement[];
   revision?: { label: string; previousSourceId?: string; importedAt: string };
 }
+/** A measurement (or calibration) that is being placed, before it is finished. */
+export interface PdfDraft { page: number; tool: PdfMeasurementType | 'calibrate'; rectangle: boolean; points: PdfPoint[] }
 export interface PdfWorkspace {
   version: 1;
   activeSourceId: string | null;

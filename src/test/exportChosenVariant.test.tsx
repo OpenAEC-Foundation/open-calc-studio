@@ -106,6 +106,13 @@ describe('exports follow the chosen variant', () => {
     expectOnlyMain(format === 'inschrijfstaat' || format === 'excel' ? sheetText(bytes) : new TextDecoder().decode(bytes));
   });
 
+  it('.calc export says that a currency does not go along (knownbug 273)', async () => {
+    s().setSchedule({ currency: 'USD' });
+    expect(await fileCommand('export', { format: 'wpcalc', outputPath: 'C:/uit/bestand.calc' })).toMatchObject({ warnings: [expect.stringContaining('USD')] });
+    s().setSchedule({ currency: 'EUR' });
+    expect(await fileCommand('export', { format: 'wpcalc', outputPath: 'C:/uit/bestand.calc' })).toEqual({ outputPath: 'C:/uit/bestand.calc' });
+  });
+
   it('.calc export', async () => {
     await fileCommand('export', { format: 'wpcalc', outputPath: 'C:/uit/bestand.calc' });
     const call = tauri.invoke.mock.calls.find(c => c[0] === 'export_wpcalc');

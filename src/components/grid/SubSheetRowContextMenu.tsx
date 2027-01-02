@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMenuKeyboard } from '@/hooks/useMenuKeyboard';
 import { useAppStore } from '@/state/appStore';
@@ -30,6 +30,14 @@ export function SubSheetRowContextMenu({ sheetId, rowIndex, x, y, onClose }: Pro
   const menuRef = useRef<HTMLDivElement>(null);
   const onMenuKeyDown = useMenuKeyboard(menuRef, onClose);
   useLayoutEffect(() => placeMenu(menuRef.current, x, y), [x, y]);
+  // Sluit bij een klik ernaast; niet meer zodra de muis eruit gaat, want met het toetsenbord ligt die ergens anders.
+  const close = useRef(onClose);
+  close.current = onClose;
+  useEffect(() => {
+    const onDown = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) close.current(); };
+    document.addEventListener('mousedown', onDown);
+    return () => document.removeEventListener('mousedown', onDown);
+  }, []);
   return (
     <div
       ref={menuRef}
@@ -39,7 +47,6 @@ export function SubSheetRowContextMenu({ sheetId, rowIndex, x, y, onClose }: Pro
       aria-label={t('subsheet.rowColor')}
       onKeyDown={onMenuKeyDown}
       style={{ left: x, top: y }}
-      onMouseLeave={onClose}
     >
       <div className="subsheet-row-menu-title">{t('subsheet.rowColor')}</div>
       {ROW_COLOR_PRESETS.map((c) => (

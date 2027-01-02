@@ -11,7 +11,7 @@
   font-size: 22px;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-  z-index: 1000;
+  z-index: var(--layer-panel);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -29,7 +29,7 @@
   right: 20px;
   width: 380px;
   height: 500px;
-  z-index: 1000;
+  z-index: var(--layer-panel);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 8px 32px rgba(0,0,0,0.3);

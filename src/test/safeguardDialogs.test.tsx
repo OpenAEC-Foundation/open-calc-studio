@@ -25,10 +25,10 @@ it('reviews catalogue changes through the dialog and applies only checked rows',
   useAppStore.setState(s => ({ items: s.items.map(item => item.id === id ? { ...item, priceOrigin: capturePriceOrigin(old, 'EUR'), resourceLibraryId: old.id } : item) }));
   s.setResourceLibrary([{ ...old, catalogueVersion: '2', defaultUnitPrice: 12 }]);
   await act(async () => root.render(<PriceUpdateDialog />));
-  const button = (text: string) => [...container.querySelectorAll('button')].find(b => b.textContent === text)!;
+  const button = (text: string) => [...document.body.querySelectorAll('button')].find(b => b.textContent === text)!;
   await act(async () => button('Compare loaded catalogue').click());
   expect(button('Apply selected prices').disabled).toBe(true);
-  await act(async () => container.querySelector<HTMLInputElement>('input[type="checkbox"]')!.click());
+  await act(async () => document.body.querySelector<HTMLInputElement>('input[type="checkbox"]')!.click());
   expect(button('Apply selected prices').disabled).toBe(false);
   await act(async () => button('Apply selected prices').click());
   expect(useAppStore.getState().items.find(item => item.id === id)?.normUnitPrice).toBe(12);
@@ -37,7 +37,7 @@ it('source revision dialog is keyboard dismissible and does not edit an estimate
   const s = useAppStore.getState(); s.addDocument(); s.openDialog('revisions');
   const items = useAppStore.getState().items;
   await act(async () => root.render(<RevisionDialog />));
-  expect(container.querySelector('[role="dialog"]')!.contains(document.activeElement)).toBe(true);
+  expect(document.body.querySelector('[role="dialog"]')!.contains(document.activeElement)).toBe(true);
   await act(async () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
   expect(useAppStore.getState().activeDialog).toBeNull(); expect(useAppStore.getState().items).toBe(items);
 });
@@ -48,11 +48,26 @@ it('an unpriced catalogue labour resource cannot silently inherit a bureau tarif
     const s = useAppStore.getState(); s.addDocument(); const chapter = s.addChapter(null), post = s.addItem(chapter);
     s.setResourceLibrary(parseLibraryJson({ id: 'unpriced', currency: 'EUR', resources: [{ id: 'labour', description: 'Unpriced labour', unit: 'uur', resourceType: 'arbeid', defaultUnitPrice: null }] }));
     s.openResourcePicker(post); await act(async () => root.render(<ResourcePicker />));
-    await act(async () => container.querySelector<HTMLButtonElement>('.resource-picker-add-btn')!.click());
+    await act(async () => document.body.querySelector<HTMLButtonElement>('.resource-picker-add-btn')!.click());
     const row = useAppStore.getState().items.find(item => item.rowType === 'regel')!;
     expect(row.tariefGroep).toBeNull(); expect(row.normUnitPrice).toBeNull(); expect(row.priceOrigin).toBeUndefined();
   } finally {
     if (descriptor) Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', descriptor);
     else delete (HTMLElement.prototype as { scrollIntoView?: unknown }).scrollIntoView;
   }
+});
+it('the three dialogs with their own frame stand outside the app shell, with its font rules (knownbug 218)', async () => {
+  Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: () => {} });
+  const shell = document.createElement('div'); shell.className = 'calc-studio-shell'; document.body.append(shell);
+  try {
+    const s = useAppStore.getState(); s.addDocument(); const post = s.addItem(s.addChapter(null)); s.openResourcePicker(post);
+    for (const dialog of [<PriceUpdateDialog />, <RevisionDialog />, <ResourcePicker />]) {
+      await act(async () => root.render(dialog));
+      const overlay = document.querySelector('.resource-picker-overlay')!;
+      expect(container.contains(overlay)).toBe(false);
+      expect(overlay.parentElement!.parentElement).toBe(document.body);
+      expect(overlay.parentElement!.className).toBe('oa-app');
+      expect(overlay.parentElement!.style.display).toBe('contents');
+    }
+  } finally { shell.remove(); }
 });

@@ -3,6 +3,7 @@ import React, { useCallback, useId, useRef, useEffect, useMemo, useState } from 
 import { useTranslation } from 'react-i18next';
 import './grid.css';
 import { GridHeader } from './GridHeader';
+import { focusHeader } from './headerFocus';
 import { GridRow } from './GridRow';
 import { GridCellEditor } from './GridCellEditor';
 import { GridContextMenu } from './GridContextMenu';
@@ -576,9 +577,15 @@ export const CostGrid: React.FC = () => {
         handleContextMenu(e as unknown as React.MouseEvent);
         return;
       }
+      // Pijl omhoog op de bovenste rij gaat naar de kolomkop (knownbug 200).
+      if (e.target === e.currentTarget && e.key === 'ArrowUp' && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey && activeRow <= 0) {
+        e.preventDefault();
+        focusHeader(e.currentTarget.querySelectorAll<HTMLElement>('.grid-header-cell')[activeCol]);
+        return;
+      }
       handleKeyDown(e);
     },
-    [visibleItems.length, handleKeyDown, handleContextMenu, addItem, setActiveCell, startEditing, pushHistory, columns, t]
+    [activeRow, activeCol, visibleItems.length, handleKeyDown, handleContextMenu, addItem, setActiveCell, startEditing, pushHistory, columns, t]
   );
 
   // Alt+pijl en Ctrl+D gelden ook terwijl een cel openstaat, want een klik op

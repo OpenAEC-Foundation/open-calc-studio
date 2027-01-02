@@ -95,7 +95,7 @@
 .mobile-welcome p { color: var(--theme-text-secondary); }
 .mobile-welcome button { width: min(100%, 280px); }
 
-.mobile-edit-backdrop { position: fixed; inset: 0; z-index: 5000; display: flex; align-items: end; background: rgba(0, 0, 0, .55); }
+.mobile-edit-backdrop { position: fixed; inset: 0; z-index: var(--layer-mobile-sheet); display: flex; align-items: end; background: rgba(0, 0, 0, .55); }
 .mobile-edit-sheet { width: 100%; max-height: min(92dvh, 900px); display: flex; flex-direction: column; background: var(--theme-surface); color: var(--theme-text); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px rgba(0, 0, 0, .2); }
 .mobile-edit-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--theme-border); }
 .mobile-edit-head h2 { font-size: 17px; }

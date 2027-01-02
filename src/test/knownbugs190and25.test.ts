@@ -42,7 +42,7 @@ describe('knownbug 190 — library article with unit "uur" gets exactly its libr
     s().setResourceLibrary(parseLibraryJson({ id: 'lib', currency: 'EUR', resources: [resource] }));
     s().openResourcePicker(post);
     await act(async () => root.render(createElement(ResourcePicker)));
-    await act(async () => container.querySelector<HTMLButtonElement>('.resource-picker-add-btn')!.click());
+    await act(async () => document.body.querySelector<HTMLButtonElement>('.resource-picker-add-btn')!.click());
     const row = s().items.find((item) => item.rowType === 'regel')!;
     s().updateItem(row.id, 'quantity', 10);
     return byId(row.id);

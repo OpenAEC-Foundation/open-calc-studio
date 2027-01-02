@@ -8,7 +8,7 @@
   width: 460px;
   max-width: calc(100vw - 32px);
   max-height: 55vh;
-  z-index: 9000;
+  z-index: var(--layer-notice);
   display: flex;
   flex-direction: column;
   overflow: hidden;

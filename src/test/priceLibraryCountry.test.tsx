@@ -203,30 +203,30 @@ describe('library dialog', () => {
     useAppStore.setState({ resourcePickerOpen: true });
     container = document.createElement('div'); document.body.append(container); root = createRoot(container);
     await act(async () => { root!.render(<ResourcePicker />); });
-    const select = container.querySelector<HTMLSelectElement>('#resource-picker-country')!;
+    const select = document.body.querySelector<HTMLSelectElement>('#resource-picker-country')!;
     expect(select.value).toBe('NL');
-    expect(container.textContent).toContain('Starter library: Netherlands');
+    expect(document.body.textContent).toContain('Starter library: Netherlands');
     // The unverified reference price (Timmerman: 52 per hour) is no longer shown (#86).
-    expect(container.textContent).not.toContain('Unverified reference');
-    expect(container.querySelector('.rp-lib-english')).toBeNull();
-    expect(container.querySelectorAll('.resource-picker-row')).toHaveLength(100);
+    expect(document.body.textContent).not.toContain('Unverified reference');
+    expect(document.body.querySelector('.rp-lib-english')).toBeNull();
+    expect(document.body.querySelectorAll('.resource-picker-row')).toHaveLength(100);
 
     await act(async () => {
       select.value = 'IN';
       select.dispatchEvent(new Event('change', { bubbles: true }));
     });
     expect(useAppStore.getState().schedule.priceCountry).toBe('IN');
-    const note = container.querySelector('[role="status"]')?.textContent;
+    const note = document.body.querySelector('[role="status"]')?.textContent;
     expect(note).toContain('There is no price library for this country yet (India)');
     expect(note).toContain('You see the English library: common resources with English names and no prices');
-    expect(container.querySelector('.rp-banner-action, .resource-picker-no-library button:not(.rp-banner-close)')).toBeNull();
-    expect(container.querySelectorAll('.resource-picker-row')).toHaveLength(100);
-    expect(container.textContent).toContain('Carpenter');
-    expect(container.textContent).not.toContain('Timmerman');
+    expect(document.body.querySelector('.rp-banner-action, .resource-picker-no-library button:not(.rp-banner-close)')).toBeNull();
+    expect(document.body.querySelectorAll('.resource-picker-row')).toHaveLength(100);
+    expect(document.body.textContent).toContain('Carpenter');
+    expect(document.body.textContent).not.toContain('Timmerman');
     // The list mixes libraries, so each English row says where it comes from;
     // the country checkbox says it too, also once the banner is closed.
-    expect(container.querySelector('.rp-lib-english')?.textContent).toBe('English');
-    expect(container.querySelector('.resource-picker-row')?.textContent).toContain('English');
+    expect(document.body.querySelector('.rp-lib-english')?.textContent).toBe('English');
+    expect(document.body.querySelector('.resource-picker-row')?.textContent).toContain('English');
 
     // The English library is a choice of its own, next to the Netherlands.
     const withLibrary = [...select.querySelectorAll('optgroup')[0].querySelectorAll('option')].map(o => [o.value, o.textContent]);
@@ -236,13 +236,13 @@ describe('library dialog', () => {
       select.dispatchEvent(new Event('change', { bubbles: true }));
     });
     expect(useAppStore.getState().schedule.priceCountry).toBe('INT');
-    expect(container.textContent).toContain('You see the English library');
-    expect(container.textContent).not.toContain('There is no price library');
-    expect(container.querySelector('.rp-lib-english')).toBeNull();
-    expect(container.querySelectorAll('.resource-picker-row')).toHaveLength(100);
+    expect(document.body.textContent).toContain('You see the English library');
+    expect(document.body.textContent).not.toContain('There is no price library');
+    expect(document.body.querySelector('.rp-lib-english')).toBeNull();
+    expect(document.body.querySelectorAll('.resource-picker-row')).toHaveLength(100);
 
     // An English article becomes a row without a price, tariff or price link.
-    const carpenter = [...container.querySelectorAll('.resource-picker-row')].find(r => r.textContent?.includes('Carpenter'))!;
+    const carpenter = [...document.body.querySelectorAll('.resource-picker-row')].find(r => r.textContent?.includes('Carpenter'))!;
     await act(async () => { carpenter.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })); });
     const row = useAppStore.getState().items.find(i => i.code === 'EN.A.001')!;
     expect(row).toMatchObject({ description: 'Carpenter', unit: 'uur', resourceLibraryId: `${ENGLISH_CATALOGUE_ID}:en-A.001`, normUnitPrice: null, tariefGroep: null, laborPrice: null });

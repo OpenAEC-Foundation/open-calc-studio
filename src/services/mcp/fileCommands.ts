@@ -33,10 +33,11 @@ export async function fileCommand(action:string,p:Record<string,unknown>) {
  // Een export bevat de gekozen variant; ons eigen bestand ('native') houdt alles.
  const items=variantCalculatedItems(s.items,s.schedule);
  if(format==='wpcalc') {
-  const {buildExportRequest}=await import('@/services/export/wpcalcExporter');
+  const {buildExportRequest,wpcalcCurrencyWarning}=await import('@/services/export/wpcalcExporter');
   const {invoke}=await import('@tauri-apps/api/core');
   const {warnings:left,...request}=buildExportRequest(s.schedule,items,s.companyInfo);
-  await invoke('export_wpcalc',{request,outputPath:p.outputPath});return {outputPath:p.outputPath,...(left.length?{warnings:left}:{})};
+  const currency=wpcalcCurrencyWarning(s.schedule.currency);const all=currency?[currency,...left]:left;
+  await invoke('export_wpcalc',{request,outputPath:p.outputPath});return {outputPath:p.outputPath,...(all.length?{warnings:all}:{})};
  }
  if(format==='bc3')bytes=(await import('@/services/export/bc3Exporter')).buildBc3Bytes(s.schedule,items).bytes;
  else if(format==='excel')bytes=new Uint8Array((await (await import('@/services/export/estimateExcelExporter')).exportEstimateExcel(s.schedule,items)).bytes);
