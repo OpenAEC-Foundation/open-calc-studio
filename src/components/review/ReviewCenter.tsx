@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/state/appStore';
 import type { BudgetReviewIssue, ReviewCode, ReviewFilter } from '@/services/review/budgetReview';
 import { useBudgetReview } from './useBudgetReview';
+import { OfferComparison } from './OfferComparison';
 import { getQuantityOrigin } from '@/services/quantity/quantityOrigin';
 import { uiText } from '@/i18n/uiText';
 import './ReviewCenter.css';
@@ -47,7 +48,7 @@ export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => 
   const schedule = useAppStore(s => s.schedule), subSheets = useAppStore(s => s.subSheets), ifcQuantities = useAppStore(s => s.ifcQuantities);
   const filter = useAppStore(s => s.reviewFilter), selected = useAppStore(s => s.reviewIssueId);
   const items = useAppStore(s => s.items), documentId = useAppStore(s => s.activeDocumentId);
-  const [error, setError] = useState(''), [limit, setLimit] = useState(100);
+  const [error, setError] = useState(''), [limit, setLimit] = useState(100), [offersOpen, setOffersOpen] = useState(false);
   const filtered = report.issues.filter(issue => filter === 'all' || issue.category === filter);
   const issue = filtered.find(issue => issue.id === selected) ?? filtered[0];
   const item = items.find(item => item.id === issue?.itemId);
@@ -86,6 +87,7 @@ export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => 
         <div className="review-actions">
           <button type="button" className="review-link" onClick={() => useAppStore.getState().openDialog('priceUpdates')}>{t('workspace.pricing.updates')}</button>
           <button type="button" className="review-link" onClick={() => useAppStore.getState().openDialog('revisions')}>{t('workspace.revisions.title')}</button>
+          <button type="button" className="review-link" onClick={() => setOffersOpen(true)}>{t('review.offers.title')}</button>
         </div>
       </header>
 
@@ -141,6 +143,7 @@ export function ReviewCenter({ onOpenItem }: { onOpenItem?: (itemId: string) => 
         </section>}
       </div>}
     </div>
+    {offersOpen && <OfferComparison onClose={() => setOffersOpen(false)} />}
   </section>;
 }
 
