@@ -221,31 +221,25 @@ stand van `main` op die datum.
 ## Prestaties
 
 
-226. **De cursor verplaatsen rendert de hele app opnieuw en bouwt de rijenlijst opnieuw op.** Scrollen doet dat
-     niet meer: onderdelen buiten het grid volgen de store zonder de scrollpositie
-     (`useAppStoreWithoutScroll` in `appStore.ts`), dus een scroll-event tekent alleen het grid opnieuw. Elke
-     andere wijziging, ook een andere actieve cel, tekent die onderdelen nog wel opnieuw, omdat ze de hele store
-     volgen; `HomeTab.tsx` roept daarbij de niet-gecachete `getGridRows()` aan (20k ≈ 59 ms, gemeten op een
-     belaste machine). Smalle selectors per onderdeel zijn niet zomaar veilig: verschillende onderdelen roepen
-     tijdens het tekenen store-functies aan (`getGridRows`, `canUndo`) of lezen `useAppStore.getState()`, en
-     missen dan wijzigingen die ze niet zelf volgen. Voorstel: per onderdeel de velden kiezen die het echt
-     gebruikt en de afgeleide waarden als selector ophalen; `getGridRows` cachen; `useMemo` voor het
-     eindtotaal. — B (`getGridRows` gemeten), S (re-renders bij een andere cel)
-
 227. **Elke bewerking rekent de hele begroting opnieuw door.** `recalculateItems` loopt bij elke wijziging alle
-     regels langs (kopie per regel, bedragen, optelling, staart, nummering). De volgorde wordt alleen nog
-     opnieuw opgebouwd als die niet klopt (`isCanonicalItemOrder`); dat scheelde bij 20k regels ongeveer een
-     kwart (gemeten: 13–15 ms naar ±10 ms per aanroep, op een andere machine dan de eerdere 56–128 ms). De rest
-     van de tijd is het rekenen zelf. Voorstel: alleen de gewijzigde post en zijn ouders doorrekenen. — B
+     regels langs (kopie per regel, bedragen, optelling, staart, nummering). Alleen een notitie slaat dat over,
+     ongewijzigde posten blijven hetzelfde object, en de volgorde wordt alleen opnieuw opgebouwd als die niet
+     klopt (`isCanonicalItemOrder`). Gemeten op 2026-12-30 op een trage, belaste laptop (mediaan per aanroep, een
+     hoeveelheid wijzigen): 1.000 regels 3 ms, 5.000 regels 12 ms, 20.000 regels 57 ms (uitschieters 81 ms). Dat
+     is één keer per bevestigde cel, niet per toets: alleen bij heel grote begrotingen mogelijk merkbaar. Alleen de
+     gewijzigde post en zijn ouders doorrekenen is daarom bewust niet gebouwd: afronding (#83), opslagregels,
+     verwijzingen in meetregels, regels die hun post volgen en de staart maken dat één wijziging ook andere
+     rijen raakt, en een fout geeft stil een verkeerd bedrag. Wie het toch bouwt: eerst een test met willekeurige
+     begrotingen en bewerkingen die gelijkheid met volledig herrekenen aantoont. — B
 
 ## Teksten, vertalingen en documentatie
 
-233. **"Wat is er nieuw" toont de releases 2026.45.0 t/m 2026.51.0 alleen in het Engels.** De gebundelde lijst in
-     `ReleaseNotesPanel.tsx` loopt inmiddels tot de huidige versie (bewaakt door
-     `src/test/bundledReleaseNotes.test.ts`), maar `src/i18n/locales/*/releases.json` heeft geen `names`/
-     `highlights` voor deze versies, dus elke taal toont daar de Engelse titel en tekst. Bij 44.0 staat
-     nog "acceptance pending" (niet nagegaan of dat nog klopt); offline- en hosted-gebruikers zien alleen deze
-     lijst. — B
+233. **"Wat is er nieuw" toont zeven oudere releases in 35 talen in het Engels** (2026.45.0, 2026.45.1, 2026.46.0,
+     2026.46.1, 2026.48.0, 2026.51.0 en 2026.52.1). Nederlands, Duits, Frans en Spaans hebben een eigen titel en
+     tekst (bewaakt door `src/test/bundledReleaseNotes.test.ts`); de andere talen missen `names`/`highlights` in
+     `src/i18n/locales/*/releases.json` en vallen terug op de Engelse tekst in `ReleaseNotesPanel.tsx`. De vertalingen
+     zijn niet door een spreker nagelezen. Oude releases alsnog in 35 talen vertalen levert weinig op; nieuwe
+     releases horen wel meteen in alle talen, zoals 2026.52.0 en 2026.53.0. — B
 
 300. **De offerteknop `ribbon:offerte.termijnen` zegt in het Kroatisch, Roemeens en Laotiaans mogelijk "data" of
      "deadlines" in plaats van betaaltermijnen.** HR "Rokovi", RO "Termene", LO "ກຳນົດເວລາ". De knop opent de

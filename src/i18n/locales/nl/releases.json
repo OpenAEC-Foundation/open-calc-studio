@@ -28,7 +28,14 @@
     "v2026.44.3-dev": "Veilige invoer, toegankelijke dialogen en volledige IFC-selecties",
     "v2026.44.4-dev": "Knopcontrole, veilige selectie en consistente afdrukken",
     "v2026.44.5-dev": "SuperCloud-voorkeuren en containervoorbereiding",
-    "v2026.52.0": "Oefeningen, kostenrecepten en volledige IFCX-bestanden"
+    "v2026.52.0": "Oefeningen, kostenrecepten en volledige IFCX-bestanden",
+    "v2026.52.1": "Opent weer op nieuwere Linux-systemen",
+    "v2026.51.0": "Help, hoeveelheden, uurlonen en internationale rapporten",
+    "v2026.48.0": "Eigen prijsbibliotheken, meetregels en betrouwbare rapportlettertypen",
+    "v2026.46.1": "Pdf’s in de webversie, totalen per variant en betere controle",
+    "v2026.46.0": "Veiliger begroten, valuta-instellingen en gedeelde IFCX-import",
+    "v2026.45.1": "Nieuw logo en compacte schermindeling",
+    "v2026.45.0": "Excel-import, platformassistent en controle van accounts"
   },
   "highlights": {
     "v2026.53.0": [
@@ -181,6 +188,43 @@
       "Kostenrecept: reken één bouwdeel uit op basis van zijn maten. De meegeleverde prijzen zijn richtprijzen.",
       "Je kunt de hele begroting als .ifcx opslaan; .ifcCalc blijft het gewone werkbestand.",
       "Verwijder je een variant, dan gaan de rijen naar de variant erboven. Het totaal van die variant kan stijgen."
+    ],
+    "v2026.52.1": [
+      "De AppImage toont geen leeg venster meer op Linux-computers met een recent grafisch stuurprogramma."
+    ],
+    "v2026.51.0": [
+      "Help bij het onderdeel waar je bent, een rondleiding over het scherm en import van planningen uit Open Planner Studio (IFC).",
+      "Meetregels met vormen, formules en eigen kolommen. Wijs rijen toe aan een variant en bekijk de opbouw van het totaal.",
+      "Vernieuwde werkruimte voor uren en opslagen, met een aparte kolom Uurloon.",
+      "Rapporten en offerte-pdf’s ook op Letter en Tabloid; de papierkeuze wordt onthouden. De naam van de btw volgt het land van het project."
+    ],
+    "v2026.48.0": [
+      "Importeer en beheer eigen prijsbibliotheken uit JSON, CSV/Excel en BMEcat. Je controleert de kolomindeling vooraf; die wordt daarna onthouden.",
+      "Kies per begroting de prijsbibliotheek van een land. Dat rekent geen prijzen om en stelt geen btw in.",
+      "Meetregels uit BC3, eigen codes voor posten, controle van Excel-formules bij het importeren en afrondingsinstellingen. Totalen van een import kunnen daardoor afwijken van eerdere versies.",
+      "Verbeterde werkruimte voor pdf’s en ingebouwde lettertypen voor rapporten."
+    ],
+    "v2026.46.1": [
+      "Pdf’s openen weer in de webversie, zodat je erop kunt meten.",
+      "Met varianten aan tellen het raster, de opslagen, de mobiele weergave en Begeleid begroten alleen de actieve variant. Totalen kunnen daardoor lager zijn; rapporten bevatten nog alle varianten.",
+      "Het Controlecentrum meldt posten met alleen lege rijen en normregels zonder geldige tariefgroep.",
+      "Export met het gedeelde OpenAEC-kostenprofiel voor IFCX."
+    ],
+    "v2026.46.0": [
+      "Verbeteringen bij het openen van volledige projecten, ongedaan maken na opslaan, typen in cellen, geïmporteerde prijzen en rekenbladformules die van elkaar afhangen.",
+      "Let op: productiecapaciteit deelt nu ook de loonkosten. In bestaande begrotingen met tariefgroepen kan het totaal daardoor lager worden.",
+      "Nieuw: een structuurboom om door de begroting te lopen, valuta per begroting en een instelling voor de getalnotatie.",
+      "Import van gedeelde OpenAEC-IFCX-bestanden en rekenbladuitkomsten op mobiel."
+    ],
+    "v2026.45.1": [
+      "Nieuw app-pictogram, een compacter lint en een compactere zijbalk, en een betere indeling op kleine schermen.",
+      "Hoeveelheden in rapporten toon of verberg je los van de kolommen in het raster.",
+      "Laotiaans is toegevoegd als taal."
+    ],
+    "v2026.45.0": [
+      "Importeer ook gewone Excel-bestanden: je koppelt zelf de kolommen. Spaanse kolomnamen worden herkend.",
+      "In de gehoste versie kan de assistent van het platform de rekenfuncties gebruiken.",
+      "Inloggen met een eigen account in de desktop-app werkt alleen als een beheerder dat heeft ingesteld."
     ]
   }
 }

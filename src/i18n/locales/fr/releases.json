@@ -25,7 +25,14 @@
     "v2026.44.3-dev": "Saisie plus sûre, boîtes de dialogue accessibles et sélections IFC complètes",
     "v2026.44.4-dev": "Vérification des boutons, sélection sûre et impression cohérente",
     "v2026.44.5-dev": "Préférences SuperCloud et préparation du conteneur",
-    "v2026.52.0": "Exercices, recettes de coût et fichiers IFCX complets"
+    "v2026.52.0": "Exercices, recettes de coût et fichiers IFCX complets",
+    "v2026.52.1": "S’ouvre à nouveau sur les systèmes Linux récents",
+    "v2026.51.0": "Aide, quantités, taux horaires et rapports internationaux",
+    "v2026.48.0": "Bibliothèques de prix personnelles, lignes de métré et polices de rapport fiables",
+    "v2026.46.1": "PDF dans la version web, totaux par variante et contrôle amélioré",
+    "v2026.46.0": "Devis plus sûrs, réglages de devise et import IFCX partagé",
+    "v2026.45.1": "Nouveau logo et affichage compact",
+    "v2026.45.0": "Import Excel, assistant de la plateforme et vérification des comptes utilisateur"
   },
   "highlights": {
     "v2026.53.0": [
@@ -178,6 +185,43 @@
       "Recette de coût : calculez un élément d’ouvrage à partir de ses dimensions. Les prix fournis sont indicatifs.",
       "Vous pouvez enregistrer le devis complet en .ifcx ; .ifcCalc reste le fichier de travail habituel.",
       "Si vous supprimez une variante, ses lignes passent à la variante supérieure. Le total de celle-ci peut augmenter."
+    ],
+    "v2026.52.1": [
+      "L’AppImage n’affiche plus de fenêtre vide sur les ordinateurs Linux dotés d’un pilote graphique récent."
+    ],
+    "v2026.51.0": [
+      "Aide liée à l’élément affiché, visite guidée de l’écran et import de plannings depuis Open Planner Studio (IFC).",
+      "Lignes de métré avec formes, formules et colonnes personnalisées. Affectez des lignes à une variante et consultez la composition du total.",
+      "Espace de travail remanié pour les heures et les majorations, avec une colonne distincte pour le taux horaire.",
+      "Rapports et devis PDF également en Letter et Tabloid ; le format de papier est mémorisé. Le nom de la taxe suit le pays du projet."
+    ],
+    "v2026.48.0": [
+      "Importez et gérez vos propres bibliothèques de prix à partir de JSON, CSV/Excel et BMEcat. Vous vérifiez au préalable la correspondance des colonnes, qui est ensuite mémorisée.",
+      "Choisissez pour chaque devis la bibliothèque de prix d’un pays. Cela ne convertit pas les prix et ne définit pas la TVA.",
+      "Lignes de métré issues de BC3, codes de poste propres au devis, contrôle des formules Excel à l’import et réglages d’arrondi. Les totaux d’un import peuvent donc différer des versions précédentes.",
+      "Espace de travail PDF amélioré et polices intégrées pour les rapports."
+    ],
+    "v2026.46.1": [
+      "Les PDF s’ouvrent à nouveau dans la version web pour y prendre des mesures.",
+      "Lorsque les variantes sont activées, le tableau, les majorations, l’affichage mobile et le devis guidé ne comptent que la variante active. Les totaux peuvent donc être plus bas ; les rapports contiennent toujours toutes les variantes.",
+      "Le Centre de contrôle signale les postes dont toutes les lignes sont vides et les lignes avec norme sans groupe tarifaire valide.",
+      "Export avec le profil de coûts OpenAEC partagé pour IFCX."
+    ],
+    "v2026.46.0": [
+      "Corrections pour l’ouverture de projets complets, l’annulation après enregistrement, la saisie dans les cellules, les prix importés et les formules de feuille de calcul dépendantes.",
+      "À noter : la capacité de production divise désormais aussi le coût de main-d’œuvre. Le total des devis existants avec groupes tarifaires peut donc baisser.",
+      "Nouveau : une arborescence pour parcourir le devis, une devise propre à chaque devis et un réglage du format des nombres.",
+      "Import de fichiers IFCX OpenAEC partagés et résultats des feuilles de calcul sur mobile."
+    ],
+    "v2026.45.1": [
+      "Nouvelle icône d’application, ruban et barre latérale plus compacts, et meilleure disposition sur les petits écrans.",
+      "Les quantités dans les rapports s’affichent ou se masquent indépendamment des colonnes du tableau.",
+      "Le lao est ajouté comme langue."
+    ],
+    "v2026.45.0": [
+      "Importez aussi des fichiers Excel ordinaires : vous associez vous-même les colonnes. Les noms de colonnes en espagnol sont reconnus.",
+      "Dans la version hébergée, l’assistant de la plateforme peut utiliser les fonctions de calcul.",
+      "La connexion avec un compte personnel dans l’application de bureau ne fonctionne que si un administrateur l’a configurée."
     ]
   },
   "status": {

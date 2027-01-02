@@ -21,4 +21,19 @@ describe('bundled release notes', () => {
     expect(notes.length).toBeGreaterThan(0);
     for (const tag of notes) expect(tags.has(tag) || tags.has(`${tag}-dev`), tag).toBe(true);
   });
+
+  // De overige talen tonen bij een ontbrekende tekst de Engelse uit de gebundelde lijst (knownbug 233).
+  it.each(['nl', 'de', 'fr', 'es'])('have a title and text of their own in %s, for every calendar release', (language) => {
+    const own = JSON.parse(readFileSync(join(process.cwd(), 'src', 'i18n', 'locales', language, 'releases.json'), 'utf8')) as {
+      names: Record<string, string>; highlights: Record<string, string[]>;
+    };
+    const releases = BUNDLED_RELEASES.filter((release) => /^v20\d\d\./.test(release.tag_name));
+    expect(releases.length).toBeGreaterThan(10);
+    for (const { tag_name: tag, name } of releases) {
+      expect(own.names[tag], tag).toBeTruthy();
+      expect(own.names[tag], tag).not.toBe(name);
+      expect(own.highlights[tag]?.length, tag).toBeGreaterThan(0);
+      for (const line of own.highlights[tag]) expect(line.trim(), tag).not.toBe('');
+    }
+  });
 });
