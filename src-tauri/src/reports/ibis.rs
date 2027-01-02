@@ -60,6 +60,8 @@ struct IbisReportData {
 #[derive(serde::Serialize)]
 struct IbisChapter {
     title: String,
+    /// Blok met losse regels zonder hoofdstuk: geen kop en geen subtotaal.
+    loose: bool,
     rows: Vec<IbisRow>,
 }
 
@@ -175,6 +177,21 @@ fn subtotal_row(label: &str, subtotal: &str) -> IbisRow {
     }
 }
 
+/// Sluit het blok af waar `rows` bij hoort: een hoofdstuk met zijn subtotaal,
+/// of zonder hoofdstuk een blok losse regels.
+fn close_block(nf: &NumberFormat, chapter: Option<&CostItem>, rows: &mut Vec<IbisRow>, chapters: &mut Vec<IbisChapter>) {
+    let mut rows = std::mem::take(rows);
+    match chapter {
+        Some(ch) if !rows.is_empty() || ch.total != 0.0 => {
+            let title = if ch.code.is_empty() { ch.description.clone() } else { format!("{}  {}", ch.code, ch.description) };
+            rows.push(subtotal_row(&ch.description, &nf.currency(ch.total)));
+            chapters.push(IbisChapter { title, loose: false, rows });
+        }
+        None if !rows.is_empty() => chapters.push(IbisChapter { title: String::new(), loose: true, rows }),
+        _ => {}
+    }
+}
+
 fn build_ibis_data(request: &ReportRequest) -> IbisReportData {
     let nf = &request.number_format;
     // Alleen hoofdstuktotalen: alleen de getoonde rijen filteren; de staart
@@ -207,18 +224,15 @@ fn build_ibis_data(request: &ReportRequest) -> IbisReportData {
 
     for item in &visible {
         if item.row_type == "chapter" && item.depth == 0 {
-            // Flush previous chapter
-            if let Some(ch) = cur_ch {
-                if !ch_rows.is_empty() || ch.total != 0.0 {
-                    let subtotal = nf.currency(ch.total);
-                    let title = if ch.code.is_empty() { ch.description.clone() } else { format!("{}  {}", ch.code, ch.description) };
-                    ch_rows.push(subtotal_row(&ch.description, &subtotal));
-                    chapters.push(IbisChapter { title, rows: std::mem::take(&mut ch_rows) });
-                }
-                ch_rows.clear();
-            }
+            close_block(nf, cur_ch, &mut ch_rows, &mut chapters);
             cur_ch = Some(item);
-        } else if redundant_parents.contains(item.id.as_str()) {
+            continue;
+        }
+        if cur_ch.is_some() && super::is_loose_row(item) {
+            close_block(nf, cur_ch, &mut ch_rows, &mut chapters);
+            cur_ch = None;
+        }
+        if redundant_parents.contains(item.id.as_str()) {
             continue;
         } else {
             // level: chapter(>0)=0 blue, begrotings/bewakingspost=1 lighter, regel=2 normal
@@ -232,14 +246,7 @@ fn build_ibis_data(request: &ReportRequest) -> IbisReportData {
             ch_rows.push(row);
         }
     }
-    if let Some(ch) = cur_ch {
-        if !ch_rows.is_empty() || ch.total != 0.0 {
-            let subtotal = nf.currency(ch.total);
-            let title = if ch.code.is_empty() { ch.description.clone() } else { format!("{}  {}", ch.code, ch.description) };
-            ch_rows.push(subtotal_row(&ch.description, &subtotal));
-            chapters.push(IbisChapter { title, rows: std::mem::take(&mut ch_rows) });
-        }
-    }
+    close_block(nf, cur_ch, &mut ch_rows, &mut chapters);
 
     let totalen = build_ibis_totalen(request);
 
@@ -624,6 +631,38 @@ mod tests {
         assert!(labels.iter().any(|l| l == "Totaal incl BTW"), "{:?}", labels);
         assert_eq!(data.report_title, "Bouwkundige directiebegroting");
         assert_eq!(data.chapters[0].rows[0].eh, "uur");
+    }
+
+    /// Losse regels vóór en na een hoofdstuk, en een begroting zonder
+    /// hoofdstukken (knownbug 304).
+    #[test]
+    fn losse_regels_in_een_eigen_blok() {
+        let mut req = request("ibis", serde_json::json!({}));
+        let los = |id: &str| -> CostItem {
+            serde_json::from_value(serde_json::json!({
+                "id": id, "description": id, "rowType": "regel", "parentId": null, "depth": 0, "total": 5.0,
+            })).unwrap()
+        };
+        req.items.insert(0, los("voor"));
+        req.items.insert(3, los("na"));
+        let blokken = |req: &ReportRequest| -> Vec<(bool, Vec<String>)> {
+            build_ibis_data(req).chapters.iter()
+                .map(|c| (c.loose, c.rows.iter().map(|r| r.omschrijving.clone()).collect()))
+                .collect()
+        };
+        let blok = |loose: bool, rows: &[&str]| (loose, rows.iter().map(|r| r.to_string()).collect::<Vec<_>>());
+        assert_eq!(blokken(&req), vec![
+            blok(true, &["voor"]),
+            blok(false, &["graven", "GRONDWERK"]), // de laatste is de subtotaalregel
+            blok(true, &["na"]),
+        ]);
+        let pdf = generate_ibis_typst(&req).expect("Bouw 2 met losse regels");
+        assert_eq!(&pdf[0..4], b"%PDF");
+
+        req.items.retain(|i| i.id == "voor" || i.id == "na");
+        assert_eq!(blokken(&req), vec![blok(true, &["voor", "na"])]);
+        let pdf = generate_ibis_typst(&req).expect("Bouw 2 zonder hoofdstukken");
+        assert_eq!(&pdf[0..4], b"%PDF");
     }
 
     #[test]

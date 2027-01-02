@@ -101,19 +101,16 @@ stand van `main` op die datum.
      (alleen gebruikt door `openaec-core`/`gen_pdf`, niet door de app). In `table.rs` beginnen gesplitste tabellen
      na een paginawissel weer bij rij 0, wat alleen telt bij gestreepte tabelstijlen. — S
 
-304. **In de Bouw 1- en Bouw 2-PDF staat een losse regel zonder hoofdstuk onder het naastliggende hoofdstuk,
-     en zonder enig hoofdstuk staat er niets in de tabel.** `src-tauri/src/reports/bouw1.rs` en `ibis.rs`
-     (`build_bouw1_data`, `build_ibis_data`) verzamelen rijen per hoofdstuk van niveau 0: een losse regel vóór het
-     eerste hoofdstuk komt in dat hoofdstuk terecht, een losse regel erna in het laatste, buiten het subtotaal
-     van dat hoofdstuk. Is er geen hoofdstuk, dan worden de rijen niet afgedrukt; de totalen kloppen wel.
-     Gezien in de code bij de fix van knownbug 283. Voorstel: losse regels in een eigen blok zonder kop. — S
+305. **Afdrukken van Bouw 1 zet een losse regel na een hoofdstuk nog vóór het subtotaal van dat hoofdstuk.**
+     `bouw1PrintService.ts`; in de PDF is dit opgelost (304). Gezien in de code. Voorstel: dezelfde losse blokken
+     als in `bouw1.rs`. — S
 
-292. **Rapporten in 6 talen tonen hun labels niet: ja, zh, ko, lo, hi en ta.** Geen ingebouwd lettertype
-     heeft die schriften, en dat was vóór #99 op Windows ook al zo (Arial en Segoe UI evenmin). De labels en
-     door de gebruiker getypte tekst in die schriften ontbreken in alle PDF-rapporten, op elk systeem, zonder
-     melding; ook de CJK-valutatekens 元 en ￥. (th en bn tonen hun tekens sinds Noto Sans Thai en Noto
-     Sans Bengali meegaan, maar niet overal netjes gezet, zie 294.) Voorstel: Engelse labels als terugval voor die talen, of een waarschuwing bij het
-     kiezen van zo'n rapporttaal. Lettertypen meeleveren kost veel: CJK alleen al is meer dan 15 MB. —
+292. **Getypte tekst in het Japans, Chinees, Koreaans, Lao, Hindi en Tamil ontbreekt in alle PDF-rapporten, zonder
+     melding.** Geen ingebouwd lettertype heeft die schriften, op geen enkel systeem. De rapporten zelf komen in
+     die zes talen nu in het Engels (`resolvePdfLanguage` in `src/i18n/reportI18n.ts`), maar omschrijvingen en
+     projectgegevens in die schriften vallen nog weg, in elke rapporttaal. (th en bn tonen hun tekens sinds Noto
+     Sans Thai en Noto Sans Bengali meegaan, maar niet overal netjes gezet, zie 294.) Voorstel: een melding als de
+     begroting zulke tekst bevat. Lettertypen meeleveren kost veel: CJK alleen al is meer dan 15 MB. —
      B (cmap-vergelijking per rapporttaal)
 
 293. **In Typst-rapporten in het Arabisch, Perzisch, Urdu en Hebreeuws kan een bedrag of getal met een
@@ -149,12 +146,6 @@ stand van `main` op die datum.
      `PdfViewer.tsx`. (Het terugspringen naar pagina 1 of naar een oud doel is opgelost.) Productvraag: moeten
      halve metingen een tabwissel overleven? Zo ja, de punten in de store bewaren. — S
 
-297. **IFC-export hangt de posten met `IfcRelNests` aan de `IfcCostSchedule`.** `ifcCostGenerator.ts`
-     (onderaan, "Top-level items nested under schedule"). Voor zover bekend verwacht IFC4/IFC4X3 dat posten via
-     `IfcRelAssignsToControl` aan een kostenschema hangen en alleen onderling met `IfcRelNests` genest zijn.
-     Niet getoetst met een IFC-validator. Voorstel: eerst met een validator (bv. IfcOpenShell) controleren;
-     zo ja, `IfcRelAssignsToControl` schrijven en de parser beide laten lezen. — S
-
 ## Varianten
 
 ## Assistent, MCP en extensies
@@ -162,12 +153,14 @@ stand van `main` op die datum.
 187. **Een tweede dubbelklik start op Windows en Linux een tweede app-proces.** De app die al open is, krijgt het
      bestand niet. Voorstel: een single-instance-plugin gebruiken, die het pad aan `opened_files.rs` geeft. — S
 
-303. **De losse MCP-server kent de getalnotatie van de app niet.** `set_cell` en `set_cells_batch`
-     (`mcp-server/src/index.ts`) lezen getallen nu zoals de app, rekenen formules door en houden de opmaak
-     (`applyTypedCellValues` in `subSheetSlice.ts`), maar altijd in de notatie 1.234,56. Staat de app op
-     1,234.56, dan leest de app `1,250` als 1250 en de eigen kopie van de server als 1,25, en ziet `get_cell`
-     een andere waarde dan de app toont. Gezien in de code, niet nagespeeld. Voorstel: de notatie of de
-     berekende waarden bij de app opvragen. — S
+306. **De IFC-export van de losse MCP-server schrijft verouderde IFC.** `export_ifc` (`generateIfcStep` in
+     `mcp-server/src/index.ts`) is een eigen, oudere versie van `ifcCostGenerator.ts`: de schemanaam is `IFC4X3`,
+     het aantal attributen van `IfcCostSchedule` en `IfcCostItem` klopt niet, en prijzen en hoeveelheden
+     ontbreken. Gezien in de code. Voorstel: de export van de app gebruiken. — S
+
+307. **Weigert de app een wijziging uit `set_cell` of `set_cells_batch`, dan houdt de losse MCP-server die toch.**
+     De server past eerst zijn eigen kopie aan en stuurt daarna pas de wijziging (`mcp-server/src/index.ts`).
+     Gezien in de code, niet nagespeeld. Voorstel: de kopie pas aanpassen als de app akkoord is. — S
 
 ## Wizard, bibliotheek en prijzen
 

@@ -21,6 +21,7 @@ let http: Server;
 let socket: { address(): AddressInfo; close(): void; once(event: string, done: () => void): void };
 let received: Change[] = [];
 let refusal: string | null = null;
+let decimalSign: string | null = null;
 
 async function call(name: string, args: Record<string, unknown> = {}) {
   const result = await client.callTool({ name, arguments: args }) as { isError?: boolean; content: { text: string }[] };
@@ -40,6 +41,12 @@ beforeAll(async () => {
     request.on('data', (part) => { body += part; });
     request.on('end', () => {
       const { action, params } = JSON.parse(body) as { action: string; params: Change };
+      if (action === 'mcp.decimalSign') {
+        // An app from before knownbug 303 does not know this action.
+        response.writeHead(decimalSign ? 200 : 500, { 'content-type': 'application/json' });
+        response.end(JSON.stringify(decimalSign ? { success: true, result: decimalSign } : { error: 'Unknown action: mcp.decimalSign' }));
+        return;
+      }
       expect(action).toBe('mcp.mutate');
       if (!refusal) received.push(params);
       response.writeHead(refusal ? 500 : 200, { 'content-type': 'application/json' });
@@ -60,7 +67,7 @@ afterAll(async () => {
   socket?.close();
   http?.close();
 });
-beforeEach(() => { received = []; refusal = null; });
+beforeEach(() => { received = []; refusal = null; decimalSign = null; });
 
 describe.skipIf(skip)('MCP server and the running app', () => {
   it('an import without an open budget gets a tab of its own', async () => {
@@ -92,6 +99,21 @@ describe.skipIf(skip)('MCP server and the running app', () => {
     received = [];
     await call('update_schedule', { projectName: 'Shed' });
     expect(received.find((c) => c.action === 'update_schedule')?.data).toEqual({ projectName: 'Shed' });
+  });
+
+  it('reads cell values in the number notation of the app (knownbug 303)', async () => {
+    await call('open_budget', { filePath: sample });
+    const { id } = await call('add_sheet', { name: 'Notation' });
+    for (const [sign, computed] of [['.', 1250], [',', 1.25]] as const) {
+      decimalSign = sign;
+      const ref = sign === '.' ? 'A1' : 'A2';
+      await call('set_cell', { sheetId: id, ref, value: '1,250' });
+      expect((await call('get_cell', { sheetId: id, ref })).computed).toBe(computed);
+    }
+    decimalSign = null;
+    received = [];
+    await expect(call('set_cells_batch', { sheetId: id, cells: [{ ref: 'A3', value: '1,250' }] })).rejects.toThrow('does not say how it reads numbers');
+    expect(received).toEqual([]);
   });
 
   it('reports a refusal and does not keep the refused change', async () => {

@@ -287,7 +287,7 @@ export function defaultSheetName(existing: string[]): string {
  * Een cel met een nieuw ingetypte waarde. Opmaak (vet, notatie, decimalen,
  * randen …) blijft staan, ook bij leegmaken (knownbug 49), zoals in Excel.
  */
-function withTypedValue(prev: SubSheetCell | undefined, typed: string): SubSheetCell {
+function withTypedValue(prev: SubSheetCell | undefined, typed: string, decimal?: ',' | '.'): SubSheetCell {
   const value = closeFormulaParentheses(typed);
   const cell: SubSheetCell = { ...prev, value };
   delete cell.computed;
@@ -299,7 +299,7 @@ function withTypedValue(prev: SubSheetCell | undefined, typed: string): SubSheet
     // notatie ("1,250" blijft 1250 als je de cel opent en weer sluit).
     const n = prev && prev.value === value && prev.computed !== undefined
       ? prev.computed
-      : parseLocaleNumber(value);
+      : parseLocaleNumber(value, decimal);
     if (n !== null) cell.computed = n;
   }
   return cell;
@@ -308,15 +308,17 @@ function withTypedValue(prev: SubSheetCell | undefined, typed: string): SubSheet
 /**
  * Ingetypte waarden in een blad zetten: getalnotatie van de app, opmaak
  * behouden, en elke formule die ervan afhangt opnieuw berekend (knownbug 47).
- * Zonder store, zodat de losse MCP-server dezelfde regels volgt (knownbug 303).
+ * Zonder store, zodat de losse MCP-server dezelfde regels volgt (knownbug 303);
+ * die geeft `decimal` mee, het decimaalteken van de app waar de begroting in open staat.
  */
 export function applyTypedCellValues(
   cells: Record<string, SubSheetCell>,
   values: Record<string, string>,
+  decimal?: ',' | '.',
 ): Record<string, SubSheetCell> {
   const next = { ...cells };
   for (const [cellRef, value] of Object.entries(values)) {
-    next[cellRef] = withTypedValue(cells[cellRef], value);
+    next[cellRef] = withTypedValue(cells[cellRef], value, decimal);
   }
   return recalcSheetCells(next);
 }
